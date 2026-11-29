@@ -341,6 +341,13 @@ def main():
         CREATE TABLE sme_cmp (stem TEXT PRIMARY KEY, lemma TEXT) WITHOUT ROWID;
         -- Saamen passiivi (sme_passive.py, GiellaLT lang-sme): lausekääntäjän suomen passiiville (maksetaan = máksojuvvo)
         CREATE TABLE sme_passive (word_id INTEGER, tag TEXT, surface TEXT, PRIMARY KEY (word_id, tag)) WITHOUT ROWID;
+        -- Omistusliitteelliset muodot ja vertailumuotojen essiivit (sme_extra.py: SIKOR CC BY 3.0 + GiellaLT lang-sme)
+        CREATE TABLE sme_extra (word_id INTEGER, tag TEXT, surface TEXT, PRIMARY KEY (word_id, tag, surface)) WITHOUT ROWID;
+        -- SIKOR-korpusfrekvenssi sanoille, joilta GiellaLT:n frekvenssi puuttuu (sikor_freq.py; buorre 58 815):
+        -- vain homografien vertailuun lauseessa, ei hakujärjestykseen
+        CREATE TABLE sikor_freq (word_id INTEGER PRIMARY KEY, n INTEGER) WITHOUT ROWID;
+        -- Sanamuodon tavallinen lukutapa korpuksessa (sme_dominant.py, SIKOR): garra = garas (A), orru = orrut (V)
+        CREATE TABLE sme_dominant (surface TEXT PRIMARY KEY, lemma TEXT, pos TEXT, share REAL) WITHOUT ROWID;
         -- Saamen sanamuotojen esiintymät sanakirjan esimerkkilauseissa: lausekääntäjä valitsee rinnakkaismuodoista
         -- yleisimmän (lei eikä leai: 465 / 1)
         CREATE TABLE sme_seen (form TEXT PRIMARY KEY, n INTEGER) WITHOUT ROWID;
@@ -503,6 +510,14 @@ def main():
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'sme_passive'").fetchone():
         dst.executemany("INSERT OR IGNORE INTO sme_passive VALUES (?,?,?)",
                         src.execute("SELECT word_id, tag, surface FROM sme_passive ORDER BY word_id, tag"))
+    if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'sme_dominant'").fetchone():
+        dst.executemany("INSERT INTO sme_dominant VALUES (?,?,?,?)", src.execute("SELECT * FROM sme_dominant ORDER BY surface"))
+    if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'freq_sources'").fetchone():
+        dst.executemany("INSERT OR IGNORE INTO sikor_freq VALUES (?,?)",
+                        src.execute("SELECT word_id, MAX(n) FROM freq_sources WHERE source LIKE 'SIKOR%' GROUP BY word_id ORDER BY word_id"))
+    if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'sme_extra'").fetchone():
+        dst.executemany("INSERT OR IGNORE INTO sme_extra VALUES (?,?,?)",
+                        src.execute("SELECT word_id, tag, surface FROM sme_extra ORDER BY word_id, tag, surface"))
 
     cmp_rows = sme_compound.rows(dst)
     dst.executemany("INSERT INTO sme_cmp VALUES (?,?)", cmp_rows)
@@ -585,6 +600,8 @@ def main():
         alt = set()
         for word, pos, forms in dst.execute(f"SELECT word, pos, forms FROM {forms_lang}_forms").fetchall():
             for cell in forms.split(";"):
+                if cell.startswith("AdjN="):  # merkintä (substantiivina käytetty adjektiivi), ei muoto
+                    continue
                 for form in cell.split("=", 1)[1].split("/") if "=" in cell else []:
                     pre = form[:2].lower()
                     if form and word[:2] not in (pre, pre[:1].upper() + pre[1:]):
@@ -608,6 +625,7 @@ def main():
         CREATE INDEX idx_meanings_word ON meanings(word_id);
         CREATE INDEX idx_trans_bare ON trans_bare(bare);
         CREATE INDEX idx_sme_passive_surface ON sme_passive(surface);
+        CREATE INDEX idx_sme_extra_surface ON sme_extra(surface);
         CREATE INDEX idx_examples_word ON examples(word_id);
         CREATE INDEX idx_sme_definitions_word ON sme_definitions(word_id);
         CREATE INDEX idx_related_sami_word ON related_sami(word_id);

@@ -1,0 +1,1313 @@
+# Saman sanan kirjoitusasut, jotka yhdistetään yhdeksi sanakortiksi (dialects.py; kumpikin asu löytyy haulla).
+# Käyttäjä 2026-11-29: kaksoiskonsonantti-, tarke- (s/š, a/á, c/č) ja yhdysmerkkiparit yhdistetään; hakusanaksi asu ilman yhdysmerkkiä.
+# Ehdokkaat: GiellaLT-sanakirjojen kaksi hakusanaa, sama sanaluokka, yhteinen suomen- tai norjankielinen käännös, ei erisnimiä.
+# Perusteet: Sammallahti = sátni.orgin Sammallahden sanakirjan sama artikkeli; Termwiki = sama termi; same translations =
+# samat käännökset; reviewed = käsin luettu osittain eri käännöksin; double consonant / hyphen = käyttäjän päätös.
+# Hakusana: Sammallahden ensimmäinen asu tai ainoa asu, muuten yleisempi (SIKOR), yhdysmerkillisessä parissa asu ilman sitä.
+# Eri sanoiksi todetut (ovdal/ovddal, dál/dal, čázádat/čázadat …) eivät ole tässä.
+# hakusana	toinen asu	sanaluokka	ero	peruste
+addes	addeš	A	accent	Sammallahti
+artista	ártista	N	accent	Sammallahti
+arves	arveš	A	accent	Sammallahti
+aviisa	áviisa	N	accent	Sammallahti
+bajimuš	bajimus	A	accent	Sammallahti
+beaivvádat	beaivvadat	N	accent	Sammallahti
+beallai	beallái	Po	accent	Sammallahti
+beallalaga	beallálaga	Adv	accent	Sammallahti
+belljes	bellješ	A	accent	Sammallahti
+berošmeahttun	berosmeahttun	A	accent	Sammallahti
+beroštahtti	berostahtti	A	accent	Sammallahti
+beroštit	berostit	V	accent	Sammallahti
+beroštupmi	berostupmi	N	accent	Sammallahti
+beroštus	berostus	N	accent	Sammallahti
+beroštusriidu	berostusriidu	N	accent	Sammallahti
+biehtarasdilljá	biehtarašdilljá	N	accent	Sammallahti
+bihkaš	bihkas	N	accent	Sammallahti
+bihkašguottu	bihkasguottu	N	accent	Sammallahti
+bismá	bisma	N	accent	Sammallahti
+bismágoddi	bismagoddi	N	accent	Sammallahti
+bleahkkapeanna	bleahkkapeanná	N	accent	Sammallahti
+boareslágán	boareslágan	A	accent	Sammallahti
+bođas	bođaš	N	accent	Sammallahti
+bođufalástallan	bođufaláštallan	N	accent	Sammallahti
+buolláhallat	buollahallat	V	accent	Sammallahti
+buolláheapmi	buollaheapmi	N	accent	Sammallahti
+buolláhit	buollahit	V	accent	Sammallahti
+buotlágán	buotlágan	A	accent	Sammallahti
+bárggaldat	bárggáldat	N	accent	Sammallahti
+cumma	cummá	N	accent	Sammallahti
+davimuš	davimus	A	accent	Sammallahti
+dearvvašlaš	dearvvaslaš	A	accent	Sammallahti
+dearvvašvuohta	dearvvasvuohta	N	accent	Sammallahti
+deives	deiveš	A	accent	Sammallahti
+dihtolágan	dihtolágán	A	accent	Sammallahti
+dihttes	dihtteš	A	accent	Sammallahti
+doppimuš	doppimus	Adv	accent	Sammallahti
+duhastit	duhaštit	V	accent	Sammallahti
+duojás	duojáš	A	accent	Sammallahti
+dáigá	dáiga	Adv	accent	Sammallahti
+dáigá	dáiga	N	accent	Sammallahti
+dáppimuš	dáppimus	A	accent	Sammallahti
+eanas	eanaš	A	accent	Sammallahti
+earálágán	earálágan	A	accent	Sammallahti
+eatnasat	eatnašat	N	accent	Sammallahti
+eurohpálaš	eurohpalaš	A	accent	Sammallahti
+falástallan	faláštallan	N	accent	Sammallahti
+falástallat	faláštallat	V	accent	Sammallahti
+falástalli	faláštalli	N	accent	Sammallahti
+fiskeslágán	fiskeslágan	A	accent	Sammallahti
+gaskkamus	gaskkamuš	A	accent	Sammallahti
+gavreheavval	gávreheavval	N	accent	Sammallahti
+gealddahat	gealddáhat	N	accent	Sammallahti
+gilka	gilká	N	accent	Sammallahti
+gillar	gillár	N	accent	Sammallahti
+goalmmádas	goalmmadas	N	accent	Sammallahti
+guhpa	guhpá	N	accent	Sammallahti
+guoira	guoirá	N	accent	Sammallahti
+guovttelágan	guovttelágán	A	accent	Sammallahti
+guđát	guđat	A	accent	Sammallahti
+gággá	gágga	N	accent	Sammallahti
+gáhčči	gáhcci	N	accent	Sammallahti
+heakkavárálaš	heakkaváralaš	A	accent	Sammallahti
+heaŋgálohkka	heaŋgalohkka	N	accent	Sammallahti
+hegges	heggeš	A	accent	Sammallahti
+hohkka	hohkká	N	accent	Sammallahti
+huhppa	huhppá	N	accent	Sammallahti
+háipá	háipa	N	accent	Sammallahti
+hárddan	hárddán	N	accent	Sammallahti
+hárpá	hárpa	N	accent	Sammallahti
+iešlágan	iešlágán	A	accent	Sammallahti
+iežálágán	iežálágan	A	accent	Sammallahti
+ila	ilá	Adv	accent	Sammallahti
+jiekŋasoavli	jiekŋašoavli	N	accent	Sammallahti
+juohkelágán	juohkelágan	A	accent	Sammallahti
+lagamuš	lagamus	A	accent	Sammallahti
+lagasbiras	lagašbiras	N	accent	Sammallahti
+lagasrádio	lagašrádio	N	accent	Sammallahti
+logenar	logenár	Adv	accent	Sammallahti
+luŋka	luŋká	N	accent	Sammallahti
+láhkai	láhkái	Adv	accent	Sammallahti
+láittan	láittán	N	accent	Sammallahti
+maid	máid	Adv	accent	Sammallahti
+maŋimuš	maŋimus	A	accent	Sammallahti
+maŋimuš	maŋimus	Adv	accent	Sammallahti
+mearamuš	mearamus	A	accent	Sammallahti
+meašttir	measttir	N	accent	Sammallahti
+miessadat	miessádat	N	accent	Sammallahti
+muites	muiteš	A	accent	Sammallahti
+máŋggalágán	máŋggalágan	A	accent	Sammallahti
+njunnes	njunneš	A	accent	Sammallahti
+nolla	nollá	N	accent	Sammallahti
+nummar	nummár	N	accent	Sammallahti
+nummarastit	nummárastit	V	accent	Sammallahti
+nuppelágán	nuppelágan	A	accent	Sammallahti
+nábba	nábbá	N	accent	Sammallahti
+ovddimuš	ovddimus	A	accent	Sammallahti
+ovttalágánvuohta	ovttaláganvuohta	N	accent	Sammallahti
+panelastit	pánelastit	V	accent	Sammallahti
+peanna	peanná	N	accent	Sammallahti
+ravddamuš	ravddamus	A	accent	Sammallahti
+rislá	rišlá	N	accent	Sammallahti
+rittumuš	rittumus	A	accent	Sammallahti
+rádjai	rádjái	Po	accent	Sammallahti
+ráhppa	ráhppá	N	accent	Sammallahti
+sajuštit	sajustit	V	accent	Sammallahti
+salbiehtár	sálbiehtár	N	accent	Sammallahti
+seahkálaga	seahkalaga	Adv	accent	Sammallahti
+sealádat	sealadat	N	accent	Sammallahti
+seamma	seammá	Adv	accent	Sammallahti
+seammalágán	seammalágan	A	accent	Sammallahti
+sierralágán	sierralágan	A	accent	Sammallahti
+skoalpa	skoalpá	N	accent	Sammallahti
+snuogga	snuoggá	N	accent	Sammallahti
+soavli	šoavli	N	accent	Sammallahti
+soavlut	šoavlut	V	accent	Sammallahti
+soavlái	šoavlái	A	accent	Sammallahti
+sokčat	šokčat	V	accent	Sammallahti
+spagat	spagát	N	accent	Sammallahti
+spihča	spihčá	N	accent	Sammallahti
+stigat	stigát	N	accent	Sammallahti
+stihkagálssohat	stihkágálssohat	N	accent	Sammallahti
+stuđeanta	studeanta	N	accent	Sammallahti
+stuđeren	studeren	N	accent	Sammallahti
+stuđeret	studeret	V	accent	Sammallahti
+suoidneguhpa	suoidneguhpá	N	accent	Sammallahti
+suvččagit	šuvččagit	V	accent	Sammallahti
+ságá	saga	N	accent	Sammallahti
+tráhppa	tráhppá	N	accent	Sammallahti
+uhcáhastit	uhcahastit	V	accent	Sammallahti
+uskkimuš	uskkimus	A	accent	Sammallahti
+vaikko	váikko	CS	accent	Sammallahti
+valástallat	valáštallat	V	accent	Sammallahti
+vazádat	vazadat	N	accent	Sammallahti
+viđádas	viđadas	N	accent	Sammallahti
+viđádassii	viđadassii	Adv	accent	Sammallahti
+viđát	viđat	A	accent	Sammallahti
+vuollai	vuollái	Adv	accent	Sammallahti
+vuollai	vuollái	Po	accent	Sammallahti
+vuosttaš	vuosttas	A	accent	Sammallahti
+vuođuštit	vuođustit	V	accent	Sammallahti
+válbmasii	válbmašii	Adv	accent	Sammallahti
+válddáhat	válddahat	N	accent	Sammallahti
+válmmas	válmmaš	A	accent	Sammallahti
+válmmastallan	válmmaštallan	N	accent	Sammallahti
+válmmastallat	válmmaštallat	V	accent	Sammallahti
+válmmastalli	válmmaštalli	N	accent	Sammallahti
+várpa	várpá	N	accent	Sammallahti
+várálaš	váralaš	A	accent	Sammallahti
+áhpparas	áhpparaš	N	accent	Sammallahti
+ájahallat	ájáhallat	V	accent	Sammallahti
+čalbmes	čalbmeš	A	accent	Sammallahti
+čavganit	čavgánit	V	accent	Sammallahti
+čiehkádit	čiehkadit	V	accent	Sammallahti
+čoakkálmas	čoakkalmas	N	accent	Sammallahti
+čárvásit	čárvasit	V	accent	Sammallahti
+šatteš	šattes	A	accent	Sammallahti
+šliipá	šliipa	N	accent	Sammallahti
+šlivgasit	šlivgásit	V	accent	Sammallahti
+austrálialaš	australialaš	A	accent	Termwiki
+austrálialaš	australialaš	N	accent	Termwiki
+kanádalaš	kanadalaš	A	accent	Termwiki
+románialaš	romanialaš	A	accent	Termwiki
+románialaš	romanialaš	N	accent	Termwiki
+bajábeallai	bajábeallái	Po	accent	reviewed
+beaitáladdat	beaitaladdat	V	accent	reviewed
+beanna	beanná	N	accent	reviewed
+berošmeahttunvuohta	berosmeahttunvuohta	N	accent	reviewed
+beskkoš	beškkoš	N	accent	reviewed
+bisámroahttu	bisamroahttu	N	accent	reviewed
+bunjadit	bunjádit	V	accent	reviewed
+bálddalas	bálddalaš	A	accent	reviewed
+báljo	baljo	Adv	accent	reviewed
+báŋadit	báŋádit	V	accent	reviewed
+dakka	dákka	Adv	accent	reviewed
+dakkaviđe	dákkaviđe	Adv	accent	reviewed
+dallánaga	dállánaga	Adv	accent	reviewed
+dalán	dálán	Adv	accent	reviewed
+dalánaga	dálánaga	Adv	accent	reviewed
+dearvvasmuvvat	dearvvašmuvvat	V	accent	reviewed
+dearvvasvuođafálaldat	dearvvašvuođafálaldat	N	accent	reviewed
+dearvvašnuvvat	dearvvasnuvvat	V	accent	reviewed
+dearvvašvuođabargu	dearvvasvuođabargu	N	accent	reviewed
+dearvvašvuođabálvalus	dearvvasvuođabálvalus	N	accent	reviewed
+dearvvašvuođadikšu	dearvvasvuođadikšu	N	accent	reviewed
+dearvvašvuođadilli	dearvvasvuođadilli	N	accent	reviewed
+dearvvašvuođadivššár	dearvvasvuođadivššár	N	accent	reviewed
+dearvvašvuođafuolahus	dearvvasvuođafuolahus	N	accent	reviewed
+dearvvašvuođaguovddáš	dearvvasvuođaguovddáš	N	accent	reviewed
+dearvvašvuođasuorgi	dearvvasvuođasuorgi	N	accent	reviewed
+duohkái	duohkai	Po	accent	reviewed
+eahperievttálaš	eahperievttalaš	A	accent	reviewed
+earkebisma	earkebismá	N	accent	reviewed
+falástallandoaibma	faláštallandoaibma	N	accent	reviewed
+faláštallanstipeanda	falástallanstipeanda	N	accent	reviewed
+gaskariikkalaš	gaskariikkalas	A	accent	reviewed
+gáppus	gappus	A	accent	reviewed
+háska	háška	N	accent	reviewed
+iešguđetlágan	iešguđetlágán	A	accent	reviewed
+jagáš	jagaš	A	accent	reviewed
+jurbolas	jurbolaš	A	accent	reviewed
+lihkká	lihkka	Adv	accent	reviewed
+limšku	limsku	N	accent	reviewed
+linnjabiila	linnjábiila	N	accent	reviewed
+listá	lista	N	accent	reviewed
+luoškkas	luoskkas	A	accent	reviewed
+maiddái	maiddai	Adv	accent	reviewed
+mearrastárrá	mearrastárra	N	accent	reviewed
+mielladearvvašvuohta	mielladearvvasvuohta	N	accent	reviewed
+militeara	militeará	N	accent	reviewed
+mánnosaš	mannosaš	A	accent	reviewed
+mássá	mássa	N	accent	reviewed
+njunnesuorran	njunnesuorrán	N	accent	reviewed
+njáŋgaras	njaŋgaras	N	accent	reviewed
+oarjjabealde	oarjjábealde	Adv	accent	reviewed
+ovttalágán	ovttalágan	A	accent	reviewed
+priváhtarievttálaš	priváhtarievttalaš	A	accent	reviewed
+rahpot	ráhpot	N	accent	reviewed
+ramsut	rámšut	V	accent	reviewed
+sealggeduohkai	sealggeduohkái	Adv	accent	reviewed
+semánttalaš	semanttalaš	A	accent	reviewed
+skálá	skála	N	accent	reviewed
+sáhčat	sahčat	V	accent	reviewed
+valáštallandoaibma	valástallandoaibma	N	accent	reviewed
+valáštallansearvi	valástallansearvi	N	accent	reviewed
+vizardit	vižardit	V	accent	reviewed
+vuoissadit	vuoissádit	V	accent	reviewed
+vuosttaščájáhus	vuosttasčájáhus	N	accent	reviewed
+vákšot	váksot	V	accent	reviewed
+áicat	áicát	V	accent	reviewed
+árkabisma	árkabismá	N	accent	reviewed
+čalbmeáhkku	čálbmeáhkku	N	accent	reviewed
+čoakkalmasat	čoakkálmasat	N	accent	reviewed
+čoarvvuš	čoarvvus	N	accent	reviewed
+šolža	solža	N	accent	reviewed
+šveicalaš	sveicalaš	A	accent	reviewed
+albmáidlista	albmáidlistá	N	accent	same translations
+areálaberostus	areálaberoštus	N	accent	same translations
+areálageavahanberostupmi	areálageavahanberoštupmi	N	accent	same translations
+arkiivanummar	arkiivanummár	N	accent	same translations
+astoáiggeberostupmi	astoáiggeberoštupmi	N	accent	same translations
+aviisasiidu	áviisasiidu	N	accent	same translations
+badjeolbmuidlista	badjeolbmuidlistá	N	accent	same translations
+badjerádjahaddi	badjerádjáhaddi	N	accent	same translations
+baggat	baggát	V	accent	same translations
+bargorievttálaš	bargorievttalaš	A	accent	same translations
+bellodatlista	bellodatlistá	N	accent	same translations
+berosteaddjijoavku	berošteaddjijoavku	N	accent	same translations
+berosteaddjioktavuohta	berošteaddjioktavuohta	N	accent	same translations
+berosteaddjiorganisašuvdna	berošteaddjiorganisašuvdna	N	accent	same translations
+berosteaddjisearvi	berošteaddjisearvi	N	accent	same translations
+berosteaddjivuostálasvuohta	berošteaddjivuostálasvuohta	N	accent	same translations
+berostupmejoavku	beroštupmejoavku	N	accent	same translations
+berostupmeorganisašuvdna	beroštupmeorganisašuvdna	N	accent	same translations
+berostupmeriidu	beroštupmeriidu	N	accent	same translations
+berostupmesuorgi	beroštupmesuorgi	N	accent	same translations
+berostusorganisašuvdna	beroštusorganisašuvdna	N	accent	same translations
+berostusvuostálasvuohta	beroštusvuostálasvuohta	N	accent	same translations
+berostusášši	beroštusášši	N	accent	same translations
+biehttaluslista	biehttaluslistá	N	accent	same translations
+biirremeasttir	biirremeašttir	N	accent	same translations
+birasberostus	birasberoštus	N	accent	same translations
+bleahkkabeanna	bleahkkabeanná	N	accent	same translations
+boastalista	boastalistá	N	accent	same translations
+boazodoalloberostupmi	boazodoalloberoštupmi	N	accent	same translations
+boazodoalloberostus	boazodoalloberoštus	N	accent	same translations
+boađuslista	boađuslistá	N	accent	same translations
+bálkálista	bálkálistá	N	accent	same translations
+bátnedearvvasvuođabargi	bátnedearvvašvuođabargi	N	accent	same translations
+bátnedearvvašvuođabálvalus	bátnedearvvasvuođabálvalus	N	accent	same translations
+báŋkokontonummar	báŋkokontonummár	N	accent	same translations
+cinnabavssa	cinnábavssa	N	accent	same translations
+dearvvasvuođadepartemeanta	dearvvašvuođadepartemeanta	N	accent	same translations
+dearvvasvuođadirektoráhta	dearvvašvuođadirektoráhta	N	accent	same translations
+dearvvasvuođadirektoráhtta	dearvvašvuođadirektoráhtta	N	accent	same translations
+dearvvasvuođaministeriija	dearvvašvuođaministeriija	N	accent	same translations
+dearvvasvuođaministtar	dearvvašvuođaministtar	N	accent	same translations
+dearvvasvuođaorganisašuvdna	dearvvašvuođaorganisašuvdna	N	accent	same translations
+dearvvasvuođačálli	dearvvašvuođačálli	N	accent	same translations
+dearvvašvuođabearráigeahčču	dearvvasvuođabearráigeahčču	N	accent	same translations
+dearvvašvuođaeiseváldi	dearvvasvuođaeiseváldi	N	accent	same translations
+dearvvašvuođalágádus	dearvvasvuođalágádus	N	accent	same translations
+dearvvašvuođastašuvdna	dearvvasvuođastašuvdna	N	accent	same translations
+dearvvašvuođasuddjen	dearvvasvuođasuddjen	N	accent	same translations
+dearvvašvuođasuodjalus	dearvvasvuođasuodjalus	N	accent	same translations
+dearvvašvuođaásahus	dearvvasvuođaásahus	N	accent	same translations
+dokumeantalista	dokumeantalistá	N	accent	same translations
+duodjesátnelista	duodjesátnelistá	N	accent	same translations
+dutkanberostupmi	dutkanberoštupmi	N	accent	same translations
+dutkanberostus	dutkanberoštus	N	accent	same translations
+dállonummar	dállonummár	N	accent	same translations
+ealáhusberostupmi	ealáhusberoštupmi	N	accent	same translations
+ealáhusberostus	ealáhusberoštus	N	accent	same translations
+eamiálbmotberostupmi	eamiálbmotberoštupmi	N	accent	same translations
+eanadoalloberostupmi	eanadoalloberoštupmi	N	accent	same translations
+eanaeaiggátberostus	eanaeaiggátberoštus	N	accent	same translations
+eanandoalloberostupmi	eanandoalloberoštupmi	N	accent	same translations
+eananeaiggátberostus	eananeaiggátberoštus	N	accent	same translations
+eanasin	eanašin	Adv	accent	same translations
+earenoamášdearvvašvuođabálvalus	earenoamášdearvvasvuođabálvalus	N	accent	same translations
+earenomášdearvvašvuođabálvalus	earenomášdearvvasvuođabálvalus	N	accent	same translations
+eatnandoalloberostupmi	eatnandoalloberoštupmi	N	accent	same translations
+eatnaneaiggátberostus	eatnaneaiggátberoštus	N	accent	same translations
+energiijalágidanberostus	energiijalágidanberoštus	N	accent	same translations
+erenoamášdearvvašvuođabálvalus	erenoamášdearvvasvuođabálvalus	N	accent	same translations
+erenomášdearvvašvuođabálvalus	erenomášdearvvasvuođabálvalus	N	accent	same translations
+falástallangilvvohallan	faláštallangilvvohallan	N	accent	same translations
+falástallanjoavku	faláštallanjoavku	N	accent	same translations
+falástallankarrieara	faláštallankarrieara	N	accent	same translations
+faláštallanlihttu	falástallanlihttu	N	accent	same translations
+faláštallansearvi	falástallansearvi	N	accent	same translations
+fiilalista	fiilalistá	N	accent	same translations
+fuoras	fuorás	A	accent	same translations
+fáddálista	fáddálistá	N	accent	same translations
+fáksanummar	fáksanummár	N	accent	same translations
+galbanummar	galbanummár	N	accent	same translations
+geavahannummar	geavahannummár	N	accent	same translations
+geavaheaddjiberostupmi	geavaheaddjiberoštupmi	N	accent	same translations
+geavaheaddjiberostus	geavaheaddjiberoštus	N	accent	same translations
+gehččiidberostupmi	gehččiidberoštupmi	N	accent	same translations
+gilvoberostupmi	gilvoberoštupmi	N	accent	same translations
+girjelista	girjelistá	N	accent	same translations
+goabbatlágan	goabbatlágán	A	accent	same translations
+goappatlágan	goappatlágán	A	accent	same translations
+govddodanliidna	govddodanliidná	N	accent	same translations
+guolástanberostupmi	guolástanberoštupmi	N	accent	same translations
+guolástanberostus	guolástanberoštus	N	accent	same translations
+guolástusberostupmi	guolástusberoštupmi	N	accent	same translations
+guolástusberostus	guolástusberoštus	N	accent	same translations
+gáhttenberostupmi	gáhttenberoštupmi	N	accent	same translations
+gálvonummar	gálvonummár	N	accent	same translations
+gávpeberostupmi	gávpeberoštupmi	N	accent	same translations
+gávpeberostus	gávpeberoštus	N	accent	same translations
+gávppašanlista	gávppašanlistá	N	accent	same translations
+heagganummar	heagganummár	N	accent	same translations
+heahtenummar	heahtenummár	N	accent	same translations
+huksenberostupmi	huksenberoštupmi	N	accent	same translations
+háse	háše	N	accent	same translations
+hásestoalpu	hášestoalpu	N	accent	same translations
+háset	hášet	V	accent	same translations
+iešguđegelágan	iešguđegelágán	A	accent	same translations
+iešguđetláganvuohta	iešguđetlágánvuohta	N	accent	same translations
+industriijaberostupmi	industriijaberoštupmi	N	accent	same translations
+internáhtaráhppa	internáhtaráhppá	N	accent	same translations
+internáhtatráhppa	internáhtatráhppá	N	accent	same translations
+internáhttaráhppa	internáhttaráhppá	N	accent	same translations
+internáhttatráhppá	internáhttatráhppa	N	accent	same translations
+iskanlista	iskanlistá	N	accent	same translations
+jienastuslista	jienastuslistá	N	accent	same translations
+jienastuslohkolista	jienastuslohkolistá	N	accent	same translations
+johttisámelista	johttisámelistá	N	accent	same translations
+johttisápmelaččaidlista	johttisápmelaččaidlistá	N	accent	same translations
+jorritráhppa	jorritráhppá	N	accent	same translations
+journálanummar	journálanummár	N	accent	same translations
+klássalista	klássalistá	N	accent	same translations
+kontonummar	kontonummár	N	accent	same translations
+kulttormuitoberostupmi	kulttormuitoberoštupmi	N	accent	same translations
+kulturmuitoberostupmi	kulturmuitoberoštupmi	N	accent	same translations
+lagasguovlu	lagašguovlu	N	accent	same translations
+lahttolista	lahttolistá	N	accent	same translations
+liigenummar	liigenummár	N	accent	same translations
+linjaduopmár	linjáduopmár	N	accent	same translations
+linjahuksen	linjáhuksen	N	accent	same translations
+linjajohtolat	linjájohtolat	N	accent	same translations
+linnjaduopmár	linnjáduopmár	N	accent	same translations
+linnjahuksen	linnjáhuksen	N	accent	same translations
+linnjajohtolat	linnjájohtolat	N	accent	same translations
+listaeavttohas	listáeavttohas	N	accent	same translations
+listaevttohas	listáevttohas	N	accent	same translations
+loaskalit	loaškalit	V	accent	same translations
+loaskkuhit	loaškkuhit	V	accent	same translations
+logahallanlista	logahallanlistá	N	accent	same translations
+lohkanlista	lohkanlistá	N	accent	same translations
+lohkanmearrelista	lohkanmearrelistá	N	accent	same translations
+lullisámelista	lullisámelistá	N	accent	same translations
+luoddanummar	luoddanummár	N	accent	same translations
+luonddugáhttenberostupmi	luonddugáhttenberoštupmi	N	accent	same translations
+luoskkagit	luoškkagit	V	accent	same translations
+meahcástanberostupmi	meahcástanberoštupmi	N	accent	same translations
+mearradoalloberostus	mearradoalloberoštus	N	accent	same translations
+meašttirgilvu	measttirgilvu	N	accent	same translations
+miellahttolista	miellahttolistá	N	accent	same translations
+minerálaberostus	minerálaberoštus	N	accent	same translations
+mobiilatelefonnummar	mobiilatelefonnummár	N	accent	same translations
+máhttolista	máhttolistá	N	accent	same translations
+máilmmimeasttirgilvu	máilmmimeašttirgilvu	N	accent	same translations
+máilmmimeašttir	máilmmimeasttir	N	accent	same translations
+máilmmiárbelista	máilmmiárbelistá	N	accent	same translations
+mátketelefovdnanummar	mátketelefovdnanummár	N	accent	same translations
+nammalista	nammalistá	N	accent	same translations
+njaŋgalit	njáŋgalit	V	accent	same translations
+njunnesuorránsávdnji	njunnesuorransávdnji	N	accent	same translations
+norggameašttir	norggameasttir	N	accent	same translations
+norggameašttirgilvu	norggameasttirgilvu	N	accent	same translations
+oahpaheaddjestudeanta	oahpaheaddjestuđeanta	N	accent	same translations
+oahppilista	oahppilistá	N	accent	same translations
+oamasteaddjiberostupmi	oamasteaddjiberoštupmi	N	accent	same translations
+oasseváldelista	oasseváldelistá	N	accent	same translations
+obbalašlista	obbalašlistá	N	accent	same translations
+ohcanlista	ohcanlistá	N	accent	same translations
+ohcciidlista	ohcciidlistá	N	accent	same translations
+ohccilista	ohccilistá	N	accent	same translations
+oktasašlista	oktasašlistá	N	accent	same translations
+olbmolágan	olbmolágán	A	accent	same translations
+olbmáidlista	olbmáidlistá	N	accent	same translations
+olggustallanberostupmi	olggustallanberoštupmi	N	accent	same translations
+olggustallanberostus	olggustallanberoštus	N	accent	same translations
+olgodaddanberostus	olgodaddanberoštus	N	accent	same translations
+olgunastinberostupmi	olgunastinberoštupmi	N	accent	same translations
+oppalašlista	oppalašlistá	N	accent	same translations
+organisašuvdnanummar	organisašuvdnanummár	N	accent	same translations
+ovdaskuvlaoahpaheaddjestudeanta	ovdaskuvlaoahpaheaddjestuđeanta	N	accent	same translations
+ovttalágaš	ovttalágáš	A	accent	same translations
+peannasárggis	peannásárggis	N	accent	same translations
+plánaberostus	plánaberoštus	N	accent	same translations
+poastalista	poastalistá	N	accent	same translations
+poastanummar	poastanummár	N	accent	same translations
+politiijameašttir	politiijameasttir	N	accent	same translations
+prioriterenlista	prioriterenlistá	N	accent	same translations
+prošeaktanummar	prošeaktanummár	N	accent	same translations
+publikašuvdnanummar	publikašuvdnanummár	N	accent	same translations
+refereansanummar	refereansanummár	N	accent	same translations
+referánsanummar	referánsanummár	N	accent	same translations
+resursaberostupmi	resursaberoštupmi	N	accent	same translations
+riesagusta	riesagušta	N	accent	same translations
+riikkaaviisa	riikkaáviisa	N	accent	same translations
+rukseslista	rukseslistá	N	accent	same translations
+rádjaofelaš	rádjáofelaš	N	accent	same translations
+ráđđehuslista	ráđđehuslistá	N	accent	same translations
+seahkalagaid	seahkálagaid	Adv	accent	same translations
+sektorberostupmi	sektorberoštupmi	N	accent	same translations
+servodatberostupmi	servodatberoštupmi	N	accent	same translations
+servodatberostus	servodatberoštus	N	accent	same translations
+servvodatberostupmi	servvodatberoštupmi	N	accent	same translations
+servvodatberostus	servvodatberoštus	N	accent	same translations
+sierraberostupmi	sierraberoštupmi	N	accent	same translations
+skuvlameašttir	skuvlameasttir	N	accent	same translations
+soavle-	šoavle-	N	accent	same translations
+solžat	šolžat	V	accent	same translations
+sovlet	šovlet	V	accent	same translations
+suodjalanberostus	suodjalanberoštus	N	accent	same translations
+suorgeberostus	suorgeberoštus	N	accent	same translations
+ságastallanlista	ságastallanlistá	N	accent	same translations
+sáhkavuorrolista	sáhkavuorrolistá	N	accent	same translations
+sáhpánlágan	sáhpánlágán	A	accent	same translations
+sámediggelista	sámediggelistá	N	accent	same translations
+sámelista	sámelistá	N	accent	same translations
+sárdnelista	sárdnelistá	N	accent	same translations
+sárdnunlista	sárdnunlistá	N	accent	same translations
+sátnelista	sátnelistá	N	accent	same translations
+sátnevuorrolista	sátnevuorrolistá	N	accent	same translations
+sávvanlista	sávvanlistá	N	accent	same translations
+termiidnalista	termiidnalistá	N	accent	same translations
+terminlista	terminlistá	N	accent	same translations
+terminologiijalista	terminologiijalistá	N	accent	same translations
+unnislágan	unnislágán	A	accent	same translations
+valástallangieddi	valáštallangieddi	N	accent	same translations
+valástallangilvvohallan	valáštallangilvvohallan	N	accent	same translations
+valástallankarrieara	valáštallankarrieara	N	accent	same translations
+valástallanšillju	valáštallanšillju	N	accent	same translations
+valáštallanhálla	valástallanhálla	N	accent	same translations
+veahádatberostus	veahádatberoštus	N	accent	same translations
+vearrolista	vearrolistá	N	accent	same translations
+vuollerádjadássi	vuollerádjádássi	N	accent	same translations
+vuollerádjaeaktu	vuollerádjáeaktu	N	accent	same translations
+vuolláičállinlista	vuolláičállinlistá	N	accent	same translations
+vuordinlista	vuordinlistá	N	accent	same translations
+vuoruhanlista	vuoruhanlistá	N	accent	same translations
+vuosttasgearddebálvalus	vuosttašgearddebálvalus	N	accent	same translations
+vuosttasveahkkegursa	vuosttašveahkkegursa	N	accent	same translations
+vuosttasveahkkegurse	vuosttašveahkkegurse	N	accent	same translations
+vuosttasveahkkekursa	vuosttašveahkkekursa	N	accent	same translations
+vuosttaškonsuleanta	vuosttaskonsuleanta	N	accent	same translations
+váidinberostus	váidinberoštus	N	accent	same translations
+válgalista	válgalistá	N	accent	same translations
+áddestallan	áđđestallan	N	accent	same translations
+áddestallat	áđđestallat	V	accent	same translations
+álgoálbmotberostupmi	álgoálbmotberoštupmi	N	accent	same translations
+álgoálbmotberostus	álgoálbmotberoštus	N	accent	same translations
+árvosátnelista	árvosátnelistá	N	accent	same translations
+áššelista	áššelistá	N	accent	same translations
+áššenummar	áššenummár	N	accent	same translations
+čoagginlista	čoagginlistá	N	accent	same translations
+čujuhuslista	čujuhuslistá	N	accent	same translations
+čuohtenar	čuohtenár	Adv	accent	same translations
+areálaberoštupmi	areálaberostupmi	N	accent	same translations, Sammallahti spelling
+bargodearvvašvuohta	bargodearvvasvuohta	N	accent	same translations, Sammallahti spelling
+buolláhanbierggas	buollahanbierggas	N	accent	same translations, Sammallahti spelling
+bággočuorvvasgávpi	baggočuorvvasgávpi	N	accent	same translations, Sammallahti spelling
+dearvvašvuođadállu	dearvvasvuođadállu	N	accent	same translations, Sammallahti spelling
+dearvvašvuođalaš	dearvvasvuođalaš	A	accent	same translations, Sammallahti spelling
+eahketbeallai	eahketbeallái	Adv	accent	same translations, Sammallahti spelling
+eahpedearvvašlaš	eahpedearvvaslaš	A	accent	same translations, Sammallahti spelling
+easka	easká	Adv	accent	same translations, Sammallahti spelling
+falástallangieddi	faláštallangieddi	N	accent	same translations, Sammallahti spelling
+falástallangilvvohallamat	faláštallangilvvohallamat	N	accent	same translations, Sammallahti spelling
+falástallanšillju	faláštallanšillju	N	accent	same translations, Sammallahti spelling
+hásegaska	hášegaska	N	accent	same translations, Sammallahti spelling
+jura	jurá	Adv	accent	same translations, Sammallahti spelling
+kardemummá	kardemumma	N	accent	same translations, Sammallahti spelling
+linjabiila	linjábiila	N	accent	same translations, Sammallahti spelling
+láiralihtti	láirálihtti	N	accent	same translations, Sammallahti spelling
+maŋimustá	maŋimuštá	Adv	accent	same translations, Sammallahti spelling
+mielladearvvašvuođadoaimmahat	mielladearvvasvuođadoaimmahat	N	accent	same translations, Sammallahti spelling
+mánnarievdni	mánnárievdni	N	accent	same translations, Sammallahti spelling
+olggobeallai	olggobeallái	Po	accent	same translations, Sammallahti spelling
+riegádannummar	riegádannummár	N	accent	same translations, Sammallahti spelling
+sealggaduohkai	sealggaduohkái	Adv	accent	same translations, Sammallahti spelling
+sealggoduohkai	sealggoduohkái	Adv	accent	same translations, Sammallahti spelling
+stuđeantagoddi	studeantagoddi	N	accent	same translations, Sammallahti spelling
+telefonnummar	telefonnummár	N	accent	same translations, Sammallahti spelling
+vuosttašeahket	vuosttaseahket	N	accent	same translations, Sammallahti spelling
+vuosttašluohkkálaš	vuosttasluohkkálaš	A	accent	same translations, Sammallahti spelling
+vuosttašriegádan	vuosttasriegádan	A	accent	same translations, Sammallahti spelling
+vuosttašriegádeaddji	vuosttasriegádeaddji	N	accent	same translations, Sammallahti spelling
+vuosttašveahkki	vuosttasveahkki	N	accent	same translations, Sammallahti spelling
+álbmotdearvvasvuohta	álbmotdearvvašvuohta	N	accent	same translations, Sammallahti spelling
+álbmotrievttálaš	álbmotrievttalaš	A	accent	same translations, Sammallahti spelling
+advokáhta	advokáhtta	N	double	Sammallahti
+affrikáhta	affrikáhtta	N	double	Sammallahti
+amma	ama	Pcle	double	Sammallahti
+apparáhta	apparáhtta	N	double	Sammallahti
+automáhta	automáhtta	N	double	Sammallahti
+bahkašuvvat	bahkkašuvvat	V	double	Sammallahti
+bassinpláhta	bassinpláhtta	N	double	Sammallahti
+bearbbil	bearbil	N	double	Sammallahti
+biibbal	biibal	N	double	Sammallahti
+birasmirkko	birasmirko	N	double	Sammallahti
+bissovaš	bisovaš	A	double	Sammallahti
+buoremielas	buorremielas	Adv	double	Sammallahti
+bálddalas	báldalas	A	double	Sammallahti
+dasttán	dastán	Adv	double	Sammallahti
+dáiddár	dáidár	N	double	Sammallahti
+eahpesihkar	eahpesihkkar	A	double	Sammallahti
+eahpesihkarvuohta	eahpesihkkarvuohta	N	double	Sammallahti
+ealjáruššan	ealljáruššan	N	double	Sammallahti
+ealjáruššat	ealljáruššat	V	double	Sammallahti
+eambbo	eambo	Adv	double	Sammallahti
+earret	earet	Pr	double	Sammallahti
+easka	easkka	Adv	double	Sammallahti
+eiseváldi	eisseváldi	N	double	Sammallahti
+fargga	farga	Adv	double	Sammallahti
+fearán	fearrán	N	double	Sammallahti
+gaskavuola	gaskavuolla	N	double	Sammallahti
+geađgenjuorju	geađgenjuorjju	N	double	Sammallahti
+gefodat	geffodat	N	double	Sammallahti
+geres	gerres	N	double	Sammallahti
+gisor	gissor	N	double	Sammallahti
+granáhta	granáhtta	N	double	Sammallahti
+guotkku	guotku	N	double	Sammallahti
+gussagoalsi	gusagoalsi	N	double	Sammallahti
+gáddenjuorju	gáddenjuorjju	N	double	Sammallahti
+gáhta	gáhtta	N	double	Sammallahti
+gáivo	gáivvo	N	double	Sammallahti
+gárggu	gárgu	N	double	Sammallahti
+heila	heilla	A	double	Sammallahti
+herskkostallat	herskostallat	V	double	Sammallahti
+hiddjidit	hidjidit	V	double	Sammallahti
+honnet	honet	N	double	Sammallahti
+hánddal	hándal	N	double	Sammallahti
+ihttin	ihtin	Adv	double	Sammallahti
+ihttáš	ihtáš	A	double	Sammallahti
+iđedis	iđđedis	Adv	double	Sammallahti
+járehus	járrehus	N	double	Sammallahti
+kaleandar	kaleanddar	N	double	Sammallahti
+kandidáhta	kandidáhtta	N	double	Sammallahti
+kapihttal	kapihtal	N	double	Sammallahti
+kontor	konttor	N	double	Sammallahti
+kuvla	kuvlla	N	double	Sammallahti
+kánttorveahkki	kántorveahkki	N	double	Sammallahti
+lisensiáhta	lisensiáhtta	N	double	Sammallahti
+lohkkir	lohkir	N	double	Sammallahti
+lovpet	lovppet	V	double	Sammallahti
+lovpár	lovppár	N	double	Sammallahti
+lovset	lovsset	V	double	Sammallahti
+mearaguolli	mearraguolli	N	double	Sammallahti
+meađehas	meađđehas	N	double	Sammallahti
+mirko	mirkko	N	double	Sammallahti
+morddár	mordár	N	double	Sammallahti
+muvrár	muvrrár	N	double	Sammallahti
+našuvnnalaš	naššuvnnalaš	A	double	Sammallahti
+neavva	neava	N	double	Sammallahti
+njeaiga	njeaigga	Po	double	Sammallahti
+njuorju	njuorjju	N	double	Sammallahti
+njuovunaga	njuovvunaga	Adv	double	Sammallahti
+njuovvu	njuovu	N	double	Sammallahti
+nuorvu	nuorvvu	N	double	Sammallahti
+ollu	olu	A	double	Sammallahti
+ollu	olu	Adv	double	Sammallahti
+olluvuohta	oluvuohta	N	double	Sammallahti
+orkeasttar	orkeastar	N	double	Sammallahti
+roahtá	roahttá	Adv	double	Sammallahti
+rohttašuvvat	rohtašuvvat	V	double	Sammallahti
+ruovttuvuola	ruovttuvuolla	N	double	Sammallahti
+ruoššanjuorju	ruoššanjuorjju	N	double	Sammallahti
+ráfi	ráffi	N	double	Sammallahti
+ráhpporoggi	ráhporoggi	N	double	Sammallahti
+savodeahkki	savvodeahkki	N	double	Sammallahti
+seilet	seillet	V	double	Sammallahti
+senet	sennet	N	double	Sammallahti
+sihkar	sihkkar	A	double	Sammallahti
+sihkarvuohta	sihkkarvuohta	N	double	Sammallahti
+siibe	siibbe	N	double	Sammallahti
+sivra	sivrra	N	double	Sammallahti
+skileduorastat	skilleduorastat	N	double	Sammallahti
+skole	skolle	Interj	double	Sammallahti
+skruva	skruvva	N	double	Sammallahti
+sovken	sovkken	N	double	Sammallahti
+spiinnevaris	spiinnevarris	N	double	Sammallahti
+spináhta	spináhtta	N	double	Sammallahti
+stetoskohpa	stetoskohppa	N	double	Sammallahti
+stipendiáhta	stipendiáhtta	N	double	Sammallahti
+stivret	stivrret	V	double	Sammallahti
+suoidnenuorvu	suoidnenuorvvu	N	double	Sammallahti
+suoivanastit	suoivvanastit	V	double	Sammallahti
+suoivva	suoiva	N	double	Sammallahti
+suvdá	suvddá	N	double	Sammallahti
+suvdár	suvddár	N	double	Sammallahti
+suvvidja	suvidja	N	double	Sammallahti
+tomáhta	tomáhtta	N	double	Sammallahti
+uhcán	uhccán	Adv	double	Sammallahti
+uhcánaš	uhccánaš	Adv	double	Sammallahti
+uhcánii	uhccánii	Adv	double	Sammallahti
+valuhtta	valuhta	N	double	Sammallahti
+vuola	vuolla	N	double	Sammallahti
+vuoncávaris	vuoncávarris	N	double	Sammallahti
+vuostemirko	vuostemirkko	N	double	Sammallahti
+váldogáhta	váldogáhtta	N	double	Sammallahti
+várdobáiki	várddobáiki	N	double	Sammallahti
+áhpenjuorjju	áhpenjuorju	N	double	Sammallahti
+áhti	áhtti	N	double	Sammallahti
+álgage	álggage	Adv	double	Sammallahti
+ámen	ámmen	Interj	double	Sammallahti
+čitnahydráhta	čitnahydráhtta	N	double	Sammallahti
+čáskadanapparáhta	čáskadanapparáhtta	N	double	Sammallahti
+šlávva	šláva	N	double	Sammallahti
+šombárastit	šombbárastit	V	double	Sammallahti
+šálla	šála	N	double	Sammallahti
+jáddadanapparáhta	jáddadanapparáhtta	N	double	Termwiki
+rievdadanmunni	rievddadanmunni	N	double	Termwiki
+sirrenapparáhta	sirrenapparáhtta	N	double	Termwiki
+skohtal	skohttal	N	double	Termwiki
+advokáhtafitnodat	advokáhttafitnodat	N	double	double consonant
+aggregáhta	aggregáhtta	N	double	double consonant
+automáhtasisaboahtu	automáhttasisaboahtu	N	double	double consonant
+bagadallanapparáhta	bagadallanapparáhtta	N	double	double consonant
+baicca	baica	Adv	double	double consonant
+bargomárkanetáhta	bargomárkanetáhtta	N	double	double consonant
+bargonotáhta	bargonotáhtta	N	double	double consonant
+bearašdirektoráhta	bearašdirektoráhtta	N	double	double consonant
+bearašetáhta	bearašetáhtta	N	double	double consonant
+bearráigeahččaneiseváldi	bearráigeahččaneisseváldi	N	double	double consonant
+bearráigeahččoeiseváldi	bearráigeahččoeisseváldi	N	double	double consonant
+bellodatapparáhta	bellodatapparáhtta	N	double	double consonant
+biebmosihkarvuohta	biebmosihkkarvuohta	N	double	double consonant
+biibbalhistorjá	biibalhistorjá	N	double	double consonant
+biiremandáhta	biiremandáhtta	N	double	double consonant
+biirremeašttir	biiremeašttir	N	double	double consonant
+bileahttaautomáhta	bileahttaautomáhtta	N	double	double consonant
+bilidit	billidit	V	double	double consonant
+billádallat	biládallat	V	double	double consonant
+biraseiseváldi	biraseisseváldi	N	double	double consonant
+birasgáhtteneiseváldi	birasgáhtteneisseváldi	N	double	double consonant
+birassihkarvuohta	birassihkkarvuohta	N	double	double consonant
+boazodoalloeiseváldi	boazodoalloeisseváldi	N	double	double consonant
+boazodoalloservodat	boazodoalloservvodat	N	double	double consonant
+bussebissánanbáiki	bussebisánanbáiki	N	double	double consonant
+bussegáhta	bussegáhtta	N	double	double consonant
+bušeteret	bušetteret	V	double	double consonant
+byråkráhta	byråkráhtta	N	double	double consonant
+báljo	bálljo	Adv	double	double consonant
+bálvalusapparáhta	bálvalusapparáhtta	N	double	double consonant
+cirggasgáivo	cirggasgáivvo	N	double	double consonant
+dallánaga	dalánaga	Adv	double	double consonant
+dasto	dastto	Adv	double	double consonant
+davviriikkalaš	davviriikalaš	A	double	double consonant
+dearvvasvuođadirektoráhta	dearvvasvuođadirektoráhtta	N	double	double consonant
+dearvvašvuođadirektoráhta	dearvvašvuođadirektoráhtta	N	double	double consonant
+deikke	deike	Adv	double	double consonant
+delegáhta	delegáhtta	N	double	double consonant
+demokráhtta	demokráhta	N	double	double consonant
+diehtevassii	diehttevassii	Adv	double	double consonant
+diehtojuohkinservodat	diehtojuohkinservvodat	N	double	double consonant
+dievadasmandáhta	dievadasmandáhtta	N	double	double consonant
+dieđalašvuođaservodat	dieđalašvuođaservvodat	N	double	double consonant
+diktáhta	diktáhtta	N	double	double consonant
+dikšunapparáhta	dikšunapparáhtta	N	double	double consonant
+diplomáhta	diplomáhtta	N	double	double consonant
+direktoráhtanamahus	direktoráhttanamahus	N	double	double consonant
+direktoráhtta	direktoráhta	N	double	double consonant
+divatdirektoráhta	divatdirektoráhtta	N	double	double consonant
+divatetáhta	divatetáhtta	N	double	double consonant
+divššohassihkarvuohta	divššohassihkkarvuohta	N	double	double consonant
+doaibmannákca	doaibmanákca	N	double	double consonant
+doaresgáhta	doaresgáhtta	N	double	double consonant
+doarjjaapparáhta	doarjjaapparáhtta	N	double	double consonant
+doarjjaeiseváldi	doarjjaeisseváldi	N	double	double consonant
+doavttergrádakandidáhta	doavttergrádakandidáhtta	N	double	double consonant
+doavttergrádastipendiáhta	doavttergrádastipendiáhtta	N	double	double consonant
+doavttirgrádakandidáhta	doavttirgrádakandidáhtta	N	double	double consonant
+doavttirgrádastipendiáhta	doavttirgrádastipendiáhtta	N	double	double consonant
+doavttirgráđđakandidáhta	doavttirgráđđakandidáhtta	N	double	double consonant
+doavttirgráđđastipendiáhta	doavttirgráđđastipendiáhtta	N	double	double consonant
+dolabáitta	dollabáitta	N	double	double consonant
+dolanjuovčča	dollanjuovčča	N	double	double consonant
+duhkorasapparáhta	duhkorasapparáhtta	N	double	double consonant
+duogášnotáhta	duogášnotáhtta	N	double	double consonant
+duohkut deike	duohkut deikke	Adv	double	double consonant
+duopmoreferáhta	duopmoreferáhtta	N	double	double consonant
+dállánaga	dálánaga	Adv	double	double consonant
+dárbahassii	dárbbahassii	Adv	double	double consonant
+dássemandáhta	dássemandáhtta	N	double	double consonant
+dássenmandáhta	dássenmandáhtta	N	double	double consonant
+dássenmandáhtarádji	dássenmandáhttarádji	N	double	double consonant
+dássenmandáhtarádjá	dássenmandáhttarádjá	N	double	double consonant
+eahpenjuolgga	eahpenjuolga	Adv	double	double consonant
+ealljár	ealjár	A	double	double consonant
+ealljárvuohta	ealjárvuohta	N	double	double consonant
+ealáhusetáhta	ealáhusetáhtta	N	double	double consonant
+eamiálbmotservodat	eamiálbmotservvodat	N	double	double consonant
+eanadoalloservodat	eanadoalloservvodat	N	double	double consonant
+eanalinjá	eanalinnjá	N	double	double consonant
+eanandoalloservodat	eanandoalloservvodat	N	double	double consonant
+eananlinjá	eananlinnjá	N	double	double consonant
+eanetlohkoservodat	eanetlohkoservvodat	N	double	double consonant
+earret eará	earet eará	Adv	double	double consonant
+eatnandoalloservodat	eatnandoalloservvodat	N	double	double consonant
+eatnanlinjá	eatnanlinnjá	N	double	double consonant
+eksámenkandidáhta	eksámenkandidáhtta	N	double	double consonant
+elliptalaš	ellipttalaš	A	double	double consonant
+energiijadirektoráhta	energiijadirektoráhtta	N	double	double consonant
+eske	eskke	Adv	double	double consonant
+etáhta	etáhtta	N	double	double consonant
+etáhtahoavda	etáhttahoavda	N	double	double consonant
+etáhtajođiheaddjidássi	etáhttajođiheaddjidássi	N	double	double consonant
+etáhtajođiheapmi	etáhttajođiheapmi	N	double	double consonant
+etáhtastivren	etáhttastivren	N	double	double consonant
+etáhtastivrenovddasfástádus	etáhttastivrenovddasfástádus	N	double	double consonant
+etáhtastivrenovddasvástádus	etáhttastivrenovddasvástádus	N	double	double consonant
+etáhtastivrensekšuvdna	etáhttastivrensekšuvdna	N	double	double consonant
+etáhtastivrračoahkkin	etáhttastivrračoahkkin	N	double	double consonant
+festiválaplakáhta	festiválaplakáhtta	N	double	double consonant
+formáhta	formáhtta	N	double	double consonant
+fylkkadássi	fylkadássi	N	double	double consonant
+fylkkakulttoretáhta	fylkkakulttoretáhtta	N	double	double consonant
+fylkkakulturetáhta	fylkkakulturetáhtta	N	double	double consonant
+fágaskuvlakandidáhta	fágaskuvlakandidáhtta	N	double	double consonant
+fápmolinjá	fápmolinnjá	N	double	double consonant
+fápmuibidjankapihtal	fápmuibidjankapihttal	N	double	double consonant
+gaitin	gaittin	Adv	double	double consonant
+gaskaoapmeapparáhta	gaskaoapmeapparáhtta	N	double	double consonant
+gaskkamuddu	gaskamuddu	N	double	double consonant
+geaffi	geafi	A	double	double consonant
+geafivuohta	geaffivuohta	N	double	double consonant
+geaidnodirektoráhta	geaidnodirektoráhtta	N	double	double consonant
+geavahansihkarvuohta	geavahansihkkarvuohta	N	double	double consonant
+gemináhtta	gemináhta	N	double	double consonant
+gielddaservodat	gielddaservvodat	N	double	double consonant
+giellaservodat	giellaservvodat	N	double	double consonant
+girkoservodat	girkoservvodat	N	double	double consonant
+golahanservodat	golahanservvodat	N	double	double consonant
+govvenapparáhta	govvenapparáhtta	N	double	double consonant
+gozihaneiseváldi	gozihaneisseváldi	N	double	double consonant
+gulaskuddannotáhta	gulaskuddannotáhtta	N	double	double consonant
+gullanapparáhta	gullanapparáhtta	N	double	double consonant
+gulloapparáhta	gulloapparáhtta	N	double	double consonant
+guoleoaivi	guolleoaivi	N	double	double consonant
+guolástandirektoráhta	guolástandirektoráhtta	N	double	double consonant
+guolástuseiseváldi	guolástuseisseváldi	N	double	double consonant
+guolástusservodat	guolástusservvodat	N	double	double consonant
+guorahallannotáhta	guorahallannotáhtta	N	double	double consonant
+guoroláttu	guorroláttu	N	double	double consonant
+guovddášeiseváldi	guovddášeisseváldi	N	double	double consonant
+guovla	guovlla	N	double	double consonant
+guovlluluodda	guovluluodda	N	double	double consonant
+guovllumandáhta	guovllumandáhtta	N	double	double consonant
+gáddeguorra	gáddeguora	N	double	double consonant
+gáfeboddu	gáffeboddu	N	double	double consonant
+gáhtaearru	gáhttaearru	N	double	double consonant
+gáhtagalba	gáhttagalba	N	double	double consonant
+gáhtašillju	gáhttašillju	N	double	double consonant
+gákkesstuolut	gákkestuolut	N	double	double consonant
+gántor	gánttor	N	double	double consonant
+gárjilaš	gárjillaš	A	double	double consonant
+gárrenmirkkoeastadandoaibma	gárrenmirkoeastadandoaibma	N	double	double consonant
+gávpegáhta	gávpegáhtta	N	double	double consonant
+habitáhta	habitáhtta	N	double	double consonant
+heasttalaš	heastalaš	A	double	double consonant
+hukseneiseváldi	hukseneisseváldi	N	double	double consonant
+hálddahaneiseváldi	hálddahaneisseváldi	N	double	double consonant
+hálddahusapparáhta	hálddahusapparáhtta	N	double	double consonant
+hálddahusetáhta	hálddahusetáhtta	N	double	double consonant
+hálddašanapparáhta	hálddašanapparáhtta	N	double	double consonant
+hálddašaneiseváldi	hálddašaneisseváldi	N	double	double consonant
+hálddašannotáhta	hálddašannotáhtta	N	double	double consonant
+hárjehallikandidáhta	hárjehallikandidáhtta	N	double	double consonant
+háššet	hášet	V	double	double consonant
+ihttážii	ihtážii	Adv	double	double consonant
+industriijagáhta	industriijagáhtta	N	double	double consonant
+internašuvnnalaš	internaššuvnnalaš	A	double	double consonant
+internáhtahoavda	internáhttahoavda	N	double	double consonant
+internáhtajođiheaddji	internáhttajođiheaddji	N	double	double consonant
+internáhtaluohkká	internáhttaluohkká	N	double	double consonant
+internáhtamánná	internáhttamánná	N	double	double consonant
+internáhtaoahpaheaddji	internáhttaoahpaheaddji	N	double	double consonant
+internáhtaráhppa	internáhttaráhppa	N	double	double consonant
+internáhtaráhppá	internáhttaráhppá	N	double	double consonant
+internáhtatráhppa	internáhttatráhppa	N	double	double consonant
+internáhtaáigi	internáhttaáigi	N	double	double consonant
+internáhttabiras	internáhtabiras	N	double	double consonant
+internáhttabálvalus	internáhtabálvalus	N	double	double consonant
+internáhttadilálašvuohta	internáhtadilálašvuohta	N	double	double consonant
+internáhttadoaibma	internáhtadoaibma	N	double	double consonant
+internáhttaeallin	internáhtaeallin	N	double	double consonant
+internáhttafálaldat	internáhtafálaldat	N	double	double consonant
+internáhttalokta	internáhtalokta	N	double	double consonant
+internáhttasadji	internáhtasadji	N	double	double consonant
+internáhttastohpu	internáhtastohpu	N	double	double consonant
+internáhttatráhppá	internáhtatráhppá	N	double	double consonant
+iskár	iskkár	N	double	double consonant
+iđđesbeaivi	iđđesbeaivvi	N	double	double consonant
+iđđesgáfe	iđđesgáffe	N	double	double consonant
+jevdenmandáhta	jevdenmandáhtta	N	double	double consonant
+jienastuslohkokampánja	jienastuslohkokampánnja	N	double	double consonant
+jiesas	jiessas	A	double	double consonant
+jietnabáddereferáhta	jietnabáddereferáhtta	N	double	double consonant
+johtolatsihkarvuohta	johtolatsihkkarvuohta	N	double	double consonant
+johtolatsihkarvuođabálkkašupmi	johtolatsihkkarvuođabálkkašupmi	N	double	double consonant
+johtolatsihkarvuođaplána	johtolatsihkkarvuođaplána	N	double	double consonant
+johtolatsihkarvuođaruhta	johtolatsihkkarvuođaruhta	N	double	double consonant
+juolludusnotáhta	juolludusnotáhtta	N	double	double consonant
+juvddálaš	juvdálaš	A	double	double consonant
+jáffu	jáfu	N	double	double consonant
+kaleandarjahki	kaleanddarjahki	N	double	double consonant
+kampánja	kampánnja	N	double	double consonant
+kandidáhtabuvttadeapmi	kandidáhttabuvttadeapmi	N	double	double consonant
+kandidáhtaguovlu	kandidáhttaguovlu	N	double	double consonant
+kirkoservodat	kirkoservvodat	N	double	double consonant
+konsešuneiseváldi	konsešuneisseváldi	N	double	double consonant
+konsešuvdnaeiseváldi	konsešuvdnaeisseváldi	N	double	double consonant
+konsulterennotáhta	konsulterennotáhtta	N	double	double consonant
+kulttoretáhta	kulttoretáhtta	N	double	double consonant
+kulttorkaleandar	kulttorkaleanddar	N	double	double consonant
+kulttornašuvdna	kulttornaššuvdna	N	double	double consonant
+kulttorvistekapihtal	kulttorvistekapihttal	N	double	double consonant
+kulturetáhta	kulturetáhtta	N	double	double consonant
+kulturkaleanddar	kulturkaleandar	N	double	double consonant
+kulturnašuvdna	kulturnaššuvdna	N	double	double consonant
+kulturvistekapihtal	kulturvistekapihttal	N	double	double consonant
+kvadráhta	kvadráhtta	N	double	double consonant
+káffe	káfe	N	double	double consonant
+kántorbargu	kánttorbargu	N	double	double consonant
+kássaapparáhta	kássaapparáhtta	N	double	double consonant
+lassimandáhta	lassimandáhtta	N	double	double consonant
+leansmánneetáhta	leansmánneetáhtta	N	double	double consonant
+lievdi	lievddi	N	double	double consonant
+linjabiila	linnjabiila	N	double	double consonant
+linjaduopmár	linnjaduopmár	N	double	double consonant
+linjahuksen	linnjahuksen	N	double	double consonant
+linjajohtolat	linnjajohtolat	N	double	double consonant
+linjáduopmár	linnjáduopmár	N	double	double consonant
+linjáhuksen	linnjáhuksen	N	double	double consonant
+linjájohtolat	linnjájohtolat	N	double	double consonant
+linnjábiila	linjábiila	N	double	double consonant
+luoddadirektoráhta	luoddadirektoráhtta	N	double	double consonant
+luoddaeiseváldi	luoddaeisseváldi	N	double	double consonant
+luondduhálddašankandidáhta	luondduhálddašankandidáhtta	N	double	double consonant
+luondduluosadutkan	luondduluossadutkan	N	double	double consonant
+luonddureserváhta	luonddureserváhtta	N	double	double consonant
+lávdedáiddár	lávdedáidár	N	double	double consonant
+mandáhta	mandáhtta	N	double	double consonant
+mandáhtaguovlu	mandáhttaguovlu	N	double	double consonant
+mandáhtahábmenbargu	mandáhttahábmenbargu	N	double	double consonant
+mandáhtaáigodat	mandáhttaáigodat	N	double	double consonant
+mandáhttajuogadeapmi	mandáhtajuogadeapmi	N	double	double consonant
+mandáhttajuohkin	mandáhtajuohkin	N	double	double consonant
+mandáhttajuohku	mandáhtajuohku	N	double	double consonant
+mandáhttasadji	mandáhtasadji	N	double	double consonant
+maoriservodat	maoriservvodat	N	double	double consonant
+mearradoallu	mearadoallu	N	double	double consonant
+mearraservodat	mearraservvodat	N	double	double consonant
+mearračáhci	mearačáhci	N	double	double consonant
+mielavuolli	miellavuolli	N	double	double consonant
+minoriteahtadilli	minoriteahttadilli	N	double	double consonant
+minoriteahtagiellaguovlu	minoriteahttagiellaguovlu	N	double	double consonant
+minoriteahtakultuvra	minoriteahttakultuvra	N	double	double consonant
+minoriteahtavuoigatvuohta	minoriteahttavuoigatvuohta	N	double	double consonant
+mirkkobuolaš	mirkobuolaš	N	double	double consonant
+máilmmiservodat	máilmmiservvodat	N	double	double consonant
+mánnálaš	mánálaš	A	double	double consonant
+mánáidgárdeeiseváldi	mánáidgárdeeisseváldi	N	double	double consonant
+mánáidsuodjaluseiseváldi	mánáidsuodjaluseisseváldi	N	double	double consonant
+nammadanmandáhta	nammadanmandáhtta	N	double	double consonant
+našuvnnalašstáda	naššuvnnalašstáda	N	double	double consonant
+našuvnnalašstáhta	naššuvnnalašstáhta	N	double	double consonant
+nettobušeteret	nettobušetteret	V	double	double consonant
+njuolga	njuolgga	Adv	double	double consonant
+njuolggadoarjja	njuolgadoarjja	N	double	double consonant
+njuolggohávggarássi	njuolggohávgarássi	N	double	double consonant
+noaidelieđđi	noaiddelieđđi	N	double	double consonant
+nordadit	norddadit	V	double	double consonant
+notáhta	notáhtta	N	double	double consonant
+nuorttabealli	nuortabealli	N	double	double consonant
+nuorttasdavás	nuortasdavás	Adv	double	double consonant
+nuoskkidandirektoráhta	nuoskkidandirektoráhtta	N	double	double consonant
+nárkomirkko	nárkomirko	N	double	double consonant
+oadjoetáhta	oadjoetáhtta	N	double	double consonant
+oahpaheaddjekandidáhta	oahpaheaddjekandidáhtta	N	double	double consonant
+oahpahusdirektoráhta	oahpahusdirektoráhtta	N	double	double consonant
+oahpahuseiseváldi	oahpahuseisseváldi	N	double	double consonant
+oahpahusetáhta	oahpahusetáhtta	N	double	double consonant
+oahpahusplakáhta	oahpahusplakáhtta	N	double	double consonant
+oahpahusservodat	oahpahusservvodat	N	double	double consonant
+oahppanplakáhta	oahppanplakáhtta	N	double	double consonant
+oahppodirektoráhta	oahppodirektoráhtta	N	double	double consonant
+oahppoeiseváldi	oahppoeisseváldi	N	double	double consonant
+oaivadeapmi	oaivvadeapmi	N	double	double consonant
+oaivadit	oaivvadit	V	double	double consonant
+oaivámušservodat	oaivámušservvodat	N	double	double consonant
+oassekapihtal	oassekapihttal	N	double	double consonant
+objeaktasihkarvuohta	objeaktasihkkarvuohta	N	double	double consonant
+oiddot	oidot	N	double	double consonant
+oktasašetáhta	oktasašetáhtta	N	double	double consonant
+olgoriikabuktu	olgoriikkabuktu	N	double	double consonant
+olgoriikabálvalus	olgoriikkabálvalus	N	double	double consonant
+olgoriikadepartemeanta	olgoriikkadepartemeanta	N	double	double consonant
+olgoriikagávppašeapmi	olgoriikkagávppašeapmi	N	double	double consonant
+olgoriikalaččaiddirektoráhta	olgoriikalaččaiddirektoráhtta	N	double	double consonant
+olgoriikalaš	olgoriikkalaš	A	double	double consonant
+olgoriikalašdirektoráhta	olgoriikalašdirektoráhtta	N	double	double consonant
+olgoriikaministerčoahkkin	olgoriikkaministerčoahkkin	N	double	double consonant
+olgoriikaministtarčoahkkin	olgoriikkaministtarčoahkkin	N	double	double consonant
+olgoriikastašuvdna	olgoriikkastašuvdna	N	double	double consonant
+olgoriikkapolitihkka	olgoriikapolitihkka	N	double	double consonant
+oljodirektoráhta	oljodirektoráhtta	N	double	double consonant
+olmmošsihkarvuohta	olmmošsihkkarvuohta	N	double	double consonant
+orustanautomáhta	orustanautomáhtta	N	double	double consonant
+ovdabealli	ovddabealli	N	double	double consonant
+ovddidanetáhta	ovddidanetáhtta	N	double	double consonant
+penála	pennála	N	double	double consonant
+pilohta	pilohtta	N	double	double consonant
+pilohtaprojeakta	pilohttaprojeakta	N	double	double consonant
+pilohtaprošeakta	pilohttaprošeakta	N	double	double consonant
+plakáhta	plakáhtta	N	double	double consonant
+pláhtaskárrit	pláhttaskárrit	N	double	double consonant
+pláhtaviŋkil	pláhttaviŋkil	N	double	double consonant
+plánaeiseváldi	plánaeisseváldi	N	double	double consonant
+pláneneiseváldi	pláneneisseváldi	N	double	double consonant
+politiijaadvokáhta	politiijaadvokáhtta	N	double	double consonant
+politiijadirektoráhta	politiijadirektoráhtta	N	double	double consonant
+politiijaetáhta	politiijaetáhtta	N	double	double consonant
+preparáhtta	preparáhta	N	double	double consonant
+presideantaválga	presideanttaválga	N	double	double consonant
+priváhta	priváhtta	A	double	double consonant
+priváhtabiila	priváhttabiila	N	double	double consonant
+priváhtaeallin	priváhttaeallin	N	double	double consonant
+priváhtaolmmoš	priváhttaolmmoš	N	double	double consonant
+priváhtaskuvla	priváhttaskuvla	N	double	double consonant
+priváhtaskuvlaláhka	priváhttaskuvlaláhka	N	double	double consonant
+professoráhta	professoráhtta	N	double	double consonant
+proletariáhta	proletariáhtta	N	double	double consonant
+pulvvarapparáhta	pulvvarapparáhtta	N	double	double consonant
+redaktevraplakáhta	redaktevraplakáhtta	N	double	double consonant
+referáhta	referáhtta	N	double	double consonant
+referáhtaášši	referáhttaášši	N	double	double consonant
+rekruteren	rekrutteren	N	double	double consonant
+rekruterendilli	rekrutterendilli	N	double	double consonant
+rekruterendilálašvuohta	rekrutterendilálašvuohta	N	double	double consonant
+rekruterendoaibma	rekrutterendoaibma	N	double	double consonant
+rekruterendoaibmabidju	rekrutterendoaibmabidju	N	double	double consonant
+rekruterenearri	rekrutterenearri	N	double	double consonant
+rekruterenfoanda	rekrutterenfoanda	N	double	double consonant
+rekruterenhástalus	rekrutterenhástalus	N	double	double consonant
+rekruterenkampánja	rekrutterenkampánja	N	double	double consonant
+rekruterenkonfereansa	rekrutterenkonfereansa	N	double	double consonant
+rekruterenkonferánsa	rekrutterenkonferánsa	N	double	double consonant
+rekruterenkonsuleanta	rekrutterenkonsuleanta	N	double	double consonant
+rekruterenoassi	rekrutterenoassi	N	double	double consonant
+rekruterenortnet	rekrutterenortnet	N	double	double consonant
+rekruterenplána	rekrutterenplána	N	double	double consonant
+rekruterenpolitihkka	rekrutterenpolitihkka	N	double	double consonant
+rekruterenprográmma	rekrutterenprográmma	N	double	double consonant
+rekruterenproseassa	rekrutterenproseassa	N	double	double consonant
+rekruterenruhta	rekrutterenruhta	N	double	double consonant
+rekruterensajádat	rekrutterensajádat	N	double	double consonant
+rekruterenstrategiija	rekrutterenstrategiija	N	double	double consonant
+rekruterenvirgi	rekrutterenvirgi	N	double	double consonant
+rekruterenváttisvuohta	rekrutterenváttisvuohta	N	double	double consonant
+rekruterenáŋgiruššan	rekrutterenáŋgiruššan	N	double	double consonant
+rekruteret	rekrutteret	V	double	double consonant
+reserváhta	reserváhtta	N	double	double consonant
+riddonjuorjohálddašeapmi	riddonjuorjjohálddašeapmi	N	double	double consonant
+riddoservodat	riddoservvodat	N	double	double consonant
+riegádanbeaidearvuohta	riegádanbeaidearvvuohta	N	double	double consonant
+riekteapparáhta	riekteapparáhtta	N	double	double consonant
+riekteeiseváldi	riekteeisseváldi	N	double	double consonant
+riekteservodat	riekteservvodat	N	double	double consonant
+riektesihkarvuohta	riektesihkkarvuohta	N	double	double consonant
+riektesihkarvuođabálkkašupmi	riektesihkkarvuođabálkkašupmi	N	double	double consonant
+riektesihkarvuođadáhkádus	riektesihkkarvuođadáhkádus	N	double	double consonant
+riikačoahkkinmearrádus	riikkačoahkkinmearrádus	N	double	double consonant
+riikkabeakkálmas	riikabeakkálmas	N	double	double consonant
+riikkaservodat	riikkaservvodat	N	double	double consonant
+ruovdebovrra	ruovdebovra	N	double	double consonant
+ruovdemáđiieiseváldi	ruovdemáđiieisseváldi	N	double	double consonant
+rádioapparáhta	rádioapparáhtta	N	double	double consonant
+ráhppagáhta	ráhppagáhtta	N	double	double consonant
+ráiggaspláhta	ráiggaspláhtta	N	double	double consonant
+rávdnjeaggregáhta	rávdnjeaggregáhtta	N	double	double consonant
+ráđđealbmáetáhta	ráđđealbmáetáhtta	N	double	double consonant
+ráđđehusadvokáhta	ráđđehusadvokáhtta	N	double	double consonant
+ráđđehusapparáhta	ráđđehusapparáhtta	N	double	double consonant
+saláhta	saláhtta	N	double	double consonant
+saláhtaneavvu	saláhttaneavvu	N	double	double consonant
+saláhtaseagáš	saláhttaseagáš	N	double	double consonant
+seahtoservodat	seahtoservvodat	N	double	double consonant
+sektoreiseváldi	sektoreisseváldi	N	double	double consonant
+senáhta	senáhtta	N	double	double consonant
+servodat	servvodat	N	double	double consonant
+servodatarena	servvodatarena	N	double	double consonant
+servodatbargamuš	servvodatbargamuš	N	double	double consonant
+servodatbargu	servvodatbargu	N	double	double consonant
+servodatbealli	servvodatbealli	N	double	double consonant
+servodatberostupmi	servvodatberostupmi	N	double	double consonant
+servodatberostus	servvodatberostus	N	double	double consonant
+servodatberošteaddji	servvodatberošteaddji	A	double	double consonant
+servodatberoštupmi	servvodatberoštupmi	N	double	double consonant
+servodatberoštus	servvodatberoštus	N	double	double consonant
+servodatbuorri	servvodatbuorri	N	double	double consonant
+servodatbálvalus	servvodatbálvalus	N	double	double consonant
+servodatdahkamuš	servvodatdahkamuš	N	double	double consonant
+servodatdiehtu	servvodatdiehtu	N	double	double consonant
+servodatdieđa	servvodatdieđa	N	double	double consonant
+servodatdigaštallan	servvodatdigaštallan	N	double	double consonant
+servodatdilli	servvodatdilli	N	double	double consonant
+servodatdilálašvuohta	servvodatdilálašvuohta	N	double	double consonant
+servodatdivaštallan	servvodatdivaštallan	N	double	double consonant
+servodatdoaibma	servvodatdoaibma	N	double	double consonant
+servodatduovdda	servvodatduovdda	N	double	double consonant
+servodatdutkan	servvodatdutkan	N	double	double consonant
+servodatdutki	servvodatdutki	N	double	double consonant
+servodatdárbu	servvodatdárbu	N	double	double consonant
+servodateallin	servvodateallin	N	double	double consonant
+servodatekonomiija	servvodatekonomiija	N	double	double consonant
+servodatfarmasiija	servvodatfarmasiija	N	double	double consonant
+servodatfáddá	servvodatfáddá	N	double	double consonant
+servodatfága	servvodatfága	N	double	double consonant
+servodatfágadearbma	servvodatfágadearbma	N	double	double consonant
+servodatfágalinnjá	servvodatfágalinnjá	N	double	double consonant
+servodatfágatearbma	servvodatfágatearbma	N	double	double consonant
+servodatfálaldat	servvodatfálaldat	N	double	double consonant
+servodatfápmu	servvodatfápmu	N	double	double consonant
+servodatgažaldat	servvodatgažaldat	N	double	double consonant
+servodatgeografiija	servvodatgeografiija	N	double	double consonant
+servodatguoddi	servvodatguoddi	A	double	double consonant
+servodatguovlu	servvodatguovlu	N	double	double consonant
+servodatgáibádus	servvodatgáibádus	N	double	double consonant
+servodathuksejeaddji	servvodathuksejeaddji	N	double	double consonant
+servodathuksen	servvodathuksen	N	double	double consonant
+servodathábmen	servvodathábmen	N	double	double consonant
+servodathárjáneapmi	servvodathárjáneapmi	N	double	double consonant
+servodatinformašuvdna	servvodatinformašuvdna	N	double	double consonant
+servodatinstitušuvdna	servvodatinstitušuvdna	N	double	double consonant
+servodatlahttu	servvodatlahttu	N	double	double consonant
+servodatlágideapmi	servvodatlágideapmi	N	double	double consonant
+servodatmedisiidna	servvodatmedisiidna	N	double	double consonant
+servodatmiellahttu	servvodatmiellahttu	N	double	double consonant
+servodatmáhtolašvuohta	servvodatmáhtolašvuohta	N	double	double consonant
+servodatmáhttu	servvodatmáhttu	N	double	double consonant
+servodatoadjebasvuohta	servvodatoadjebasvuohta	N	double	double consonant
+servodatoahppu	servvodatoahppu	N	double	double consonant
+servodatoaidnu	servvodatoaidnu	N	double	double consonant
+servodatoassálasti	servvodatoassálasti	N	double	double consonant
+servodatoassálastin	servvodatoassálastin	N	double	double consonant
+servodatoktavuohta	servvodatoktavuohta	N	double	double consonant
+servodatossodat	servvodatossodat	N	double	double consonant
+servodatovddasvástádus	servvodatovddasvástádus	N	double	double consonant
+servodatovddideapmi	servvodatovddideapmi	N	double	double consonant
+servodatovdánahttin	servvodatovdánahttin	N	double	double consonant
+servodatovdáneapmi	servvodatovdáneapmi	N	double	double consonant
+servodatperspektiiva	servvodatperspektiiva	N	double	double consonant
+servodatplánejeaddji	servvodatplánejeaddji	N	double	double consonant
+servodatplánen	servvodatplánen	N	double	double consonant
+servodatresursa	servvodatresursa	N	double	double consonant
+servodatrievdan	servvodatrievdan	N	double	double consonant
+servodatrolla	servvodatrolla	N	double	double consonant
+servodatráŋggáštus	servvodatráŋggáštus	N	double	double consonant
+servodatsektor	servvodatsektor	N	double	double consonant
+servodatstivren	servvodatstivren	N	double	double consonant
+servodatstruktuvra	servvodatstruktuvra	N	double	double consonant
+servodatsuorgi	servvodatsuorgi	N	double	double consonant
+servodatsystema	servvodatsystema	N	double	double consonant
+servodatságastallan	servvodatságastallan	N	double	double consonant
+servodatulbmil	servvodatulbmil	N	double	double consonant
+servodatviessu	servvodatviessu	N	double	double consonant
+servodatvisti	servvodatvisti	N	double	double consonant
+servodatvuogádat	servvodatvuogádat	N	double	double consonant
+servodatváldi	servvodatváldi	N	double	double consonant
+servodatvásihus	servvodatvásihus	N	double	double consonant
+servodatváttisvuohta	servvodatváttisvuohta	N	double	double consonant
+servodatásahus	servvodatásahus	N	double	double consonant
+servodatášši	servvodatášši	N	double	double consonant
+servodatšiehtadus	servvodatšiehtadus	N	double	double consonant
+sihkarvuođabargoveahka	sihkkarvuođabargoveahka	N	double	double consonant
+sihkarvuođabealli	sihkkarvuođabealli	N	double	double consonant
+sihkarvuođadássi	sihkkarvuođadássi	N	double	double consonant
+sihkarvuođagursa	sihkkarvuođagursa	N	double	double consonant
+sihkarvuođagurse	sihkkarvuođagurse	N	double	double consonant
+sihkarvuođakursa	sihkkarvuođakursa	N	double	double consonant
+sihkarvuođamunni	sihkkarvuođamunni	N	double	double consonant
+sihkarvuođaossodat	sihkkarvuođaossodat	N	double	double consonant
+sihkarvuođaovddasvástádus	sihkkarvuođaovddasvástádus	N	double	double consonant
+sihkarvuođapolitihkka	sihkkarvuođapolitihkka	N	double	double consonant
+sisaváldinapparáhta	sisaváldinapparáhtta	N	double	double consonant
+sitáhta	sitáhtta	N	double	double consonant
+skuvlaeiseváldi	skuvlaeisseváldi	N	double	double consonant
+skuvlainternáhtta	skuvlainternáhta	N	double	double consonant
+skuvlainternáhttastohpu	skuvlainternáhtastohpu	N	double	double consonant
+skuvlaservodat	skuvlaservvodat	N	double	double consonant
+skáhppe	skáhpe	N	double	double consonant
+smierrosaláhta	smierrosaláhtta	N	double	double consonant
+snoras	snorras	A	double	double consonant
+soalssidit	soalsidit	V	double	double consonant
+sosiálademokráhta	sosiálademokráhtta	N	double	double consonant
+sosiálaetáhta	sosiálaetáhtta	N	double	double consonant
+speallanautomáhta	speallanautomáhtta	N	double	double consonant
+spánskadávda	spánskkadávda	N	double	double consonant
+stipendiáhtaortnet	stipendiáhttaortnet	N	double	double consonant
+stipendiáhtaprográmma	stipendiáhttaprográmma	N	double	double consonant
+stipendiáhtavirgi	stipendiáhttavirgi	N	double	double consonant
+stivralahttu	stivrralahttu	N	double	double consonant
+stoahkanapparáhtta	stoahkanapparáhta	N	double	double consonant
+stuoradiggelávdegoddi	stuorradiggelávdegoddi	N	double	double consonant
+stuoradiggemearrádus	stuorradiggemearrádus	N	double	double consonant
+stuoradiggepresideanta	stuorradiggepresideanta	N	double	double consonant
+stuoradiggeproposišuvdna	stuorradiggeproposišuvdna	N	double	double consonant
+stuorradiggedieđáhus	stuoradiggedieđáhus	N	double	double consonant
+stuorradiggeválga	stuoradiggeválga	N	double	double consonant
+stuorradiggeáirras	stuoradiggeáirras	N	double	double consonant
+stuorradiggi	stuoradiggi	N	double	double consonant
+stuđeantakandidáhta	stuđeantakandidáhtta	N	double	double consonant
+stádaadvokáhtta	stádaadvokáhta	N	double	double consonant
+stádaeiseváldi	stádaeisseváldi	N	double	double consonant
+stádaetáhta	stádaetáhtta	N	double	double consonant
+stádainternáhta	stádainternáhtta	N	double	double consonant
+stádakaleandar	stádakaleanddar	N	double	double consonant
+stádaraporta	stádarapporta	N	double	double consonant
+stádaservodat	stádaservvodat	N	double	double consonant
+stáhtaadvokáhta	stáhtaadvokáhtta	N	double	double consonant
+stáhtaeiseváldi	stáhtaeisseváldi	N	double	double consonant
+stáhtaetáhta	stáhtaetáhtta	N	double	double consonant
+stáhtainternáhta	stáhtainternáhtta	N	double	double consonant
+stáhtakaleandar	stáhtakaleanddar	N	double	double consonant
+stáhtaraporta	stáhtarapporta	N	double	double consonant
+stáhtaservodat	stáhtaservvodat	N	double	double consonant
+sulfáhta	sulfáhtta	N	double	double consonant
+suodjaluseiseváldi	suodjaluseisseváldi	N	double	double consonant
+suorgeeiseváldi	suorgeeisseváldi	N	double	double consonant
+suorgeetáhta	suorgeetáhtta	N	double	double consonant
+sábát	sábbát	N	double	double consonant
+sáhkkohit	sáhkohit	V	double	double consonant
+sámedearvuohta	sámedearvvuohta	N	double	double consonant
+sámedemokráhta	sámedemokráhtta	N	double	double consonant
+sámeservodat	sámeservvodat	N	double	double consonant
+sámesteaika	sámesteaikka	N	double	double consonant
+telefonautomáhta	telefonautomáhtta	N	double	double consonant
+tomáhtamálli	tomáhttamálli	N	double	double consonant
+traktáhta	traktáhtta	N	double	double consonant
+transvestitisma	transvestittisma	N	double	double consonant
+tunealla	tunnealla	N	double	double consonant
+ulbmillaš	ulbmilaš	A	double	double consonant
+valljiservodat	valljiservvodat	N	double	double consonant
+valuhtagurse	valuhttagurse	N	double	double consonant
+valuhtakursa	valuhttakursa	N	double	double consonant
+valuhtariska	valuhttariska	N	double	double consonant
+valuhttagursa	valuhtagursa	N	double	double consonant
+varisboazu	varrisboazu	N	double	double consonant
+varisspiidni	varrisspiidni	N	double	double consonant
+veahkkeapparáhta	veahkkeapparáhtta	N	double	double consonant
+vearrodirektoráhta	vearrodirektoráhtta	N	double	double consonant
+vearroeiseváldi	vearroeisseváldi	N	double	double consonant
+vearroetáhta	vearroetáhtta	N	double	double consonant
+vearuipmárdus	vearruipmárdus	N	double	double consonant
+vielggut	vielgut	N	double	double consonant
+vuolabijahat	vuollabijahat	N	double	double consonant
+vuolahaspláhta	vuolahaspláhtta	N	double	double consonant
+vuollabidjan	vuolabidjan	N	double	double consonant
+vuostáiváldinapparáhta	vuostáiváldinapparáhtta	N	double	double consonant
+vuotnalinjá	vuotnalinnjá	N	double	double consonant
+vuotnaservodat	vuotnaservvodat	N	double	double consonant
+vuovdinautomáhta	vuovdinautomáhtta	N	double	double consonant
+vuođđolinjá	vuođđolinnjá	N	double	double consonant
+vuođđoservodatdoaibma	vuođđoservvodatdoaibma	N	double	double consonant
+vuođđoskuvlainternáhtta	vuođđoskuvlainternáhta	N	double	double consonant
+vuoššanpláhta	vuoššanpláhtta	N	double	double consonant
+váikkuhangaskaoapmeapparáhta	váikkuhangaskaoapmeapparáhtta	N	double	double consonant
+vákšunapparáhta	vákšunapparáhtta	N	double	double consonant
+váldodirektoráhta	váldodirektoráhtta	N	double	double consonant
+váldolinjá	váldolinnjá	N	double	double consonant
+válgaeiseváldi	válgaeisseváldi	N	double	double consonant
+vázzingáhta	vázzingáhtta	N	double	double consonant
+álbmotregistereiseváldi	álbmotregistereisseváldi	N	double	double consonant
+álbmotregisttareiseváldi	álbmotregisttareisseváldi	N	double	double consonant
+álbmotriekteservodat	álbmotriekteservvodat	N	double	double consonant
+álggahannotáhta	álggahannotáhtta	N	double	double consonant
+álgogeahči	álggogeahči	N	double	double consonant
+álgoálbmotservodat	álgoálbmotservvodat	N	double	double consonant
+állohallat	álohallat	V	double	double consonant
+árrat	árat	A	double	double consonant
+árrat	árat	Adv	double	double consonant
+áššáskuhttineiseváldi	áššáskuhttineisseváldi	N	double	double consonant
+čearga	čeargga	N	double	double consonant
+čiehpa	čiehppa	N	double	double consonant
+čoaskudanaggregáhta	čoaskudanaggregáhtta	N	double	double consonant
+čohkut	čohkkut	Adv	double	double consonant
+čuovvolannotáhta	čuovvolannotáhtta	N	double	double consonant
+čálgodirektoráhta	čálgodirektoráhtta	N	double	double consonant
+čálgoetáhta	čálgoetáhtta	N	double	double consonant
+čálgoservodat	čálgoservvodat	N	double	double consonant
+šaddoservodat	šaddoservvodat	N	double	double consonant
+šolgadit	šolggadit	V	double	double consonant
+dađi bahábut	dađibahábut	Adv	hyphen	Sammallahti
+bealát	bealát-	A	hyphen	hyphen
+birrat birra	birrat-birra	Adv	hyphen	hyphen
+boasttogieđahallan	boastto gieđahallan	N	hyphen	hyphen
+buresboahtin	bures boahtin	N	hyphen	hyphen
+báikkálaškantuvra	báikkálaš kantuvra	N	hyphen	hyphen
+báikkálašsearvi	báikkálaš searvi	N	hyphen	hyphen
+danne go	dannego	CS	hyphen	hyphen
+dađe bahábut	dađebahábut	Adv	hyphen	hyphen
+duokkot dákko	duokkot-dákko	Adv	hyphen	hyphen
+dušše fal	duššefal	Adv	hyphen	hyphen
+dálááigi	dálá áigi	N	hyphen	hyphen
+elrávdnji	el-rávdnji	N	hyphen	hyphen
+guovttestávval	guovttestávval-	A	hyphen	hyphen
+ievttá	ievttá-	A	hyphen	hyphen
+láhkai	-láhkai	Po	hyphen	hyphen
+láđas mánnu	láđasmánnu	N	hyphen	hyphen
+maŋos guvlui	maŋosguvlui	Adv	hyphen	hyphen
+njunuš olmmoš	njunušolmmoš	N	hyphen	hyphen
+olggobeale olmmoš	olggobealeolmmoš	N	hyphen	hyphen
+ovddos guvlui	ovddosguvlui	Adv	hyphen	hyphen
+ovddos maŋos	ovddosmaŋos	Adv	hyphen	hyphen
+ovttasráđiid	ovttas ráđiid	Adv	hyphen	hyphen
+ovttastávval	ovttastávval-	A	hyphen	hyphen
+ruksesruoná	rukses-ruoná	A	hyphen	hyphen
+rusen	rusen-	N	hyphen	hyphen
+sisa guvlui	sisaguvlui	Adv	hyphen	hyphen
+siskkáldassoahti	siskkáldas soahti	N	hyphen	hyphen
+sámiguoski	sámi-guoski	A	hyphen	hyphen
+árvvus adnojuvvon	árvvusadnojuvvon	A	hyphen	hyphen
+čieža oađđi beaivi	čiežaoađđibeaivi	N	hyphen	hyphen
+čáhppesvielgat	čáhppes-vielgat	A	hyphen	hyphen
+akademihkar	akademihkkár	N	mixed	Sammallahti
+borjjádat	borjadat	N	mixed	Sammallahti
+buolašgráda	buolašgráđđa	N	mixed	Sammallahti
+elektrihkar	elektrihkkár	N	mixed	Sammallahti
+fasttain	fast-ain	Adv	mixed	Sammallahti
+geasástit	geassastit	V	mixed	Sammallahti
+grafihkar	grafihkkár	N	mixed	Sammallahti
+gráđđa	gráda	N	mixed	Sammallahti
+historihkar	historihkkár	N	mixed	Sammallahti
+klassihkar	klassihkkár	N	mixed	Sammallahti
+kritihkar	kritihkkár	N	mixed	Sammallahti
+matematihkar	matematihkkár	N	mixed	Sammallahti
+mekanihkar	mekanihkkár	N	mixed	Sammallahti
+musihkar	musihkkár	N	mixed	Sammallahti
+máhttájeaddji	máhtajeaddji	N	mixed	Sammallahti
+politihkar	politihkkár	N	mixed	Sammallahti
+siiga	siiggá	N	mixed	Sammallahti
+teknihkar	teknihkkár	N	mixed	Sammallahti
+doavttergráđđa	doavttergráda	N	mixed	reviewed
+galbmagráđđa	galbmagráda	N	mixed	reviewed
+giikkár	giikar	N	mixed	reviewed
+hutkalas	hutkkálaš	A	mixed	reviewed
+lieggagráđđa	lieggagráda	N	mixed	reviewed
+áltár	álttar	N	mixed	reviewed
+agroteknihkar	agroteknihkkár	N	mixed	same translations
+amatevramusihkar	amatevramusihkkár	N	mixed	same translations
+doavttirgrádabargu	doavttirgráđđabargu	N	mixed	same translations
+doavttirgrádabuvttadeapmi	doavttirgráđđabuvttadeapmi	N	mixed	same translations
+doavttirgrádadássi	doavttirgráđđadássi	N	mixed	same translations
+doavttirgrádagursa	doavttirgráđđagursa	N	mixed	same translations
+doavttirgrádakursa	doavttirgráđđakursa	N	mixed	same translations
+doavttirgrádalassáneapmi	doavttirgráđđalassáneapmi	N	mixed	same translations
+doavttirgrádaoahppu	doavttirgráđđaoahppu	N	mixed	same translations
+doavttirgrádaoppalašgeahčastat	doavttirgráđđaoppalašgeahčastat	N	mixed	same translations
+doavttirgrádastipeanda	doavttirgráđđastipeanda	N	mixed	same translations
+doavttirgrádastudeanta	doavttirgráđđastudeanta	N	mixed	same translations
+doavttirgrádavirgi	doavttirgráđđavirgi	N	mixed	same translations
+dramatihkar	dramatihkkár	N	mixed	same translations
+govččagráda	govččagráđđa	N	mixed	same translations
+komihkar	komihkkár	N	mixed	same translations
+nuoraidpolitihkar	nuoraidpolitihkkár	N	mixed	same translations
+ođđaásahangráda	ođđaásahangráđđa	N	mixed	same translations
+parlamentarihkarkonfereansa	parlamentarihkkárkonfereansa	N	mixed	same translations
+parlamentarihkarkonferánsa	parlamentarihkkárkonferánsa	N	mixed	same translations
+politihkaroahppu	politihkkároahppu	N	mixed	same translations
+sámediggepolitihkar	sámediggepolitihkkár	N	mixed	same translations
+sámepolitihkar	sámepolitihkkár	N	mixed	same translations
+vealgegráda	vealgegráđđa	N	mixed	same translations
+vuoitográda	vuoitográđđa	N	mixed	same translations
+álttarriekkis	áltárriekkis	N	mixed	same translations
+alášháisuoidni	aláš háissuoidni	N	mixed	same translations, Sammallahti spelling
+doavttirgráđđa	doavttirgráda	N	mixed	same translations, Sammallahti spelling

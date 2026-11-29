@@ -29,23 +29,28 @@ Sátni FST combines the open dictionaries and morphology of [GiellaLT](https://g
 ## Features
 
 - About 80 000 North Sámi words, about 74 000 of them with full inflection tables
-  (all moods for verbs, cases in singular and plural for nominals)
+  (all moods for verbs, cases in singular and plural for nominals), with the question and focus endings
+  *-go*, *-ge*, *-nai*, *-son* and *-han* (*oaččungo mun?*)
 - Consonant gradation shown in colour (strong grade GD / weak grade HD)
 - Translations in Finnish and Norwegian, and for some words English, Spanish, Inari, Lule and Southern Sámi
 - Search with a North Sámi word, an inflected form (*dagan* → *dahkat*) or a Finnish/Norwegian word, also with a
-  clitic (*boađátgo*, *tuletko* → *boahtit*); the word card explains the clitic and shows it in Finnish too
+  clitic (*boađátgo*, *tuletko* → *boahtit*); the word card explains the clitic and shows it in Finnish too;
+  words written in two ways (*tomáhta* / *tomáhtta*) share one card that either spelling finds
 - "Did you mean" when Sámi letters are missing (*boadatgo* → *boađátgo*, *cahci* → *čáhci*)
 - Pronunciation with Divvun's speech synthesis (voices Biret, Máhtte, Sunná; needs a network connection)
 - Word lists by topic with pronunciation (numbers, days and months, family, colours, question words, reindeer,
   weather …) and, with the Finnish user interface, a listening practice
-- A word game: pick the right translation or write the word in Sámi, with levels and topic games
+- A word game: pick the right translation or write the word in Sámi, with three lives, levels, topic games and
+  the listening game *Guldal*
 - Related words in other Sámi languages from Álgu, and Sámi place names in Norway from Kartverket
-- Android, photo search (switch on under *More → Tools*): tap a marked word for its translation, or translate a whole
+- Android, photo search (on by default; hide it under *More → Tools*): tap a marked word for its translation, or translate a whole
   sentence; the text is recognised on the phone with Google ML Kit and, for unknown Sámi words, the National
   Library of Norway's Sámi Tesseract model. The photo stays on the phone and no usage statistics are sent.
   Inari and Skolt Sámi photos are experimental
-- Experimental: a Finnish-to-North-Sámi sentence translator, Inari Sámi in the game and word lists, and Skolt Sámi
-  translations on the word card (switch on under *More → Tools* and *Translation languages*)
+- *Lause* (Finnish user interface): a short Finnish sentence becomes North Sámi and back, built from the
+  dictionary's words and forms
+- Experimental: Inari Sámi in the game and word lists, and Skolt Sámi translations on the word card (switch on under
+  *More → Tools* and *Translation languages*)
 - Experimental translation languages (off by default): machine-translated English, Spanish and German, Finnish
   suggestions, and search in Skolt Sámi
 - User interface in Finnish, Norwegian or English, light and dark theme, history and favourites

@@ -1,0 +1,41 @@
+# Esimerkkilauseiden kirjoitusvirheet (kieliajo 2026-11-28: Voikko, Norsk ordbank, Divvunin oikoluku). import_full_dict.py
+# korvaa esimerkin saamen tekstissä (sme) tai käännöksessä (tr) sarakkeen 3 tekstin sarakkeen 4 tekstillä. Vain varmat virheet.
+# kenttä	kieli	väärin	oikein
+tr	fin	metsästysporukkoita	metsästysporukoita
+tr	fin	hiljattan	hiljattain
+tr	fin	selvitytyvänsä	selviytyvänsä
+tr	fin	pikkupoikka	pikkupoika
+tr	fin	kokeellinen fysikka	kokeellinen fysiikka
+tr	fin	kirkorotta	kirkonrotta
+tr	fin	puolessävälissä	puolessa välissä
+tr	fin	töidensa	töidensä
+tr	nob	større en goapma	større enn goapma
+sme	spa	ja son leat miellabuohceviesus	ja son lea miellabuohceviesus
+# Saamen esimerkkien kirjoitusvirheet (kieliajo 2026-11-28: Divvunin oikoluku ja GiellaLT-analysaattori hylkäävät, ehdotus
+# yhden kirjaimen päässä ja analysaattorin tuntema; murreasut kuten beal, gurutbealde jätettiin). * = kaikki kielet, kokonainen sana.
+sme	*	ommoš	olmmoš
+sme	*	vuollaičálii	vuolláičálii
+sme	*	proseakta	prošeakta
+sme	*	erenoamažit	erenoamážit
+sme	*	kulturdepartemantta	kulturdepartemeantta
+sme	*	oapahagas	oahpahagas
+sme	*	máŋimus	maŋimus
+sme	*	cuohti	čuohti
+sme	*	sámigiela	sámegiela
+sme	*	šleadgaboastta	šleađgaboastta
+sme	*	skihpariin	skihpáriin
+sme	*	mátkoštit	mátkkoštit
+sme	*	mákkoštat	mátkkoštat
+sme	*	miellabuohceviesus	miellabuohcceviesus
+sme	*	vearroeiseváldiin	vearroeiseválddiin
+sme	*	elrávdnja	elrávdnji
+sme	*	haviid	háviid
+sme	*	láhtiid	láhttiid
+sme	*	láhti	láhtti
+sme	*	politihkálaš	politihkalaš
+sme	*	oanedit	oanidit
+sme	*	adjágasttán	adjágastán
+sme	*	albamanan	albmanan
+sme	*	márkánii	márkanii
+sme	*	sentimehttera	sentimehtera
+sme	*	leat addan	leat addán

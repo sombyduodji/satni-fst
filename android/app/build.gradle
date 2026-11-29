@@ -4,13 +4,13 @@ plugins {
 
 android {
     namespace "fi.somby.satnifst"
-    compileSdk 35
-    buildToolsVersion "35.0.0"  // sama kuin packaging/android/Dockerfile
+    compileSdk 36
+    buildToolsVersion "36.0.0"  // sama kuin packaging/android/Dockerfile
 
     defaultConfig {
         applicationId "fi.somby.satnifst"
         minSdk 24
-        targetSdk 35
+        targetSdk 36
         // build_apk.sh antaa nämä version.py:stä (0.7.3.20261030.6 -> 2026103006)
         versionCode((project.findProperty("satniVersionCode") ?: "1") as int)
         versionName(project.findProperty("satniVersionName") ?: "dev")
@@ -86,6 +86,8 @@ android {
             // R8: pienempi APK (ML Kit, androidx). JS-sillan keep-säännöt: proguard-rules.pro. Testattava puhelimella
             // tekstintunnistus (SatniOcr) ennen julkaisua: virheet näkyvät vasta ajossa.
             minifyEnabled true
+            // Käyttämättömät resurssit pois paketista (Play Consolen R8-suositus 2026-11-26); assets-kansio (web/) ei muutu
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (signingProps?.exists()) {
                 signingConfig signingConfigs.release

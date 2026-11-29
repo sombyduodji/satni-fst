@@ -39,7 +39,10 @@ NOMINAL_CELLS = {f"{n}+{c}": f"{n}+{c}" for n in ("Sg", "Pl") for c in CASES}
 CELLS = {
     "N": NOMINAL_CELLS,
     "Num": NOMINAL_CELLS,
-    "A": {**NOMINAL_CELLS, "Comp": "Comp+Sg+Nom", "Superl": "Superl+Sg+Nom"},
+    # Vertailuasteet kaikissa sijoissa lausekääntäjää varten (čábbámus juovlalávlagiid = kauneimpia joululauluja);
+    # yksikön nominatiivi on Comp / Superl (haku ja taulukko)
+    "A": {**NOMINAL_CELLS, "Comp": "Comp+Sg+Nom", "Superl": "Superl+Sg+Nom",
+          **{f"{d}+{n}+{c}": f"{d}+{n}+{c}" for d in ("Comp", "Superl") for n in ("Sg", "Pl") for c in CASES if (n, c) != ("Sg", "Nom")}},
     "V": {
         "Inf": "Act+InfA+Sg+Lat",
         # 3. infinitiivin illatiivi (lähden juoksemaan): lausekääntäjässä saamen infinitiivi (manan viehkat)
@@ -50,6 +53,10 @@ CELLS = {
         "InfMa+Ela": "Act+InfMa+Sg+Ela",
         "InfMa+Abe": "Act+InfMa+Sg+Abe",
         "PrsPrc": "Act+PrsPrc+Sg+Nom",
+        # 2. infinitiivin inessiivi (käsitellessä): saamen gerundi (meannudettiin, meannudettiinis = käsitellessään)
+        "InfE+Ine": "Act+InfE+Sg+Ine",
+        # -minen-teonnimi (perustaminen): saamen -eapmi (vuođđudeapmi); sijamuodot muodostaa web/app.js (säännöllinen)
+        "Minen": "Der/minen+N+Sg+Nom",
         "Pss+Prs": "Pss+Ind+Prs+Pe4",
         "Pss+Prt": "Pss+Ind+Prt+Pe4",
         "PssPrfPrc": "Pss+PrfPrc+Sg+Nom",
@@ -168,6 +175,9 @@ def voikko_expected(cell):
         return {"NUMBER": "singular" if parts[0] == "Sg" else "plural", "SIJAMUOTO": VOIKKO_CASES[parts[1]]}
     if cell in ("Comp", "Superl"):
         return {"COMPARISON": "comparative" if cell == "Comp" else "superlative", "NUMBER": "singular", "SIJAMUOTO": "nimento"}
+    if parts[0] in ("Comp", "Superl") and len(parts) == 3 and parts[2] in VOIKKO_CASES:
+        return {"COMPARISON": "comparative" if parts[0] == "Comp" else "superlative",
+                "NUMBER": "singular" if parts[1] == "Sg" else "plural", "SIJAMUOTO": VOIKKO_CASES[parts[2]]}
     if parts[0] in VOIKKO_MOODS and len(parts) == 2 and parts[1][:2] in ("Sg", "Pl"):
         mood, tense = VOIKKO_MOODS[parts[0]]
         return {"MOOD": mood, "TENSE": tense, "PERSON": parts[1][2], "NUMBER": "singular" if parts[1][:2] == "Sg" else "plural"}
@@ -231,8 +241,8 @@ def voikko_check(found):
                 continue
             # Jo vertailuaste (suurempi, eteläisin): ei komparatiivia eikä superlatiivia (eteläisimpin)
             if any(a.get("COMPARISON") in ("comparative", "superlative") and a.get("SIJAMUOTO") == "nimento" for a in analyses):
-                cells.pop("Comp", None)
-                cells.pop("Superl", None)
+                for c in [c for c in cells if c.split("+")[0] in ("Comp", "Superl")]:
+                    cells.pop(c)
         for c, v in cells.items():
             want = voikko_expected(c)
             if not v or want is None or c == "Imprt+Sg2":
@@ -256,6 +266,11 @@ def voikko_check(found):
             cands = [v[0][:k] + v[0][k:].translate(str.maketrans("aouäöy", "äöyaou"))]
             if c == "Pl+Ill" and v[0].endswith("iin") and word[-1] in "aä":
                 cands += [v[0][:-3] + ("oihin" if word[-1] == "a" else "öihin")]
+            # -is-adjektiivin superlatiivi: generaattori antaa kauniin / kaunin / kauniimpia, oikein kaunein / kauneimpia
+            # (ii tai i ennen superlatiivin -in-/-im-päätettä -> ei); Voikko vahvistaa
+            if c.startswith("Superl"):
+                for f in v:
+                    cands += [re.sub(r"ii?(?=(n|mm\w*|mp\w*|m\w*)$)", "ei", f, count=1)]
             own[v[0]] = [x for x in cands if x != v[0]]
         out = run_voikko(VOIKKO_ANALYSE, "\n".join(sorted({x for v in own.values() for x in v})) + "\n") or ""
         own_info = {w: (ok, an) for w, ok, an in map(json.loads, out.splitlines())}
@@ -273,6 +288,35 @@ def voikko_check(found):
     print(f"  Voikko: {stats['järjestetty']} solussa oikea muoto ensin, {stats['korjattu']} muotoa korjattu, "
           f"{stats['tyhjennetty']} väärää muotoa poistettu, {stats['ei taivuteta']} taivutettua sanaa ilman taulukkoa")
     return dict(stats)
+
+
+def strict_voikko(found):
+    """Varareittien (eri sanaluokka, yhdyssanan loppuosa) muodoista säilyvät vain ne, jotka Voikko analysoi juuri
+    tämän sanan oikeaksi muodoksi (voikko_expected); solut, joita ei voi verrata (infinitiivit, partisiipit), vain
+    Voikon hyväksyminä. Muutos tehdään paikallaan; tilasto tulostetaan."""
+    if not found:
+        return
+    words = {f for _, _, cells in found for v in cells.values() for f in v}
+    out = run_voikko(VOIKKO_ANALYSE, "\n".join(sorted(words)) + "\n")
+    if out is None:
+        for _, _, cells in found:
+            cells.clear()
+        return
+    info = {w: (ok, an) for w, ok, an in map(json.loads, out.splitlines())}
+    kept = dropped = 0
+    for word, pos, cells in found:
+        for c in list(cells):
+            want = voikko_expected(c)
+            ok = [f for f in cells[c] if info.get(f, (False,))[0] and (want is None or any(
+                a.get("BASEFORM") == word and all(a.get(k) == v for k, v in want.items()) for a in info[f][1]))]
+            if want is None and c not in ("Inf", "PrfPrc", "PrsPrc", "InfMa+Ill", "InfMa+Ine", "InfMa+Ela", "InfE+Ine"):
+                ok = []
+            dropped += len(cells[c]) - len(ok)
+            if ok:
+                cells[c] = ok; kept += len(ok)
+            else:
+                del cells[c]
+    print(f"  Varareitit: {len(found)} sanaa, {kept} Voikon vahvistamaa muotoa, {dropped} hylätty")
 
 
 def voikko_filter(forms, cell, word, rejected):
@@ -405,13 +449,50 @@ def add_fin_forms(cursor):
     # nimi tunnistetaan (Inariin -> Anárii); translation_words ottaa vain pienellä alkavat
     words = sorted(set(words) | proper_names(cursor))
     analyses = lookup(ANALYSER, sorted({w for w, _ in words}))
-    requests = {}
+    # Varareitit sanoille, joita lang-fin ei taivuta sellaisenaan (2026-11-27). Muodot hyväksytään vain, jos Voikko
+    # analysoi ne juuri tämän sanan oikeaksi sijaksi ja luvuksi (strict_voikko):
+    #  - eri sanaluokka: saamen substantiivin suomennos on adjektiivi (vanha) tai päinvastoin; nominien sijat samat
+    #  - yhdyssana, jota lang-fin ei tunne (korkeamessu, ilmestymätön): pisin tunnettu loppuosa taivutetaan ja
+    #    alkuosa lisätään eteen (korkea + messu), kuten nob_forms.py tekee norjalle; vain Voikon hyväksymät sanat
+    plan = {}
     for word, pos in words:
-        for stem in stems(word, pos, analyses.get(word, [])):
+        st = stems(word, pos, analyses.get(word, []))
+        # Vain saamen substantiivi + suomen adjektiivi (vanha); toisin päin suomen sana on usein taipumaton määrite
+        # (olles = koko, ei "koon käden"; testi 2026-11-27)
+        if not st and pos == "N":
+            st = stems(word, "A", analyses.get(word, []))
+        if st:
+            plan[(word, pos)] = ("", st)
+    missing = [(w, p) for w, p in words if (w, p) not in plan and p in ("N", "A", "V") and "-" not in w and " " not in w]
+    accepted = set()
+    if missing:
+        out = run_voikko(VOIKKO_ANALYSE, "\n".join(sorted({w for w, _ in missing})) + "\n") or ""
+        accepted = {w for w, ok, an in map(json.loads, out.splitlines()) if ok and any(a.get("BASEFORM") == w for a in an)}
+    tails = {w[i:] for w, _ in missing if w in accepted for i in range(2, len(w) - 2)}
+    tail_analyses = lookup(ANALYSER, sorted(tails))
+    fallback = set()
+    for word, pos in missing:
+        if word not in accepted:
+            continue
+        for i in range(2, len(word) - 2):
+            tail = word[i:]
+            st = stems(tail, pos, tail_analyses.get(tail, []))
+            if not st and pos == "N":
+                st = stems(tail, "A", tail_analyses.get(tail, []))
+            if st:
+                plan[(word, pos)] = (word[:i], st)
+                fallback.add((word, pos))
+                break
+    fallback |= {(w, p) for (w, p), (pre, st) in plan.items() if not pre and not stems(w, p, analyses.get(w, []))}
+    requests, prefix_of = {}, {}
+    for (word, pos), (pre, st) in plan.items():
+        prefix_of[(word, pos)] = pre
+        for stem in st:
             for cell, tags in CELLS[pos].items():
                 requests.setdefault((word, pos), []).append((cell, f"{stem}+{tags}"))
             # Perusmuodon generointi tarkistusta varten (alku kelpaa vain, jos se tuottaa käännöksen itsensä)
-            requests[(word, pos)].append(("citation", stem + CITATION_TAGS[pos]))
+            cit = CITATION_TAGS["N" if pos == "A" and "+N" in stem.split("#")[-1] else pos] if pos in ("N", "A") else CITATION_TAGS[pos]
+            requests[(word, pos)].append(("citation", stem + cit))
     generated = lookup(GENERATOR, sorted({q for reqs in requests.values() for _, q in reqs}), generate=True)
 
     # Rinnakkaismuodot, jotka analysaattori merkitsee murteellisiksi tai virheellisiksi juuri tässä muodossa
@@ -431,13 +512,16 @@ def add_fin_forms(cursor):
     rows, found = [], []
     for (word, pos), reqs in requests.items():
         cells = {}
-        valid_stems = {q[:-len(CITATION_TAGS[pos])] for c, q in reqs if c == "citation" and word in generated.get(q, [])}
+        pre = prefix_of.get((word, pos), "")
+        valid_stems = {q[:-len("+Sg+Nom" if q.endswith("+Sg+Nom") else CITATION_TAGS[pos])] for c, q in reqs
+                       if c == "citation" and word[len(pre):] in generated.get(q, [])}
         for cell, query in reqs:
             if cell == "citation" or not any(query.startswith(st + "+") for st in valid_stems):
                 continue
             for form in generated.get(query, []):
                 if ((query, form) in nonstandard and len(generated[query]) > 1) or not confirmed(query, form):
                     continue
+                form = pre + form
                 cells.setdefault(cell, [])
                 if form not in cells[cell]:
                     cells[cell].append(form)
@@ -449,6 +533,73 @@ def add_fin_forms(cursor):
     for word, pos, cells in found:
         cells.update({c: clean_variants(cells[c], c, pos, word, rejected) for c in CELLS[pos] if c in cells})
     voikko_check(found)
+    strict_voikko([x for x in found if (x[0], x[1]) in fallback])
+    # Vajaat verbit: seistä taipuu persoonamuodoissa seisoa-verbin tavoin (seison, seisoo, seisoi; Kielitoimiston
+    # sanakirja). lang-fin antoi seisen, seisee, seisi (kieliajo 2026-11-28: Raamatussa seisee). Infinitiivit ja
+    # partisiipit (seistä, seisten, seisty) jäävät omikseen.
+    by_word = {(w, p): c for w, p, c in found}
+    for defective, full in (("seistä", "seisoa"),):
+        d, f = by_word.get((defective, "V")), by_word.get((full, "V"))
+        if d is None or f is None: continue
+        for c in list(d):
+            # Kaikki muut kuin infinitiivi (myös seisova, seisomassa; lang-fin antoi seisevä, seisemässä)
+            if c != "Inf" and c in f: d[c] = list(f[c])
+    # Jo vertailumuotoinen adjektiivi (sisempi, alempi, vanhempi) ei saa toista vertailuastetta: lang-fin antoi
+    # sisemmämmälle, alemmamman, vanhemmammaksi (kieliajo 2026-11-28)
+    for word, pos, cells in found:
+        if pos == "A" and word.endswith("mpi"):
+            for c in [c for c in cells if c.startswith(("Comp", "Superl"))]: del cells[c]
+    # Yhdyssanan väärä taivutustyyppi (kieliajo 2026-11-28): anteeksianton, keski-ikän, noita-akkan, työinton,
+    # vesihanien. Solu, jonka yhtäkään muotoa Voikko ei hyväksy, vaikka perusmuodon hyväksyy, saa jälkiosan muodot
+    # (anto: annon -> anteeksiannon), jos jälkiosa on taulukoissa ja Voikko hyväksyy tuloksen.
+    # veli taipuu monikossa velj- (veljien, veljiä; lang-fin antoi velien, veliä), myös yhdyssanoissa (isoveli).
+    VELI_PL = {"Pl+Gen": ["veljien"], "Pl+Par": ["veljiä"], "Pl+Ine": ["veljissä"], "Pl+Ela": ["veljistä"],
+               "Pl+Ill": ["veljiin"], "Pl+All": ["veljille"], "Pl+Ess": ["veljinä"], "Pl+Ade": ["veljillä"],
+               "Pl+Abl": ["veljiltä"], "Pl+Tra": ["veljiksi"], "Pl+Ins": ["veljin"], "Pl+Com": ["veljineen"]}
+    # Vain veli itse ja yhdyssanat, joiden alkuosa on oma sanansa (isoveli, pikkuveli, virkaveli); ei puhveli, tohveli,
+    # vohveli, pyöveli (velj- väärin, kieliajo 2026-11-28)
+    veli_pre_ok = {w for w, p, _ in found if p in ("N", "A")} | {"iso", "pikku", "virka", "sota", "kasvatti", "kaksois"}
+    for word, pos, cells in found:
+        if pos == "N" and word.endswith("veli") and (word == "veli" or word[:-4].rstrip("-") in veli_pre_ok):
+            pre = word[:-4]
+            for c, v in VELI_PL.items():
+                if c in cells: cells[c] = [pre + x for x in v]
+    nouns = {w: c for w, p, c in found if p == "N" and " " not in w}
+    cand = {}
+    for word, pos, cells in found:
+        if pos != "N" or " " in word:
+            continue
+        for c, v in cells.items():
+            cand.setdefault((word, c), v)
+    check = {f for v in cand.values() for f in v} | {w for w, _, _ in found if " " not in w}
+    rej = spell_rejected(check, quiet=True)
+    repl = {}
+    for (word, c), v in cand.items():
+        if word in rej or any(f not in rej for f in v):
+            continue
+        for i in range(1, len(word) - 2):
+            tail = word[i:].lstrip("-")
+            tc = nouns.get(tail)
+            if tc and tc.get(c) and tail != word:
+                repl[(word, c)] = [word[:len(word) - len(tail)] + f for f in tc[c]]
+                break
+    ok_new = spell_rejected({f for v in repl.values() for f in v}, quiet=True)
+    fixed = 0
+    for word, pos, cells in found:
+        for c in list(cells):
+            new = repl.get((word, c)) if pos == "N" else None
+            if new and all(f not in ok_new for f in new):
+                cells[c] = new; fixed += 1
+    print(f"  yhdyssanan jälkiosan mukaan korjattu {fixed} solua")
+    voikko_case_repair(found)
+    # Rinnakkaismuoto, jota Voikko ei tunne, kun samassa solussa on Voikon hyväksymä muoto: vain yleiskielinen jää
+    # (hyvä: parhaasta, ei hyvimmästä; yhdeksän: yhdeksien, ei yhdeksäin; kieliajo 2026-11-28, 61 solua)
+    multi = {f for _, _, cells in found for v in cells.values() if len(v) > 1 for f in v}
+    bad = spell_rejected(multi, quiet=True)
+    for word, pos, cells in found:
+        for c, v in cells.items():
+            if len(v) > 1 and any(f not in bad for f in v):
+                cells[c] = [f for f in v if f not in bad]
     for word, pos, cells in found:
         forms = ";".join(f"{c}={'/'.join(cells[c])}" for c in CELLS[pos] if cells.get(c))
         if forms:
@@ -457,6 +608,60 @@ def add_fin_forms(cursor):
     cursor.executemany("INSERT INTO fin_forms VALUES (?, ?, ?)", rows)
     cursor.execute("CREATE INDEX idx_fin_forms_word ON fin_forms(word)")
     print(f"  {len(rows)}/{len(words)} suomenkieliselle sanalle löytyi taivutus")
+
+
+VOIKKO_CASES = {"Nom": "nimento", "Gen": "omanto", "Par": "osanto", "Ine": "sisaolento", "Ela": "sisaeronto",
+                "Ill": "sisatulento", "Ade": "ulkoolento", "Abl": "ulkoeronto", "All": "ulkotulento", "Ess": "olento",
+                "Tra": "tulento", "Abe": "vajanto", "Com": "seuranto", "Ins": "keinonto"}
+ENDING_SWAPS = [("ien", "öjen"), ("ien", "ojen"), ("iä", "öjä"), ("ia", "oja"), ("ien", "oiden"), ("ien", "öiden"),
+                ("iä", "öitä"), ("ia", "oita"), ("issä", "öissä"), ("issa", "oissa"), ("istä", "öistä"), ("ista", "oista"),
+                ("iin", "öihin"), ("iin", "oihin"), ("ille", "öille"), ("illa", "oilla"), ("illä", "öillä"), ("ilta", "oilta"),
+                ("iltä", "öiltä"), ("ina", "oina"), ("inä", "öinä"), ("iksi", "oiksi"), ("iksi", "öiksi"), ("ien", "iden")]
+
+
+def voikko_case_repair(found):
+    """Substantiivin solu, jonka yhtäkään muotoa Voikko ei hyväksy, vaikka tuntee perusmuodon (kieliajo 2026-11-28):
+    ehdokkaat ovat (1) kaksiosaisen sanan molempien osien taivutus (täysikuu: täyden + kuun, uusivuosi: uuden + vuoden,
+    neljäskymmenes: neljännen + kymmenennen), (2) yleiset päätteen vaihdot (hyväksyntien -> hyväksyntöjen, teien ->
+    teiden) ja (3) Voikon ehdotukset. Ehdokas kelpaa vain, jos Voikon oma jäsennys antaa saman perusmuodon, sijan ja luvun."""
+    try:
+        import libvoikko
+        v = libvoikko.Voikko("fi")
+    except Exception:
+        print("  (Voikko ei käytettävissä: sijamuotojen korjaus ohitettiin)")
+        return
+    lex = {(w, p): c for w, p, c in found}
+    fixed = 0
+    for word, pos, cells in found:
+        if pos not in ("N", "A", "Num") or " " in word or not v.spell(word):
+            continue
+        for cell, forms in list(cells.items()):
+            parts = cell.split("+")
+            if len(parts) != 2 or parts[0] not in ("Sg", "Pl") or parts[1] not in VOIKKO_CASES:
+                continue
+            if any(v.spell(f) for f in forms):
+                continue
+            want = (word.lower(), VOIKKO_CASES[parts[1]], "singular" if parts[0] == "Sg" else "plural")
+            cands = []
+            for i in range(2, len(word) - 1):  # (1) molemmat osat taipuvat
+                a, b = word[:i], word[i:]
+                fa = lex.get((a, "A")) or lex.get((a, "Num")) or lex.get((a, "N"))
+                fb = lex.get((b, "N")) or lex.get((b, "Num")) or lex.get((b, "A"))
+                if fa and fb and fa.get(cell) and fb.get(cell):
+                    cands += [x + y for x in fa[cell] for y in fb[cell]]
+            for f in forms:  # (2) ja (3)
+                cands += [f[:-len(o)] + n for o, n in ENDING_SWAPS if f.endswith(o)]
+                cands += v.suggest(f)[:5]
+            ok = []
+            for c in dict.fromkeys(cands):
+                if " " in c or not v.spell(c):
+                    continue
+                if any((x.get("BASEFORM", "").lower(), x.get("SIJAMUOTO"), x.get("NUMBER")) == want for x in v.analyze(c)):
+                    ok.append(c)
+            if ok:
+                cells[cell] = ok[:2]
+                fixed += 1
+    print(f"  Voikon jäsennyksellä korjattu {fixed} sijamuotosolua")
 
 
 if __name__ == "__main__":

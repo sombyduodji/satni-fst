@@ -36,7 +36,6 @@ guorahallat	tutkia	undersøke	kieđâvuššâđ	tutkâđ, usâttâllâđ
 ráđđehus	hallitus	regjering	haldâttâh	haldâttâs, hallittâs, háldáttâs, stivrâ	
 iešguđetlágan	monenlainen, erilainen	forskjellige slags	jieškote-uvlágán	ereslágán, eresláván, eresmuáđusâš, maaŋgâlágán, maaŋgâmuáđusâš, maaŋgâmuđusâš	
 geavvat	nousta	heve seg, gjære	keevvâđ	acceeđ, alaniđ, almâsiđ, ceggâniđ, kaggâsiđ, korŋiđ	
-njuolga	suora	direkte	njuolgist	njuolgâd, njuolgâdus, njuolgâdâs, njuolgâs, njuálgu-, njuálgus	
 ávvir	huolenpito, huoli	oppmerksomhet, omsorg		huolâ, huolâ anneem, huolâttem, huolâttim, iätáduddâđ	
 doarvi	riittävä määrä	tilstrekkelig mengde	tuárvi		
 vearrái	paha, häijy	vrien, vrang	viärráá	ilgâd, niävráá, olmoošmettum, paa, paast, paastaho	
@@ -48,7 +47,7 @@ beakkán	kuuluisa	berømt	tobdos	kulluuhâš, kuodduustuvvâš, mááinuh, peegg
 amas	vieras, tuntematon	fremmed, ukjent	oomâs	kyessi, puigâ, tubdâmettum, uáinihinnáá, vieres, viäruiolmooš	
 maŋimuš	viimeinen	sist		maajooš, majemuš	
 issoras	hirveä, kamala	forferdelig, fryktelig	hirmâd	hirmâd, hirmâdsâš, kaavhâd	
-eisseváldi	viranomainen, virkavalta	myndighet		virgeomâhâš	
+eisseváldi	viranomaiset, viranomainen	myndighet		esiväldi, virgeomâhâš	
 joatkkaskuvla	lukio, ammattikoulu	videregående skole	jotkâškovlâ	luvâttuh, luvâttâh, áámmátškovlâ	
 meannudit	käyttäytyä	oppføre seg, behandle	kieđâvuššâđ	kevâttâttâđ, lattiđ, liävuttuddâđ, pađđeeđ, stalliđ, váimuskâddâđ	
 dárkkistit	tarkistaa	kontrollere, overprøve	tärhistiđ	tarkkuđ, časkeliđ	
@@ -76,6 +75,7 @@ tonna	tonni	tonn
 áddjái	hidas, aikaa vievä	sein, tidkrevende		hittoođ, hiđes, hiđásmiđ, melguu, miälgus, njaavvâl	
 boddu	tauko, vapaatunti	pause	puddâ	kievđâ, potkâ, vuoiŋâstempuddâ	
 deasta	huomio, huomioonotto	hensyn		huámmášume	
+kapihtal	luku, kappale	kapittel		káppálâh, kápuluh, loho, pittá, stukkâ	
 bistevaš	pysyvä	varig, fast	pištee	fastâ, pisovâš, pissoo, pištevâš	
 siivui	kiltti	snill, rolig	sijvuu	nánnáá	
 sirdin	siirto	flytting, overføring			
@@ -85,12 +85,13 @@ imaš	kummallinen, ihmeellinen	merkelig		imâšlâš, komálâš, omâslâš, oo
 čieŋal	syvä	dyp, djup		jieŋŋâl, juggáá, kieŋŋâl, čieŋŋâl	
 sekunda	sekunti	sekund		seekunt, sekunt	
 guoibmi	puoliso, avopuoliso	livsledsager, samboer	kyeimi	pelikyeimi, spääjeeh, ávuskyeimi	
-sihkkarvuohta	varmuus, turvallisuus	sikkerhet		torvolâšvuotâ, visesvuotâ	
+sihkkarvuohta	turvallisuus, varmuus	sikkerhet		torvolâšvuotâ, visesvuotâ	
 illudit	ilahtua	glede seg	ilodiđ	iloskiđ, ilosmiđ, ávugyettiđ	
 teáhter	teatteri	teater	teatter		
 várrepresideanta	varapresidentti	visepresident			
 surgat	surullinen	sørgelig, forskrekkelig	surgâd	murrâšlâš, murâšlâš, sorolâš	
 almennet	yhteismaa, yleismaa	allmenning			
+gráda	aste	grad, rad		cekki, muddo, tääsi	
 gihppu	nippu, kimppu	bunt, klase		haŋkkâ, kiemârdâs, kiästu, punttâ, sparro, čoovdâkiästu	
 vuorjat	vaivata toista, ruinata	plage, sjenere	vuorjâđ		
 njeaidit	kaataa, pudottaa	velte, felle		hurtádiđ, joŋgâliđ, järdiđ, komettiđ, kočâttiđ, ledâgittiđ	
@@ -105,8 +106,10 @@ easkka	äsken	nettopp	esken	eidu
 njoammut	madella, mataa	krype, smitte		maigârdiđ, moigârdiđ, muáikkuđ	
 lahkosat	lähistö, lähiympäristö	nærmeste omegn		aldapiirâs	
 duššat	tuhoutua, menehtyä	omkomme, forgå	jäämmiđ	ruáppániđ, tuššâđ, viessâđ	
+geafi	köyhä	fattig		kevhi, kievhi, kiävhášiđ	
 vástideaddji	vastaava, vastaaja	tilsvarende		västideijee	
 gárvet	saada tai tehdä valmiiksi, valmistella	gjøre ferdig	lasaniđ	valmâštâllâđ	
+buotlágan	kaikenlainen	allslags		jyehimuáđusâš, puohlágán	
 olmmošlaš	kohtelias	høflig, menneskelig	olmoošlâš		
 mihtilmas	tyypillinen, ominainen	typisk	táválâš	jiešvuođâlâš, tijpâlâš	
 botket	katkaista, erottaa	bryte, slite av		iäruttiđ, lođâstiđ, naallâđ, pieijâđ meddâl, potkiđ, rätkiđ	
@@ -138,3 +141,80 @@ beahceloddi	metso	storfugl		kuáppil, čuhčá
 eanamuorji	mansikka	jordbær	eennâmmyerji	mansik, mansikka	
 lávki	sipuli	løk	lävkki	siipuul	
 kálla	kaali	kål		kaali, kaalâ	
+deike	tänne	hit		teehi, teehin, täbbiláhháá, täbbiláá	
+dot	tuo (kauempana)	den lengst borte	tot	toovl, tovben, tovgo, tuo, tuogu, tuot	
+doppe	tuolla kauempana	lenger borte	tobbeen		
+maŋŋelgaskabeaivi	iltapäivä	ettermiddag		eehidpeivi, ehidispeivi	
+árrat	aikaisin	tidlig	toolááš	tolehumos, tolemus, tooláá	
+kvárta	vartti	kvarter	varttâ		
+sekunda	sekunti	sekund		seekunt, sekunt	
+galles	monelta?	hva tid?			
+oappáš	pikkusisko	lillesøster			
+vieljaš	pikkuveli	lillebror			
+goaski	äidin vanhempi sisar	mors eldre søster	kuáski		
+muoŧŧá	äidin nuorempi sisar	mors yngre søster	muáđá		
+siessá	isän sisar	fars søster	siäsá		
+eahki	isän vanhempi veli	fars eldre bror	eehi		
+čeahci	isän nuorempi veli	fars yngre bror	čeeci		
+rotnu	maho vaadin	gjeldsimle	ronno		
+heargi	ajoporo, kuohittu urosporo	kjørerein	ergi	läbžiloje, vuájáán, vyeijimergi	
+vuonjal	vuonelo, naarasporo toisella ikävuodella	simle i toårsalderen	vuonjâl		
+arvi	sade	regn		arve-, arven, arvesiiđâr, arvešoŋŋâ, njuáskáduh, raddâ	
+njáhcu	suojasää	tøvær		kolgonjäbbi, njabbuđ, njuáskáduh, njäbbi, njäbbiđ	
+vahca	vitilumi, uusi lumi	nysnø		vasme	
+oppas	umpilumi	snø uten spor			
+seaŋáš	rakeinen pohjalumi	sukkersnø			
+moai	me kaksi	vi to	muoi		
+doai	te kaksi	dere to	tuoi		
+mii	me	vi		mij, muoi	
+Bures!	hei, terve	hei		puurist, pyereest, pyeŋes, tiervâ, tiervâs	
+Buorre iđit	hyvää huomenta	god morgen			
+Buorre beaivi	hyvää päivää	god dag			
+Buorre eahket	hyvää iltaa	god kveld			
+Mo manná?	mitä kuuluu?	hvordan går det?			
+Bures manná	hyvin menee	det går bra			
+Giitu	kiitos	takk		kiijtos, kijtto, spaassip, takkâ	
+Ollu giitu	paljon kiitoksia	tusen takk			
+Bures boahtin	tervetuloa	velkommen		pyereestpuáttim, pyeripuáttim, tiervâpuáttim	
+Báze dearvan	näkemiin (jäävälle)	ha det (til den som blir)		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
+Mana dearvan	näkemiin (lähtevälle)	ha det (til den som går)		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
+Oaidnaleapmái	näkemiin, nähdään	på gjensyn		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
+Dearvvuođat	terveisiä	hilsener			
+Lihkku beivviin!	hyvää syntymäpäivää, onnea päivän johdosta	gratulerer med dagen			
+dot	tuo (kauempana)	den lengst borte	tot	toovl, tovben, tovgo, tuo, tuogu, tuot	
+diekko	siinä	der	tiegu	nuuvt, tagopeht, tast, tastan, taste, tie	
+duos	tuossa, tuosta	akkurat der		tuo, tuogu, tuođee	
+ruovttus	kotona	hjemme		koođijn, kuáttun, pääihist	
+dasto	sen jälkeen, sitten	deretter, så	tastoo	nuuvt, sittá, talle, tassaaš, tastmaŋa, te	
+juogo	joko	enten			
+ovdalgo	ennen kuin	før	ovdilgo		
+nappo	siis	altså	ađai	talle, tast	
+eanet	enemmän, useampi	mer, flere		eenâb, enâbiššáá, paijeel, čyevtib	
+baicce	sen sijaan, pikemminkin	heller	peic		
+berret	pitäisi	burde	perriđ		
+vuolláičálus	allekirjoitus	underskrift		vuáláčáálus, vuáláčäällim	
+gáhtta	katu	gate		kaatâ, káátu	
+njuolgga	suoraan	rett		njuolgist, njuolgâ	
+iđitborramuš	aamiainen	frokost		iiđeedpittá, iđedâs, iđedâsmäälis, iđedâspurrâmuš	
+lunša	lounas	lunsj		koskâpeivimäälis, maadâuárji, maadâviestâr, peivimäälis, sävrispieggâ, uárji	
+gaskkas	kataja	einer	kooskâst	riätká, rátká, ráđkká	
+bárku	kaarna	bark		pecikorrâ, párkku	
+beassi	tuohi	never	piervâl	naarvâ, pessi	
+mun lean	minä olen	jeg er			
+don leat	sinä olet	du er			
+son lea	hän on	han, hun er			
+moai letne	me kaksi olemme	vi to er			
+doai leahppi	te kaksi olette	dere to er			
+soai leaba	he kaksi ovat	de to er			
+mii leat	me olemme	vi er			
+dii lehpet	te olette	dere er			
+sii leat	he ovat	de er			
+mun in leat	minä en ole	jeg er ikke			
+don it leat	sinä et ole	du er ikke			
+son ii leat	hän ei ole	han, hun er ikke			
+moai ean leat	me kaksi emme ole	vi to er ikke			
+doai eahppi leat	te kaksi ette ole	dere to er ikke			
+soai eaba leat	he kaksi eivät ole	de to er ikke			
+mii eat leat	me emme ole	vi er ikke			
+dii ehpet leat	te ette ole	dere er ikke			
+sii eai leat	he eivät ole	de er ikke			
