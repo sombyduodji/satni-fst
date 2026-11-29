@@ -3,6 +3,27 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.2.0 — 2026-11-29
+
+Question and focus endings in the inflection table, new word lists and games, 327 new compounds, one card for words with two spellings, and photo search and Lause as regular tools.
+
+- **Question and focus endings.** A box above every inflection table shows the forms with *-go* (question), *-ge* (also; in negative sentences: either), *-nai* (also), *-son* (I wonder) or *-han* (after all), or without them.
+  - With *-go* and *-son* the verb comes first, as in a question: *oaččungo mun?*, *oaččungoson mun?*
+  - The negative verb takes the ending (*ingo*, *inge*, *inhan*). It takes no *-nai*, and the imperative takes none. *-son* is shown only for verbs.
+  - With form translations switched on (experimental), the Finnish translations get the same ending: *menenkö minä?*, *enkö minä mene?*, *menenköhän minä?*, *en menekään*.
+  - Searching a form with an ending (*ožžogo*, *boađátgo*) opens the word that the ending can attach to, with the ending selected and the form outlined. Finnish *tuletkohan* finds *boađátgoson*.
+  - All 603,248 forms were checked against GiellaLT's North Sámi generator, and the Finnish forms with the Voikko spell checker.
+- **One card for two spellings.** About 1,300 words written in two ways in the sources, with or without a double consonant (*tomáhta*, *tomáhtta*), with *s* or *š* or *a* or *á* (*addes*, *addeš*), or with or without a hyphen or space (*čáhppesvielgat*), now share one card. Either spelling finds it, and the card shows the other (*Also: tomáhtta*). The pairs were checked against Pekka Sammallahti's dictionary and Termwiki on sátni.org; pairs that turned out to be different words, such as *ovdal* and *ovddal*, stay apart.
+- **New word lists:** *Olla: leat* (To be) with *leat* in all nine persons, affirmative and with the negative verb; the *Arki* group (In the shop, At the bank, Getting around, Eating and drinking; 54 words) and *Trees and plants* (27 words). All have audio in three Divvun voices and listening practice; 17 dictionary example sentences and short tips for 9 lists.
+- **Pronouns: all forms.** The listening practice and the game for *Pronouns* now include every form in the list, not only *mun*, *don* …: *mu*, *munnje*, *mus*, *muinna* and so on, 45 in all. In the practice, singular, dual and plural can be chosen separately or all together.
+- **Games.** Three lives by default (a wrong option is greyed out and the same word continues), or one try with its own records. The result screen lists the words played. 25 new word-list games, 15 of them in Inari Sámi, and the listening game *Guldal*: a word is spoken, pick its meaning.
+- **327 new compounds** with a Finnish or Norwegian translation, and 39 Norwegian translations for words that had none, from GiellaLT's free corpus of human translations.
+- **Search.** Finnish and Norwegian searches show the word with the basic meaning first (*tehdä* = *dahkat*, *hus* = *viessu*); when the dictionary gives several words equally, the more common one comes first (*kotiin* = *ruoktot*, *tre* = *golbma*). Compounds missing from the dictionary are shown in parts more often, also with number words and plural genitives (*guovtte-olbmo-beavddi*).
+- **Photo search and Lause are regular tools.** Photo search (Android) and the Lause sentence tab (Finnish interface) are on by default and can be hidden under More → Tools. Photo search reads more words right (*å*, *ä* or an extra accent read for *á*, missing *ŋ* and *đ*, pieces split by punctuation), and the sentence from a photo handles compounds, possessives, comparison and more Norwegian forms.
+- **Better data.** Duplicate meanings, translations and examples were removed, misspelled duplicate words were merged, and typos were fixed in Sámi, Finnish, English and Spanish examples and translations, after a check of every word with offline spell checkers (Divvun, Voikko, Hunspell). Finnish inflection for about 1,060 more translations and fixes such as *veljien* and *seisova*; Norwegian inflection of adjectives used as nouns (*den voksne*).
+- **Android.** The GitHub version targets Android 16 like the Play version; Inari Sámi, Skolt Sámi and word pairs use the phone's own database engine too (less memory); a smaller app.
+- **Fixes:** the ? guide on low landscape screens, double taps in practice and Lause, Guldal "no sound" on fast replay, a lone slash in inflection tables, and very old phones show only the "browser too old" notice.
+
 ## 1.1.0 — 2026-11-26
 
 Much less memory and a faster start on Android, an English user interface, a redesigned word card, and new word lists and games.

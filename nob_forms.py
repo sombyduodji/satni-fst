@@ -130,6 +130,19 @@ def read_ordbank():
             lemma = lemmas.get(cols[1])
             if not lemma:
                 continue
+            # Taipumaton substantiivi (ubøy: reisende, fødende, pårørende): sama muoto kaikissa soluissa; partisiippi
+            # -ende saa määräiseen muotoon artikkelin (den reisende, de reisende). Ennen jaettiin reis + ende ->
+            # reisender, fødendene (kieliajo 2026-11-28)
+            tg = cols[3].split()
+            if tg and tg[0] == "subst" and "ubøy" in tg and "prop" not in tg:
+                for cell in ("Sg+Indef", "Sg+Def", "Pl+Indef", "Pl+Def"):
+                    if cols[2] not in table[(lemma, "N")][cell]:
+                        table[(lemma, "N")][cell].append(cols[2])
+                        per_lemma[(lemma, "N", cols[1])][cell].append(cols[2])
+                if lemma.endswith("ende"):
+                    table[(lemma, "N")]["AdjN"] = ["1"]
+                    per_lemma[(lemma, "N", cols[1])]["AdjN"] = ["1"]
+                continue
             for pos in CELLS:
                 cell = ordbank_cell(pos, cols[3])
                 if cell and cols[2] not in table[(lemma, pos)][cell]:
@@ -177,6 +190,14 @@ def inflect(word, pos, table, known=frozenset()):
         if adj and adj.get("Pl"):
             pl = adj["Pl"]
             return {"Sg+Indef": [word], "Sg+Def": pl, "Pl+Indef": pl, "Pl+Def": pl, "AdjN": ["1"]}
+    # -ende-partisiippi substantiivina (fødende, ammende): alkuosa ei ole sana, joten ei yhdyssana + ende (fød + ende ->
+    # fødendene); taipumaton kuten ordbankin ubøy-substantiivit (den fødende, de fødende). stang + ende jää yhdyssanaksi.
+    if pos == "N" and word.endswith("ende") and len(word) > 6 and word[:-4] not in known:
+        return {"Sg+Indef": [word], "Sg+Def": [word], "Pl+Indef": [word], "Pl+Def": [word], "AdjN": ["1"]}
+    # Sana on ordbankissa toisena sanaluokkana (sannhet N, mutta sanakirjassa A): ei yhdyssanajakoa tälle sanaluokalle
+    # (ennen sann + het -> sannhetest; kieliajo 2026-11-28)
+    if any((word, other) in table for other in ("N", "A") if other != pos):
+        return None
     for i in range(1, len(word) - 2):
         tail = table.get((word[i:], pos))
         if tail and "-" not in word[i:]:

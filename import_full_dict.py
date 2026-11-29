@@ -22,6 +22,7 @@ import concurrent.futures
 import functools
 import xml.etree.ElementTree as ET
 
+import dedupe
 import dialects
 import gradation
 import inflection_class
@@ -404,6 +405,16 @@ def sibling_with_translation(entries, by_lemma, lemma, pos, lang, headword):
     return next((k for k in keys if headword in entries[k]["translations"].get(lang, [])), None)
 
 
+# Väärin kirjoitettu asu -> oikea asu (samat suomen- ja norjankieliset käännökset; vain oikea asu GiellaLT-analysaattorissa)
+TYPO_DUPLICATES = [("áigalii", "áigálii", "Adv"), ("cullat", "cullát", "V"), ("hádjanit", "hádjánit", "V"),
+                   ("imašmánná", "imášmánná", "N"), ("ojá", "oja", "Interj"), ("snogastahkii", "snogástahkii", "Adv"),
+                   # Divvunin oikoluku hyväksyy vain jälkimmäisen, käännökset samat (kaksoiskappaletarkistus 2026-11-28)
+                   ("veasttamus", "veasttamuš", "A"), ("mieđđamánas", "mieđamánas", "A"), ("surrolaš", "surolaš", "A"),
+                   ("fuolameahttumit", "fuollameahttumit", "Adv"), ("heaŋggasis", "heaŋgasis", "Adv"),
+                   ("šiehpunassii", "šiehppunassii", "Adv"), ("fránskaláibi", "fránskkaláibi", "N"), ("mielaráfi", "miellaráfi", "N"),
+                   ("mánogaska", "mánnogaska", "N"), ("árramuddu", "áramuddu", "N"), ("solát", "sollat", "V")]
+
+
 def merge_duplicate_entries(entries, by_lemma):
     """Yhdistää saman lemman ja sanaluokan rinnakkaiset sanat, kun toinen ei tuo mitään omaa:
       - tyhjä kuori ilman suomen- ja norjankielisiä käännöksiä (addi, jábmi: vain muiden kielten sanakirjasta)
@@ -457,6 +468,16 @@ def merge_duplicate_entries(entries, by_lemma):
                     merged += 1
                     changed = True
                     break
+    # Kirjoitusvirheellinen kaksoiskappale (tarke puuttuu) samoilla käännöksillä: GiellaLT:n analysaattori tuntee vain
+    # oikean asun (kieliajo 2026-11-28: Lause käänsi "kolmen aikaan" sanalla áigalii). Yhdistetään oikeaan.
+    for bad, good, pos in TYPO_DUPLICATES:
+        a_keys = [k for k in by_lemma.get(bad, []) if k[1] == pos]
+        g_keys = [k for k in by_lemma.get(good, []) if k[1] == pos]
+        if a_keys and g_keys:
+            for k in a_keys:
+                _merge_entry(entries[g_keys[0]], entries.pop(k))
+                by_lemma[bad].remove(k)
+                merged += 1
     print(f"Yhdistettiin {merged} rinnakkaista sanaa (saman sanan kaksoiskappaleet)")
 
 
@@ -854,8 +875,15 @@ def apply_corrections(words, details):
 
     result = []
     applied = set()
+    by_lemma_key = {}
+    for d in (corrections, eng_corrections, nob_corrections, sister_corrections):
+        for k in d:
+            by_lemma_key.setdefault(k[0], k)
     for lemma, pos, subtype, sem_type, trans in words:
         key = (lemma, pos)
+        # Sanaluokaton sana (dict-sme-eng X_smeeng.xml: nuortta-) saa sanaluokan vasta FST:ltä: korjaus hakusanan mukaan
+        if pos == UNKNOWN_POS and lemma in by_lemma_key:
+            key = by_lemma_key[lemma]
         if key in nob_corrections:
             trans = {**trans, "nob": nob_corrections[key]}
             info = details.setdefault((lemma, pos, subtype), {"freq": None, "notes": [], "meanings": [], "reverse": []})
@@ -1212,6 +1240,20 @@ def main():
         )
     ''')
 
+    # Esimerkkilauseiden varmat kirjoitusvirheet (esimerkkikorjaukset.tsv, kieliajo 2026-11-28)
+    example_fixes = []
+    if os.path.exists(os.path.join(SCRIPT_DIR, "esimerkkikorjaukset.tsv")):
+        for line in open(os.path.join(SCRIPT_DIR, "esimerkkikorjaukset.tsv"), encoding="utf-8"):
+            c = line.rstrip("\n").split("\t")
+            if not line.startswith("#") and len(c) == 4: example_fixes.append(c)
+    def fix_example(field, lang, text):
+        for f, l, wrong, right in example_fixes:
+            if f != field or l not in (lang, "*") or not text or wrong not in text:
+                continue
+            # Saamen teksti: vain kokonainen sana (ommoš -> olmmoš ei osu toiseen sanaan); "*" = kaikki kielet
+            text = re.sub(rf"(?<!\w){re.escape(wrong)}(?!\w)", right, text) if l == "*" else text.replace(wrong, right)
+        return text
+
     print("Tallennetaan sanat ja taivutusmuodot tietokantaan...")
     stats = {}
     for lemma, pos, subtype, _, trans in sorted(words_list):
@@ -1238,7 +1280,7 @@ def main():
             )
             cursor.executemany(
                 "INSERT INTO examples (word_id, lang, meaning_nr, sme, translation, source) VALUES (?, ?, ?, ?, ?, ?)",
-                [(w_id, lang, nr, sme, t, src) for sme, t, src in meaning["examples"]]
+                [(w_id, lang, nr, fix_example("sme", lang, sme), fix_example("tr", lang, t), src) for sme, t, src in meaning["examples"]]
             )
 
         cursor.executemany(
@@ -1247,12 +1289,29 @@ def main():
         )
 
         rows = []
+        # Useasta analyysista vain ne, joiden muodoissa on itse hakusana: yhdyssanan alkuosan toinen tulkinta toi
+        # vääriä muotoja (sarvvačuru: sarva + čuru -> sarvagačuru, sarvatčuru; kieliajo 2026-11-28, Divvunin
+        # oikoluku hylkäsi). Jos mikään analyysi ei tuota hakusanaa, käytetään kaikkia kuten ennen.
+        if len(word_prefixes) > 1:
+            own = [pf for pf in word_prefixes
+                   if any(lemma in generated.get(pf + sx, []) for _, sx in forms_for(pos, pf))]
+            if own:
+                word_prefixes = own
         for prefix in word_prefixes:
+            head = ""
+            if "#" in prefix:
+                last = prefix.rsplit("#", 1)[1].split("+")[0]
+                if last and lemma.lower().endswith(last.lower()) and len(lemma) > len(last):
+                    head = lemma[:-len(last)].lower()
             for tag, suffix in forms_for(pos, prefix):
                 if "+ACR" in prefix.rsplit("#", 1)[-1] and tag not in ACRONYM_TAGS:
                     continue
                 for surf in generated.get(prefix + suffix, []):
                     if surf in REJECTED_FORMS:
+                        continue
+                    # Yhdyssanan alkuosa pysyy samana kuin hakusanassa: sarvva + čuru antoi myös sarvagačuru ja
+                    # sarvatčuru (alkuosan genetiivin muunnelmat; Divvunin oikoluku hylkäsi, kieliajo 2026-11-28)
+                    if head and not surf.lower().startswith(head):
                         continue
                     if (tag, surf) not in rows:
                         rows.append((tag, surf))
@@ -1284,6 +1343,7 @@ def main():
     sme_extra.apply(cursor)
     sme_dominant.apply(cursor)
 
+    dedupe.apply(cursor)  # toistuvat käännökset, merkitykset, esimerkit ja käänteishakemiston rivit (kieliajo 2026-11-28)
     print("Luodaan tietokantaan indeksit...")
     cursor.execute("CREATE INDEX idx_lemma ON dictionary(sme_lemma COLLATE NOCASE);")
     cursor.execute("CREATE INDEX idx_trans ON dictionary(finnish_translation);")

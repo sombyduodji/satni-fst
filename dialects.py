@@ -1,9 +1,11 @@
 """Itä- ja länsisaamen merkinnät (dial="east"/"west" sanakirjoissa dict-sme-fin, dict-sme-nob ja dict-nob-sme).
 
+VARIANTS (kirjoitusasut.tsv): saman sanan kirjoitusasut yhdeksi kortiksi, dialect = 'variant'.
 SAME_WORD: saman sanan kaksi kirjoitusasua, jotka yhdistetään yhdeksi sanakortiksi. Kumpikin asu löytyy haulla.
 OTHER_WORD: eri sanat samalle asialle. Kummallakin on oma korttinsa ja linkki toiseen.
 Parit tarkisti käyttäjä, ja osa niistä sátni.orgista ja Neahttadigisánitista 2026-11-03.
 """
+import os
 
 # (itäinen, läntinen, sanaluokka)
 SAME_WORD = [
@@ -26,6 +28,25 @@ OTHER_WORD = [
     (["maŋŋebárga"], ["disdat", "disttat"], "N"),
     (["buoremus skibir"], ["buoremus olmmái"], "N"),
 ]
+# Saman sanan kirjoitusasut (tomáhta / tomáhtta, addes / addeš, čáhppes-vielgat / čáhppesvielgat): GiellaLT:n lähteissä
+# kaksi hakusanaa ilman murremerkintää. Yhdistetään yhdeksi kortiksi kuten SAME_WORD; kumpikin asu löytyy haulla.
+# Parit ja perusteet tiedostossa kirjoitusasut.tsv (käyttäjä 2026-11-29; tarkistus sátni.orgista ja korpuksesta).
+VARIANTS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kirjoitusasut.tsv")
+
+
+def spelling_variants():
+    """[(hakusana, toinen asu, sanaluokka)] tiedostosta kirjoitusasut.tsv."""
+    if not os.path.exists(VARIANTS_FILE):
+        return []
+    rows = []
+    for line in open(VARIANTS_FILE, encoding="utf-8"):
+        if line.startswith("#") or not line.strip():
+            continue
+        keep, other, pos = line.rstrip("\n").split("\t")[:3]
+        rows.append((keep, other, pos))
+    return rows
+
+
 # Käännöksen merkintä käännöksen kielellä: it = itäinen, lä = läntinen, ø = østlig, v = vestlig
 LABELS = {"fin": {"east": "it", "west": "lä"}, "nob": {"east": "ø", "west": "v"}}
 COLUMNS = {"fin": "finnish_translation", "nob": "nob_translation"}
@@ -112,6 +133,18 @@ def apply(cursor):
                            ("east", west, keep) if east_first else ("west", east, keep))
         elif not cursor.execute("SELECT 1 FROM dictionary WHERE dial_same IN (?, ?)", (east, west)).fetchone():
             print(f"  ei löydy: {east} / {west}")
+
+    merged = 0
+    for keep_lemma, other_lemma, pos in spelling_variants():
+        keep = cursor.execute("SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? AND dial_same IS NULL "
+                              "AND dial_other IS NULL", (keep_lemma, pos)).fetchone()
+        other = cursor.execute("SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? AND dial_same IS NULL "
+                               "AND dial_other IS NULL", (other_lemma, pos)).fetchone()
+        if keep and other:
+            _merge(cursor, keep[0], other[0])
+            cursor.execute("UPDATE dictionary SET dialect = 'variant', dial_same = ? WHERE id = ?", (other_lemma, keep[0]))
+            merged += 1
+    print(f"  kirjoitusasut: {merged} sanaparia yhdistetty (kirjoitusasut.tsv)")
 
     for easts, wests, pos in OTHER_WORD:
         for words, dial, others in ((easts, "east", wests), (wests, "west", easts)):

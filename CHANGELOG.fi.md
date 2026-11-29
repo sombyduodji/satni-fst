@@ -3,6 +3,27 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.2.0 — 2026-11-29
+
+Kysymys- ja korostusliitteet taivutustaulukossa, uusia sanastoja ja pelejä, 327 uutta yhdyssanaa, yksi sanakortti kahdella tavalla kirjoitetuille sanoille sekä valokuvahaku ja Lause vakiotyökaluina.
+
+- **Kysymys- ja korostusliitteet.** Jokaisen taivutustaulukon yläpuolella on valinta, joka näyttää muodot liitteen *-go* (kysymys), *-ge* (myös; kieltolauseessa -kaan, -kään), *-nai* (myös), *-son* (-kohan) tai *-han* (-han, -hän) kanssa tai ilman liitettä.
+  - *-go*- ja *-son*-liitteen kanssa verbi on ensin, kuten kysymyksessä: *oaččungo mun?*, *oaččungoson mun?*
+  - Liite tulee kieltoverbiin (*ingo*, *inge*, *inhan*). Kieltoverbi ei saa *-nai*-liitettä, eikä imperatiivi mitään liitettä. *-son* näytetään vain verbeille.
+  - Kun muotojen käännökset ovat päällä (kokeellinen), suomennokset saavat saman liitteen: *menenkö minä?*, *enkö minä mene?*, *menenköhän minä?*, *en menekään*.
+  - Liitteellisen muodon haku (*ožžogo*, *boađátgo*) avaa sanan, jonka muotoon liite voi tulla, liite valittuna ja muoto korostettuna. Suomen *tuletkohan* löytää muodon *boađátgoson*.
+  - Kaikki 603 248 muotoa tarkistettiin GiellaLT:n pohjoissaamen generaattoria vasten ja suomen muodot Voikko-oikoluvulla.
+- **Yksi kortti kahdelle kirjoitusasulle.** Noin 1 300 sanaa, jotka lähteissä on kirjoitettu kahdella tavalla, kaksoiskonsonantilla tai ilman (*tomáhta*, *tomáhtta*), *s*:llä tai *š*:llä tai *a*:lla tai *á*:lla (*addes*, *addeš*) tai yhdysmerkillä, välilyönnillä tai ilman (*čáhppesvielgat*), ovat nyt samalla kortilla. Kumpikin asu löytää sen, ja kortti näyttää toisen (*Myös: tomáhtta*). Parit tarkistettiin Pekka Sammallahden sanakirjasta ja Termwikistä sátni.orgissa; eri sanoiksi osoittautuneet, kuten *ovdal* ja *ovddal*, pysyvät erillään.
+- **Uudet sanastot:** *Olla: leat*, jossa *leat* kaikissa yhdeksässä persoonassa myönteisenä ja kieltoverbin kanssa; *Arki*-ryhmä (Kaupassa, Pankissa, Liikkeellä, Syöminen ja juominen; 54 sanaa) ja *Puut ja kasvit* (27 sanaa). Kaikissa on ääni kolmella Divvunin äänellä ja kuunteluharjoitus; 17 sanakirjan esimerkkilausetta ja lyhyet vinkit 9 sanastoon.
+- **Pronominit kaikkine muotoineen.** Pronominien kuunteluharjoituksessa ja pelissä ovat nyt kaikki listan muodot eivätkä vain *mun*, *don* …: *mu*, *munnje*, *mus*, *muinna* ja niin edelleen, yhteensä 45. Harjoituksessa yksikön, kaksikon ja monikon voi valita erikseen tai kaikki yhdessä.
+- **Pelit.** Oletuksena kolme elämää (väärä vaihtoehto himmenee ja sama sana jatkuu) tai yksi yritys omine ennätyksineen. Tulosruutu luettelee pelatut sanat. 25 uutta sanastopeliä, joista 15 inarinsaameksi, ja kuuntelupeli *Guldal*: sana kuuluu, valitse sen merkitys.
+- **327 uutta yhdyssanaa** suomen- tai norjankielisine käännöksineen ja 39 norjannosta sanoille, joilta se puuttui, GiellaLT:n vapaasta ihmisten kääntämien tekstien korpuksesta.
+- **Haku.** Suomen- ja norjankielinen haku näyttää ensin sanan, jolla on perusmerkitys (*tehdä* = *dahkat*, *hus* = *viessu*); kun sanakirja antaa useamman sanan tasavertaisina, yleisempi on ensin (*kotiin* = *ruoktot*, *tre* = *golbma*). Sanakirjasta puuttuvat yhdyssanat näytetään osina useammin, myös lukusanojen ja monikon genetiivin kanssa (*guovtte-olbmo-beavddi*).
+- **Valokuvahaku ja Lause ovat vakiotyökaluja.** Ne ovat oletuksena päällä ja voi piilottaa kohdassa Lisää → Työkalut. Valokuvahaku lukee useamman sanan oikein (*å*, *ä* tai ylimääräinen tarke *á*:n tilalla, puuttuvat *ŋ* ja *đ*, välimerkin katkaisemat palat), ja lause kuvasta osaa yhdyssanat, omistusliitteet, vertailumuodot ja uusia norjan muotoja.
+- **Parempi aineisto.** Toistuvat merkitykset, käännökset ja esimerkit poistettiin, väärin kirjoitetut kaksoiskappaleet yhdistettiin ja kirjoitusvirheitä korjattiin saamen, suomen, englannin ja espanjan esimerkeistä ja käännöksistä, kun jokainen sana tarkistettiin offline-oikolukimilla (Divvun, Voikko, Hunspell). Suomen taivutus noin 1 060 käännökselle lisää ja korjauksia kuten *veljien* ja *seisova*; norjassa substantiivina käytettyjen adjektiivien taivutus (*den voksne*).
+- **Android.** GitHub-versio on Play-version tavoin tehty Android 16:lle; inarinsaame, koltansaame ja sanaparit luetaan nekin puhelimen omalla tietokantamoottorilla (vähemmän muistia); pienempi sovellus.
+- **Korjaukset:** ?-opas matalalla vaakanäytöllä, tuplanapautukset harjoituksessa ja Lauseessa, Guldalin "ei ääntä" nopeassa uusinnassa, yksinäinen kauttaviiva taivutustaulukossa, ja hyvin vanhat puhelimet näyttävät vain ilmoituksen liian vanhasta selaimesta.
+
 ## 1.1.0 — 2026-11-26
 
 Paljon vähemmän muistia ja nopeampi käynnistys Androidilla, englanninkielinen käyttöliittymä, uudistettu sanakortti sekä uusia sanastoja ja pelejä.

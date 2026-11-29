@@ -121,6 +121,8 @@ function lauseCandidatesUncached(base, pos, exactOnly) {
   return rows
     .filter((r) => !lower || !/^\p{Lu}/u.test(r.sme_lemma))
     .filter((r) => !r.sme_lemma.includes(" ") || rows.length === 1)
+    // Saamen sidosmuoto (oarje-, badje-) ei ole lauseen sana, jos muita on (kieliajo 2026-11-28: Orun oarje- viesus)
+    .filter((r, _, all) => !/^-|-$/.test(r.sme_lemma) || all.every((x) => /^-|-$/.test(x.sme_lemma)))
     .sort((a, b) => ((want && !want.includes(a.pos)) - (want && !want.includes(b.pos))) || (a.at - b.at)
       || ((b.freq || 0) - (a.freq || 0)) || (a.nr - b.nr))
     .slice(0, 6);
@@ -628,7 +630,8 @@ function lauseSentence(tokens) {
     if (t.punct) { parts.push({ punct: t.punct }); return; }
     const s = lauseSamiForm(tokens, i);
     if (s && s.form === "") return;  // kanssa sisältyy edeltävän sanan komitatiiviin
-    parts.push({ text: s ? s.form : `[${t.raw}]` });
+    // Pelkkä saamen sidosmuoto (oarje-) ei ole sana: suomen sana hakasulkeisiin kuten tuntematon
+    parts.push({ text: s && !/^-|-$/.test(s.form) ? s.form : `[${t.raw}]` });
   });
   let out = "";
   for (const p of parts) out += p.punct ? p.punct : (out && !/[\s(]$/.test(out) ? " " : "") + p.text;

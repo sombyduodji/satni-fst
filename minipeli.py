@@ -72,8 +72,8 @@ def english(db, data, lists):
                     mt.setdefault(c[0], first(c[2], 1))
 
     def dict_en(sme, pos):
-        row = db.execute("""SELECT eng_translation FROM dictionary WHERE sme_lemma = ? AND COALESCE(eng_translation, '') <> ''
-                            ORDER BY (pos = ?) DESC, freq DESC LIMIT 1""", (sme, pos)).fetchone()
+        row = db.execute("""SELECT eng_translation FROM dictionary WHERE (sme_lemma = ? OR dial_same = ?)
+                            AND COALESCE(eng_translation, '') <> '' ORDER BY (pos = ?) DESC, freq DESC LIMIT 1""", (sme, sme, pos)).fetchone()
         if not row:
             return ""
         # "to know" -> know; pitkä selitys ("bark at reindeer and drive them ...") ei kelpaa pelin vaihtoehdoksi
@@ -122,11 +122,28 @@ KIN = {"goaski": ("äidin vanhempi sisar", "mors eldre søster", "mother's elder
        "eanu": ("eno", "mors bror", "mother's brother")}
 
 
+# Sanastot, joiden pelissä ovat kaikki rivin muodot eivätkä vain ensimmäinen (pronominien sijamuodot)
+ALL_FORMS_GAMES = ("pronominit",)
+
+
 def list_game(lst):
     """[[saame, suomi, norja, englanti], ...] sanaston riveistä: rivin ensimmäinen sana ja käännösten perusmuoto
     (kuka · kenen -> kuka). Sama saamen sana vain kerran (dát = tämä ja nämä: vain ensimmäinen merkitys)."""
     base = lambda t: (t or "").split(" · ")[0].strip()
     out, seen = [], set()
+    if lst["id"] in ALL_FORMS_GAMES:
+        # Pronominit (käyttäjä 2026-11-29): kaikki rivin muodot (mun, mu, munnje, mus, muinna) omina sanoinaan;
+        # käännösten osat " · "-erottimella samassa järjestyksessä (minä · minun · minulle · minulla · minun kanssani)
+        for r in lst["rows"]:
+            parts = {k: (r.get(k) or [""])[0].split(" · ") for k in ("fi", "nb", "en")}
+            for i, sme in enumerate(r["sme"][0]["w"]):
+                if sme in seen:
+                    continue
+                fi, nb, en = (parts[k][i].strip() if i < len(parts[k]) else "" for k in ("fi", "nb", "en"))
+                if fi and nb:
+                    seen.add(sme)
+                    out.append([sme, fi, nb, en])
+        return out
     for r in lst["rows"]:
         sme = r["sme"][0]["w"][0]
         if sme in seen or sme in LIST_GAME_SKIP:
@@ -171,17 +188,21 @@ def _lev(a, b):
 
 def variants(db, sme):
     r = db.execute("SELECT pos, freq FROM dictionary WHERE sme_lemma = ? AND freq > 0 ORDER BY freq DESC LIMIT 1", (sme,)).fetchone()
-    found = []
+    # Saman sanan kirjoitusasu (kirjoitusasut.tsv): tomáhta = tomáhtta, sihkar = sihkkar
+    found = [x[0] for x in db.execute("SELECT sme_lemma FROM dictionary WHERE dial_same = ? AND dialect = 'variant'", (sme,))]
+    found += [x[0] for x in db.execute("SELECT dial_same FROM dictionary WHERE sme_lemma = ? AND dialect = 'variant'", (sme,))]
     if r:
-        found = sorted(x[0] for x in db.execute("SELECT DISTINCT sme_lemma FROM dictionary WHERE pos = ? AND freq = ? AND sme_lemma != ?",
-                                                 (r[0], r[1], sme)) if _lev(x[0], sme) <= 2)
+        found += sorted(x[0] for x in db.execute("SELECT DISTINCT sme_lemma FROM dictionary WHERE pos = ? AND freq = ? AND sme_lemma != ?",
+                                                  (r[0], r[1], sme)) if _lev(x[0], sme) <= 2 and x[0] not in found)
+    found = list(dict.fromkeys(x for x in found if x != sme))
     return found + [x for x in EXTRA_VARIANTS.get(sme, []) if x not in found]
 
 
 # --- Inarinsaame (smn_words.py: kahden lähteen tarkistus, sama kuin sanastoissa) ---
 # Tarkistamattomat sanat: minipeli_smn_tarkistus.tsv. Järjestysluvut puuttuvat (inarinsaamen generaattoria ei ole).
 SMN_REVIEW = os.path.join(SCRIPT_DIR, "minipeli_smn_tarkistus.tsv")
-SMN_MIN_CAT = 6  # aiheesta tehdään peli vain, jos sanoja on vähintään näin monta
+SMN_MIN_CAT = 6
+PRONOUN_BASES = {"mun", "don", "son", "moai", "doai", "soai", "mii", "dii", "sii"}  # aiheesta tehdään peli vain, jos sanoja on vähintään näin monta
 
 
 def inari(db, data):
@@ -214,7 +235,11 @@ def inari(db, data):
         lst, seen_k = [], set()
         # Sama inarin sana kahdelle pohjoissaamen sanalle (nuuvt = návt ja nu, tondiet = danne ja danin): vain kerran,
         # muuten kysymyksessä olisi kaksi oikeaa vastausta
-        for w in conv(data["cats"][k]):
+        items = data["cats"][k]
+        if k == "pronouns":
+            # Inarissa vain perusmuodot (mun, tun …): sijamuotoja ei ole tarkistettu kahdesta lähteestä
+            items = [it for it in items if it[0] in PRONOUN_BASES]
+        for w in conv(items):
             if w[0] not in seen_k:
                 seen_k.add(w[0])
                 lst.append(w)
@@ -352,8 +377,10 @@ def main():
             fi, nb, lid = sanasto[sme]
             pos = "s:" + lid
         else:
-            row = db.execute("""SELECT pos, finnish_translation, nob_translation FROM dictionary WHERE sme_lemma = ?
-                               AND pos IN ('N','V','A','Adv') ORDER BY freq DESC LIMIT 1""", (sme,)).fetchone()
+            # Myös saman sanan toinen kirjoitusasu (kirjoitusasut.tsv, dialects.py: dial_same): sihkkar = sihkar
+            row = db.execute("""SELECT pos, finnish_translation, nob_translation FROM dictionary WHERE (sme_lemma = ?
+                               OR dial_same = ?) AND pos IN ('N','V','A','Adv') ORDER BY sme_lemma = ? DESC, freq DESC LIMIT 1""",
+                             (sme, sme, sme)).fetchone()
             if not row:
                 missing.append(sme)
                 continue
