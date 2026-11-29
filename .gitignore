@@ -2,6 +2,7 @@
 
 # Tietokanta (import_full_dict.py luo XML:stä ja FST:stä, ~4 min)
 satni.db
+/satni-px.db
 satni.db.uusi
 sanakirja.db
 

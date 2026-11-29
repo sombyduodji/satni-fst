@@ -34,6 +34,10 @@ def entry(lemma, pos=None):
     q = "SELECT id, sme_lemma, pos, finnish_translation, nob_translation FROM dictionary WHERE sme_lemma = ?"
     rows = db.execute(q + (" AND pos = ?" if pos else "") + " ORDER BY COALESCE(freq, 0) DESC", (lemma, pos) if pos else (lemma,)).fetchall()
     if not rows:
+        # Saman sanan toinen kirjoitusasu (kirjoitusasut.tsv, dialects.py): deike -> kortti deikke ("Myös: deike")
+        q2 = "SELECT id, sme_lemma, pos, finnish_translation, nob_translation FROM dictionary WHERE dial_same = ?"
+        rows = db.execute(q2 + (" AND pos = ?" if pos else "") + " ORDER BY COALESCE(freq, 0) DESC", (lemma, pos) if pos else (lemma,)).fetchall()
+    if not rows:
         problems.append(f"ei sanakirjassa: {lemma} {pos or ''}")
         return None
     return rows[0]
@@ -318,16 +322,16 @@ def lists():
     L.append({"id": "saa", "icon": "snow", "title": {"fi": "Sää ja lumi", "nb": "Vær og snø"},
               "rows": [row([fi], [WEATHER_NB.get(s) or (first(entry(s)[4]) if entry(s) else "")], [sme(s, None, [], fi=fi)]) for s, fi in weather]})
 
-    # Komitatiivi (käyttäjä 2026-11-23: muinna, minguin …; sama kuin lang-sme-generaattori mun+Pron+Pers+Sg1+Com)
-    prons = [("minä · minun · minulle · minulla · minun kanssani", "jeg · min · til meg · hos meg · med meg", "mun"),
-             ("sinä · sinun · sinulle · sinulla · sinun kanssasi", "du · din · til deg · hos deg · med deg", "don"),
-             ("hän · hänen · hänelle · hänellä · hänen kanssaan", "han/hun · hans/hennes · til ham/henne · hos ham/henne · med ham/henne", "son"),
-             ("me kaksi · meidän kahden · meille kahdelle · meillä kahdella · meidän kahden kanssa", "vi to · vår (to) · til oss to · hos oss to · med oss to", "moai"),
-             ("te kaksi · teidän kahden · teille kahdelle · teillä kahdella · teidän kahden kanssa", "dere to · deres (to) · til dere to · hos dere to · med dere to", "doai"),
-             ("he kaksi · heidän kahden · heille kahdelle · heillä kahdella · heidän kahden kanssa", "de to · deres (to) · til dem to · hos dem to · med dem to", "soai"),
-             ("me · meidän · meille · meillä · meidän kanssamme", "vi · vår · til oss · hos oss · med oss", "mii"),
-             ("te · teidän · teille · teillä · teidän kanssanne", "dere · deres · til dere · hos dere · med dere", "dii"),
-             ("he · heidän · heille · heillä · heidän kanssaan", "de · deres · til dem · hos dem · med dem", "sii")]
+    # Genetiivi = akkusatiivi (mu = minun, minut; käyttäjän oppikirjan mukaan 2026-11-29). Komitatiivi (käyttäjä 2026-11-23: muinna, minguin …; sama kuin lang-sme-generaattori mun+Pron+Pers+Sg1+Com)
+    prons = [("minä · minun, minut · minulle · minulla · minun kanssani", "jeg · min, meg · til meg · hos meg · med meg", "mun"),
+             ("sinä · sinun, sinut · sinulle · sinulla · sinun kanssasi", "du · din, deg · til deg · hos deg · med deg", "don"),
+             ("hän · hänen, hänet · hänelle · hänellä · hänen kanssaan", "han/hun · hans/hennes, ham/henne · til ham/henne · hos ham/henne · med ham/henne", "son"),
+             ("me kaksi · meidän kahden, meidät kaksi · meille kahdelle · meillä kahdella · meidän kahden kanssa", "vi to · vår (to), oss to · til oss to · hos oss to · med oss to", "moai"),
+             ("te kaksi · teidän kahden, teidät kaksi · teille kahdelle · teillä kahdella · teidän kahden kanssa", "dere to · deres (to), dere to · til dere to · hos dere to · med dere to", "doai"),
+             ("he kaksi · heidän kahden, heidät kaksi · heille kahdelle · heillä kahdella · heidän kahden kanssa", "de to · deres (to), dem to · til dem to · hos dem to · med dem to", "soai"),
+             ("me · meidän, meidät · meille · meillä · meidän kanssamme", "vi · vår, oss · til oss · hos oss · med oss", "mii"),
+             ("te · teidän, teidät · teille · teillä · teidän kanssanne", "dere · deres, dere · til dere · hos dere · med dere", "dii"),
+             ("he · heidän, heidät · heille · heillä · heidän kanssaan", "de · deres, dem · til dem · hos dem · med dem", "sii")]
     prow = []
     for fi, nb, s in prons:
         e = db.execute("SELECT id FROM dictionary WHERE sme_lemma = ? AND subtype = 'Pers'", (s,)).fetchone()

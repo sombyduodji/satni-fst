@@ -1271,7 +1271,12 @@ function queryDatabase(query) {
       || (b.pos === "V") - (a.pos === "V") || a.sme_lemma.localeCompare(b.sme_lemma, "se"))
     .slice(0, 30);
   // Muun kielen osuma ei estä liitepartikkelin irrotusta (saamen sana ensin)
-  if (results.some((r) => r.rank < PREFIX_RANK && !r.extraLang)) return results;
+  // Pienellä kirjoitettu haku, jonka ainoat osumat ovat isolla kirjoitettuja nimiä (ingo -> Ingo): kokeillaan myös
+  // liitepartikkelia, ja tavallinen sana tulee ennen nimeä (ingo = in + -go "enkö"; käyttäjä 2026-11-29)
+  const strongHits = results.filter((r) => r.rank < PREFIX_RANK && !r.extraLang);
+  const onlyNames = lowerQ && strongHits.length > 0
+    && strongHits.every((r) => r.sme_lemma.charAt(0) !== r.sme_lemma.charAt(0).toLowerCase());
+  if (strongHits.length && !onlyNames) return results;
   // Ei osumaa: ehkä sanan perässä on liitepartikkeli (boađátgo = boađát + -go, viesusge, dathan, myös dalle-ge ja
   // kaksi peräkkäin: dahkagohan). Partikkeli irrotetaan ja vartalo haetaan saamen sanana (perusmuoto tai taivutusmuoto).
   for (const clitic of CLITICS) {
@@ -1740,6 +1745,8 @@ function showSearch(query, results, index = 0, pushHistory = true) {
     $("fam-foot").hidden = true;
     for (const t of TABS) $("panel-" + t).hidden = true;
     $("lemma").textContent = t("noHits", query);
+    delete $("lemma").dataset.copy;
+    $("lemma").removeAttribute("title");
     $("pos-badge").hidden = true;
     $("word-sub").hidden = true;
     $("fav-btn").hidden = true;
@@ -2018,6 +2025,8 @@ function selectResult(i, pushHistory = true) {
 
   const w = data.word;
   $("lemma").textContent = shownLemma(w);
+  $("lemma").dataset.copy = shownLemma(w);
+  $("lemma").title = t("copyWord");
   $("pos-badge").hidden = false;
   $("trans-box").classList.remove("plain");
   $("pos-badge").textContent = wordClassLabel(w.pos, w.subtype).toLowerCase();  // kursiivisulkeissa pienellä: (substantiivi)
@@ -2045,7 +2054,19 @@ function selectResult(i, pushHistory = true) {
   // Merkitys, jossa on vain käyttörajoitus (go: "i spørsmål"): "(ei norjannosta)" ja rajoitus perään
   const note = first && first.restrictions ? ` (${first.restrictions})` : "";
   if (trans) trans += note;
-  if (trans) $("translation").innerHTML = labelledList(trans, settings.lang);
+  // Muiden merkitysten ensimmäinen sana perään (enintään 4 merkitystä), niin monta kuin laatikkoon mahtuu
+  // (käyttäjä 2026-11-29: čáhpodit näytti vain "mustua"; leveys ja tekstikoko ratkaisevat, fitTranslation)
+  // Jokaisesta merkityksestä ensimmäinen sana, jota ei vielä näytetä (mannat: mennä, kulkea; lähteä; olla liikkeessä …)
+  const shownW = new Set(splitList(trans).map((x) => x.replace(/\s*\([^)]*\)/g, "").trim().toLowerCase()));
+  const extra = [];
+  for (const m of ownGroup.slice(1)) {
+    if (extra.length >= 3) break;
+    const x = splitList(m.translations || m.explanations).map((y) => y.replace(/\s*\([^)]*\)/g, "").trim())
+      .find((y) => y && !shownW.has(y.toLowerCase()));
+    if (x) { shownW.add(x.toLowerCase()); extra.push(labelledList(x, settings.lang)); }
+  }
+  state.transParts = trans ? [labelledList(trans, settings.lang), ...extra] : [];
+  if (trans) $("translation").innerHTML = state.transParts[0];
   else $("translation").textContent = t("noTranslationIn")[settings.lang] + note;
   renderApertium(w, trans);
   renderEngMt(w, trans);
@@ -2062,13 +2083,15 @@ function selectResult(i, pushHistory = true) {
   void def;
   $("sme-def").hidden = true;
   // Muut merkitykset (tai muut kielet) kuvakepainikkeena käännösrivin oikeassa reunassa; nimi saavutettavuutta varten
+  // Lisää-painike kuvakkeen sijaan (käyttäjä 2026-11-29); avaa Merkitykset-välilehden
   const moreLabel = ownGroup.length > 1 ? t("otherMeanings") :
     groups.some(([lang]) => lang !== settings.lang) && $("extra-translations").hidden ? t("otherLangs") : "";
   const mm = $("more-meanings");
   mm.hidden = !moreLabel;
   mm.title = moreLabel;
   mm.setAttribute("aria-label", moreLabel);
-  mm.innerHTML = !moreLabel ? "" : ownGroup.length > 1 ? ICON_LIST : ICON_GLOBE;
+  mm.textContent = moreLabel ? t("moreBtn") : "";
+  fitTranslation();
 
   renderGradation();
   renderInfo(w);
@@ -2328,8 +2351,6 @@ function skoltFor(w) {
 
 // Analysaattorin merkintä luettavaksi (Ind+Prt+Sg3 -> preteriti, yks. 3. persoona; Pl+Ill -> monikon illatiivi).
 // Tuntemattomat osat jätetään pois; jos mitään ei tunnisteta, näytetään merkintä sellaisenaan.
-const ICON_LIST = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>`;
-const ICON_GLOBE = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>`;
 const ICON_FAMILY = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12H5v4.8M12 12h7v4.8"/></svg>`;
 
 // Sanaluokkarivi: mahtuessaan yhdellä rivillä "(substantiivi · yhdyssana: sápmi + mánná)", muuten jokainen osa omissa
@@ -2346,18 +2367,43 @@ function fitWordSub() {
   const tall = parts.some((c) => c.getBoundingClientRect().height > lineH * 1.5);
   if (tall || Math.max(...tops) - Math.min(...tops) > 2) el.classList.add("wrapped");
 }
+// Käännöslaatikko: ensimmäinen merkitys aina, muut merkitykset (pilkulla, käyttäjä 2026-11-29: vaihtoehto C) vain niin monta kuin mahtuu
+// ensimmäisen merkityksen viemille riveille, kuitenkin vähintään kahdelle riville (leveys ja tekstikoko vaihtelevat)
+function fitTranslation() {
+  const el = $("translation"), parts = state.transParts || [];
+  if (!el || parts.length < 2) return;
+  // Rivin korkeus mitataan samoissa yksiköissä kuin laatikko (CSS-zoom: computed lineHeight on zoomaamaton)
+  el.textContent = "x";
+  const lineH = el.getBoundingClientRect().height || 27;
+  el.innerHTML = parts[0];
+  const h0 = el.getBoundingClientRect().height;
+  if (!h0) { el.innerHTML = parts.join(", "); return; }  // piilossa: kaikki, sovitetaan kun näkyy
+  const maxH = Math.max(h0, lineH * 2) + lineH * 0.4;
+  for (let k = parts.length; k > 1; k--) {
+    el.innerHTML = parts.slice(0, k).join(", ");
+    if (el.getBoundingClientRect().height <= maxH) return;
+  }
+  el.innerHTML = parts[0];
+}
 if (window.ResizeObserver) {
-  let lastW = 0;
+  let lastW = 0, lastTw = 0, lastFs = "";
   new ResizeObserver((entries) => {
     const w = Math.round(entries[0].contentRect.width);
     if (w !== lastW) { lastW = w; fitWordSub(); }
   }).observe(document.documentElement);
+  // Laatikon leveys tai tekstikoko (Androidin tekstin zoomaus) muuttui: sovitetaan uudelleen (vain leveys/koko,
+  // ei korkeus, ettei sovitus itse käynnistä uutta kierrosta)
+  const row = document.querySelector(".trans-row");
+  if (row) new ResizeObserver(() => {
+    const tw = Math.round(row.getBoundingClientRect().width), fs = getComputedStyle($("translation")).fontSize;
+    if (tw !== lastTw || fs !== lastFs) { lastTw = tw; lastFs = fs; fitTranslation(); }
+  }).observe(row);
 }
 
 // --- Ohjetila (käyttäjä 2026-11-25): ?-painike näyttää näkymän osat numeroituina ja selittää ne. Aluksi sanakortti;
 // muille näkymille lisätään oma luettelo HELP_ITEMS-tauluun. Renkaat vain näkyvissä oleville osille; selitykset kaikille.
 const HELP_ITEMS = {
-  word: [["speak-btn", "speak"], ["fav-btn", "fav"], ["report-btn", "report"], ["word-forms", "forms"], ["trans-box", "trans"],
+  word: [["lemma", "lemma"], ["speak-btn", "speak"], ["fav-btn", "fav"], ["report-btn", "report"], ["word-forms", "forms"], ["trans-box", "trans"],
     ["more-meanings", "more"], ["extra-translations", "extra"], ["fam-foot", "fam"], ["tabs", "tabs"]],
 };
 let helpItems = [], helpStep = 0, helpOpenedAt = -1e9;
@@ -3973,10 +4019,12 @@ function applyTextSize() {
   if (window.SatniApp && window.SatniApp.setTextZoom) {
     window.SatniApp.setTextZoom(v === "system" ? -1 : Number(v));
     document.documentElement.style.zoom = "";
+    setTimeout(fitTranslation, 250);
     return;
   }
   const z = v === "system" ? 1 : Number(v) / 100;
   document.documentElement.style.zoom = z === 1 ? "" : String(z);
+  setTimeout(fitTranslation, 50);
 }
 
 // --- Asetukset-näkymä (2026-11-14) ---
@@ -8017,7 +8065,31 @@ function bindEvents() {
   });
   $("principal").onclick = () => { if (!$("grade-tab").hidden) { setTab("grade"); $("tabs").scrollIntoView({ block: "start", behavior: "smooth" }); } };
   $("grad-sum").onclick = () => { setTab("grade"); $("tabs").scrollIntoView({ block: "start", behavior: "smooth" }); };
-  $("more-meanings").onclick = (e) => { e.preventDefault(); setTab("meanings"); };
+  // Lisää ›: Merkitykset-välilehti ja välilehtirivi ruudun yläreunaan (käyttäjä 2026-11-29), kuten Sanaperhe
+  $("more-meanings").onclick = (e) => { e.preventDefault(); setTab("meanings"); $("tabs").scrollIntoView({ block: "start", behavior: "smooth" }); };
+  // Hakusanan napautus kopioi sen (käyttäjä 2026-11-29); Android 13+ näyttää kopioidun tekstin itse
+  const copyLemma = async () => {
+    const w = $("lemma").dataset.copy;
+    if (!w || $("lemma").closest("[hidden]")) return;
+    await copyText(w);
+    // Pieni "✓ Kopioitu" -kupla sanan yläpuolelle ja sanan pehmeä korostus (käyttäjä 2026-11-29: ystävällisempi
+    // kuin pelkkä välähdys); ilmoitusta ei tarvita, kupla kertoo saman (Android 13+ näyttää lisäksi omansa)
+    const L = $("lemma");
+    L.classList.remove("copied"); void L.offsetWidth; L.classList.add("copied");
+    let b = $("copy-bubble");
+    if (!b) {
+      b = Object.assign(document.createElement("span"), { id: "copy-bubble", className: "copy-bubble" });
+      b.setAttribute("role", "status");
+      L.parentNode.insertBefore(b, L.nextSibling);
+    }
+    b.textContent = "✓ " + t("sentCopied");
+    b.style.left = `${L.offsetLeft + Math.min(L.offsetWidth, 260) / 2}px`;
+    b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+    clearTimeout(copyLemma.timer);
+    copyLemma.timer = setTimeout(() => { b.classList.remove("show"); L.classList.remove("copied"); }, 1400);
+  };
+  $("lemma").onclick = copyLemma;
+  $("lemma").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyLemma(); } };
   $("fam-foot").onclick = (e) => { e.preventDefault(); setTab("family"); $("tabs").scrollIntoView({ block: "start", behavior: "smooth" }); };
   // Tuplanapautus "Näytä kaikki" -painikkeeseen: toinen napautus osui riviin, joka liukui painikkeen paikalle, ja avasi
   // satunnaisen sanan (yötesti 2026-11-25). Rivilinkit eivät toimi hetkeen laajennuksen jälkeen.
