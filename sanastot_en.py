@@ -14,7 +14,12 @@ HINTS = {"viikonpaivat": "vuossárga = Monday · vuossárgga = on Monday",
          "kuukaudet": "ođđajagemánnu = January · ođđajagemánu = January's · ođđajagemánus = in January",
          "suunnat": "davvi = north · davvin = in the north · davás = northwards",
          "suku": "Sámi has different words for the father's and the mother's siblings",
-         "pronominit": "Sámi has its own form for two · moai = we two · mii = we (three or more)"}
+         "pronominit": "Sámi has its own form for two · moai = we two · mii = we (three or more)",
+         "vuodenajat": "the Sámi year has eight seasons · giđđadálvi = late winter · giđđadálvvis = in late winter",
+         "aika": "iđit = morning · iđđes = in the morning · eahket = evening · eahkes = in the evening",
+         "porot": "reindeer have their own words by age and sex · áldu = doe · vuonjal = doe in its second year",
+         "kysymykset": "the question word inflects · gii = who · gean = whose · geasa = to whom",
+         "varit": "adjectives have their own form before a noun · vielgat = white · vilges muohta = white snow"}
 
 SECTIONS = {
     "vuodenajat": ["Spring", "Summer", "Autumn", "Winter"],
@@ -195,3 +200,28 @@ import marjat as _mar
 TITLES["marjat"] = "Berries, fruit and vegetables"
 SECTIONS["marjat"] = [t[2] for t in _mar.SECTIONS]
 ROWS["marjat"] = {a[0]: [_mar.EN[a[0]]] for a in _mar.WORDS}
+
+# Arki (arki.py, 2026-11-26): englanti käsin listan omista tiedoista
+import arki as _arki
+for _k, _h in _arki.HINTS.items():
+    HINTS[_k] = _h[2]
+import kasvit as _kasvit
+for _k, _h in _kasvit.HINTS.items():
+    HINTS[_k] = _h[2]
+for _l in _arki.LISTS + _kasvit.LISTS:
+    _w = _arki.words if _l in _arki.LISTS else _kasvit.words
+    TITLES[_l[0]] = _l[2][2]
+    SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]
+    ROWS[_l[0]] = {w[0]: [w[4]] for w in _w(_l)}
+# Arjen sanastojen esimerkit (arki.EX)
+for _e in _arki.EX.values():
+    EXAMPLES[_e[0]] = _e[3]
+for _e in _kasvit.EX.values():
+    EXAMPLES[_e[0]] = _e[3]
+# Olla: leat (leat.py, 2026-11-28)
+import leat as _leat
+for _l in _leat.LISTS:
+    TITLES[_l[0]] = _l[2][2]
+    SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]
+    ROWS[_l[0]] = {w[0]: [w[4]] for w in _leat.words(_l)}
+    HINTS[_l[0]] = _leat.HINTS[_l[0]][2]

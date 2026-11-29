@@ -48,7 +48,13 @@ def form(word_id, tag):
     return sorted(forms, key=lambda f: (f == lemma and len(forms) > 1, -SEEN[f.lower()]))[0]
 
 
+# Muodot, joita lang-fin ei tuota (fin_forms puuttuu); Voikon analyysi vahvistaa sanan ja sijan (yötesti 2026-11-26)
+FIN_FORM_EXTRA = {("syystalvi", "Sg+Ade"): "syystalvella"}
+
+
 def fin_form(word, cell):
+    if (word, cell) in FIN_FORM_EXTRA:
+        return FIN_FORM_EXTRA[(word, cell)]
     row = db.execute("SELECT forms FROM fin_forms WHERE word = ?", (word,)).fetchone()
     if not row:
         return None
@@ -226,6 +232,7 @@ def lists():
                ("syystalvi", "høstvinter", "čakčadálvi", ["Sg+Loc"], "loka–marraskuu"),
                ("talvi", "vinter", "dálvi", ["=dálvet"], None)]
     L.append({"id": "vuodenajat", "icon": "season", "title": {"fi": "Vuodenajat (8)", "nb": "Årstider (8)"},
+              "hint": {"fi": "saamelaisessa vuodessa kahdeksan vuodenaikaa · giđđadálvi = kevättalvi · giđđadálvvis = kevättalvella", "nb": "åtte årstider i det samiske året · giđđadálvi = vårvinter · giđđadálvvis = på vårvinteren"},
               "rows": [row([fi, fin_form(fi, "Sg+Ade")], [nb, NB_WHEN[nb]], [sme(s, "N", tags, fi=fi, nb=nb)],
                            {"fi": note, "nb": NB_MONTHS[note]} if note else None)
                        for fi, nb, s, tags, note in seasons]})
@@ -243,6 +250,7 @@ def lists():
             ("aikaisin", "tidlig", "árrat", []), ("myöhään", "sent", "maŋŋit", []),  # 1334, 384
             ("kohta, pian", "snart", "fargga", []), ("äsken, vasta", "nettopp", "easkka", [])]  # 2471, 931
     L.append({"id": "aika", "icon": "clock", "title": {"fi": "Vuorokausi", "nb": "Døgnet"},
+              "hint": {"fi": "iđit = aamu · iđđes = aamulla · eahket = ilta · eahkes = illalla", "nb": "iđit = morgen · iđđes = om morgenen · eahket = kveld · eahkes = om kvelden"},
               "rows": [row([fi] + ([fin_form(fi, "Sg+Ade")] if tags and fin_form(fi, "Sg+Ade") and fi not in ("keskipäivä", "keskiyö") else []),
                            [nb] + ([NB_WHEN[nb]] if nb in NB_WHEN else []), [sme(s, None, tags, fi=fi, nb=nb)]) for fi, nb, s, tags in time]})
 
@@ -291,6 +299,7 @@ def lists():
     COLOUR_EX = {k: {"sme": a, "fi": b, "nb": c} for k, (a, b, c) in COLOUR_EX.items()}
     colours = ["vielgat", "čáhppat", "ruoksat", "alit", "ruoná", "fiskat", "ruškat", "ránis", "oránša"]
     L.append({"id": "varit", "icon": "palette", "title": {"fi": "Värit", "nb": "Farger"},
+              "hint": {"fi": "adjektiivilla oma muoto substantiivin edessä · vielgat = valkoinen · vilges muohta = valkoinen lumi", "nb": "adjektivet har egen form foran substantivet · vielgat = kvit · vilges muohta = kvit snø"},
               "rows": [dict(row([first(entry(s, "A")[3])], [first(entry(s, "A")[4])], [sme(s, "A", ["Attr"])]), ex=COLOUR_EX[s]) for s in colours]})
 
     deer = [("boazu", None), ("eallu", "tokka, porokarja"), ("áldu", None), ("sarvvis", "hirvas, kuohitsematon urosporo"),
@@ -298,6 +307,7 @@ def lists():
             ("vuonjal", "vuonelo, naarasporo toisella ikävuodella"), ("varit", "urakka, urosporo toisella ikävuodella"), ("rotnu", "maho vaadin"),
             ("gárdi", "aitaus, poroerotusaita")]
     L.append({"id": "porot", "icon": "deer", "title": {"fi": "Porot", "nb": "Rein"},
+              "hint": {"fi": "poroille omat sanat iän ja sukupuolen mukaan · áldu = vaadin · vuonjal = vuonelo (toinen ikävuosi)", "nb": "egne ord for rein etter alder og kjønn · áldu = simle · vuonjal = simle i toårsalderen"},
               "rows": [row([fi or first(entry(s, "N")[3])], [first(entry(s, "N")[4])], [sme(s, "N", [])]) for s, fi in deer]})
 
     weather = [("dálki", "sää"), ("muohta", "lumi"), ("vahca", "vitilumi, uusi lumi"), ("cuoŋu", "hanki"), ("oppas", "umpilumi"),
@@ -364,7 +374,9 @@ def lists():
         f = QFORMS.get(r["sme"][0]["w"][0])
         if f:
             r["sme"][0]["w"], r["fi"], r["nb"] = f[0], [f[1]], [f[2]]
-    L.append({"id": "kysymykset", "icon": "question", "title": {"fi": "Kysymyssanat", "nb": "Spørreord"}, "rows": qrows})
+    L.append({"id": "kysymykset", "icon": "question", "title": {"fi": "Kysymyssanat", "nb": "Spørreord"},
+              "hint": {"fi": "kysymyssana taipuu · gii = kuka · gean = kenen · geasa = kenelle", "nb": "spørreordet bøyes · gii = hvem · gean = hvem sin · geasa = til hvem"},
+              "rows": qrows})
 
     greet = [("Bures!", "hei, terve", "hei"), ("Buorre iđit", "hyvää huomenta", "god morgen"), ("Buorre beaivi", "hyvää päivää", "god dag"),
              ("Buorre eahket", "hyvää iltaa", "god kveld"), ("Mo manná?", "mitä kuuluu?", "hvordan går det?"),
@@ -390,6 +402,56 @@ def lists():
     import marjat
     L.append({"id": "marjat", "icon": "berry", "title": {"fi": "Marjat, hedelmät ja kasvikset", "nb": "Bær, frukt og grønnsaker"},
               "rows": [row([fi], [nb], [sme(s_, "N", [], fi=fi, nb=nb)]) for s_, fi, nb in marjat.WORDS]})
+    # Arki (arki.py, käyttäjä 2026-11-26): kauppa, pankki, liikkuminen, syöminen; aluksi vain sanoja
+    import arki
+    import kasvit
+
+    # Sama sana voi olla sanakirjassa kahdesti (beassi = pesä ja tuohi): sanakortti sille, jonka suomi täsmää
+    def sme_fi(s_, pos, fi, nb):
+        out = sme(s_, pos, [], fi=fi, nb=nb)
+        for wid, fis in db.execute("SELECT id, finnish_translation FROM dictionary WHERE sme_lemma = ? AND pos = ?", (s_, pos)):
+            if fi.lower() in [x.strip().lower() for x in re.split(r"[,;]", fis or "")]:
+                out["id"] = wid
+                break
+        return out
+    for lst in arki.LISTS:
+        rows = [row([fi], [nb], [sme_fi(s_, pos, fi, nb)]) for s_, pos, fi, nb, _en in arki.words(lst)]
+        for r in rows:
+            e = arki.EX.get(r["sme"][0]["w"][0])
+            if e:
+                r["ex"] = {"sme": e[0], "fi": e[1], "nb": e[2]}
+        lst_d = {"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows}
+        if lst[0] in arki.HINTS:
+            lst_d["hint"] = {"fi": arki.HINTS[lst[0]][0], "nb": arki.HINTS[lst[0]][1]}
+        # Esimerkkilauseellinen lista apusanojen tapaan: sana ja merkitys, alla esimerkki (sanastot.js: layout "ex")
+        if any(r.get("ex") for r in rows):
+            lst_d["layout"] = "ex"
+        L.append(lst_d)
+    # Puut ja kasvit (kasvit.py, 2026-11-26), Luonto-ryhmään
+    for lst in kasvit.LISTS:
+        rows = [row([fi], [nb], [sme_fi(s_, pos, fi, nb)]) for s_, pos, fi, nb, _en in kasvit.words(lst)]
+        for r in rows:
+            e = kasvit.EX.get(r["sme"][0]["w"][0])
+            if e:
+                r["ex"] = {"sme": e[0], "fi": e[1], "nb": e[2]}
+        lst_d = {"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows}
+        if lst[0] in kasvit.HINTS:
+            lst_d["hint"] = {"fi": kasvit.HINTS[lst[0]][0], "nb": kasvit.HINTS[lst[0]][1]}
+        if any(r.get("ex") for r in rows):
+            lst_d["layout"] = "ex"
+        L.append(lst_d)
+    # Olla: leat ja kieltoverbi (leat.py, käyttäjä 2026-11-28), Ihmiset-ryhmään pronominien perään. Napautus avaa
+    # leat-verbin sanakortin (kielteisissä kieltoverbin ii)
+    import leat
+    lid = {}
+    for v in ("leat", "ii"):
+        e = db.execute("SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = 'V'", (v,)).fetchone()
+        lid[v] = e[0] if e else None
+    for lst in leat.LISTS:
+        rows = [row([fi], [nb], [{"w": [s_], "id": lid["ii" if len(s_.split()) == 3 else "leat"], "fi": fi, "nb": nb}])
+                for s_, pos, fi, nb, _en in leat.words(lst)]
+        L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows,
+                  "hint": {"fi": leat.HINTS[lst[0]][0], "nb": leat.HINTS[lst[0]][1]}})
     # Kellonajat (kello.py ja kello.json, käyttäjä 2026-11-23): kello, saame ja suomi; norjaksi ja englanniksi
     # digitaalinen aika. Napautus soittaa Biretin lauseen (audio/w/kello-<i>-sme.ogg)
     clock = json.load(open(os.path.join(SCRIPT_DIR, "kello.json"), encoding="utf-8"))["rows"]
@@ -465,6 +527,12 @@ SECTIONS["elaimet"] = [(t[0], t[1], t[3]) for t in _ela.SECTIONS]
 # Marjojen, hedelmien ja kasvisten osiot (marjat.py)
 import marjat as _mar
 SECTIONS["marjat"] = [(t[0], t[1], t[3]) for t in _mar.SECTIONS]
+# Arjen sanastojen osiot (arki.py)
+import arki as _arki
+import kasvit as _kasvit
+import leat as _leat
+for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS:
+    SECTIONS[_l[0]] = [(sec[0], sec[1], [w[0] for w in sec[3]]) for sec in _l[3]]
 # Apusanojen osiot samasta tiedostosta (apusanat.py)
 import apusanat as _apu
 for _spec in _apu.LISTS:

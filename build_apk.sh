@@ -48,7 +48,7 @@ VERSION_CODE=$(python3 -c "import version; print(version.VERSION_CODE)") || exit
 [ "$1" = "--beta" ] && VERSION="${BETA_VERSION:-$(python3 release.py beta)}"
 
 # Väliaikaiset tiedostot (Gradle, käännös, debug-avain) välimuistikansioon, ei projektikansioon. Debug-avain on
-# $CACHE_DIR/home/.android/debug.keystore: ANDROID_USER_HOME osoittaa siihen, koska root-käyttäjänä (WSL)
+# $CACHE_DIR/home/.android/debug.keystore: ANDROID_USER_HOME osoittaa siihen, koska root-käyttäjänä (esim. WSL)
 # Android-työkalut käyttäisivät muuten /root/.android-kansiota ja loisivat uuden avaimen (eri allekirjoitus, päivitys
 # ei asennu vanhan DEV-version päälle; 2026-11-13)
 mkdir -p "$CACHE_DIR/home" "$CACHE_DIR/build" || exit 1
@@ -81,7 +81,7 @@ if [ "${OUT%.aab}" != "$OUT" ]; then
 0"
 else
     CHECK=$(docker run --rm -v "$(dirname "$BUILT")":/apk:ro satni-fst-android-build sh -c \
-    "BT=/opt/android-sdk/build-tools/35.0.0; \$BT/apksigner verify --print-certs /apk/$(basename "$BUILT") && \$BT/aapt dump badging /apk/$(basename "$BUILT") | grep -c application-debuggable" 2>&1)
+    "BT=\$(ls -d /opt/android-sdk/build-tools/* | sort -V | tail -1); \$BT/apksigner verify --print-certs /apk/$(basename "$BUILT") && \$BT/aapt dump badging /apk/$(basename "$BUILT") | grep -c application-debuggable" 2>&1)
 fi
 if ! echo "$CHECK" | grep -qi "certificate SHA-256 digest: $RELEASE_CERT_SHA256"; then
     echo "VIRHE: APK ei ole allekirjoitettu julkaisuavaimella:"; echo "$CHECK" | head -5; exit 1

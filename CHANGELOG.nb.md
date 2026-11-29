@@ -3,6 +3,26 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.2.0 — 2026-11-29
+
+Spørre- og fokuspartikler i bøyningstabellen, nye ordlister og spill, 327 nye sammensatte ord, ett ordkort for ord med to skrivemåter, og bildesøk og Lause som faste verktøy.
+
+- **Spørre- og fokuspartikler.** Over hver bøyningstabell kan du velge formene med *-go* (spørsmål), *-ge* (også; i nektende setninger: heller), *-nai* (også), *-son* (mon tro) eller *-han* (jo), eller uten partikkel.
+  - Med *-go* og *-son* kommer verbet først, som i et spørsmål: *oaččungo mun?*, *oaččungoson mun?*
+  - Nektingsverbet får partikkelen (*ingo*, *inge*, *inhan*). Det får ikke *-nai*, og imperativ får ingen. *-son* vises bare for verb.
+  - Søk på en form med partikkel (*ožžogo*, *boađátgo*) åpner ordet som partikkelen kan høre til, med partikkelen valgt og formen markert.
+  - Alle 603 248 formene ble kontrollert mot GiellaLTs nordsamiske generator.
+- **Ett kort for to skrivemåter.** Rundt 1 300 ord som er skrevet på to måter i kildene, med eller uten dobbel konsonant (*tomáhta*, *tomáhtta*), med *s* eller *š* eller *a* eller *á* (*addes*, *addeš*), eller med eller uten bindestrek eller mellomrom (*čáhppesvielgat*), har nå ett felles kort. Begge skrivemåtene finner det, og kortet viser den andre (*Også: tomáhtta*). Parene ble kontrollert mot Pekka Sammallahtis ordbok og Termwiki på sátni.org; par som viste seg å være ulike ord, som *ovdal* og *ovddal*, holdes adskilt.
+- **Nye ordlister:** *Olla: leat* (Å være) med *leat* i alle ni personer, bekreftende og med nektingsverb; gruppen *Arki* (I butikken, I banken, På farten, Mat og drikke; 54 ord) og *Trær og planter* (27 ord). Alle har lyd med tre Divvun-stemmer og lytteøvelse; 17 eksempelsetninger fra ordboka og korte tips til 9 lister.
+- **Pronomen med alle former.** Lytteøvelsen og spillet for *Pronomen* har nå alle formene i listen, ikke bare *mun*, *don* …: *mu*, *munnje*, *mus*, *muinna* og så videre, 45 i alt. I øvelsen kan entall, totall og flertall velges hver for seg eller alle sammen.
+- **Spill.** Tre liv som standard (et feil svar blir grått og samme ord fortsetter), eller ett forsøk med egne rekorder. Resultatskjermen viser ordene som ble spilt. 25 nye ordlistespill, 15 av dem på enaresamisk, og lyttespillet *Guldal*: et ord sies, velg betydningen.
+- **327 nye sammensatte ord** med finsk eller norsk oversettelse, og 39 norske oversettelser til ord som manglet det, fra GiellaLTs frie korpus av menneskeoversatte tekster.
+- **Søk.** Søk på finsk og norsk viser først ordet med grunnbetydningen (*tehdä* = *dahkat*, *hus* = *viessu*); når ordboka gir flere ord likestilt, kommer det vanligste først (*kotiin* = *ruoktot*, *tre* = *golbma*). Sammensatte ord som mangler i ordboka vises oftere i deler, også med tallord og flertall genitiv (*guovtte-olbmo-beavddi*).
+- **Bildesøk og Lause er faste verktøy.** Bildesøk (Android) og setningsfanen Lause (finsk grensesnitt) er på som standard og kan skjules under Mer → Verktøy. Bildesøket leser flere ord riktig (*å*, *ä* eller en ekstra aksent lest for *á*, manglende *ŋ* og *đ*, biter delt av tegnsetting), og setning fra bilde klarer sammensatte ord, eiendomssuffiks, komparasjon og flere norske former.
+- **Bedre data.** Gjentatte betydninger, oversettelser og eksempler ble fjernet, feilstavede dobbeltord slått sammen og skrivefeil rettet i samiske, finske, engelske og spanske eksempler og oversettelser, etter at hvert ord ble kontrollert med stavekontroller uten nett (Divvun, Voikko, Hunspell). Finsk bøyning for rundt 1 060 flere oversettelser; norsk bøyning av adjektiv brukt som substantiv (*den voksne*).
+- **Android.** GitHub-versjonen er laget for Android 16 som Play-versjonen; enaresamisk, skoltesamisk og ordpar leses også med telefonens egen databasemotor (mindre minne); en mindre app.
+- **Rettelser:** ?-veiledningen på lave liggende skjermer, dobbelttrykk i øvelser og Lause, Guldal «ingen lyd» ved rask gjentakelse, en ensom skråstrek i bøyningstabeller, og svært gamle telefoner viser bare meldingen om for gammel nettleser.
+
 ## 1.1.0 — 2026-11-26
 
 Mye mindre minne og raskere oppstart på Android, engelsk brukergrensesnitt, et fornyet ordkort og nye ordlister og spill.

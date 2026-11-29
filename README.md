@@ -29,23 +29,28 @@ Sátni FST combines the open dictionaries and morphology of [GiellaLT](https://g
 ## Features
 
 - About 80 000 North Sámi words, about 74 000 of them with full inflection tables
-  (all moods for verbs, cases in singular and plural for nominals)
+  (all moods for verbs, cases in singular and plural for nominals), with the question and focus endings
+  *-go*, *-ge*, *-nai*, *-son* and *-han* (*oaččungo mun?*)
 - Consonant gradation shown in colour (strong grade GD / weak grade HD)
 - Translations in Finnish and Norwegian, and for some words English, Spanish, Inari, Lule and Southern Sámi
 - Search with a North Sámi word, an inflected form (*dagan* → *dahkat*) or a Finnish/Norwegian word, also with a
-  clitic (*boađátgo*, *tuletko* → *boahtit*); the word card explains the clitic and shows it in Finnish too
+  clitic (*boađátgo*, *tuletko* → *boahtit*); the word card explains the clitic and shows it in Finnish too;
+  words written in two ways (*tomáhta* / *tomáhtta*) share one card that either spelling finds
 - "Did you mean" when Sámi letters are missing (*boadatgo* → *boađátgo*, *cahci* → *čáhci*)
 - Pronunciation with Divvun's speech synthesis (voices Biret, Máhtte, Sunná; needs a network connection)
 - Word lists by topic with pronunciation (numbers, days and months, family, colours, question words, reindeer,
   weather …) and, with the Finnish user interface, a listening practice
-- A word game: pick the right translation or write the word in Sámi, with levels and topic games
+- A word game: pick the right translation or write the word in Sámi, with three lives, levels, topic games and
+  the listening game *Guldal*
 - Related words in other Sámi languages from Álgu, and Sámi place names in Norway from Kartverket
-- Android, photo search (switch on under *More → Tools*): tap a marked word for its translation, or translate a whole
+- Android, photo search (on by default; hide it under *More → Tools*): tap a marked word for its translation, or translate a whole
   sentence; the text is recognised on the phone with Google ML Kit and, for unknown Sámi words, the National
   Library of Norway's Sámi Tesseract model. The photo stays on the phone and no usage statistics are sent.
   Inari and Skolt Sámi photos are experimental
-- Experimental: a Finnish-to-North-Sámi sentence translator, Inari Sámi in the game and word lists, and Skolt Sámi
-  translations on the word card (switch on under *More → Tools* and *Translation languages*)
+- *Lause* (Finnish user interface): a short Finnish sentence becomes North Sámi and back, built from the
+  dictionary's words and forms
+- Experimental: Inari Sámi in the game and word lists, and Skolt Sámi translations on the word card (switch on under
+  *More → Tools* and *Translation languages*)
 - Experimental translation languages (off by default): machine-translated English, Spanish and German, Finnish
   suggestions, and search in Skolt Sámi
 - User interface in Finnish, Norwegian or English, light and dark theme, history and favourites
@@ -106,7 +111,7 @@ The finished apps are built from these steps. Most build steps run in Docker, so
 |---|---|---|
 | 1. Download the GiellaLT dictionaries | `./hae_sanakirjat.sh` | git |
 | 2. Build the database (`satni.db`, ~10 min) | `python3 import_full_dict.py` | Python 3, [HFST](https://hfst.github.io/) (`hfst-lookup`) |
-| 3. Desktop apps (AppImage + Windows) | `./build.sh` | Docker; a Windows PC or VM for the Windows build (see `build_qt_exe.sh`) |
+| 3. Desktop apps (AppImage + Windows) | `./build.sh` | Docker; a Windows PC or VM for the Windows build (see `build_qt_exe.sh`), or GitHub Actions: *Windows build* (`packaging/windows/build.ps1`, data pinned in `packaging/windows/web-data.txt`) |
 | 4. Android app (APK) | `./build_apk.sh` | Docker |
 | 5. Release | attach `dist/Satni_FST-x86_64.AppImage`, `dist/satni-fst-windows.zip` and `dist/satni-fst.apk` to a GitHub release | — |
 | 6. Home page (GitHub Pages) | `./julkaise_sivu.sh` (`--vain-kokoa` builds it without publishing) | git |
@@ -135,6 +140,23 @@ The compiled FST models are included in [`src/fst/`](src/fst/SOURCE.md), so buil
 [lang-sme](https://github.com/giellalt/lang-sme) yourself is not necessary.
 
 Comments in the source code are in Finnish; the release notes and commit messages are in English.
+
+## Code signing policy
+
+The Windows version is built automatically from this repository on GitHub's own Windows machines
+([.github/workflows/windows.yml](.github/workflows/windows.yml)), so each release can be traced back to the source code.
+Free code signing of the Windows version through [SignPath Foundation](https://signpath.org/) has been applied for;
+until it is in place, `satni-fst-windows.zip` is not signed and Windows may show "Windows protected your PC"
+(choose *More info → Run anyway*). Check the download against `SHA256SUMS.txt` in the release.
+The Android app is signed with the project's own release key (certificate SHA-256 `72:72:96:76:42:81:E2:01:46:F9…`),
+the same for Google Play and GitHub.
+
+- Committers and reviewers: [Juha Somby (sombyduodji)](https://github.com/sombyduodji)
+- Approvers: [Juha Somby (sombyduodji)](https://github.com/sombyduodji)
+
+Privacy: Sátni FST sends no usage statistics and has no account. The only network use is the word sent to the
+Divvun speech service when you press the speaker to hear a word you have not listened to before.
+Privacy policy: <https://sombyduodji.github.io/satni-fst/privacy.html>
 
 ## Licence
 

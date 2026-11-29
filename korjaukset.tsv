@@ -12,6 +12,7 @@
 #
 # - sanaluokka kuten tietokannassa: N, V, A, Adv, Num, Pron, Pcle, Po, Pr, CC, CS, Interj, Cmp, MWE
 # - suomennokset pilkulla eroteltuina; ne KORVAAVAT XML:n suomennokset
+# - " | " erottaa erilliset merkitykset (giella: kieli | ansa); ensimmäinen on päämerkitys
 # - suomennokseksi pelkkä "-" poistaa sanan kokonaan
 # - jos sanaa ei ole XML:ssä, se lisätään uutena
 #
@@ -23,7 +24,7 @@ moai	Pron	me (2)
 doai	Pron	te (2)
 soai	Pron	he (2)
 
-# Yleisiä sanoja ilman suomennosta, käyttäjän tarkistamat 2026-11-02 (docs/puuttuvat-suomennokset.md)
+# Yleisiä sanoja ilman suomennosta, käyttäjän tarkistamat 2026-11-02 (muistiinpanot/puuttuvat-suomennokset.md)
 maiddai	Adv	myös
 máid	Adv	myös
 eisseváldi	N	viranomainen, virkavalta
@@ -589,7 +590,7 @@ oappážat (pl,), oappážagat	N	-
 # kuvahaussa ML Kitin väärin lukema ii (käyttäjän kuva 2026-11-20)
 li	Interj	-
 
-# Suomennosten tarkistus 2026-11-20 (docs/suomennosten-tarkistus-2026-11-20.md): viitesanakirjat osoittivat
+# Suomennosten tarkistus 2026-11-20 (muistiinpanot/suomennosten-tarkistus-2026-11-20.md): viitesanakirjat osoittivat
 # epäilyttävät sanat, korjaus omaa sanavalintaa ja tarkistettu norjannosta (GiellaLT dict-sme-nob) vasten.
 # Käyttötesti: Poimi lause chrF 56,66 -> 56,74, lausekääntäjä 51,27 -> 51,31.
 # ektui: oli "ehdolla" (norja: i forhold til, sammenlignet med)
@@ -883,3 +884,25 @@ mugga	N	muki, kannu
 sisriikkalaš	A	kotimainen, valtakunnallinen
 # giđđageassi: oli "suvi" (norja: forsommer)
 giđđageassi	N	alkukesä
+# Merkitysten järjestys (2026-11-26): suomessa harvinaisempi merkitys oli ensin; norja, englanti ja espanja samaa mieltä
+# (olmmái jätettiin ennalleen: monikko olbmát = ystävät, testi 2026-11-26)
+giella	N	kieli | ansa
+# Englannin kirjoitusvirheet (kieliajo 2026-11-28, Hunspell en_GB/en_US): untill, Corvux, russian, jewish; nuortta-:n englannin
+# sarakkeessa oli saksaa (Nielsenin saksankielinen selitys); báiski: Larus canus on kalalokki (common gull), ei herring-gull (Larus argentatus)
+otnážii	Adv		until today
+garjá	N		Corvus corax (raven), Corvus cornix (crow)
+gását	N		sailor on Russian vessel, big strong worker, big stupid schoolboy
+juvdálaš	A		Jew, Jewish
+nuortta-	N		in compounds: (south-)east
+báiski	N		Larus canus (common gull)
+# mielamielbargu: suomennos oli kopioitu alkuosasta mielamiel- (mieleinen, mieli-); osien merkitys: mielamiel- = mieluisa, bargu = työ (kieliajo 2026-11-29: Lause käänsi 'mieleinen työ' = Mielamielbargu bargu)
+mielamielbargu	N	mieluisa työ
+# Yhdyssanan suomennos kopioitu alkuosasta (kieliajo 2026-11-29); suomennos osien merkityksistä
+jorggobealli	N	nurja puoli
+suolaboazu	N	varastettu poro
+suollemas ášši	N	salainen asia
+váimmoguovdobiebmu	N	lempiruoka
+čoavjegussa	N	tiine lehmä
+dulvejohka	N	tulviva joki
+# Sulkeet auki (kieliajo 2026-11-29)
+dulbestit	V	tasoittaa (päältä, nopeasti), jyrätä (päältä), latistaa
