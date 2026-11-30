@@ -91,6 +91,9 @@ North Sámi morphology: GiellaLT lang-sme
   Licence: GNU GPL version 3 (GPL-3.0.txt)
   Source: https://github.com/giellalt/lang-sme
   The inflection tables were generated with it.
+  Also the possessive forms (eadnán, ruovttustis) and comparative and
+  superlative forms in all cases (data/satni-px.db), checked with the
+  same analyser and the Divvun speller.
 
 Inari Sámi inflection (photos, experimental): GiellaLT lang-smn
 (Giellatekno, UiT)
@@ -124,6 +127,8 @@ Finnish inflection: GiellaLT lang-fin, based on the Omorfi lexicon
 others)
   Licence: GNU GPL version 3 (GPL-3.0.txt)
   Source: https://github.com/giellalt/lang-fin
+  Also the Finnish possessive forms of the translations (äitini,
+  kodissaan), checked with Voikko (build tool only, not distributed).
 
 English translations from Wiktionary (where GiellaLT has no English)
   © Wiktionary contributors, https://en.wiktionary.org

@@ -26,7 +26,7 @@ const UI_TEXTS = {
     ocrWorking: "Tunnistetaan tekstiä…", ocrFinding: "Haetaan sanoja…", ocrSecond: "tarkistetaan epävarmoja sanoja…",
     ocrFound: (n) => `Sanakirjan sanoja ${n} · napauta sanaa · zoomaa sormilla`,
     ocrSami: "Saame", ocrUiLang: "Suomi", ocrDirTitle: "Kuvan kieli ja käännös",
-    ocrLangs: { sme: "Pohjoissaame", smn: "Inarinsaame", sms: "Koltansaame", fin: "Suomi", nob: "Norja" }, ocrOffer: { smn: "Kuvassa on inarinsaamea. Otetaanko inarinsaame käyttöön?", sms: "Kuvassa on koltansaamea. Otetaanko koltansaame käyttöön?" }, ocrViaFinShort: "suomen kautta, likimääräinen", ocrFromLabel: "Kuvan kieli", sentPick: "Poimi lause", sentTitle: "Lause kuvasta", sentWords: "Sanat kuvasta · napauta muuttaaksesi", sentCopy: "Kopioi", sentCopied: "Kopioitu", sentGist: "Sana sanalta koottu, suuntaa antava.", sentUnknown: "tunnistamaton", sentCmpHint: "Yhdyssana koottu osista; napauta sanaa nähdäksesi osat", sentName: "nimi", sentInPhoto: "Kuvassa:", sentWhat: "Mikä sana se on?", sentKeep: "Jätä kääntämättä", sentDone: "Valmis", sentMeaning: "merkitys", sentEditWord: "Muokkaa", sentOpen: "Sanakirja", sentTapWord: "Napauta lauseen sanaa", sentSplit: "Jaa osiin", sentSplitShort: "yhdyssanan osat itse", sentSplitHint: "Napauta kirjainten väliin, mistä sana jakautuu", ocrLangsTitle: "Kuvan kielet", ocrTargetsTitle: "Käännöskielet", ocrLangsNote: "Inarin- ja koltansaamen sanasto otetaan muistiin vasta, kun kieli valitaan.", ocrHint: { smn: "Kuvassa voi olla inarinsaamea. Sen voi ottaa kuvan kieleksi asetuksista.", sms: "Kuvassa voi olla koltansaamea. Sen voi ottaa kuvan kieleksi asetuksista." }, ocrHintSettings: "Asetukset", ocrSwap: "Vaihda suunta", ocrViaSmeShort: "pohjoissaamen kautta, likimääräinen", ocrSmnOffer: "Kuvassa on inarinsaamea. Otetaanko inarinsaame käyttöön?", ocrNotNow: "Ei nyt", ocrEnable: "Ota käyttöön", ocrSkolt: "kuvassa on ilmeisesti koltansaamea, jota kuvahaku ei vielä tue", ocrToLabel: "Käännös", ocrViaSme: "Norja pohjoissaamen kautta, likimääräinen",
+    ocrLangs: { sme: "Pohjoissaame", smn: "Inarinsaame", sms: "Koltansaame", fin: "Suomi", nob: "Norja" }, ocrOffer: { smn: "Kuvassa on inarinsaamea. Otetaanko inarinsaame käyttöön?", sms: "Kuvassa on koltansaamea. Otetaanko koltansaame käyttöön?" }, ocrViaFinShort: "suomen kautta, likimääräinen", ocrFromLabel: "Kuvan kieli", sentPick: "Poimi lause", sentPickHint: "Napauta mitä tahansa lauseen sanaa – koko lause käännetään", sentTitle: "Lause kuvasta", sentWords: "Sanat kuvasta · napauta muuttaaksesi", sentCopy: "Kopioi", sentCopied: "Kopioitu", sentGist: "Sana sanalta koottu, suuntaa antava.", sentUnknown: "tunnistamaton", sentCmpHint: "Yhdyssana koottu osista; napauta sanaa nähdäksesi osat", sentName: "nimi", sentInPhoto: "Kuvassa:", sentWhat: "Mikä sana se on?", sentKeep: "Jätä kääntämättä", sentDone: "Valmis", sentMeaning: "merkitys", sentEditWord: "Muokkaa", sentOpen: "Sanakirja", sentTapWord: "Napauta lauseen sanaa", sentSplit: "Jaa osiin", sentSplitShort: "yhdyssanan osat itse", sentSplitHint: "Napauta kirjainten väliin, mistä sana jakautuu", ocrLangsTitle: "Kuvan kielet", ocrTargetsTitle: "Käännöskielet", ocrLangsNote: "Inarin- ja koltansaamen sanasto otetaan muistiin vasta, kun kieli valitaan.", ocrHint: { smn: "Kuvassa voi olla inarinsaamea. Sen voi ottaa kuvan kieleksi asetuksista.", sms: "Kuvassa voi olla koltansaamea. Sen voi ottaa kuvan kieleksi asetuksista." }, ocrHintSettings: "Asetukset", ocrSwap: "Vaihda suunta", ocrViaSmeShort: "pohjoissaamen kautta, likimääräinen", ocrSmnOffer: "Kuvassa on inarinsaamea. Otetaanko inarinsaame käyttöön?", ocrNotNow: "Ei nyt", ocrEnable: "Ota käyttöön", ocrSkolt: "kuvassa on ilmeisesti koltansaamea, jota kuvahaku ei vielä tue", ocrToLabel: "Käännös", ocrViaSme: "Norja pohjoissaamen kautta, likimääräinen",
     ocrStyle: "Merkintätapa ja väri", ocrFrame: "Kehys", ocrUnderline: "Alleviivaus",
     ocrNoText: "Kuvasta ei löytynyt tekstiä. Kokeile ottaa kuva lähempää ja suoraan edestä.",
     ocrNoWords: "Tekstiä löytyi, mutta ei sanakirjan sanoja.",
@@ -64,7 +64,7 @@ const UI_TEXTS = {
     expOcr: "Valokuvahaku", expOcrDesc: "Tunnistaa valokuvan tekstistä sanakirjan sanat ja kääntää sanoja ja lauseita. Avataan Kuva-painikkeesta.",
     expOcrInfo: `<p>Alapalkkiin (leveällä näytöllä yläpalkkiin) tulee <svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg> Kuva-painike. Ota kuva tekstistä tai valitse
       kuva, ja sanakirjan sanat merkitään kuvaan. Napauta sanaa, niin näet käännöksen. <b>Poimi lause</b> kääntää koko
-      lauseen, ja <b>Valitse sanat itse</b> -toiminnolla voit maalata tai ympyröidä sormella haluamasi sanat.</p>
+      lauseen: paina sitä ja napauta mitä tahansa lauseen sanaa (sanat sykkivät, kunnes valitset). Ja <b>Valitse sanat itse</b> -toiminnolla voit maalata tai ympyröidä sormella haluamasi sanat.</p>
       <p>Kuvan kieli valitaan kielipainikkeesta: pohjoissaame, käännöskieli (suomi tai norja; sanat käännetään saameksi) sekä inarin- ja
       koltansaame, jos ne on otettu käyttöön asetuksista.</p>
       <p>Teksti tunnistetaan puhelimessa Googlen ML Kitillä. Tuntemattomat saamen sanat luetaan vielä toiseen kertaan
@@ -145,7 +145,7 @@ const UI_TEXTS = {
     skoltViaShort: "+ myös pohjoissaamen sanakorteille",
     ocrError: "Kuvan käsittely ei onnistunut.", ocrNoApp: "Kamerasovellusta ei löytynyt.",
     showGrade: "Näytä astevaihtelu",
-    settings: "Asetukset", otherLanguages: "Muut kielet",
+    settings: "Asetukset", otherLanguages: "Muut kielet", extraViewTitle: "Muut kielet sanakortilla", extraViewFull: "Laaja", extraViewCompact: "Tiivis", extraViewNote: "Laaja: jokainen kieli omalla rivillään, useampi merkitys. Tiivis: kaikki kielet yhdellä rivillä, ensimmäinen merkitys.", langShort: { smn: "inari", smj: "luulaja", sma: "etelä", sms: "koltta", eng: "englanti", spa: "espanja", deu: "saksa", fin: "suomi", nob: "norja" },
     extraLangsHint: "Valittujen kielten käännökset näkyvät sanakortissa suomennoksen lisäksi, ja niillä voi myös hakea.",
     voice: "Ääni",
     // Asetukset omana näkymänään (2026-11-14)
@@ -257,6 +257,8 @@ const UI_TEXTS = {
     helpBtn: "Ohje tälle sivulle", helpClose: "Napauta mitä tahansa tai paina Takaisin sulkeaksesi.", helpNext: "Seuraava", helpPrev: "Edellinen", helpDone: "Valmis", helpCloseBtn: "Sulje opas", helpTapTip: "Voit myös napauttaa kohtaa sivulla. Napautus muualle sulkee oppaan.",
     help: { word: { title: "Sanakortti", items: {
       lemma: "Sana. Napauta sitä, niin se kopioituu leikepöydälle.",
+      px: "Omistusliitteet: avaa ja valitse persoona (mun, don, son …), niin taulukko näyttää muodot omistusliitteen kanssa (eadnán = äitini). Haettu omistusliitemuoto avaa osion valmiiksi ja korostuu.",
+      cmp: "Vertailuasteet sijamuodoissa: komparatiivi ja superlatiivi kaikissa sijoissa (buorebus = paremmassa).",
       speak: "Kuuntele sana. Ääni tulee Divvunin saamen puhesynteesistä; äänen (Biret, Máhtte tai Sunná) voi vaihtaa Asetuksista. Osa sanoista on tallennettu sovellukseen, ja ne soivat ilman verkkoa.",
       fav: "Lisää sana suosikkeihin. Suosikit ja hakuhistoria löytyvät Lisää-valikosta.",
       report: "Ilmoita virheestä tai puuttuvasta käännöksestä. Sovellus valmistelee sähköpostin; mitään ei lähetetä ilman sinua.",
@@ -266,13 +268,14 @@ const UI_TEXTS = {
       extra: "Muut kielet, jotka olet valinnut Asetuksista. \"kone\" tarkoittaa konekäännöstä; napauta sitä nähdäksesi lähteet.",
       fam: "Sanaperhe: tästä sanasta johdetut sanat ja yhdyssanat, joissa se on osana.",
       tabs: "Välilehdet: Taivutus (kaikki muodot taulukkona, napauta muotoa kuunnellaksesi), Aste (astevaihtelun selitys), Merkitykset, Perhe ja Kaikki muodot." } } },
-    searchedFormShort: "hakemasi muoto", otherMeanings: "Muut merkitykset", moreBtn: "Lisää ›", copyWord: "Kopioi sana",
+    searchedFormShort: "hakemasi muoto", otherMeanings: "Muut merkitykset", moreBtn: "Lisää ›", pxTitle: "Omistusliitteet", rawPlain: "Taivutusmuodot", formsCount: (n) => `${n.toLocaleString("fi-FI")} muotoa`, pxOffer: "Hae myös omistusliitemuodoista (lataus 33 Mt)", pxLoading: "Ladataan omistusliitemuotoja…", pxLoadFailed: "Omistusliitemuotojen lataus epäonnistui", pxHint: "Muodot omistusliitteen kanssa: valitse persoona (eadnán = äitini, eadnát = äitisi).", pxPositive: "perusaste", pxGerTitle: "Gerundi omistusliitteellä", pxGerHint: "Kun minä teen …: barggadettiinan = työskennellessäni.", cmpCasesTitle: "Vertailuasteet sijamuodoissa", copyWord: "Kopioi sana",
     tagWords: { joinNum: true, SgOf: "yksikön", DuOf: "duaalin", PlOf: "monikon", Nom: "nominatiivi", Gen: "genetiivi", Acc: "akkusatiivi",
       Ill: "illatiivi", Loc: "lokatiivi", Com: "komitatiivi", Ess: "essiivi", Attr: "attribuuttimuoto", Inf: "infinitiivi", Prs: "preesens",
       Prt: "preteriti", Cond: "konditionaali", Pot: "potentiaali", Imprt: "imperatiivi", ConNeg: "kieltomuoto", PrfPrc: "perfektipartisiippi",
       PrsPrc: "preesenspartisiippi", Ger: "gerundi", Actio: "aktio", VGen: "verbigenetiivi", VAbess: "verbiabessiivi", Sup: "supiini",
       Comp: "komparatiivi", Superl: "superlatiivi", Pss: "passiivi", Geahtes: "-keahtes-adjektiivi (-maton)",
-      person: (n, p) => `${{ Sg: "yks.", Du: "duaalin", Pl: "mon." }[n]} ${p}. persoona` },
+      person: (n, p) => `${{ Sg: "yks.", Du: "duaalin", Pl: "mon." }[n]} ${p}. persoona`,
+      px: (p) => `omistusliite: ${{ Sg1: "minun", Sg2: "sinun", Sg3: "hänen", Du1: "meidän kahden", Du2: "teidän kahden", Du3: "heidän kahden", Pl1: "meidän", Pl2: "teidän", Pl3: "heidän" }[p]}` },
     cliticInfo: (q, stem, parts) => `${q} = ${stem} + ${parts}`,
     finCliticInfo: (q, stem, c, sme) => `${q} = ${stem} + -${c} (saameksi ${sme})`,
     didYouMean: "Tarkoititko:",
@@ -389,7 +392,7 @@ const UI_TEXTS = {
     ocrWorking: "Gjenkjenner tekst…", ocrFinding: "Søker etter ord…", ocrSecond: "kontrollerer usikre ord…",
     ocrFound: (n) => `Ord fra ordboka: ${n} · trykk på et ord · zoom med fingrene`,
     ocrSami: "Samisk", ocrUiLang: "Norsk", ocrDirTitle: "Språk i bildet og oversettelse",
-    ocrLangs: { sme: "Nordsamisk", smn: "Enaresamisk", sms: "Skoltesamisk", fin: "Finsk", nob: "Norsk" }, ocrOffer: { smn: "Bildet ser ut til å ha enaresamisk. Vil du slå på enaresamisk?", sms: "Bildet ser ut til å ha skoltesamisk. Vil du slå på skoltesamisk?" }, ocrViaFinShort: "via finsk, omtrentlig", ocrFromLabel: "Språk i bildet", sentPick: "Hent setning", sentTitle: "Setning fra bildet", sentWords: "Ord fra bildet · trykk for å endre", sentCopy: "Kopier", sentCopied: "Kopiert", sentGist: "Satt sammen ord for ord, veiledende.", sentUnknown: "ukjent", sentCmpHint: "Sammensatt ord satt sammen av delene; trykk på ordet for å se delene", sentName: "navn", sentInPhoto: "I bildet:", sentWhat: "Hvilket ord er det?", sentKeep: "La stå uoversatt", sentDone: "Ferdig", sentMeaning: "betydning", sentEditWord: "Rediger", sentOpen: "Ordbok", sentTapWord: "Trykk på et ord i setningen", sentSplit: "Del opp", sentSplitShort: "del sammensatt ord selv", sentSplitHint: "Trykk mellom bokstavene der ordet deles", ocrLangsTitle: "Språk i bilder", ocrTargetsTitle: "Oversettelsesspråk", ocrLangsNote: "Ordlisten for enaresamisk og skoltesamisk lastes først når språket velges.", ocrHint: { smn: "Bildet kan ha enaresamisk. Du kan velge det som bildespråk i innstillingene.", sms: "Bildet kan ha skoltesamisk. Du kan velge det som bildespråk i innstillingene." }, ocrHintSettings: "Innstillinger", ocrSwap: "Bytt retning", ocrViaSmeShort: "via nordsamisk, omtrentlig", ocrSmnOffer: "Bildet ser ut til å ha enaresamisk. Vil du slå på enaresamisk?", ocrNotNow: "Ikke nå", ocrEnable: "Slå på", ocrSkolt: "bildet ser ut til å ha skoltesamisk, som bildesøket ikke støtter ennå", ocrToLabel: "Oversettelse", ocrViaSme: "Norsk via nordsamisk, omtrentlig",
+    ocrLangs: { sme: "Nordsamisk", smn: "Enaresamisk", sms: "Skoltesamisk", fin: "Finsk", nob: "Norsk" }, ocrOffer: { smn: "Bildet ser ut til å ha enaresamisk. Vil du slå på enaresamisk?", sms: "Bildet ser ut til å ha skoltesamisk. Vil du slå på skoltesamisk?" }, ocrViaFinShort: "via finsk, omtrentlig", ocrFromLabel: "Språk i bildet", sentPick: "Hent setning", sentPickHint: "Trykk på et hvilket som helst ord i setningen – hele setningen oversettes", sentTitle: "Setning fra bildet", sentWords: "Ord fra bildet · trykk for å endre", sentCopy: "Kopier", sentCopied: "Kopiert", sentGist: "Satt sammen ord for ord, veiledende.", sentUnknown: "ukjent", sentCmpHint: "Sammensatt ord satt sammen av delene; trykk på ordet for å se delene", sentName: "navn", sentInPhoto: "I bildet:", sentWhat: "Hvilket ord er det?", sentKeep: "La stå uoversatt", sentDone: "Ferdig", sentMeaning: "betydning", sentEditWord: "Rediger", sentOpen: "Ordbok", sentTapWord: "Trykk på et ord i setningen", sentSplit: "Del opp", sentSplitShort: "del sammensatt ord selv", sentSplitHint: "Trykk mellom bokstavene der ordet deles", ocrLangsTitle: "Språk i bilder", ocrTargetsTitle: "Oversettelsesspråk", ocrLangsNote: "Ordlisten for enaresamisk og skoltesamisk lastes først når språket velges.", ocrHint: { smn: "Bildet kan ha enaresamisk. Du kan velge det som bildespråk i innstillingene.", sms: "Bildet kan ha skoltesamisk. Du kan velge det som bildespråk i innstillingene." }, ocrHintSettings: "Innstillinger", ocrSwap: "Bytt retning", ocrViaSmeShort: "via nordsamisk, omtrentlig", ocrSmnOffer: "Bildet ser ut til å ha enaresamisk. Vil du slå på enaresamisk?", ocrNotNow: "Ikke nå", ocrEnable: "Slå på", ocrSkolt: "bildet ser ut til å ha skoltesamisk, som bildesøket ikke støtter ennå", ocrToLabel: "Oversettelse", ocrViaSme: "Norsk via nordsamisk, omtrentlig",
     ocrStyle: "Merking og farge", ocrFrame: "Ramme", ocrUnderline: "Understreking",
     ocrNoText: "Fant ingen tekst i bildet. Prøv å ta bildet nærmere og rett forfra.",
     ocrNoWords: "Fant tekst, men ingen ord fra ordboka.",
@@ -424,7 +427,7 @@ const UI_TEXTS = {
     expOcr: "Bildesøk", expOcrDesc: "Finner ordene fra ordboka i teksten på et bilde og oversetter ord og setninger. Åpnes med Bilde-knappen.",
     expOcrInfo: `<p>I bunnlinjen (på bred skjerm i topplinjen) kommer en <svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg> Bilde-knapp. Ta et bilde av tekst eller
       velg et bilde, så blir ordene fra ordboka merket i bildet. Trykk på et ord for å se oversettelsen. <b>Hent setning</b>
-      oversetter hele setningen, og med <b>Velg ordene selv</b> kan du male eller ringe inn ordene du vil ha med fingeren.</p>
+      oversetter hele setningen: trykk på den og så på et hvilket som helst ord i setningen (ordene pulserer til du velger). Og med <b>Velg ordene selv</b> kan du male eller ringe inn ordene du vil ha med fingeren.</p>
       <p>Bildets språk velges med språkknappen: nordsamisk, oversettelsesspråket (norsk eller finsk; ordene oversettes til samisk) og enaresamisk og
       skoltesamisk hvis de er slått på i innstillingene.</p>
       <p>Teksten gjenkjennes på telefonen med Googles ML Kit. Ukjente samiske ord leses en gang til med Nasjonalbibliotekets
@@ -500,7 +503,7 @@ const UI_TEXTS = {
     skoltViaShort: "+ også på nordsamiske ordkort",
     ocrError: "Kunne ikke behandle bildet.", ocrNoApp: "Fant ingen kameraapp.",
     showGrade: "Vis stadieveksling",
-    settings: "Innstillinger", otherLanguages: "Andre språk",
+    settings: "Innstillinger", extraViewTitle: "Andre språk på ordkortet", extraViewFull: "Utvidet", extraViewCompact: "Kompakt", extraViewNote: "Utvidet: hvert språk på egen linje, flere betydninger. Kompakt: alle språk på én linje, første betydning.", langShort: { smn: "enare", smj: "lule", sma: "sør", sms: "skolte", eng: "engelsk", spa: "spansk", deu: "tysk", fin: "finsk", nob: "norsk" }, otherLanguages: "Andre språk",
     extraLangsHint: "Oversettelser på valgte språk vises på ordkortet i tillegg til den norske, og du kan også søke med dem.",
     voice: "Stemme",
     // Innstillinger som egen visning (2026-11-14)
@@ -610,6 +613,8 @@ const UI_TEXTS = {
     helpBtn: "Hjelp for denne siden", helpClose: "Trykk hvor som helst eller Tilbake for å lukke.", helpNext: "Neste", helpPrev: "Forrige", helpDone: "Ferdig", helpCloseBtn: "Lukk guiden", helpTapTip: "Du kan også trykke på et element på siden. Trykk et annet sted for å lukke.",
     help: { word: { title: "Ordkortet", items: {
       lemma: "Ordet. Trykk på det for å kopiere det til utklippstavlen.",
+      px: "Eiendomssuffikser: åpne og velg person (mun, don, son …), så viser tabellen formene med eiendomssuffiks (eadnán = mora mi). En søkt form med eiendomssuffiks åpner delen og markeres.",
+      cmp: "Komparativ og superlativ i kasus: alle kasus (buorebus = i en bedre).",
       speak: "Lytt til ordet. Lyden kommer fra Divvuns samiske talesyntese; stemmen (Biret, Máhtte eller Sunná) kan byttes i Innstillinger. Noen ord er lagret i appen og spilles uten nett.",
       fav: "Legg ordet til favoritter. Favoritter og søkehistorikk finner du i Mer-menyen.",
       report: "Meld fra om feil eller manglende oversettelse. Appen lager en e-post; ingenting sendes uten deg.",
@@ -619,12 +624,13 @@ const UI_TEXTS = {
       extra: "Andre språk du har valgt i Innstillinger. «maskin» betyr maskinoversettelse; trykk for å se kildene.",
       fam: "Ordfamilie: ord avledet av dette ordet og sammensatte ord der det inngår.",
       tabs: "Faner: Bøying (alle former i tabell, trykk på en form for å høre den), Stadium (forklaring av stadievekslingen), Betydninger, Familie og Alle former." } } },
-    searchedFormShort: "søkt form", otherMeanings: "Andre betydninger", moreBtn: "Mer ›", copyWord: "Kopier ordet",
+    searchedFormShort: "søkt form", otherMeanings: "Andre betydninger", moreBtn: "Mer ›", pxTitle: "Eiendomssuffikser", rawPlain: "Bøyningsformer", formsCount: (n) => `${n.toLocaleString("nb-NO")} former`, pxOffer: "Søk også i former med eiendomssuffiks (laster ned 33 MB)", pxLoading: "Laster ned former med eiendomssuffiks…", pxLoadFailed: "Kunne ikke laste ned former med eiendomssuffiks", pxHint: "Former med eiendomssuffiks: velg person (eadnán = mora mi, eadnát = mora di).", pxPositive: "positiv", pxGerTitle: "Gerundium med eiendomssuffiks", pxGerHint: "Mens jeg gjør …: barggadettiinan = mens jeg arbeider.", cmpCasesTitle: "Komparativ og superlativ i kasus", copyWord: "Kopier ordet",
     tagWords: { Sg: "entall", Du: "dualis", Pl: "flertall", Nom: "nominativ", Gen: "genitiv", Acc: "akkusativ", Ill: "illativ", Loc: "lokativ",
       Com: "komitativ", Ess: "essiv", Attr: "attributiv form", Inf: "infinitiv", Prs: "presens", Prt: "preteritum", Cond: "kondisjonalis",
       Pot: "potensialis", Imprt: "imperativ", ConNeg: "nektingsform", PrfPrc: "perfektum partisipp", PrsPrc: "presens partisipp", Ger: "gerundium",
       Actio: "aktio", VGen: "verbgenitiv", VAbess: "verbabessiv", Sup: "supinum", Comp: "komparativ", Superl: "superlativ", Pss: "passiv", Geahtes: "-keahtes-adjektiv (u-, uten å)",
-      person: (n, p) => `${p}. person ${{ Sg: "entall", Du: "dualis", Pl: "flertall" }[n]}` },
+      person: (n, p) => `${p}. person ${{ Sg: "entall", Du: "dualis", Pl: "flertall" }[n]}`,
+      px: (p) => `eiendomssuffiks: ${{ Sg1: "min", Sg2: "din", Sg3: "hans/hennes", Du1: "vår (to)", Du2: "deres (to)", Du3: "deres (to)", Pl1: "vår", Pl2: "deres", Pl3: "deres" }[p]}` },
     cliticInfo: (q, stem, parts) => `${q} = ${stem} + ${parts}`,
     finCliticInfo: (q, stem, c, sme) => `${q} = ${stem} + -${c} (på samisk ${sme})`,
     didYouMean: "Mente du:",
@@ -742,7 +748,7 @@ UI_TEXTS.en = {
   ocrWorking: "Recognising text…", ocrFinding: "Looking up words…", ocrSecond: "checking uncertain words…",
   ocrFound: (n) => `${n} dictionary words · tap a word · pinch to zoom`,
   ocrSami: "Sámi", ocrUiLang: "English", ocrDirTitle: "Photo language and translation",
-  ocrLangs: { sme: "North Sámi", smn: "Inari Sámi", sms: "Skolt Sámi", fin: "Finnish", nob: "Norwegian", eng: "English" }, ocrOffer: { smn: "The photo contains Inari Sámi. Turn on Inari Sámi?", sms: "The photo contains Skolt Sámi. Turn on Skolt Sámi?" }, ocrViaFinShort: "via Finnish, approximate", ocrFromLabel: "Photo language", sentPick: "Pick sentence", sentTitle: "Sentence from photo", sentWords: "Words from the photo · tap to change", sentCopy: "Copy", sentCopied: "Copied", sentGist: "Put together word by word, a rough guide.", sentUnknown: "unrecognised", sentCmpHint: "Compound put together from its parts; tap the word to see the parts", sentName: "name", sentInPhoto: "In the photo:", sentWhat: "Which word is it?", sentKeep: "Leave untranslated", sentDone: "Done", sentMeaning: "meaning", sentEditWord: "Edit", sentOpen: "Dictionary", sentTapWord: "Tap a word in the sentence", sentSplit: "Split", sentSplitShort: "compound parts yourself", sentSplitHint: "Tap between the letters where the word splits", ocrLangsTitle: "Photo languages", ocrTargetsTitle: "Translation languages", ocrLangsNote: "The Inari and Skolt Sámi word lists are loaded only when the language is selected.", ocrHint: { smn: "The photo may contain Inari Sámi. You can make it a photo language in the settings.", sms: "The photo may contain Skolt Sámi. You can make it a photo language in the settings." }, ocrHintSettings: "Settings", ocrSwap: "Swap direction", ocrViaSmeShort: "via North Sámi, approximate", ocrSmnOffer: "The photo contains Inari Sámi. Turn on Inari Sámi?", ocrNotNow: "Not now", ocrEnable: "Turn on", ocrSkolt: "the photo seems to contain Skolt Sámi, which photo search does not support yet", ocrToLabel: "Translation", ocrViaSme: "Norwegian via North Sámi, approximate",
+  ocrLangs: { sme: "North Sámi", smn: "Inari Sámi", sms: "Skolt Sámi", fin: "Finnish", nob: "Norwegian", eng: "English" }, ocrOffer: { smn: "The photo contains Inari Sámi. Turn on Inari Sámi?", sms: "The photo contains Skolt Sámi. Turn on Skolt Sámi?" }, ocrViaFinShort: "via Finnish, approximate", ocrFromLabel: "Photo language", sentPick: "Pick sentence", sentPickHint: "Tap any word in the sentence – the whole sentence is translated", sentTitle: "Sentence from photo", sentWords: "Words from the photo · tap to change", sentCopy: "Copy", sentCopied: "Copied", sentGist: "Put together word by word, a rough guide.", sentUnknown: "unrecognised", sentCmpHint: "Compound put together from its parts; tap the word to see the parts", sentName: "name", sentInPhoto: "In the photo:", sentWhat: "Which word is it?", sentKeep: "Leave untranslated", sentDone: "Done", sentMeaning: "meaning", sentEditWord: "Edit", sentOpen: "Dictionary", sentTapWord: "Tap a word in the sentence", sentSplit: "Split", sentSplitShort: "compound parts yourself", sentSplitHint: "Tap between the letters where the word splits", ocrLangsTitle: "Photo languages", ocrTargetsTitle: "Translation languages", ocrLangsNote: "The Inari and Skolt Sámi word lists are loaded only when the language is selected.", ocrHint: { smn: "The photo may contain Inari Sámi. You can make it a photo language in the settings.", sms: "The photo may contain Skolt Sámi. You can make it a photo language in the settings." }, ocrHintSettings: "Settings", ocrSwap: "Swap direction", ocrViaSmeShort: "via North Sámi, approximate", ocrSmnOffer: "The photo contains Inari Sámi. Turn on Inari Sámi?", ocrNotNow: "Not now", ocrEnable: "Turn on", ocrSkolt: "the photo seems to contain Skolt Sámi, which photo search does not support yet", ocrToLabel: "Translation", ocrViaSme: "Norwegian via North Sámi, approximate",
   ocrStyle: "Marking style and colour", ocrFrame: "Frame", ocrUnderline: "Underline",
   ocrNoText: "No text was found in the photo. Try taking the photo closer and straight on.",
   ocrNoWords: "Text was found, but no dictionary words.",
@@ -847,7 +853,7 @@ UI_TEXTS.en = {
   skoltViaShort: "+ also on North Sámi word cards",
   ocrError: "Processing the photo failed.", ocrNoApp: "No camera app was found.",
   showGrade: "Show consonant gradation",
-  settings: "Settings", otherLanguages: "Other languages",
+  settings: "Settings", extraViewTitle: "Other languages on the word card", extraViewFull: "Expanded", extraViewCompact: "Compact", extraViewNote: "Expanded: each language on its own line, several meanings. Compact: all languages on one line, first meaning.", langShort: { smn: "Inari", smj: "Lule", sma: "South", sms: "Skolt", eng: "English", spa: "Spanish", deu: "German", fin: "Finnish", nob: "Norwegian" }, otherLanguages: "Other languages",
   extraLangsHint: "Translations in the selected languages appear on the word card in addition to English, and you can also search with them.",
   voice: "Voice",
   setGeneral: "General", setMore: "More", setLook: "Language and appearance", setCard: "Word card and pronunciation",
@@ -958,6 +964,8 @@ UI_TEXTS.en = {
   helpBtn: "Help for this page", helpClose: "Tap anywhere or press Back to close.", helpNext: "Next", helpPrev: "Back", helpDone: "Done", helpCloseBtn: "Close guide", helpTapTip: "You can also tap a part of the page. Tap elsewhere to close.",
   help: { word: { title: "Word card", items: {
     lemma: "The word. Tap it to copy it to the clipboard.",
+    px: "Possessive suffixes: open it and pick a person (mun, don, son …) to see the forms with a possessive suffix (eadnán = my mother). A searched possessive form opens this section and is outlined.",
+    cmp: "Comparative and superlative by case: every case (buorebus = in a better one).",
     speak: "Listen to the word. The voice comes from Divvun's Sámi speech synthesis; you can change the voice (Biret, Máhtte or Sunná) in Settings. Some words are stored in the app and play offline.",
     fav: "Add the word to your favourites. Favourites and search history are in the More menu.",
     report: "Report a mistake or a missing translation. The app prepares an email; nothing is sent without you.",
@@ -967,12 +975,13 @@ UI_TEXTS.en = {
     extra: "Other languages you chose in Settings. \"machine\" means machine translation; tap it to see the sources.",
     fam: "Word family: words derived from this word and compounds that contain it.",
     tabs: "Tabs: Inflection (all forms in a table, tap a form to hear it), Grade (the gradation explained), Meanings, Family and All forms." } } },
-  searchedFormShort: "the form you searched", otherMeanings: "Other meanings", moreBtn: "More ›", copyWord: "Copy the word",
+  searchedFormShort: "the form you searched", otherMeanings: "Other meanings", moreBtn: "More ›", pxTitle: "Possessive suffixes", rawPlain: "Inflected forms", formsCount: (n) => `${n.toLocaleString("en-GB")} forms`, pxOffer: "Also search forms with possessive suffixes (33 MB download)", pxLoading: "Downloading possessive forms…", pxLoadFailed: "Could not download the possessive forms", pxHint: "Forms with a possessive suffix: pick a person (eadnán = my mother, eadnát = your mother).", pxPositive: "positive", pxGerTitle: "Gerund with possessive suffix", pxGerHint: "While I do …: barggadettiinan = while I work.", cmpCasesTitle: "Comparative and superlative by case", copyWord: "Copy the word",
   tagWords: { Sg: "singular", Du: "dual", Pl: "plural", Nom: "nominative", Gen: "genitive", Acc: "accusative", Ill: "illative", Loc: "locative",
     Com: "comitative", Ess: "essive", Attr: "attributive form", Inf: "infinitive", Prs: "present", Prt: "past", Cond: "conditional",
     Pot: "potential", Imprt: "imperative", ConNeg: "negative form", PrfPrc: "past participle", PrsPrc: "present participle", Ger: "gerund",
     Actio: "action noun", VGen: "verb genitive", VAbess: "verb abessive", Sup: "supine", Comp: "comparative", Superl: "superlative", Pss: "passive", Geahtes: "-keahtes adjective (un-, without)",
-    person: (n, p) => `${p}${{ 1: "st", 2: "nd", 3: "rd" }[p]} person ${{ Sg: "singular", Du: "dual", Pl: "plural" }[n]}` },
+    person: (n, p) => `${p}${{ 1: "st", 2: "nd", 3: "rd" }[p]} person ${{ Sg: "singular", Du: "dual", Pl: "plural" }[n]}`,
+    px: (p) => `possessive suffix: ${{ Sg1: "my", Sg2: "your", Sg3: "his/her", Du1: "our (two)", Du2: "your (two)", Du3: "their (two)", Pl1: "our", Pl2: "your", Pl3: "their" }[p]}` },
   cliticInfo: (q, stem, parts) => `${q} = ${stem} + ${parts}`,
   finCliticInfo: (q, stem, c, sme) => `${q} = ${stem} + -${c} (in Sámi ${sme})`,
   didYouMean: "Did you mean:",

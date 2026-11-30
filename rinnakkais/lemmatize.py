@@ -3,7 +3,7 @@ mwe-dis + disambiguator, GPL-3.0). Tulos {lang}.smelem.txt: sana per token muodo
 Kaksi jäsentämätöntä riviä kerrallaan ei saa sekoittua: rivit erotetaan tunnisteella."""
 import os, re, subprocess, sys
 
-G = os.path.expanduser("~/.cache/gievra-sme/root/usr/share/giella/sme")
+G = os.environ.get("GIELLA_SME") or "/usr/share/giella/sme"
 lang = sys.argv[1]
 lines = [l.rstrip("\n") for l in open(f"{lang}.sme.txt")]
 MARK = "qqxxqq"

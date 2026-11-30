@@ -20,10 +20,11 @@ EI KONEKÄÄNNÖSTEN KETJUJA (käyttäjä 2026-11-21): syötteinä vain satni.db
 ja avoimet sanakirjat. Tämän ja muiden konekäännösten tulokset (fin_mt, eng_mt, pivot_fin, apertium) eivät ole
 koskaan toisen konekäännöksen syöte tai tarkistus. Vertailukohta on aina sanakirjan oma suomennos.
 
-Käännösten välimuisti ~/.cache/satni-fst-build/fincal (mt_sme_fin.json, mt_opus_fi.json) tehdään GPU:lla kerran.
+Käännösten välimuisti $SATNI_CACHE/fincal (mt_sme_fin.json, mt_opus_fi.json) tehdään GPU:lla kerran.
 Aja: python3 fin_mt.py  -> fin_mt.tsv (repossa; export_web_data.py vie sen tauluun fin_mt)
 """
 import collections
+import buildpaths
 import glob
 import json
 import os
@@ -35,8 +36,8 @@ import pivot_fin
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(SCRIPT_DIR, "fin_mt.tsv")
-CACHE = os.path.expanduser("~/.cache/satni-fst-build/fincal")
-SRC = os.path.expanduser("~/Git/sami-data-candidates")
+CACHE = buildpaths.cache("fincal")
+SRC = buildpaths.sources()
 WEAK_PAIRS = {frozenset(p) for p in (("eng", "nob"), ("eng", "sme"), ("nob", "sma"), ("sma", "sme"), ("eng", "sma"))}
 VOIKKO_CLASS = {"N": {"nimisana", "nimisana_laatusana"}, "A": {"laatusana", "nimisana_laatusana"}, "V": {"teonsana"},
                 "Adv": {"seikkasana"}}
@@ -74,7 +75,7 @@ def main():
         by_lang[lang][i].append(tr or "")
     smi = json.load(open(os.path.join(CACHE, "mt_sme_fin.json")))
     opus = json.load(open(os.path.join(CACHE, "mt_opus_fi.json")))
-    nbfi = json.load(open(os.path.expanduser("~/.cache/satni-fst-build/verify/nbfi.json")))
+    nbfi = json.load(open(buildpaths.cache("verify", "nbfi.json")))
     gl = os.path.join(SRC, "giellalt")
     nob_fin = dict_pairs(glob.glob(os.path.join(gl, "dict-nob-fin/src/*.xml")))
     for fin, nobs in dict_pairs(glob.glob(os.path.join(gl, "dict-fin-nob/src/*.xml"))).items():

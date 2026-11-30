@@ -46,10 +46,10 @@ def words(lst):
 if __name__ == "__main__":
     # Tarkistus: verbimuodot generaattorilla, sanat Divvunin oikoluvulla
     import os, subprocess, libvoikko
-    G = os.path.expanduser("~/.cache/satni-fst-build/fst/lang-sme/src/fst/generator-gt-norm.hfstol")
+    G = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "fst", "generator-gt-norm.hfst")
     P = ["Sg1", "Sg2", "Sg3", "Du1", "Du2", "Du3", "Pl1", "Pl2", "Pl3"]
     q = [f"leat+V+IV+Ind+Prs+{p}" for p in P] + [f"ii+V+IV+Neg+Ind+{p}" for p in P]
-    out = subprocess.run(["hfst-optimized-lookup", "-q", G], input="\n".join(q) + "\n", capture_output=True, text=True).stdout
+    out = subprocess.run(["hfst-lookup", "-q", G], input="\n".join(q) + "\n", capture_output=True, text=True).stdout
     gen = {l.split("\t")[0]: l.split("\t")[1] for l in out.splitlines() if "\t" in l}
     rows = words(LISTS[0])
     v = libvoikko.Voikko("se")

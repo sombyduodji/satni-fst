@@ -3,7 +3,7 @@
    yläreunan painikkeesta tai yleisnäkymän laatasta; valinnat ponnahdusikkunassa (listat, suunta, miettimisaika,
    järjestys) muistetaan laitteella.
    Äänet: web/audio/w/<lista>-<n>-fi.ogg ja -sme.ogg (Biret; Máhtte ja Sunná rivin v-kentästä), hakemisto web/audio/w/harjoitus.json (koonti
-   ~/.cache/satni-fst-build/drill-audio/build.py samoista otoksista kuin listojen äänitteet).
+   drill-audio/build.py ($SATNI_CACHE) samoista otoksista kuin listojen äänitteet).
    Android: soitto natiivisti (DrillService, mediailmoitus), jolloin harjoitus jatkuu näytön sammuttua; sivu vain näyttää
    tilan. Selaimessa ja työpöydällä soitto tässä tiedostossa; sovelluksen siirtyessä taustalle harjoitus pysähtyy.
    Vain suomenkielinen käyttöliittymä ja pohjoissaame toistaiseksi (norjalle ei ole ääntä). */
@@ -65,7 +65,7 @@ async function harjLoad() {
   try {
     await loadSanastot();
     for (const l of harjIndex.lists) {
-      if (!APU_LISTS.includes(l.id) && !["marjat", "lahellajakaukana", "kaupassa", "pankissa", "liikkeella", "syominen", "kasvit", "leat", "pronominit"].includes(l.id)) continue;
+      if (!APU_LISTS.includes(l.id) && !["marjat", "lahellajakaukana", "kaupassa", "pankissa", "liikkeella", "syominen", "kasvit", "leat", "pronominit", "omistus"].includes(l.id)) continue;
       const src = sanastot.find((x) => x.id === l.id);
       if (!src) continue;
       // Kaikki rivin sanat (taulukon solussa dát ja dán): ensimmäinen sana voittaa, kuten ennen

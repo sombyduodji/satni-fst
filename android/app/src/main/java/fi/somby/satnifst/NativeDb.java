@@ -40,7 +40,7 @@ public class NativeDb {
     // kun ominaisuus niitä tarvitsee, ja suljetaan, kun sovellus vapauttaa ne; kopio jää levylle seuraavaa kertaa varten.
     private static final Map<String, SQLiteDatabase> extra = new ConcurrentHashMap<>();
     private static final Map<String, String> extraState = new ConcurrentHashMap<>();
-    private static final java.util.Set<String> EXTRA_NAMES = new java.util.HashSet<>(java.util.Arrays.asList("smn", "sms", "fin-ngram", "nob-ngram"));
+    private static final java.util.Set<String> EXTRA_NAMES = new java.util.HashSet<>(java.util.Arrays.asList("smn", "sms", "fin-ngram", "nob-ngram", "px"));
 
     NativeDb(Context ctx) {
         this.ctx = ctx.getApplicationContext();
@@ -102,7 +102,7 @@ public class NativeDb {
         }
     }
 
-    /** Pienempi tiedosto nimellä (smn, sms, fin-ngram, nob-ngram) taustasäikeessä; tila: extraStatus(name). */
+    /** Pienempi tiedosto nimellä (smn, sms, fin-ngram, nob-ngram, px = omistusliitemuodot 1.3.0) taustasäikeessä; tila: extraStatus(name). */
     @JavascriptInterface
     public void openExtra(String name) {
         if (!EXTRA_NAMES.contains(name)) { extraState.put(String.valueOf(name), "error: unknown"); return; }

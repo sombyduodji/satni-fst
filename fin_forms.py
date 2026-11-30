@@ -410,7 +410,14 @@ def pronoun_rows():
     """Muiden pronominien rivit fin_forms-tauluun: ("kuka", "Pron", "Sg+Nom=kuka;Sg+Gen=kenen;...")."""
     queries = {(word, f"{number}+{case}"): f"{stem}+Pron+{number}+{case}" for word, stems_ in PRONOUNS.items()
                for number, stem in zip(("Sg", "Pl"), stems_) for case in PRONOUN_CASES}
-    generated = lookup(GENERATOR, sorted(queries.values()), generate=True)
+    # Muoto vain alaluokan kanssa (käyttäjä 2026-11-30: kumpi+Pron+Pl+Nom puuttui, kumpi+Pron+Interr+Pl+Nom = kummat):
+    # tyhjä kysely uudelleen Interr- ja Rel-merkinnällä
+    alt = {q: [q.replace("+Pron+", f"+Pron+{sub}+") for sub in ("Interr", "Rel")] for q in queries.values()}
+    generated = lookup(GENERATOR, sorted(set(queries.values()) | {x for v in alt.values() for x in v}), generate=True)
+    for q, subs in alt.items():
+        # vain monikon nominatiivi ja akkusatiivi, ilman kysymysliitettä (mikä: ei miksikäs, kuka: ei ketkäs)
+        if not generated.get(q) and q.endswith(("+Pl+Nom", "+Pl+Acc")):
+            generated[q] = [f for f in next((generated[x] for x in subs if generated.get(x)), []) if not re.search(r"k[aä]s$", f)]
     cells = {}
     for (word, cell), query in queries.items():
         # Yleisempi muoto ensin: mihin, johon, johonkin (ei minne, jonne, jonnekin)
@@ -592,6 +599,7 @@ def add_fin_forms(cursor):
                 cells[c] = new; fixed += 1
     print(f"  yhdyssanan jälkiosan mukaan korjattu {fixed} solua")
     voikko_case_repair(found)
+    pl_nom_fill(found)
     # Rinnakkaismuoto, jota Voikko ei tunne, kun samassa solussa on Voikon hyväksymä muoto: vain yleiskielinen jää
     # (hyvä: parhaasta, ei hyvimmästä; yhdeksän: yhdeksien, ei yhdeksäin; kieliajo 2026-11-28, 61 solua)
     multi = {f for _, _, cells in found for v in cells.values() if len(v) > 1 for f in v}
@@ -617,6 +625,30 @@ ENDING_SWAPS = [("ien", "öjen"), ("ien", "ojen"), ("iä", "öjä"), ("ia", "oja
                 ("iä", "öitä"), ("ia", "oita"), ("issä", "öissä"), ("issa", "oissa"), ("istä", "öistä"), ("ista", "oista"),
                 ("iin", "öihin"), ("iin", "oihin"), ("ille", "öille"), ("illa", "oilla"), ("illä", "öillä"), ("ilta", "oilta"),
                 ("iltä", "öiltä"), ("ina", "oina"), ("inä", "öinä"), ("iksi", "oiksi"), ("iksi", "öiksi"), ("ien", "iden")]
+
+
+def pl_nom_fill(found):
+    """Monikon nominatiivi puuttuu, vaikka muut sijat ovat (2026-11-30: tuhannes, Sydney): yksikön genetiivin -n -> -t
+    (tuhannennen -> tuhannennet), vain jos Voikon jäsennys antaa saman perusmuodon, monikon ja nominatiivin."""
+    try:
+        import libvoikko
+        v = libvoikko.Voikko("fi")
+    except Exception:
+        return
+    fixed = 0
+    for word, pos, cells in found:
+        if "Pl+Nom" in cells or not cells.get("Sg+Gen") or not cells.get("Pl+Gen"):
+            continue
+        ok = []
+        for g in cells["Sg+Gen"]:
+            c = g[:-1] + "t" if g.endswith("n") else None
+            if c and v.spell(c) and any((x.get("BASEFORM", "").lower(), x.get("SIJAMUOTO"), x.get("NUMBER")) == (word.lower(), "nimento", "plural")
+                                        for x in v.analyze(c)):
+                ok.append(c)
+        if ok:
+            cells["Pl+Nom"] = ok
+            fixed += 1
+    print(f"  monikon nominatiivi lisätty {fixed} sanalle")
 
 
 def voikko_case_repair(found):

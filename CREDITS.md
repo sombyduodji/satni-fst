@@ -119,6 +119,12 @@ The inflection tables are generated with the North Sámi analyser and generator 
 Inga Lill Sigga Mikkelsen, Sjur N. Moshagen, Flammie A Pirinen, Trond Trosterud, Børre Gaup and the
 lang-sme contributors. The compiled models are in [`src/fst/`](src/fst/SOURCE.md).
 
+The possessive forms (*eadnán*, *ruovttustis*, *mánáidasaset*; about 4.9 million forms in `data/satni-px.db`) and the
+comparative and superlative forms in all cases come from the same generator ([`px_forms.py`](px_forms.py)). Every form is
+checked with the North Sámi analyser (the form must analyse back to the same word and the same tags) and with the Divvun
+speller ([`px_check.py`](px_check.py)); forms that fail are left out. Hyphenated compounds (*ABC-girji*) take the forms of
+their last part only when their own forms match it and the analyser confirms them ([`px_hyphen.py`](px_hyphen.py)).
+
 ## Inari Sámi in photos — GiellaLT lang-smn, GPL-3.0 (experimental)
 
 Inari Sámi words in photos (Inari Sámi → Finnish, North Sámi or Norwegian, and North Sámi → Inari Sámi) use the
@@ -154,6 +160,9 @@ The forms are checked when the database is built with [Voikko](https://voikko.pu
 GPL-2.0-or-later; Harri Pitkänen and the Voikko contributors, based on the Kotus word list). It runs offline. It drops
 spoken and dialect variants (*haluun*, *kauns*) and corrects forms that lang-fin gets wrong (*pelastusliiveilta* →
 *pelastusliiveiltä*). A change is made only when Voikko analyses the new form as the same word and the same grammatical form.
+The Finnish possessive forms of the translations (*äitini*, *kodissaan*, *työskennellessäni*) are generated with lang-fin
+in the same way ([`fin_px.py`](fin_px.py)) and kept only when Voikko analyses them as the same word, case, number and
+possessive suffix.
 Voikko is a build tool only. None of its data is distributed with the app.
 
 ## Finnish and Norwegian word pairs — Leipzig Corpora Collection, CC BY

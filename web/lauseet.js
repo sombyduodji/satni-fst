@@ -129,6 +129,32 @@ function lauseCandidatesUncached(base, pos, exactOnly) {
 }
 
 // Suomen sanan tulkinnat: [{ base, cell, pos }] (saisinko -> saada Cond+Sg1 + -ko)
+// Omistusliite (vain muuten tuntemattomalle sanalle): liite pois ja loppu taivutustaulukosta. talossani -> talossa,
+// taloni -> talo tai talon (genetiivin n katoaa), talooni -> taloon, talossaan -> talossa (3. persoonan -Vn).
+// Tarkistettu GiellaLT lang-fin -analysaattoria vastaan 2026-11-10: oikea perusmuoto ja sija 79/80.
+// known = sana on muuten tunnettu taivutusmuoto (haku: kirjasi = kirjata ja kirja + -si; yötesti 30.11.): silloin
+// ei 3. persoonan -Vn-tulkintaa (taloon on illatiivi, ei "talonsa").
+function lausePxAnalyses(word, known = false) {
+  const out = [], tries = [];
+  let px = null;
+  for (const [suf, per] of LAUSE_PX) {
+    if (word.endsWith(suf) && word.length > suf.length + 2) tries.push([word.slice(0, -suf.length), per], [word.slice(0, -suf.length) + "n", per]);
+  }
+  const m = !known && word.match(/^(.*([aeiouyäö]))\2n$/u);
+  if (m && word.length > 4) tries.push([m[1], "3"]);
+  for (const [st, per] of tries) {
+    const a = lauseFinForms(st).filter((x) => ["N", "A", "Num"].includes(x.pos));
+    if (a.length && (!px || px === per)) { out.push(...a.filter((x) => !out.some((y) => y.base === x.base && y.cell === x.cell))); px = per; }
+  }
+  if (!px) return null;
+  // Omistusliitteinen yksikön nominatiivi näyttää genetiiviltä (kaari -> kaareni = kaaren + -ni): genetiiville myös
+  // nominatiivitulkinta ensin; finiittiverbin jälkeen objektisääntö vaihtaa sen takaisin genetiiviksi (lauseParse)
+  for (const g of out.filter((x) => x.cell === "Sg+Gen")) {
+    if (!out.some((y) => y.base === g.base && y.cell === "Sg+Nom")) out.unshift({ base: g.base, cell: "Sg+Nom", pos: g.pos });
+  }
+  return { analyses: out, px };
+}
+
 function lauseAnalyses(word, raw = word) {
   let clitic = null, stem = word;
   let out = lauseFinForms(word);
@@ -154,23 +180,8 @@ function lauseAnalyses(word, raw = word) {
   // Tarkistettu GiellaLT lang-fin -analysaattoria vastaan 2026-11-10: oikea perusmuoto ja sija 79/80.
   let px = null;
   if (!out.length && !clitic) {
-    const tries = [];
-    for (const [suf, per] of LAUSE_PX) {
-      if (word.endsWith(suf) && word.length > suf.length + 2) tries.push([word.slice(0, -suf.length), per], [word.slice(0, -suf.length) + "n", per]);
-    }
-    const m = word.match(/^(.*([aeiouyäö]))\2n$/u);
-    if (m && word.length > 4) tries.push([m[1], "3"]);
-    for (const [st, per] of tries) {
-      const a = lauseFinForms(st).filter((x) => ["N", "A", "Num"].includes(x.pos));
-      if (a.length && (!px || px === per)) { out.push(...a.filter((x) => !out.some((y) => y.base === x.base && y.cell === x.cell))); px = per; stem = out[0].base; }
-    }
-    // Omistusliitteinen yksikön nominatiivi näyttää genetiiviltä (kaari -> kaareni = kaaren + -ni): genetiiville myös
-    // nominatiivitulkinta ensin; finiittiverbin jälkeen objektisääntö vaihtaa sen takaisin genetiiviksi (lauseParse)
-    if (px) {
-      for (const g of out.filter((x) => x.cell === "Sg+Gen")) {
-        if (!out.some((y) => y.base === g.base && y.cell === "Sg+Nom")) out.unshift({ base: g.base, cell: "Sg+Nom", pos: g.pos });
-      }
-    }
+    const r = lausePxAnalyses(word);
+    if (r) { out = r.analyses; px = r.px; stem = out[0].base; }
   }
   // Muodot, joita taivutustaulukossa ei ole (partisiippien sijamuodot, 2. infinitiivi, -minen): johdetaan taulukon
   // muodosta (lauseDerived). Passiivin kieltomuoto (ei makseta, ei tehdä) myös tunnetulle sanalle, viimeiseksi.

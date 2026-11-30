@@ -14,6 +14,7 @@ konservatiivisempi ensin (boken/boka, pratet/prata).
 Aja yksinään olemassa olevaan tietokantaan: python3 nob_forms.py (import_full_dict.py ajaa tämän myös).
 """
 import collections
+import buildpaths
 import os
 import re
 import sqlite3
@@ -83,7 +84,7 @@ def preferred_first(forms, cell, word):
     return sorted(forms, key=penalty)
 
 
-CORPUS = os.path.join(os.path.expanduser("~"), ".cache", "satni-fst-build", "align", "nob.trg.txt")
+CORPUS = buildpaths.cache("align", "nob.trg.txt")
 
 
 def homograph_choice(per_lemma, lemma_words=frozenset()):

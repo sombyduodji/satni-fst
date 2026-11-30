@@ -694,6 +694,13 @@ table.paradigm tbody tr:nth-child(even) td { background: var(--surface-alt); }
 table.paradigm tr.section td {
   background: var(--section) !important; color: var(--accent); font-weight: 700; padding-top: 10px;
 }
+/* Kokoon taitettava osio (2026-11-29): › otsikkorivin lopussa, käännetty alas auki ollessa */
+table.paradigm tr.sec-toggle { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+table.paradigm tr.sec-toggle td:last-child { position: relative; padding-right: 30px; }
+table.paradigm tr.sec-toggle .sec-chev { position: absolute; right: 10px; top: 50%; transform: translateY(-50%) rotate(90deg);
+  font-size: 1.25em; line-height: 1; color: var(--muted); transition: transform .2s; }
+table.paradigm tr.sec-toggle.closed .sec-chev { transform: translateY(-50%) rotate(0deg); }
+table.paradigm tr.sec-toggle:focus-visible td { outline: 2px solid var(--accent); outline-offset: -2px; }
 /* Verbitaulukko: yksikkö, duaali ja monikko omissa pyöristetyissä laatikoissaan, pääosioiden välissä rako.
    Kapeassa näkymässä vaihtoehtoiset muodot rivittyvät /-merkin kohdalta, jotta laatikon oikea reuna näkyy. */
 table.paradigm.grouped { border-collapse: separate; border-spacing: 0; --grp-line: color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -792,6 +799,11 @@ button .reg-label, li .reg-label { color: inherit; border-color: currentColor; o
 .example .missing { display: block; color: var(--muted); font-style: italic; font-size: 13px; }
 .raw { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 13px; }
 .raw .tag { color: var(--muted); display: inline-block; min-width: 200px; }
+/* Kaikki-välilehden ryhmät (1.3.0): luettava nimi rivin lopussa, persoonan alaotsikot, hyppysirut */
+.raw .raw-desc { display: block; font-family: system-ui, "Noto Sans", sans-serif; font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+.raw-sub { margin: 12px 0 4px; font-size: .95em; font-family: system-ui, "Noto Sans", sans-serif; }
+.raw-jump { margin: 0 0 6px; }
+#panel-raw .lang-head { scroll-margin-top: 8px; }
 
 dialog {
   background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px;
@@ -2441,8 +2453,10 @@ body:has(#sent-view.solo:not([hidden])) .ocr-bottom { visibility: hidden; }
 .more-line .more { margin-left: 0; padding-left: 0; }
 
 /* Muut merkitykset -kuvake käännösrivin oikeassa reunassa; Sanaperhe pillerinä (käyttäjä 2026-11-25) */
-.trans-row { display: flex; align-items: center; gap: 10px; }
-.trans-row #translation { flex: 1 1 auto; min-width: 0; }
+.trans-row { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+/* Käännökselle vähintään ~9 merkkiä leveyttä; suurella tekstikoolla Lisää › siirtyy tekstin alle (käyttäjä 2026-11-29) */
+.trans-row #translation { flex: 1 1 9em; min-width: 0; }
+.trans-row .more-icon { margin-left: auto; }
 .more-icon { flex: none; align-self: flex-start; margin-top: 1px; display: inline-flex; align-items: center; min-height: 34px;
   padding: 4px 14px; border-radius: 999px; color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap;
   background: var(--accent); text-decoration: none; }
@@ -2647,6 +2661,18 @@ body.sidebar-open #help-btn, body:has(dialog[open]:not(#help-dlg)) #help-btn { p
 .cl-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cl-mean { margin: -4px 0 10px; }
 .form.cl-hit { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 5px; }
+/* Omistusliitteet ja vertailuasteet sijamuodoissa (1.3.0): kokoon taitetut osiot taulukon alla */
+.px-box { border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; margin: 12px 0; background: var(--surface); }
+.px-box > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.px-box > summary::-webkit-details-marker { display: none; }
+.px-box > summary::after { content: "›"; margin-left: auto; color: var(--muted); font-size: 1.3em; transition: transform .2s; }
+.px-box[open] > summary::after { transform: rotate(90deg); }
+.px-box .table-wrap { margin-top: 6px; }
+/* Pitkät omistusliitemuodot rivittyvät kapealla näytöllä (álbmotekonomalaččamusaideaskka), ei sivuttaisvieritystä */
+.px-box table.paradigm td { white-space: normal; }
+.px-box table.paradigm .form { overflow-wrap: anywhere; white-space: normal; }
+.px-box > summary { flex-wrap: wrap; row-gap: 0; }
+.px-box .px-sum { flex: 1 1 100%; order: 3; color: var(--muted); font-size: .85em; overflow-wrap: anywhere; }
 .paradigm .pron-label { width: 3.4em; white-space: nowrap; }
 /* Kapea puhelin (käyttäjä 2026-11-28): taivutustaulukolle lisää tilaa, vähemmän sisäkkäisiä reunuksia, jotta
    "eahppi oaččo" ja muut pitkät parit mahtuvat yhdelle riville */
@@ -2657,3 +2683,26 @@ body.sidebar-open #help-btn, body:has(dialog[open]:not(#help-dlg)) #help-btn { p
   table.paradigm.grouped tbody tr td:last-child { padding-right: 9px; }
   .paradigm .pron-label { width: 2.8em; }
 }
+
+/* Poimi lause -tila (2026-11-30): ohjepalkki, aktiivinen painike, kuvan sanat sykkivät; lause välähtää ennen käännöstä */
+.ocr-pick-hint { display: flex; align-items: center; gap: 8px; max-width: min(560px, 100%); padding: 8px 8px 8px 14px; border-radius: 16px;
+  background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.35; box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+.ocr-pick-hint[hidden] { display: none; }
+.ocr-pick-hint span { flex: 1 1 auto; min-width: 0; }
+.ocr-pick-hint button { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.2); color: #fff; display: grid; place-items: center; }
+.ocr-pick-hint button svg { width: 16px; height: 16px; }
+.ocr-tool.active > span { background: #2563eb; color: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,.45); }
+.ocr-tool.active b { color: #93c5fd; }
+@keyframes ocrPickPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(96,165,250,0); } 50% { box-shadow: 0 0 0 4px rgba(96,165,250,.75); } }
+.ocr-photo.picking .ocr-word { animation: ocrPickPulse 1.6s ease-in-out infinite; border-radius: 6px; cursor: pointer; }
+.ocr-word.sent-flash { background: rgba(250,204,21,.45) !important; box-shadow: 0 0 0 3px rgba(250,204,21,.9) !important; border-radius: 6px; transition: background .15s; }
+@media (prefers-reduced-motion: reduce) {
+  .ocr-photo.picking .ocr-word { animation: none; box-shadow: 0 0 0 2px rgba(96,165,250,.8); }
+}
+
+/* Muut kielet tiiviinä (asetus, 2026-11-30): yksi rivitettävä rivi, kielen lyhyt nimi pienellä sanan perässä */
+.extra-translations.compact { display: block; line-height: 1.7; }
+.extra-translations.compact .xc-item { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+.extra-translations.compact .xl-lang { font-size: 12px; }
+.extra-translations.compact .xc-sep { color: var(--muted); }
+.extra-translations.compact .unchecked-badge { font-size: 11px; padding: 0 4px; }

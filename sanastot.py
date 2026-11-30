@@ -456,6 +456,16 @@ def lists():
                 for s_, pos, fi, nb, _en in leat.words(lst)]
         L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows,
                   "hint": {"fi": leat.HINTS[lst[0]][0], "nb": leat.HINTS[lst[0]][1]}})
+    # Omistusliitteet (omistus.py, käyttäjä 2026-11-30): perhesanat omistusliitteellä; napautus avaa perusmuodon
+    # sanakortin (eadnán -> eadni), jonka omistusliitetaulukossa muoto näkyy
+    import omistus
+    for lst in omistus.LISTS:
+        rows = []
+        for s_, pos, fi, nb, _en in omistus.words(lst):
+            e = entry(omistus.BASE[s_], "N")
+            rows.append(row([fi], [nb], [{"w": [s_], "id": e[0] if e else None, "fi": fi, "nb": nb}]))
+        L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows,
+                  "hint": {"fi": omistus.HINTS[lst[0]][0], "nb": omistus.HINTS[lst[0]][1]}})
     # Kellonajat (kello.py ja kello.json, käyttäjä 2026-11-23): kello, saame ja suomi; norjaksi ja englanniksi
     # digitaalinen aika. Napautus soittaa Biretin lauseen (audio/w/kello-<i>-sme.ogg)
     clock = json.load(open(os.path.join(SCRIPT_DIR, "kello.json"), encoding="utf-8"))["rows"]
@@ -535,7 +545,8 @@ SECTIONS["marjat"] = [(t[0], t[1], t[3]) for t in _mar.SECTIONS]
 import arki as _arki
 import kasvit as _kasvit
 import leat as _leat
-for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS:
+import omistus as _omistus
+for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS:
     SECTIONS[_l[0]] = [(sec[0], sec[1], [w[0] for w in sec[3]]) for sec in _l[3]]
 # Apusanojen osiot samasta tiedostosta (apusanat.py)
 import apusanat as _apu
@@ -641,7 +652,7 @@ if __name__ == "__main__":
     add_sections(L)
     import sanastot_en  # englanti (2026-11-21)
     sanastot_en.apply(L, problems)
-    # Valmiit äänilistat (suomi + saame, Ogg Opus, web/audio/, ks. ~/Git/fi-tts): listan yläreunan kaiutin soittaa
+    # Valmiit äänilistat (suomi + saame, Ogg Opus, web/audio/, fi-tts): listan yläreunan kaiutin soittaa
     # <id>.ogg:n; lukutaulukon osioilla omat painikkeet perus- ja järjestysluvuille (luvut-N.ogg, jarjestysluvut-N.ogg)
     audio = lambda name: f"audio/{name}.ogg" if os.path.exists(os.path.join(os.path.dirname(OUT), "..", "audio", name + ".ogg")) else None
     # 2026-11-19: koko listan äänitteet poistettu (kuunteluharjoitus ja sanojen omat äänet korvaavat ne); jäljellä vain

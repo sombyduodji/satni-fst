@@ -22,6 +22,7 @@ import pivot_fin
 import sanaperhe
 import der_fin
 import cmp_fin
+import name_fin
 import wiktionary_eng
 import fin_also
 import fin_compound
@@ -377,6 +378,9 @@ def main():
                              PRIMARY KEY (child_id, kind, parent_id, nr)) WITHOUT ROWID;
         -- Yhdyssanojen tarkistetut suomennokset sanoille ilman suomennosta (cmp_fin.py, cmp_fin_hyvaksytyt.tsv)
         CREATE TABLE cmp_fin (word_id INTEGER PRIMARY KEY, fin TEXT, parts TEXT) WITHOUT ROWID;
+        -- Paikannimien suomennokset osista (name_fin.py, 2026-11-29): Ohcejohnjálbmi ≈ Utsjoensuu (Ohcejohka + njálbmi);
+        -- prefix = nimen genetiivi, last = loppuosa perusmuodossa (sovellus taivuttaa), likimääräinen
+        CREATE TABLE name_fin (word_id INTEGER PRIMARY KEY, fin TEXT, prefix TEXT, last TEXT, parts TEXT) WITHOUT ROWID;
         -- Englanti Wiktionarysta suomen ja norjan kautta, kun molemmat antavat saman (wiktionary_eng.py, tarkistamaton)
         CREATE TABLE wikt_eng (word_id INTEGER PRIMARY KEY, eng TEXT) WITHOUT ROWID;
         -- Konekäännetty englanti (kokeellinen, eng_mt.py / eng_mt.tsv): sanoille ilman englantia, kun vähintään kaksi
@@ -432,6 +436,8 @@ def main():
     search_rows += [(w, "fin", fold(f), -1) for w, f, _, _ in der_fin_rows]
     cmp_fin_rows = cmp_fin.rows(src)
     search_rows += [(w, "fin", fold(f), -1) for w, f, _ in cmp_fin_rows]
+    name_fin_rows = name_fin.rows(src)
+    search_rows += [(w, "fin", fold(f), -1) for w, f, _, _, _ in name_fin_rows]
     # Konekäännetty englanti (eng_mt.tsv) hakuun omalla kielikoodillaan engmt: app.js käyttää sitä vain
     # Kokeelliset-asetuksella ja sanakirjan englannin jälkeen
     eng_mt_rows = eng_mt_table(src)
@@ -591,6 +597,8 @@ def main():
     print(f"Sanaperhe: {sum(1 for r in family_rows if r[1] == 'der')} johdosta, "
           f"{len({r[0] for r in family_rows if r[1] == 'cmp'})} yhdyssanaa")
     dst.executemany("INSERT INTO cmp_fin VALUES (?,?,?)", cmp_fin_rows)
+    dst.executemany("INSERT INTO name_fin VALUES (?,?,?,?,?)", name_fin_rows)
+    print(f"  name_fin: {len(name_fin_rows)} paikannimen suomennosta osista (Utsjoensuu, Tenonlaakso)")
     print(f"Yhdyssanojen tarkistetut suomennokset: {len(cmp_fin_rows)}")
     print(f"Johdokset: {len(der_base_rows)} pohjasanaa, {len(der_fin_rows)} johdettua suomennosta"
           if der_base_rows else "Johdokset: analysaattori puuttuu (rakenna_fst.sh)")

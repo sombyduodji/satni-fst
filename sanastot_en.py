@@ -225,3 +225,10 @@ for _l in _leat.LISTS:
     SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]
     ROWS[_l[0]] = {w[0]: [w[4]] for w in _leat.words(_l)}
     HINTS[_l[0]] = _leat.HINTS[_l[0]][2]
+# Omistusliitteet (omistus.py, 2026-11-30)
+import omistus as _omistus
+for _l in _omistus.LISTS:
+    TITLES[_l[0]] = _l[2][2]
+    SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]
+    ROWS[_l[0]] = {w[0]: [w[4]] for w in _omistus.words(_l)}
+    HINTS[_l[0]] = _omistus.HINTS[_l[0]][2]

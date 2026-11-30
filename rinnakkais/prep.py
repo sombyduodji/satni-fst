@@ -1,5 +1,5 @@
 """GiellaLT:n vapaan korpuksen lauseparit (TMX) pohjoissaame -> nob/fin eflomalia varten.
-Lähde: ~/Git/corpus-nob/tmx/sme, ~/Git/corpus-fin/tmx/sme (vapaa osa, GiellaLT). Vain tilastoihin.
+Lähde: $SATNI_EXT/corpus-nob/tmx/sme, $SATNI_EXT/corpus-fin/tmx/sme (vapaa osa, GiellaLT). Vain tilastoihin.
 Tulos: {lang}.sme.txt, {lang}.trg.txt (pienaakkosin, välilyönnein erotetut sanat)."""
 import glob, html, os, re, sys
 

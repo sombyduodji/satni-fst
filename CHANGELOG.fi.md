@@ -3,6 +3,32 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.3.0 — tulossa
+
+Kaikki omistusliitteelliset muodot hakuun, sanakorttiin ja taivutustaulukkoon; sanakortilla useampi merkitys.
+
+- **Omistusliitteet.** Jokaisella substantiivilla, adjektiivilla ja verbin gerundilla, jonka pohjoissaamen generaattori taivuttaa, on nyt omistusliitteelliset muodot: noin 4,9 miljoonaa muotoa (*eadnán* = äitini, *ruovttustis* = kodissaan, *mánáidasaset* = lapsilleen).
+  - Haku löytää sanan mistä tahansa muodosta, ja kortti selittää muodon: *etniidanguin* ≈ *äitieni kanssa*, "monikon komitatiivi, omistusliite (minun)".
+  - Suomennoksilla on omat omistusliitemuotonsa GiellaLT:n lang-fin-generaattorista, Voikolla tarkistettuina (*äitini*, *kodissaan*, *työskennellessäni*); norjaksi omalla sanajärjestyksellään (*moren min*, *til barnene sine*).
+  - Taivutustaulukossa on kokoon taitettu *Omistusliitteet*-osio persoonasiruilla (*mun*, *don*, *son* … *sii*), adjektiiveilla myös asteittain. Haettu omistusliitemuoto avaa osion oikealla persoonalla ja korostuu. Verbeillä gerundi omistusliitteellä (*barggadettiinan* = työskennellessäni).
+  - Adjektiiveilla vertailu- ja yliaste kaikissa sijamuodoissa (*buorebus*, *buoremusas*).
+  - Valokuvahaku ja Lause tunnistavat ne (*viesustis* = *talossaan*, *bargguideamet* = *töidemme*).
+  - Yhdysmerkilliset yhdyssanat saavat loppuosan muodot, kun niiden omat muodot vastaavat sitä (*ABC-girján*).
+  - **Suomenkielinen haku** löytää myös omistusliitemuodot: *äitini* avaa sanan *eadni* ja näyttää muodon *eadnán*; *kodissaan* = *ruoktu* ≈ *ruovttustis*.
+  - Jokainen muoto tarkistettiin pohjoissaamen analysaattorilla ja Divvunin oikolukijalla; 1 311 hylättyä muotoa jätettiin pois.
+  - Sovelluksissa muodot tulevat asennuksen mukana (Play-versiossa osana latausta, noin 33 Mt lisää). Verkkoversiossa ne ladataan vain pyynnöstä (33 Mt).
+- **Kaikki muodot.** *Kaikki*-välilehti on ryhmitelty: taivutusmuodot, vertailuasteet sijamuodoissa ja omistusliitteet persoonittain, hyppysirut ja jokaiselle muodolle luettava nimi.
+- **Sanakortti.** Käännöslaatikko näyttää enintään neljä merkitystä, niin monta kuin mahtuu (*mustua, tummua, synketä, häipyä*); *Lisää ›* avaa Merkitykset-välilehden ruudun yläreunaan. Saamenkielisen hakusanan napautus kopioi sen.
+- **Haku.** *ingo* löytyy muotona *in* + *-go* ennen nimeä *Ingo*; *-nai* kuvataan länsimurteeksi.
+- **Omistusliitteet-sanasto** Ihmiset-ryhmässä: *eadni* kaikissa yhdeksässä persoonassa (*eadnán* = äitini … *eadniset* = heidän äitinsä) ja kahdeksan perhesanaa minun-, sinun- ja hänen-muodoissa (*áhččán*, *áhččát*, *áhččis*); äänet kolmella äänellä, kuunteluharjoitus ja peli.
+- **Sanastot.** *Pronominit*-sanastossa myös akkusatiivit; neljä 1.2.0:ssa sanakorttilinkkinsä menettänyttä sanaa linkittyy taas (*deike*, *tomáhtta*, *gáhtta*, *njuolgga*).
+- **Paikannimet osista.** Paikannimi ilman suomennosta saa sen osistaan, kun osat ovat sanakirjassa: *Ohcejohnjálbmi* ≈ Utsjoensuu, *Deanuleahki* ≈ Tenonlaakso (53 nimeä, merkitty likimääräisiksi).
+- **Lause:** *eai čohkkán* = *eivät istuneet*, *goappát beale* = *molemmin puolin*, paikannimen sisältävä yhdyssana pysyy yhtenä sanana (*Tenonlaakson*).
+- **Poimi lause** (kuvahaku) neuvoo: kuvan sanat sykkivät, ohjepalkki kertoo, että mikä tahansa lauseen sana kelpaa, ja valittu lause välähtää ennen käännöstä.
+- **Muut kielet tiiviinä:** asetuksista voi valita, näkyvätkö muut kielet sanakortilla omilla riveillään (laaja) vai yhdellä rivillä (tiivis: *enni* inari · *iednne* luulaja …).
+- **Tavallinen muoto ensin:** omistusliitetulkinta ei enää peitä tavallista taivutusmuotoa (*gáttátgo* = luuletko, *biilabárttis* = auto-onnettomuudessa, kuvasta luettu *linját* = *linjját* = viivat).
+- **Korjauksia:** *kumpi* sai monikon nominatiivin (*goappát* = kummat); *goabbat* (kumpikin) ja *guhtet* (kukin) taipuvat (*goappat* = kummankin); *goappat beale joga* = molemmin puolin jokea; toisesta sovelluksesta jaettu sana avautuu sivun yläreunasta; pitkät omistusliitemuodot rivittyvät kapealla puhelimella; taulukon osiot voi taittaa kokoon.
+
 ## 1.2.0 — 2026-11-29
 
 Kysymys- ja korostusliitteet taivutustaulukossa, uusia sanastoja ja pelejä, 327 uutta yhdyssanaa, yksi sanakortti kahdella tavalla kirjoitetuille sanoille sekä valokuvahaku ja Lause vakiotyökaluina.

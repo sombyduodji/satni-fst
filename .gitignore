@@ -70,3 +70,6 @@ keystore.properties
 !/docs/screenshots/
 CLAUDE.md
 CLAUDE.local.md
+
+# Koneen omat polut (buildpaths.py, julkaise_sivu.sh): ei repoon
+/local-paths.env

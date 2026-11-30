@@ -3,6 +3,32 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.3.0 — unreleased
+
+All possessive forms, in search, on the word card and in the inflection table; more meanings on the word card.
+
+- **Possessive forms.** Every noun, adjective and verb gerund the North Sámi generator can inflect now has its possessive forms: about 4.9 million forms (*eadnán* = my mother, *ruovttustis* = in his/her home, *mánáidasaset* = to their children).
+  - Searching any of them finds the word, and the card explains the form: *etniidanguin* ≈ *äitieni kanssa*, "comitative plural, possessive suffix (my)".
+  - The Finnish translations have their own possessive forms from GiellaLT lang-fin, checked with Voikko (*äitini*, *kodissaan*, *työskennellessäni*); Norwegian uses its own word order (*moren min*, *til barnene sine*).
+  - The inflection table has a folded *Possessive suffixes* section with person chips (*mun*, *don*, *son* … *sii*); adjectives also by degree. A searched possessive form opens it at the right person with the form outlined. Verbs show the gerund with possessive suffixes (*barggadettiinan* = while I work).
+  - Adjectives show the comparative and superlative in all cases (*buorebus*, *buoremusas*).
+  - Photo search and Lause recognise them (*viesustis* = *talossaan*, *bargguideamet* = *töidemme*).
+  - Hyphenated compounds take the forms of their last part when their own forms match it (*ABC-girján*).
+  - **Finnish search** finds possessive forms too: *äitini* opens *eadni* and shows *eadnán*; *kodissaan* = *ruoktu* ≈ *ruovttustis*.
+  - Every form was checked with the North Sámi analyser and the Divvun speller; 1,311 forms that failed were left out.
+  - In the apps the forms come with the installation (the Play version as part of the download, about 33 MB more). In the web version they are downloaded only when you ask for them (33 MB).
+- **All forms.** The *All* tab is grouped: inflected forms, comparison by case and possessive forms by person, with jump chips and a readable name for every form.
+- **Word card.** The translation box shows up to four meanings, as many as fit (*mustua, tummua, synketä, häipyä*); *More ›* opens the Meanings tab at the top of the screen. Tap the Sámi headword to copy it.
+- **Search.** *ingo* is found as *in* + *-go* before the name *Ingo*; *-nai* is described as western dialect.
+- **Possessive suffixes word list** in the People group: *eadni* in all nine persons (*eadnán* = my mother … *eadniset* = their mother) and eight family words in the my, your and his/her forms (*áhččán*, *áhččát*, *áhččis*); recordings in three voices, listening practice and a game.
+- **Word lists.** *Pronouns* includes the accusative forms; four words that lost their card link in 1.2.0 link again (*deike*, *tomáhtta*, *gáhtta*, *njuolgga*).
+- **Place names from their parts.** A place name without a Finnish translation gets one from its parts when they are in the dictionary: *Ohcejohnjálbmi* ≈ Utsjoensuu, *Deanuleahki* ≈ Tenonlaakso (53 names, marked approximate).
+- **Lause:** *eai čohkkán* = *eivät istuneet*, *goappát beale* = *molemmin puolin*, compounds with a place name stay one word (*Tenonlaakson*).
+- **Pick sentence** (photo search) now guides you: the words in the photo pulse, a hint says any word of the sentence will do, and the chosen sentence flashes before the translation.
+- **Other languages, compact:** a setting chooses whether other languages show on the word card one per line (expanded) or on a single line (compact: *enni* Inari · *iednne* Lule …).
+- **Ordinary form first:** a possessive reading no longer hides an ordinary inflected form (*gáttátgo* = luuletko, *biilabárttis* = auto-onnettomuudessa, *linját* read from a photo = *linjját*).
+- **Fixes:** *kumpi* has its plural nominative (*goappát* = kummat); *goabbat* and *guhtet* inflect (*goappat* = kummankin); *goappat beale joga* = molemmin puolin jokea; a word shared from another app opens at the top of the page; long possessive forms wrap on narrow phones; table sections can be collapsed.
+
 ## 1.2.0 — 2026-11-29
 
 Question and focus endings in the inflection table, new word lists and games, 327 new compounds, one card for words with two spellings, and photo search and Lause as regular tools.

@@ -1103,6 +1103,14 @@ def forms_for(pos, prefix):
     return []
 
 
+def numberless_forms(pos, prefix):
+    """Luvuton pronomini (goabbat = kumpikin: goabbat+Pron+Indef+Gen = goappat, guhtet = kukin): sijat ilman Sg/Pl-merkintää.
+    Käytetään vain, jos lukumerkinnällä ei synny yhtään muotoa (käyttäjä 2026-11-30: goappat beale ei löytynyt)."""
+    if pos == "Pron" and not any(p in prefix.split("+") for p in PERSONS):
+        return PERSONAL_PRONOUN_FORMS
+    return []
+
+
 def add_gradation(cursor):
     """Päättelee astevaihtelun (GD/HD) jokaiselle sanalle ja muodolle, ks. gradation.py."""
     print("Päätellään astevaihtelu (GD/HD)...")
@@ -1164,7 +1172,7 @@ def main():
     queries = []
     for lemma, pos, subtype, _, _ in words_list:
         for prefix in prefixes.get((lemma, pos, subtype), []):
-            for _, suffix in forms_for(pos, prefix):
+            for _, suffix in forms_for(pos, prefix) + numberless_forms(pos, prefix):
                 queries.append(prefix + suffix)
     print(f"  {len(queries)} generointikyselyä, {WORKERS} rinnakkaista prosessia")
     generated = run_hfst_lookup(GENERATOR, queries)
@@ -1303,7 +1311,10 @@ def main():
                 last = prefix.rsplit("#", 1)[1].split("+")[0]
                 if last and lemma.lower().endswith(last.lower()) and len(lemma) > len(last):
                     head = lemma[:-len(last)].lower()
-            for tag, suffix in forms_for(pos, prefix):
+            fl = forms_for(pos, prefix)
+            if not any(generated.get(prefix + sx) for _, sx in fl):
+                fl = fl + numberless_forms(pos, prefix)
+            for tag, suffix in fl:
                 if "+ACR" in prefix.rsplit("#", 1)[-1] and tag not in ACRONYM_TAGS:
                     continue
                 for surf in generated.get(prefix + suffix, []):

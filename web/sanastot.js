@@ -110,7 +110,7 @@ const APU_LISTS = ["tamajase", "taallajatuolla", "aikasanat", "sidesanat"];
 const SANASTO_GROUPS = [
   { id: "perus", color: "yellow", lists: ["luvut", "varit", "kysymykset", "tamajase", "lahellajakaukana", "sidesanat"] },
   { id: "aika", color: "blue", lists: ["viikonpaivat", "kuukaudet", "vuodenajat", "aika", "kellonajat", "aikasanat"] },
-  { id: "ihmiset", color: "red", lists: ["suku", "pronominit", "leat", "tervehdykset"] },
+  { id: "ihmiset", color: "red", lists: ["suku", "pronominit", "omistus", "leat", "tervehdykset"] },
   { id: "luonto", color: "green", lists: ["suunnat", "taallajatuolla", "saa", "porot", "elaimet", "marjat", "kasvit"] },
   // Arki (käyttäjä 2026-11-26): arjen tilanteet, aluksi vain sanoja (arki.py)
   { id: "arki", color: "blue", lists: ["kaupassa", "pankissa", "liikkeella", "syominen"] },
@@ -787,7 +787,7 @@ function sanastoSpeakAll() {
 // Listan yläreunan painikkeet (2026-11-23): Harjoittele kuunnellen ja Pelaa (jos listalle on pelitila)
 const SANASTO_GAME = { varit: "colours", kysymykset: "questions", viikonpaivat: "time", kuukaudet: "time", vuodenajat: "time",
   luvut: "ordinals", elaimet: "animals", marjat: "berries", kellonajat: "clock", lahellajakaukana: "nearfar",
-  aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", leat: "tobe", tervehdykset: "greetings", porot: "reindeer", saa: "weather", taallajatuolla: "herethere", tamajase: "thisthat", sidesanat: "smallwords", kaupassa: "shop", pankissa: "bank", liikkeella: "travel", syominen: "meals", kasvit: "plants" };
+  aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "reindeer", saa: "weather", taallajatuolla: "herethere", tamajase: "thisthat", sidesanat: "smallwords", kaupassa: "shop", pankissa: "bank", liikkeella: "travel", syominen: "meals", kasvit: "plants" };
 const SANASTO_GAME_SMN = ["time", "colours", "questions", "animals", "berries"];
 function sanastoActions(listId) {
   const harj = typeof harjListButton === "function" ? harjListButton(listId === "kellonajat" ? "kello" : listId) : "";
@@ -803,7 +803,13 @@ function sanastoActions(listId) {
 function sanastoOpenCard(id, word) {
   sanastoStopAudio();
   closeFormPop();
-  const index = queryDatabase(word).findIndex((r) => r.id === Number(id));
+  let index = queryDatabase(word).findIndex((r) => r.id === Number(id));
+  // Omistusliitemuoto (eadnán) ilman ladattua omistusliitedataa (verkkoversio): perusmuodon kortti (eadni)
+  if (index < 0 && id) {
+    const base = (all("SELECT sme_lemma FROM dictionary WHERE id = ?", [Number(id)])[0] || {}).sme_lemma;
+    const i2 = base ? queryDatabase(base).findIndex((r) => r.id === Number(id)) : -1;
+    if (i2 >= 0) { word = base; index = i2; }
+  }
   sanastoCardHash = null;
   $("sanasto-view").hidden = true;
   search(word, Math.max(index, 0));

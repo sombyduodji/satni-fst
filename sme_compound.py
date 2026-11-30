@@ -8,6 +8,7 @@ ovat oikein kirjoitettuja yhdyssanoja. Oikolukua käytetään vain tässä, ei s
 Yötesti/Yle-koe 2026-11-18: geaidnooktavuođaid, joavkovárremat ja geaidnoovttastusa jäivät ennen jakamatta.
 """
 import collections
+import buildpaths
 import os
 import re
 import subprocess
@@ -19,7 +20,7 @@ VOWELS = "aáeiou"
 # muodot (bensiidna -> bensin, telefovdna -> telefon, persovdna -> person). Ehdokas hyväksytään vain, jos GiellaLT:n
 # normatiivinen analysaattori jäsentää ehdokas + báiki juuri tämän sanan yhdysmuodoksi (lemma+N/A+...Cmp...#báiki).
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-ANALYSERS = [os.path.expanduser("~/.cache/satni-fst-build/fst/lang-sme/src/fst/analyser-gt-norm.hfstol"),
+ANALYSERS = [os.path.join(buildpaths.FST, "analyser-gt-norm.hfstol"),
              os.path.join(SCRIPT_DIR, "src", "fst", "analyser-gt-norm.hfst")]
 
 

@@ -3,7 +3,7 @@
 # Kääntää Qt-työpöytäsovelluksen ja kokoaa AppDir-kansion; paketointi tehdään isäntäkoneella.
 set -e
 
-# /work = ~/.cache/satni-fst-build/qt-appimage isäntäkoneella (ei projektikansiossa)
+# /work = $XDG_CACHE_HOME/satni-fst-build/qt-appimage isäntäkoneella (ei projektikansiossa)
 WORK=/work
 mkdir -p "$HOME" "$WORK"
 

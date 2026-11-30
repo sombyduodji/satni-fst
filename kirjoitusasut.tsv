@@ -782,7 +782,7 @@ guovddášeiseváldi	guovddášeisseváldi	N	double	double consonant
 guovla	guovlla	N	double	double consonant
 guovlluluodda	guovluluodda	N	double	double consonant
 guovllumandáhta	guovllumandáhtta	N	double	double consonant
-gáddeguorra	gáddeguora	N	double	double consonant
+gáddeguorra	gáddeguora	N	form	analyser: only an inflected form of the headword, 2026-11-30
 gáfeboddu	gáffeboddu	N	double	double consonant
 gáhtaearru	gáhttaearru	N	double	double consonant
 gáhtagalba	gáhttagalba	N	double	double consonant
@@ -826,7 +826,7 @@ internáhttasadji	internáhtasadji	N	double	double consonant
 internáhttastohpu	internáhtastohpu	N	double	double consonant
 internáhttatráhppá	internáhtatráhppá	N	double	double consonant
 iskár	iskkár	N	double	double consonant
-iđđesbeaivi	iđđesbeaivvi	N	double	double consonant
+iđđesbeaivi	iđđesbeaivvi	N	form	analyser: only an inflected form of the headword, 2026-11-30
 iđđesgáfe	iđđesgáffe	N	double	double consonant
 jevdenmandáhta	jevdenmandáhtta	N	double	double consonant
 jienastuslohkokampánja	jienastuslohkokampánnja	N	double	double consonant
@@ -861,7 +861,7 @@ kántorbargu	kánttorbargu	N	double	double consonant
 kássaapparáhta	kássaapparáhtta	N	double	double consonant
 lassimandáhta	lassimandáhtta	N	double	double consonant
 leansmánneetáhta	leansmánneetáhtta	N	double	double consonant
-lievdi	lievddi	N	double	double consonant
+lievdi	lievddi	N	form	analyser: only an inflected form of the headword, 2026-11-30
 linjabiila	linnjabiila	N	double	double consonant
 linjaduopmár	linnjaduopmár	N	double	double consonant
 linjahuksen	linnjahuksen	N	double	double consonant
@@ -1170,7 +1170,7 @@ sáhkkohit	sáhkohit	V	double	double consonant
 sámedearvuohta	sámedearvvuohta	N	double	double consonant
 sámedemokráhta	sámedemokráhtta	N	double	double consonant
 sámeservodat	sámeservvodat	N	double	double consonant
-sámesteaika	sámesteaikka	N	double	double consonant
+sámesteaika	sámesteaikka	N	form	analyser: only an inflected form of the headword, 2026-11-30
 telefonautomáhta	telefonautomáhtta	N	double	double consonant
 tomáhtamálli	tomáhttamálli	N	double	double consonant
 traktáhta	traktáhtta	N	double	double consonant
@@ -1311,3 +1311,16 @@ vuoitográda	vuoitográđđa	N	mixed	same translations
 álttarriekkis	áltárriekkis	N	mixed	same translations
 alášháisuoidni	aláš háissuoidni	N	mixed	same translations, Sammallahti spelling
 doavttirgráđđa	doavttirgráda	N	mixed	same translations, Sammallahti spelling
+# 2026-11-30: kääntämätön hakusana, jonka analysaattori lukee vain toisen (käännetyn) sanan asuksi
+kulturruhtarádju	Kulturruhtarádju	N	case	analyser: Kulturruhtarádju = kulturruhtarádju, no translation of its own
+TV	tv	N	case	analyser: tv = TV, no translation of its own
+bieđđat	bieđat	V	form	analyser: bieđat = bieđđat, no translation of its own; analyser: only an inflected form of the headword, 2026-11-30
+bussat	busat	V	form	analyser: busat = bussat, no translation of its own; analyser: only an inflected form of the headword, 2026-11-30
+nállat	nálat	V	form	analyser: nálat = nállat, no translation of its own; analyser: only an inflected form of the headword, 2026-11-30
+njuvgat	njuvggat	V	form	analyser: njuvggat = njuvgat, no translation of its own; analyser: only an inflected form of the headword, 2026-11-30
+rehppo	rehpo	N	form	analyser: rehpo = rehppo, no translation of its own; analyser: only an inflected form of the headword, 2026-11-30
+# 2026-11-30 käyttäjä: bárkku, linjjá, satellihta ovat heikon/vahvan asteen muotoja (genetiivi); easkkaálgi toinen kirjoitusasu
+bárku	bárkku	N	form	analyser: only an inflected form of the headword (Sg Gen), 2026-11-30
+linjá	linjjá	N	form	analyser: only an inflected form of the headword (Sg Gen), 2026-11-30
+satellihtta	satellihta	N	form	analyser: only an inflected form of the headword (Sg Gen), 2026-11-30
+easkaálgi	easkkaálgi	N	double consonant	analyser: easkkaálgi = easkaálgi (base form), user 2026-11-30

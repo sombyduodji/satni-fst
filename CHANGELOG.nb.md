@@ -3,6 +3,31 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.3.0 — kommer
+
+Alle former med eiendomssuffiks i søket, på ordkortet og i bøyningstabellen; flere betydninger på ordkortet.
+
+- **Eiendomssuffikser.** Alle substantiver, adjektiver og verbale gerundier som den nordsamiske generatoren kan bøye, har nå former med eiendomssuffiks: omtrent 4,9 millioner former (*eadnán* = mora mi, *ruovttustis* = i hjemmet sitt, *mánáidasaset* = til barna sine).
+  - Søket finner ordet fra hvilken som helst av dem, og kortet forklarer formen: *etniidanguin* ≈ *med mødrene mine*, «komitativ flertall, eiendomssuffiks (min)».
+  - På norsk med vanlig ordstilling (*moren min*, *til barnene sine*); de finske oversettelsene har egne former fra GiellaLT lang-fin, kontrollert med Voikko (*äitini*, *kodissaan*).
+  - Bøyningstabellen har en sammenfoldet del *Eiendomssuffikser* med personvalg (*mun*, *don*, *son* … *sii*), for adjektiver også etter grad. En søkt form åpner delen med riktig person og markeres. Verb viser gerundium med eiendomssuffiks (*barggadettiinan* = mens jeg arbeider).
+  - Adjektiver viser komparativ og superlativ i alle kasus (*buorebus*, *buoremusas*).
+  - Bildesøket og Lause kjenner dem igjen.
+  - Sammensatte ord med bindestrek får formene til siste ledd når deres egne former stemmer med det (*ABC-girján*).
+  - **Finsk søk** finner også former med eiendomssuffiks: *äitini* åpner *eadni* og viser *eadnán*.
+  - Alle former er kontrollert med den nordsamiske analysatoren og Divvuns stavekontroll; 1 311 former som ikke besto, er utelatt.
+  - I appene følger formene med installasjonen (i Play-versjonen som en del av nedlastingen, omtrent 33 MB mer). I nettversjonen lastes de bare ned når du ber om det (33 MB).
+- **Alle former.** Fanen *Alle* er gruppert: bøyningsformer, komparasjon i kasus og eiendomssuffikser etter person, med hoppeknapper og et lesbart navn for hver form.
+- **Ordkortet.** Oversettelsesboksen viser opptil fire betydninger, så mange som får plass; *Mer ›* åpner fanen Betydninger øverst på skjermen. Trykk på det samiske oppslagsordet for å kopiere det.
+- **Søk.** *ingo* finnes som *in* + *-go* før navnet *Ingo*; *-nai* beskrives som vestlig dialekt.
+- **Ordlisten Eiendomssuffiks** i gruppen Mennesker: *eadni* i alle ni personer (*eadnán* = mora mi … *eadniset* = mora deres) og åtte familieord i formene min, din og hans/hennes (*áhččán*, *áhččát*, *áhččis*); opptak med tre stemmer, lytteøving og spill.
+- **Ordlister.** *Pronomen* har også akkusativformene; fire ord som mistet lenken til ordkortet i 1.2.0, lenker igjen.
+- **Stedsnavn fra delene.** Et stedsnavn uten finsk oversettelse får en fra delene når de står i ordboka: *Ohcejohnjálbmi* ≈ Utsjoensuu (53 navn, merket som omtrentlige).
+- **Hent setning** (bildesøk) viser veien: ordene i bildet pulserer, en hjelpelinje sier at hvilket som helst ord i setningen duger, og den valgte setningen blinker før oversettelsen.
+- **Andre språk, kompakt:** i innstillingene kan du velge om andre språk vises på ordkortet med en linje hver (utvidet) eller på én linje (kompakt: *enni* enare · *iednne* lule …).
+- **Vanlig form først:** en tolkning med eiendomssuffiks skjuler ikke lenger en vanlig bøyningsform (*gáttátgo* = tror du, *linját* lest fra et bilde = *linjját*).
+- **Rettelser:** *goabbat* og *guhtet* bøyes (*goappat*); *goappat beale joga* = på begge sider av elva; et ord delt fra en annen app åpnes øverst på siden; lange former brytes på smale telefoner; tabelldeler kan slås sammen.
+
 ## 1.2.0 — 2026-11-29
 
 Spørre- og fokuspartikler i bøyningstabellen, nye ordlister og spill, 327 nye sammensatte ord, ett ordkort for ord med to skrivemåter, og bildesøk og Lause som faste verktøy.
