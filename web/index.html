@@ -167,6 +167,15 @@
           <div id="form-translation" class="form-translation" hidden></div>
         </div>
         <!-- Haku ei löytänyt mitään: ilmoitus puuttuvasta sanasta (app.js: openMissingReport, 2026-11-24) -->
+        <!-- Sanapari (BETA, app.js: renderPairCard): käännös koottu sanoista, siru jokaiselle sanalle -->
+        <div id="pair-card" class="pair-card" hidden>
+          <p id="pair-note" class="muted small"></p>
+          <p id="pair-hint" class="pair-hint" hidden></p>
+          <h3 class="pair-h" data-i18n="pairWords">Sanoista</h3>
+          <div id="pair-chips" class="pair-chips"></div>
+          <p id="pair-one" class="pair-one" hidden></p>
+          <button type="button" id="pair-lause" class="link-btn pair-lause" data-i18n="pairLause">Käännä Lauseessa ›</button>
+        </div>
         <p id="px-offer" class="px-offer" hidden><button type="button" id="px-offer-btn" class="cl-chip" data-i18n="pxOffer"></button></p>
         <p id="missing-line" class="report-line" hidden><a href="#" id="missing-btn" class="report-link"><span aria-hidden="true">⚑</span> <span data-i18n="reportMissing">Ilmoita puuttuvasta sanasta</span></a></p>
         <!-- Haku ei löytänyt sanaa: yhdyssanan osat ja koko sanan käännös (app.js: renderSearchParts) -->
@@ -492,6 +501,11 @@
               <span class="switch-text"><span class="set-title"><span data-i18n="expDeuMt">Saksa</span><span class="beta-tag">BETA</span></span>
                 <span class="muted small" data-i18n="expDeuMtDesc"></span></span>
               <input type="checkbox" class="switch" role="switch" data-exp="deuMt">
+            </label>
+            <label class="switch-row" id="exp-pair-row">
+              <span class="switch-text"><span class="set-title"><span data-i18n="expPair">Sanaparit haussa</span><span class="beta-tag">BETA</span></span>
+                <span class="muted small" data-i18n="expPairDesc"></span></span>
+              <input type="checkbox" class="switch" role="switch" data-exp="pair">
             </label>
             <label class="switch-row" id="exp-tabletr-row">
               <span class="switch-text"><span class="set-title"><span data-i18n="expTableTr">Taivutusmuotojen käännökset</span><span class="beta-tag">BETA</span></span>

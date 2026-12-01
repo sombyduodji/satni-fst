@@ -2800,3 +2800,21 @@ body.sidebar-open #help-btn, body:has(dialog[open]:not(#help-dlg)) #help-btn { p
 .mail-steps { margin: 0 0 10px; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; line-height: 1.45; }
 .mail-text { width: 100%; box-sizing: border-box; font: inherit; font-size: .9em; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); resize: vertical; margin-top: 8px; }
 .mail-dlg .dialog-actions { flex-wrap: wrap; }
+/* Sanapari (app.js: renderPairCard, 2026-12-01) */
+.pair-card { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.pair-card p { margin: 0; }
+.pair-h { margin: 6px 0 0; font-size: .82em; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.pair-hint { color: #92400e; background: #fef3c7; border-radius: 8px; padding: 7px 10px; }
+.pair-chips { display: flex; flex-direction: column; gap: 6px; }
+.pair-chip { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; cursor: pointer; }
+.pair-chip b { font-size: 1.08em; }
+.pair-chip small { color: var(--muted); }
+.pair-chip span:not(.chev) { margin-left: auto; font-weight: 600; }
+.pair-chip .chev { color: var(--muted); font-style: normal; font-weight: 400; margin-left: 6px; }
+/* Pitkä muotoselite (→ máksit · preesens, yks. 3. persoona) rivittyy, käännös ja nuoli pysyvät yhdessä oikealla
+   (käyttäjän kuva 2026-12-01: nuoli jäi yksin toiselle riville) */
+.pair-chip small { flex: 1 1 8em; min-width: 0; }
+.pair-chip span:not(.chev) { white-space: nowrap; }
+.pair-lause { align-self: flex-start; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pair-hint { color: #fde68a; background: #422006; } }
+:root[data-theme="dark"] .pair-hint { color: #fde68a; background: #422006; }

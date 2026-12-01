@@ -337,6 +337,17 @@ function lauseParse(text) {
       t.choice = t.candidates[0] || null;
     }
   });
+  // Substantiivin edellä samassa sijassa ja luvussa adjektiivi tai pronomini, ei samannäköinen verbi (tuo talo = dat viessu,
+  // ei "tuoda"; uusi kirja = ođđa girji, ei "uusia"; sanaparitesti 2026-12-01)
+  tokens.forEach((t, i) => {
+    const nx = tokens[i + 1];
+    if (t.pick?.pos !== "V" || !nx || nx.punct || nx.pick?.pos !== "N" || !nx.pick.cell) return;
+    const a = t.analyses?.find((x) => x.pos !== "V" && x.cell === nx.pick.cell);
+    if (!a) return;
+    t.pick = a;
+    t.candidates = lauseCandidates(a.base, a.pos);
+    t.choice = t.candidates[0] || null;
+  });
   // Verbin perusmuoto vain toisen verbin jälkeen (haluan maksaa); muuten preesens (kahvi maksaa = máksá)
   tokens.forEach((t, i) => {
     if (t.pick?.cell !== "Inf") return;
@@ -354,6 +365,9 @@ function lauseParse(text) {
     let b0 = i; while (b0 < tokens.length - 1 && !isBreak(tokens[b0 + 1])) b0++;
     const clause = tokens.slice(a0, b0 + 1);
     if (!t.analyses?.length || t.pick?.pos === "V" || clause.some((x) => x !== t && finite(x))) return;
+    // Substantiivin määreenä samassa muodossa ei verbi (tuo talo, uusi kirja; sanaparitesti 2026-12-01)
+    const nx = tokens[i + 1];
+    if (nx && !nx.punct && nx.pick?.pos === "N" && t.analyses.some((a) => a.pos !== "V" && a.cell === nx.pick.cell)) return;
     const verb = t.analyses.find((a) => a.pos === "V" && /^(Prs|Prt|Cond|Pot)\+(Sg|Pl)/.test(a.cell));
     if (verb) t.pick = verb;
   });
@@ -591,6 +605,18 @@ function lauseSamiForm(tokens, i) {
   if (t.withPost) return { form: "", base: "", tag: "Com", exact: true };
   if (t.post) return { form: t.post, base: t.post, tag: "Po", exact: true };
   if (!t.choice) return null;
+  // saamelainen (käyttäjä 2026-12-01): substantiivin edellä sámi, joka ei taivu (saamelainen kulttuuri = sámi kultuvra,
+  // saamelaisessa kodissa = sámi ruovttus); muuten ihminen on sápmelaš (Hän on saamelainen = Son lea sápmelaš;
+  // monikossa sámit). SIKOR-korpus: lea/lean/lei sápmelaš yli 100 kertaa, lea sápmi ihmisestä ei kertaakaan
+  // (vain paikannimi Sápmi). Valinta sápmi (saamelainen, saamenmaa, saame) tulee yleisyydestä.
+  if (t.pick?.base === "saamelainen" && t.choice.sme_lemma === "sápmi") {
+    const nx = tokens.slice(i + 1).find((x) => !x.punct);
+    if (nx?.pick?.pos === "N" && nx.choice && (nx.pick.cell || "") === (t.pick.cell || "")) return { form: "sámi", base: "sápmi", tag: "Attr", exact: true };
+    // vain yksikkö: monikossa sámit (Sámit orrot njealji riikkas) on yhtä tavallinen kuin sápmelaččat, ja testilauseiden
+    // ihmiskäännökset käyttävät sitä
+    const alt = !/^Pl/.test(t.pick.cell || "") && lauseCandidates("saamelainen", "N").find((r) => r.sme_lemma === "sápmelaš" && r.pos === "N");
+    if (alt) t.choice = alt;
+  }
   let tag = lauseSamiTag(tokens, i), post = "", guess = false, passive = false;
   if (tag && typeof tag === "object") ({ tag, post = "", guess = false, passive = false } = tag);
   // Käyttäjän valitsema saamen taivutusmuoto sanan valikosta (tok.smeTag, lauseFormHtml) ohittaa säännöt
