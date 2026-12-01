@@ -906,3 +906,54 @@ váimmoguovdobiebmu	N	lempiruoka
 dulvejohka	N	tulviva joki
 # Sulkeet auki (kieliajo 2026-11-29)
 dulbestit	V	tasoittaa (päältä, nopeasti), jyrätä (päältä), latistaa
+# Käyttäjä 2026-11-30 (Vuorokausi-sanasto): ovddit beaivi = toissapäivänä (norjaksi i forgårs); Lause ei tuntenut sanaa
+ovddit beaivi	Adv	toissapäivänä
+# Käyttäjätesti 2026-11-30: englannissa saksaa (Geld) ja saksan huudahdus (ach o o weh)
+ruhta	N		money
+vuoi	Interj		oh, alas
+# Käyttäjätesti 2026-11-30: adjektiivi sápmelaš = saamelainen (ei vanhentunutta "lappalainen")
+sápmelaš	A	saamelainen
+# Käyttäjätesti 2026-11-30: englannissa ensin verbin álbmot merkitys (fill with water); substantiivi = people
+álbmot	N		people
+# Käyttäjä 2026-12-01: lulli = etelä (ei itä), myös etelä- ja eteläinen
+lulli	N	etelä, etelä-, eteläinen
+# Käyttäjän ilmoitukset 2026-12-01 (Käännös puuttuu, 1.3.0-beta.2): pohjoissaamen äidinkielinen puhuja
+vuođđobuvttadeapmi	N	alkutuotanto
+biebmobuvttadeapmi	N	ruoantuotanto
+skábmadeaivvadeapmi	N	kaamostapaaminen
+goatnil	N	koste, akanvirta, virraton paikka joessa
+# Monisanaiset ilmaukset (SIKOR-korpuksen 45 yleisintä), suomennokset tarkistanut äidinkielinen puhuja 30.11.2026 (käyttäjä 2026-12-01)
+earret eará	Adv	muun muassa
+ovdal go	CS	ennen kuin
+danne go	CS	koska, sillä
+dan dihte	Adv	siksi, sen takia
+danin go	CS	koska
+seammás go	CS	samalla kun
+seamma láhkai	Adv	samalla tavalla, samoin
+muhtun muddui	Adv	jossain määrin, tavallaan
+seamma ládje	Adv	samalla tavalla, samoin
+eará láhkai	Adv	toisin, toisella tavalla
+das go	CS	siitä, että
+dassážii go	CS	kunnes, siihen asti kun
+ovddos guvlui	Adv	eteenpäin
+eará ládje	Adv	toisin, toisella tavalla, muulla lailla
+ovddas guvlui	Adv	eteenpäin
+mii nu	Pron	jokin
+man láhkai	Adv	millä tavalla, miten
+ovdamearkka dihte	Adv	esimerkiksi
+dan botta go	CS	sillä aikaa kun, sen ajan kun
+dainna lágiin	Adv	sillä tavalla
+bures boahtin	MWE	tervetuloa
+nu gohčoduvvon	A	niin sanottu
+dasa lassin	Adv	lisäksi, sen lisäksi
+iešguđet ládje	Adv	eri tavoin
+duollet dálle	Adv	silloin tällöin, ajoittain, toisinaan
+dáinna lágiin	Adv	tällä tavalla, näin ollen
+ohcan láhkai	Adv	haettavaksi
+máŋgga láhkai	Adv	monella tavalla
+nuppe láhkai	Adv	toisin, päinvastoin
+nuppe ládje	Adv	toisin, päinvastoin
+gii nu	Pron	joku
+albma láhkai	Adv	kunnolla, toden teolla
+iešguđet láhkai	Adv	eri tavoin
+dušše go	CS	vain jos

@@ -54,16 +54,18 @@ EOF
 chmod +x "$APPDIR/AppRun"
 
 VERSION=$(python3 -c "import sys; sys.path.insert(0, '/src'); from version import VERSION; print(VERSION)")
+# Testi- ja kehitysversio omalla nimellään (satni_desktop.py käyttää samaa ikkunaluokkaa ja omaa profiilia)
+case "$VERSION" in *-beta.*) TAG=" BETA"; SUF="-beta" ;; *-dev.*) TAG=" DEV"; SUF="-dev" ;; *) TAG=""; SUF="" ;; esac
 cat > "$APPDIR/satni-fst.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Sátni FST
+Name=Sátni FST$TAG
 Comment=Pohjoissaamen sanakirja ja taivutusgeneraattori
 Exec=satni-fst
 Icon=satni-fst
 Categories=Education;Languages;
 Terminal=false
-StartupWMClass=satni-fst
+StartupWMClass=satni-fst$SUF
 X-AppImage-Version=$VERSION
 EOF
 

@@ -45,6 +45,8 @@ one through Inari Sámi (the word's Inari Sámi translation and its Finnish tran
 `dict-fin-smn`) or, failing that, the Finnish translation other words have for the same Norwegian word. Finnish words
 are checked with the GiellaLT lang-fin analyser. The suggestions are marked as unchecked in the app.
 
+**Norwegian suggestions (experimental):** shown only when at least three independent routes give the same Norwegian word: GiellaLT dict-fin-nob, dict-nob-fin, dict-swe-nob, dict-nob-sma and dict-nob-smj (CC BY 4.0), Lexin Swedish–Finnish (Institutet för språk och folkminnen, CC BY 4.0), Wiktionary via kaikki.org (CC BY-SA 4.0) and the smi-mt translation model. Marked as machine translation on the word card.
+
 **Apertium Norwegian translations (experimental):** the bilingual dictionary of [apertium/apertium-sme-nob](https://github.com/apertium/apertium-sme-nob) (GPL-2.0-or-later, © Francis M. Tyers, Kevin Brubeck Unhammer, Trond Trosterud and the Apertium contributors; most of the bilingual dictionary comes from Giellatekno), used for words with no Norwegian translation in GiellaLT and marked as unchecked (`apertium_data.py`).
 
 **English from Wiktionary:** for words with no English in GiellaLT's dictionary, [`wiktionary_eng.py`](wiktionary_eng.py)
@@ -191,6 +193,9 @@ Downloaded by [`hae_lahteet.sh`](hae_lahteet.sh) from the publishers' own addres
   forms and comparative essives that the GiellaLT analyser confirms and the Divvun speller accepts (barggustis, álkibun).
   [`sme_dominant.py`](sme_dominant.py) uses the corpus's own part-of-speech counts to choose the usual reading of 353
   common word forms in photo sentences (garra = garas "hard", not garra "crust").
+  [`sme_variant.py`](sme_variant.py) uses the corpus's own lemma and analysis to let search find older or non-standard
+  spellings, short (allegro) forms and hyphenated compound first parts of dictionary words (našunála = nationála,
+  riikaráji = riikkarádji, plána- = plána); only forms seen at least three times, no text.
 - **Compound translations from parallel texts (group D in `cmp_fin_hyvaksytyt.tsv`):** the free part of GiellaLT's
   [corpus-fin](https://github.com/giellalt/corpus-fin) and [corpus-nob](https://github.com/giellalt/corpus-nob)
   (North Sámi texts with their human Finnish/Norwegian translations, sentence-aligned TMX; texts GiellaLT can redistribute,

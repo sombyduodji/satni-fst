@@ -84,6 +84,13 @@ Norwegian translations (experimental): Apertium apertium-sme-nob
   Changes: only the bilingual dictionary is used, for nouns, verbs,
   adjectives and adverbs with no Norwegian translation in GiellaLT.
 
+Norwegian suggestions (experimental): accepted only when at least three
+  independent routes agree. Routes: GiellaLT dict-fin-nob, dict-nob-fin,
+  dict-swe-nob, dict-nob-sma and dict-nob-smj (CC BY 4.0, CC-BY-4.0.txt);
+  Lexin Swedish-Finnish (Institutet för språk och folkminnen, CC BY 4.0);
+  Wiktionary via kaikki.org (CC BY-SA 4.0); smi-mt (TartuNLP Smugri, see
+  machine translation above).
+
 North Sámi morphology: GiellaLT lang-sme
   Authors: Linda Wiechetek, Katri Hiovain-Asikainen, Inga Lill Sigga
   Mikkelsen, Sjur N. Moshagen, Flammie A Pirinen, Trond Trosterud,
@@ -212,6 +219,8 @@ Possessive word forms: SIKOR North Saami free corpus 2015-10-10
   forms and comparative essives confirmed by the GiellaLT analyser.
   The corpus's part-of-speech counts choose the usual reading of
   common word forms in photo sentences.
+  The corpus's own lemmas and analyses let search find older or
+  non-standard spellings, short forms and compound first parts.
 
 Compound translations from parallel texts: GiellaLT free corpus
 (corpus-fin, corpus-nob: North Sámi texts and their human

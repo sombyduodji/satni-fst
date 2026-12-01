@@ -258,6 +258,7 @@
     <h3 data-i18n="supportHelpTitle">Näin voit auttaa</h3>
     <ul class="support-ways" data-i18n-html="supportWays"></ul>
     <p class="support-actions">
+      <button class="chip-btn primary" id="puu-open" data-i18n="puuTitle">Puuttuvat käännökset</button>
       <button class="chip-btn" id="support-feedback" data-i18n="sendFeedback">Lähetä palautetta</button>
       <a class="chip-btn" href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">GitHub</a>
     </p>
@@ -282,12 +283,18 @@
     </div>
   </dialog>
   <!-- Android: sähköpostisovellusta ei löytynyt (MainActivity kutsuu noMailApp) -->
-  <dialog id="no-mail-dlg" class="exp-dlg">
-    <h2 data-i18n="noMailTitle">Sähköpostisovellusta ei löytynyt</h2>
-    <p data-i18n="noMailBody"></p>
+  <!-- Viestin lähetys: viesti näkyvissä, Lähetä sähköpostiohjelmalla tai kopioi (app.js: openMail, noMailApp) -->
+  <dialog id="no-mail-dlg" class="exp-dlg mail-dlg">
+    <h2 id="no-mail-title" data-i18n="noMailTitle">Sähköpostisovellusta ei löytynyt</h2>
+    <p id="no-mail-body" data-i18n="noMailBody"></p>
+    <ol id="no-mail-steps" class="mail-steps"></ol>
+    <div class="feedback-address"><strong id="no-mail-to">satni@somby.fi</strong>
+      <button type="button" class="chip-btn" id="no-mail-copy-to" data-i18n="mailCopyAddr">Kopioi osoite</button></div>
+    <textarea id="no-mail-text" class="mail-text" rows="8" readonly></textarea>
     <div class="dialog-actions">
-      <button type="button" class="chip-btn" id="no-mail-cancel" data-i18n="cancel">Peruuta</button>
-      <button type="button" class="chip-btn primary" id="no-mail-copy" data-i18n="noMailCopy">Kopioi viesti</button>
+      <button type="button" class="chip-btn" id="no-mail-cancel" data-i18n="close">Sulje</button>
+      <button type="button" class="chip-btn" id="no-mail-copy" data-i18n="noMailCopy">Kopioi viesti</button>
+      <button type="button" class="chip-btn primary" id="no-mail-send" data-i18n="mailSendApp">Lähetä sähköpostiohjelmalla</button>
     </div>
   </dialog>
   <!-- Ohjetila: koko näytön dialogi, jossa renkaat ja numerot näkymän osien päällä ja selitykset alhaalla; napautus tai
@@ -519,8 +526,6 @@
             <label class="switch-row" id="game-option"><span class="switch-text"><span class="set-title"><span data-i18n="minipeli">Minipeli</span></span>
               <span class="muted small" data-i18n="toolGameDesc"></span></span>
               <input type="checkbox" class="switch" role="switch" id="game-toggle" checked></label>
-            <div class="switch-row tool-fixed"><span class="switch-text"><span class="set-title"><span data-i18n="sanastot">Sanastot</span></span>
-              <span class="muted small" data-i18n="toolWordlistsDesc"></span></span><span class="tool-always" data-i18n="toolAlways">Aina</span></div>
             <label class="switch-row" id="exp-ocr-row" hidden>
               <span class="switch-text"><span class="set-title"><span data-i18n="expOcr">Valokuvahaku</span></span>
                 <span class="muted small" data-i18n="expOcrDesc"></span></span>
@@ -533,12 +538,8 @@
                 <span class="muted small" data-i18n="expLauseDesc"></span></span>
               <input type="checkbox" class="switch" role="switch" data-exp="lause">
             </label>
-            <label class="switch-row" id="game-smn-option"><span class="switch-text"><span class="set-title"><span data-i18n="gameSmn">Inarinsaame minipelissä ja sanastoissa</span><span class="beta-tag">BETA</span></span>
-              <span class="muted small" data-i18n="toolSmnDesc"></span></span>
-              <input type="checkbox" class="switch" role="switch" id="game-smn-toggle"></label>
           </div>
         </div>
-        <p class="setting-note" id="game-smn-note" data-i18n="gameSmnNote"></p>
       </div>
       <div class="set-page" data-page="history" hidden>
         <div class="set-card">
@@ -559,6 +560,17 @@
     <button type="button" data-nav="ocr" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i18n="navPhoto">Kuva</span></button>
     <button type="button" data-nav="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i18n="navMore">Lisää</span></button>
   </nav>
+  <!-- Puuttuvat käännökset (puuttuvat.js): yleisimmät käännöksettömät sanat 50 sanan ryhmissä, ehdotukset sähköpostilla -->
+  <div id="puu-view" class="sanasto-view puu-view" hidden>
+    <div class="sanasto-head">
+      <button type="button" class="chip-btn" id="puu-back" data-i18n-aria="back" hidden>←</button>
+      <h2 id="puu-title" data-i18n="puuTitle">Puuttuvat käännökset</h2>
+      <button type="button" class="chip-btn" id="puu-close" data-i18n="close">Sulje</button>
+    </div>
+    <div class="stripe"><span></span><span></span><span></span><span></span></div>
+    <div id="puu-body" class="sanasto-body puu-body"></div>
+  </div>
+
   <div id="sanasto-view" class="sanasto-view" hidden>
     <div class="sanasto-head">
       <button type="button" class="chip-btn" id="sanasto-back" data-i18n-aria="back" hidden>←</button>
@@ -585,9 +597,11 @@
     <p class="muted small" id="lause-hint"></p>
     <!-- × tyhjentää lauseen ja sanojen valinnat (lauseet.js: lauseClear); näkyy vain, kun kentässä on tekstiä -->
     <div class="lause-input-wrap">
-      <textarea id="lause-input" rows="2" data-i18n-placeholder="lausePlaceholder"></textarea>
+      <textarea id="lause-input" rows="2" maxlength="300" data-i18n-placeholder="lausePlaceholder"></textarea>
       <button type="button" id="lause-clear" class="lause-clear" data-i18n-title="lauseClear" data-i18n-aria="lauseClear" hidden>×</button>
     </div>
+    <!-- Pituusraja (käyttäjätesti 2026-11-30: 500 sanaa jäädytti näkymän 106 s): näkyy, kun raja on täynnä -->
+    <p id="lause-limit" class="set-note" data-i18n="lauseLimit" hidden></p>
     <!-- Suomi -> saame: käännös ensin, sanat sen alla -->
     <div id="lause-fi" class="lause-part">
       <div id="lause-result" class="lause-result" hidden>
@@ -645,7 +659,7 @@
       <p id="ocr-status" class="ocr-status" role="status"></p>
       <!-- Poimi lause -tila (käyttäjä 2026-11-30): ohje ja peruutus; kuvan sanat sykkivät (app.js: setPickMode) -->
       <div id="ocr-pick-hint" class="ocr-pick-hint" role="status" hidden>
-        <span data-i18n="sentPickHint">Napauta mitä tahansa lauseen sanaa – koko lause käännetään</span>
+        <span data-i18n="sentPickHint">Napauta lauseen ensimmäistä sanaa (tai samaa sanaa kahdesti: koko lause)</span>
         <button type="button" id="ocr-pick-cancel" data-i18n-aria="cancel" data-i18n-title="cancel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <!-- Kuvassa on kieli, jota ei ole otettu käyttöön (inarinsaame): vihje asetuksiin (app.js: showOcrHint) -->
@@ -702,5 +716,6 @@
   <script src="sanastot.js"></script>
   <script src="harjoitus.js"></script>
   <script src="minipeli.js"></script>
+  <script src="puuttuvat.js"></script>
 </body>
 </html>

@@ -252,13 +252,17 @@ def main():
     )
     QWebEngineUrlScheme.registerScheme(scheme)
 
+    # Testi- ja kehitysversio (versio päättyy -beta.N / -dev.N) omalla nimellään ja omalla profiilillaan: asetukset,
+    # historia ja suosikit eivät sekoitu julkaistun version kanssa (kuten Androidin BETA, käyttäjä 2026-12-01)
+    channel = "BETA" if "-beta." in VERSION else "DEV" if "-dev." in VERSION else ""
+    suffix = f"-{channel.lower()}" if channel else ""
     QApplication.setOrganizationName("Satni FST")
-    QApplication.setApplicationName("Satni FST")
-    QApplication.setDesktopFileName("satni-fst")
+    QApplication.setApplicationName(f"Satni FST {channel}".strip())
+    QApplication.setDesktopFileName("satni-fst" + suffix)
     app = QApplication(sys.argv)
 
     # Pysyvä profiili: asetukset, historia, suosikit ja ääntämisten välimuisti säilyvät
-    profile = QWebEngineProfile("satni-fst", app)
+    profile = QWebEngineProfile("satni-fst" + suffix, app)
     handler = WebFileHandler(app)
     profile.installUrlSchemeHandler(SCHEME, handler)
     # Ääntämisen haku voi kestää useita sekunteja; ääni saa soida, vaikka napsautuksesta on jo aikaa

@@ -175,6 +175,12 @@ for r in R:
     level = min(len(rs), 5)
     lv[level] += 1
     rows.append((r["lemma"], r["pos"], ", ".join(cands), level, "+".join(sorted(rs))))
+# Käsin korjatut perussanat (käyttäjätesti 2026-11-30: don = sie, lohkat = sagen, sáhttit = machen). Lähteet olivat samaa
+# mieltä väärästä merkityksestä (suomen/norjan monimerkityksiset sanat), joten oikea perusmerkitys korvaa ne.
+DEU_FIX = {("don", "Pron"): "du", ("sáhttit", "V"): "können", ("lohkat", "V"): "lesen, zählen", ("váldit", "V"): "nehmen",
+           ("geavahit", "V"): "benutzen, verwenden", ("orrut", "V"): "wohnen, bleiben", ("čájehit", "V"): "zeigen",
+           ("dat", "Pron"): "das, es", ("okta", "Num"): "eins"}
+rows = [(l, p, DEU_FIX.get((l, p), d), lev, (src + "+käsin") if (l, p) in DEU_FIX else src) for l, p, d, lev, src in rows]
 rows = sorted(set(rows))
 with open(os.path.join(SCRIPT_DIR, "deu_mt.tsv"), "w", encoding="utf-8") as f:
     f.write("# Konekäännetty saksa (kokeellinen), tehty deu_mt.py:llä. Sarakkeet: saame, sanaluokka, saksa, "

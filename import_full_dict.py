@@ -34,6 +34,8 @@ import kartverket_names
 import fin_forms
 import sme_passive
 import sme_extra
+import sme_variant
+import termikorjaukset
 import sme_dominant
 import nob_forms
 import spa_data
@@ -1352,6 +1354,8 @@ def main():
     fin_forms.add_fin_forms(cursor)
     sme_passive.apply(cursor)
     sme_extra.apply(cursor)
+    sme_variant.apply(cursor)
+    termikorjaukset.apply(cursor)  # Lapp -> Sámi (käyttäjätesti 2026-11-30)
     sme_dominant.apply(cursor)
 
     dedupe.apply(cursor)  # toistuvat käännökset, merkitykset, esimerkit ja käänteishakemiston rivit (kieliajo 2026-11-28)

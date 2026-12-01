@@ -26,7 +26,7 @@ const UI_TEXTS = {
     ocrWorking: "Tunnistetaan tekstiä…", ocrFinding: "Haetaan sanoja…", ocrSecond: "tarkistetaan epävarmoja sanoja…",
     ocrFound: (n) => `Sanakirjan sanoja ${n} · napauta sanaa · zoomaa sormilla`,
     ocrSami: "Saame", ocrUiLang: "Suomi", ocrDirTitle: "Kuvan kieli ja käännös",
-    ocrLangs: { sme: "Pohjoissaame", smn: "Inarinsaame", sms: "Koltansaame", fin: "Suomi", nob: "Norja" }, ocrOffer: { smn: "Kuvassa on inarinsaamea. Otetaanko inarinsaame käyttöön?", sms: "Kuvassa on koltansaamea. Otetaanko koltansaame käyttöön?" }, ocrViaFinShort: "suomen kautta, likimääräinen", ocrFromLabel: "Kuvan kieli", sentPick: "Poimi lause", sentPickHint: "Napauta mitä tahansa lauseen sanaa – koko lause käännetään", sentTitle: "Lause kuvasta", sentWords: "Sanat kuvasta · napauta muuttaaksesi", sentCopy: "Kopioi", sentCopied: "Kopioitu", sentGist: "Sana sanalta koottu, suuntaa antava.", sentUnknown: "tunnistamaton", sentCmpHint: "Yhdyssana koottu osista; napauta sanaa nähdäksesi osat", sentName: "nimi", sentInPhoto: "Kuvassa:", sentWhat: "Mikä sana se on?", sentKeep: "Jätä kääntämättä", sentDone: "Valmis", sentMeaning: "merkitys", sentEditWord: "Muokkaa", sentOpen: "Sanakirja", sentTapWord: "Napauta lauseen sanaa", sentSplit: "Jaa osiin", sentSplitShort: "yhdyssanan osat itse", sentSplitHint: "Napauta kirjainten väliin, mistä sana jakautuu", ocrLangsTitle: "Kuvan kielet", ocrTargetsTitle: "Käännöskielet", ocrLangsNote: "Inarin- ja koltansaamen sanasto otetaan muistiin vasta, kun kieli valitaan.", ocrHint: { smn: "Kuvassa voi olla inarinsaamea. Sen voi ottaa kuvan kieleksi asetuksista.", sms: "Kuvassa voi olla koltansaamea. Sen voi ottaa kuvan kieleksi asetuksista." }, ocrHintSettings: "Asetukset", ocrSwap: "Vaihda suunta", ocrViaSmeShort: "pohjoissaamen kautta, likimääräinen", ocrSmnOffer: "Kuvassa on inarinsaamea. Otetaanko inarinsaame käyttöön?", ocrNotNow: "Ei nyt", ocrEnable: "Ota käyttöön", ocrSkolt: "kuvassa on ilmeisesti koltansaamea, jota kuvahaku ei vielä tue", ocrToLabel: "Käännös", ocrViaSme: "Norja pohjoissaamen kautta, likimääräinen",
+    ocrLangs: { sme: "Pohjoissaame", smn: "Inarinsaame", sms: "Koltansaame", fin: "Suomi", nob: "Norja" }, ocrOffer: { smn: "Kuvassa on inarinsaamea. Otetaanko inarinsaame käyttöön?", sms: "Kuvassa on koltansaamea. Otetaanko koltansaame käyttöön?" }, ocrViaFinShort: "suomen kautta, likimääräinen", ocrFromLabel: "Kuvan kieli", sentPick: "Poimi lause", variantSpelling: "toinen kirjoitusasu", variantCmp: "yhdyssanan alkuosa", sentPickHint: "Napauta lauseen ensimmäistä sanaa (tai samaa sanaa kahdesti: koko lause)", sentPickEnd: "Napauta nyt lauseen viimeistä sanaa", sentTitle: "Lause kuvasta", sentWords: "Sanat kuvasta · napauta muuttaaksesi", sentCopy: "Kopioi", sentCopied: "Kopioitu", sentGist: "Sana sanalta koottu, suuntaa antava.", sentUnknown: "tunnistamaton", sentCmpHint: "Yhdyssana koottu osista; napauta sanaa nähdäksesi osat", sentName: "nimi", sentInPhoto: "Kuvassa:", sentWhat: "Mikä sana se on?", sentKeep: "Jätä kääntämättä", sentDone: "Valmis", sentMeaning: "merkitys", sentEditWord: "Muokkaa", sentOpen: "Sanakirja", sentTapWord: "Napauta lauseen sanaa", sentSplit: "Jaa osiin", sentSplitShort: "yhdyssanan osat itse", sentSplitHint: "Napauta kirjainten väliin, mistä sana jakautuu", ocrLangsTitle: "Kuvan kielet", ocrTargetsTitle: "Käännöskielet", ocrLangsNote: "Inarin- ja koltansaamen sanasto otetaan muistiin vasta, kun kieli valitaan.", ocrHint: { smn: "Kuvassa voi olla inarinsaamea. Sen voi ottaa kuvan kieleksi asetuksista.", sms: "Kuvassa voi olla koltansaamea. Sen voi ottaa kuvan kieleksi asetuksista." }, ocrHintSettings: "Asetukset", ocrSwap: "Vaihda suunta", ocrViaSmeShort: "pohjoissaamen kautta, likimääräinen", ocrSmnOffer: "Kuvassa on inarinsaamea. Otetaanko inarinsaame käyttöön?", ocrNotNow: "Ei nyt", ocrEnable: "Ota käyttöön", ocrSkolt: "kuvassa on ilmeisesti koltansaamea, jota kuvahaku ei vielä tue", ocrToLabel: "Käännös", ocrViaSme: "Norja pohjoissaamen kautta, likimääräinen",
     ocrStyle: "Merkintätapa ja väri", ocrFrame: "Kehys", ocrUnderline: "Alleviivaus",
     ocrNoText: "Kuvasta ei löytynyt tekstiä. Kokeile ottaa kuva lähempää ja suoraan edestä.",
     ocrNoWords: "Tekstiä löytyi, mutta ei sanakirjan sanoja.",
@@ -46,7 +46,7 @@ const UI_TEXTS = {
       <p>Suunnan voi vaihtaa: saame → suomi kääntää pohjoissaamenkielisen lauseen suomeksi samoilla säännöillä kuin kuvahaku
       (sana sanalta, suuntaa antava). Myös ilman saamen näppäimistöä kirjoitettu sana löytyy (cahci = čáhci).</p>`,
     lauseHint: "Kirjoita lyhyt suomenkielinen lause. Napauta sanaa nähdäksesi tulkinnan tai vaihtaaksesi saamen sanan.",
-    lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseUnknown: "tuntematon", lauseDidYouMean: "tarkoititko",
+    lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseLimit: "Enintään 300 merkkiä kerralla: käännä pitkä teksti lause kerrallaan.", lauseUnknown: "tuntematon", lauseDidYouMean: "tarkoititko",
     lauseSkip: "Ohita sana", lauseResult: "Saameksi (likimääräinen, tarkista sanat)",
     lauseSearchWord: (w) => `Hae sanakirjasta: ${w}`,
     lauseReading: "Tulkinta", lauseSamiWord: "Saamen sana", lauseForm: "Muoto", lauseSmeForm: "Saamen taivutusmuoto", lauseAuto: "automaattinen",
@@ -64,7 +64,7 @@ const UI_TEXTS = {
     expOcr: "Valokuvahaku", expOcrDesc: "Tunnistaa valokuvan tekstistä sanakirjan sanat ja kääntää sanoja ja lauseita. Avataan Kuva-painikkeesta.",
     expOcrInfo: `<p>Alapalkkiin (leveällä näytöllä yläpalkkiin) tulee <svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg> Kuva-painike. Ota kuva tekstistä tai valitse
       kuva, ja sanakirjan sanat merkitään kuvaan. Napauta sanaa, niin näet käännöksen. <b>Poimi lause</b> kääntää koko
-      lauseen: paina sitä ja napauta mitä tahansa lauseen sanaa (sanat sykkivät, kunnes valitset). Ja <b>Valitse sanat itse</b> -toiminnolla voit maalata tai ympyröidä sormella haluamasi sanat.</p>
+      lauseen: paina sitä ja napauta lauseen ensimmäistä ja viimeistä sanaa (tai samaa sanaa kahdesti, niin lause valitaan automaattisesti). Ja <b>Valitse sanat itse</b> -toiminnolla voit maalata tai ympyröidä sormella haluamasi sanat.</p>
       <p>Kuvan kieli valitaan kielipainikkeesta: pohjoissaame, käännöskieli (suomi tai norja; sanat käännetään saameksi) sekä inarin- ja
       koltansaame, jos ne on otettu käyttöön asetuksista.</p>
       <p>Teksti tunnistetaan puhelimessa Googlen ML Kitillä. Tuntemattomat saamen sanat luetaan vielä toiseen kertaan
@@ -77,18 +77,22 @@ const UI_TEXTS = {
       <p>Käännökset muodostetaan automaattisesti sanan ensimmäisestä käännöksestä, joten ne eivät ole aina oikein.
       Muodolla, jolle käännöstä ei saada, ei näytetä mitään.</p>`,
     tableTrNote: "Käännökset on muodostettu automaattisesti.",
-    expApertium: "Norjannokset konekäännöksenä", expApertiumDesc: "Apertium: norjannos sanoille, joilla sitä ei ole sanakirjoissa.",
-    expApertiumInfo: `<p>Kun käännöskielenä on norja ja sanalta puuttuu käännös, sanakortissa näytetään käännös
-      Apertium-konekääntimen sanastosta (apertium-sme-nob).</p>
-      <p>Sanasto on tehty konekääntämistä varten, ei sanakirjaksi. Käännös voi olla karkea tai väärä, eikä sitä ole
-      tarkistettu. Nämä käännökset eivät vaikuta hakuun.</p>`,
+    expApertium: "Norjannokset Apertiumista", expApertiumDesc: "Konekäännetyt norjannokset Apertium-konekääntimen sanastosta sanoille, joita sanakirjassa ei ole käännetty norjaksi (voivat olla vääriä). Varmimmat, joista kolme lähdettä on samaa mieltä, näkyvät aina.",
+    expApertiumInfo: `<p>Kun käännöskielenä on norja ja sanalta puuttuu käännös, sanakortissa näytetään ehdotus.
+      Ensisijaisesti se on konekäännös, joka hyväksytään vain, jos vähintään kolme toisistaan riippumatonta reittiä antaa
+      saman norjan sanan: saamesta käännösmallilla, sanan suomennoksesta (avoimet sanakirjat, myös ruotsin kautta), etelä-
+      tai luulajansaamen kautta GiellaLT:n sanakirjoilla tai sanan englannista. Testissä noin 93 % oli oikein. Nämä näkyvät aina,
+      merkittyinä, ja niitä voi hakea norjaksi sanakirjan omien käännösten jälkeen.</p>
+      <p>Kun tämä on päällä, muille sanoille näytetään käännös Apertium-konekääntimen sanastosta (apertium-sme-nob). Se on tehty
+      konekääntämistä varten, ei sanakirjaksi, ja voi olla karkea tai väärä. Ehdotuksia ei ole tarkistettu.</p>`,
     apertiumNote: "Apertium, tarkistamaton",
-    expPivotFin: "Suomennosehdotukset", expPivotFinDesc: "Konekäännös ja muiden kielten kautta sanoille, joilla ei ole suomennosta sanakirjoissa.",
+    expPivotFin: "Suomennosehdotukset", expPivotFinDesc: "Konekäännetyt suomennokset muiden kielten kautta sanoille, joita sanakirjassa ei ole suomennettu (noin 2 000 sanaa, voivat olla vääriä). Varmimmat, joista kolme lähdettä on samaa mieltä, näkyvät aina.",
     expPivotFinInfo: `<p>Kun sanalta puuttuu suomennos, sanakortissa näytetään ehdotus. Ensisijaisesti se on konekäännös
-      (noin 2 200 sanaa), joka hyväksytään vain, jos vähintään kaksi toisistaan riippumatonta reittiä antaa saman suomen
+      (noin 2 000 sanaa), joka hyväksytään vain, jos vähintään kaksi toisistaan riippumatonta reittiä antaa saman suomen
       sanan: saamesta käännösmallilla, sanan norjannoksesta (käännösmalli ja avoimet sanakirjat), inarin- tai
       eteläsaamen kautta GiellaLT:n sanakirjoilla tai sanan englannista. Voikko tarkistaa, että sana on suomen perusmuoto.
       Testissä noin 75–80 % oli oikein kahden reitin ja 85–98 % kolmen tai useamman reitin ollessa samaa mieltä.
+      Kolmen tai useamman reitin ehdotukset näkyvät aina, merkittyinä; kahden reitin ehdotukset vain, kun tämä on päällä.
       Näitä sanoja voi myös hakea suomeksi sanakirjan omien käännösten jälkeen.</p>
       <p>Muille sanoille näytetään kuten ennenkin ehdotus inarinsaamen kautta tai suomennos, joka muilla sanoilla on
       samalle norjan sanalle (pistokokeissa noin neljä viidestä oikein). Ehdotuksia ei ole tarkistettu.</p>`,
@@ -124,7 +128,7 @@ const UI_TEXTS = {
     reportKindSme: "Saamen sana tai muoto on väärin", reportKindAudio: "Äänitteessä on virhe",
     reportWhichWord: "Mikä sana? (valinnainen)", reportList: "Sanasto",
     // Minipeli (minipeli.js)
-    minipeli: "Minipeli", gameButton: "Minipeli yläpalkissa", gameSmn: "Inarinsaame minipelissä ja sanastoissa", gameSmnNote: "", reportKindBad: "Sana on sopimaton",
+    minipeli: "Minipeli", gameButton: "Minipeli yläpalkissa", gameSmn: "Inarinsaame minipelissä ja sanastoissa", gameSmnShort: "+ minipelissä ja sanastoissa", gameSmnNote: "", reportKindBad: "Sana on sopimaton",
     reportDetails: "Tiedot ilmoituksesta",
     reportLabels: { error: "Virhe", word: "Sana", shown: "Näytetty käännös", search: "Hakusana", ui: "Käyttöliittymä",
       other: "muut kielet", version: "Versio", link: "Linkki", place: "Näkymä", lang: "Kieli", base: "Perusmuoto",
@@ -146,11 +150,11 @@ const UI_TEXTS = {
     ocrError: "Kuvan käsittely ei onnistunut.", ocrNoApp: "Kamerasovellusta ei löytynyt.",
     showGrade: "Näytä astevaihtelu",
     settings: "Asetukset", otherLanguages: "Muut kielet", extraViewTitle: "Muut kielet sanakortilla", extraViewFull: "Laaja", extraViewCompact: "Tiivis", extraViewNote: "Laaja: jokainen kieli omalla rivillään, useampi merkitys. Tiivis: kaikki kielet yhdellä rivillä, ensimmäinen merkitys.", langShort: { smn: "inari", smj: "luulaja", sma: "etelä", sms: "koltta", eng: "englanti", spa: "espanja", deu: "saksa", fin: "suomi", nob: "norja" },
-    extraLangsHint: "Valittujen kielten käännökset näkyvät sanakortissa suomennoksen lisäksi, ja niillä voi myös hakea.",
+    extraLangsHint: "Valittujen kielten käännökset näkyvät sanakortissa suomennoksen lisäksi, ja niillä voi myös hakea (norja vain sanakortilla).",
     voice: "Ääni",
     // Asetukset omana näkymänään (2026-11-14)
     setGeneral: "Yleiset", setMore: "Lisää", setLook: "Kieli ja ulkoasu", setCard: "Sanakortti ja ääntäminen",
-    setLangs: "Käännöskielet", setTools: "Työkalut", setHistory: "Historia ja suosikit", setAbout: "Tietoa sovelluksesta",
+    setLangs: "Käännöskielet", cardOnly: "vain sanakortilla, ei haussa", setTools: "Työkalut", setHistory: "Historia ja suosikit", setAbout: "Tietoa sovelluksesta",
     themeNote: "Automaattinen seuraa laitteen asetusta.",
     textSize: "Tekstin koko", textSizeSystem: "Laitteen", textSizeNote: "Laitteen: sama tekstikoko kuin laitteen omissa asetuksissa.",
     previewHouse: "talo", previewInHouse: "talossa",
@@ -158,7 +162,7 @@ const UI_TEXTS = {
     toolsIntro: "Päälle kytketyn työkalun painike näkyy alapalkissa (leveällä näytöllä yläpalkissa). BETA-merkityt ovat vielä kehitteillä.",
     toolGameDesc: "Sanapeli: valitse oikea vaihtoehto tai kirjoita sana saameksi.", toolWordlistsDesc: "Aihekohtaiset sanalistat ääntämyksineen ja kuunteluharjoitus.",
     toolAlways: "Aina", toolSmnDesc: "Sanat myös inarinsaameksi; osa vielä tarkistamatta.",
-    langSource: { eng: "Wiktionary ja Giellatekno", smn: "Giellatekno", smj: "Giellatekno", sma: "Giellatekno", spa: "dict-sme-spa (UNED)", sms: "suomennosten kautta" },
+    langSource: { eng: "Wiktionary ja Giellatekno", smn: "Giellatekno", smj: "Giellatekno", sma: "Giellatekno", spa: "dict-sme-spa (UNED)", sms: "suomennosten kautta", fin: "Giellatekno ja Kotus", nob: "Giellatekno" },
     historyNote: "Suosikit ja historia näkyvät valikossa ja aloitussivulla.",
     sumGradeOn: "Astevaihtelu näkyy", sumGradeOff: "Astevaihtelu piilossa", sumNone: "Ei valittuja", sumOff: "Ei painikkeita",
     sumExp: (n) => (n ? `${n} käytössä` : "Ei käytössä"), sumHistory: (n) => `${n} hakua historiassa`,
@@ -231,13 +235,33 @@ const UI_TEXTS = {
       <dt>Ääntäminen</dt><dd>🔈 sanan vieressä, tai napauta taulukon muotoa: kuuntele tai kopioi.</dd>
       <dt>Suosikit</dt><dd>★ tallentaa sanan omalle listalle.</dd>
       <dt>Sanastot</dt><dd><svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.6 4 9 4 12 6c3-2 6.4-2 9-.5V19c-2.6-1.5-6-1.5-9 .5-3-2-6.4-2-9-.5z"/><path d="M12 6v13.5"/><path d="M15.5 5.2v5.3l1.5-1.2 1.5 1.2V4.9"/></svg> alapalkissa: aihekohtaiset sanalistat ääntämyksineen (luvut, kuukaudet, perhe, värit…) ja kuunteluharjoitus.</dd>
-      <dt>Minipeli</dt><dd><svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.9l-.8 3.6a2.3 2.3 0 0 1-4 .9L15 15.5H9l-1.6 1.9a2.3 2.3 0 0 1-4-.9l-.8-3.6A4 4 0 0 1 6.5 8z"/><path d="M8 10.5v3M6.5 12h3"/></svg> sanapeli: valitse oikea neljästä tai kirjoita sana saameksi (vihjeet maksavat pisteitä). Aloittelija, edistynyt tai aihe (järjestysluvut, ajat, värit, kysymyssanat, eläimet). Peli alapalkissa; inarinsaame (kokeellinen) ja pelin piilotus kohdasta Lisää → Työkalut.</dd>
+      <dt>Minipeli</dt><dd><svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.9l-.8 3.6a2.3 2.3 0 0 1-4 .9L15 15.5H9l-1.6 1.9a2.3 2.3 0 0 1-4-.9l-.8-3.6A4 4 0 0 1 6.5 8z"/><path d="M8 10.5v3M6.5 12h3"/></svg> sanapeli: valitse oikea neljästä tai kirjoita sana saameksi (vihjeet maksavat pisteitä). Aloittelija, edistynyt tai aihe (järjestysluvut, ajat, värit, kysymyssanat, eläimet). Peli alapalkissa; pelin piilotus kohdasta Lisää → Työkalut ja inarinsaame (kokeellinen) kohdasta Lisää → Käännöskielet → Inarinsaame.</dd>
       <dt>Kuva ja lause</dt><dd><svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg> hakee ja kääntää sanat ja lauseet valokuvasta (Android-sovelluksessa), <svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 10h6"/><path d="M12 7.5l2.5 2.5-2.5 2.5"/></svg> kääntää lyhyen suomenkielisen lauseen. Painikkeet ovat alapalkissa; ne voi piilottaa kohdasta Lisää → Työkalut.</dd>
       <dt>Lisää</dt><dd>☰ alapalkissa (leveällä näytöllä ylhäällä): kieli, asetukset, työkalut, suosikit ja historia, muut kielet ja kokeelliset ominaisuudet.</dd>`,
     menuTip: "Kieli ja asetukset löytyvät valikosta.",
     tryThese: "Kokeile:", randomWord: "Satunnainen sana",
     listen: "Kuuntele", fetching: "Haetaan…", listenTo: (text) => `Kuuntele: ${text}`,
     copy: "Kopioi", copied: (text) => `Kopioitu: ${text}`,
+    puuTitle: "Puuttuvat käännökset", puuIntro: (n, l) => `${n} oikeissa teksteissä esiintyvää sanaa ilman käännöstä (${l}). Yleisimmät ensin, 50 sanaa kerrallaan.`,
+    puuLangLabel: "Kieli", puuClassLabel: "Sanaluokka", puuClass: { all: "Kaikki", V: "Verbit", N: "Substantiivit", A: "Adjektiivit", other: "Muut" },
+    puuTimes: (lo, hi) => `${lo}–${hi} kertaa teksteissä`, puuDone: (d, n) => `${d} / ${n} käsitelty`, puuNone: "Ei sanoja tällä valinnalla.",
+    puuCredit: "Yleisyys ja esimerkkilauseet: SIKOR-korpus (UiT Norjan arktinen yliopisto ja Norjan saamelaiskäräjät, CC BY 3.0). Ehdotuksesi tallentuvat vain tähän laitteeseen, kunnes lähetät ne.",
+    puuHowTitle: "Näin ehdotat",
+    puuHow: (l) => `<li>Kirjoita käännös (${l}) perusmuodossa: verbi perusmuodossa (<i>sopeutua</i>), substantiivi yksikössä (<i>maaoikeus</i>).</li>
+      <li>Jos sana tarkoittaa useampaa asiaa, erota merkitykset pilkulla: <i>siksi, sen takia</i>.</li>
+      <li>Alueellinen ero sulkuihin: <i>idän suuntaan (Ruotsissa: pohjoisen suuntaan)</i>.</li>
+      <li>Ehdotukset ovat tarkistamattomia: valitse vain ne, jotka ovat varmasti oikein (voit valita useamman). Puuttuvat merkitykset voit kirjoittaa itse lisäksi.</li>
+      <li>Jos et ole varma, paina <b>Ohita</b>. Varma vastaus kymmeneen sanaan on arvokkaampi kuin arvaus viiteenkymmeneen.</li>
+      <li>Mitään ei lähetetä ennen kuin painat <b>Lähetä tarkistetut</b>. Sen voi tehdä milloin tahansa.</li>
+      <li>Älä käytä konekäännöstä. Ehdotukset tarkistetaan ennen kuin ne lisätään sanakirjaan.</li>`,
+    puuNoHints: "Ei käännöstä muillakaan kielillä", puuN: (n) => `${n} kertaa`, puuPlaceholder: (l) => `Käännös (${l})`, puuInputLabel: (w) => `Käännös sanalle ${w}`,
+    puuSkip: "Ohita", puuSkipped: "Ohitettu", puuSent: "Lähetetty ✓", puuSugLabel: "Ehdotuksia sanakirjoista · tarkistamattomia", puuSugPick: "Napauta oikeat, voit valita useamman", puuOwn: "Lisää oma käännös (useampi pilkulla)", puuAnswer: "Käännös:", puuAccepted: "ehdotuksista", puuPos: (i, n) => `sana ${i} / ${n}`, puuNext: "Seuraava sana", puuPrev: "Edellinen sana", puuDoneBtn: "Valmis", puuWaiting: (n) => `${n} odottaa lähetystä`, puuPendingBar: (n) => `${n} tarkistettua odottaa · ei vielä lähetetty`, puuSentBar: (n) => `${n} lähetetty · mitään ei odota`, puuNoneSent: "Mitään ei ole vielä lähetetty. Tarkistetut säilyvät tässä laitteessa, kunnes lähetät ne.", puuSendChecked: (n) => `Lähetä tarkistetut (${n})`, puuSendNote: "Näet viestin ennen lähetystä ja voit lähettää sen sähköpostiohjelmalla tai kopioida verkkopostiin.",
+    puuSendNone: "Ei lähetettävää", puuMailSubject: (l, n) => `Sátni FST: käännösehdotukset (${l}, ${n} sanaa)`,
+    puuMailHead: (l) => `Käännösehdotukset (${l}):`, puuVersion: "Versio", puuMorePart: "Viesti oli pitkä, joten se jaettiin osiin: lähetä tämä ja paina sitten Lähetä uudelleen.",
+    puuCopied: (a) => `Viesti kopioitu. Liitä se sähköpostiin osoitteeseen ${a}.`,
+    mailSendTitle: "Lähetä viesti", mailSendBody: "Lähetä viesti sähköpostiohjelmallasi, tai jos käytät verkkopostia (esim. Gmail selaimessa) tai ohjelma ei avaudu, kopioi se näin:", mailSendApp: "Lähetä sähköpostiohjelmalla",
+    mailSteps: (a) => `<li>Paina <b>Kopioi viesti</b>.</li><li>Avaa sähköposti ja kirjoita vastaanottajaksi <b>${a}</b> (tai paina Kopioi osoite).</li><li>Liitä viesti (Ctrl+V tai pitkä painallus → Liitä) ja lähetä.</li>`,
+    mailCopyAddr: "Kopioi osoite", mailAddrCopied: "Osoite kopioitu",
     noMailTitle: "Sähköpostisovellusta ei löytynyt", noMailBody: "Puhelimesta ei löytynyt sähköpostisovellusta. Voit kopioida viestin ja lähettää sen muulla tavalla osoitteeseen satni@somby.fi.", noMailCopy: "Kopioi viesti", noMailCopied: "Viesti kopioitu leikepöydälle", noMailTo: "Vastaanottaja", noMailSubject: "Aihe",
     tabTable: "Taivutus", tabRaw: "Kaikki muodot",
     tabMeanings: "Merkitykset",
@@ -246,7 +270,7 @@ const UI_TEXTS = {
     famSum: (d, c) => "Sanaperhe: " + [d ? `${d} ${d === 1 ? "johdos" : "johdosta"}` : "", c ? `${c} ${c === 1 ? "yhdyssana" : "yhdyssanaa"}` : ""].filter(Boolean).join(", "),
     famNote: "Vain sanakirjan sanoja, jotka GiellaLT:n analysaattori yhdistää johdokseksi tai yhdyssanaksi.",
     noHits: (q) => `Ei osumia haulle ”${q}”`,
-    noHitsHint: "Kokeile toista kirjoitusasua, perusmuotoa tai käännöstä. Epäselvän kirjaimen tilalle ? ja useamman kirjaimen tilalle *: á?bmogis, *ortnega.",
+    wildTooShort: (n) => `Jokerihakuun (* tai ?) tarvitaan vähintään ${n} kirjainta: á?bmogis, *ortnega.`, noHitsHint: "Kokeile toista kirjoitusasua, perusmuotoa tai käännöstä. Epäselvän kirjaimen tilalle ? ja useamman kirjaimen tilalle *: á?bmogis, *ortnega.",
     noTranslation: "(ei käännöstä)",
     noTranslationIn: { fin: "(ei suomennosta)", nob: "(ei norjankielistä käännöstä)", eng: "(ei englanninkielistä käännöstä)",
                        smn: "(ei inarinsaamenkielistä käännöstä)", smj: "(ei luulajansaamenkielistä käännöstä)",
@@ -365,7 +389,7 @@ const UI_TEXTS = {
       <p>Lisenssit: sanakirjat © GiellaLT (CC BY 4.0, yhdistetty ja täydennetty taivutusmuodoilla),
          taivutus GiellaLT lang-sme (GPL-3.0), käännösten taivutus GiellaLT lang-fin (GPL-3.0) ja Norsk ordbank
          (Språkbanken / Nasjonalbiblioteket, CC BY 4.0), koltansaame (kokeellinen) GiellaLT dict-sms-mul, dict-fin-sms ja
-         dict-nob-sms (CC BY 4.0 / 3.0), norjan käännökset (kokeellinen) Apertium apertium-sme-nob (GPL-2.0-or-later), suomennosehdotukset (kokeellinen) GiellaLT dict-smn-sme, dict-smn-fin ja dict-fin-smn (CC BY 4.0), espanjan käännökset GiellaLT dict-sme-spa ja dict-spa-sme (Ángel, CC BY 4.0), osa englannin käännöksistä Wiktionary (CC BY-SA 4.0, kaikki.org), konekäännökset ja -ehdotukset (kokeellinen; englanti, suomi, espanja, saksa) smi-mt eli TartuNLP Smugri -malli (CC BY 4.0; pohjamalli NLLB-200, CC BY-NC 4.0), Helsinki-NLP opus-mt (Apache-2.0; opus-mt-en-de CC BY 4.0), FinnWordNet (CC BY 3.0), espanjan wordnet MCR 3.0 (CC BY 3.0), saksan wordnet OdeNet (CC BY-SA 4.0) ja CILI (CC BY 4.0), Wiktionary ja WikDict (CC BY-SA), GiellaLT-sanakirjat (CC BY) ja Apertium apertium-fin-eng (GPL-3.0), sql.js (MIT). Android-sovelluksen kokeellinen
+         dict-nob-sms (CC BY 4.0 / 3.0), norjannosehdotukset (kokeellinen) GiellaLT dict-fin-nob, dict-swe-nob, dict-nob-sma ja dict-nob-smj sekä Lexin ruotsi–suomi (CC BY 4.0) ja Apertium apertium-sme-nob (GPL-2.0-or-later), suomennosehdotukset (kokeellinen) GiellaLT dict-smn-sme, dict-smn-fin ja dict-fin-smn (CC BY 4.0), espanjan käännökset GiellaLT dict-sme-spa ja dict-spa-sme (Ángel, CC BY 4.0), osa englannin käännöksistä Wiktionary (CC BY-SA 4.0, kaikki.org), konekäännökset ja -ehdotukset (kokeellinen; englanti, suomi, espanja, saksa) smi-mt eli TartuNLP Smugri -malli (CC BY 4.0; pohjamalli NLLB-200, CC BY-NC 4.0), Helsinki-NLP opus-mt (Apache-2.0; opus-mt-en-de CC BY 4.0), FinnWordNet (CC BY 3.0), espanjan wordnet MCR 3.0 (CC BY 3.0), saksan wordnet OdeNet (CC BY-SA 4.0) ja CILI (CC BY 4.0), Wiktionary ja WikDict (CC BY-SA), GiellaLT-sanakirjat (CC BY) ja Apertium apertium-fin-eng (GPL-3.0), sql.js (MIT). Android-sovelluksen kokeellinen
          tekstintunnistus: Google ML Kit (Googlen käyttöehdot). Kuva käsitellään puhelimessa eikä lähde laitteelta,
          ja ML Kitin käyttötilastojen lähetys Googlelle on poistettu käytöstä. Tuntemattomien saamen sanojen toinen luku:
          Tesseract (Apache-2.0) ja Norjan kansalliskirjaston saamen malli (Nasjonalbiblioteket, CC BY 4.0; Enstad ym. 2025). Kuvan inarin- ja koltansaamen
@@ -392,7 +416,7 @@ const UI_TEXTS = {
     ocrWorking: "Gjenkjenner tekst…", ocrFinding: "Søker etter ord…", ocrSecond: "kontrollerer usikre ord…",
     ocrFound: (n) => `Ord fra ordboka: ${n} · trykk på et ord · zoom med fingrene`,
     ocrSami: "Samisk", ocrUiLang: "Norsk", ocrDirTitle: "Språk i bildet og oversettelse",
-    ocrLangs: { sme: "Nordsamisk", smn: "Enaresamisk", sms: "Skoltesamisk", fin: "Finsk", nob: "Norsk" }, ocrOffer: { smn: "Bildet ser ut til å ha enaresamisk. Vil du slå på enaresamisk?", sms: "Bildet ser ut til å ha skoltesamisk. Vil du slå på skoltesamisk?" }, ocrViaFinShort: "via finsk, omtrentlig", ocrFromLabel: "Språk i bildet", sentPick: "Hent setning", sentPickHint: "Trykk på et hvilket som helst ord i setningen – hele setningen oversettes", sentTitle: "Setning fra bildet", sentWords: "Ord fra bildet · trykk for å endre", sentCopy: "Kopier", sentCopied: "Kopiert", sentGist: "Satt sammen ord for ord, veiledende.", sentUnknown: "ukjent", sentCmpHint: "Sammensatt ord satt sammen av delene; trykk på ordet for å se delene", sentName: "navn", sentInPhoto: "I bildet:", sentWhat: "Hvilket ord er det?", sentKeep: "La stå uoversatt", sentDone: "Ferdig", sentMeaning: "betydning", sentEditWord: "Rediger", sentOpen: "Ordbok", sentTapWord: "Trykk på et ord i setningen", sentSplit: "Del opp", sentSplitShort: "del sammensatt ord selv", sentSplitHint: "Trykk mellom bokstavene der ordet deles", ocrLangsTitle: "Språk i bilder", ocrTargetsTitle: "Oversettelsesspråk", ocrLangsNote: "Ordlisten for enaresamisk og skoltesamisk lastes først når språket velges.", ocrHint: { smn: "Bildet kan ha enaresamisk. Du kan velge det som bildespråk i innstillingene.", sms: "Bildet kan ha skoltesamisk. Du kan velge det som bildespråk i innstillingene." }, ocrHintSettings: "Innstillinger", ocrSwap: "Bytt retning", ocrViaSmeShort: "via nordsamisk, omtrentlig", ocrSmnOffer: "Bildet ser ut til å ha enaresamisk. Vil du slå på enaresamisk?", ocrNotNow: "Ikke nå", ocrEnable: "Slå på", ocrSkolt: "bildet ser ut til å ha skoltesamisk, som bildesøket ikke støtter ennå", ocrToLabel: "Oversettelse", ocrViaSme: "Norsk via nordsamisk, omtrentlig",
+    ocrLangs: { sme: "Nordsamisk", smn: "Enaresamisk", sms: "Skoltesamisk", fin: "Finsk", nob: "Norsk" }, ocrOffer: { smn: "Bildet ser ut til å ha enaresamisk. Vil du slå på enaresamisk?", sms: "Bildet ser ut til å ha skoltesamisk. Vil du slå på skoltesamisk?" }, ocrViaFinShort: "via finsk, omtrentlig", ocrFromLabel: "Språk i bildet", sentPick: "Hent setning", variantSpelling: "annen skrivemåte", variantCmp: "forledd i sammensatt ord", sentPickHint: "Trykk på første ord i setningen (eller samme ord to ganger: hele setningen)", sentPickEnd: "Trykk nå på siste ord i setningen", sentTitle: "Setning fra bildet", sentWords: "Ord fra bildet · trykk for å endre", sentCopy: "Kopier", sentCopied: "Kopiert", sentGist: "Satt sammen ord for ord, veiledende.", sentUnknown: "ukjent", sentCmpHint: "Sammensatt ord satt sammen av delene; trykk på ordet for å se delene", sentName: "navn", sentInPhoto: "I bildet:", sentWhat: "Hvilket ord er det?", sentKeep: "La stå uoversatt", sentDone: "Ferdig", sentMeaning: "betydning", sentEditWord: "Rediger", sentOpen: "Ordbok", sentTapWord: "Trykk på et ord i setningen", sentSplit: "Del opp", sentSplitShort: "del sammensatt ord selv", sentSplitHint: "Trykk mellom bokstavene der ordet deles", ocrLangsTitle: "Språk i bilder", ocrTargetsTitle: "Oversettelsesspråk", ocrLangsNote: "Ordlisten for enaresamisk og skoltesamisk lastes først når språket velges.", ocrHint: { smn: "Bildet kan ha enaresamisk. Du kan velge det som bildespråk i innstillingene.", sms: "Bildet kan ha skoltesamisk. Du kan velge det som bildespråk i innstillingene." }, ocrHintSettings: "Innstillinger", ocrSwap: "Bytt retning", ocrViaSmeShort: "via nordsamisk, omtrentlig", ocrSmnOffer: "Bildet ser ut til å ha enaresamisk. Vil du slå på enaresamisk?", ocrNotNow: "Ikke nå", ocrEnable: "Slå på", ocrSkolt: "bildet ser ut til å ha skoltesamisk, som bildesøket ikke støtter ennå", ocrToLabel: "Oversettelse", ocrViaSme: "Norsk via nordsamisk, omtrentlig",
     ocrStyle: "Merking og farge", ocrFrame: "Ramme", ocrUnderline: "Understreking",
     ocrNoText: "Fant ingen tekst i bildet. Prøv å ta bildet nærmere og rett forfra.",
     ocrNoWords: "Fant tekst, men ingen ord fra ordboka.",
@@ -409,7 +433,7 @@ const UI_TEXTS = {
       <p>Hvert ord vises i sin egen boks; trykk for å bytte tolkning eller samisk ord. Setningen er omtrentlig: den passer
       for korte hverdagssetninger, ikke lange eller vanskelige.</p>`,
     lauseHint: "Skriv en kort setning på finsk. Trykk på et ord for å se tolkningen eller bytte det samiske ordet.",
-    lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseUnknown: "ukjent", lauseDidYouMean: "mente du",
+    lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseLimit: "Høyst 300 tegn om gangen: oversett lang tekst én setning om gangen.", lauseUnknown: "ukjent", lauseDidYouMean: "mente du",
     lauseSkip: "Hopp over ordet", lauseResult: "På samisk (omtrentlig, sjekk ordene)",
     lauseSearchWord: (w) => `Søk i ordboken: ${w}`,
     lauseReading: "Tolkning", lauseSamiWord: "Samisk ord", lauseForm: "Form", lauseSmeForm: "Samisk bøyningsform", lauseAuto: "automatisk",
@@ -427,7 +451,7 @@ const UI_TEXTS = {
     expOcr: "Bildesøk", expOcrDesc: "Finner ordene fra ordboka i teksten på et bilde og oversetter ord og setninger. Åpnes med Bilde-knappen.",
     expOcrInfo: `<p>I bunnlinjen (på bred skjerm i topplinjen) kommer en <svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg> Bilde-knapp. Ta et bilde av tekst eller
       velg et bilde, så blir ordene fra ordboka merket i bildet. Trykk på et ord for å se oversettelsen. <b>Hent setning</b>
-      oversetter hele setningen: trykk på den og så på et hvilket som helst ord i setningen (ordene pulserer til du velger). Og med <b>Velg ordene selv</b> kan du male eller ringe inn ordene du vil ha med fingeren.</p>
+      oversetter hele setningen: trykk på den og så på første og siste ord i setningen (eller samme ord to ganger, så velges setningen automatisk). Og med <b>Velg ordene selv</b> kan du male eller ringe inn ordene du vil ha med fingeren.</p>
       <p>Bildets språk velges med språkknappen: nordsamisk, oversettelsesspråket (norsk eller finsk; ordene oversettes til samisk) og enaresamisk og
       skoltesamisk hvis de er slått på i innstillingene.</p>
       <p>Teksten gjenkjennes på telefonen med Googles ML Kit. Ukjente samiske ord leses en gang til med Nasjonalbibliotekets
@@ -440,18 +464,23 @@ const UI_TEXTS = {
       <p>Oversettelsene lages automatisk fra ordets første oversettelse, så de er ikke alltid riktige.
       Former uten oversettelse viser ingenting.</p>`,
     tableTrNote: "Oversettelsene er laget automatisk.",
-    expApertium: "Norske maskinoversettelser", expApertiumDesc: "Apertium: norsk oversettelse av ord som ikke har det i ordbøkene.",
-    expApertiumInfo: `<p>Når oversettelsesspråket er norsk og et ord mangler oversettelse, viser ordkortet en oversettelse
-      fra ordlisten til maskinoversetteren Apertium (apertium-sme-nob).</p>
-      <p>Ordlisten er laget for maskinoversettelse, ikke som ordbok. Oversettelsen kan være grov eller feil, og den er
-      ikke kontrollert. Disse oversettelsene påvirker ikke søket.</p>`,
+    expApertium: "Norsk fra Apertium", expApertiumDesc: "Maskinoversatt norsk fra ordlisten til maskinoversetteren Apertium for ord som ikke har norsk oversettelse i ordbøkene (kan være feil). De sikreste, der tre kilder er enige, vises alltid.",
+    expApertiumInfo: `<p>Når oversettelsesspråket er norsk og et ord mangler oversettelse, viser ordkortet et forslag.
+      Først og fremst er det en maskinoversettelse som bare godtas når minst tre uavhengige veier gir det samme norske
+      ordet: fra samisk med en oversettelsesmodell, fra ordets finske oversettelse (åpne ordbøker, også via svensk), via
+      sør- eller lulesamisk med GiellaLTs ordbøker eller fra ordets engelske oversettelse. I en test var rundt 93 % riktige.
+      Disse vises alltid, merket, og kan søkes på norsk etter ordbøkenes egne oversettelser.</p>
+      <p>Når denne er slått på, vises for andre ord en oversettelse fra ordlisten til maskinoversetteren Apertium (apertium-sme-nob). Den er laget
+      for maskinoversettelse, ikke som ordbok, og kan være grov eller feil. Forslagene er ikke kontrollert.</p>`,
     apertiumNote: "Apertium, ikke kontrollert",
-    expPivotFin: "Finske forslag", expPivotFinDesc: "Finsk oversettelse av ord som ikke har det i ordbøkene.",
-    expPivotFinInfo: `<p>Når oversettelsesspråket er finsk og et ord mangler finsk oversettelse, viser ordkortet et forslag
-      laget via et annet språk: fra den enaresamiske oversettelsen med GiellaLTs enaresamiske og finske ordbøker, eller,
-      hvis den mangler, fra den finske oversettelsen andre ord har for det samme norske ordet.</p>
-      <p>I stikkprøver var omtrent ni av ti forslag via enaresamisk og fire av fem via norsk riktige. Forslagene er
-      ikke kontrollert og påvirker ikke søket.</p>`,
+    expPivotFin: "Finske forslag", expPivotFinDesc: "Maskinoversatt finsk via andre språk for ord som ikke har finsk oversettelse i ordbøkene (rundt 2 000 ord, kan være feil). De sikreste, der tre kilder er enige, vises alltid.",
+    expPivotFinInfo: `<p>Når et ord mangler finsk oversettelse i ordbøkene, viser ordkortet et maskinoversatt forslag merket
+      med ≈ og antall kilder. Det godtas bare når minst to uavhengige veier gir det samme finske ordet: fra samisk med en
+      oversettelsesmodell, fra ordets norske oversettelse (modell og åpne ordbøker), via enare- eller sørsamisk med
+      GiellaLTs ordbøker eller fra ordets engelske oversettelse. Voikko sjekker at ordet er en finsk grunnform. I en test
+      var rundt 75–80 % riktige når to veier var enige, og 85–98 % når tre eller flere var det.</p>
+      <p>Forslag fra tre eller flere kilder vises alltid. Denne bryteren legger til forslag fra to kilder og forslag via
+      enaresamisk eller via andre ords finske oversettelse av samme norske ord. Forslagene er ikke kontrollert.</p>`,
     pivotFinNote: { smn: "via enaresamisk, ikke kontrollert", nob: "via norsk, ikke kontrollert" }, derFinNote: "avledet", cmpFinNote: "av delene", cmpPartsMeaning: "delenes betydning",
     expEngMt: "Engelske maskinoversettelser", expEngMtDesc: "For ord uten engelsk i ordbøkene, når to eller tre oversettelsesveier er enige.",
     expEngMtInfo: `<p>Bare rundt 10 000 nordsamiske ord har engelsk oversettelse i ordbøkene. For rundt 17 000 flere ord
@@ -480,7 +509,7 @@ const UI_TEXTS = {
     reportSubjectKind: { trans: "oversettelse", word: "feil ord", form: "bøyning", sme: "samisk ord", audio: "lydopptak", inappropriate: "upassende", other: "annet" },
     reportKindSme: "Et samisk ord eller en form er feil", reportKindAudio: "Det er feil i lydopptaket",
     reportWhichWord: "Hvilket ord? (valgfritt)", reportList: "Ordliste",
-    minipeli: "Minispill", gameButton: "Minispill i topplinjen", gameSmn: "Enaresamisk i minispillet og ordlistene",
+    minipeli: "Minispill", gameButton: "Minispill i topplinjen", gameSmn: "Enaresamisk i minispillet og ordlistene", gameSmnShort: "+ i minispillet og ordlistene",
     // Inarin sanat on tarkistettu suomea vasten; norjannokset tulevat pohjoissaamen kautta (ei inari–norja-sanakirjaa)
     gameSmnNote: "De enaresamiske ordene er kontrollert mot finsk. De norske oversettelsene går via nordsamisk og kan være mindre presise.", reportKindBad: "Ordet er upassende",
     reportDetails: "Opplysninger om meldingen",
@@ -504,11 +533,11 @@ const UI_TEXTS = {
     ocrError: "Kunne ikke behandle bildet.", ocrNoApp: "Fant ingen kameraapp.",
     showGrade: "Vis stadieveksling",
     settings: "Innstillinger", extraViewTitle: "Andre språk på ordkortet", extraViewFull: "Utvidet", extraViewCompact: "Kompakt", extraViewNote: "Utvidet: hvert språk på egen linje, flere betydninger. Kompakt: alle språk på én linje, første betydning.", langShort: { smn: "enare", smj: "lule", sma: "sør", sms: "skolte", eng: "engelsk", spa: "spansk", deu: "tysk", fin: "finsk", nob: "norsk" }, otherLanguages: "Andre språk",
-    extraLangsHint: "Oversettelser på valgte språk vises på ordkortet i tillegg til den norske, og du kan også søke med dem.",
+    extraLangsHint: "Oversettelser på valgte språk vises på ordkortet i tillegg til den norske, og du kan også søke med dem (finsk bare på ordkortet).",
     voice: "Stemme",
     // Innstillinger som egen visning (2026-11-14)
     setGeneral: "Generelt", setMore: "Mer", setLook: "Språk og utseende", setCard: "Ordkort og uttale",
-    setLangs: "Oversettelsesspråk", setTools: "Verktøy", setHistory: "Historikk og favoritter", setAbout: "Om appen",
+    setLangs: "Oversettelsesspråk", cardOnly: "bare på ordkortet, ikke i søket", setTools: "Verktøy", setHistory: "Historikk og favoritter", setAbout: "Om appen",
     themeNote: "Automatisk følger innstillingen på enheten.",
     textSize: "Tekststørrelse", textSizeSystem: "Enhetens", textSizeNote: "Enhetens: samme tekststørrelse som i innstillingene på enheten.",
     previewHouse: "hus", previewInHouse: "i huset",
@@ -516,7 +545,7 @@ const UI_TEXTS = {
     toolsIntro: "Når et verktøy er slått på, vises knappen i bunnlinjen (på bred skjerm i topplinjen). Verktøy merket BETA er fortsatt under utvikling.",
     toolGameDesc: "Ordspill: velg riktig alternativ eller skriv ordet på samisk.", toolWordlistsDesc: "Ordlister etter tema, med uttale og lytteøvelse.",
     toolAlways: "Alltid", toolSmnDesc: "Ordene også på enaresamisk; noen er ennå ikke kontrollert.",
-    langSource: { eng: "Wiktionary og Giellatekno", smn: "Giellatekno", smj: "Giellatekno", sma: "Giellatekno", spa: "dict-sme-spa (UNED)", sms: "via finske oversettelser" },
+    langSource: { eng: "Wiktionary og Giellatekno", smn: "Giellatekno", smj: "Giellatekno", sma: "Giellatekno", spa: "dict-sme-spa (UNED)", sms: "via finske oversettelser", fin: "Giellatekno og Kotus", nob: "Giellatekno" },
     historyNote: "Favoritter og historikk vises i menyen og på startsiden.",
     sumGradeOn: "Stadieveksling vises", sumGradeOff: "Stadieveksling skjult", sumNone: "Ingen valgt", sumOff: "Ingen knapper",
     sumExp: (n) => (n ? `${n} i bruk` : "Ikke i bruk"), sumHistory: (n) => `${n} søk i historikken`,
@@ -587,13 +616,33 @@ const UI_TEXTS = {
       <dt>Uttale</dt><dd>🔈 ved ordet, eller trykk på en form i tabellen: lytt eller kopier.</dd>
       <dt>Favoritter</dt><dd>★ lagrer ordet i din egen liste.</dd>
       <dt>Ordlister</dt><dd><svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.6 4 9 4 12 6c3-2 6.4-2 9-.5V19c-2.6-1.5-6-1.5-9 .5-3-2-6.4-2-9-.5z"/><path d="M12 6v13.5"/><path d="M15.5 5.2v5.3l1.5-1.2 1.5 1.2V4.9"/></svg> i bunnlinjen: ordlister etter tema med uttale (tall, måneder, familie, farger…) og lytteøvelse.</dd>
-      <dt>Minispill</dt><dd><svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.9l-.8 3.6a2.3 2.3 0 0 1-4 .9L15 15.5H9l-1.6 1.9a2.3 2.3 0 0 1-4-.9l-.8-3.6A4 4 0 0 1 6.5 8z"/><path d="M8 10.5v3M6.5 12h3"/></svg> ordspill: velg riktig av fire eller skriv ordet på samisk (hint koster poeng). Nybegynner, viderekommen eller et emne (ordenstall, tid, farger, spørreord, dyr). Spill i bunnlinjen; enaresamisk (eksperimentelt) og skjuling av spillet under Mer → Verktøy.</dd>
+      <dt>Minispill</dt><dd><svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4 4 0 0 1 3.9 4.9l-.8 3.6a2.3 2.3 0 0 1-4 .9L15 15.5H9l-1.6 1.9a2.3 2.3 0 0 1-4-.9l-.8-3.6A4 4 0 0 1 6.5 8z"/><path d="M8 10.5v3M6.5 12h3"/></svg> ordspill: velg riktig av fire eller skriv ordet på samisk (hint koster poeng). Nybegynner, viderekommen eller et emne (ordenstall, tid, farger, spørreord, dyr). Spill i bunnlinjen; skjuling av spillet under Mer → Verktøy og enaresamisk (eksperimentelt) under Mer → Oversettelsesspråk → Enaresamisk.</dd>
       <dt>Bilde og setning</dt><dd><svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg> finner og oversetter ord og setninger i et bilde (i Android-appen), <svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 10h6"/><path d="M12 7.5l2.5 2.5-2.5 2.5"/></svg> oversetter en kort finsk setning. Knappene er i bunnlinjen; de kan skjules under Mer → Verktøy.</dd>
       <dt>Mer</dt><dd>☰ i bunnlinjen (på bred skjerm øverst): språk, innstillinger, verktøy, favoritter og historikk, andre språk og eksperimentelle funksjoner.</dd>`,
     menuTip: "Språk og innstillinger finner du i menyen.",
     tryThese: "Prøv:", randomWord: "Tilfeldig ord",
     listen: "Lytt", fetching: "Henter…", listenTo: (text) => `Lytt: ${text}`,
     copy: "Kopier", copied: (text) => `Kopiert: ${text}`,
+    puuTitle: "Manglende oversettelser", puuIntro: (n, l) => `${n} ord fra virkelige tekster uten oversettelse (${l}). De vanligste først, 50 ord om gangen.`,
+    puuLangLabel: "Språk", puuClassLabel: "Ordklasse", puuClass: { all: "Alle", V: "Verb", N: "Substantiv", A: "Adjektiv", other: "Andre" },
+    puuTimes: (lo, hi) => `${lo}–${hi} ganger i tekster`, puuDone: (d, n) => `${d} / ${n} behandlet`, puuNone: "Ingen ord med dette valget.",
+    puuCredit: "Hyppighet og eksempelsetninger: SIKOR-korpuset (UiT Norges arktiske universitet og Sametinget, CC BY 3.0). Forslagene dine lagres bare på denne enheten til du sender dem.",
+    puuHowTitle: "Slik foreslår du",
+    puuHow: (l) => `<li>Skriv oversettelsen (${l}) i grunnform: verb i infinitiv (<i>tilpasse seg</i>), substantiv i entall (<i>jordrett</i>).</li>
+      <li>Hvis ordet betyr flere ting, skill betydningene med komma: <i>derfor, på grunn av det</i>.</li>
+      <li>Regionale forskjeller i parentes: <i>østover (i Sverige: nordover)</i>.</li>
+      <li>Forslagene er ikke kontrollert: velg bare dem som helt sikkert stemmer (du kan velge flere). Betydninger som mangler, kan du skrive inn selv i tillegg.</li>
+      <li>Er du usikker, trykk <b>Hopp over</b>. Et sikkert svar på ti ord er mer verdt enn en gjetning på femti.</li>
+      <li>Ingenting sendes før du trykker <b>Send kontrollerte</b>. Det kan du gjøre når som helst.</li>
+      <li>Ikke bruk maskinoversettelse. Forslagene kontrolleres før de legges inn i ordboka.</li>`,
+    puuNoHints: "Ingen oversettelse på andre språk heller", puuN: (n) => `${n} ganger`, puuPlaceholder: (l) => `Oversettelse (${l})`, puuInputLabel: (w) => `Oversettelse av ${w}`,
+    puuSkip: "Hopp over", puuSkipped: "Hoppet over", puuSent: "Sendt ✓", puuSugLabel: "Forslag fra ordbøker · ikke kontrollert", puuSugPick: "Trykk på de riktige, du kan velge flere", puuOwn: "Legg til egen oversettelse (flere med komma)", puuAnswer: "Oversettelse:", puuAccepted: "fra forslagene", puuPos: (i, n) => `ord ${i} av ${n}`, puuNext: "Neste ord", puuPrev: "Forrige ord", puuDoneBtn: "Ferdig", puuWaiting: (n) => `${n} venter på å bli sendt`, puuPendingBar: (n) => `${n} kontrollerte venter · ikke sendt ennå`, puuSentBar: (n) => `${n} sendt · ingenting venter`, puuNoneSent: "Ingenting er sendt ennå. Det du har kontrollert, lagres på denne enheten til du sender det.", puuSendChecked: (n) => `Send kontrollerte (${n})`, puuSendNote: "Du ser meldingen før den sendes og kan sende den med e-postprogrammet eller kopiere den til nettpost.",
+    puuSendNone: "Ingenting å sende", puuMailSubject: (l, n) => `Sátni FST: oversettelsesforslag (${l}, ${n} ord)`,
+    puuMailHead: (l) => `Oversettelsesforslag (${l}):`, puuVersion: "Versjon", puuMorePart: "Meldingen var lang og ble delt opp: send denne og trykk Send igjen.",
+    puuCopied: (a) => `Meldingen er kopiert. Lim den inn i en e-post til ${a}.`,
+    mailSendTitle: "Send meldingen", mailSendBody: "Send meldingen med e-postprogrammet ditt, eller hvis du bruker nettpost (for eksempel Gmail i nettleseren) eller programmet ikke åpner seg, kopier den slik:", mailSendApp: "Send med e-postprogram",
+    mailSteps: (a) => `<li>Trykk <b>Kopier meldingen</b>.</li><li>Åpne e-posten og skriv <b>${a}</b> som mottaker (eller trykk Kopier adressen).</li><li>Lim inn meldingen (Ctrl+V eller langt trykk → Lim inn) og send.</li>`,
+    mailCopyAddr: "Kopier adressen", mailAddrCopied: "Adressen er kopiert",
     noMailTitle: "Fant ingen e-postapp", noMailBody: "Fant ingen e-postapp på telefonen. Du kan kopiere meldingen og sende den på en annen måte til satni@somby.fi.", noMailCopy: "Kopier meldingen", noMailCopied: "Meldingen er kopiert", noMailTo: "Til", noMailSubject: "Emne",
     tabTable: "Bøying", tabRaw: "Alle former",
     tabMeanings: "Betydninger",
@@ -602,7 +651,7 @@ const UI_TEXTS = {
     famSum: (d, c) => "Ordfamilie: " + [d ? `${d} ${d === 1 ? "avledning" : "avledninger"}` : "", c ? `${c} ${c === 1 ? "sammensatt ord" : "sammensatte ord"}` : ""].filter(Boolean).join(", "),
     famNote: "Bare ordbokord som GiellaLTs analysator knytter sammen som avledning eller sammensetning.",
     noHits: (q) => `Ingen treff for «${q}»`,
-    noHitsHint: "Prøv en annen skrivemåte, grunnformen eller en oversettelse. Skriv ? for en uklar bokstav og * for flere: á?bmogis, *ortnega.",
+    wildTooShort: (n) => `Jokersøk (* eller ?) trenger minst ${n} bokstaver: á?bmogis, *ortnega.`, noHitsHint: "Prøv en annen skrivemåte, grunnformen eller en oversettelse. Skriv ? for en uklar bokstav og * for flere: á?bmogis, *ortnega.",
     noTranslation: "(ingen oversettelse)",
     noTranslationIn: { fin: "(ingen finsk oversettelse)", nob: "(ingen norsk oversettelse)", eng: "(ingen engelsk oversettelse)",
                        smn: "(ingen enaresamisk oversettelse)", smj: "(ingen lulesamisk oversettelse)",
@@ -718,7 +767,7 @@ const UI_TEXTS = {
       <p>Lisenser: ordbøkene © GiellaLT (CC BY 4.0, slått sammen og utvidet med bøyingsformer),
          bøying GiellaLT lang-sme (GPL-3.0), bøying av oversettelsene GiellaLT lang-fin (GPL-3.0) og Norsk ordbank
          (Språkbanken / Nasjonalbiblioteket, CC BY 4.0), skoltesamisk (eksperimentelt) GiellaLT dict-sms-mul, dict-fin-sms og
-         dict-nob-sms (CC BY 4.0 / 3.0), norske oversettelser (eksperimentelt) Apertium apertium-sme-nob (GPL-2.0-or-later), finske forslag (eksperimentelt) GiellaLT dict-smn-sme, dict-smn-fin og dict-fin-smn (CC BY 4.0), spanske oversettelser GiellaLT dict-sme-spa og dict-spa-sme (Ángel, CC BY 4.0), en del av de engelske oversettelsene Wiktionary (CC BY-SA 4.0, kaikki.org), maskinoversettelser og -forslag (eksperimentelt; engelsk, finsk, spansk, tysk) smi-mt med TartuNLP Smugri-modellen (CC BY 4.0; grunnmodell NLLB-200, CC BY-NC 4.0), Helsinki-NLP opus-mt (Apache-2.0; opus-mt-en-de CC BY 4.0), FinnWordNet (CC BY 3.0), den spanske wordneten MCR 3.0 (CC BY 3.0), den tyske wordneten OdeNet (CC BY-SA 4.0) og CILI (CC BY 4.0), Wiktionary og WikDict (CC BY-SA), GiellaLT-ordbøker (CC BY) og Apertium apertium-fin-eng (GPL-3.0), sql.js (MIT). Eksperimentell tekstgjenkjenning i
+         dict-nob-sms (CC BY 4.0 / 3.0), norske forslag (eksperimentelt) GiellaLT dict-fin-nob, dict-swe-nob, dict-nob-sma og dict-nob-smj og Lexin svensk–finsk (CC BY 4.0) og Apertium apertium-sme-nob (GPL-2.0-or-later), finske forslag (eksperimentelt) GiellaLT dict-smn-sme, dict-smn-fin og dict-fin-smn (CC BY 4.0), spanske oversettelser GiellaLT dict-sme-spa og dict-spa-sme (Ángel, CC BY 4.0), en del av de engelske oversettelsene Wiktionary (CC BY-SA 4.0, kaikki.org), maskinoversettelser og -forslag (eksperimentelt; engelsk, finsk, spansk, tysk) smi-mt med TartuNLP Smugri-modellen (CC BY 4.0; grunnmodell NLLB-200, CC BY-NC 4.0), Helsinki-NLP opus-mt (Apache-2.0; opus-mt-en-de CC BY 4.0), FinnWordNet (CC BY 3.0), den spanske wordneten MCR 3.0 (CC BY 3.0), den tyske wordneten OdeNet (CC BY-SA 4.0) og CILI (CC BY 4.0), Wiktionary og WikDict (CC BY-SA), GiellaLT-ordbøker (CC BY) og Apertium apertium-fin-eng (GPL-3.0), sql.js (MIT). Eksperimentell tekstgjenkjenning i
          Android-appen: Google ML Kit (Googles vilkår). Bildet behandles på telefonen og forlater ikke enheten,
          og ML Kits sending av bruksstatistikk til Google er slått av. Annen lesing av ukjente samiske ord: Tesseract
          (Apache-2.0) og Nasjonalbibliotekets samiske modell (Nasjonalbiblioteket, CC BY 4.0; Enstad mfl. 2025). Bøyingsformer for enaresamisk og
@@ -748,7 +797,7 @@ UI_TEXTS.en = {
   ocrWorking: "Recognising text…", ocrFinding: "Looking up words…", ocrSecond: "checking uncertain words…",
   ocrFound: (n) => `${n} dictionary words · tap a word · pinch to zoom`,
   ocrSami: "Sámi", ocrUiLang: "English", ocrDirTitle: "Photo language and translation",
-  ocrLangs: { sme: "North Sámi", smn: "Inari Sámi", sms: "Skolt Sámi", fin: "Finnish", nob: "Norwegian", eng: "English" }, ocrOffer: { smn: "The photo contains Inari Sámi. Turn on Inari Sámi?", sms: "The photo contains Skolt Sámi. Turn on Skolt Sámi?" }, ocrViaFinShort: "via Finnish, approximate", ocrFromLabel: "Photo language", sentPick: "Pick sentence", sentPickHint: "Tap any word in the sentence – the whole sentence is translated", sentTitle: "Sentence from photo", sentWords: "Words from the photo · tap to change", sentCopy: "Copy", sentCopied: "Copied", sentGist: "Put together word by word, a rough guide.", sentUnknown: "unrecognised", sentCmpHint: "Compound put together from its parts; tap the word to see the parts", sentName: "name", sentInPhoto: "In the photo:", sentWhat: "Which word is it?", sentKeep: "Leave untranslated", sentDone: "Done", sentMeaning: "meaning", sentEditWord: "Edit", sentOpen: "Dictionary", sentTapWord: "Tap a word in the sentence", sentSplit: "Split", sentSplitShort: "compound parts yourself", sentSplitHint: "Tap between the letters where the word splits", ocrLangsTitle: "Photo languages", ocrTargetsTitle: "Translation languages", ocrLangsNote: "The Inari and Skolt Sámi word lists are loaded only when the language is selected.", ocrHint: { smn: "The photo may contain Inari Sámi. You can make it a photo language in the settings.", sms: "The photo may contain Skolt Sámi. You can make it a photo language in the settings." }, ocrHintSettings: "Settings", ocrSwap: "Swap direction", ocrViaSmeShort: "via North Sámi, approximate", ocrSmnOffer: "The photo contains Inari Sámi. Turn on Inari Sámi?", ocrNotNow: "Not now", ocrEnable: "Turn on", ocrSkolt: "the photo seems to contain Skolt Sámi, which photo search does not support yet", ocrToLabel: "Translation", ocrViaSme: "Norwegian via North Sámi, approximate",
+  ocrLangs: { sme: "North Sámi", smn: "Inari Sámi", sms: "Skolt Sámi", fin: "Finnish", nob: "Norwegian", eng: "English" }, ocrOffer: { smn: "The photo contains Inari Sámi. Turn on Inari Sámi?", sms: "The photo contains Skolt Sámi. Turn on Skolt Sámi?" }, ocrViaFinShort: "via Finnish, approximate", ocrFromLabel: "Photo language", sentPick: "Pick sentence", variantSpelling: "other spelling", variantCmp: "first part of a compound", sentPickHint: "Tap the first word of the sentence (or the same word twice: the whole sentence)", sentPickEnd: "Now tap the last word of the sentence", sentTitle: "Sentence from photo", sentWords: "Words from the photo · tap to change", sentCopy: "Copy", sentCopied: "Copied", sentGist: "Put together word by word, a rough guide.", sentUnknown: "unrecognised", sentCmpHint: "Compound put together from its parts; tap the word to see the parts", sentName: "name", sentInPhoto: "In the photo:", sentWhat: "Which word is it?", sentKeep: "Leave untranslated", sentDone: "Done", sentMeaning: "meaning", sentEditWord: "Edit", sentOpen: "Dictionary", sentTapWord: "Tap a word in the sentence", sentSplit: "Split", sentSplitShort: "compound parts yourself", sentSplitHint: "Tap between the letters where the word splits", ocrLangsTitle: "Photo languages", ocrTargetsTitle: "Translation languages", ocrLangsNote: "The Inari and Skolt Sámi word lists are loaded only when the language is selected.", ocrHint: { smn: "The photo may contain Inari Sámi. You can make it a photo language in the settings.", sms: "The photo may contain Skolt Sámi. You can make it a photo language in the settings." }, ocrHintSettings: "Settings", ocrSwap: "Swap direction", ocrViaSmeShort: "via North Sámi, approximate", ocrSmnOffer: "The photo contains Inari Sámi. Turn on Inari Sámi?", ocrNotNow: "Not now", ocrEnable: "Turn on", ocrSkolt: "the photo seems to contain Skolt Sámi, which photo search does not support yet", ocrToLabel: "Translation", ocrViaSme: "Norwegian via North Sámi, approximate",
   ocrStyle: "Marking style and colour", ocrFrame: "Frame", ocrUnderline: "Underline",
   ocrNoText: "No text was found in the photo. Try taking the photo closer and straight on.",
   ocrNoWords: "Text was found, but no dictionary words.",
@@ -762,7 +811,7 @@ UI_TEXTS.en = {
   lauseTitle: "Sentence translator", lauseBadge: "trial", lauseShort: "Sentence", ocrShort: "Photo", expLauseDesc: "A short Finnish sentence into Sámi. Opened from the Sentence button (Finnish user interface only).", lauseDirLabel: "Direction", lauseDirFi: "Finnish → Sámi", lauseDirSme: "Sámi → English", lauseHintSme: "Write a North Sámi sentence. Tap a word to see its meanings or correct it. The English is rough: many words have only machine-translated English.", lausePlaceholderSme: "Mun boađán ihttin.", lauseWordsSme: "Words · tap to change",
   expLauseInfo: `<p>The sentence translator turns a short Finnish sentence into North Sámi, and a North Sámi sentence into Finnish. It works only in the Finnish user interface.</p>`,
   lauseHint: "Write a short Finnish sentence. Tap a word to see how it was read or to change the Sámi word.",
-  lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseUnknown: "unknown", lauseDidYouMean: "did you mean",
+  lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseLimit: "At most 300 characters at a time: translate long text one sentence at a time.", lauseUnknown: "unknown", lauseDidYouMean: "did you mean",
   lauseSkip: "Skip word", lauseResult: "In Sámi (approximate, check the words)",
   lauseSearchWord: (w) => `Look up in the dictionary: ${w}`,
   lauseReading: "Reading", lauseSamiWord: "Sámi word", lauseForm: "Form", lauseSmeForm: "Sámi inflected form", lauseAuto: "automatic",
@@ -791,16 +840,23 @@ UI_TEXTS.en = {
   expTableTrInfo: `<p>A small machine translation appears under the forms of the inflection table. It is available in the
     Finnish and Norwegian user interfaces.</p>`,
   tableTrNote: "The translations were made automatically.",
-  expApertium: "Norwegian machine translations", expApertiumDesc: "Apertium: Norwegian for words that have none in the dictionaries.",
+  expApertium: "Norwegian from Apertium", expApertiumDesc: "Machine-translated Norwegian from the Apertium machine translator's vocabulary for words with no Norwegian translation in the dictionaries (may be wrong). The surest ones, where three sources agree, always show.",
   expApertiumInfo: `<p>When Norwegian is the translation language and a word has no translation, the word card shows a
-    translation from the vocabulary of the Apertium machine translator (apertium-sme-nob).</p>
-    <p>The vocabulary was made for machine translation, not as a dictionary. The translation may be rough or wrong, and
-    it has not been checked. These translations do not affect search.</p>`,
+    suggestion. First of all it is a machine translation, accepted only when at least three independent routes give the
+    same Norwegian word: from Sámi with a translation model, from the word's Finnish translation (open dictionaries, also
+    via Swedish), via South or Lule Sámi with GiellaLT's dictionaries, or from the word's English. In a test about 93 %
+    were right. These always show, marked, and can be searched in Norwegian after the dictionaries' own translations.</p>
+    <p>With this on, for other words a translation from the vocabulary of the Apertium machine translator (apertium-sme-nob) is shown.
+    It was made for machine translation, not as a dictionary, and may be rough or wrong. The suggestions are not checked.</p>`,
   apertiumNote: "Apertium, unchecked",
-  expPivotFin: "Finnish suggestions", expPivotFinDesc: "Via other languages, for words with no Finnish translation in the dictionaries.",
-  expPivotFinInfo: `<p>When Finnish is the translation language and a word has no Finnish translation, the word card shows
-    a suggestion made via another language (Inari Sámi or Norwegian). The suggestions have not been checked, and they do
-    not affect search.</p>`,
+  expPivotFin: "Finnish suggestions", expPivotFinDesc: "Machine-translated Finnish via other languages for words with no Finnish translation in the dictionaries (about 2,000 words, may be wrong). The surest ones, where three sources agree, always show.",
+  expPivotFinInfo: `<p>When a word has no Finnish translation in the dictionaries, the word card shows a machine-translated
+    suggestion marked with ≈ and the number of sources. It is accepted only when at least two independent routes give the
+    same Finnish word: from Sámi with a translation model, from the word's Norwegian translation (model and open
+    dictionaries), via Inari or South Sámi with GiellaLT's dictionaries, or from the word's English. Voikko checks that it
+    is a Finnish base form. In a test about 75–80 % were right when two routes agreed and 85–98 % with three or more.</p>
+    <p>Suggestions from three or more sources always show. This switch adds the two-source ones and suggestions via Inari
+    Sámi or via the Finnish other words have for the same Norwegian word. The suggestions are not checked.</p>`,
   // Konekäännetty englanti (eng_mt.py): vain englanniksi ja Muut kielet -kohdan englannille
   expEngMt: "English machine translations", expEngMtDesc: "For words without English in the dictionaries, when two or three translation routes agree.",
   expEngMtInfo: `<p>Only about 10,000 North Sámi words have an English translation in the dictionaries. For about
@@ -832,7 +888,7 @@ UI_TEXTS.en = {
   reportSubjectKind: { trans: "translation", word: "wrong word", form: "inflection", sme: "Sámi word", audio: "recording", inappropriate: "inappropriate", other: "other" },
   reportKindSme: "The Sámi word or form is wrong", reportKindAudio: "The recording has an error",
   reportWhichWord: "Which word? (optional)", reportList: "Word list",
-  minipeli: "Mini game", gameButton: "Mini game in the top bar", gameSmn: "Inari Sámi in the mini game and word lists", gameSmnNote: "", reportKindBad: "The word is inappropriate",
+  minipeli: "Mini game", gameButton: "Mini game in the top bar", gameSmn: "Inari Sámi in the mini game and word lists", gameSmnShort: "+ in the mini game and word lists", gameSmnNote: "", reportKindBad: "The word is inappropriate",
   reportDetails: "Report details",
   reportLabels: { error: "Error", word: "Word", shown: "Translation shown", search: "Search", ui: "User interface",
     other: "other languages", version: "Version", link: "Link", place: "View", lang: "Language", base: "Base form",
@@ -857,7 +913,7 @@ UI_TEXTS.en = {
   extraLangsHint: "Translations in the selected languages appear on the word card in addition to English, and you can also search with them.",
   voice: "Voice",
   setGeneral: "General", setMore: "More", setLook: "Language and appearance", setCard: "Word card and pronunciation",
-  setLangs: "Translation languages", setTools: "Tools", setHistory: "History and favourites", setAbout: "About the app",
+  setLangs: "Translation languages", cardOnly: "word card only, not in search", setTools: "Tools", setHistory: "History and favourites", setAbout: "About the app",
   themeNote: "Automatic follows the device setting.",
   textSize: "Text size", textSizeSystem: "Device", textSizeNote: "Device: the same text size as in the device's own settings.",
   previewHouse: "house", previewInHouse: "in the house",
@@ -945,6 +1001,26 @@ UI_TEXTS.en = {
   tryThese: "Try:", randomWord: "Random word",
   listen: "Listen", fetching: "Fetching…", listenTo: (text) => `Listen: ${text}`,
   copy: "Copy", copied: (text) => `Copied: ${text}`,
+  puuTitle: "Missing translations", puuIntro: (n, l) => `${n} words from real texts with no translation (${l}). Most common first, 50 words at a time.`,
+  puuLangLabel: "Language", puuClassLabel: "Word class", puuClass: { all: "All", V: "Verbs", N: "Nouns", A: "Adjectives", other: "Other" },
+  puuTimes: (lo, hi) => `${lo}–${hi} times in texts`, puuDone: (d, n) => `${d} / ${n} done`, puuNone: "No words with this choice.",
+  puuCredit: "Frequency and example sentences: the SIKOR corpus (UiT The Arctic University of Norway and the Sámi Parliament of Norway, CC BY 3.0). Your suggestions stay on this device until you send them.",
+  puuHowTitle: "How to suggest",
+  puuHow: (l) => `<li>Write the translation (${l}) in its base form: a verb as "to …" without "to" (<i>adapt</i>), a noun in the singular (<i>land right</i>).</li>
+    <li>If the word means several things, separate the meanings with commas: <i>therefore, because of that</i>.</li>
+    <li>Regional differences go in brackets: <i>eastwards (in Sweden: northwards)</i>.</li>
+    <li>The suggestions are unchecked: pick only the ones you are sure are right (you can pick several). You can add missing meanings yourself.</li>
+    <li>If you are not sure, tap <b>Skip</b>. A sure answer for ten words is worth more than a guess for fifty.</li>
+    <li>Nothing is sent until you tap <b>Send checked</b>. You can do that at any time.</li>
+    <li>Don't use machine translation. Suggestions are checked before they go into the dictionary.</li>`,
+  puuNoHints: "No translation in other languages either", puuN: (n) => `${n} times`, puuPlaceholder: (l) => `Translation (${l})`, puuInputLabel: (w) => `Translation of ${w}`,
+  puuSkip: "Skip", puuSkipped: "Skipped", puuSent: "Sent ✓", puuSugLabel: "Suggestions from dictionaries · unchecked", puuSugPick: "Tap the right ones, you can pick several", puuOwn: "Add your own translation (several with commas)", puuAnswer: "Translation:", puuAccepted: "from suggestions", puuPos: (i, n) => `word ${i} of ${n}`, puuNext: "Next word", puuPrev: "Previous word", puuDoneBtn: "Done", puuWaiting: (n) => `${n} waiting to be sent`, puuPendingBar: (n) => `${n} checked waiting · not sent yet`, puuSentBar: (n) => `${n} sent · nothing waiting`, puuNoneSent: "Nothing has been sent yet. What you check stays on this device until you send it.", puuSendChecked: (n) => `Send checked (${n})`, puuSendNote: "You see the message before it is sent and can send it with your email app or copy it into webmail.",
+  puuSendNone: "Nothing to send", puuMailSubject: (l, n) => `Sátni FST: translation suggestions (${l}, ${n} words)`,
+  puuMailHead: (l) => `Translation suggestions (${l}):`, puuVersion: "Version", puuMorePart: "The message was long, so it was split: send this one, then tap Send again.",
+  puuCopied: (a) => `Message copied. Paste it into an email to ${a}.`,
+  mailSendTitle: "Send the message", mailSendBody: "Send the message with your email app, or if you use webmail (such as Gmail in a browser) or no app opens, copy it like this:", mailSendApp: "Send with email app",
+  mailSteps: (a) => `<li>Tap <b>Copy message</b>.</li><li>Open your email and write <b>${a}</b> as the recipient (or tap Copy address).</li><li>Paste the message (Ctrl+V or long press → Paste) and send it.</li>`,
+  mailCopyAddr: "Copy address", mailAddrCopied: "Address copied",
   noMailTitle: "No email app found", noMailBody: "No email app was found on this phone. You can copy the message and send it another way to satni@somby.fi.", noMailCopy: "Copy message", noMailCopied: "Message copied", noMailTo: "To", noMailSubject: "Subject",
   tabTable: "Inflection", tabRaw: "All forms",
   tabMeanings: "Meanings",
@@ -953,7 +1029,7 @@ UI_TEXTS.en = {
   famSum: (d, c) => "Word family: " + [d ? `${d} derived ${d === 1 ? "word" : "words"}` : "", c ? `${c} ${c === 1 ? "compound" : "compounds"}` : ""].filter(Boolean).join(", "),
   famNote: "Only dictionary words that the GiellaLT analyser links as a derivation or compound.",
   noHits: (q) => `No results for “${q}”`,
-  noHitsHint: "Try another spelling, the base form or a translation. Use ? for an unclear letter and * for several letters: á?bmogis, *ortnega.",
+  wildTooShort: (n) => `A wildcard search (* or ?) needs at least ${n} letters: á?bmogis, *ortnega.`, noHitsHint: "Try another spelling, the base form or a translation. Use ? for an unclear letter and * for several letters: á?bmogis, *ortnega.",
   noTranslation: "(no translation)",
   noTranslationIn: { fin: "(no Finnish translation)", nob: "(no Norwegian translation)", eng: "(no English translation)",
                      smn: "(no Inari Sámi translation)", smj: "(no Lule Sámi translation)",
@@ -1068,7 +1144,7 @@ UI_TEXTS.en = {
     <p>Licences: dictionaries © GiellaLT (CC BY 4.0, combined and extended with inflected forms),
        inflection GiellaLT lang-sme (GPL-3.0), inflection of the translations GiellaLT lang-fin (GPL-3.0) and Norsk ordbank
        (Språkbanken / National Library of Norway, CC BY 4.0), Skolt Sámi (experimental) GiellaLT dict-sms-mul, dict-fin-sms and
-       dict-nob-sms (CC BY 4.0 / 3.0), Norwegian translations (experimental) Apertium apertium-sme-nob (GPL-2.0-or-later), Finnish suggestions (experimental) GiellaLT dict-smn-sme, dict-smn-fin and dict-fin-smn (CC BY 4.0), Spanish translations GiellaLT dict-sme-spa and dict-spa-sme (Ángel, CC BY 4.0), some of the English translations Wiktionary (CC BY-SA 4.0, kaikki.org),
+       dict-nob-sms (CC BY 4.0 / 3.0), Norwegian suggestions (experimental) GiellaLT dict-fin-nob, dict-swe-nob, dict-nob-sma and dict-nob-smj and Lexin Swedish–Finnish (CC BY 4.0) and Apertium apertium-sme-nob (GPL-2.0-or-later), Finnish suggestions (experimental) GiellaLT dict-smn-sme, dict-smn-fin and dict-fin-smn (CC BY 4.0), Spanish translations GiellaLT dict-sme-spa and dict-spa-sme (Ángel, CC BY 4.0), some of the English translations Wiktionary (CC BY-SA 4.0, kaikki.org),
        machine translations and suggestions (experimental; English, Finnish, Spanish, German): smi-mt with the TartuNLP Smugri model (CC BY 4.0; base model NLLB-200, CC BY-NC 4.0), Helsinki-NLP opus-mt (Apache-2.0; opus-mt-en-de CC BY 4.0), FinnWordNet (CC BY 3.0), the Spanish wordnet MCR 3.0 (CC BY 3.0), the German wordnet OdeNet (CC BY-SA 4.0) and CILI (CC BY 4.0), Wiktionary and WikDict (CC BY-SA), GiellaLT dictionaries (CC BY) and Apertium apertium-fin-eng (GPL-3.0),
        sql.js (MIT). Experimental text recognition
        in the Android app: Google ML Kit (Google's terms). The photo is processed on the phone and never leaves the device,

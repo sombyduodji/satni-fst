@@ -6,7 +6,7 @@ lopussa ongelmana. Käännökset on kirjoitettu käsin sanakirjan suomen- ja nor
 """
 
 TITLES = {"luvut": "Numbers and ordinals", "viikonpaivat": "Days of the week", "kuukaudet": "Months",
-          "vuodenajat": "Seasons (8)", "aika": "Times of day", "suunnat": "Points of the compass", "suku": "Family and relatives",
+          "vuodenajat": "Seasons", "aika": "Times of day", "suunnat": "Points of the compass", "suku": "Family and relatives",
           "varit": "Colours", "porot": "Reindeer", "saa": "Weather and snow", "pronominit": "Pronouns",
           "kysymykset": "Question words", "tervehdykset": "Greetings"}
 
@@ -48,7 +48,7 @@ ROWS = {
                    "giđđageassi": ["early summer", "in early summer"], "geassi": ["summer", "in summer"],
                    "čakčageassi": ["late summer", "in late summer"], "čakča": ["autumn", "in autumn"],
                    "čakčadálvi": ["early winter", "in early winter"], "dálvi": ["winter", "in winter"]},
-    "aika": {"iđit": ["morning", "in the morning"], "beaivi": ["day", "during the day"], "gaskabeaivi": ["noon, midday"],
+    "aika": {"ovddit beaivi": ["the day before yesterday"], "don beaivve": ["the day after tomorrow"], "iđit": ["morning", "in the morning"], "beaivi": ["day", "during the day"], "gaskabeaivi": ["noon, midday"],
              "maŋŋelgaskabeaivi": ["afternoon", "in the afternoon"], "eahket": ["evening", "in the evening"],
              "idja": ["night", "at night"], "gaskaidja": ["midnight"], "odne": ["today"], "ihttin": ["tomorrow"],
              "ikte": ["yesterday"], "dál": ["now"], "vahkku": ["week"], "diibmu": ["clock, hour"], "minuhtta": ["minute"],

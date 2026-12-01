@@ -841,7 +841,7 @@ dassážiigo	CC	bis	3	fin+sme+wikt
 dassážiigo	CS	bis	3	fin+sme+wikt
 dasto	Adv	dann	3	fin+nob+wikt
 dasttá	Adv	sofort	4	eng+fin+nob+wikt
-dat	Pron	er	3	fin+nob+wikt
+dat	Pron	das, es	3	fin+nob+wikt+käsin
 datiiva	N	Dativ	4	eng+fin+nob+wikt
 datni	N	Zinn	4	eng+fin+nob+wikt
 davkkildit	V	klauen, mausen	3	eng+fin+wikt
@@ -1044,7 +1044,7 @@ dollavárri	N	Vulkan	3	eng+fin+nob
 dollet	V	ziehen	3	fin+nob+wikt
 dollár	N	Dollar	4	fin+nob+sme+wikt
 dološ	A	alt	3	fin+nob+wikt
-don	Pron	sie	3	eng+fin+nob
+don	Pron	du	3	eng+fin+nob+käsin
 dopmonjaman	N	Staubsauger	3	fin+nob+wikt
 dopmu	N	Staub	3	fin+nob+wikt
 doppe	Adv	dort	4	apt+eng+fin+wikt
@@ -1688,7 +1688,7 @@ geatnegasvuohta	N	Pflicht, Verpflichtung	3	fin+nob+wikt
 geavahanlakta	N	Benutzerschnittstelle	3	fin+nob+wikt
 geavaheaddji	N	Benutzer	5	eng+fin+nob+sme+wikt
 geavaheapmi	N	Verwendung	3	apt+fin+wikt
-geavahit	V	ausnutzen	3	eng+fin+wikt
+geavahit	V	benutzen, verwenden	3	eng+fin+wikt+käsin
 geavahus	N	Verwendung	3	apt+fin+wikt
 geavatlaččat	Adv	praktisch	3	fin+nob+wikt
 geavatlaš	A	praktisch	3	fin+nob+wikt
@@ -2920,7 +2920,7 @@ logo	N	Logo	5	apt+fin+nob+sme+wikt
 lohkamuš	N	Lesen, Lesestoff	3	fin+sme+wikt
 lohkan	N	Lesen	5	apt+fin+nob+sme+wikt
 lohkanbadji	N	Semester	4	fin+nob+sme+wikt
-lohkat	V	sagen	4	eng+fin+nob+wikt
+lohkat	V	lesen, zählen	4	eng+fin+nob+wikt+käsin
 lohkki	N	Leser	4	apt+fin+sme+wikt
 lohkomearri	N	Anzahl	3	fin+nob+wikt
 lohku	N	Zahl, Anzahl	4	apt+eng+nob+wikt
@@ -3707,7 +3707,7 @@ oinnolaš	A	sichtbar	5	eng+fin+nob+sme+wikt
 okci	N	Neun	3	fin+sme+wikt
 oksiida	N	Oxid	3	eng+fin+wikt
 oksygena	N	Sauerstoff	4	eng+fin+nob+wikt
-okta	Num	eins, einheitlich	3	eng+fin+wikt
+okta	Num	eins	3	eng+fin+wikt+käsin
 oktagaslaš	A	individuell	4	fin+nob+sme+wikt
 oktageardán	A	einfach	3	fin+nob+wikt
 oktanaga	Adv	gleichzeitig	4	apt+fin+nob+wikt
@@ -3784,7 +3784,7 @@ orkeasttar	N	Orchester	3	fin+nob+wikt
 orru	N	Einwohner	3	apt+fin+wikt
 orrun	N	Aufenthalt	3	apt+fin+wikt
 orrunlatnja	N	Wohnzimmer	3	fin+nob+wikt
-orrut	V	sein	4	eng+fin+nob+wikt
+orrut	V	wohnen, bleiben	4	eng+fin+nob+wikt+käsin
 ortnet	N	Ordo, Ordnung	3	eng+fin+wikt
 oránša	A	orange	5	eng+fin+nob+sme+wikt
 oskkoldat	N	Religion	3	fin+nob+wikt
@@ -4780,7 +4780,7 @@ sáhkkái	A	neugierig	4	eng+fin+nob+wikt
 sáhppi	N	Galle	3	eng+fin+wikt
 sáhpán	N	Maus	4	apt+fin+nob+wikt
 sáhtehahtti	A	etwaig, möglich	3	eng+fin+wikt
-sáhttit	V	machen	3	fin+sme+wikt
+sáhttit	V	können	3	fin+sme+wikt+käsin
 sáhtán	N	Satan	3	eng+nob+wikt
 sáiti	N	Speer	3	eng+fin+wikt
 sáiva	N	Süßwasser	3	fin+nob+wikt
@@ -5273,7 +5273,7 @@ váivi	N	Problem, Beschwerde	3	eng+fin+wikt
 váivái	A	schwierig, unangenehm	3	fin+nob+wikt
 vákšut	V	überwachen	4	eng+fin+nob+wikt
 válddálaš	A	mächtig	3	fin+nob+wikt
-váldit	V	übernehmen, in Anspruch nehmen	3	eng+fin+wikt
+váldit	V	nehmen	3	eng+fin+wikt+käsin
 váldogeaidnu	N	Hauptstraße	4	fin+nob+sme+wikt
 váldosiidu	N	Hauptseite	3	fin+sme+wikt
 váldočálli	N	Generalsekretär	3	fin+sme+wikt
@@ -5664,7 +5664,7 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čáhppat	A	schwarz	5	eng+fin+nob+sme+wikt
 čáhppesvielgat	A	schwarzweiß	3	fin+nob+wikt
 čájehastit	V	zeigen, anzeigen	3	fin+nob+wikt
-čájehit	V	anzeigen	4	fin+nob+sme+wikt
+čájehit	V	zeigen	4	fin+nob+sme+wikt+käsin
 čájáhus	N	Ausstellung	4	eng+fin+nob+wikt
 čájálmas	N	Aufführung, Vorstellung	3	apt+fin+wikt
 čála	N	Schrift	4	eng+fin+nob+wikt

@@ -1443,7 +1443,8 @@ body.drawer-layout .topbar > #sidebar-toggle { margin-right: 4px; }
   background: var(--surface); box-shadow: 0 1px 4px rgb(0 0 0 / .2); }
 .po-mark:empty { display: none; }
 .po-mark svg { width: 16px; height: 16px; }
-.peli-opt:hover:not(:disabled) { border-color: var(--tc); }
+/* Vain hiirellä: kosketusnäytöllä :hover jäi edellisen napautuksen kohtaan ja näytti vihjeeltä (käyttäjätesti 2026-11-30) */
+@media (hover: hover) { .peli-opt:hover:not(:disabled) { border-color: var(--tc); } }
 .peli-opt:active:not(:disabled) { transform: scale(.97); }
 .peli-opt:focus-visible { outline: 2px solid var(--tc); outline-offset: 2px; }
 .peli-opt.right { background: color-mix(in srgb, var(--flag-green) 16%, var(--surface)); border-color: var(--flag-green); }
@@ -1533,7 +1534,7 @@ body.drawer-layout .topbar > #sidebar-toggle { margin-right: 4px; }
 .pl-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 400px) { .pl-opt { padding: 6px 11px; font-size: 13.5px; gap: 5px; } .pl-opt small { font-size: 10px; padding: 1px 5px; } }
 /* Kapeimmilla näytöillä (alle 345 px) kokeellisuusmerkki ei mahdu: se näkyy asetuksissa ja inarin ohjetekstissä */
-@media (max-width: 344px) { .pl-opt small { display: none; } }
+@media (max-width: 300px) { .pl-opt small { display: none; } }
 @media (prefers-reduced-motion: reduce) { .pl-opt { transition: none; } }
 /* Pelitapa: Vállje (valitse) / Čále (kirjoita): kaksi korttia esikatselulla, valittu täytetty korostusvärillä */
 .peli-style { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -1581,7 +1582,7 @@ body.drawer-layout .topbar > #sidebar-toggle { margin-right: 4px; }
   background: var(--surface); color: var(--text); cursor: pointer; touch-action: manipulation; }
 .pw-key:active { transform: scale(.92); background: color-mix(in srgb, var(--tc) 14%, var(--surface)); }
 .pw-key.x { font-size: 14px; color: var(--muted); background: var(--surface-alt); }
-.pw-show { align-self: flex-start; font: inherit; font-size: 13px; border: 0; background: none; color: var(--accent); padding: 2px 0; cursor: pointer; }
+.pw-show { align-self: flex-start; font: inherit; font-size: 13px; border: 0; background: none; color: var(--accent); padding: 12px 8px 12px 0; min-height: 44px; cursor: pointer; }
 .pw-tools { display: flex; flex-wrap: wrap; gap: 8px; }
 .pw-hint-btn { display: inline-flex; align-items: center; gap: 7px; }
 .pw-hint-btn:disabled { opacity: .6; cursor: progress; }
@@ -1686,8 +1687,6 @@ html.grade-underline .hd { text-decoration-style: dashed; }
 .swatches button[aria-checked="true"]::after { content: "✓"; }
 .swatches button.sw-none[aria-checked="true"]::after { content: "✓"; }
 .grade-cvd { margin-top: 12px; }
-.tool-fixed { cursor: default; }
-.tool-always { flex: none; font-size: 13px; font-weight: 700; color: var(--muted); padding: 4px 10px; border-radius: 999px; background: var(--chip); }
 .set-card .switch-text .set-title { font-weight: 600; }
 /* Ääni asetuksissa sirupainikkeina (Biret ▶ Máhtte ▶ Sunná ▶): valintanappi näkymättömänä, valittu korostettu */
 .settings-view .voice-list { flex-direction: row; gap: 8px; }
@@ -1756,7 +1755,7 @@ html.grade-underline .hd { text-decoration-style: dashed; }
 #panel-grade .gradation { margin-top: 0; }
 .word-foot { margin-top: 12px; }
 .word-foot .report-line { margin: 0; }
-.word-foot .word-links { margin-top: 12px; }
+.word-foot .word-links { margin-top: 0; padding-top: 0; border-top: 0; }  /* ainoa sisältö: ei erotinviivaa yläpuolelle (käyttäjätesti 2026-11-30) */
 .tabs { overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs button { white-space: nowrap; flex: none; }
@@ -2285,6 +2284,7 @@ body:has(#sent-view.solo:not([hidden])) .ocr-bottom { visibility: hidden; }
 .apu-ex-fi { font-size: 12.5px; color: var(--muted); }
 .q-forms { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .q-form { display: inline-flex; flex-direction: column; }
+.q-forms + .q-ex { grid-column: 1 / -1; }  /* taivutusmuotojen jälkeen esimerkki koko leveydellä (käyttäjätesti 2026-11-30: tekstikoko 1.3) */
 .q-form .sw { font-size: 14.5px; font-weight: 600; }
 .q-form-fi { font-size: 11.5px; color: var(--muted); }
 .peli-clock-tools { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
@@ -2706,3 +2706,97 @@ body.sidebar-open #help-btn, body:has(dialog[open]:not(#help-dlg)) #help-btn { p
 .extra-translations.compact .xl-lang { font-size: 12px; }
 .extra-translations.compact .xc-sep { color: var(--muted); }
 .extra-translations.compact .unchecked-badge { font-size: 11px; padding: 0 4px; }
+
+/* Vuorokausi: toissapäivänä ja ylihuomenna aikajanan jatkeena (2026-11-30) */
+.timeline.tl-far { grid-template-columns: 1fr 1fr 1fr; margin-top: 6px; }
+.tl-step.far-l, .tl-step.far-r { opacity: .92; }
+.tl-step.far-l .tl-fi::before { content: "← "; color: var(--muted); }
+.tl-step.far-r .tl-fi::after { content: " →"; color: var(--muted); }
+.tl-step .tl-sme, .tl-step .tl-fi { overflow-wrap: anywhere; text-align: center; }
+
+/* Pitkä hakusana kapealla näytöllä (fitLemma): painikkeet sanan alle omalle rivilleen (käyttäjätesti 2026-11-30) */
+.word-top .word-title.lemma-long { flex-wrap: wrap; }
+.word-top .word-title.lemma-long .word-head { flex: 1 1 100%; }
+.word-top .word-title.lemma-long .word-head h1 { flex: 1 1 100%; }
+
+/* Konekäännösehdotus käännöslaatikossa (käyttäjätesti 2026-11-30): katkoviiva ja pieni lähdemerkintä */
+.trans-box.suggested { border-style: dashed; }
+.trans-box.suggested .translation .muted.small { font-size: 13px; white-space: normal; }
+.peli-opt .po-gloss { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.b-word .b-gloss { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.form-pop .b-word .b-gloss { white-space: normal; max-width: 220px; }
+/* Matala vaakanäyttö (käyttäjätesti 2026-11-30: Flipin vaaka-asennossa yläpalkki ja haku veivät 2/3 korkeudesta):
+   tiivis yläpalkki ilman alaotsikkoa, pienempi haku */
+@media (orientation: landscape) and (max-height: 480px) {
+  .topbar, .android-app .topbar { padding-top: 4px; padding-bottom: 4px; }
+  .brand-sub { display: none; }
+  .brand-icon { width: 28px; height: 28px; }
+  .brand-name { font-size: 17px; }
+  .searchbar, .android-app .searchbar { padding-top: 6px; padding-bottom: 4px; }
+}
+/* Poimi lause: lauseen ensimmäinen sana valittu, odotetaan viimeistä (käyttäjä 2026-12-01) */
+.ocr-word.pick-start { background: rgba(37,99,235,.35) !important; box-shadow: 0 0 0 3px #2563eb !important; border-radius: 6px; animation: none !important; }
+
+/* --- Puuttuvat käännökset (puuttuvat.js, 2026-12-01) --- */
+.puu-body { overflow: hidden; padding-bottom: 0; gap: 0; }
+.puu-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 12px; }
+.puu-intro { margin: 4px 2px 2px; line-height: 1.5; }
+.puu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.puu-chips .chip-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.puu-howto { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+.puu-howto summary { cursor: pointer; font-weight: 600; }
+.puu-howto ul { margin: 8px 0 2px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.45; }
+.puu-groups { display: flex; flex-direction: column; gap: 8px; }
+.puu-group { display: flex; flex-direction: column; gap: 6px; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; color: var(--text); font: inherit; cursor: pointer; box-shadow: var(--card-shadow); }
+.puu-g-top, .puu-g-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.puu-g-top small, .puu-g-done { color: var(--muted); }
+.puu-wait { color: #92400e; background: #fef3c7; border-radius: 6px; padding: 1px 7px; }
+.puu-bar { height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.puu-bar i { display: block; height: 100%; background: #16a34a; }
+.puu-credit { margin-top: 4px; }
+.puu-dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.puu-dot { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+.puu-dot.c { background: #16a34a; border-color: #16a34a; }
+.puu-dot.s { background: var(--muted); border-color: var(--muted); opacity: .55; }
+.puu-dot.now { outline: 2px solid var(--accent); outline-offset: 1px; }
+.puu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--card-shadow); }
+.puu-w-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.puu-w-top b { font-size: 1.5em; overflow-wrap: anywhere; }
+.puu-w-top small { color: var(--muted); }
+.puu-hints { display: flex; flex-direction: column; gap: 2px; font-size: .92em; overflow-wrap: anywhere; }
+.puu-sent { margin: 0; font-style: italic; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.puu-sent mark { background: none; color: var(--text); font-weight: 700; font-style: normal; }
+.puu-sug { border: 1.5px dashed var(--border); border-radius: 10px; padding: 8px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.puu-sug-lab { flex-basis: 100%; font-size: .82em; color: var(--muted); }
+.puu-sug-hint { flex-basis: 100%; font-size: .85em; color: var(--muted); margin-top: -4px; }
+.puu-cands { display: flex; flex-wrap: wrap; gap: 8px; }
+.puu-cand { font-size: 1.02em; font-weight: 600; padding: 7px 14px; }
+.puu-cand.on { background: #dcfce7; color: #166534; border-color: #16a34a; }
+.puu-answer { margin: 0; font-size: .92em; color: var(--muted); overflow-wrap: anywhere; min-height: 0; }
+.puu-answer:empty { display: none; }
+.puu-answer b { color: var(--text); }
+.puu-in-wrap { position: relative; }
+.puu-in { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); }
+.puu-in:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.puu-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.puu-acts .chip-btn.active { background: var(--muted); color: var(--bg); border-color: var(--muted); }
+.puu-state { margin-left: auto; color: var(--muted); font-size: .9em; }
+.puu-nav { display: flex; gap: 8px; }
+.puu-nav .primary { flex: 1; }
+.puu-nav button[disabled] { opacity: .4; }
+.puu-send { border-top: 1px solid var(--border); padding: 8px 0 max(10px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 6px; background: var(--bg); }
+.puu-status { margin: 0; font-size: .9em; padding: 5px 9px; border-radius: 8px; color: var(--muted); }
+.puu-status.warn { color: #92400e; background: #fef3c7; }
+.puu-status.ok { color: #166534; background: #dcfce7; }
+.puu-send-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.puu-send-btns #puu-mail { flex: 1; }
+.puu-send p.small { margin: 0; overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .puu-wait, :root:not([data-theme="light"]) .puu-status.warn { color: #fde68a; background: #422006; }
+  :root:not([data-theme="light"]) .puu-status.ok, :root:not([data-theme="light"]) .puu-cand.on { color: #bbf7d0; background: #14532d; border-color: #166534; } }
+:root[data-theme="dark"] .puu-wait, :root[data-theme="dark"] .puu-status.warn { color: #fde68a; background: #422006; }
+:root[data-theme="dark"] .puu-status.ok, :root[data-theme="dark"] .puu-cand.on { color: #bbf7d0; background: #14532d; border-color: #166534; }
+#puu-open { margin-right: 4px; }
+/* Sähköpostin varaikkuna (app.js: showMailText, 2026-12-01) */
+.mail-steps { margin: 0 0 10px; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; line-height: 1.45; }
+.mail-text { width: 100%; box-sizing: border-box; font: inherit; font-size: .9em; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); resize: vertical; margin-top: 8px; }
+.mail-dlg .dialog-actions { flex-wrap: wrap; }

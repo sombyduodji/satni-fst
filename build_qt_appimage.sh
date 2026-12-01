@@ -3,6 +3,9 @@
 # -kontissa (packaging/qt/Dockerfile), jotta se toimii myös vanhemmissa Linux-jakeluissa. Vaatii Dockerin.
 # --dev: kehitysversio (dev-haara) omalla nimellään dist/Satni_FST-DEV-x86_64.AppImage, ei korvaa julkaistua
 #        AppImagea. Versio kuten debug-APK:ssa: release.py dev (1.0.0 -> 1.1.0-dev.42).
+# --beta: testiversio GitHubin pre-releaseen, dist/Satni_FST-BETA-x86_64.AppImage. Versio: BETA_VERSION tai release.py beta.
+#         Oma nimi (Sátni FST BETA) ja oma profiili, joten asetukset ja historia eivät sekoitu julkaistuun versioon.
+# SKIP_EXPORT=1: web/data on jo ajan tasalla (export_web_data.py vie noin 13 min)
 cd "$(dirname "$0")" || exit 1
 
 APPIMAGETOOL_URL="https://github.com/AppImage/appimagetool/releases/download/1.9.0/appimagetool-x86_64.AppImage"
@@ -25,9 +28,13 @@ if [ "$1" = "--dev" ]; then
     DEV_VERSION="$(python3 release.py dev)" || exit 1
     sed -i "s/^VERSION = .*/VERSION = \"$DEV_VERSION\"/" version.py || exit 1
 fi
+if [ "$1" = "--beta" ]; then
+    BETA_VERSION="${BETA_VERSION:-$(python3 release.py beta)}" || exit 1
+    sed -i "s/^VERSION = .*/VERSION = \"$BETA_VERSION\"/" version.py || exit 1
+fi
 
 # Web-käyttöliittymän sanakirja (~40 Mt) satni.db:stä
-python3 export_web_data.py || exit 1
+[ -n "$SKIP_EXPORT" ] || python3 export_web_data.py || exit 1
 
 docker build -q -t satni-fst-qt-build packaging/qt >/dev/null || exit 1
 docker run --rm \
@@ -43,5 +50,6 @@ docker run --rm \
 mkdir -p dist
 OUT="dist/Satni_FST-x86_64.AppImage"
 [ "$1" = "--dev" ] && OUT="dist/Satni_FST-DEV-x86_64.AppImage"
+[ "$1" = "--beta" ] && OUT="dist/Satni_FST-BETA-x86_64.AppImage"
 ARCH=x86_64 "$APPIMAGETOOL" --no-appstream "$CACHE_DIR/AppDir" "$OUT" || exit 1
 ls -la "$OUT"

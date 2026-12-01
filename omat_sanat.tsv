@@ -9,3 +9,54 @@ dearvvašvuođačálli	N	terveyssihteeri						čálli
 dearvvašvuođafálaldat	N		helsetilbud					fálaldat
 lagašguovlu	N		nærområde					guovlu
 oassekapihttal	N		delkapittel					kapihttal
+# 2026-11-30: viikonpäivä + ilta/aamu/yö (käyttäjä: sotnabeaieahkes ja vastaavat puuttuvat). Substantiivit GiellaLT:n
+# analysaattori tuntee (gaskavahkko-, ei gaskavahko- = Err/Orth); adverbit -eahkes/-iđđes samaa mallia kuin käyttäjän sotnabeaieahkes
+# (korpuksessa duorastateahkes, gaskavahkkoiđđes). Suomi Voikolla tarkistettu.
+sotnabeaieahket	N	sunnuntai-ilta	søndagskveld	Sunday evening				eahket
+sotnabeaieahkes	Adv	sunnuntai-iltana	søndag kveld	on Sunday evening				
+sotnabeaiiđit	N	sunnuntaiaamu	søndagsmorgen	Sunday morning				iđit
+sotnabeaiiđđes	Adv	sunnuntaiaamuna	søndag morgen	on Sunday morning				
+sotnabeaiidja	N	sunnuntaiyö	søndagsnatt	Sunday night				idja
+mánnodateahket	N	maanantai-ilta	mandagskveld	Monday evening				eahket
+mánnodateahkes	Adv	maanantai-iltana	mandag kveld	on Monday evening				
+mánnodatiđit	N	maanantaiaamu	mandagsmorgen	Monday morning				iđit
+mánnodatiđđes	Adv	maanantaiaamuna	mandag morgen	on Monday morning				
+mánnodatidja	N	maanantaiyö	mandagsnatt	Monday night				idja
+disdateahket	N	tiistai-ilta	tirsdagskveld	Tuesday evening				eahket
+disdateahkes	Adv	tiistai-iltana	tirsdag kveld	on Tuesday evening				
+disdatiđit	N	tiistaiaamu	tirsdagsmorgen	Tuesday morning				iđit
+disdatiđđes	Adv	tiistaiaamuna	tirsdag morgen	on Tuesday morning				
+disdatidja	N	tiistaiyö	tirsdagsnatt	Tuesday night				idja
+gaskavahkkoeahket	N	keskiviikkoilta	onsdagskveld	Wednesday evening				eahket
+gaskavahkkoeahkes	Adv	keskiviikkoiltana	onsdag kveld	on Wednesday evening				
+gaskavahkkoiđit	N	keskiviikkoaamu	onsdagsmorgen	Wednesday morning				iđit
+gaskavahkkoiđđes	Adv	keskiviikkoaamuna	onsdag morgen	on Wednesday morning				
+gaskavahkkoidja	N	keskiviikkoyö	onsdagsnatt	Wednesday night				idja
+duorastateahket	N	torstai-ilta	torsdagskveld	Thursday evening				eahket
+duorastateahkes	Adv	torstai-iltana	torsdag kveld	on Thursday evening				
+duorastatiđit	N	torstaiaamu	torsdagsmorgen	Thursday morning				iđit
+duorastatiđđes	Adv	torstaiaamuna	torsdag morgen	on Thursday morning				
+duorastatidja	N	torstaiyö	torsdagsnatt	Thursday night				idja
+bearjadateahket	N	perjantai-ilta	fredagskveld	Friday evening				eahket
+bearjadateahkes	Adv	perjantai-iltana	fredag kveld	on Friday evening				
+bearjadatiđit	N	perjantaiaamu	fredagsmorgen	Friday morning				iđit
+bearjadatiđđes	Adv	perjantaiaamuna	fredag morgen	on Friday morning				
+bearjadatidja	N	perjantaiyö	fredagsnatt	Friday night				idja
+lávvordateahket	N	lauantai-ilta	lørdagskveld	Saturday evening				eahket
+lávvordateahkes	Adv	lauantai-iltana	lørdag kveld	on Saturday evening				
+lávvordatiđit	N	lauantaiaamu	lørdagsmorgen	Saturday morning				iđit
+lávvordatiđđes	Adv	lauantaiaamuna	lørdag morgen	on Saturday morning				
+lávvordatidja	N	lauantaiyö	lørdagsnatt	Saturday night				idja
+# Monisanaiset ilmaukset, joita sanakirjassa ei ollut (SIKOR; suomennos ja esimerkki: äidinkielinen tarkistaja 30.11.2026)
+dalle go	CS	silloin kun, kun			Muhto dalle go báhcá, liikon valáštallat ja leat lagašolbmuiguin.	Mutta silloin kun (aikaa) jää, tykkään urheilla ja viettää aikaa läheisten kanssa.		
+maŋŋá go	CS	sen jälkeen kun			Sámi-suoma-sámi sátnegirji lea jerrojuvvon olu dan maŋŋá go ovddit preanttus nogai.	Saamelais-suomalais-saamelaista sanakirjaa on kysytty paljon sen jälkeen kun edellinen painos loppui.		
+maŋŋel go	CS	sen jälkeen kun			Veadjá heajuid ja oažžu áŧestusa maŋŋel go lea juhkan.	Voi huonosti ja saa ahdistusta sen jälkeen kun on juonut.		
+dakko bokte	Adv	sitä kautta, siten että			Logu roasut ledje dakko bokte earáláganat ahte dáid jagiid ledje ee. máŋga čoaska geasi maŋŋálagaid.	Vuosikymmenen tuhot olivat sitä kautta erilaiset, että näinä vuosina oli mm. monta kylmää kesää peräjälkeen.		
+nugo mat	CS	kuten (esimerkiksi)						
+dákko bokte	Adv	tällä, tämän kautta						
+dan láhkái	Adv	sillä tavalla, näin			Dan láhkái sáhttit mii buohkat leat mielde nanneme diehtovuođu ja ollislaš gova sámegielgelbbolašvuođas norggabeale.	Sillä tavalla voimme kaikki olla vahvistamassa tietopohjaa ja kokonaiskuvaa saamen kielen taidoista Norjan puolella.		
+nuorttas guvlui	Adv	idän suuntaan, itään päin (Ruotsissa: pohjoisen suuntaan)						
+olggos guvlui	Adv	ulospäin						
+davás guvlui	Adv	pohjoiseen päin						
+seamma láhkái	Adv	samalla tavalla, samoin						
+seammá ládje	Adv	samalla tavalla, samoin						

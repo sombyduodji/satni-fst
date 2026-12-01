@@ -45,7 +45,7 @@ if [ "$1" = "--vain-kokoa" ]; then
 fi
 
 # Vain projektidataa GitHubiin: sama tarkistus kuin pre-push-koukussa (polku GITHUB_GUARD, local-paths.env); ilman sitä ei julkaista
-LP="$(dirname "$0")/local-paths.env"; [ -f "$LP" ] && . "$LP"
+LP=./local-paths.env; [ -f "$LP" ] && . "$LP"  # skripti on jo cd:llä omassa kansiossaan (suhteellinen $0 ei toimisi)
 GUARD=${GITHUB_GUARD:-}
 if [ -x "$GUARD" ]; then
     "$GUARD" --dir "$OUT" --section gh-pages || exit 1

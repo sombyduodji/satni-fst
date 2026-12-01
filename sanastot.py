@@ -235,7 +235,7 @@ def lists():
                ("syksy", "høst", "čakča", ["=čakčat"], None),
                ("syystalvi", "høstvinter", "čakčadálvi", ["Sg+Loc"], "loka–marraskuu"),
                ("talvi", "vinter", "dálvi", ["=dálvet"], None)]
-    L.append({"id": "vuodenajat", "icon": "season", "title": {"fi": "Vuodenajat (8)", "nb": "Årstider (8)"},
+    L.append({"id": "vuodenajat", "icon": "season", "title": {"fi": "Vuodenajat", "nb": "Årstider"},
               "hint": {"fi": "saamelaisessa vuodessa kahdeksan vuodenaikaa · giđđadálvi = kevättalvi · giđđadálvvis = kevättalvella", "nb": "åtte årstider i det samiske året · giđđadálvi = vårvinter · giđđadálvvis = på vårvinteren"},
               "rows": [row([fi, fin_form(fi, "Sg+Ade")], [nb, NB_WHEN[nb]], [sme(s, "N", tags, fi=fi, nb=nb)],
                            {"fi": note, "nb": NB_MONTHS[note]} if note else None)
@@ -252,6 +252,8 @@ def lists():
             ("vuorokausi", "døgn", "jándor", []), ("sekunti", "sekund", "sekunda", []),  # 1072, 397
             ("puoli tuntia", "halvtime", "diibmobealli", []), ("vartti", "kvarter", "kvárta", []),  # 223, 109
             ("aikaisin", "tidlig", "árrat", []), ("myöhään", "sent", "maŋŋit", []),  # 1334, 384
+            # Käyttäjä 2026-11-30: toissapäivänä ja ylihuomenna (sanakirja: ovddit beaivi Adv = i forgårs, don beaivve Adv = ylihuomenna)
+            ("toissapäivänä", "i forgårs", "ovddit beaivi", []), ("ylihuomenna", "i overmorgen", "don beaivve", []),
             ("kohta, pian", "snart", "fargga", []), ("äsken, vasta", "nettopp", "easkka", [])]  # 2471, 931
     L.append({"id": "aika", "icon": "clock", "title": {"fi": "Vuorokausi", "nb": "Døgnet"},
               "hint": {"fi": "iđit = aamu · iđđes = aamulla · eahket = ilta · eahkes = illalla", "nb": "iđit = morgen · iđđes = om morgenen · eahket = kveld · eahkes = om kvelden"},
@@ -510,7 +512,7 @@ SECTIONS = {
     "vuodenajat": [("Kevät", "Vår", ["giđđadálvi", "giđđa"]), ("Kesä", "Sommer", ["giđđageassi", "geassi"]),
                    ("Syksy", "Høst", ["čakčageassi", "čakča"]), ("Talvi", "Vinter", ["čakčadálvi", "dálvi"])],
     "aika": [("Vuorokauden ajat", "Tider på døgnet", ["iđit", "beaivi", "gaskabeaivi", "maŋŋelgaskabeaivi", "eahket", "idja", "gaskaidja"]),
-             ("Päivät", "Dager", ["odne", "ihttin", "ikte", "dál", "fargga", "easkka"]),
+             ("Päivät", "Dager", ["odne", "ihttin", "ikte", "ovddit beaivi", "don beaivve", "dál", "fargga", "easkka"]),
              ("Aikaisin ja myöhään", "Tidlig og sent", ["árrat", "maŋŋit"]),
              ("Kello ja aika", "Klokke og tid", ["jándor", "vahkku", "diibmu", "diibmobealli", "kvárta", "minuhtta", "sekunda", "galles"])],
     # Lähiperhe pareittain rinnakkain: äiti | isä, sisar | veli, pikkusisko | pikkuveli, tytär | poika, lapsi

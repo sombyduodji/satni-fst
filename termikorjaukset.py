@@ -1,0 +1,87 @@
+"""Vanhentuneet ja loukkaavat termit käännöksissä (termikorjaukset.tsv): Lapp -> Sámi, sing in the Lapp style -> joik.
+Käyttäjätesti 2026-11-30. Ajetaan tuonnin lopussa (import_full_dict.py) ja yksinään olemassa olevaan tietokantaan:
+python3 termikorjaukset.py"""
+import os
+import re
+import sqlite3
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+TSV = os.path.join(SCRIPT_DIR, "termikorjaukset.tsv")
+COLS = {"eng": "eng_translation", "fin": "finnish_translation", "nob": "nob_translation"}
+
+
+def rules():
+    out = []
+    for line in open(TSV, encoding="utf-8"):
+        c = line.rstrip("\n").split("\t")
+        if line.startswith("#") or len(c) != 3:
+            continue
+        out.append((c[0], re.compile(c[1]), c[2]))
+    return out
+
+
+def fix(lang, text, R):
+    if not text:
+        return text
+    for l, rx, rep in R:
+        if l == lang:
+            text = rx.sub(rep, text)
+    return text
+
+
+# Korpusfrekvenssi, joka kuuluu toiselle hakusanalle (käyttäjätesti 2026-11-30: leahkit sai leat-sanan luvun, ja
+# aakkosjärjestys nosti sen ensin: lehket, leamaš, leažžá avasivat leahkit-kortin)
+FREQ_FIX = {("leahkit", "V"): 0}
+
+
+# Väärät eteläsaamen käännökset (käyttäjätesti 2026-11-30: dict-sma-sme yhdisti eri sanaluokan sanan). Vain varmat; sanaluokan
+# ero ei yksin riitä (politihkalaš = politihken, substantiivin genetiivi adjektiivina, on eteläsaamessa oikein).
+SMA_DROP = {("leat", "V"): {"mejtie", "lea"}, ("beroštit", "V"): {"saaht"}, ("vejolaš", "A"): {"gåaradidh", "buektiehtidh"},
+            ("árvu", "N"): {"feejjen"}, ("čuovvovaš", "A"): {"daate"}, ("dihto", "A"): {"såemies"}, ("gosa", "Adv"): {"sæjjan"},
+            ("favorihtta", "N"): {"eeremes"}}
+
+
+def drop_sma(cursor):
+    import re as _re
+    n = 0
+    for (lemma, pos), bad in SMA_DROP.items():
+        for i, v in cursor.execute("SELECT id, sma_translation FROM dictionary WHERE sme_lemma = ? AND pos = ?", (lemma, pos)).fetchall():
+            keep = [x.strip() for x in _re.split(r"[,;]", v or "") if x.strip() and x.strip() not in bad]
+            if ", ".join(keep) != (v or ""):
+                cursor.execute("UPDATE dictionary SET sma_translation = ? WHERE id = ?", (", ".join(keep), i)); n += 1
+            for rid, t in cursor.execute("SELECT rowid, translations FROM meanings WHERE word_id = ? AND lang = 'sma'", (i,)).fetchall():
+                k = [x.strip() for x in _re.split(r"[,;]", t or "") if x.strip() and x.strip() not in bad]
+                if not k:
+                    cursor.execute("DELETE FROM meanings WHERE rowid = ?", (rid,))
+                elif ", ".join(k) != t:
+                    cursor.execute("UPDATE meanings SET translations = ? WHERE rowid = ?", (", ".join(k), rid))
+    print(f"Eteläsaamen väärät parit pois: {n} sanaa")
+
+
+def apply(cursor):
+    drop_sma(cursor)
+    for (lemma, pos), f in FREQ_FIX.items():
+        cursor.execute("UPDATE dictionary SET freq = ? WHERE sme_lemma = ? AND pos = ?", (f, lemma, pos))
+    if not os.path.exists(TSV):
+        return
+    R = rules()
+    n = 0
+    for lang, col in COLS.items():
+        if not any(l == lang for l, _, _ in R):
+            continue
+        for i, v in cursor.execute(f"SELECT id, {col} FROM dictionary WHERE {col} <> ''").fetchall():
+            nv = fix(lang, v, R)
+            if nv != v:
+                cursor.execute(f"UPDATE dictionary SET {col} = ? WHERE id = ?", (nv, i)); n += 1
+        for rid, t, e in cursor.execute("SELECT rowid, translations, explanations FROM meanings WHERE lang = ?", (lang,)).fetchall():
+            nt, ne = fix(lang, t, R), fix(lang, e, R)
+            if (nt, ne) != (t, e):
+                cursor.execute("UPDATE meanings SET translations = ?, explanations = ? WHERE rowid = ?", (nt, ne, rid)); n += 1
+    print(f"Termikorjaukset: {n} riviä")
+
+
+if __name__ == "__main__":
+    conn = sqlite3.connect(os.path.join(SCRIPT_DIR, "satni.db"))
+    apply(conn.cursor())
+    conn.commit()
+    conn.close()

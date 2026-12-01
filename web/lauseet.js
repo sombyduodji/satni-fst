@@ -57,6 +57,7 @@ function renderLauseDir() {
 }
 // Saame -> käyttöliittymän kieli: lausenäkymän osat (sirut, käännös, sanan valikko) lainataan tälle välilehdelle
 function renderLauseSme() {
+  lauseLimitNote();
   const text = $("lause-input").value;
   $("lause-clear").hidden = !text;
   lauseGrow();
@@ -79,7 +80,7 @@ function lauseToDictionary(q) {
   search(q);
   lauseReturnHash = location.hash;
 }
-function lauseRender() { renderLauseDir(); if (lauseDir() === "sme") renderLauseSme(); else renderLause(); }
+function lauseRender() { lauseLimitNote(); renderLauseDir(); if (lauseDir() === "sme") renderLauseSme(); else renderLause(); }
 
 // Välimuisti: lause luetaan uudelleen jokaisen näppäilyn jälkeen, ja haut ovat lähes koko ajan (2026-11-10 profiloitu:
 // 94 % ajasta SQL-kyselyissä). Sama sana haetaan vain kerran; palautetaan kopio, koska tulkintoja järjestetään ja täydennetään.
@@ -466,6 +467,13 @@ function lauseSamiTag(tokens, i) {
   const existential = lauseExistential(tokens, i);
   const prev = tokens.slice(0, i).reverse().find((x) => !x.punct);
   const [num, fcase] = cell.includes("+") ? cell.split("+") : [null, cell];
+  // Adjektiivi substantiivin edellä on saamessa attribuuttimuodossa, joka ei taivu (uusi auto = ođđa biila, uudessa
+  // autossa = ođđa biillas; käyttäjätesti 2026-11-30: ođas biila). Vertailu- ja yliaste ennallaan.
+  if (pos === "A" && !/Comp|Superl/.test(cell)) {
+    const nx = tokens.slice(i + 1).find((x) => !x.punct);
+    // vain kun adjektiivi kongruoi substantiivin kanssa (suomessa sama sija ja luku): ei predikatiivia (olla varovaisia tulen kanssa)
+    if (nx?.pick?.pos === "N" && nx.choice && (nx.pick.cell || "") === cell && loadWord(t.choice.id).paradigm.has("Attr")) return "Attr";
+  }
   if (pos === "V") {
     if (cell === "Prs+ConNeg") return "Ind+Prs+ConNeg";
     // Liikeverbin jälkeen tarkoitus: suomen 3. infinitiivin illatiivi = saamen infinitiivi (lähden juoksemaan = manan viehkat)
@@ -644,8 +652,20 @@ function lauseSentence(tokens) {
     // Pelkkä saamen sidosmuoto (oarje-) ei ole sana: suomen sana hakasulkeisiin kuten tuntematon
     parts.push({ text: s && !/^-|-$/.test(s.form) ? s.form : `[${t.raw}]` });
   });
-  let out = "";
-  for (const p of parts) out += p.punct ? p.punct : (out && !/[\s(]$/.test(out) ? " " : "") + p.text;
+  // Välimerkkien välit (käyttäjätesti 2026-11-30: "Eadni– áhčči", "Mun(eadni)", "\" eadni\""): pilkku, piste ja
+  // loppusulku kiinni edelliseen; alkusulku ja ajatusviiva välilyönnin jälkeen; lainausmerkki kiinni sanaan sen
+  // mukaan, onko se avaava vai sulkeva; muut merkit (emoji) välilyönnein.
+  let out = "", quoteOpen = false;
+  for (const p of parts) {
+    if (!p.punct) { out += (out && !/[\s(\[“«]$/.test(out) && !(quoteOpen && /"$/.test(out)) ? " " : "") + p.text; continue; }
+    const m = p.punct.trim();
+    if (/^["“”«»]$/.test(m)) { out += quoteOpen ? m : (out ? " " : "") + m; quoteOpen = !quoteOpen; continue; }
+    if (/^[(\[]$/.test(m)) { out += (out ? " " : "") + m; continue; }
+    if (/^[–—-]$/.test(m)) { out += (out ? " " : "") + m + " "; continue; }
+    if (/^[.,;:!?)\]…]+$/.test(m)) { out += m; continue; }
+    out += (out ? " " : "") + m + " ";
+  }
+  out = out.replace(/ {2,}/g, " ").replace(/ +([.,;:!?)\]])/g, "$1").trim();
   // Iso alkukirjain myös pisteen, huutomerkin ja kysymysmerkin jälkeen (useampi lause samassa kentässä)
   // (ei järjestysluvun pisteen jälkeen: 79. jagis, mánu 12. beaivi)
   return out.replace(/(^|(?<!\d)[.!?]\s+)(\p{Ll})/gu, (m, a, c) => a + c.toUpperCase());
@@ -708,6 +728,7 @@ function openLause() {
     try { input.value = localStorage.getItem(lauseKey(dir)) || ""; } catch (e) { /* yksityinen tila */ }
   }
   input.dataset.dir = dir;
+  lauseLimitNote();
   $("lause-view").hidden = false;
   overlayOpened();  // verkkoversion Takaisin sulkee lauseen (app.js)
   renderLauseDir();
@@ -799,6 +820,13 @@ function lauseCellLabel(cell) {
   }).join(", ").replace(/^(yks\.|mon\.|ent\.|fl\.), /, "$1 ");
 }
 
+// Pituusraja 300 merkkiä (textarea maxlength; tallennettu tai siirretty teksti katkaistaan samaan)
+const LAUSE_MAX = 300;
+function lauseLimitNote() {
+  const el = $("lause-input");
+  if (el.value.length > LAUSE_MAX) el.value = el.value.slice(0, LAUSE_MAX);
+  if ($("lause-limit")) $("lause-limit").hidden = el.value.length < LAUSE_MAX;
+}
 // Tekstikenttä kasvaa tekstin mukana (pitkä lause ei katkea), enintään 40 % näytön korkeudesta
 function lauseGrow() {
   const el = $("lause-input");
@@ -934,6 +962,7 @@ function bindLause() {
     try { localStorage.setItem(lauseKey(lauseDir()), input.value); localStorage.setItem("satni-lause-dir", b.dataset.dir); } catch (err) { /* yksityinen tila */ }
     lause.dir = b.dataset.dir;
     try { input.value = localStorage.getItem(lauseKey(lause.dir)) || ""; } catch (err) { input.value = ""; }
+    lauseLimitNote();
     input.dataset.dir = lause.dir;
     if (lause.dir === "fi") lause.tokens = lauseParseRestoring(input.value);
     lauseRender();
@@ -1010,7 +1039,7 @@ function bindLause() {
     }, 300);
   };
   // Puhelimen näppäimistö: viimeinen sana voi olla vielä kesken (alleviivattu), joten luetaan myös sanan valmistuttua
-  $("lause-input").oninput = () => { $("lause-clear").hidden = !$("lause-input").value; lauseGrow(); reparse(); };
+  $("lause-input").oninput = () => { $("lause-clear").hidden = !$("lause-input").value; lauseLimitNote(); lauseGrow(); reparse(); };
   // × tyhjentää lauseen, sanojen valinnat ja tallennetun lauseen; kenttä saa kohdistuksen (näppäimistö auki)
   $("lause-clear").onclick = () => {
     clearTimeout(timer);

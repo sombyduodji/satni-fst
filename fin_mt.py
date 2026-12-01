@@ -156,6 +156,9 @@ def main():
         level = min(top, 3)
         stats[level] += 1
         rows.append((w["lemma"], w["pos"], ", ".join(best), level, "+".join(sorted(good[best[0]]))))
+    # Käsin korjatut (käyttäjätesti 2026-11-30: liisen = leasing, reitit olivat samaa mieltä väärästä "leikkaus")
+    FIN_FIX = {("liisen", "N"): "leasing"}
+    rows = [(l, p, FIN_FIX.get((l, p), f), lev, (src + "+käsin") if (l, p) in FIN_FIX else src) for l, p, f, lev, src in rows]
     rows.sort()
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("# Konekäännetyt suomennosehdotukset (kokeellinen), tehty fin_mt.py:llä. Sarakkeet: saame, sanaluokka, "

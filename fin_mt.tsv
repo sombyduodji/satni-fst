@@ -4,9 +4,7 @@ aboriginála	N	aboriginaali	3	eng+nob+sme
 addit ándagassii	V	antaa anteeksi	2	nob+sme
 adveantakaleanddar	N	adventtikalenteri	2	nob+sme
 advokáhtafitnodat	N	asianajotoimisto	2	nob+sme
-advokáhttafitnodat	N	asianajotoimisto	2	nob+sme
 afghánalaš	A	afganistanilainen	2	nob+sme
-aggregáhta	N	aggregaatti	2	nob+sme
 agivuloš	A	alaikäinen	2	nob+sme
 ahkerádjá	N	ikäraja	2	nob+sme
 ahkestruktuvra	N	ikärakenne	2	nob+sme
@@ -31,6 +29,7 @@ amerihká	A	amerikkalainen	2	nob+sme
 aminosuvri	N	aminohappo	2	nob+sme
 analfabetisma	N	lukutaidottomuus	2	nob+sme
 analiisa	N	analyysi	2	nob+sme
+analysajoavku	N	analyysiryhmä	2	nob+sme
 annonsa	N	ilmoitus	2	nob+sme
 antisemittisma	N	antisemitismi	2	nob+sme
 antiávnnas	N	vasta-aine	2	nob+sme
@@ -53,7 +52,6 @@ astronomalaš	A	astronominen	2	nob+sme
 asttuáigi	N	vapaa-aika	2	nob+sme
 atlas	N	atlas	2	nob+sme
 atnudávvir	N	käyttöesine	2	nob+sme
-australialaš	A	australialainen	2	nob+sme
 austrálalaš	A	australialainen	2	nob+sme
 austrálialaš	A	australialainen	2	nob+sme
 autisma	N	autismi	2	nob+sme
@@ -109,21 +107,12 @@ bearašmiellahttu	N	perheenjäsen	2	nob+sme
 bearašstruktuvra	N	perheen rakenne	2	nob+sme
 bearjadatidja	N	perjantai	2	nob+sme
 bearráigeahččaneiseváldi	N	valvontaviranomainen	2	nob+sme
-bearráigeahččaneisseváldi	N	valvontaviranomainen	2	nob+sme
 bearráigeahččanváldi	N	valvontaviranomainen	2	nob+sme
 bearráigeahččobargu	N	valvontatehtävä	2	nob+sme
 bearráigeahččoeiseváldi	N	valvontaviranomainen	2	nob+sme
-bearráigeahččoeisseváldi	N	valvontaviranomainen	2	nob+sme
 bearráigeahččoorgána	N	valvontaelin	2	nob+sme
 beasatlašvuohta	N	saatavuus	2	nob+sme
 bellodatjođiheaddji	N	puoluejohtaja	2	nob+sme
-berosmeahttun	A	välinpitämätön	2	nob+sme
-berosmeahttunvuohta	N	välinpitämättömyys	2	nob+sme
-berostahtti	A	mielenkiintoinen	2	nob+sme
-berostit	V	piitata, välittää	2	nob+smn
-berostupmi	N	kiinnostus	2	nob+sme
-berostus	N	kiinnostus	2	nob+sme
-berostusriidu	N	eturistiriita	2	nob+sme
 bevttolašvuohta	N	tehokkuus	2	nob+sme
 bibliotehkabálvalus	N	kirjastopalvelu	2	nob+sme
 bibliotehkavuogádat	N	kirjastojärjestelmä	2	nob+sme
@@ -139,12 +128,10 @@ biikasráŋga	N	piikkilanka	2	nob+sme
 biilabisánansadji	N	pysäköintipaikka	2	nob+sme
 biiladáhkádus	N	autovakuutus	2	nob+sme
 biilavuodjenkoarta	N	ajokortti	2	nob+sme
-bileahttaautomáhta	N	lippuautomaatti	2	nob+sme
 bileahttavuovdin	N	lipunmyynti	2	nob+sme
 biljárda	N	biljardi	2	nob+sme
 bioenergiija	N	bioenergia	2	nob+sme
 biraseiseváldi	N	ympäristöviranomainen	2	nob+sme
-biraseisseváldi	N	ympäristöviranomainen	2	nob+sme
 birasgažaldat	N	ympäristökysymys	2	nob+sme
 birasguovddáš	N	ympäristökeskus	2	nob+sme
 birashálddahus	N	ympäristöhallinto	2	nob+sme
@@ -214,18 +201,15 @@ buohccesihkarvuohta	N	potilasturvallisuus	2	nob+sme
 buohtalas	A	rinnakkainen	2	nob+sme
 buohtalasluohkká	N	rinnakkaisluokka	2	nob+sme
 buohtastahttin	N	vertailu	2	nob+sme
-buolašgráda	N	pakkasaste	2	nob+smn
 buolašit	V	polttaa	2	nob+sme
 buollinalárbma	N	palohälytys	2	nob+sme
 buorredilálašvuohta	N	hyvinvointi	2	nob+sme
 buorredáhttu	N	hyvä tahto	2	nob+sme
 buorreváimmot	A	hyväsydäminen	2	nob+sme
 buorádahttit	V	parantaa	2	nob+sme
-buotlágán	A	kaikenlainen	2	nob+sme
 buozalmasvuođadikšu	N	sairaanhoito	2	nob+sme
 buresbirgenortnet	N	hyvinvointijärjestely	2	nob+sme
 bussebissánanbáiki	N	bussipysäkki	2	nob+sme
-bussebisánanbáiki	N	bussipysäkki	2	nob+sme
 buvttadankapasiteahtta	N	tuotantokapasiteetti	2	nob+sme
 buvttadannákca	N	tuotantokapasiteetti	2	nob+sme
 buvttadansystema	N	tuotantojärjestelmä	2	nob+sme
@@ -238,7 +222,6 @@ buvttagárgideapmi	N	tuotekehitys	2	nob+sme
 buvttanamma	N	tuotteen nimi	2	nob+sme
 buvttaovdánahttin	N	tuotekehitys	2	nob+sme
 byråkráhta	N	byrokraatti	2	nob+sme
-byråkráhtta	N	byrokraatti	2	nob+sme
 báberarkiiva	N	paperiarkisto	2	nob+sme
 báberhivvodat	N	paperin määrä	2	nob+sme
 báborarkiiva	N	paperiarkisto	2	nob+sme
@@ -248,6 +231,7 @@ bábur	N	paperi	2	nob+sme
 báddeviidodat	N	kaistanleveys	2	nob+sme
 báhčinfealta	N	ampuma-alue	2	nob+sme
 báikkálašsearvi	N	paikallisyhdistys	2	nob+sme
+báikkálašservodat	N	paikallisyhteisö	2	nob+sme
 bájuheapmi	N	lainaus	2	nob+sme
 bálkádit	V	palkata	2	nob+sme
 bálkáerohus	N	palkkaero	2	nob+sme
@@ -266,7 +250,6 @@ campingsadji	N	leirintäalue	2	nob+sme
 cealkinfriddjavuohta	N	sananvapaus	2	nob+sme
 ceavzilisvuohta	N	kestävyys	2	nob+sme
 corona	N	korona	2	nob+sme
-cumma	N	suudelma	2	nob+sme
 cummistit	V	suudella	3	eng+nob+sme
 cuvccas	N	satu, juttu	2	nob+smn
 d-vitamiidna	N	d-vitamiini	2	nob+sme
@@ -276,15 +259,11 @@ davvisápmelaš	N	pohjoissaame, pohjoissaamelainen	2	nob+sme
 deaddobáiki	N	painopiste	2	nob+sme
 deaksta	N	teksti	2	sme+smn
 dearbma	N	termi	2	nob+sme
-dearvvasnuvvat	V	tervehtiä	2	nob+sme
-dearvvasvuođabálvalus	N	terveyspalvelu	2	nob+sme
 dearvvasvuođadepartemeanta	N	terveysministeriö	2	nob+sme
 dearvvasvuođadilálašvuohta	N	terveydentila	2	nob+sme
-dearvvasvuođaeiseváldi	N	terveysviranomainen	2	nob+sme
-dearvvasvuođaguovddáš	N	terveyskeskus	2	nob+sme
 dearvvasvuođaiskkadeapmi	N	terveystarkastus	2	nob+sme
 dearvvasvuođaorganisašuvdna	N	terveysjärjestö	2	nob+sme
-dearvvašvuođadepartemeanta	N	terveysministeriö	2	nob+sme
+dearvvašvuođadutkan	N	terveystutkimus	2	nob+sme
 dearvvašvuođaeiseváldi	N	terveysviranomainen	2	nob+sme
 dearvvašvuođaerohus	N	terveysero	2	nob+sme
 dearvvašvuođaváikkuhus	N	terveysvaikutus	2	nob+sme
@@ -293,7 +272,6 @@ deavdinpeanna	N	täytekynä	2	nob+sme
 deduktiiva	A	deduktiivinen	2	nob+sme
 deklarašuvdna	N	ilmoitus	2	nob+sme
 dementiija	N	dementia	2	nob+sme
-demokráhta	N	demokratia	2	nob+sme
 demonstreret	V	demonstroida	3	eng+nob+sme
 desinfekšuvdna	N	desinfiointi	2	nob+sme
 diagnostalaš	A	diagnostinen	2	nob+sme
@@ -310,7 +288,6 @@ dieđihanvuogádat	N	ilmoitusjärjestelmä	2	nob+sme
 differánsa	N	ero	2	nob+sme
 digaštallanprográmma	N	keskusteluohjelma	2	nob+sme
 diggeriekti	N	käräjäoikeus	2	nob+sme
-dihtolágán	A	tietynlainen	2	nob+sme
 dihtomiella	N	tietoisuus	2	nob+sme
 dihtorlingvistihkka	N	tietokonelingvistiikka	2	nob+sme
 dihtorteknologiija	N	tietotekniikka	2	nob+sme
@@ -319,16 +296,13 @@ dikšohápmi	N	hoitomuoto	2	nob+sme
 dikšundássi	N	hoitotaso	2	nob+sme
 dilemma	N	dilemma	2	nob+sme
 dinosaurus	N	dinosaurus	2	nob+sme
-diplomáhta	N	diplomaatti	2	nob+sme
 distribušuvdna	N	jakelu	2	nob+sme
 divššohassihkarvuohta	N	potilasturvallisuus	2	nob+sme
-divššohassihkkarvuohta	N	potilasturvallisuus	2	nob+sme
 doabavuogádat	N	käsitejärjestelmä	2	nob+sme
 doaibmabidjoplána	N	toimintasuunnitelma	2	nob+sme
 doaibmafriddjavuohta	N	toimintavapaus	2	nob+sme
 doaibmaguovddáš	N	toimintakeskus	2	nob+sme
 doaibmanfriddjavuohta	N	toimintavapaus	2	nob+sme
-doaibmanákca	N	toimintakyky	2	nob+sme
 doaibmaoasálaš	N	yhteistyökumppani	2	nob+sme
 doaibmaovttadat	N	toimintayksikkö	2	nob+sme
 doaibmaraporta	N	toimintaraportti	2	nob+sme
@@ -372,13 +346,11 @@ dutkanstašuvdna	N	tutkimusasema	2	nob+sme
 dutkanvuogádat	N	tutkimusjärjestelmä	2	nob+sme
 dutkanásahus	N	tutkimuslaitos	2	nob+sme
 dušše beare	Adv	vain	2	sme+smn
-dušše fal	Adv	vain	2	nob+sme
 dábuhit	V	hankkia	2	nob+sme
 dádjadit	V	löytää	2	sma+smn
 dáhkádusfitnodat	N	vakuutusyhtiö	2	nob+sme
 dáhton	N	päivämäärä	2	nob+sme
 dáiddahistorjá	N	taidehistoria	2	nob+sme
-dáidár	N	taiteilija	2	nob+sme
 dálkkasčujuhus	N	lääkemääräys	2	nob+sme
 dálkkodanbáiki	N	hoitopaikka	2	nob+sme
 dálkkádatkonvenšuvdna	N	ilmastosopimus	2	nob+sme
@@ -419,7 +391,6 @@ eahpedásseárvosaš	A	epätasa-arvoinen	2	sme+smn
 eahpedássádat	N	epätasapaino	2	nob+sme
 eahpeheivvolaš	A	sopimaton	2	nob+sme
 eahpeorgánalaš	A	epäorgaaninen	2	nob+sme
-eahperievttalaš	A	epäoikeudenmukainen	2	nob+sme
 eaiggádanriekti	N	omistusoikeus	2	nob+sme
 eaiggáduššanriekti	N	omistusoikeus	2	nob+sme
 eaiggátriekti	N	omistusoikeus	2	nob+sme
@@ -473,9 +444,6 @@ earenoamášoahpahus	N	erityisopetus	2	nob+sme
 earenoamášvuohta	N	erikoisuus	2	nob+sme
 earenomášoahpahus	N	erityisopetus	2	nob+sme
 earenomášvuohta	N	erikoisuus	2	nob+sme
-earet eará	Adv	muun muassa	2	nob+sme
-earkebismá	N	arkkipiispa	2	nob+sme
-earálágán	A	erilainen	2	nob+sme
 easka	Adv	vasta, äskettäin	3	eng+nob+smn
 eatnan	N	maa	2	nob+sme
 eatnanbihttá	N	tontti	2	nob+sme
@@ -519,7 +487,6 @@ ekspeartaorgána	N	asiantuntijaelin	2	nob+sme
 eksportadoarjja	N	vientituki	2	nob+sme
 eksportaárvu	N	vientiarvo	2	nob+sme
 elefántabátni	N	norsunluu	2	nob+sme
-elektrihkar	N	sähköasentaja	2	nob+sme
 elfápmojođas	N	virtajohto	2	nob+sme
 elliidsuodjalus	N	eläinsuojelu	2	nob+sme
 energiijabuvttadeapmi	N	energiantuotanto	2	nob+sme
@@ -539,7 +506,6 @@ etymologa	N	etymologi	2	nob+sme
 euroavádat	N	euroalue	2	nob+sme
 euroguovlu	N	euroalue	2	nob+sme
 falástallandáhpáhus	N	urheilutapahtuma	2	nob+sme
-falástallanlihttu	N	urheiluliitto	2	nob+sme
 faláštallanhálla	N	urheiluhalli	2	nob+sme
 faláštallanlihttu	N	urheiluliitto	2	nob+sme
 fanastrafihkka	N	laivaliikenne	2	nob+sme
@@ -563,7 +529,6 @@ fievrrádus	N	kuljetus	2	nob+sme
 fievrrádusinfrastruktuvra	N	liikenneinfrastruktuuri	2	nob+sme
 fiilalista	N	tiedostoluettelo	2	nob+sme
 fiilalistu	N	tiedostoluettelo	2	nob+sme
-fiilalistá	N	tiedostoluettelo	2	nob+sme
 fiilanamma	N	tiedostonimi	2	nob+sme
 filbmabuvttadeapmi	N	elokuvatuotanto	2	nob+sme
 filbmarešissevra	N	elokuvaohjaaja	2	nob+sme
@@ -573,7 +538,6 @@ finánsabahkadas	N	rahoituskriisi	2	nob+sme
 finánsaheahtedilli	N	rahoituskriisi	2	nob+sme
 finánsaroassu	N	rahoituskriisi	2	nob+sme
 fioliidna	N	viulu	2	nob+sme
-fiskeslágán	A	keltainen	2	nob+sme
 fitnanadreassa	N	käyntiosoite	2	nob+sme
 fitnodatbiras	N	yritysympäristö	2	nob+sme
 fitnodatdoarjja	N	yritystuki	2	nob+sme
@@ -583,7 +547,6 @@ fleksibilitehta	N	joustavuus	2	nob+sme
 flávda	N	lippu	2	nob+smn
 folklore	N	kansanperinne	2	nob+smn
 formáhta	N	formaatti	2	nob+sme
-formáhtta	N	formaatti	2	nob+sme
 frankriikalaš	A	ranskalainen	2	nob+sme
 fregáhtta	N	fregatti	2	nob+sme
 friijavuohta	N	vapaus	2	nob+sme
@@ -593,7 +556,6 @@ fáddásuorgi	N	aihealue	2	nob+sme
 fágačeahppi	N	asiantuntija	2	nob+sme
 fáksanummar	N	faksinumero	2	nob+sme
 fáksanummir	N	faksinumero	2	nob+sme
-fáksanummár	N	faksinumero	2	nob+sme
 fálaldatgilvu	N	tarjouskilpailu	2	nob+sme
 fámohuhttit	V	kumota	2	nob+sme
 fámuhuhttit	V	kumota	2	nob+sme
@@ -606,7 +568,6 @@ galledančujuhus	N	käyntiosoite	2	nob+sme
 garantiija	N	takuu	2	nob+sme
 garraskierru	N	kiintolevy	2	nob+sme
 gask'oapmi	N	välikappale	2	nob+sme
-gaskariikkalas	A	kansainvälinen	2	nob+sme
 gaskoapmi	N	välikappale	2	nob+sme
 gažaldatskovvi	N	kyselylomake	2	nob+sme
 geahppametálla	N	kevytmetalli	2	nob+sme
@@ -688,19 +649,13 @@ gitarista	N	kitaristi	2	nob+sme
 giđasdálvi	N	kevättalvi	2	nob+sme
 glukosa	N	glukoosi	2	nob+sme
 goabbatlágan	A	erilainen	2	nob+sme
-goabbatlágán	A	erilainen	2	nob+sme
 goaivunmašiidna	N	kaivinkone	3	nob+sma+sme
-goalmmadas	N	kolmannes	2	nob+sme
 golahanservodat	N	kulutusyhteiskunta	2	nob+sme
 golmmačiegat	N	kolmio	3	eng+nob+sme
 govvafiila	N	kuvatiedosto	2	nob+sme
 govvaávnnas	N	kuvamateriaali	2	nob+sme
-govvenapparáhta	N	kamera	2	nob+sme
 govvideaddji	N	valokuvaaja	2	nob+sme
 gozihaneiseváldi	N	valvontaviranomainen	2	nob+sme
-gozihaneisseváldi	N	valvontaviranomainen	2	nob+sme
-grafihkar	N	graafikko	2	nob+sme
-granáhta	N	kranaatti	2	nob+sme
 greipa	N	greippi	2	nob+sme
 gráfa	N	kaavio	2	nob+sme
 gudnebáiki	N	kunniapaikka	2	nob+sme
@@ -759,7 +714,6 @@ hamburger	N	hampurilainen	2	nob+sme
 heahpatvuohta	N	häpeä	3	eng+nob+sme+smn
 heahtenummar	N	hätänumero	2	nob+sme
 heahtenummir	N	hätänumero	2	nob+sme
-heahtenummár	N	hätänumero	2	nob+sme
 heastavuoddji	N	kuski	2	nob+sme
 hebrealaš	N	heprealainen	2	nob+sme
 hebréagiella	N	heprealainen	2	nob+sme
@@ -768,7 +722,6 @@ hedjonahttit	V	heikentää	2	nob+sme
 hierarkiija	N	hierarkia	3	nob+sme+smn
 hiljet	Adv	hiljaa	2	nob+sme
 hirpmáhuhttit	V	hämmästyttää	2	nob+sme
-historihkar	N	historioitsija	2	nob+sme
 historihkka	N	historia	2	nob+sme
 historjádutki	N	historioitsija	2	nob+sme
 hoavdavirgi	N	johtaja	2	nob+sme
@@ -803,20 +756,16 @@ hávdesadji	N	hautausmaa	2	nob+sme
 idjadansadji	N	yöpymispaikka	2	nob+sme
 idéa	N	idea	2	nob+sme
 iešguđegelágan	A	erilainen	2	nob+sme
-iešguđegelágán	A	erilainen	2	nob+sme
 iešguđet láhkai	Adv	eri tavoin	2	sme+smn
-iešguđetlágán	A	erilainen	2	nob+sme
 iešheanalašvuohta	N	itsenäisyys	2	nob+sme
 ieškapitála	N	omapääoma	2	nob+sme
 iešmearridanriekti	N	itsemääräämisoikeus	2	nob+sme
 iešráđđejupmi	N	itsehallinto	2	nob+sme
 iešráđđen	N	itsehallinto	3	nob+sme+smn
 iešsuodjalus	N	itsepuolustus	2	nob+sme
-iežálágán	A	erilainen	2	nob+sme
 ii goassege	Adv	ei koskaan	2	nob+sme
 ii-vealaheapmi	N	syrjimättömyys	2	nob+sme
 iiralaš	A	irlantilainen	2	nob+sme
-ila	Adv	liian	2	nob+smn
 ilbmadanvuohki	N	ilmaisutapa	2	nob+sme
 ilmmuhit	V	ilmoittaa	2	sme+smn
 ilosmahttit	V	ilahduttaa	2	nob+sme
@@ -829,7 +778,6 @@ inspektevra	N	tarkastaja	2	nob+sme
 integrašuvdna	N	integraatio	2	nob+sme
 integritehta	N	eheys	2	nob+sme
 interfereansa	N	interferenssi	2	nob+sme
-internaššuvnnalaš	A	kansainvälinen	2	nob+sme
 interneahttaprošeakta	N	internet-projekti	2	nob+sme
 interneahttasadji	N	internet-sivusto	2	nob+sme
 investerenstrategiija	N	sijoitusstrategia	2	nob+sme
@@ -845,9 +793,7 @@ ivdneávnnas	N	väriaine	2	nob+sme
 iđedaččat	N	aamiainen	2	nob+sme
 iđitborramat	N	aamiainen	2	nob+sme
 iđđesbeaivi	N	aamupäivä	2	nob+sme
-iđđesbeaivvi	N	aamupäivä	2	nob+sme
 iđđesbiebmu	N	aamiainen	2	nob+sme
-iđđesgáffe	N	aamukahvi	2	nob+sme
 jaguára	N	jaguaari	2	nob+sme
 jahkebálká	N	vuosipalkka	2	nob+sme
 jahkedivat	N	vuosimaksu	2	nob+sme
@@ -890,7 +836,6 @@ johtolatplánen	N	liikennesuunnittelu	2	nob+sme
 johtolatpolitihkka	N	liikennepolitiikka	2	nob+sme
 johtolatrávdnji	N	liikennevirta	2	nob+sme
 johtolatsihkarvuohta	N	liikenneturvallisuus	2	nob+sme
-johtolatsihkkarvuohta	N	liikenneturvallisuus	2	nob+sme
 jođánisboallu	N	pikanäppäin	2	nob+sme
 judo	N	judo	2	nob+sme
 juice	N	mehu	2	nob+sme
@@ -898,7 +843,6 @@ juoga ládjii	Adv	jotenkin	2	nob+sme
 juogadanfierpmádat	N	jakeluverkko	2	nob+sme
 juogadančoavddus	N	jakoavain	2	nob+sme
 juohke sajis	Adv	kaikkialla	2	nob+sme
-juohkelágán	A	kaikenlainen	2	nob+sme
 juohkingeavahus	N	jakokäytäntö	2	nob+sme
 juohkinprofiila	N	jakoprofiili	2	nob+sme
 juolgespábba	N	jalkapallo	2	nob+sme
@@ -912,8 +856,6 @@ jávohisvuođabággu	N	vaitiolovelvollisuus	2	nob+sme
 jávohisvuođageasku	N	vaitiolovelvollisuus	2	nob+sme
 kabarea	N	kabaree	2	nob+sme
 kabaréa	N	kabaree	2	nob+sme
-kaleandarjahki	N	kalenterivuosi	2	nob+sme
-kampánnja	N	kampanja	2	nob+sme
 kantiina	N	kanttiini	2	nob+sme
 karbonadioksiida	N	hiilidioksidi	2	nob+sme
 karismáhtalaš	A	karismaattinen	2	nob+sme
@@ -927,14 +869,12 @@ kloster	N	luostari	2	nob+sme
 klássajuogadeapmi	N	luokkajako	2	nob+sme
 klássalista	N	luokkaluettelo	2	nob+sme
 klássalistu	N	luokkaluettelo	2	nob+sme
-klássalistá	N	luokkaluettelo	2	nob+sme
 koffeiidna	N	kofeiini	2	nob+sme
 kokaiidna	N	kokaiini	2	sme+smn
 kollektiivajohtolat	N	joukkoliikenne	2	nob+sme
 kombineret	V	yhdistää	2	nob+sme
 komigiella	N	komi	2	nob+sme
 komihkar	N	koomikko	2	nob+sme
-komihkkár	N	koomikko	2	nob+sme
 komitéa	N	komitea	2	nob+sme
 kommentáhtor	N	kommentoija	2	nob+sme
 kommándo	N	komento	3	eng+nob+sme
@@ -947,10 +887,8 @@ konsuleantafitnodat	N	konsulttiyritys	2	nob+sme
 konsumhaddeindeaksa	N	kuluttajahintaindeksi	2	nob+sme
 kontinuitehta	N	jatkuvuus	2	nob+sme
 kontonummar	N	tilinumero	2	nob+sme
-kontonummár	N	tilinumero	2	nob+sme
 kontor	N	toimisto	2	nob+sme
 kontrabássa	N	kontrabasso	2	nob+sme
-konttor	N	toimisto	2	nob+sme
 kontugirji	N	tilikirja	2	nob+sme
 kontuvra	N	toimisto	2	nob+sme
 konvoluhtta	N	kirjekuori	3	nob+sme+smn
@@ -1022,7 +960,6 @@ kulturvierru	N	kulttuuriperinne	2	nob+sme
 kulturárvu	N	kulttuuriarvo	2	nob+sme
 kuráhtor	N	kuraattori	2	nob+sme
 kvadráhta	N	neliö	2	nob+sme
-kvadráhtta	N	neliö	2	nob+sme
 kvaliteahttaindikáhtor	N	laatuindikaattori	2	nob+sme
 kvalitehtaindikáhtor	N	laatuindikaattori	2	nob+sme
 kvartsihtta	N	kvartsiitti	2	nob+sme
@@ -1033,11 +970,9 @@ kárri	N	karri	2	nob+sme
 kártaprográmma	N	karttaohjelma	2	nob+sme
 kártavuogádat	N	karttajärjestelmä	2	nob+sme
 kássaapparáhta	N	kassakone	2	nob+sme
-kássaapparáhtta	N	kassakone	2	nob+sme
 lagasgovva	N	lähikuva	2	nob+sme
 lagasguovlu	N	lähialue	2	nob+sme
 lagasjohtolat	N	lähiliikenne	2	nob+sme
-lagašbiras	N	lähiympäristö	2	nob+sme
 lagašvuođaprinsihppa	N	läheisyysperiaate	2	nob+sme
 lahkananvuohki	N	lähestymistapa	2	nob+sme
 lahkavuohta	N	läheisyys	2	nob+sme
@@ -1062,14 +997,10 @@ lietuvalaš	A	liettualainen	2	nob+sme
 liggenpumpa	N	lämpöpumppu	2	nob+sme
 liigedieđáhus	N	lisäviesti	2	nob+sme
 liigeoahppu	N	jatkokoulutus	2	nob+sme
-liisen	N	leikkaus	2	nob+sme
+liisen	N	leasing	2	nob+sme+käsin
 lineára	A	lineaarinen	2	nob+sme
 linjabiila	N	linja-auto	2	nob+sme
 linjaduopmár	N	linjatuomari	2	nob+sme
-linjábiila	N	linja-auto	2	nob+sme
-linjáduopmár	N	linjatuomari	2	nob+sme
-linnjabiila	N	linja-auto	3	nob+sme+smn
-linnjáduopmár	N	linjatuomari	2	nob+sme
 litografiija	N	litografia	2	nob+sme
 liŋkačoakkáldat	N	linkkikokoelma	2	nob+sme
 loahpahanmuddu	N	loppuvaihe	2	nob+sme
@@ -1083,7 +1014,6 @@ logga	N	loki	2	nob+sme
 logistihkka	N	logistiikka	2	nob+sme
 lohkanlista	N	lukulista	2	nob+sme
 lohkanlistu	N	lukulista	2	nob+sme
-lohkanlistá	N	lukulista	2	nob+sme
 lokaliteahtta	N	sijainti	2	nob+sme
 lokalitehta	N	sijainti	2	nob+sme
 lonuhangávpi	N	vaihtokauppa	2	nob+sme
@@ -1105,10 +1035,10 @@ luondduguovlu	N	luonnonalue	2	nob+sme
 luondduhistorjá	N	luonnonhistoria	2	nob+sme
 luonddumeahcceguovlu	N	luonnonsuojelualue	2	nob+sme
 luonddureserváhta	N	luonnonsuojelualue	2	nob+sme
-luonddureserváhtta	N	luonnonsuojelualue	2	nob+sme
 luondduárvu	N	luonnonarvo	2	nob+sme
 lágidanbáiki	N	tapahtumapaikka	2	nob+sme
 láhkaaddi	N	lainsäätäjä	2	nob+sme
+láhkarievdadeapmi	N	lakimuutos	2	nob+sme
 láigodilálašvuohta	N	vuokrasuhde	2	nob+sme
 láigohaddi	N	vuokra	2	nob+sme
 láigošiehtadus	N	vuokrasopimus	2	nob+sme
@@ -1123,7 +1053,6 @@ lášmmohallansálla	N	liikuntasali	2	nob+sme
 makrealla	N	makrilli	2	nob+sme
 maltalaš	A	maltalainen	2	nob+sme
 mandáhtaguovlu	N	mandaattialue	2	nob+sme
-mandáhttaguovlu	N	mandaattialue	2	nob+sme
 manifestašuvdna	N	ilmentymä	2	nob+sme
 manuálalaš	A	manuaalinen	2	nob+sme
 massakreren	N	verilöyly	2	nob+sme
@@ -1147,11 +1076,9 @@ mearragáttelinnjá	N	rantaviiva	2	nob+sme
 mearraolmmoš	N	merimies	2	nob+sme
 mearraskuvla	N	merikoulu	2	nob+sme
 mearrádusproseassa	N	päätöksentekoprosessi	2	nob+sme
-measttirgilvu	N	mestaruuskilpailu	2	nob+sme
 meađđen	N	mäti	2	nob+smn
 meašttirgilvu	N	mestaruuskilpailu	2	nob+sme
 mediána	N	mediaani	2	nob+sme
-mekanihkar	N	mekaanikko	2	nob+sme
 meroštallanmodealla	N	laskentamalli	2	nob+sme
 meroštus	N	määritelmä	2	nob+sme
 metodaovddideapmi	N	menetelmäkehitys	2	nob+sme
@@ -1170,7 +1097,6 @@ ministtarčoahkkin	N	ministerikokous	2	nob+sme
 minoriteahtavuoigatvuohta	N	vähemmistöoikeus	2	nob+sme
 minoriteahttajoavku	N	vähemmistöryhmä	2	nob+sme
 minoriteahttapolitihkka	N	vähemmistöpolitiikka	2	nob+sme
-minoriteahttavuoigatvuohta	N	vähemmistöoikeus	2	nob+sme
 minoritehtajoavku	N	vähemmistöryhmä	2	nob+sme
 minoritehtapolitihkka	N	vähemmistöpolitiikka	2	nob+sme
 minoritehtavuoigatvuohta	N	vähemmistöoikeus	2	nob+sme
@@ -1178,7 +1104,6 @@ minukta	N	minuutti	2	nob+sme
 moallavákta	N	maalivahti	2	nob+sme
 mobiilatelefonnummar	N	matkapuhelinnumero	2	nob+sme
 mobiilatelefonnummir	N	matkapuhelinnumero	2	nob+sme
-mobiilatelefonnummár	N	matkapuhelinnumero	2	nob+sme
 moderáhtor	N	moderaattori	2	nob+sme
 mohtorolju	N	moottoriöljy	2	nob+sme
 mohtorsyhkkel	N	moottoripyörä	2	nob+sme
@@ -1209,12 +1134,9 @@ máhttojuohkin	N	tiedon jakaminen	2	nob+sme
 máhttoulbmil	N	osaamistavoite	2	nob+sme
 máilmmibáŋku	N	maailmanpankki	2	nob+sme
 máilmmikonfereansa	N	maailmankonferenssi	2	nob+sme
-máilmmimeasttir	N	maailmanmestari	2	nob+sme
 máilmmimeasttirgilvu	N	maailmanmestaruuskilpailu	2	nob+sme
 máilmmimeašttir	N	maailmanmestari	2	nob+sme
-máilmmimeašttirgilvu	N	maailmanmestaruuskilpailu	2	nob+sme
 máilmmimeašttirvuođagilvu	N	maailmanmestaruuskilpailu	2	nob+sme
-máilmmiservvodat	N	maailmanyhteisö	2	nob+sme
 máilmmiárbebáiki	N	maailmanperintökohde	2	nob+sme
 máksinmearri	N	maksumäärä	2	nob+sme
 málesbeavdi	N	ruokapöytä	2	nob+sme
@@ -1245,7 +1167,6 @@ mátkelihppu	N	matkalippu	2	nob+sme
 mátketelefovdna	N	matkapuhelin	3	eng+nob+sme
 mátketelefovdnanummar	N	matkapuhelinnumero	2	nob+sme
 mátketelefovdnanummir	N	matkapuhelinnumero	2	nob+sme
-mátketelefovdnanummár	N	matkapuhelinnumero	2	nob+sme
 mátkkoštandoaibma	N	matkailutoiminta	2	nob+sme
 mátkkoštanealáhusdoaibma	N	matkailutoiminta	2	nob+sme
 mátkkoštanáigi	N	matka-aika	2	nob+sme
@@ -1259,7 +1180,6 @@ máŋggadáfotvuohta	N	monimuotoisuus	2	nob+sme
 máŋggagielalašvuohta	N	monikielisyys	3	nob+sme+smn
 máŋggagielatvuohta	N	monikielisyys	2	nob+sme
 máŋggaláganvuohta	N	monimuotoisuus	2	nob+sme
-máŋggalágán	A	monenlainen	2	nob+sme
 mášen	N	kone	3	eng+nob+sme
 mášenlatnja	N	konehuone	2	nob+sme
 mášinlatnja	N	konehuone	2	nob+sme
@@ -1267,7 +1187,6 @@ máŧasdoallan	N	ylläpito	2	nob+sme
 nammabálvalus	N	nimipalvelu	2	nob+sme
 nammalista	N	nimilista	2	nob+sme
 nammalistu	N	nimilista	2	nob+sme
-nammalistá	N	nimilista	2	nob+sme
 nanaguoddevašvuohta	N	kestävyys	2	nob+sme
 nannensuorgi	N	painopistealue	2	nob+sme
 nanusmuvvat	V	vahvistua	2	nob+sme
@@ -1283,8 +1202,6 @@ našuvnnalašbeaivi	N	kansallispäivä	2	nob+sme
 našuvnnalašstáda	N	kansallisvaltio	2	nob+sme
 našuvnnalašstáhta	N	kansallisvaltio	2	nob+sme
 našuvnnalašteáhter	N	kansallisteatteri	2	nob+sme
-naššuvnnalašstáda	N	kansallisvaltio	2	nob+sme
-naššuvnnalašstáhta	N	kansallisvaltio	2	nob+sme
 neahttafierpmádat	N	verkko	2	nob+sme
 neahttagávppašeapmi	N	verkkokauppa	2	nob+sme
 neahttasadji	N	verkkosivusto	2	nob+sme
@@ -1309,8 +1226,6 @@ nominealla	A	nimellinen	2	nob+sme
 norgga	A	norja	2	nob+sme
 nubbegiella	N	toinen kieli	2	nob+sme
 nullačuokkis	N	nollapiste	2	nob+sme
-nummár	N	numero	2	nob+sme
-nummárastit	V	numeroida	2	nob+sme
 nuoraidbargu	N	nuorisotyö	2	nob+sme
 nuoraidbiras	N	nuorisoympäristö	2	nob+sme
 nuoraidguorahallan	N	nuorisotutkimus	2	nob+sme
@@ -1335,7 +1250,6 @@ oahpahansuorgi	N	opetusala	2	nob+sme
 oahpaheaddjevátni	N	opettajapula	2	nob+sme
 oahpahusdepartemeanta	N	opetusministeriö	2	nob+sme
 oahpahuseiseváldi	N	opetusviranomainen	2	nob+sme
-oahpahuseisseváldi	N	opetusviranomainen	2	nob+sme
 oahpahusfálaldat	N	opetustarjonta	2	nob+sme
 oahpahusmetoda	N	opetusmenetelmä	2	nob+sme
 oahppaneavvobuvttadeapmi	N	oppimateriaalituotanto	2	nob+sme
@@ -1344,7 +1258,6 @@ oahppaplána	N	opetussuunnitelma	2	nob+sme
 oahppilohku	N	oppilasmäärä	2	nob+sme
 oahppobiras	N	oppimisympäristö	2	nob+sme
 oahppoeiseváldi	N	opetusviranomainen	2	nob+sme
-oahppoeisseváldi	N	opetusviranomainen	2	nob+sme
 oahppogirjeráidu	N	oppikirjasarja	2	nob+sme
 oahppoláhka	N	opetuslaki	2	nob+sme
 oahpponeavvobuvttadus	N	oppimateriaalituotanto	2	nob+sme
@@ -1389,9 +1302,6 @@ olahanmuddu	N	saatavuus	2	nob+sme
 olahusmearri	N	tavoite	2	nob+sme
 olbmuidfievrrádus	N	henkilökuljetus	2	nob+sme
 olgoriikagávppašeapmi	N	ulkomaankauppa	2	nob+sme
-olgoriikapolitihkka	N	ulkopolitiikka	2	nob+sme
-olgoriikkadepartemeanta	N	ulkoasiainministeriö	2	nob+sme
-olgoriikkagávppašeapmi	N	ulkomaankauppa	2	nob+sme
 oljofitnodat	N	öljy-yhtiö	2	nob+sme
 oljohaddi	N	öljyn hinta	2	nob+sme
 oljoindustriija	N	öljyteollisuus	2	nob+sme
@@ -1413,6 +1323,7 @@ olmmošriektekonvenšuvdna	N	ihmisoikeussopimus	2	nob+sme
 olmmošsohkagoddi	N	ihmiskunta	2	nob+sme
 olmmošvuoigatvuođaduopmostuollu	N	ihmisoikeustuomioistuin	2	nob+sme
 olmmošvuoigatvuođakonvenšuvdna	N	ihmisoikeussopimus	2	nob+sme
+olmmošvuoigatvuođalávdegoddi	N	ihmisoikeuskomitea	2	nob+sme
 olmmošvuoigatvuođapolitihkka	N	ihmisoikeuspolitiikka	2	nob+sme
 operatevra	N	operaattori	2	nob+sme
 operatiivavuogádat	N	käyttöjärjestelmä	2	nob+sme
@@ -1428,7 +1339,6 @@ organisašuvdnadássi	N	organisaatiotaso	2	nob+sme
 organisašuvdnaovddideapmi	N	organisaatiokehitys	2	nob+sme
 organisašuvdnaovttadat	N	organisaatioyksikkö	2	nob+sme
 organisašuvdnastruktuvra	N	organisaatiorakenne	2	nob+sme
-orkeastar	N	orkesteri	2	nob+sme
 ornitologa	N	ornitologi	2	nob+sme
 ortnetvuorru	N	järjestys	2	nob+sme
 ovdagihtiijienasteapmi	N	ennakkoäänestys	2	nob+sme
@@ -1452,7 +1362,6 @@ ovddidanbiras	N	kehitysympäristö	2	nob+sme
 ovddidandárbu	N	kehittämistarve	2	nob+sme
 ovddidanmodealla	N	kehitysmalli	2	nob+sme
 ovddidanprošeakta	N	kehittämishanke	2	nob+sme
-ovddos guvlui	Adv	eteenpäin	3	nob+sme+smn
 ovdánahttindárbu	N	kehittämistarve	2	nob+sme
 ovdánahttinfoanda	N	kehitysrahasto	2	nob+sme
 ovdánahttinovttasbargu	N	kehitysyhteistyö	2	nob+sme
@@ -1466,9 +1375,6 @@ ovttagielalašvuohta	N	yksikielisyys	2	nob+sme
 ovttaidahttit	V	yhdenmukaistaa	2	nob+sme
 ovttajienalašvuohta	N	yksimielisyys	2	nob+sme
 ovttalágaš	A	samanlainen	2	nob+sme
-ovttalágán	A	samanlainen	2	nob+sme
-ovttalágánvuohta	N	yhdenvertaisuus	2	nob+sme
-ovttalágáš	A	samanlainen	2	nob+sme
 ovttamađodat	N	yhtälö	2	nob+sme
 ovttamielatvuohta	N	yksimielisyys	2	nob+sme
 ovttaolbmolatnja	N	yhden hengen huone	2	nob+sme
@@ -1501,7 +1407,6 @@ partiija	N	puolue	2	nob+sme
 pasieantadorvvolašvuohta	N	potilasturvallisuus	2	nob+sme
 pasieantajoavku	N	potilasryhmä	2	nob+sme
 pasieantasihkarvuohta	N	potilasturvallisuus	2	nob+sme
-peanná	N	kynä	2	nob+sme
 penšunfoanda	N	eläkerahasto	2	nob+sme
 penšuvdnafoanda	N	eläkerahasto	2	nob+sme
 personbiila	N	henkilöauto	2	nob+sme
@@ -1511,13 +1416,9 @@ piikastráŋga	N	piikkilanka	2	nob+sme
 pilohta	N	lentäjä	2	nob+sme
 pilohtaprojeakta	N	pilottihanke	2	nob+sme
 pilohtaprošeakta	N	pilottihanke	2	nob+sme
-pilohtta	N	pilotti	2	nob+sme
-pilohttaprojeakta	N	pilottihanke	2	nob+sme
-pilohttaprošeakta	N	pilottihanke	2	nob+sme
 pioneara	N	pioneeri	2	nob+sme
 plánaáigodat	N	suunnitelmakausi	2	nob+sme
 pláneneiseváldi	N	suunnitteluviranomainen	2	nob+sme
-pláneneisseváldi	N	suunnitteluviranomainen	2	nob+sme
 plánenproseassa	N	suunnitteluprosessi	2	nob+sme
 plánenvuogádat	N	suunnittelujärjestelmä	2	nob+sme
 plásta	N	muovi	2	nob+sme
@@ -1549,10 +1450,6 @@ prioriterensuorgi	N	prioriteettialue	2	nob+sme
 prisma	N	prisma	2	nob+sme
 priváhtabiila	N	yksityisauto	2	nob+sme
 priváhtalaš	A	yksityinen	2	nob+sme
-priváhtarievttalaš	A	yksityisoikeudellinen	2	nob+sme
-priváhttabiila	N	yksityisauto	2	nob+sme
-priváhttaeallin	N	yksityiselämä	2	nob+sme
-priváhttaolmmoš	N	yksityishenkilö	2	nob+sme
 produkšuvdna	N	tuotanto	2	nob+sme
 produseanta	N	tuottaja	2	nob+sme
 produseret	V	tuottaa	2	nob+sme
@@ -1564,7 +1461,6 @@ prográmmaguovlu	N	ohjelma-alue	2	nob+sme
 prográmmagáibádus	N	ohjelman vaatimus	2	nob+sme
 prográmmasuorgi	N	ohjelma-alue	2	nob+sme
 prográmmaáigodat	N	ohjelmakausi	2	nob+sme
-proletariáhta	N	proletariaatti	2	nob+sme
 prosa	N	proosa	2	nob+sme
 proseantaoassi	N	prosenttiosuus	2	nob+sme
 proseantačuokkis	N	prosenttiyksikkö	2	nob+sme
@@ -1580,7 +1476,6 @@ prošeaktaválddahallan	N	projektin kuvaus	2	nob+sme
 prošeaktačilgehus	N	projektin kuvaus	2	nob+sme
 prošekterengollu	N	projektin kustannukset	2	nob+sme
 publikašuvdnanummar	N	julkaisunumero	2	nob+sme
-publikašuvdnanummár	N	julkaisunumero	2	nob+sme
 publikum	N	yleisö	2	nob+sme
 publikumma	N	yleisö	2	nob+sme
 publiserenreaidu	N	julkaisutyökalu	2	nob+sme
@@ -1615,9 +1510,6 @@ rekonstrueret	V	rekonstruoida	2	nob+sme
 rekonstrukšuvdna	N	jälleenrakennus	2	nob+sme
 rekruterenpolitihkka	N	rekrytointipolitiikka	2	nob+sme
 rekruterenproseassa	N	rekrytointiprosessi	2	nob+sme
-rekruteret	V	rekrytoida	2	nob+sme
-rekrutterenpolitihkka	N	rekrytointipolitiikka	2	nob+sme
-rekrutterenproseassa	N	rekrytointiprosessi	2	nob+sme
 rektáŋgel	N	suorakaide	3	eng+nob+sme
 rektáŋŋel	N	suorakaide	2	nob+sme
 reliabiliteahtta	N	luotettavuus	2	nob+sme
@@ -1656,8 +1548,6 @@ risiko	N	riski	2	nob+sme
 rituála	N	rituaali	2	nob+sme
 roasmmuhuvvat	V	loukkaantua	2	nob+sme
 roassodilli	N	kriisitilanne	2	nob+sme
-romanialaš	A	romanialainen	2	nob+sme
-romanialaš	N	romanialainen	2	nob+sme
 romskiipa	N	avaruusalus	2	nob+sme
 rosmariidna	N	rosmariini	2	nob+sme
 ruhtadangáldu	N	rahoituslähde	2	nob+sme
@@ -1700,14 +1590,12 @@ ráfibálkkašupmi	N	rauhanpalkinto	2	nob+sme
 ráhkestit	V	rakastaa	2	nob+sme
 ráhkkanahttinproseassa	N	valmisteluprosessi	2	nob+sme
 ráiggaspláhta	N	reikälevy	2	nob+sme
-ráiggaspláhtta	N	reikälevy	2	nob+sme
 rámisvuohta	N	ylpeys	2	nob+sme
 rámmašiehtadus	N	puitesopimus	2	nob+sme
 ránnjágielda	N	naapurikunta	2	nob+sme
 ránnjáorohat	N	naapurialue	2	nob+sme
 ránnjásuohkan	N	naapurikunta	2	nob+sme
 rávdnjeaggregáhta	N	virtalähde	2	nob+sme
-rávdnjeaggregáhtta	N	virtalähde	2	nob+sme
 rávdnjebiire	N	virtapiiri	2	nob+sme
 rávisolbmuidoahpahus	N	aikuisopetus	2	nob+sme
 rávvejeaddji	N	neuvonantaja	2	nob+sme
@@ -1736,7 +1624,6 @@ seaidnebábur	N	seinäpaperi	2	nob+sme
 seailudit	V	säilyttää	3	nob+sme+smn
 seallajuohku	N	solujako	2	nob+sme
 seammaláganvuohta	N	samankaltaisuus	2	nob+sme
-seammá	Adv	samoin	2	nob+smn
 searvanriekti	N	osallistumisoikeus	2	nob+sme
 searveopmodat	N	yhteisomistus	2	nob+sme
 searvvušvuohta	N	yhteisöllisyys	2	sme+smn
@@ -1749,21 +1636,11 @@ servodatovdánahttin	N	yhteiskuntakehitys	2	nob+sme
 servodatstruktuvra	N	yhteiskuntarakenne	2	nob+sme
 servodatvuogádat	N	yhteiskuntajärjestelmä	2	nob+sme
 servodatšiehtadus	N	yhteiskuntasopimus	2	nob+sme
-servvodat	N	yhteiskunta	2	nob+sme
-servvodatdieđa	N	yhteiskuntatiede	2	nob+sme
-servvodateallin	N	yhteiskuntaelämä	2	nob+sme
-servvodatovddideapmi	N	yhteiskuntakehitys	2	nob+sme
-servvodatovdánahttin	N	yhteiskuntakehitys	2	nob+sme
-servvodatovdáneapmi	N	yhteiskuntakehitys	2	nob+sme
-servvodatstruktuvra	N	yhteiskuntarakenne	2	nob+sme
-servvodatvuogádat	N	yhteiskuntajärjestelmä	2	nob+sme
-servvodatšiehtadus	N	yhteiskuntasopimus	2	nob+sme
 sevdnjesalit	A	tummasininen	2	nob+sme
 sierradoaibmabidju	N	erityistoimenpide	2	nob+sme
 sierradárbu	N	erityistarve	2	nob+sme
 sierragáibádus	N	erityisvaatimus	2	nob+sme
 sierraláganvuohta	N	erilaisuus	2	nob+sme
-sierralágán	A	erilainen	2	nob+sme
 sierrameannudeapmi	N	erityiskohtelu	2	nob+sme
 sierramearka	N	erikoismerkki	2	nob+sme
 sierračálamearka	N	erikoismerkki	2	nob+sme
@@ -1772,8 +1649,6 @@ sihkarvuođadássi	N	turvallisuustaso	2	nob+sme
 sihkarvuođapolitihkka	N	turvallisuuspolitiikka	2	nob+sme
 sihkarvuođapáhkka	N	turvallisuuspaketti	2	nob+sme
 sihkkarastinmáŋggus	N	varmuuskopio	2	nob+sme
-sihkkarvuođadássi	N	turvallisuustaso	2	nob+sme
-sihkkarvuođapolitihkka	N	turvallisuuspolitiikka	2	nob+sme
 sihkkelgeaidnu	N	pyörätie	2	nob+sme
 silbadávvir	N	hopeaesine	2	nob+sme
 silbačeahppi	N	hopeaseppä	2	nob+sme
@@ -1805,7 +1680,6 @@ skotlándalaš	A	skotlantilainen	2	nob+sme
 skuvlaarkiiva	N	kouluarkisto	2	nob+sme
 skuvlabargu	N	koulutyö	2	nob+sme
 skuvlaeiseváldi	N	kouluviranomainen	2	nob+sme
-skuvlaeisseváldi	N	kouluviranomainen	2	nob+sme
 skuvlagiella	N	koulukieli	2	nob+sme
 skuvlagirjerádju	N	koulukirjasto	2	nob+sme
 skuvlalaš	N	koululainen	2	nob+smn
@@ -1814,8 +1688,6 @@ skuvlasáhttu	N	koulukuljetus	2	nob+sme
 skuvlavuogádat	N	koulujärjestelmä	2	nob+sme
 skuvlaásahus	N	koululaitos	2	nob+sme
 skuvlenbiras	N	koulutusympäristö	2	nob+sme
-skáhpe	N	kaappi	2	nob+sme
-skála	N	asteikko	2	nob+sme
 skálžoealán	N	simpukka	2	nob+sme
 slovakialaš	N	slovakki	2	nob+sme
 smávvamánná	N	pikkulapsi	2	nob+sme
@@ -1852,7 +1724,6 @@ statiiva	N	teline	2	nob+sme
 steampil	N	leima	2	nob+sme
 stivrajoavku	N	ohjausryhmä	2	nob+sme
 stivrraovdaolmmoš	N	hallituksen puheenjohtaja	2	nob+sme
-stivrret	V	ohjata	2	nob+sme
 stoahkanšillju	N	leikkikenttä	2	nob+sme
 stoalpodiagrámma	N	pylväsdiagrammi	2	nob+sme
 strukturprofiila	N	rakenneprofiili	2	nob+sme
@@ -1880,7 +1751,6 @@ suollemassátni	N	salasana	2	nob+sme
 suonjardikšu	N	sädehoito	2	nob+sme
 suopmelaš	A	suomalainen	2	nob+sme
 suovvakanála	N	savukanava	2	nob+sme
-sveicalaš	A	sveitsiläinen	2	nob+sme
 swing	N	swing	2	nob+sme
 syhkkel	N	polkupyörä	2	nob+sme
 synergiija	N	synergia	2	nob+sme
@@ -1888,7 +1758,6 @@ synonymasátnegirji	N	synonyymisanakirja	2	nob+sme
 ságastallančoahkkin	N	keskustelukokous	2	nob+sme
 ságámuitalus	N	tarina	2	nob+sme
 sáhkavuorrolista	N	puheenvuorolista	2	nob+sme
-sáhkavuorrolistá	N	puheenvuorolista	2	nob+sme
 sámediggelahttu	N	saamelaiskäräjäjäsen	2	nob+sme
 sámediggeáigodat	N	saamelaiskäräjäkausi	2	nob+sme
 sámeeatnan	N	saamenmaa	2	nob+sme
@@ -1896,7 +1765,6 @@ sámegielgurse	N	saamen kielen kurssi	2	nob+sme
 sámekonfereansa	N	saamelaiskonferenssi	2	nob+sme
 sámekonferánsa	N	saamelaiskonferenssi	2	nob+sme
 sámeservodat	N	saamelaisyhteisö	2	nob+sme
-sámeservvodat	N	saamelaisyhteisö	2	nob+sme
 sámiidguoski	A	saamelaisia koskeva	2	nob+sme
 sámirádio	N	saamelaisradio	2	nob+sme
 sápmelašmeroštallan	N	saamelaismääritelmä	2	nob+sme
@@ -1904,11 +1772,9 @@ sárdnelistu	N	puheenvuorolista	2	nob+sme
 sátnegaska	N	sananväli	2	nob+sme
 sátnehivvodat	N	sanavarasto	2	nob+sme
 sátnelista	N	sanasto	2	nob+sme
-sátnelistá	N	sanasto	2	nob+sme
 sátneriggodat	N	sanavarasto	2	nob+sme
 sávvanlista	N	toivelista	2	nob+sme
 sávvanlistu	N	toivelista	2	nob+sme
-sávvanlistá	N	toivelista	2	nob+sme
 t-báidi	N	t-paita	2	nob+sme
 tabu	N	tabu	2	nob+sme
 tabuášši	N	tabu	2	nob+sme
@@ -1917,13 +1783,11 @@ tapehta	N	taustakuva	2	nob+sme
 teakstadiehtu	N	tekstiviesti	2	nob+sme
 teakstagieddi	N	tekstikenttä	2	nob+sme
 teakstastruktuvra	N	tekstin rakenne	2	nob+sme
-teknihkar	N	teknikko	2	nob+sme
 teknologiijajoavku	N	teknologiaryhmä	2	nob+sme
 tekstuvra	N	tekstuuri	2	nob+sme
 telefonguovddáš	N	puhelinkeskus	2	nob+sme
 telefonkataloga	N	puhelinluettelo	2	nob+sme
 telefonnummar	N	puhelinnumero	2	nob+sme
-telefonnummár	N	puhelinnumero	2	nob+sme
 telefonságastallan	N	puhelinkeskustelu	2	nob+sme
 telefončoahkkin	N	puhelinkokous	2	nob+sme
 telefovdnafierpmádat	N	puhelinverkko	2	nob+sme
@@ -1943,9 +1807,7 @@ timian	N	timjami	2	nob+sme
 togabileahtta	N	junalippu	2	nob+sme
 togavuoddji	N	veturinkuljettaja	2	nob+sme
 tomta	N	tyhjä	2	nob+sme
-tomáhta	N	tomaatti	2	nob+sme
 traktáhta	N	sopimus	2	nob+sme
-traktáhtta	N	sopimus	2	nob+sme
 trampoliidna	N	trampoliini	2	nob+sme
 trauma	N	trauma	2	nob+sme
 trenda	N	trendi	3	nob+sme+smn
@@ -1956,7 +1818,6 @@ tuiskkagiella	N	saksa	2	nob+sme
 tulka	N	tulkki	3	nob+sme+smn
 tulkon	N	tulkkaus	2	sme+smn
 tulkot	V	tulkita	3	nob+sme+smn
-tunnealla	N	tunneli	2	nob+sme
 turistaguovddáš	N	matkailukeskus	2	nob+sme
 tv-prográmma	N	tv-ohjelma	2	nob+sme
 typografiija	N	typografia	2	nob+sme
@@ -1973,13 +1834,8 @@ unnitlohkopolitihkka	N	vähemmistöpolitiikka	2	nob+sme
 uŋgárgiella	N	unkari	2	nob+sme
 vaháguhttit	V	vahingoittaa	2	nob+sme
 vaksiidna	N	rokote	2	nob+sme
-valuhta	N	valuutta	2	nob+sme
-valuhtagursa	N	valuuttakurssi	2	nob+sme
 valuhtagurse	N	valuuttakurssi	2	nob+sme
 valuhtakursa	N	valuuttakurssi	2	nob+sme
-valuhttagurse	N	valuuttakurssi	2	nob+sme
-valuhttakursa	N	valuuttakurssi	2	nob+sme
-valástallansearvi	N	urheiluseura	2	nob+sme
 valáštallanviessu	N	urheiluhalli	2	nob+sme
 varasávnnas	N	raaka-aine	2	nob+sme
 varrabáŋku	N	veripankki	2	nob+sme
@@ -1996,8 +1852,6 @@ vearrogeahpedus	N	verovähennys	2	nob+sme
 vearrogeahpideapmi	N	verovähennys	2	nob+sme
 vearrolista	N	veroluettelo	2	nob+sme
 vearrolistu	N	veroluettelo	2	nob+sme
-vearrolistá	N	veroluettelo	2	nob+sme
-vearruipmárdus	N	väärinkäsitys	2	nob+sme
 vearuhanvuoigatvuohta	N	verotusoikeus	2	nob+sme
 vearuipmárdus	N	väärinkäsitys	2	nob+sme
 vetovuoigatvuohta	N	veto-oikeus	2	nob+sme
@@ -2029,12 +1883,10 @@ vuollečuokkis	N	alakohta	2	nob+sme
 vuolláičállin	N	allekirjoitus	2	sme+smn
 vuordinlista	N	odotuslista	2	nob+sme
 vuordinlistu	N	odotuslista	2	nob+sme
-vuordinlistá	N	odotuslista	2	nob+sme
 vuorroságastallan	N	vuoropuhelu	2	nob+sme
 vuoruhanduovdda	N	painopistealue	2	nob+sme
 vuoruhanlista	N	prioriteettiluettelo	2	nob+sme
 vuoruhanlistu	N	prioriteettiluettelo	2	nob+sme
-vuoruhanlistá	N	prioriteettiluettelo	2	nob+sme
 vuoruhus	N	prioriteetti	2	nob+sme
 vuosehus	N	näyttö	2	nob+sme
 vuostecealkka	N	vastalause	2	nob+sme
@@ -2047,7 +1899,7 @@ vuosttašvuoigatvuohta	N	etuoikeus	2	nob+sme
 vuostáváldin	N	vastaanotto	2	nob+sme
 vuovdaleaddji	N	myyjä	3	nob+sma+sme
 vuovdeealáhus	N	metsätalous	2	nob+sme
-vuođustit	V	perustella	3	nob+sme+smn
+vuođđobiire	N	peruspiiri	2	nob+sme
 vuođđobuvtta	N	perustuotanto	2	nob+sme
 vuođđobuvttadeapmi	N	perustuotanto	2	nob+sme
 vuođđodutkan	N	perustutkimus	2	nob+sme
@@ -2076,13 +1928,11 @@ váldodirektevra	N	pääjohtaja	2	nob+sme
 váldodállu	N	päämaja	2	nob+sme
 váldofállu	N	päävalikko	2	nob+sme
 váldogirji	N	pääkirja	2	nob+sme
-váldogáhta	N	pääkatu	2	nob+sme
 váldogáldu	N	päälähde	2	nob+sme
 váldogántuvra	N	pääkonttori	2	nob+sme
 váldoindeaksa	N	pääindeksi	2	nob+sme
 váldokontuvra	N	pääkonttori	2	nob+sme
 váldolinjá	N	päälinja	2	nob+sme
-váldolinnjá	N	päälinja	2	nob+sme
 váldoluodda	N	päätie	2	nob+sme
 váldomearka	N	päämerkki	2	nob+sme
 váldomihttu	N	päätavoite	2	nob+sme
@@ -2092,11 +1942,11 @@ váldorievdadus	N	päämuutos	2	nob+sme
 váldovearba	N	pääverbi	2	nob+sme
 váldováttisvuohta	N	pääongelma	2	nob+sme
 váldočuolbma	N	pääongelma	2	nob+sme
+válgabire	N	vaalipiiri	2	nob+sme
 válgaguovlu	N	vaalipiiri	2	nob+sme
 válgakreatsa	N	vaalipiiri	2	nob+sme
 válgalista	N	vaaliluettelo	2	nob+sme
 válgalistu	N	vaaliluettelo	2	nob+sme
-válgalistá	N	vaaliluettelo	2	nob+sme
 válgaprográmma	N	vaaliohjelma	2	nob+sme
 válmmastit	V	valmistella	2	nob+sme
 vánhenčoahkkin	N	vanhempainkokous	2	nob+sme
@@ -2112,6 +1962,7 @@ vástidanproseanta	N	vastausprosentti	2	nob+sme
 vásáhusindustriija	N	kokemusteollisuus	2	nob+sme
 vázzinmátki	N	kävelyretki	2	nob+sme
 websiidu	N	verkkosivu	2	nob+sme
+áhpedutkaninstituhtta	N	merentutkimuslaitos	2	nob+sme
 áhpedássi	N	merenpinta	2	nob+sme
 áhpeguovlu	N	merialue	2	nob+sme
 áhčibeaivi	N	isänpäivä	2	nob+sme
@@ -2139,14 +1990,12 @@ websiidu	N	verkkosivu	2	nob+sme
 álggahansárdni	N	avauspuhe	2	nob+sme
 álgooahpaheapmi	N	alkeisopetus	2	nob+sme
 álkkásmahttit	V	helpottaa	2	nob+sme
-álttar	N	alttari	2	nob+sme
 ámmátoahppu	N	ammatillinen koulutus	2	nob+sme
 ámmátolmmoš	N	virkamies	2	nob+sme
 ámmátrehketdoallodárkkisteaddji	N	tilintarkastaja	2	nob+sme
 árbevierrobuvtta	N	perinteinen tuote	2	nob+sme
 árgaeallin	N	arkielämä	2	nob+sme
 árjabidjan	N	ponnistelu	2	nob+sme
-árkabismá	N	arkkipiispa	2	nob+sme
 árkabispa	N	arkkipiispa	2	nob+sme
 árrabajásgeassin	N	varhaiskasvatus	2	sme+smn
 árvobábur	N	arvopaperi	2	nob+sme
@@ -2165,12 +2014,10 @@ websiidu	N	verkkosivu	2	nob+sme
 áššelista	N	asialista	2	nob+sme
 áššečuoččuhit	V	nostaa kanne	2	nob+sme
 áššáskuhttineiseváldi	N	syyttäjäviranomainen	2	nob+sme
-áššáskuhttineisseváldi	N	syyttäjäviranomainen	2	nob+sme
 čalmmehisvuohta	N	sokeus	2	nob+sme
 čađahanplána	N	toteuttamissuunnitelma	2	nob+sme
 čađačuovgivuohta	N	läpinäkyvyys	2	nob+sme
 čekkialaš	A	tšekkiläinen	2	nob+sme
-čiehkadit	V	kätkeytyä	2	nob+smn
 čiekŋalisráhkadus	N	syvärakenne	2	nob+sme
 čielggadanbargu	N	selvitystyö	2	nob+sme
 čikŋahearva	N	koru	2	nob+sme
@@ -2181,7 +2028,6 @@ websiidu	N	verkkosivu	2	nob+sme
 čujuhanindeaksa	N	viittausindeksi	2	nob+sme
 čujuhuslista	N	osoiteluettelo	2	nob+sme
 čujuhuslistu	N	osoiteluettelo	2	nob+sme
-čujuhuslistá	N	osoiteluettelo	2	nob+sme
 čujuhusčuokkis	N	viittauspiste	2	nob+sme
 čuohpaheapmi	N	leikkaus	2	nob+sme
 čuohpusvuorká	N	leikepöytä	2	nob+sme
