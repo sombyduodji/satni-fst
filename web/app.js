@@ -1921,9 +1921,11 @@ function pairQuery(q) {
     ws.every((w) => /^[\p{L}-]+$/u.test(w)) && typeof lauseSmeBuild === "function" ? ws : null;
 }
 // Saame -> käyttöliittymän kieli: { out, toks } tai null, jos jokin sana on tuntematon
-function pairSme(text) {
+// Käyttäjän valitsemat merkitykset (diibmu: tunti / kello; käyttäjä 2026-12-01): sanan paikka -> { choice }, haun ajan
+let pairChoice = { q: "", c: {}, open: {} };
+function pairSme(text, choice = {}) {
   try {
-    const { ctx: c, toks } = lauseSmeBuild(text, {});
+    const { ctx: c, toks } = lauseSmeBuild(text, choice);
     if (!toks.length || toks.some((x) => x.unknown)) return null;
     const keep = sent;
     sent = { toks, sheet: null, rIndex: 0, lause: c };
@@ -1933,10 +1935,12 @@ function pairSme(text) {
   } catch (e) { console.warn("pair", e.message); return null; }
 }
 // Suomi -> saame (vain suomenkielinen käyttöliittymä, kuten Lause)
-function pairFin(text) {
+function pairFin(text, choice = {}) {
   if (settings.uiLang !== "fi" || settings.lang !== "fin" || typeof lauseParse !== "function") return null;
   try {
     const tk = lauseParse(text), words = tk.filter((x) => !x.punct);
+    // Käyttäjän valitsema saamen sana (vaihda: kello = diibmu / biellu); avain f + sanan paikka
+    tk.forEach((x, i) => { const id = choice[`f${i}`]?.id; if (id != null) { x.choice = x.candidates?.find((c) => c.id === id) || x.choice; x.userChoice = true; } });
     if (!words.length || words.some((x) => !x.known)) return null;
     const out = lauseSentence(tk);
     if (out.replace(/[.!?]$/, "").toLowerCase() === text.toLowerCase()) return null;  // ei käännetty (nimet sellaisenaan)
@@ -1996,15 +2000,15 @@ function pairSpelled(ws, toks) {
   return changed ? out : null;
 }
 // Sanaparin käännös: { sme, fin, shown } (shown = korjattu asu tai null) tai null, jos korttia ei tehdä
-function pairBuild(ws) {
+function pairBuild(ws, choice = {}) {
   const text = ws.join(" ");
-  let sme = pairSme(text), fin = null, words = ws;
+  let sme = pairSme(text, choice), fin = null, words = ws;
   if (sme) {
     const sp = pairSpelled(ws, sme.toks);
-    if (sp) { const s2 = pairSme(sp.join(" ")); if (s2) { words = sp; sme = s2; } }
+    if (sp) { const s2 = pairSme(sp.join(" "), choice); if (s2) { words = sp; sme = s2; } }
     const f = pairFix(words, sme.toks);
-    if (f) { const s2 = pairSme(f.join(" ")); if (s2) { words = f; sme = s2; } }
-  } else fin = pairFin(text);
+    if (f) { const s2 = pairSme(f.join(" "), choice); if (s2) { words = f; sme = s2; } }
+  } else fin = pairFin(text, choice);
   if (!sme && !fin) return null;
   const shown = words.join(" ");
   return { sme, fin, shown: shown.toLowerCase() !== text.toLowerCase() ? shown : null };
@@ -2013,7 +2017,10 @@ function renderPairCard(query) { return withQueryMemo(() => renderPairCardNow(qu
 function renderPairCardNow(query) {
   const ws = pairQuery(query);
   if (!ws) return false;
-  const built = pairBuild(ws);
+  // Valinnat haun ja kielen mukaan: toisen kielen merkityslista on eri järjestyksessä (kello vs. ur)
+  const pq = `${query}|${settings.lang}|${settings.uiLang}`;
+  if (pairChoice.q !== pq) pairChoice = { q: pq, c: {}, open: {} };
+  const built = pairBuild(ws, pairChoice.c);
   if (!built) return false;
   const { sme, fin } = built, fix = built.shown;
   const chips = [];
@@ -2021,15 +2028,20 @@ function renderPairCardNow(query) {
     for (const tok of sme.toks) {
       if (tok.mweTail) continue;
       const lemma = tok.lemma || tok.word || tok.clean, tag = tok.ctx?.tags?.[0];
+      // Muut merkitykset valittavina (enintään 4): napautus kääntää parin uudelleen sillä merkityksellä
+      const alts = (tok.opts || []).map((o, k) => [o, k]).filter(([o], k, a) => o && a.findIndex(([x]) => x === o) === k).slice(0, 4);
       chips.push({ word: tok.clean, lemma, info: [lemma.toLowerCase() !== (tok.clean || "").toLowerCase() ? "→ " + lemma : "", tag ? describeTag(tag) : ""].filter(Boolean).join(" · "),
-        tr: sentWordText(tok).replace(/[\uE000\uE001]/g, "") });
+        tr: sentWordText(tok).replace(/[\uE000\uE001]/g, ""), alts: alts.length > 1 && !tok.fixed ? alts : null, cur: tok.choice || 0, key: `${tok.cx},${tok.cy}` });
     }
   } else {
     fin.tk.forEach((tk, i) => {
       if (tk.punct) return;
       const f = lauseSamiForm(fin.tk, i);
       if (!f || !f.form) return;
-      chips.push({ word: tk.raw, lemma: f.base || f.form, info: [f.base && f.base !== f.form ? "→ " + f.base : "", f.tag ? describeTag(f.tag) : ""].filter(Boolean).join(" · "), tr: f.form });
+      // Muut saamen sanat valittavina (enintään 4, eri perusmuodot): napautus kääntää parin uudelleen
+      const alts = (tk.candidates || []).filter((c, k, a) => a.findIndex((x) => x.sme_lemma === c.sme_lemma) === k).slice(0, 4).map((c) => [c.sme_lemma, c.id]);
+      chips.push({ word: tk.raw, lemma: f.base || f.form, info: [f.base && f.base !== f.form ? "→ " + f.base : "", f.tag ? describeTag(f.tag) : ""].filter(Boolean).join(" · "), tr: f.form,
+        alts: alts.length > 1 ? alts : null, cur: tk.choice?.id, key: `f${i}`, byId: true });
     });
   }
   const out = (sme ? sme.out : fin.out).replace(/[.!?]$/, "");
@@ -2046,8 +2058,14 @@ function renderPairCardNow(query) {
   $("pair-note").textContent = t("pairNote");
   $("pair-hint").hidden = !fix;
   if (fix) $("pair-hint").innerHTML = t("pairFix", esc(fix), esc(query));
-  $("pair-chips").innerHTML = chips.map((c) => `<button type="button" class="pair-chip" data-pair-word="${esc(c.lemma)}"><b lang="${sme ? "se" : "fi"}">${esc(c.word)}</b>` +
-    `<small>${esc(c.info)}</small><span>${esc(c.tr)} <i class="chev" aria-hidden="true">›</i></span></button>`).join("");
+  $("pair-chips").innerHTML = chips.map((c) => `<div class="pair-item"><button type="button" class="pair-chip" data-pair-word="${esc(c.lemma)}"><b lang="${sme ? "se" : "fi"}">${esc(c.word)}</b>` +
+    `<small>${esc(c.info)}</small><span>${esc(c.tr)} <i class="chev" aria-hidden="true">›</i></span></button>` +
+    // Pieni "vaihda" sirun alla (käyttäjä 2026-12-01); avattuna muut merkitykset valittavina
+    (c.alts ? (pairChoice.open[c.key]
+      ? `<div class="pair-alts" role="group" aria-label="${esc(t("pairAlts"))}">` + c.alts.map(([o, k]) =>
+        `<button type="button" class="pair-alt${k === c.cur ? " on" : ""}" aria-pressed="${k === c.cur}" data-pair-key="${c.key}" data-pair-${c.byId ? "id" : "opt"}="${k}"${c.byId ? ' lang="se"' : ""}>${esc(o)}</button>`).join("") + `</div>`
+      : `<button type="button" class="pair-swap" data-pair-swap="${c.key}" aria-expanded="false">${esc(t("pairSwap", c.alts.length))}</button>`) : "") +
+    `</div>`).join("");
   $("pair-one").hidden = !one;
   if (one) $("pair-one").innerHTML = t("pairOne", `<button type="button" class="link-btn" data-pair-word="${esc(one.form)}">${esc(one.form)}</button>`);
   $("pair-lause").hidden = !(settings.exp.lause && settings.uiLang === "fi");
@@ -2084,6 +2102,7 @@ function showSearch(query, results, index = 0, pushHistory = true) {
     $("word-foot").hidden = true;
     $("grad-sum").hidden = true;
     $("der-of-line").hidden = true;  // edellisen sanan sanaperhe- tai johdosrivi pois
+    $("dialect-line").hidden = true;  // edellisen sanan "Myös: olu" -rivi pois (käyttäjän kuva 2026-12-01)
     $("principal").hidden = true;
     $("word-forms").hidden = true;
     $("help-btn").hidden = true;
@@ -3779,6 +3798,10 @@ function negVerbPhrase(lang, tag, person, f) {
 // Verbitaulukko allekkain kapealla näytöllä; taulukko piirretään uudelleen, kun leveys ylittää rajan (kääntö)
 const NARROW_TABLE = matchMedia("(max-width: 560px)");
 NARROW_TABLE.addEventListener?.("change", () => { if (state.word && state.word.pos?.toUpperCase() === "V") renderTable(); });
+// Sijoissa taipumattoman sanan monikon sana (indecl_plural, taipumattomat.py: ollu -> ollugat)
+function indeclPlural(w) {
+  try { return all("SELECT word FROM indecl_plural WHERE word_id = ? LIMIT 1", [w.id])[0]?.word || ""; } catch (e) { return ""; }
+}
 function renderTable() {
   const w = state.word;
   const pos = w.pos.toUpperCase();
@@ -3786,6 +3809,9 @@ function renderTable() {
   const showGrade = settings.showGrade;
   const legend = showGrade && state.grades.size;
 
+  // Adjektiivi, jonka kaikki asut ovat perusmuotoja (taipumattomat.tsv karsi GiellaLT:n sijamuodot: ollu, olu)
+  const baseSet = new Set((p.get("Sg+Nom") || []).map(fold));
+  const indeclA = pos === "A" && baseSet.size > 0 && [...p].filter(([k]) => !/\+Px/.test(k)).every(([, fs]) => fs.every((f) => baseSet.has(fold(f))));
   const pairs = (...tags) => {
     const out = [], seen = new Set();
     for (const tag of tags) for (const v of p.get(tag) || []) if (!seen.has(v)) { seen.add(v); out.push([tag, v]); }
@@ -3894,6 +3920,11 @@ function renderTable() {
     let nf = section(t("nonFinite"), "");
     VERB_NONFINITE_TAGS.forEach((tag, i) => { nf += `<tr>${label(t("nonFiniteRows")[i])}${cell(pairs(tag))}</tr>`; });
     html = table(["", t("affirmative"), t("negative"), t("affirmative"), t("negative")], rows, "grouped") + table(null, nf);
+  } else if (indeclA) {
+    // Sijoissa taipumaton (taipumattomat.tsv: ollu, olu): perusmuoto liitteineen ja monikon sana (ollugat)
+    const pl = indeclPlural(w);
+    html = table(["", t("baseForm")], `<tr>${label(t("uninflected"))}${cell(pairs("Sg+Nom"))}</tr>` +
+      (pl ? `<tr>${label(t("indeclPlural"))}<td><a class="base-link" lang="se" href="#/sana/${encodeURIComponent(pl)}">${esc(pl)}</a></td></tr>` : ""));
   } else if (UNINFLECTED_POS.includes(pos)) {
     html = table(["", t("baseForm")], `<tr>${label(t("uninflected"))}${cell([["", w.sme_lemma]])}</tr>`);
   } else if (!p.has("Sg+Nom") && !p.has("Pl+Nom") && p.has("Nom")) {
@@ -3929,7 +3960,7 @@ function renderTable() {
   // Omistusliitteet ja vertailuasteiden sijamuodot (1.3.0, satni-px.db): kokoon taitetut osiot taulukon alla.
   // Persoonasirut kuten liitepartikkeleissa; haettu omistusliitemuoto avaa osion oikealla persoonalla ja korostaa muodon.
   const pxOf = (tag) => (tag.match(/\+(Px(?:Sg|Du|Pl)[123])$/) || [])[1];
-  const hasPx = [...p.keys()].some((k) => pxOf(k));
+  const hasPx = !indeclA && [...p.keys()].some((k) => pxOf(k));
   const q0 = fold(state.clitic ? state.clitic.stem : searchedWord());
   let pxHit = null;
   for (const [tag, fs] of p) if (pxOf(tag) && fs.some((f) => fold(f) === q0)) { pxHit = tag; break; }
@@ -9411,6 +9442,17 @@ function bindEvents() {
   $("pair-card").addEventListener("click", (e) => {
     const b = e.target.closest("[data-pair-word]");
     if (b) { e.stopPropagation(); search(b.dataset.pairWord); window.scrollTo(0, 0); return; }
+    // Toinen merkitys (diibmu: kello): pari käännetään uudelleen sillä
+    const sw = e.target.closest("[data-pair-swap]");
+    // Napautussuoja (kuten näkymän vaihdossa): tuplanapautuksen toinen kosketus osui juuri avautuneeseen merkitykseen ja
+    // valitsi sen (puhelintesti 1.12.: kello valittui itsestään); valinnan jälkeen sama sirun kohdalla
+    if (sw) { e.stopPropagation(); pairChoice.open[sw.dataset.pairSwap] = true; renderPairCard(state.query); tapGuard(); return; }
+    const a = e.target.closest("[data-pair-opt], [data-pair-id]");
+    if (a) {
+      e.stopPropagation();
+      pairChoice.c[a.dataset.pairKey] = a.dataset.pairId != null ? { id: +a.dataset.pairId } : { choice: +a.dataset.pairOpt };
+      delete pairChoice.open[a.dataset.pairKey]; renderPairCard(state.query); tapGuard(); return;
+    }
     if (e.target.closest("#pair-lause")) openLause();
   });
   $("no-mail-copy-to").onclick = async () => { await copyText(noMailTo); toast(t("mailAddrCopied")); };

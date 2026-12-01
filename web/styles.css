@@ -2806,6 +2806,12 @@ body.sidebar-open #help-btn, body:has(dialog[open]:not(#help-dlg)) #help-btn { p
 .pair-h { margin: 6px 0 0; font-size: .82em; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .pair-hint { color: #92400e; background: #fef3c7; border-radius: 8px; padding: 7px 10px; }
 .pair-chips { display: flex; flex-direction: column; gap: 6px; }
+/* Sanan muut merkitykset sirun alla (diibmu: tunti / kello); valittu korostettuna, napautus kääntää parin uudelleen */
+.pair-item { display: flex; flex-direction: column; gap: 4px; }
+.pair-alts { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px; }
+.pair-alt { font: inherit; font-size: 0.9em; color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.pair-alt.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.pair-swap { align-self: flex-start; font: inherit; font-size: 0.85em; color: var(--muted); background: none; border: 0; padding: 0 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .pair-chip { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; cursor: pointer; }
 .pair-chip b { font-size: 1.08em; }
 .pair-chip small { color: var(--muted); }

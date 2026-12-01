@@ -609,12 +609,15 @@ function lauseSamiForm(tokens, i) {
   // saamelaisessa kodissa = sámi ruovttus); muuten ihminen on sápmelaš (Hän on saamelainen = Son lea sápmelaš;
   // monikossa sámit). SIKOR-korpus: lea/lean/lei sápmelaš yli 100 kertaa, lea sápmi ihmisestä ei kertaakaan
   // (vain paikannimi Sápmi). Valinta sápmi (saamelainen, saamenmaa, saame) tulee yleisyydestä.
-  if (t.pick?.base === "saamelainen" && t.choice.sme_lemma === "sápmi") {
+  // Ehdokkaiden järjestys (sápmi / sápmelaš) vaihtelee sanakirjan tunnisteiden mukaan (tuonti 2026-12-01), joten sääntö
+  // kummallekin; käyttäjän oma valinta (vaihda, Lauseen valikko) pysyy
+  if (t.pick?.base === "saamelainen" && !t.userChoice && /^(sápmi|sápmelaš)$/.test(t.choice.sme_lemma)) {
     const nx = tokens.slice(i + 1).find((x) => !x.punct);
     if (nx?.pick?.pos === "N" && nx.choice && (nx.pick.cell || "") === (t.pick.cell || "")) return { form: "sámi", base: "sápmi", tag: "Attr", exact: true };
     // vain yksikkö: monikossa sámit (Sámit orrot njealji riikkas) on yhtä tavallinen kuin sápmelaččat, ja testilauseiden
     // ihmiskäännökset käyttävät sitä
-    const alt = !/^Pl/.test(t.pick.cell || "") && lauseCandidates("saamelainen", "N").find((r) => r.sme_lemma === "sápmelaš" && r.pos === "N");
+    const want = /^Pl/.test(t.pick.cell || "") ? "sápmi" : "sápmelaš";
+    const alt = lauseCandidates("saamelainen", "N").find((r) => r.sme_lemma === want && r.pos === "N");
     if (alt) t.choice = alt;
   }
   let tag = lauseSamiTag(tokens, i), post = "", guess = false, passive = false;
@@ -736,7 +739,7 @@ function lauseParseRestoring(text) {
         tok.candidates = lauseCandidates(tok.pick.base, tok.pick.pos);
         tok.choice = tok.candidates[0] || null;
       }
-      if (p.c != null) tok.choice = tok.candidates?.find((c) => c.id === p.c) || tok.choice;
+      if (p.c != null) { tok.choice = tok.candidates?.find((c) => c.id === p.c) || tok.choice; tok.userChoice = true; }
       if (p.s) { tok.skip = true; tok.known = true; }
       if (p.m) tok.muoto = p.m;
       if (p.f) tok.smeTag = p.f;

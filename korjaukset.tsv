@@ -957,3 +957,53 @@ gii nu	Pron	joku
 albma láhkai	Adv	kunnolla, toden teolla
 iešguđet láhkai	Adv	eri tavoin
 dušše go	CS	vain jos
+
+# Puuttuvat käännökset -näkymästä, käyttäjä tarkisti 2026-12-01 (äidinkielinen puhuja; ehdotuksista valitut mukana)
+bargagoahtit	V	alkaa työskennellä
+doaibmanjuolggadus	N	toimintasääntö
+duodjeinstituhtta	N	saamenkäsityöinstituutti
+geavatkeahtes	A	käyttämätön
+giellajoavku	N	kieliryhmä
+han	Pcle	-hän
+kulturdoaibmabidju	N	kulttuuritoimenpide
+meahcástanealáhus	N	erätalous, metsästyselinkeino
+mielkeearri	N	maitokiintiö
+mátketelefovdna	N	matkapuhelin, kännykkä
+oahpaheaddjeskuvla	N	opettajakoulu, opettajankoulutuslaitos
+oahpahusfálaldat	N	opetustarjonta, koulutustarjonta
+viidásabbot	Adv	edelleen, eteenpäin
+váhnenruhta	N	vanhempainpäiväraha, vanhempainraha
+# ollugo (MWE): vain suomennos oli, joten norjan haussa sana oli tuntematon (käyttäjä 2026-12-01); suomennos ennallaan
+ollugo	MWE		how much	hvor mye
+
+# Puuttuvat käännökset -näkymästä, käyttäjä tarkisti 2026-12-01 ilta (adjektiivit; -giel-sanat odottavat käyttäjää:
+# ehdotettu muoto -kielinen; ulbmilmeahttun: "tavoitte" katkennut)
+duhtivaš	A	tyytyväinen
+eahpemearálaš	A	epämääräinen
+eaŋgals	A	englantilainen, englannin-
+golmmakultuvrrat	A	kolmikulttuurinen
+leaboheapme	A	levoton
+norgga-ruošša	A	Norjan-Venäjän
+ollesbeaivásaš	A	kokopäiväinen
+ovttalágaš	A	samanlainen, yhtäläinen, yhdenmukainen
+riddolagaš	A	rannikonläheinen
+rievdatkeahtes	A	muuttumaton
+subárktalaš	A	subarktinen
+áigodatlaš	A	ajankohtainen, aikakaudellinen
+áššáigulavaš	A	asiaankuuluva
+diagnostalaš	A	diagnostinen
+ii-stáhtalaš	A	ei-valtiollinen
+jáhkihahtti	A	uskottava
+liberálalaš	A	liberaali, liberaalinen, vapaamielinen
+milliibáhcci	A	mieleen jäävä
+rašuvnnalaš	A	rationaalinen
+soahtehistorjjálaš	A	sotahistoriallinen
+ulbmilmeahttun	A	päämäärätön, hyödytön, tavoitteeton, tarkoitukseton
+vástitkeahtes	A	vastaamaton, ei-vastattu
+# -giel-adjektiivit (käyttäjä 2026-12-01: -kielinen-muoto)
+davvisámegiel	A	pohjoissaamenkielinen
+julevsámegiel	A	luulajansaamenkielinen
+lullisámegiel	A	eteläsaamenkielinen
+oarjelsámegiel	A	eteläsaamenkielinen
+nuortalašgiel	A	koltansaamenkielinen, itäsaamenkielinen
+ođđadárogiel	A	uusnorjankielinen

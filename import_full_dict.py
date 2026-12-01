@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 
 import dedupe
 import dialects
+import taipumattomat
 import gradation
 import inflection_class
 import semantics
@@ -1342,6 +1343,8 @@ def main():
     omat_sanat.add_paradigms(cursor)
     add_gradation(cursor)
     dialects.apply(cursor)
+    # Sijoissa taipumattomat (ollu, olu): GiellaLT:n adjektiivitaivutus pois (taipumattomat.tsv, käyttäjä 2026-12-01)
+    taipumattomat.apply(cursor)
     # Luokka vasta kirjoitusasujen yhdistämisen jälkeen, kuten --vain-taivutusluokka-ajossa: yhdistetyn sanan
     # taulukossa ovat molempien asujen muodot (oambealle ja oarpmealle), ja luokka näytetään vain, jos ne sopivat
     inflection_class.apply(cursor)

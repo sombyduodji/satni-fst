@@ -327,6 +327,8 @@ def main():
         CREATE TABLE sme_definitions (word_id INTEGER, nr INTEGER, definition TEXT, synonyms TEXT, examples TEXT);
         -- test-lahteet: sukulaissanat muissa saamen kielissä (algu_related.py, Álgu / Kotus, CC BY 4.0)
         CREATE TABLE related_sami (word_id INTEGER, lang TEXT, word TEXT);
+        -- Sijoissa taipumaton sana ja sen monikon sana (taipumattomat.py: ollu -> ollugat)
+        CREATE TABLE indecl_plural (word_id INTEGER, word TEXT);
         -- test-lahteet: Norjan saamenkieliset paikannimet (kartverket_names.py, Kartverket, CC BY 4.0)
         CREATE TABLE placenames (sme TEXT, nob TEXT, smj TEXT, sma TEXT, type TEXT, municipality TEXT);
         -- Käännösten taivutus: norja (Norsk ordbank, nob_forms.py) ja suomi (GiellaLT lang-fin, fin_forms.py).
@@ -505,6 +507,8 @@ def main():
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'sme_definitions'").fetchone():
         dst.executemany("INSERT INTO sme_definitions VALUES (?,?,?,?,?)", src.execute(
             "SELECT word_id, nr, definition, synonyms, examples FROM sme_definitions ORDER BY word_id, nr"))
+    if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'indecl_plural'").fetchone():
+        dst.executemany("INSERT INTO indecl_plural VALUES (?,?)", src.execute("SELECT word_id, word FROM indecl_plural ORDER BY word_id"))
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'related_sami'").fetchone():
         dst.executemany("INSERT INTO related_sami VALUES (?,?,?)", src.execute(
             "SELECT word_id, lang, word FROM related_sami ORDER BY word_id, lang, rowid"))
