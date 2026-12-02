@@ -1007,3 +1007,27 @@ lullisámegiel	A	eteläsaamenkielinen
 oarjelsámegiel	A	eteläsaamenkielinen
 nuortalašgiel	A	koltansaamenkielinen, itäsaamenkielinen
 ođđadárogiel	A	uusnorjankielinen
+
+# Tervehdykset (käyttäjä hyväksyi 2026-12-02; samat suomennokset kuin Sanastot-näkymässä)
+buorre beaivi	Phrase	hyvää päivää
+buorre eahket	Phrase	hyvää iltaa
+buorre iđit	Phrase	hyvää huomenta
+buorre idja	Phrase	hyvää yötä
+
+# Puuttuvat käännökset -näkymästä (1.3.0-beta.5), käyttäjä tarkisti 2026-12-02
+alitoahppu	N	korkea-aste, korkeakoulutus
+geahččalanprošeakta	N	kokeiluprojekti, koeprojekti
+giellaarena	N	kieliareena
+guolleresursa	N	kalaresurssi
+guovttegielalašvuođaruhta	N	kaksikielisyysraha
+iešmearridanriekti	N	itsemääräämisoikeus, itsemäärääminen
+julev	N	Luulaja
+kulturipmárdus	N	kulttuuriymmärrys
+kulturvuođđu	N	kulttuuriperusta
+mátkkoštusealáhus	N	matkailu, matkailuelinkeino
+oahpahusášši	N	koulutusasia, opetusasia
+ovttasbargočoahkkin	N	yhteistyökokous
+skuvlavisti	N	koulurakennus, kouluasunto
+sosiálaprošeakta	N	sosiaaliprojekti
+unnitlogugiella	N	vähemmistökieli
+veahkkegiella	N	apukieli

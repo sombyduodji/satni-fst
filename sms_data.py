@@ -68,7 +68,7 @@ def main():
                     rev[lang][s].append(word)
     entries = collections.OrderedDict()
     for (lemma, pos) in list(fin) + [k for k in nob if k not in fin]:
-        if " " in lemma or pos in ("MWE", "Abbr", "") or lemma.isupper():
+        if " " in lemma or pos in ("MWE", "Abbr", "") or lemma.isupper() or lemma.startswith("Der/"):
             continue
         e = entries.setdefault((lemma, pos), {"fin": [], "nob": [], "sme": []})
         for lang, d in (("fin", fin), ("nob", nob), ("sme", sme)):

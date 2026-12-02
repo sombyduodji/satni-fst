@@ -1257,6 +1257,18 @@ def main():
         for line in open(os.path.join(SCRIPT_DIR, "esimerkkikorjaukset.tsv"), encoding="utf-8"):
             c = line.rstrip("\n").split("\t")
             if not line.startswith("#") and len(c) == 4: example_fixes.append(c)
+    swapped = {(l, t) for f, l, t, _ in example_fixes if f == "vaihda"}
+    dropped = {(l, t) for f, l, t, _ in example_fixes if f == "pois"}
+
+    def fix_examples(lang, examples):
+        """Vaihtuneet kielet oikein päin ja vieraskieliset esimerkit pois (esimerkkikorjaukset.tsv), välilyönti pisteen edestä pois."""
+        for sme, t, src in examples:
+            if (lang, sme) in dropped:
+                continue
+            if (lang, sme) in swapped:
+                sme, t = t, sme
+            yield fix_example("sme", lang, re.sub(r"\s+\.$", ".", sme or "")), fix_example("tr", lang, t), src
+
     def fix_example(field, lang, text):
         for f, l, wrong, right in example_fixes:
             if f != field or l not in (lang, "*") or not text or wrong not in text:
@@ -1291,7 +1303,7 @@ def main():
             )
             cursor.executemany(
                 "INSERT INTO examples (word_id, lang, meaning_nr, sme, translation, source) VALUES (?, ?, ?, ?, ?, ?)",
-                [(w_id, lang, nr, fix_example("sme", lang, sme), fix_example("tr", lang, t), src) for sme, t, src in meaning["examples"]]
+                [(w_id, lang, nr, sme, t, src) for sme, t, src in fix_examples(lang, meaning["examples"])]
             )
 
         cursor.executemany(

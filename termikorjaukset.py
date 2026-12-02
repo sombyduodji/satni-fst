@@ -41,6 +41,20 @@ SMA_DROP = {("leat", "V"): {"mejtie", "lea"}, ("beroštit", "V"): {"saaht"}, ("v
             ("favorihtta", "N"): {"eeremes"}}
 
 
+# Luulajansaamen kentässä pohjoissaamen kirjaimia (č đ š; GiellaLT-tarkistus 2026-12-02): ei luulajansaamea. Riddu Riđđu on nimi, pysyy.
+SMJ_DROP = {"Iešjotjoavku": "Iešjotjuogos", "Ođđa Selánda": "Ođđa Selánnda", "Sálašjoavku": "Sálašjuogos",
+            "Pedagogalaš-psykologalaš bálvalus": "Pedagogalaš-psykologalaš dievnastus", "Spábbačiekčanlihttu": "Spábbačiekčanlihtto",
+            "Sámevuoigatvuođalávdegoddi": "Sámevuoigatvuođanammadus", "Sámi vuoigatvuođalávdegoddi": "Sámi vuoigatvuođanammadus"}
+
+
+def drop_smj(cursor):
+    n = 0
+    for lemma, bad in SMJ_DROP.items():
+        n += cursor.execute("DELETE FROM meanings WHERE lang = 'smj' AND translations = ? AND word_id IN (SELECT id FROM dictionary WHERE sme_lemma = ?)", (bad, lemma)).rowcount
+        cursor.execute("UPDATE dictionary SET smj_translation = '' WHERE sme_lemma = ? AND smj_translation = ?", (lemma, bad))
+    print(f"Luulajansaamen pohjoissaamenkieliset pois: {n}")
+
+
 def drop_sma(cursor):
     import re as _re
     n = 0
@@ -58,8 +72,18 @@ def drop_sma(cursor):
     print(f"Eteläsaamen väärät parit pois: {n} sanaa")
 
 
+def drop_pron_abbr(cursor):
+    """du ja min ovat persoonapronominin genetiivejä (du = sinun, min = meidän), mutta generaattori antoi niille lyhenteen
+    muodot (du:t, min:id). Ei omaa taulukkoa; genetiivit löytyvät pronomineista don ja mii (käyttäjä 2026-12-02)."""
+    cursor.execute("""DELETE FROM paradigms WHERE word_id IN (SELECT DISTINCT p.word_id FROM paradigms p JOIN dictionary d ON d.id = p.word_id
+        WHERE d.pos = 'Pron' AND d.subtype = 'Pers' AND p.surface LIKE '%:%')""")
+    print(f"  pronominien lyhennemuotoja pois: {cursor.rowcount}")
+
+
 def apply(cursor):
+    drop_pron_abbr(cursor)
     drop_sma(cursor)
+    drop_smj(cursor)
     for (lemma, pos), f in FREQ_FIX.items():
         cursor.execute("UPDATE dictionary SET freq = ? WHERE sme_lemma = ? AND pos = ?", (f, lemma, pos))
     if not os.path.exists(TSV):

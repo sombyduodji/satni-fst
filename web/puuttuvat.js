@@ -14,8 +14,17 @@ const PUU_MAIL_MAX = 1800;  // mailto-osoitteen enimmäispituus (Windowsin sähk
 const PUU_CLASSES = { all: null, V: ["V"], N: ["N"], A: ["A"], other: null };
 let puuLang = null, puuClass = "all", puuGroup = null, puuIdx = 0, puuRows = null, puuRowsKey = "";
 
+// Vioittunut tallenne (ei objekti, kielen arvo ei objekti, merkintä null) ei saa kaataa näkymää (yötesti 02.12.)
+const puuObj = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : null);
 function puuStore() {
-  try { return JSON.parse(localStorage.getItem(PUU_KEY) || "{}") || {}; } catch (e) { return {}; }
+  let s;
+  try { s = puuObj(JSON.parse(localStorage.getItem(PUU_KEY) || "{}")); } catch (e) { s = null; }
+  if (!s) return {};
+  for (const [lang, marks] of Object.entries(s)) {
+    if (!puuObj(marks)) { delete s[lang]; continue; }
+    for (const [id, m] of Object.entries(marks)) if (!puuObj(m)) delete marks[id];
+  }
+  return s;
 }
 function puuSave(s) {
   try { localStorage.setItem(PUU_KEY, JSON.stringify(s)); } catch (e) { /* yksityinen tila: ei tallennusta */ }
@@ -75,6 +84,8 @@ function hidePuuttuvat() {
   const was = !$("puu-view").hidden;
   $("puu-view").hidden = true;
   puuGroup = null;
+  // Suljettu näkymä ei pidä ~2 400 elementtiä muistissa (emulaattorin kestotesti 02.12.); avaus piirtää aina uudelleen
+  $("puu-body").textContent = "";
   if (was) overlayClosed();
 }
 // Takaisin: ryhmästä ryhmälistaan, sitten kiinni

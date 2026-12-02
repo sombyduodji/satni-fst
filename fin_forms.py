@@ -443,6 +443,14 @@ def proper_names(cursor):
     return names
 
 
+def also_words(cursor):
+    """Käänteisen dict-fin-sme:n yksisanaiset verbit {(sana, "V")}: samat säännöt kuin haussa (reverse_index)."""
+    if not cursor.execute("SELECT 1 FROM sqlite_master WHERE name = 'reverse_index'").fetchone():
+        return set()
+    return {(w, "V") for (w,) in cursor.execute("SELECT DISTINCT r.headword FROM reverse_index r JOIN dictionary d ON d.id = r.word_id "
+                                                "WHERE r.lang = 'fin' AND d.pos = 'V'") if re.fullmatch(r"[a-zåäöšž]{2,}[aä]", w or "")}
+
+
 def add_fin_forms(cursor):
     print("Taivutetaan suomenkieliset käännökset (GiellaLT lang-fin)...")
     cursor.execute("DROP TABLE IF EXISTS fin_forms")
@@ -452,6 +460,10 @@ def add_fin_forms(cursor):
         return
     words = sorted(w for w in translation_words(cursor, "fin", "finnish_translation", ("N", "V", "A", "Num"))
                    if not (w[1] == "Num" and w[0] in APPROXIMATE_NUMERALS))
+    # Lisäsuomennokset (fin_also, käänteinen dict-fin-sme): näkyvät kortilla ja haussa, joten myös niiden muodot
+    # (todeta, harkita, pelätä, muodostaa puuttuivat 2026-12-02)
+    also = also_words(cursor) - set(words)
+    words = sorted(set(words) | also)
     # Erisnimet (Anár = Inari, Roavvenjárga = Rovaniemi): isolla alkavat yksisanaiset suomennokset, jotta taivutettu
     # nimi tunnistetaan (Inariin -> Anárii); translation_words ottaa vain pienellä alkavat
     words = sorted(set(words) | proper_names(cursor))
@@ -608,6 +620,23 @@ def add_fin_forms(cursor):
         for c, v in cells.items():
             if len(v) > 1 and any(f not in bad for f in v):
                 cells[c] = [f for f in v if f not in bad]
+    # Lisäsuomennosten verbeistä vain muodot, jotka eivät ole jo toisen sanan muotoja: muuten rajaa = rajata, kukista =
+    # kukistaa, ikää = iätä ja siitä = siitä (sikiää) peittäisivät tavallisen sanan; perusmuodon törmätessä koko verbi pois
+    taken = {f for w, p, cells in found if (w, p) not in also for v in cells.values() for f in v}
+    taken |= {w for w, p, _ in found if (w, p) not in also}
+
+    def possessive(form):
+        """Muoto on myös substantiivin omistusliitemuoto: nimesi (nimi, ei nimetä), rajasi, palkkasi."""
+        return any(form.endswith(x) and (form[:-len(x)] in nominal or form[:-len(x)] + "n" in nominal) for x in ("ni", "si", "mme", "nne", "nsa", "nsä"))
+
+    nominal = {f for w, p, cells in found if p in ("N", "A") for v in cells.values() for f in v}
+    for word, pos, cells in found:
+        if (word, pos) not in also:
+            continue
+        if word in taken or word in ("iätä", "siitä", "omata", "laskettaa"):
+            cells.clear()
+        for c in list(cells):
+            cells[c] = [f for f in cells[c] if f not in taken and not possessive(f)]
     for word, pos, cells in found:
         forms = ";".join(f"{c}={'/'.join(cells[c])}" for c in CELLS[pos] if cells.get(c))
         if forms:

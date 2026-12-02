@@ -64,6 +64,8 @@ def load(root):
             if l is None or not (l.text or "").strip():
                 continue
             sms = l.text.strip()
+            if sms.startswith("Der/"):  # johdostunniste (Der/NomAct "verbin toiminta"), ei sana
+                continue
             info[sms]["pos"] = _pos(l.get("pos"))
             for mg_i, mg in enumerate(e.iter("mg")):
                 for tg in mg.iter("tg"):

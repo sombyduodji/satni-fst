@@ -195,6 +195,9 @@ const UI_TEXTS = {
     supportNote: `Tuki on vapaaehtoista eikä avaa mitään lisäominaisuuksia: sovellus ja sanakirja pysyvät kaikille maksuttomina.
       Tuki menee sovelluksen kehittäjälle, ei sanakirjojen tekijöille. Sanakirja-aineisto on GiellaLT:n, Divvunin,
       Giellateknon ja muiden tekijöiden työtä.`,
+    kiitosSub: "Kiitos kaikille, jotka ovat auttaneet", kiitosIntro: "Projektia tukeneet ja auttaneet henkilöt", kiitosSpecial: "Erityismaininnat",
+    kiitosAllOf: ["Kaikki alkuvaiheessa sovelluskehityksessä mukana olleet testaajat", "Suljetussa testissä mukana olleet", "Kaikki, jotka ovat lähettäneet käännöksiä tai palautetta"],
+    kiitosData: "Aineistojen tekijät ovat kohdassa Tietoa ja lisenssit.",
     supportThanks: "Giitu olu! Kiitos, että tuet saamen kieliteknologiaa!",
     supportWays: `<li><strong>Korjaa käännöksiä ja sanoja:</strong> kerro virheellisestä käännöksestä tai puuttuvasta sanasta.</li>
       <li><strong>Ilmoita virheistä:</strong> kerro, jos jokin ei toimi tai näyttää oudolta.</li>
@@ -308,7 +311,7 @@ const UI_TEXTS = {
     finCliticInfo: (q, stem, c, sme) => `${q} = ${stem} + -${c} (saameksi ${sme})`,
     didYouMean: "Tarkoititko:",
     // Liitepartikkelien merkitykset: GiellaLT dict-sme-fin / dict-sme-nob ja oppikirja (tarkistettu 2026-10-31)
-    cliticChips: "Kysymys- ja korostusliitteet", cliticNone: "ilman liitepartikkelia", cliticPick: "Valitse liite, niin taulukko näyttää muodot sen kanssa.", cliticSearched: (q, stem, c) => `Hakemasi ${q} = ${stem} + -${c}`, cliticGoOrder: "kysymyksessä verbi ensin",
+    cliticChips: "Kysymys- ja korostusliitteet", cliticNone: "ilman liitepartikkelia", cliticPick: "Valitse liite, niin taulukko näyttää muodot sen kanssa.", cliticSearched: (q, stem, c) => `Hakemasi ${q} = ${stem} + -${c}`, cliticGoOrder: "kysymyksessä verbi ensin", cliticHanOrder: "liite tulee lauseen ensimmäiseen sanaan (inhan mun mana tai munhan in mana)",
     cliticMeaning: { go: "kysymys: -ko, -kö", ge: "-kin, kieltolauseessa -kaan, -kään", nai: "-kin (länsimurteessa myönteisessä lauseessa; kieltolauseessa -ge)",
                      son: "kysymys: -kohan, -köhän (mahtaako)", han: "-han, -hän" },
     formIn: (q, forms, lang) => `<b>${q}</b> ≈ ${forms} <span class="muted small">(${lang === "fin" ? "suomeksi" : "norjaksi"}, likimäärin)</span>`,
@@ -582,6 +585,9 @@ const UI_TEXTS = {
     supportNote: `Støtten er frivillig og gir ingen ekstra funksjoner: appen og ordboken forblir gratis for alle.
       Støtten går til appens utvikler, ikke til dem som har laget ordbøkene. Ordbokdataene er arbeidet til GiellaLT, Divvun,
       Giellatekno og andre bidragsytere.`,
+    kiitosSub: "Takk til alle som har hjulpet", kiitosIntro: "Personer som har støttet og hjulpet prosjektet", kiitosSpecial: "Spesiell takk til",
+    kiitosAllOf: ["Alle testerne som var med tidlig i utviklingen", "Deltakerne i den lukkede testen", "Alle som har sendt oversettelser eller tilbakemeldinger"],
+    kiitosData: "De som har laget ordbokdataene, står under Om og lisenser.",
     supportThanks: "Giitu olu! Takk for at du støtter samisk språkteknologi!",
     supportWays: `<li><strong>Rett oversettelser og ord:</strong> si fra om feil oversettelser eller ord som mangler.</li>
       <li><strong>Meld fra om feil:</strong> si fra hvis noe ikke virker eller ser rart ut.</li>
@@ -691,7 +697,7 @@ const UI_TEXTS = {
     cliticInfo: (q, stem, parts) => `${q} = ${stem} + ${parts}`,
     finCliticInfo: (q, stem, c, sme) => `${q} = ${stem} + -${c} (på samisk ${sme})`,
     didYouMean: "Mente du:",
-    cliticChips: "Spørre- og fokuspartikler", cliticNone: "uten partikkel", cliticPick: "Velg en partikkel for å se formene med den.", cliticSearched: (q, stem, c) => `Søket ditt ${q} = ${stem} + -${c}`, cliticGoOrder: "i spørsmål kommer verbet først",
+    cliticChips: "Spørre- og fokuspartikler", cliticNone: "uten partikkel", cliticPick: "Velg en partikkel for å se formene med den.", cliticSearched: (q, stem, c) => `Søket ditt ${q} = ${stem} + -${c}`, cliticGoOrder: "i spørsmål kommer verbet først", cliticHanOrder: "partikkelen festes til det første ordet i setningen (inhan mun mana eller munhan in mana)",
     cliticMeaning: { go: "spørrepartikkel", ge: "også, i nektende setning: heller, engang", nai: "også (vestlig dialekt, i bekreftende setning; i nektende setning -ge)",
                      son: "i spørsmål: mon tro", han: "vel, jo" },
     formIn: (q, forms, lang) => `<b>${q}</b> ≈ ${forms} <span class="muted small">(${lang === "fin" ? "på finsk" : "på norsk"}, omtrent)</span>`,
@@ -962,6 +968,9 @@ UI_TEXTS.en = {
   supportNote: `Support is voluntary and does not unlock any extra features: the app and the dictionary stay free for everyone.
     Support goes to the developer of the app, not to the authors of the dictionaries. The dictionary data is the work of
     GiellaLT, Divvun, Giellatekno and other authors.`,
+  kiitosSub: "Thanks to everyone who has helped", kiitosIntro: "People who have supported and helped the project", kiitosSpecial: "Special thanks",
+  kiitosAllOf: ["All the testers who took part early in development", "Participants in the closed test", "Everyone who has sent translations or feedback"],
+  kiitosData: "The makers of the dictionary data are listed under About and licences.",
   supportThanks: "Giitu olu! Thank you for supporting Sámi language technology!",
   supportWays: `<li><strong>Fix translations and words:</strong> tell me about a wrong translation or a missing word.</li>
     <li><strong>Report errors:</strong> tell me if something doesn't work or looks odd.</li>
@@ -1073,7 +1082,7 @@ UI_TEXTS.en = {
   cliticInfo: (q, stem, parts) => `${q} = ${stem} + ${parts}`,
   finCliticInfo: (q, stem, c, sme) => `${q} = ${stem} + -${c} (in Sámi ${sme})`,
   didYouMean: "Did you mean:",
-  cliticChips: "Question and focus endings", cliticNone: "no ending", cliticPick: "Pick an ending to see the forms with it.", cliticSearched: (q, stem, c) => `You searched ${q} = ${stem} + -${c}`, cliticGoOrder: "in questions the verb comes first",
+  cliticChips: "Question and focus endings", cliticNone: "no ending", cliticPick: "Pick an ending to see the forms with it.", cliticSearched: (q, stem, c) => `You searched ${q} = ${stem} + -${c}`, cliticGoOrder: "in questions the verb comes first", cliticHanOrder: "the ending goes on the first word of the clause (inhan mun mana or munhan in mana)",
   cliticMeaning: { go: "question (yes/no)", ge: "also; in negative sentences: either", nai: "also (western dialect, in affirmative sentences; in negative sentences -ge)", son: "in questions: I wonder", han: "after all, you know" },
   formIn: (q, forms, lang) => `<b>${q}</b> ≈ ${forms} <span class="muted small">(${lang === "fin" ? "in Finnish" : lang === "nob" ? "in Norwegian" : "in English"}, approximately)</span>`,
   viaForm: (q, base, sme, tag) => `<b>${q}</b> = ${base}` + (sme ? ` ≈ <b>${sme}</b> <span class="muted small">(${tag}, approximately)</span>` : ` <span class="muted small">(base form)</span>`),

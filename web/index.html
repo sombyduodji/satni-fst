@@ -276,6 +276,26 @@
     <a class="coffee-btn" href="https://buymeacoffee.com/sombyduodji" target="_blank" rel="noopener"><img src="icons/coffee.svg" alt="">Buy me a coffee</a>
     <p class="muted small" data-i18n="supportNote"></p>
     <p data-i18n="supportThanks"></p>
+    <button type="button" class="kiitos-card" id="kiitos-open" aria-haspopup="dialog" hidden>
+      <span class="kiitos-stripe" aria-hidden="true"></span>
+      <svg class="kiitos-heart" viewBox="0 0 100 94" aria-hidden="true"><!-- Sydän saamen lipun väreissä, kuten logon pisara (packaging/icon/satni-icon.svg) -->
+        <defs><clipPath id="kh-clip"><path d="M50 92 C22 72 3 53 3 30 A25 25 0 0 1 50 19 A25 25 0 0 1 97 30 C97 53 78 72 50 92 Z"/></clipPath>
+          <clipPath id="kh-l"><rect width="50" height="100"/></clipPath><clipPath id="kh-r"><rect x="50" width="50" height="100"/></clipPath></defs>
+        <g clip-path="url(#kh-clip)"><rect width="44" height="100" fill="#dc241f"/><rect x="44" width="6" height="100" fill="#007229"/><rect x="50" width="6" height="100" fill="#ffce00"/><rect x="56" width="44" height="100" fill="#0035ad"/></g>
+        <g fill="none" stroke-width="6"><circle cx="50" cy="46" r="20" stroke="#0035ad" clip-path="url(#kh-l)"/><circle cx="50" cy="46" r="20" stroke="#dc241f" clip-path="url(#kh-r)"/></g></svg>
+      <span class="kiitos-txt"><b lang="se">Giitu!</b><small data-i18n="kiitosSub"></small></span>
+      <span class="kiitos-chev" aria-hidden="true">›</span>
+    </button>
+    <form method="dialog" class="dialog-actions">
+      <button class="chip-btn" data-i18n="close">Sulje</button>
+    </form>
+  </dialog>
+
+  <!-- Kiitos auttajille (avautuu tämän ikkunan kortista; app.js: KIITOS) -->
+  <dialog id="kiitos-dlg" class="kiitos-dlg" aria-labelledby="kiitos-title">
+    <div class="kiitos-hero"><h2 id="kiitos-title" lang="se">Giitu!</h2><p id="kiitos-intro" data-i18n="kiitosIntro"></p><span class="kiitos-stripe" aria-hidden="true"></span></div>
+    <div id="kiitos-groups"></div>
+    <p class="muted small" data-i18n="kiitosData"></p>
     <form method="dialog" class="dialog-actions">
       <button class="chip-btn" data-i18n="close">Sulje</button>
     </form>

@@ -39,3 +39,31 @@ sme	*	albamanan	albmanan
 sme	*	márkánii	márkanii
 sme	*	sentimehttera	sentimehtera
 sme	*	leat addan	leat addán
+# 2026-12-02 (GiellaLT-tarkistus): saamen teksti ja käännös vaihtuneet keskenään (vaihda), vieraskielinen esimerkki ilman saamea (pois)
+vaihda	spa	oficina de expedición de documentos oficiales	-
+vaihda	spa	soberanía nacional	-
+vaihda	spa	Los árboles ardieron en llamaradas.	-
+vaihda	spa	Esa sociedad está degenerando.	-
+vaihda	spa	Esas casas son grandes y en ellas hay muchas habitaciones.	-
+vaihda	spa	Para empezar a practicar hay que esperar a aprobar todas las asignaturas obligatorias.	-
+vaihda	spa	El jefe expulsó al empleado.	-
+vaihda	spa	Un buen perro ahuyenta a los lobos.	-
+vaihda	spa	El autobús se retrasa.	-
+vaihda	spa	La entrada en vigor de la ley se hace esperar.	-
+vaihda	spa	un hierro al rojo vivo	-
+vaihda	spa	El agua es más saludable que el vino.	-
+vaihda	spa	reír ante una situación	-
+vaihda	spa	Nos enseñó las joyas, a cual más hermosa.	-
+vaihda	spa	a lo largo de río	-
+vaihda	fin	lainehtiva meri	-
+pois	spa	Consiguió dinero, con el que se compró un coche nuevo.	-
+pois	fin	Gjennom valget stemmer vi på representanter til kommunestyret og fylkestinget.	-
+sme	*	sádjái	sadjái
+sme	*	laibi	láibi
+sme	*	vattisvuođa	váttisvuođa
+sme	*	mailmmisoađis	máilmmisoađis
+sme	*	čada sivu	čađa sivu
+sme	*	gaskaváhku	gaskavahku
+sme	*	mátkoštat	mátkkoštat
+sme	*	deaivadit	deaivvadit
+sme	*	Mun lea láhčán	Mun lean láhčán

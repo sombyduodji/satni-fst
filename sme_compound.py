@@ -24,6 +24,10 @@ ANALYSERS = [os.path.join(buildpaths.FST, "analyser-gt-norm.hfstol"),
              os.path.join(SCRIPT_DIR, "src", "fst", "analyser-gt-norm.hfst")]
 
 
+# Sama alkumuoto kahdesta yhtä yleisestä sanasta: tunnetumpi tai suomennettu (nástte = násti "tähti", ei náste "laukkiotsa")
+PINNED = {"nástte": "násti", "lihtora": "liđor", "darfesámmála": "darfesámil", "áhttáma": "áhti"}
+
+
 def _candidates(lemma):
     out = {lemma}
     if lemma[-1] in VOWELS:
@@ -79,7 +83,8 @@ def analysed_rows(src):
     lemmas = {w[1] for w in words}
     for c, cands in gen.items():
         analyses = ana.get(c + "báiki", [])
-        for lemma, pos, freq in sorted(cands, key=lambda x: -x[2]):
+        # Tasapelissä sana itse ensin, sitten aakkosjärjestys: joukon järjestys vaihteli ajoittain (12.–17 riviä viennissä, 2026-12-02)
+        for lemma, pos, freq in sorted(cands, key=lambda x: (-x[2], x[0] != c, x[0], x[1])):
             if any(a.startswith(f"{lemma}+{pos}+") and "+Cmp" in a and "#báiki" in a for a in analyses):
                 if c in lemmas and lemma != c:
                     break
@@ -109,4 +114,7 @@ def rows(src):
     for c, (freq, lemma) in analysed_rows(src).items():
         if c not in best or freq > best[c][0]:
             best[c] = (freq, lemma)
+    for c, lemma in PINNED.items():
+        if c in best:
+            best[c] = (0, lemma)
     return sorted((c, lemma) for c, (_, lemma) in best.items())
