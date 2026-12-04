@@ -64,7 +64,7 @@ const DEFAULT_SETTINGS = {
   // ovat 1.2.0:sta lähtien tavallisia työkaluja, oletuksena päällä (käyttäjä 2026-11-28);
   // kokeellisia:
   // tableTr = muotojen käännökset taivutustaulukossa, apertium = Apertiumin norjan käännökset, pivotFin = suomennosehdotukset. experimental: vanha yhteinen kytkin (= ocr), siirretään exp.ocr:ään.
-  exp: { ocr: true, lause: true, tableTr: false, apertium: false, pivotFin: false, engMt: false, spaMt: false, deuMt: false, pair: true },
+  exp: { ocr: true, lause: true, tableTr: false, apertium: false, pivotFin: false, engMt: false, spaMt: false, deuMt: false, pair: true, kg: false },
   // Kuvasta haku: suunta ("sme" = saamen teksti, "ui" = käyttöliittymän kielen teksti), merkintätapa ja väri
   ocrFrom: "sme", ocrTo: "", ocrStyle: "frame",
   // Valokuvahaun omat kielet (asetukset → Työkalut → Valokuvahaku): kuvan lisäkielet (inari, koltta) ja käännöskielet
@@ -1138,7 +1138,7 @@ const smsPlain = (s) => (s || "").toLowerCase().replace(/[ʹ'’ʼ]/g, "").repla
 // eikä niitä kytketä uudelleen. Julkaistussa versiossa ei mitään.
 const CHANNEL_DEFAULTS = "v1";
 // Myöhemmin lisätyt ominaisuudet: kytketään päälle kerran myös testaajille, joilla v1 on jo käytetty (satni-channel-features)
-const CHANNEL_FEATURES = { deuMt: ["DEV", "BETA"], pair: ["DEV", "BETA"] };
+const CHANNEL_FEATURES = { deuMt: ["DEV", "BETA"], pair: ["DEV", "BETA"], kg: ["DEV", "BETA"] };
 function applyChannelFeatures(tag) {
   let seen = [];
   try { seen = JSON.parse(localStorage.getItem("satni-channel-features") || "[]"); } catch (e) { return false; }
@@ -9714,6 +9714,7 @@ function bindExperimental() {
     if (name === "pivotFin" && state.results.length) searchAgainKeepingWord();
     if (["engMt", "spaMt", "deuMt"].includes(name) && state.results.length) searchAgainKeepingWord();
     if (name === "pair" && !state.results.length && state.query) search(state.query, 0, false);
+    if (name === "kg") { if (!on && typeof hideKielioppi === "function") hideKielioppi(); if ($("sanasto-view") && !$("sanasto-view").hidden && typeof renderSanastoGrid === "function") renderSanastoGrid(); }
   };
   // Kokeelliset kytkimet ovat kahdella asetussivulla (Työkalut: valokuvahaku ja lausekääntäjä; Kokeelliset käännökset)
   $("settings-view").addEventListener("change", (e) => {
@@ -9724,7 +9725,7 @@ function bindExperimental() {
     if (name === "ocr" || name === "lause") { set(name, true); return; }
     e.target.checked = false;  // päälle vasta, kun käyttäjä hyväksyy
     pending = name;
-    const key = { ocr: "expOcr", lause: "lauseTitle", tableTr: "expTableTr", apertium: "expApertium", pivotFin: "expPivotFin", engMt: "expEngMt", spaMt: "expSpaMt", deuMt: "expDeuMt", pair: "expPair" }[name];
+    const key = { ocr: "expOcr", lause: "lauseTitle", tableTr: "expTableTr", apertium: "expApertium", pivotFin: "expPivotFin", engMt: "expEngMt", spaMt: "expSpaMt", deuMt: "expDeuMt", pair: "expPair", kg: "expKg" }[name];
     $("exp-dlg-title").textContent = t(key);
     $("exp-dlg-body").innerHTML = t(name === "lause" ? "expLauseInfo" : key + "Info");
     $("exp-dlg").showModal();

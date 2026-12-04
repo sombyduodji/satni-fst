@@ -39,6 +39,7 @@ const UI_TEXTS = {
     experimentalHint: "Konekäännöksiä ja ehdotuksia sanoille, joilla ei ole käännöstä sanakirjoissa. Ne ovat vielä kehitteillä, ja niissä voi olla virheitä. Palaute auttaa!",
     // Lausekääntäjä (test-lauseet, lauseet.js)
     lauseTitle: "Lausekääntäjä", lauseBadge: "kokeilu", lauseShort: "Lause", ocrShort: "Kuva", expLauseDesc: "Lyhyt lause suomesta saameksi tai saamesta suomeksi. Avataan Lause-painikkeesta.", lauseDirLabel: "Käännöksen suunta", lauseDirFi: "suomi → saame", lauseDirSme: "saame → suomi", lauseHintSme: "Kirjoita pohjoissaamenkielinen lause. Napauta sanaa nähdäksesi merkitykset tai korjataksesi sanan.", lausePlaceholderSme: "Mun boađán ihttin.", lauseWordsSme: "Sanat · napauta muuttaaksesi",
+    expKg: "Kielioppi", expKgDesc: "Taivutus ryhmittäin ja astevaihtelu Sanastoissa", expKgInfo: `<p>Sanastoihin tulee Kielioppi: substantiivien, verbien, adjektiivien, pronominien ja lukusanojen taivutusryhmät sääntöineen ja esimerkkeineen sekä astevaihtelun taulukko. Voit myös kokeilla, mihin ryhmään oma sana kuuluu.</p><p>Selitykset odottavat vielä saamen opettajan tarkistusta, joten niissä voi olla virheitä. Palaute auttaa!</p>`,
     expLauseInfo: `<p>Alapalkkiin (leveällä näytöllä yläpalkkiin) tulee <svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 10h6"/><path d="M12 7.5l2.5 2.5-2.5 2.5"/></svg> Lause-painike, joka avaa lausekääntäjän: kirjoita lyhyt suomenkielinen lause, niin sovellus
       tekee siitä pohjoissaamenkielisen lauseen sanakirjan sanoista ja taivutusmuodoista.</p>
       <p>Jokainen sana näkyy omana laatikkonaan; napauttamalla voit vaihtaa tulkinnan tai saamen sanan. Lause on
@@ -209,7 +210,7 @@ const UI_TEXTS = {
     betaOnTitle: "Tämä on testiversio (BETA)", betaOnOk: "Selvä",
     betaOnBody: `<p>Tässä BETA-versiossa uudet ominaisuudet ovat valmiiksi päällä, jotta voit testata ne:</p>
       <ul><li>englannin ja espanjan konekäännökset (englanti ja espanja käännöskielinä)</li><li>suomennosehdotukset</li>
-      <li>koltansaame sanakorteilla ja haussa</li><li>saksa (konekäännös, BETA)</li></ul>
+      <li>koltansaame sanakorteilla ja haussa</li><li>saksa (konekäännös, BETA)</li><li>Kielioppi Sanastoissa (Työkalut; selitykset vielä tarkistamatta)</li></ul>
       <p>Ne ovat konekäännöksiä ja voivat olla vääriä. Voit kytkeä ne pois kohdasta Asetukset → Käännöskielet, niin näet
       sovelluksen kuten tavallinen käyttäjä. Palaute auttaa!</p>`,
     expDeuMt: "Saksa", expDeuMtDesc: "Konekäännös noin 5 700 sanalle, kun vähintään 3 lähdettä on samaa mieltä. Ei sanakirjaa.",
@@ -432,6 +433,7 @@ const UI_TEXTS = {
     experimental: "Eksperimentelle oversettelser", experimentalOn: "På", experimentalOff: "Av",
     experimentalHint: "Maskinoversettelser og forslag for ord som ikke har oversettelse i ordbøkene. De er fortsatt under utvikling og kan inneholde feil. Tilbakemeldinger hjelper!",
     lauseTitle: "Setningsoversetter", lauseBadge: "prøve", lauseShort: "Setning", ocrShort: "Bilde", expLauseDesc: "Kort finsk setning til samisk. Åpnes med Setning-knappen (bare finsk brukergrensesnitt).", lauseDirLabel: "Retning", lauseDirFi: "finsk → samisk", lauseDirSme: "samisk → norsk", lauseHintSme: "Skriv en nordsamisk setning. Trykk på et ord for å se betydningene eller rette ordet.", lausePlaceholderSme: "Mun boađán ihttin.", lauseWordsSme: "Ordene · trykk for å endre",
+    expKg: "Grammatikk", expKgDesc: "Bøying etter grupper og stadieveksling i Ordlister", expKgInfo: `<p>Ordlister får Grammatikk: hvordan substantiv, verb, adjektiv, pronomen og tallord bøyes, gruppe for gruppe, med regler og eksempler, og en tabell over stadieveksling. Du kan også prøve hvilken gruppe et eget ord hører til.</p><p>Forklaringene er ennå ikke kontrollert av en samisklærer, så de kan inneholde feil. Tilbakemeldinger hjelper!</p>`,
     expLauseInfo: `<p>I bunnlinjen (på bred skjerm i topplinjen) kommer en <svg class="tip-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 10h6"/><path d="M12 7.5l2.5 2.5-2.5 2.5"/></svg> Setning-knapp som åpner setningsoversetteren: skriv en kort setning på finsk, så
       lager appen en nordsamisk setning av ordboksordene og bøyningsformene. Den virker bare med finsk brukergrensesnitt.</p>
       <p>Hvert ord vises i sin egen boks; trykk for å bytte tolkning eller samisk ord. Setningen er omtrentlig: den passer
@@ -596,7 +598,7 @@ const UI_TEXTS = {
     betaOnTitle: "Dette er en testversjon (BETA)", betaOnOk: "Greit",
     betaOnBody: `<p>I denne BETA-versjonen er de nye funksjonene slått på, så du kan teste dem:</p>
       <ul><li>engelske og spanske maskinoversettelser (engelsk og spansk som oversettelsesspråk)</li><li>finske forslag</li>
-      <li>skoltesamisk på ordkort og i søk</li><li>tysk (maskinoversettelse, BETA)</li></ul>
+      <li>skoltesamisk på ordkort og i søk</li><li>tysk (maskinoversettelse, BETA)</li><li>Grammatikk i Ordlister (Verktøy; forklaringene er ennå ikke kontrollert)</li></ul>
       <p>Det er maskinoversettelser og kan være feil. Du kan slå dem av under Innstillinger → Oversettelsesspråk for å se
       appen slik en vanlig bruker ser den. Tilbakemeldinger hjelper!</p>`,
     expDeuMt: "Tysk", expDeuMtDesc: "Maskinoversettelse for rundt 5 700 ord, når minst 3 kilder er enige. Ingen ordbok.",
@@ -817,6 +819,7 @@ UI_TEXTS.en = {
   experimental: "Experimental translations", experimentalOn: "On", experimentalOff: "Off",
   experimentalHint: "Machine translations and suggestions for words that have no translation in the dictionaries. They are still being developed and may contain mistakes. Feedback helps!",
   lauseTitle: "Sentence translator", lauseBadge: "trial", lauseShort: "Sentence", ocrShort: "Photo", expLauseDesc: "A short Finnish sentence into Sámi. Opened from the Sentence button (Finnish user interface only).", lauseDirLabel: "Direction", lauseDirFi: "Finnish → Sámi", lauseDirSme: "Sámi → English", lauseHintSme: "Write a North Sámi sentence. Tap a word to see its meanings or correct it. The English is rough: many words have only machine-translated English.", lausePlaceholderSme: "Mun boađán ihttin.", lauseWordsSme: "Words · tap to change",
+  expKg: "Grammar", expKgDesc: "Inflection by group and consonant gradation in Word lists", expKgInfo: `<p>Word lists get a Grammar section: the inflection groups of nouns, verbs, adjectives, pronouns and numerals with rules and examples, and a consonant gradation table. You can also try which group a word of your own belongs to.</p><p>The explanations have not yet been checked by a Sámi teacher, so they may contain mistakes. Feedback helps!</p>`,
   expLauseInfo: `<p>The sentence translator turns a short Finnish sentence into North Sámi, and a North Sámi sentence into Finnish. It works only in the Finnish user interface.</p>`,
   lauseHint: "Write a short Finnish sentence. Tap a word to see how it was read or to change the Sámi word.",
   lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseLimit: "At most 300 characters at a time: translate long text one sentence at a time.", lauseUnknown: "unknown", lauseDidYouMean: "did you mean",
@@ -976,7 +979,7 @@ UI_TEXTS.en = {
   betaOnTitle: "This is a test version (BETA)", betaOnOk: "Got it",
   betaOnBody: `<p>In this BETA version the new features are already on, so you can test them:</p>
     <ul><li>English and Spanish machine translations (English and Spanish as translation languages)</li><li>Finnish suggestions</li>
-    <li>Skolt Sámi on word cards and in search</li><li>German (machine translation, BETA)</li></ul>
+    <li>Skolt Sámi on word cards and in search</li><li>German (machine translation, BETA)</li><li>Grammar in Word lists (Tools; explanations not yet checked)</li></ul>
     <p>They are machine translations and may be wrong. You can turn them off under Settings → Translation languages to see
     the app as a regular user does. Feedback helps!</p>`,
   expDeuMt: "German", expDeuMtDesc: "Machine translation for about 5,700 words, when at least 3 sources agree. No dictionary.",

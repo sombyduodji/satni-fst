@@ -1,6 +1,6 @@
 "use strict";
 // --- Kielioppi (käyttäjä 2026-12-03): oma näkymä, osat Taivutus (ryhmät, säännöt, oma sana) ja Astevaihtelu. Toistaiseksi
-// vain DEV-kanavalla ja suomeksi: selitykset odottavat saamen opettajan tarkistusta ja norjan ja englannin käännöksiä.
+// Työkalut-asetuksen BETA-kytkimellä (DEV: päällä): selitykset odottavat saamen opettajan tarkistusta ja norjan ja englannin käännöksiä.
 // Sanan ryhmä päätellään sen omista muodoista: ryhmä näytetään vain, kun sen säännöt antavat kaikki sanakirjan muodot
 // (substantiivit, verbit ja adjektiivit; mallin mittaus 2026-12-03: 68 992 sanaa ryhmässä, 1 797 ei missään).
 (() => {
@@ -362,7 +362,8 @@ function drawA() {
     (body ? `<table class="kg-at"><colgroup><col><col><col><col></colgroup><thead><tr><th scope="col">III</th><th scope="col">II</th><th scope="col">I</th><th scope="col">${L("Sanoissa")}</th></tr></thead><tbody>${body}</tbody></table>` : d ? "" : `<p class="kg-msg no">${L("Ei osumia. Kirjoita konsonantit (hk) tai sana, jossa on astevaihtelu (jahki).")}</p>`);
 }
 // --- Avaaminen, sulkeminen ja tapahtumat ---
-const available = () => channelTag(window.SATNI_VERSION) === "DEV" && ["fi", "nb", "en"].includes(settings.uiLang);
+// Työkalut-asetuksen BETA-kytkin (käyttäjä 04.12.): DEV ja BETA kytkevät sen kerran päälle (CHANNEL_FEATURES), julkaistussa pois
+const available = () => !!settings.exp?.kg && ["fi", "nb", "en"].includes(settings.uiLang);
 function openKielioppi(part = "T") { relang(); sec = part === "A" ? "A" : "T"; open = false; path = []; if (typeof closeDrawer === "function") closeDrawer(); stopTts(); $k("kielioppi-view").hidden = false; render(); $k("kg-body").scrollTop = 0; overlayOpened(); }
 function hideKielioppi() { const was = !$k("kielioppi-view").hidden; tapGuard(); if (was && document.activeElement?.closest?.("#sanasto-view")) document.activeElement.blur(); if ($k("kg-dlg").open) $k("kg-dlg").close(); $k("kielioppi-view").hidden = true; grpLayer = 0; open = false; $k("kg-body").textContent = ""; recs.clear(); if (was) overlayClosed(); return was; }
 window.openKielioppi = openKielioppi; window.hideKielioppi = hideKielioppi; window.kgAvailable = available;
