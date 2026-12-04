@@ -20,6 +20,7 @@ from PySide6.QtGui import QDesktopServices, QIcon
 from PySide6.QtWebEngineCore import (
     QWebEnginePage, QWebEngineProfile, QWebEngineSettings, QWebEngineUrlRequestJob, QWebEngineUrlScheme,
     QWebEngineUrlSchemeHandler,
+    QWebEngineScript,
 )
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QApplication, QMainWindow
@@ -219,6 +220,15 @@ class MainWindow(QMainWindow):
         self.page = AppPage(profile, self.view)
         self.view.setPage(self.page)
         self.view.loadFinished.connect(self.on_loaded)
+        # Versionumero sivulle jo ennen sen skriptejä, ettei tekstejä tarvitse piirtää uudelleen latauksen jälkeen:
+        # uudelleenpiirto pyyhki sivulle lisätyn sisällön (Android, yötesti 04.12.; sama polku täällä)
+        early = QWebEngineScript()
+        early.setName("satni-version")
+        early.setSourceCode(f"window.SATNI_VERSION = '{VERSION}';")
+        early.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+        early.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+        early.setRunsOnSubFrames(False)
+        self.page.scripts().insert(early)
         self.setCentralWidget(self.view)
 
         # Ikkunan koko, paikka ja suurennus säilyvät (Linux: ~/.config/Satni FST/, Windows: rekisteri)
@@ -230,7 +240,8 @@ class MainWindow(QMainWindow):
     def on_loaded(self, ok):
         # Tietoa-ikkunaan työpöytäversion versionumero (teksti käyttöliittymän kielellä, ks. web/i18n.js)
         self.page.runJavaScript(
-            f"window.SATNI_VERSION = '{VERSION}'; if (window.applyStaticTexts) applyStaticTexts();"
+            f"if (window.SATNI_VERSION !== '{VERSION}') {{ window.SATNI_VERSION = '{VERSION}';"
+            " if (window.applyStaticTexts) applyStaticTexts(); }"
         )
 
     def closeEvent(self, event):

@@ -187,6 +187,9 @@ Downloaded by [`hae_lahteet.sh`](hae_lahteet.sh) from the publishers' own addres
 - **Corpus frequencies:** [SIKOR North Saami lemma frequency list 2015-10-10](http://hdl.handle.net/11509/106),
   © UiT The Arctic University of Norway (Giellatekno and Divvun), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
   [`sikor_freq.py`](sikor_freq.py) fills the frequency only for words that have none; letters and abbreviations are left out.
+- **Order of parallel forms:** [SIKOR North Saami free corpus 2015-10-10](http://hdl.handle.net/11509/100),
+  © UiT The Arctic University of Norway (Giellatekno and Divvun) and the Norwegian Sámi Parliament, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+  [`muotojarjestys.py`](muotojarjestys.py) uses only how often each word form occurs, to list the more common of two accepted forms first.
 - **Possessive word forms:** [SIKOR North Saami free corpus 2015-10-10](http://hdl.handle.net/11509/100),
   © UiT The Arctic University of Norway (Giellatekno and Divvun) and the Norwegian Sámi Parliament, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
   [`sme_extra.py`](sme_extra.py) takes only the list of word forms that occur in the corpus (no text) and keeps possessive

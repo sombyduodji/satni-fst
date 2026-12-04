@@ -64,7 +64,7 @@ def load(root):
             if l is None or not (l.text or "").strip():
                 continue
             sms = l.text.strip()
-            if sms.startswith("Der/"):  # johdostunniste (Der/NomAct "verbin toiminta"), ei sana
+            if sms.startswith("Der/") or "??" in sms:  # johdostunniste (Der/NomAct "verbin toiminta"), ei sana; lähteen epävarma sana (ǩiiddõs ???)
                 continue
             info[sms]["pos"] = _pos(l.get("pos"))
             for mg_i, mg in enumerate(e.iter("mg")):
@@ -74,7 +74,7 @@ def load(root):
                         continue
                     for t_i, t in enumerate(tg.iter("t")):
                         word = _norm(t.text)
-                        if word:
+                        if word and word != "xxx":  # xxx = lähteen täyttämättä jäänyt käännös
                             info[sms][lang].append(word)
                             rev[lang][word][sms].add("first" if mg_i == 0 and t_i == 0 else "mul")
     for lang in rev:
@@ -84,12 +84,14 @@ def load(root):
                 if l is None or not (l.text or "").strip():
                     continue
                 word = _norm(l.text)
+                if word == "xxx":
+                    continue
                 for tg in e.iter("tg"):
                     if tg.get(XML_LANG) != "sms":
                         continue
                     for t in tg.iter("t"):
                         sms = (t.text or "").strip()
-                        if sms:
+                        if sms and "??" not in sms:
                             rev[lang][word][sms].add("dir")
                             if not info[sms]["pos"]:
                                 info[sms]["pos"] = _pos(t.get("pos") or l.get("pos"))

@@ -35,6 +35,7 @@ fi
 
 # Web-käyttöliittymän sanakirja (~40 Mt) satni.db:stä
 [ -n "$SKIP_EXPORT" ] || python3 export_web_data.py || exit 1
+python3 check_web_data.py || exit 1
 
 docker build -q -t satni-fst-qt-build packaging/qt >/dev/null || exit 1
 docker run --rm \

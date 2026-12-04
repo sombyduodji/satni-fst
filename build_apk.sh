@@ -30,6 +30,7 @@ else
 fi
 
 [ -f web/data/satni-web.db.gz ] || python3 export_web_data.py || exit 1
+python3 check_web_data.py || exit 1
 [ -n "$SKIP_VERSION_BUMP" ] || python3 bump_version.py || exit 1
 VERSION=$(python3 -c "import version; print(version.VERSION)") || exit 1
 VERSION_CODE=$(python3 -c "import version; print(version.VERSION_CODE)") || exit 1

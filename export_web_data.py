@@ -18,6 +18,7 @@ import subprocess
 import unicodedata
 
 import apertium_data
+import muotojarjestys
 import pivot_fin
 import sanaperhe
 import der_fin
@@ -43,6 +44,19 @@ BRACKETED = re.compile(r"\s*\([^()]*\)\s*")
 # Erikoiskirjaimet, joita Unicode-hajotus ei pura (č, á, ñ, å purkautuvat itsestään)
 EXTRA_LETTERS = str.maketrans({"đ": "d", "ŋ": "n", "ŧ": "t", "æ": "ae", "ø": "o", "ß": "ss", "ł": "l"})
 
+
+
+def paradigm_rows(src):
+    """Taivutusmuodot tuontijärjestyksessä; rinnakkaismuodoista yleisin ensin (muotojarjestys.tsv)"""
+    first = muotojarjestys.read()
+    names = {i: (w, p) for i, w, p in src.execute("SELECT id, sme_lemma, pos FROM dictionary")}
+    rows = src.execute("SELECT word_id, tag, surface, grade FROM paradigms ORDER BY word_id, rowid").fetchall()
+    start = {}  # (sana, tagi) -> solun ensimmäinen rivi; kahden kirjoitusasun sanalla solun rivit eivät ole peräkkäin
+    for k, (w, t, s, _) in enumerate(rows):
+        at = start.setdefault((w, t), k)
+        if at < k and first.get((*names.get(w, ("", "")), t)) == s:
+            rows[at], rows[k] = rows[k], rows[at]
+    return rows
 
 
 def eng_mt_table(src, lang="eng"):
@@ -361,6 +375,8 @@ def main():
         CREATE TABLE missing_tr (word_id INTEGER PRIMARY KEY, n INTEGER, sent TEXT) WITHOUT ROWID;
         -- Tarkistamattomat ehdotukset näkymään (puuttuvat_vihjeet.py): ehdokkaat " | " eroteltuina
         CREATE TABLE missing_hint (word_id INTEGER, lang TEXT, cands TEXT, PRIMARY KEY (word_id, lang)) WITHOUT ROWID;
+        -- Auta käännöksissä: sanat ilman inarin- tai koltansaamen vastinetta ja koneellinen ehdotus (puuttuvat_sukukielet.py)
+        CREATE TABLE missing_minor (word_id INTEGER, lang TEXT, n INTEGER, cands TEXT, PRIMARY KEY (word_id, lang)) WITHOUT ROWID;
         -- Suomen käännöslistan sanat yksitellen (trans_search.fold pilkuista jaettuna): lausekääntäjän haku indeksillä
         -- LIKE '%, sana'-haun sijaan (17 ms -> 0,01 ms hakua kohden); first = 0, kun sana on listan ensimmäinen
         CREATE TABLE fin_items (item TEXT, word_id INTEGER, first INTEGER, nr INTEGER, PRIMARY KEY (item, word_id)) WITHOUT ROWID;
@@ -496,9 +512,29 @@ def main():
     dst.executemany("INSERT INTO tags VALUES (?, ?)", [(i, t) for t, i in tag_ids.items()])
     dst.executemany(
         "INSERT INTO paradigms VALUES (?,?,?,?,?)",
-        ((w, ord_, tag_ids[t], s, g) for ord_, (w, t, s, g) in
-         enumerate(src.execute("SELECT word_id, tag, surface, grade FROM paradigms ORDER BY word_id, rowid")))
+        ((w, ord_, tag_ids[t], s, g) for ord_, (w, t, s, g) in enumerate(paradigm_rows(src)))
     )
+    # Lyhyet puhekieliset rinnakkaismuodot (GiellaLT +Allegro: girjje girjji-muodon rinnalla): merkintä taulukkoon ja haetun
+    # muodon riville. Generaattori antaa ne tavallisen muodon rinnalla ilman merkintää (käyttäjä 2026-12-04: girjje).
+    dst.execute("CREATE TABLE allegro (word_id INTEGER, tag_id INTEGER, surface TEXT, PRIMARY KEY (word_id, tag_id, surface)) WITHOUT ROWID")
+    gen = "/usr/share/giella/sme/generator-gt-norm.hfstol"
+    if os.path.exists(gen) and shutil.which("hfst-lookup"):
+        multi = dst.execute("""SELECT p.word_id, d.sme_lemma, d.pos, t.tag, p.tag_id, group_concat(p.surface, '\t')
+            FROM paradigms p JOIN dictionary d ON d.id = p.word_id JOIN tags t ON t.id = p.tag_id
+            WHERE d.pos IN ('N', 'A', 'Num', 'Pron') GROUP BY p.word_id, p.tag_id HAVING count(DISTINCT p.surface) > 1""").fetchall()
+        res = subprocess.run(["hfst-lookup", "-q", gen], input="".join(f"{l}+{pos}+{tg}+Allegro\n" for _, l, pos, tg, _, _ in multi),
+                             capture_output=True, text=True).stdout
+        made = collections.defaultdict(set)
+        for line in res.split("\n"):
+            f = line.split("\t")
+            if len(f) >= 2 and not f[1].endswith("+?"):
+                made[f[0]].add(f[1])
+        al = [(w, ti, s_) for w, l, pos, tg, ti, ss in multi for s_ in set(ss.split("\t"))
+              if s_ in made.get(f"{l}+{pos}+{tg}+Allegro", ()) and len(set(ss.split("\t")) - made[f"{l}+{pos}+{tg}+Allegro"])]
+        dst.executemany("INSERT OR IGNORE INTO allegro VALUES (?,?,?)", al)
+        print(f"Lyhyet puhekieliset muodot (Allegro): {len(al)}")
+    else:
+        print("Lyhyet puhekieliset muodot: giella-sme tai hfst-lookup puuttuu, taulu tyhjä")
     dst.executemany("INSERT INTO meanings VALUES (?,?,?,?,?,?,?,?)", src.execute(
         "SELECT word_id, lang, nr, translations, explanations, restrictions, labels, geo FROM meanings "
         "ORDER BY word_id, rowid"))
@@ -529,6 +565,20 @@ def main():
     seen = collections.Counter(w.lower() for (sme,) in src.execute("SELECT sme FROM examples WHERE sme IS NOT NULL")
                                for w in re.findall(r"[\wáčđŋšŧžÁČĐŊŠŦŽ]+", sme) if not w.isdigit())
     dst.executemany("INSERT INTO sme_seen VALUES (?,?)", sorted(seen.items()))
+    # Pronominien muodot omina hakusanoina -> perussana ja muoto (muotohakusanat.py, käyttäjä 2026-12-03)
+    mh = os.path.join(SCRIPT_DIR, "muotohakusanat.tsv")
+    if os.path.exists(mh):
+        dst.execute("CREATE TABLE form_of (word_id INTEGER PRIMARY KEY, base_id INTEGER, tags TEXT) WITHOUT ROWID")
+        ids = {(l, s_): i for i, l, s_ in src.execute("SELECT id, sme_lemma, COALESCE(subtype, '') FROM dictionary WHERE pos = 'Pron' ORDER BY id DESC")}
+        have = {i for (i,) in src.execute("SELECT id FROM dictionary WHERE pos = 'Pron'")}
+        fo = []
+        for line in open(mh, encoding="utf-8"):
+            f = line.rstrip("\n").split("\t")
+            if line.startswith("#") or len(f) != 5 or (f[0], f[1]) not in ids or int(f[3]) not in have:
+                continue
+            fo.append((ids[(f[0], f[1])], int(f[3]), f[4]))
+        dst.executemany("INSERT OR IGNORE INTO form_of VALUES (?,?,?)", sorted(fo))
+        print(f"Pronominien muotohakusanat: {len(fo)}")
     puu = os.path.join(SCRIPT_DIR, "puuttuvat.tsv")
     if os.path.exists(puu):
         ids = {(l, p): i for i, l, p in src.execute("SELECT id, sme_lemma, pos FROM dictionary ORDER BY id DESC")}
@@ -549,6 +599,15 @@ def main():
                     hints.append((ids[(f[0], f[1])], f[2], f[3]))
             dst.executemany("INSERT OR IGNORE INTO missing_hint VALUES (?,?,?)", sorted(hints))
             print(f"Puuttuvien ehdotukset: {len(hints)}")
+        mp = os.path.join(SCRIPT_DIR, "puuttuvat_sukukielet.tsv")
+        if os.path.exists(mp):
+            minor = []
+            for line in open(mp, encoding="utf-8"):
+                f = line.rstrip("\n").split("\t")
+                if not line.startswith("#") and len(f) == 5 and (f[0], f[1]) in ids:
+                    minor.append((ids[(f[0], f[1])], f[2], int(f[3]), f[4]))
+            dst.executemany("INSERT OR IGNORE INTO missing_minor VALUES (?,?,?,?)", sorted(minor))
+            print(f"Inarin- ja koltansaamesta puuttuvat: {len(minor)}")
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'sme_passive'").fetchone():
         dst.executemany("INSERT OR IGNORE INTO sme_passive VALUES (?,?,?)",
                         src.execute("SELECT word_id, tag, surface FROM sme_passive ORDER BY word_id, tag"))

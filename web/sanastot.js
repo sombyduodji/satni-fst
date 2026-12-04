@@ -81,6 +81,7 @@ async function loadSanastot() {
 }
 
 function openSanastot() {
+  if (typeof sanastoOpened === "function") sanastoOpened();
   stopTts();  // sanakortin ääntämys ei jatku sanastojen päällä
   $("sanasto-view").hidden = false;
   overlayOpened();  // verkkoversion Takaisin sulkee sanastot (app.js)
@@ -167,6 +168,7 @@ function renderSanastoGrid() {
   closeFormPop();
   const lang = sanastoLang();
   $("sanasto-title").textContent = t("sanastot");
+  $("sanasto-body").classList.remove("searching");
   $("sanasto-ico").hidden = true;
   $("sanasto-back").hidden = true;
   $("sanasto-speak").hidden = true;
@@ -184,9 +186,10 @@ function renderSanastoGrid() {
   // Määrä otsikkorivillä; inarinsaamessa lisäksi selite (perusmuodot, ei ääntä)
   $("sanasto-pos").textContent = t("sanastoCount", all.length, words);
   $("sanasto-body").innerHTML = sanastoSamiSwitch() + (sanastoSami() === "smn" ? `<p class="sanasto-intro">${esc(t("sanastoIntroSmn", all.length, words))}</p>` : "") +
-    (typeof harjGridTile === "function" ? harjGridTile() : "") +
+    ((typeof sanastoTop === "function" && sanastoTop()) || (typeof harjGridTile === "function" ? harjGridTile() : "")) +
     groups.filter((g) => g.lists.length).map((g) => `<section class="sanasto-group" style="--tc: var(--flag-${g.color}); --tb: var(--btn-${g.color})">` +
       `<h3>${esc(t("sanastoGroup_" + g.id))}</h3><div class="sanasto-grid">${g.lists.map((id) => tile(byId[id], g.color)).join("")}</div></section>`).join("");
+  if (typeof sanastoHead === "function") sanastoHead(true);
   sanastoRestoreScroll("grid");
 }
 
@@ -286,6 +289,7 @@ function renderSanasto(listId) {
   $("sanasto-view").style.setProperty("--tb", `var(--btn-${grp ? grp.color : "blue"})`);
   $("sanasto-title").textContent = l.title[lang];
   const order = sanastoOrder();
+  if (typeof sanastoHead === "function") sanastoHead(false);
   $("sanasto-pos").textContent = order.includes(listId) ? `${order.indexOf(listId) + 1} / ${order.length}` : "";
   $("sanasto-body").onscroll = null;
   $("sanasto-ico").innerHTML = sanastoSvg(l.icon);
@@ -943,7 +947,7 @@ function bindSanastot() {
   overlayLayerFns.push(() => (!$("sanasto-view").hidden && sanastoAuki ? 1 : 0));  // lista ruudukon päällä (app.js)
   const closeOcrBase = window.closeOcr;
   // Androidin takaisin-ele: ensin avoin ikkuna (esim. virheilmoitus), sitten sanastot
-  const closeDialog = () => { const d = document.querySelector("dialog[open]"); if (d) d.close(); return !!d; };
+  const closeDialog = () => { const d = topDialog(); if (d) d.close(); return !!d; };
   window.closeOcr = () => closeDialog() || closeSanastot() || (closeOcrBase ? closeOcrBase() : false);
   const backBase = window.backToOcr;
   window.backToOcr = () => {
@@ -974,7 +978,7 @@ function bindSanastot() {
   body.addEventListener("pointercancel", cancel);
   body.addEventListener("contextmenu", (e) => { if (e.target.closest(".sw")) e.preventDefault(); });
   body.addEventListener("click", (e) => {
-    const tile = e.target.closest(".sanasto-tile, .sn-btn[data-list]");
+    const tile = e.target.closest(".sanasto-tile[data-list], .sn-btn[data-list], .kg-sug[data-list]");
     if (tile) { if (!sanastoAuki) sanastoKeepScroll("grid"); return renderSanasto(tile.dataset.list); }
     const lang = e.target.closest(".pl-opt");
     if (lang) { try { localStorage.setItem("satni-peli-sami", JSON.stringify(lang.dataset.sami)); } catch (err) { /* ei tallennusta */ } return renderSanastoGrid(); }

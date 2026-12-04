@@ -1092,6 +1092,9 @@ def find_fst_prefixes(words, analyses):
     return prefixes
 
 
+KNOWN_ACC_FORMS = [("Sg+Acc", "+Sg+Acc+Known")]
+
+
 def forms_for(pos, prefix):
     if pos == "V":
         return VERB_FORMS
@@ -1099,6 +1102,9 @@ def forms_for(pos, prefix):
         return ADJECTIVE_FORMS
     if pos == "Pron" and any(p in prefix.split("+") for p in PERSONS):
         return PERSONAL_PRONOUN_FORMS
+    if pos == "Pron" and any(p in prefix.split("+") for p in ("Interr", "Rel")):
+        # mii: akkusatiivi máid / maid ja tunnetusta joukosta man (+Known, Oahpa: "Man don siđat?"); käyttäjä 2026-12-03
+        return NUM_PRON_FORMS + KNOWN_ACC_FORMS
     if pos in ("Num", "Pron"):
         return NUM_PRON_FORMS
     if pos == "N":

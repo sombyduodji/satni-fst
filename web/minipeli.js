@@ -377,8 +377,10 @@ function renderPeliMenu() {
   const row = (m, i) => {
     const best = bests[i], goal = Math.max(1, Math.min(30, peliPool(m.id, sami, peliListenOn(sami)).length));
     // Kesken jäänyt peli joko nykyinen tai muistiin jätetty (käyttäjätesti 2026-11-30: toisen pelin aloitus hävitti sen)
-    const paused = peliPaused()[peliPausedKey({ mode: m.id, write: peliWrite, listen: peliListenOn(sami), sami })];
-    const cur = run && run.mode === m.id ? run : paused?.q ? paused : null;
+    const key = peliMenuKey(m.id, sami);
+    const paused = peliPaused()[key];
+    // Nykyinen peli jatkuu vain samoilla valinnoilla (tyyli, kuuntelu, kieli, elämät); muuten valikko aloittaa uuden
+    const cur = run?.q && run.mode === m.id && peliPausedKey(run) === key ? run : paused?.q ? paused : null;
     const unfinished = !!cur;
     return `<button type="button" class="peli-tile pm-row${unfinished ? " unfinished" : ""}" data-mode="${m.id}"${unfinished ? ' data-resume="1"' : ""} style="--tc: var(--flag-${m.color}); --tb: var(--btn-${m.color})">` +
       `<span class="pt-ico">${peliModeIcon(m.id)}</span><span class="pm-text"><span class="pt-name">${esc(T.modes[m.id][0])}` +
@@ -595,18 +597,23 @@ function renderPeliOver(chosen) {
 }
 
 // Kesken jääneet pelit pelityypeittäin (tyyli, kuuntelu ja saamen kieli avaimessa): uuden pelin aloitus ei hävitä toista
-const peliPausedKey = (r) => `${r.mode}|${r.write ? 1 : 0}|${r.listen ? 1 : 0}|${r.sami || "sme"}`;
+// Elämien määrä kuuluu avaimeen: kolmen elämän kesken jäänyt peli ei jatku, kun valintana on yksi yritys (yötesti 01.12.)
+const peliPausedKey = (r) => `${r.mode}|${r.write ? 1 : 0}|${r.listen ? 1 : 0}|${r.sami || "sme"}|${r.maxLives || 1}`;
+// Valikon nykyisten valintojen avain (tyyli, kuuntelu, kieli, elämät)
+const peliMenuKey = (mode, sami = peliMenuSami()) => peliPausedKey({ mode, write: peliWrite, listen: peliListenOn(sami), sami, maxLives: peliLives() });
 const peliPaused = () => peliStore.get("satni-peli-paused", {}) || {};
 function peliStart(mode) {
   peliStopAudio();
   peliBusy = false;  // edellisen pelin peukalon ajastin ei estä uuden pelin vastauksia
   const paused = peliPaused();
-  if (peliRun?.q) paused[peliPausedKey(peliRun)] = peliRun;
-  const key = peliPausedKey({ mode, write: peliWrite, listen: peliListenOn(), sami: peliMenuSami() });
+  const curKey = peliRun?.q ? peliPausedKey(peliRun) : null;
+  if (curKey) paused[curKey] = peliRun;
+  const key = peliMenuKey(mode);
   const resume = paused[key];
   delete paused[key];
   peliStore.set("satni-peli-paused", paused);
-  if (resume?.q && peliRun?.mode !== mode) { peliRun = resume; peliSave(); renderPeliQuestion(); return; }
+  // Jatketaan muistiin jäänyttä peliä, ellei se ole juuri tämä käynnissä oleva (silloin Uusi peli aloittaa alusta)
+  if (resume?.q && curKey !== key) { peliRun = resume; peliSave(); renderPeliQuestion(); return; }
   peliRun = { mode, score: 0, deck: [], pos: 0, q: null, write: peliWrite, listen: peliListenOn(), sami: peliMenuSami(), lives: peliLives(), maxLives: peliLives(), log: [] };
   peliRun.q = peliQuestion(peliRun);
   peliSave();
@@ -741,6 +748,8 @@ function peliHintButton(q) {
 }
 
 function renderPeliWrite() {
+  // Peli on jo päättynyt (tulosikkuna auki, alla kirjoitusnäkymä): näppäimistön näytä/piilota ei piirrä tyhjää peliä (testi 2026-12-03)
+  if (!peliRun || !peliRun.q) return;
   const T = pt(), run = peliRun, q = run.q;
   const color = PELI_MODES.find((m) => m.id === run.mode).color;
   peliHead(T.modes[run.mode][0], true);
@@ -1031,7 +1040,7 @@ function bindPeli() {
   $("peli-body").addEventListener("pointerdown", (e) => { if (e.target.closest(".pw-show")) e.preventDefault(); });
   $("peli-body").addEventListener("click", (e) => {
     const tile = e.target.closest(".peli-tile");
-    if (tile) return tile.dataset.resume && peliRun?.mode === tile.dataset.mode ? renderPeliQuestion() : peliStart(tile.dataset.mode);
+    if (tile) return tile.dataset.resume && peliRun?.q && peliPausedKey(peliRun) === peliMenuKey(tile.dataset.mode) ? renderPeliQuestion() : peliStart(tile.dataset.mode);
     const lang = e.target.closest(".pl-opt");
     if (lang) { peliStore.set("satni-peli-sami", lang.dataset.sami); return renderPeliMenu(); }
     const style = e.target.closest(".ps-opt");
@@ -1076,9 +1085,10 @@ function bindPeli() {
     else if (act === "listen") peliSayWord(peliRun?.q?.sme, e.target.closest("[data-act]"));
     else if (act === "keys-hide" || act === "keys-show") {
       peliStore.set("satni-peli-keys", act === "keys-show" ? "show" : "hide");
+      if (!peliRun) return;
       const inp = document.querySelector(".pw-in"), v = inp?.value ?? "";
       renderPeliWrite();
-      document.querySelector(".pw-in").value = v;
+      const inp2 = document.querySelector(".pw-in"); if (inp2) inp2.value = v;
     } else if (act === "tip-close") { peliStore.set("satni-peli-kbdtip", true); e.target.closest(".pw-tip")?.remove(); }
     else if (act === "home") {
       hidePeli();
@@ -1094,7 +1104,7 @@ function bindPeli() {
   // Takaisin-ele (MainActivity: closeOcr) ja Esc: ensin avoin ikkuna, sitten peli
   const closeOcrBase = window.closeOcr;
   window.closeOcr = () => {
-    const d = document.querySelector("dialog[open]");
+    const d = topDialog();
     if (d) { d.close(); return true; }
     return closePeli() || (closeOcrBase ? closeOcrBase() : false);
   };

@@ -101,6 +101,17 @@ def apply(cursor):
             nt, ne = fix(lang, t, R), fix(lang, e, R)
             if (nt, ne) != (t, e):
                 cursor.execute("UPDATE meanings SET translations = ?, explanations = ? WHERE rowid = ?", (nt, ne, rid)); n += 1
+        for rid, t in cursor.execute("SELECT rowid, translation FROM examples WHERE lang = ? AND translation <> ''", (lang,)).fetchall():
+            nt = fix(lang, t, R)
+            if nt != t:
+                cursor.execute("UPDATE examples SET translation = ? WHERE rowid = ?", (nt, rid)); n += 1
+        # Käänteishaku: korjattu hakusana lisätään, vanha jää (lapinpuku löytää yhä gákti-sanan, saamenpuku myös)
+        have = set(cursor.execute("SELECT word_id, headword FROM reverse_index WHERE lang = ?", (lang,)).fetchall())
+        for wid, h, nr in cursor.execute("SELECT word_id, headword, nr FROM reverse_index WHERE lang = ?", (lang,)).fetchall():
+            nh = fix(lang, h, R)
+            if nh != h and (wid, nh) not in have:
+                cursor.execute("INSERT INTO reverse_index (word_id, lang, headword, nr) VALUES (?, ?, ?, ?)", (wid, lang, nh, nr))
+                have.add((wid, nh)); n += 1
     print(f"Termikorjaukset: {n} riviä")
 
 

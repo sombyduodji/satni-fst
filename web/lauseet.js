@@ -5,24 +5,24 @@
 // vaihtaa sen; tuntemattomalle sanalle ehdotetaan lähimpiä suomen sanoja. Tulos on likimääräinen.
 
 // Kieltoverbi persoonittain (sanakirjan kieltoverbeillä ei ole paradigmaa)
-const LAUSE_NEG = { en: "in", et: "it", ei: "ii", emme: "eat", ette: "ehpet", eivät: "eai" };
-const LAUSE_NEG_PERSON = { en: "Sg1", et: "Sg2", ei: "Sg3", emme: "Pl1", ette: "Pl2", eivät: "Pl3" };
+const LAUSE_NEG = wordMap({ en: "in", et: "it", ei: "ii", emme: "eat", ette: "ehpet", eivät: "eai" });
+const LAUSE_NEG_PERSON = wordMap({ en: "Sg1", et: "Sg2", ei: "Sg3", emme: "Pl1", ette: "Pl2", eivät: "Pl3" });
 // Suomen liitepartikkeli -> saamen: -ko/-kö = -go (tuletko = boađátgo), -kin = -nai (minäkin = munnai),
 // -kaan/-kään = -ge (kielteisessä lauseessa), -han/-hän = -han (onhan = leahan). Pisin ensin.
 const LAUSE_CLITICS = [["kään", "ge"], ["kaan", "ge"], ["kin", "nai"], ["han", "han"], ["hän", "han"], ["ko", "go"], ["kö", "go"]];
 // Suomen persoonapronomini -> saamen (mii = me on persoonapronomini, ei kysymyssana mii = mikä)
-const LAUSE_PRONOUN = { minä: "mun", sinä: "don", hän: "son", me: "mii", te: "dii", he: "sii" };
+const LAUSE_PRONOUN = wordMap({ minä: "mun", sinä: "don", hän: "son", me: "mii", te: "dii", he: "sii" });
 // Persoonapronominin persoona ja sidesanat, joista alkaa uusi lause (lauseParse)
-const LAUSE_PERSON = { minä: "Sg1", sinä: "Sg2", hän: "Sg3", me: "Pl1", te: "Pl2", he: "Pl3" };
+const LAUSE_PERSON = wordMap({ minä: "Sg1", sinä: "Sg2", hän: "Sg3", me: "Pl1", te: "Pl2", he: "Pl3" });
 const LAUSE_CONJ = ["ja", "mutta", "että", "koska", "kun", "jos", "vaikka", "joten", "sekä", "tai"];
 const LAUSE_MODAL = ["pitää", "täytyä", "haluta", "voida", "saada", "osata", "aikoa", "yrittää", "alkaa", "tahtoa"];
 // Postpositio omistusliitteellä (takiani, luoksesi): pronomini + postpositio; kanssani = muinna. Vain nämä vartalot: muut
 // (vieressäni) tunnistuvat jo substantiiveina
-const LAUSE_PX_POST = { takia: "dihte", vuokse: "dihte", luokse: "lusa", luo: "lusa", luona: "luhtte", luota: "luhtte", kanssa: "" };
+const LAUSE_PX_POST = wordMap({ takia: "dihte", vuokse: "dihte", luokse: "lusa", luo: "lusa", luona: "luhtte", luota: "luhtte", kanssa: "" });
 const LAUSE_PX_WITH = { Sg1: "muinna", Sg2: "duinna", 3: "suinna", Pl1: "minguin", Pl2: "dinguin" };
 function lausePxPost(word, prev) {
   for (const [stem, post] of Object.entries(LAUSE_PX_POST)) {
-    const m = word.startsWith(stem) && { ni: "Sg1", si: "Sg2", mme: "Pl1", nne: "Pl2", nsa: "3", an: "3", en: "3" }[word.slice(stem.length)];
+    const m = word.startsWith(stem) && wordMap({ ni: "Sg1", si: "Sg2", mme: "Pl1", nne: "Pl2", nsa: "3", an: "3", en: "3" })[word.slice(stem.length)];
     if (!m) continue;
     const gen = !!LAUSE_PRONOUN[prev?.pick?.base] && /Gen$/.test(prev.pick.cell || "");
     if (stem === "kanssa") return { post: LAUSE_PX_WITH[m], pronDrop: gen, per: m };
@@ -33,7 +33,7 @@ function lausePxPost(word, prev) {
   return null;
 }
 // Kieltävä käsky monikossa: älkää menkö = allet mana (GiellaLT-analysaattori: allet = ii+Neg+Imprt+Pl2, mana = Imprt+ConNeg)
-const LAUSE_NEGIMP = { älkää: "allet", älköön: "allos", älkäämme: "allot" };
+const LAUSE_NEGIMP = wordMap({ älkää: "allet", älköön: "allos", älkäämme: "allot" });
 // Ilman persoonapronominia verbiksi vain nämä (5 295 oikeaa lausetta, Leipzig, 2026-12-02): lohkon, viestin, ajan, jään,
 // seuraan, suon, elin, tanssin ja muut kaksiselitteiset pysyvät substantiiveina
 const LAUSE_SURE_SG1 = ["asun", "uskon", "toivon", "otin", "teen", "hain", "voin", "opin", "palaan", "osaan", "kirjoitin", "kerroin",
@@ -41,19 +41,19 @@ const LAUSE_SURE_SG1 = ["asun", "uskon", "toivon", "otin", "teen", "hain", "voin
 // Duaali: suomessa ei ole duaalia, joten kahta ihmistä tarkoittava me/te/he näkyy vain, kun luku on sanottu
 // (me kaksi = moai, teille kahdelle = dudnuide, he kaksi lähtivät = soai vulge). Muuten monikko (me = mii).
 // Kaksi-sana sisältyy saamen pronominiin; samassa lauseessa saman persoonan verbi ja kieltoverbi duaalissa.
-const LAUSE_DUAL = { me: ["moai", "1"], te: ["doai", "2"], he: ["soai", "3"] };
+const LAUSE_DUAL = wordMap({ me: ["moai", "1"], te: ["doai", "2"], he: ["soai", "3"] });
 const LAUSE_NEG_DUAL = { 1: "ean", 2: "eahppi", 3: "eaba" };
 // Luvut, joiden jälkeen saamen substantiivi on yksikön genetiivissä (guokte gáfe); 7- ei ole vielä tarkistettu
 const LAUSE_SMALL_NUMBERS = ["kaksi", "kolme", "neljä", "viisi", "kuusi"];
 const LAUSE_POS = { N: ["N"], V: ["V"], A: ["A"], Num: ["Num"], Pron: ["Pron"] };
 // Suomen postpositio -> saamen (sanakirjan Po-sanat); edeltävä substantiivi genetiivissä kummassakin kielessä
 // (auton alla = biilla vuolde, pöydän päälle = beavddi ala)
-const LAUSE_POSTPOS = {
+const LAUSE_POSTPOS = wordMap({
   päällä: "alde", päälle: "ala", päältä: "alde", alla: "vuolde", alle: "vuollái", alta: "vuolde",
   vieressä: "bálddas", viereen: "báldii", vierestä: "bálddas", takana: "duohken", taakse: "duohkái", takaa: "duohken",
   edessä: "ovddas", eteen: "ovdii", edestä: "ovddas", luona: "luhtte", luo: "lusa", luokse: "lusa", luota: "luhtte",
   sisällä: "siste", sisälle: "sisa", sisään: "sisa", sisältä: "siste", lähellä: "lahka",
-};
+});
 
 // Suomen omistusliite -> saamen omistuspronomini substantiivin edessä (talossani = mu viesus, isäänsä = su áhčči).
 // Saamessa on myös liitteelliset muodot (áhkkon), mutta pronomini on aina oikein eikä vaadi lisäaineistoa;
@@ -619,7 +619,7 @@ function lauseUsage(tokens) {
         const asWhat = base === "pitää" && after.concat(before).some((x) => x.pick?.pos === "N" && /\+Ess$/.test(cellOf(x)) && !/(tai|päivä|viikko|vuot|vuon|ilta|aamu|yö|kerta|aika|kesä|talve|syksy|kevää|joulu|juhla)/.test(x.word))
           && after.concat(before).some((x) => /\+Par$/.test(cellOf(x)) && ["N", "Pron"].includes(x.pick.pos));
         const span = []; for (const x of [...before.filter((y) => !isFinite(y)), ...after]) span.push(x);
-        const DEM = { siitä: "dasa", tästä: "dása", tuosta: "duosa" };
+        const DEM = wordMap({ siitä: "dasa", tästä: "dása", tuosta: "duosa" });
         const ela = span.filter((x) => (/(^|\+)Ela$/.test(cellOf(x)) || DEM[x.word]) && !["lähtien", "alkaen", "asti", "saakka"].includes(tokens[tokens.indexOf(x) + 1]?.word));
         if (ela.length && (!obj || base === "tykätä") && !after.some((x) => ["kiinni", "kiirettä", "hauskaa"].includes(x.word))) {
           lauseUse(t, "liikot", "V");
@@ -713,7 +713,7 @@ function lauseUsage(tokens) {
     if (base === "kipeä" && /Nom$/.test(cellOf(t)) && next?.pick?.pos === "N" && next.choice && !next.choice.human) lauseUse(t, "bávččas", "A");
     else if (base === "kipeä" && /Nom$/.test(cellOf(t)) && before.some((x) => x.pick?.pos === "N" && x.choice && !x.choice.human && /Nom$/.test(cellOf(x)))) lauseUse(t, "bávččas", "A");
     // Kieli: puhua, osata, oppia saamea = sámegiella
-    const LANG = { saame: "sámegiella", suomi: "suomagiella", norja: "dárogiella", ruotsi: "ruoŧagiella", englanti: "eaŋgalsgiella", saksa: "duiskkagiella", venäjä: "ruoššagiella" };
+    const LANG = wordMap({ saame: "sámegiella", suomi: "suomagiella", norja: "dárogiella", ruotsi: "ruoŧagiella", englanti: "eaŋgalsgiella", saksa: "duiskkagiella", venäjä: "ruoššagiella" });
     if (t.pick.cell === "Sg+Par" && LANG[base.toLowerCase()] && tokens.some((x) => ["puhua", "osata", "oppia", "opiskella", "ymmärtää", "lukea", "kirjoittaa", "opettaa", "opetella"].includes(x.pick?.base))
       && lauseUse(t, LANG[base.toLowerCase()], "N")) { t.pick = { ...t.pick, pos: "N" }; t.forceTag = "Sg+Acc"; }
     // Iso alkukirjain: maa, ei kieli (Suomi on kaunis = Suopma)
@@ -721,7 +721,7 @@ function lauseUsage(tokens) {
     if (LAND && /^\p{Lu}/u.test(t.raw) && /giella$/.test(t.choice?.sme_lemma || "") && next?.pick?.base !== "kieli" && !t.forceTag) lauseUse(t, LAND, "N");
     // suomen kieli = suomagiella (saamen kieli = sámi giella pysyy kahtena sanana)
     if (base === "kieli" && t.pick.pos === "N" && /^Sg/.test(cellOf(t)) && ["suomen", "norjan", "ruotsin", "englannin", "saksan", "venäjän"].includes(prev?.word)) {
-      const l = { suomen: "suomi", norjan: "norja", ruotsin: "ruotsi", englannin: "englanti", saksan: "saksa", venäjän: "venäjä" }[prev.word];
+      const l = wordMap({ suomen: "suomi", norjan: "norja", ruotsin: "ruotsi", englannin: "englanti", saksan: "saksa", venäjän: "venäjä" })[prev.word];
       if (lauseUse(t, LANG[l], "N") && prev.choice) fix(prev, "");
     }
     // Kiitos ruoasta = giitu biepmu ovddas
@@ -753,7 +753,7 @@ function lauseUsage(tokens) {
     if (t.word === "ketään" && tokens.slice(0, i).some((x) => x.neg || x.word === "älä" || x.negImp)) set(t, tokens.some((x) => x.pick?.base === "olla" && !/^PrfPrc/.test(tokens[tokens.indexOf(x) + 1]?.pick?.cell || "")) ? "oktage" : "ovttage");
     if (t.word === "vuonna" && nx?.num) set(t, "jagi");
     // tänä vuonna = dán jagi, viime vuonna = diibmá, ensi vuonna = boahtte jagi (sanakirjan esimerkit)
-    const YEAR = nx?.word === "vuonna" && { tänä: ["dán", "jagi"], viime: ["diibmá", ""], ensi: ["boahtte", "jagi"] }[t.word];
+    const YEAR = nx?.word === "vuonna" && wordMap({ tänä: ["dán", "jagi"], viime: ["diibmá", ""], ensi: ["boahtte", "jagi"] })[t.word];
     if (YEAR) { set(t, YEAR[0]); set(nx, YEAR[1]); }
     if (t.word === "tänä" && nx?.word === "iltana") { set(t, "odne"); set(nx, "eahkes"); }
     if (t.word === "totta" && nx?.word === "kai") { set(t, "dieđusge"); set(nx, ""); }
@@ -774,8 +774,8 @@ function lauseUsage(tokens) {
   if (ws[0]?.word === "voi" && ws.length > 1 && ws.length < 4 && !ws.slice(1).some((x) => x.pick?.pos === "V" || x.word === "ja" || x.word === "hyvin") && lauseUse(ws[0], "vuoi", "Interj")) fix(ws[0], "vuoi");
   // Tervehdykset kuten Sanastot-näkymässä: Buorre iđit, Buorre eahket, Mo manná?
   const words = tokens.filter((x) => !x.punct), two = words.map((x) => x.word).join(" ");
-  const GREET = { "hyvää yötä": ["buorre", "idja"], "hyvää joulua": ["buorit", "juovllat"], "hyvää syntymäpäivää": ["lihkku", "beivviin"],
-    "hyvää huomenta": ["buorre", "iđit"], "hyvää iltaa": ["buorre", "eahket"], "mitä kuuluu": ["mo", "manná"] }[two];
+  const GREET = wordMap({ "hyvää yötä": ["buorre", "idja"], "hyvää joulua": ["buorit", "juovllat"], "hyvää syntymäpäivää": ["lihkku", "beivviin"],
+    "hyvää huomenta": ["buorre", "iđit"], "hyvää iltaa": ["buorre", "eahket"], "mitä kuuluu": ["mo", "manná"] })[two];
   if (GREET) words.forEach((x, j) => { x.known = true; x.fix = { form: GREET[j], choice: x.choice }; });
 }
 
@@ -791,7 +791,7 @@ function lauseNameTra(raw) {
 // Suomen -lla/-lta/-lle substantiivin oletusmuoto saameksi (ks. lauseSamiTag): place, means tai top
 const LAUSE_BOAT = /(fanas|vanas|láiva|bárku)$/;
 // olla tulossa / menossa / lähdössä = matkalla: saamen progressiivi (olen tulossa = lean boahtime), ei tulo-sanan inessiivi
-const LAUSE_PROGRESSIVE = { tulossa: "tulla", menossa: "mennä", lähdössä: "lähteä" };
+const LAUSE_PROGRESSIVE = wordMap({ tulossa: "tulla", menossa: "mennä", lähdössä: "lähteä" });
 // Sanaa hallitseva verbi saman lauseen sisällä (pilkkujen välissä): lähin verbi, ensin edeltä, sitten perästä.
 // Olla-apuverbin jälkeen partisiippi hallitsee (on viettänyt elämää = eallima). Minulla on jano, voisinko saada vettä = saada (čázi), ei olla
 function lauseGoverningVerb(tokens, i) {
@@ -1149,7 +1149,7 @@ function renderLause() {
   }).join("");
   $("lause-clear").hidden = !$("lause-input").value;
   lauseGrow();
-  const ready = tokens.length && tokens.every((tok) => tok.punct || tok.neg || tok.name || tok.num || tok.post || tok.choice || tok.skip);
+  const ready = tokens.length && tokens.every((tok) => tok.punct || tok.neg || tok.name || tok.num || tok.post != null || tok.fix || tok.choice || tok.skip);  // fix ilman sanakirjan vastinetta: huomenta = iđit, vuonna = jagi (yötesti 2026-12-03)
   $("lause-result").hidden = !ready;
   if (ready) $("lause-sme").textContent = lauseSentence(tokens.filter((tok) => !tok.skip));
   $("lause-pop").hidden = true;

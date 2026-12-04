@@ -43,19 +43,24 @@ Kaikki omistusliitteelliset muodot hakuun, sanakorttiin ja taivutustaulukkoon; s
 - **Norja:** saamen postpositiot oikeaan paikkaan useammin: *skogens gjennom* → *gjennom skogen*, *sorgens rundt* → *om sorgen*. Suku ja luku sopivat useammin yhteen: *mange dager*, *et horoskop*, *femte mars*, *blå øyne*.
 - **Koltansaame:** johdosten tunnisteet (*Der/NomAct*) eivät enää näy sanoina.
 - **Haku ja Lause:** 223 suomen verbin taivutusmuodot löytyvät (*pelkään*, *harkitsin*, *totesi*); vaihtuneet esimerkkilauseet oikein päin.
+- **Lause, suomesta saameksi:** käännös näkyy myös lauseissa, joissa on *kanssa* (*Menen ystävän kanssa kauppaan*), *hyvää huomenta* tai *tänä vuonna*; ennen tulosrivi jäi piiloon.
 - **Lause:** *hänen on mentävä* = *son ferte mannat*, *älkää menkö* = *allet mana*, *viiden minuutin päästä* = *viđa minuhta geahčen*, *kanssani* = *muinna*, *sinun takiasi* = *du dihte*.
 - **Saame → norja:** sananvalinnat ja sanajärjestys osuvat useammin: *busse* = *buss*, *viđa* = *fem*, *mii* = *som*, *dihto ášši birra* = *om en viss sak*, *in leat oaidnán* = *jeg har ikke sett*.
 - **Saame → norja:** määräinen muoto (*biila mii lea olgun* = *bilen som er ute*), adjektiivin suku (*huset er fem år gammelt*), prepositiot (*mun orun Romssas* = *jeg bor i Tromsø*) ja tavallisempi vastine noin 200 sanalle.
 - **Taivutustaulukko ja Lause:** liite *-han* tulee lauseen ensimmäiseen sanaan: *inhan mun mana* (ei *mun inhan mana*), *mananhan mun*; *enhän minä mene* = *inhan mun mana*.
 - **Liitteet muissa sanoissa:** suomen vokaalisointu yhdyssanoissa (*samanniminenkö*, *lähdevesikö*), duaalin pronominit (*hekö (2)*), eikä liitteitä enää sanoilla, joihin ne eivät käy (*milj.*).
-- **Suomennokset:** 16 uutta tarkistettua käännöstä (*giellaarena* = *kieliareena*, *unnitlogugiella* = *vähemmistökieli*).
+- **Suomennokset:** 39 uutta tarkistettua käännöstä (*giellaarena* = *kieliareena*, *unnitlogugiella* = *vähemmistökieli*, *giliskuvla* = *kyläkoulu*).
 - **Tervehdykset:** *buorre beaivi* (hyvää päivää), *buorre eahket* (hyvää iltaa), *buorre iđit* (hyvää huomenta) ja *buorre idja* (hyvää yötä) saivat suomennokset.
 - **Jaettu teksti (Android):** 1–3 sanaa haetaan kokonaisena (sana, ilmaus tai sanapari), ja 4 tai enemmän avautuu Lauseeseen suomenkielisessä käyttöliittymässä. Suunta valitaan tekstin mukaan, ja mukaan otetaan enintään 20 ensimmäistä sanaa.
 - **Viestin lähetys:** palaute, virheilmoitus ja käännösehdotukset näytetään ensin ikkunassa: Lähetä sähköpostiohjelmalla avaa oletussovelluksen, ja verkkopostia (esim. Gmail selaimessa) varten viestin ja osoitteen voi kopioida ohjeiden mukaan. Työpöydän BETA on oma sovelluksensa omine asetuksineen.
-- **Puuttuvat käännökset** (Osallistu ja tue): oma näkymä, jossa ovat oikeissa teksteissä esiintyvät sanat, joilta puuttuu suomen-, norjan- tai englanninkielinen käännös, yleisimmät ensin 50 sanan ryhmissä. Jokaisella sanalla on esimerkkilause SIKOR-korpuksesta ja muiden kielten käännökset vihjeenä. Ehdotuksista voi valita useamman ja lisätä omia käännöksiä. Ehdotukset lähetetään sähköpostilla tai kopioidaan; ne tarkistetaan ennen kuin ne lisätään sanakirjaan.
+- **Auta käännöksissä** (Lisää → Osallistu ja tue): auta kymmenen sanaa kerrallaan, yleisimmät ensin. Valitse saamen kieli (inarin- ja koltansaame, jos ne ovat käytössä asetuksissa) ja tehtävä: vahvista koneellinen ehdotus, käännä puuttuva sana tai kerro, onko epäilyttävä käännös oikein. Lähettämättömät vastaukset säilyvät oikealla sanalla, kun sanakirja päivittyy. Vastaukset lähetetään omasta sähköpostista, ja ne tarkistetaan ennen kuin mitään muuttuu sanakirjassa.
 - **Monisanaiset ilmaukset:** korpuksen 45 yleisintä (*earret eará* = muun muassa, *danne go* = koska, *maŋŋel go* = sen jälkeen kun, *dan botta go* = sillä aikaa kun) tarkisti äidinkielinen puhuja: 34 korjattu ja 12 uutta hakusanaa. Lause kääntää ne yhtenä.
 - **Poimi lause (kuva):** napauta lauseen ensimmäistä ja viimeistä sanaa; niiden väliltä kaikki käännetään. Saman sanan kaksi napautusta valitsee lauseen yhä automaattisesti.
 - **Korjauksia:** *kumpi* sai monikon nominatiivin (*goappát* = kummat); *goabbat* (kumpikin) ja *guhtet* (kukin) taipuvat (*goappat* = kummankin); *goappat beale joga* = molemmin puolin jokea; toisesta sovelluksesta jaettu sana avautuu sivun yläreunasta; pitkät omistusliitemuodot rivittyvät kapealla puhelimella; taulukon osiot voi taittaa kokoon.
+- **Lause saamesta:** *In mun mana*, *Iihan son mana* = *jeg går ikke*, *han går ikke* ja *Boađát go?* = *kommer du?* norjaksi; suomeksi *Ferten vuolgit* = *minun täytyy lähteä*, *Mun galggan mannat* = *minun pitää mennä*, *Mus ii leat dilli* = *minulla ei ole aikaa*, *Lea go dus dilli?* = *onko sinulla aikaa?*
+- **Aloitussivu ja haku:** Viimeksi haetut näkyvät nyt tyhjän hakukentän napautuksella, neljä viimeisintä merkityksineen; historia on Lisää-valikossa, jossa on kaksi painiketta: Asetukset ja Osallistu ja tue.
+- **Takaisin** sulkee päällekkäisistä ikkunoista aina viimeksi avatun.
+- **Rinnakkaismuodot:** kun substantiivilla on kaksi hyväksyttyä muotoa, yleisempi on taulukossa ensin (*bearraša* ennen muotoa *bearraha*, *geavaheamis* ennen muotoa *geavaheames*). Molemmat näkyvät ja löytyvät haulla kuten ennenkin.
 
 ## 1.2.0 — 2026-11-29
 

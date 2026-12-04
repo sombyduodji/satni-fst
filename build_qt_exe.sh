@@ -82,6 +82,7 @@ if [ "$1" = "--beta" ]; then
     [ -n "$SATNI_WIN_OUT" ] || OUT=dist/satni-fst-windows-beta.zip
 fi
 [ -f web/data/satni-web.db.gz ] || python3 export_web_data.py || exit 1
+python3 check_web_data.py || exit 1
 
 # Lähdekoodi Windows-koneelle (vain sovelluksen tarvitsemat tiedostot)
 SRC_TAR="${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/satni-src.tar"

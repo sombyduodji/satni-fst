@@ -43,19 +43,24 @@ All possessive forms, in search, on the word card and in the inflection table; m
 - **Norwegian:** Sámi postpositions are placed correctly more often: *skogens gjennom* → *gjennom skogen*, *sorgens rundt* → *om sorgen*. Gender and number agree more often: *mange dager*, *et horoskop*, *femte mars*, *blå øyne*.
 - **Skolt Sámi:** derivation codes (*Der/NomAct*) no longer appear as words.
 - **Search and Lause:** the inflected forms of 223 Finnish verbs are found (*pelkään*, *harkitsin*, *totesi*); example sentences with swapped languages corrected.
+- **Lause, Finnish to Sámi:** the translation now shows also for sentences with *kanssa* (*Menen ystävän kanssa kauppaan*), *hyvää huomenta* or *tänä vuonna*; the result line used to stay hidden.
 - **Lause:** *hänen on mentävä* = *son ferte mannat*, *älkää menkö* = *allet mana*, *viiden minuutin päästä* = *viđa minuhta geahčen*, *kanssani* = *muinna*, *sinun takiasi* = *du dihte*.
 - **Sámi → Norwegian:** word choice and word order are right more often: *busse* = *buss*, *viđa* = *fem*, *mii* = *som*, *dihto ášši birra* = *om en viss sak*, *in leat oaidnán* = *jeg har ikke sett*.
 - **Sámi → Norwegian:** definite forms (*biila mii lea olgun* = *bilen som er ute*), adjective gender (*huset er fem år gammelt*), prepositions (*mun orun Romssas* = *jeg bor i Tromsø*) and a more usual translation for about 200 words.
 - **Inflection table and Lause:** the ending *-han* goes on the first word of the clause: *inhan mun mana* (not *mun inhan mana*), *mananhan mun*.
 - **Endings on other words:** Finnish vowel harmony in compounds (*samanniminenkö*, *lähdevesikö*), dual pronouns (*hekö (2)*), and no endings on words that don't take them (*milj.*).
-- **Finnish translations:** 16 new checked translations (*giellaarena* = *kieliareena*, *unnitlogugiella* = *vähemmistökieli*).
+- **Finnish translations:** 39 new checked translations (*giellaarena* = *kieliareena*, *unnitlogugiella* = *vähemmistökieli*, *giliskuvla* = *kyläkoulu*).
 - **Greetings:** *buorre beaivi*, *buorre eahket*, *buorre iđit* and *buorre idja* now have Finnish translations.
 - **Shared text (Android):** 1–3 words are searched as a whole (word, expression or word pair); 4 or more open in Lause when the interface is in Finnish. The direction follows the text, and at most the first 20 words are used.
 - **Sending messages:** reports and translation suggestions are shown in a window first: Send with email app opens your default app, and for webmail (such as Gmail in a browser) the message and the address can be copied with short instructions. The desktop BETA is an app of its own with its own settings.
-- **Missing translations** (Take part and support): a view of their own with words from real texts that have no Finnish, Norwegian or English translation, most common first in groups of 50. Each word has an example sentence from the SIKOR corpus and the other languages' translations as hints. You can pick several suggestions and add your own translations. Suggestions are sent by email or copied; they are checked before they go into the dictionary.
+- **Help with translations** (More → Take part and support): help with ten words at a time, most common first. Choose the Sámi language (Inari and Skolt Sámi if they are turned on in the settings) and a task: confirm a machine suggestion, translate a missing word, or say whether a suspicious translation is right. Unsent answers stay with the right word when the dictionary is updated. Answers are sent from your own email and are checked before anything changes in the dictionary.
 - **Multi-word expressions:** the 45 most common in the corpus (*earret eará* = among other things, *danne go* = because, *maŋŋel go* = after, *dan botta go* = while) were checked in Finnish by a native speaker: 34 corrected and 12 new headwords. Lause translates them as one unit.
 - **Pick sentence (photo):** tap the first and the last word of the sentence; everything between them is translated. Tapping the same word twice still picks the sentence automatically.
 - **Fixes:** *kumpi* has its plural nominative (*goappát* = kummat); *goabbat* and *guhtet* inflect (*goappat* = kummankin); *goappat beale joga* = molemmin puolin jokea; a word shared from another app opens at the top of the page; long possessive forms wrap on narrow phones; table sections can be collapsed.
+- **Lause from Sámi:** into Norwegian, *In mun mana*, *Iihan son mana* = *jeg går ikke*, *han går ikke*, and *Boađát go?* = *kommer du?*; into Finnish, *Ferten vuolgit* = *minun täytyy lähteä*, *Mun galggan mannat* = *minun pitää mennä*, *Mus ii leat dilli* = *minulla ei ole aikaa*, *Lea go dus dilli?* = *onko sinulla aikaa?*
+- **Start page and search:** recent searches now show when you tap the empty search field, the latest four with their meanings; the history is in the More menu, which has two buttons: Settings and Take part and support.
+- **Back** always closes the most recently opened window when several are on top of each other.
+- **Parallel forms:** when a noun has two accepted forms, the more common one comes first in the table (*bearraša* before *bearraha*, *geavaheamis* before *geavaheames*). Both are still shown and found in search.
 
 ## 1.2.0 — 2026-11-29
 

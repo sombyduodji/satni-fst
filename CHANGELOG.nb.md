@@ -42,19 +42,24 @@ Alle former med eiendomssuffiks i søket, på ordkortet og i bøyningstabellen; 
 - **Norsk:** samiske postposisjoner plasseres riktig oftere: *skogens gjennom* → *gjennom skogen*, *sorgens rundt* → *om sorgen*. Kjønn og tall stemmer oftere: *mange dager*, *et horoskop*, *femte mars*, *blå øyne*.
 - **Skoltesamisk:** avledningskoder (*Der/NomAct*) vises ikke lenger som ord.
 - **Søk og Lause:** bøyningsformene av 223 finske verb blir funnet (*pelkään*, *harkitsin*, *totesi*); eksempelsetninger med ombyttede språk er rettet.
+- **Lause, finsk til samisk:** oversettelsen vises nå også for setninger med *kanssa* (*Menen ystävän kanssa kauppaan*), *hyvää huomenta* eller *tänä vuonna*; resultatlinjen ble skjult før.
 - **Lause:** *hänen on mentävä* = *son ferte mannat*, *älkää menkö* = *allet mana*, *viiden minuutin päästä* = *viđa minuhta geahčen*, *kanssani* = *muinna*, *sinun takiasi* = *du dihte*.
 - **Samisk → norsk:** ordvalg og ordstilling er oftere riktige: *busse* = *buss*, *viđa* = *fem*, *mii* = *som*, *dihto ášši birra* = *om en viss sak*, *in leat oaidnán* = *jeg har ikke sett*.
 - **Samisk → norsk:** bestemt form (*biila mii lea olgun* = *bilen som er ute*), samsvar i kjønn (*huset er fem år gammelt*), preposisjoner (*mun orun Romssas* = *jeg bor i Tromsø*) og en vanligere oversettelse av rundt 200 ord.
 - **Bøyningstabell og Lause:** partikkelen *-han* festes til det første ordet i setningen: *inhan mun mana* (ikke *mun inhan mana*), *mananhan mun*.
 - **Partikler på andre ord:** finsk vokalharmoni i sammensetninger (*samanniminenkö*, *lähdevesikö*), dualispronomen (*hekö (2)*), og ingen partikler på ord som ikke tar dem (*milj.*).
-- **Finske oversettelser:** 16 nye kontrollerte oversettelser (*giellaarena* = *kieliareena*, *unnitlogugiella* = *vähemmistökieli*).
+- **Finske oversettelser:** 39 nye kontrollerte oversettelser (*giellaarena* = *kieliareena*, *unnitlogugiella* = *vähemmistökieli*, *giliskuvla* = *kyläkoulu*).
 - **Hilsener:** *buorre beaivi*, *buorre eahket*, *buorre iđit* og *buorre idja* har nå finske oversettelser.
 - **Delt tekst (Android):** 1–3 ord søkes som en helhet (ord, uttrykk eller ordpar); 4 eller flere åpnes i Lause når grensesnittet er på finsk. Retningen følger teksten, og høyst de første 20 ordene tas med.
 - **Sende meldinger:** rapporter og oversettelsesforslag vises først i et vindu: Send med e-postprogram åpner standardappen, og for nettpost (for eksempel Gmail i nettleseren) kan meldingen og adressen kopieres etter en kort veiledning. Skrivebords-BETA er en egen app med egne innstillinger.
-- **Manglende oversettelser** (Bidra og støtt): egen visning med ord fra virkelige tekster som mangler finsk, norsk eller engelsk oversettelse, de vanligste først i grupper på 50. Hvert ord har en eksempelsetning fra SIKOR-korpuset og oversettelser på andre språk som hint. Du kan velge flere forslag og legge til egne oversettelser. Forslag sendes på e-post eller kopieres; de kontrolleres før de legges inn i ordboka.
+- **Hjelp med oversettelser** (Mer → Bidra og støtt): hjelp med ti ord om gangen, de vanligste først. Velg samisk språk (enaresamisk og skoltesamisk hvis de er slått på i innstillingene) og oppgave: bekreft et maskinelt forslag, oversett et ord som mangler, eller fortell om en mistenkelig oversettelse er riktig. Svar som ikke er sendt, blir hos riktig ord når ordboka oppdateres. Svarene sendes fra din egen e-post og kontrolleres før noe endres i ordboka.
 - **Flerordsuttrykk:** de 45 vanligste i korpuset (*earret eará*, *danne go*, *maŋŋel go*, *dan botta go*) er kontrollert av en morsmålsbruker (finsk): 34 rettet og 12 nye oppslagsord. Lause oversetter dem som én enhet.
 - **Velg setning (bilde):** trykk på første og siste ord i setningen; alt mellom dem oversettes. Samme ord to ganger velger fortsatt setningen automatisk.
 - **Rettelser:** *goabbat* og *guhtet* bøyes (*goappat*); *goappat beale joga* = på begge sider av elva; et ord delt fra en annen app åpnes øverst på siden; lange former brytes på smale telefoner; tabelldeler kan slås sammen.
+- **Lause fra samisk:** *In mun mana*, *Iihan son mana* = *jeg går ikke*, *han går ikke*, og *Boađát go?* = *kommer du?*; til finsk *Ferten vuolgit* = *minun täytyy lähteä*, *Mus ii leat dilli* = *minulla ei ole aikaa*.
+- **Startside og søk:** de siste søkene vises nå når du trykker i det tomme søkefeltet, de fire siste med betydning; historikken er i Mer-menyen, som har to knapper: Innstillinger og Bidra og støtt.
+- **Tilbake** lukker alltid det sist åpnede vinduet når flere ligger oppå hverandre.
+- **Parallellformer:** når et substantiv har to godkjente former, står den vanligste først i tabellen (*bearraša* før *bearraha*, *geavaheamis* før *geavaheames*). Begge vises og finnes fortsatt i søket.
 
 ## 1.2.0 — 2026-11-29
 
