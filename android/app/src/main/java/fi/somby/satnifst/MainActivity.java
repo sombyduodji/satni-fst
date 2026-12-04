@@ -131,7 +131,10 @@ public class MainActivity extends Activity {
             return null;
         }
         CharSequence text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
-        return text == null || text.toString().trim().isEmpty() ? null : text.toString();
+        if (text == null || text.toString().trim().isEmpty()) return null;
+        // Raja jo täällä (sivu käyttää enintään 4 000 merkkiä): megatavujen teksti toisesta sovelluksesta ei jumita sivua
+        String s = text.toString();
+        return s.length() > 4000 ? s.substring(0, 4000) : s;
     }
 
     private WindowInsets lastInsets;
@@ -354,9 +357,16 @@ public class MainActivity extends Activity {
             if (HOST.equals(url.getHost())) {
                 return false;
             }
+            // Vain verkkolinkit ja sähköposti järjestelmälle (tietoturvakatselmus 2026-12-04, kuten työpöytäversio):
+            // file:// kaatoi sovelluksen (FileUriExposedException), tel:/sms:/market: avautuivat
+            String scheme = url.getScheme() == null ? "" : url.getScheme().toLowerCase(java.util.Locale.ROOT);
+            if (!scheme.equals("https") && !scheme.equals("http") && !scheme.equals("mailto")) {
+                return true;
+            }
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, url));
-            } catch (ActivityNotFoundException e) {
+            } catch (RuntimeException e) {
+                if (!(e instanceof ActivityNotFoundException)) return true;
                 // Ei sovellusta, joka osaisi avata linkin. Sähköposti (virheilmoitus, palaute): web-käyttöliittymä
                 // kertoo, ettei sähköpostisovellusta löytynyt, ja tarjoaa viestin kopioimista (käyttäjä 2026-11-25)
                 if ("mailto".equals(url.getScheme())) {

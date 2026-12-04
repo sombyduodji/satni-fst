@@ -7,7 +7,7 @@ import sys
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "data")
 NEEDED = ["satni-web.db.gz", "satni-px.db.gz", "satni-smn.db.gz", "satni-sms.db.gz", "satni-fin-ngram.db.gz",
-          "satni-nob-ngram.db.gz", "sanastot.json", "minipeli.json", "kello.json"]
+          "satni-nob-ngram.db.gz", "sanastot.json", "minipeli.json", "kello.json", "puu-vanhat.tsv.gz"]
 bad = [f for f in NEEDED if not os.path.isfile(os.path.join(DIR, f)) or os.path.getsize(os.path.join(DIR, f)) < 1000]
 if bad:
     print("web/data: puuttuu tai tyhjä: " + ", ".join(bad), file=sys.stderr)

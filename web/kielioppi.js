@@ -325,6 +325,8 @@ function openOwn() {
   if (d) startOwn(d); else $k("kg-own").focus();
 }
 function startOwn(d) {
+  // Kokeile omaa sanaa -lomake ei ole ikkunassa (ikkunassa ohje tai se suljettiin välissä; puhelintesti 04.12., hidas puhelin): avataan lomake
+  if (!$k("kg-own") || !$k("kg-sl2")) { cur = d; return openOwn(); }
   const m = (h) => { $k("kg-msg").innerHTML = h; }, k = gid(d), here = G[g][1];
   $k("kg-sl2").hidden = true; $k("kg-task").innerHTML = ""; task = null; $k("kg-own").value = d.w;
   if (!k || !d.g) return m(`<p class="kg-msg no"><b lang="se">${esc(d.w)}</b> (${esc(d.fi)}) ${L("ei sovi mihinkään näistä ryhmistä, joten sille ei ole ohjetta. Muodot ovat sanakortissa.")}</p>`);
@@ -476,7 +478,7 @@ function submit(e) {
   e.preventDefault(); clearTimeout(sugTimer);
   const i = $k(f === "find" ? "kg-fw" : "kg-own"), q = i.value.slice(0, 60); if (!q.trim()) return;
   const r = findWords(q, top_), d = (f === "own" ? r.find((x) => gid(x) === G[g][1]) : r.find((x) => x.p === top_)) || r[0], none = `<p class="kg-msg no">${L`Sanaa ${`<b>${esc(q.trim())}</b>`} ei löytynyt. Kirjoita perusmuoto tai valitse ehdotuksista.`}</p>`;
-  if (f === "find") { if (d) findGroup(d); else renderFind(none, q); } else if (d) startOwn(d); else { $k("kg-sl2").hidden = true; $k("kg-task").innerHTML = ""; task = null; $k("kg-msg").innerHTML = none; }
+  if (f === "find") { if (d) findGroup(d); else renderFind(none, q); } else if (d) startOwn(d); else if ($k("kg-sl2")) { $k("kg-sl2").hidden = true; $k("kg-task").innerHTML = ""; task = null; $k("kg-msg").innerHTML = none; }
 }
 function bind() {
   if (!$k("kielioppi-view")) return;

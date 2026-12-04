@@ -3000,3 +3000,14 @@ p.kg-msg { display: block; }
 .home-nd { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); border-left: 6px solid #d11231; }
 .nd-flag { flex: none; width: 54px; height: 36px; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); }
 .home-nd > div { display: grid; min-width: 0; } .home-nd b { font-size: 19px; } .home-nd small { color: var(--muted); font-size: 13.5px; }
+/* Auta käännöksissä: Tarkista ennen lähettämistä (käyttäjä 04.12.) */
+.pu-rv-note { color: var(--muted); margin: 4px 2px 10px; line-height: 1.45; }
+.pu-rv-h { font-size: .82em; font-weight: 600; color: var(--muted); margin: 14px 2px 6px; text-transform: none; }
+.pu-rv { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin-bottom: 6px; }
+.pu-rv > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.pu-rv b, .pu-rv span { overflow-wrap: anywhere; }
+.pu-rv span { color: var(--muted); font-size: .93em; }
+.pu-rv button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.pu-rv.gone { opacity: .75; border-style: dashed; }
+.pu-rv.gone b { text-decoration: line-through; }
+.pu-rv-h::first-letter { text-transform: uppercase; }

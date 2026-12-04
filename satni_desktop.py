@@ -278,6 +278,9 @@ def main():
     profile.installUrlSchemeHandler(SCHEME, handler)
     # Ääntämisen haku voi kestää useita sekunteja; ääni saa soida, vaikka napsautuksesta on jo aikaa
     profile.settings().setAttribute(QWebEngineSettings.WebAttribute.PlaybackRequiresUserGesture, False)
+    # Sivu ei tarvitse file://-osoitteita (tietoturvakatselmus 2026-12-04): oma osoitejärjestelmä on paikallinen, joten
+    # oletuksena se saisi lukea tiedostoja file://-osoitteista
+    profile.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, False)
 
     window = MainWindow(profile)
     window.show()

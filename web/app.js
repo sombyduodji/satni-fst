@@ -540,7 +540,7 @@ function showMailText(to, subject, body, missing) {
   $("no-mail-title").textContent = t(missing ? "noMailTitle" : "mailSendTitle");
   $("no-mail-body").textContent = t(missing ? "noMailBody" : "mailSendBody");
   $("no-mail-send").hidden = missing;
-  $("no-mail-steps").innerHTML = t("mailSteps", to);
+  $("no-mail-steps").innerHTML = t("mailSteps", esc(to));  // osoite mailto-linkistä: tekstinä (tietoturvakatselmus 04.12.)
   $("no-mail-to").textContent = to;
   $("no-mail-text").value = (subject ? `${t("noMailSubject")}: ${subject}\n\n` : "") + body;
   if (!$("no-mail-dlg").open) $("no-mail-dlg").showModal();

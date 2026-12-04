@@ -148,10 +148,22 @@ public class NativeDb {
         if (extraState.containsKey(String.valueOf(name))) extraState.put(name, "closed");
     }
 
+    // Sivun SQL vain lukukyselyinä (tietoturvakatselmus 2026-12-04): yhteys on jo vain luku, mutta ATTACH olisi voinut
+    // avata muita sovelluksen SQLite-tiedostoja. Sallittu: SELECT, WITH ja PRAGMA table_info (app.js tarkistaa sarakkeet).
+    private static final java.util.regex.Pattern SQL_OK = java.util.regex.Pattern.compile(
+            "^[\\s(]*(select|with|pragma\\s+table_info\\s*\\()", java.util.regex.Pattern.CASE_INSENSITIVE);
+    private static final java.util.regex.Pattern SQL_BAD = java.util.regex.Pattern.compile(
+            "\\b(attach|detach)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    static String refused(String sql) {
+        if (sql == null || !SQL_OK.matcher(sql).find() || SQL_BAD.matcher(sql).find()) return "only read queries are allowed";
+        return null;
+    }
+
     @JavascriptInterface
     public String checkIn(String name, String sql) {
         SQLiteDatabase d = extra.get(String.valueOf(name));
         if (d == null) return "not ready";
+        if (refused(sql) != null) return refused(sql);
         try { d.compileStatement(sql).close(); return ""; } catch (Throwable e) { return String.valueOf(e.getMessage()); }
     }
 
@@ -160,6 +172,7 @@ public class NativeDb {
     public String scalarIn(String name, String sql, String paramsJson) {
         SQLiteDatabase d = extra.get(String.valueOf(name));
         if (d == null) return "{\"error\":\"not ready\"}";
+        if (refused(sql) != null) return "{\"error\":\"" + refused(sql) + "\"}";
         try {
             String key = name + "\u0000" + sql;
             SQLiteStatement st = scalarStmts.get(key);
@@ -204,6 +217,7 @@ public class NativeDb {
     public String check(String sql) {
         SQLiteDatabase d = db;
         if (d == null) return "not ready";
+        if (refused(sql) != null) return refused(sql);
         try { d.compileStatement(sql).close(); return ""; } catch (Throwable e) { return String.valueOf(e.getMessage()); }
     }
 
@@ -234,6 +248,7 @@ public class NativeDb {
     private static final int SMALL_WINDOW = 64 * 1024;
 
     private static String run(SQLiteDatabase d, String sql, String paramsJson, boolean small) {
+        if (refused(sql) != null) return "{\"error\":\"" + refused(sql) + "\"}";
         try {
             final JSONArray params = paramsJson == null || paramsJson.isEmpty() ? new JSONArray() : new JSONArray(paramsJson);
             SQLiteDatabase.CursorFactory factory = (sdb, driver, editTable, q) -> {
