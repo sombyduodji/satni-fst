@@ -60,6 +60,7 @@ Alle former med eiendomssuffiks i søket, på ordkortet og i bøyningstabellen; 
 - **Startside og søk:** de siste søkene vises nå når du trykker i det tomme søkefeltet, de fire siste med betydning; historikken er i Mer-menyen, som har to knapper: Innstillinger og Bidra og støtt.
 - **Tilbake** lukker alltid det sist åpnede vinduet når flere ligger oppå hverandre.
 - **Parallellformer:** når et substantiv har to godkjente former, står den vanligste først i tabellen (*bearraša* før *bearraha*, *geavaheamis* før *geavaheames*). Begge vises og finnes fortsatt i søket.
+- **Takk:** støttevinduet har et nytt *Giitu!*-kort som åpner en side med takk til dem som har hjulpet (spesiell takk: Ari Halvari, Eemeli Somby og Kultur-Ville). *Om*-vinduet har en ny del *Sátni FST i media* (Anarâš aavis 4.12.2026).
 
 ## 1.2.0 — 2026-11-29
 

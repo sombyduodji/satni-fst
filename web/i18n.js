@@ -196,7 +196,7 @@ const UI_TEXTS = {
     supportNote: `Tuki on vapaaehtoista eikä avaa mitään lisäominaisuuksia: sovellus ja sanakirja pysyvät kaikille maksuttomina.
       Tuki menee sovelluksen kehittäjälle, ei sanakirjojen tekijöille. Sanakirja-aineisto on GiellaLT:n, Divvunin,
       Giellateknon ja muiden tekijöiden työtä.`,
-    kiitosSub: "Kiitos kaikille, jotka ovat auttaneet", kiitosIntro: "Projektia tukeneet ja auttaneet henkilöt", kiitosSpecial: "Erityismaininnat",
+    kiitosSub: "Kiitos kaikille, jotka ovat auttaneet", kiitosIntro: "Projektia tukeneet ja auttaneet henkilöt", kiitosSpecial: "Erityiskiitos", kiitosForgot: "Unohdinko sinut? Ota pian yhteyttä, niin lisään nimesi:",
     kiitosAllOf: ["Kaikki alkuvaiheessa sovelluskehityksessä mukana olleet testaajat", "Suljetussa testissä mukana olleet", "Kaikki, jotka ovat lähettäneet käännöksiä tai palautetta"],
     kiitosData: "Aineistojen tekijät ovat kohdassa Tietoa ja lisenssit.",
     supportThanks: "Giitu olu! Kiitos, että tuet saamen kieliteknologiaa!",
@@ -374,6 +374,9 @@ const UI_TEXTS = {
       <p><strong>Juha Somby</strong><br>
          <a href="mailto:satni@somby.fi">satni@somby.fi</a> ·
          <a href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">GitHub</a></p>
+      <h3>Sátni FST mediassa</h3>
+      <div class="media-card"><span class="media-src"><span>Anarâš aavis</span><span aria-hidden="true">·</span><span>4.12.2026</span><span aria-hidden="true">·</span><span>Valtteri Valkeapolku</span></span>
+        <b lang="smn">Kielâoppâm tuárjum digitaallij pargopiergâsijguin – Magareh muulsâiävtuh anarâškielâ uáppest láá?</b><a href="https://www.anarasaavis.fi/2026/12/04/kielaoppam-tuarjum-digitaallij-pargopiergasijguin-magareh-muulsaiavtuh-anaraskiela-uappest-laa/" target="_blank" rel="noopener">Lue juttu ↗</a></div>
       <h3>Kielidata ja kieliteknologia</h3>
       <p>Sanakirjat ovat GiellaLT-yhteisön avoimia sanakirjoja (CC BY 4.0), joita ylläpitävät Giellatekno ja Divvun
          (UiT Norjan arktinen yliopisto). Niiden tekijöitä ovat muun muassa Nils Jernsletten (pohjoissaame–norja ja osa
@@ -584,7 +587,7 @@ const UI_TEXTS = {
     supportNote: `Støtten er frivillig og gir ingen ekstra funksjoner: appen og ordboken forblir gratis for alle.
       Støtten går til appens utvikler, ikke til dem som har laget ordbøkene. Ordbokdataene er arbeidet til GiellaLT, Divvun,
       Giellatekno og andre bidragsytere.`,
-    kiitosSub: "Takk til alle som har hjulpet", kiitosIntro: "Personer som har støttet og hjulpet prosjektet", kiitosSpecial: "Spesiell takk til",
+    kiitosSub: "Takk til alle som har hjulpet", kiitosIntro: "Personer som har støttet og hjulpet prosjektet", kiitosSpecial: "Spesiell takk", kiitosForgot: "Har jeg glemt deg? Ta kontakt snarest, så legger jeg til navnet ditt:",
     kiitosAllOf: ["Alle testerne som var med tidlig i utviklingen", "Deltakerne i den lukkede testen", "Alle som har sendt oversettelser eller tilbakemeldinger"],
     kiitosData: "De som har laget ordbokdataene, står under Om og lisenser.",
     supportThanks: "Giitu olu! Takk for at du støtter samisk språkteknologi!",
@@ -757,6 +760,9 @@ const UI_TEXTS = {
       <p><strong>Juha Somby</strong><br>
          <a href="mailto:satni@somby.fi">satni@somby.fi</a> ·
          <a href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">GitHub</a></p>
+      <h3>Sátni FST i media</h3>
+      <div class="media-card"><span class="media-src"><span>Anarâš aavis</span><span aria-hidden="true">·</span><span>4.12.2026</span><span aria-hidden="true">·</span><span>Valtteri Valkeapolku</span></span>
+        <b lang="smn">Kielâoppâm tuárjum digitaallij pargopiergâsijguin – Magareh muulsâiävtuh anarâškielâ uáppest láá?</b><a href="https://www.anarasaavis.fi/2026/12/04/kielaoppam-tuarjum-digitaallij-pargopiergasijguin-magareh-muulsaiavtuh-anaraskiela-uappest-laa/" target="_blank" rel="noopener">Les saken ↗</a></div>
       <h3>Språkdata og språkteknologi</h3>
       <p>Ordbøkene er åpne ordbøker fra GiellaLT-fellesskapet (CC BY 4.0), som vedlikeholdes av Giellatekno og Divvun
          (UiT Norges arktiske universitet). Blant forfatterne er Nils Jernsletten (nordsamisk–norsk og deler av
@@ -965,7 +971,7 @@ UI_TEXTS.en = {
   supportNote: `Support is voluntary and does not unlock any extra features: the app and the dictionary stay free for everyone.
     Support goes to the developer of the app, not to the authors of the dictionaries. The dictionary data is the work of
     GiellaLT, Divvun, Giellatekno and other authors.`,
-  kiitosSub: "Thanks to everyone who has helped", kiitosIntro: "People who have supported and helped the project", kiitosSpecial: "Special thanks",
+  kiitosSub: "Thanks to everyone who has helped", kiitosIntro: "People who have supported and helped the project", kiitosSpecial: "Special thanks", kiitosForgot: "Did I forget you? Please get in touch as soon as possible and I will add your name:",
   kiitosAllOf: ["All the testers who took part early in development", "Participants in the closed test", "Everyone who has sent translations or feedback"],
   kiitosData: "The makers of the dictionary data are listed under About and licences.",
   supportThanks: "Giitu olu! Thank you for supporting Sámi language technology!",
@@ -1139,7 +1145,10 @@ UI_TEXTS.en = {
     <p><strong>Juha Somby</strong><br>
        <a href="mailto:satni@somby.fi">satni@somby.fi</a> ·
        <a href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">GitHub</a></p>
-    <h3>Language data and language technology</h3>
+    <h3>Sátni FST in the media</h3>
+      <div class="media-card"><span class="media-src"><span>Anarâš aavis</span><span aria-hidden="true">·</span><span>4 Dec 2026</span><span aria-hidden="true">·</span><span>Valtteri Valkeapolku</span></span>
+        <b lang="smn">Kielâoppâm tuárjum digitaallij pargopiergâsijguin – Magareh muulsâiävtuh anarâškielâ uáppest láá?</b><a href="https://www.anarasaavis.fi/2026/12/04/kielaoppam-tuarjum-digitaallij-pargopiergasijguin-magareh-muulsaiavtuh-anaraskiela-uappest-laa/" target="_blank" rel="noopener">Read the article ↗</a></div>
+      <h3>Language data and language technology</h3>
     <p>The dictionaries are open dictionaries of the GiellaLT community (CC BY 4.0), maintained by Giellatekno and Divvun
        (UiT The Arctic University of Norway). Their authors include Nils Jernsletten (North Sámi–Norwegian and part of
        North Sámi–Finnish), the Institute for the Languages of Finland (Finnish–North Sámi and North Sámi–Finnish),

@@ -61,6 +61,7 @@ Kaikki omistusliitteelliset muodot hakuun, sanakorttiin ja taivutustaulukkoon; s
 - **Aloitussivu ja haku:** Viimeksi haetut näkyvät nyt tyhjän hakukentän napautuksella, neljä viimeisintä merkityksineen; historia on Lisää-valikossa, jossa on kaksi painiketta: Asetukset ja Osallistu ja tue.
 - **Takaisin** sulkee päällekkäisistä ikkunoista aina viimeksi avatun.
 - **Rinnakkaismuodot:** kun substantiivilla on kaksi hyväksyttyä muotoa, yleisempi on taulukossa ensin (*bearraša* ennen muotoa *bearraha*, *geavaheamis* ennen muotoa *geavaheames*). Molemmat näkyvät ja löytyvät haulla kuten ennenkin.
+- **Kiitos:** *Osallistu ja tue* -ikkunassa on uusi *Giitu!*-kortti, joka avaa kiitossivun auttajille (erityiskiitos: Ari Halvari, Eemeli Somby ja Kultur-Ville). *Tietoa*-ikkunassa on uusi kohta *Sátni FST mediassa* (Anarâš aavis 4.12.2026).
 
 ## 1.2.0 — 2026-11-29
 

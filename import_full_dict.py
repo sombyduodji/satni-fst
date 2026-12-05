@@ -43,6 +43,7 @@ import spa_data
 import wiktionary_eng
 import rinnakkais_sanat
 import omat_sanat
+import auta_vastaukset
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 GENERATOR = os.path.join(SCRIPT_DIR, "src", "fst", "generator-gt-norm.hfst")
@@ -1372,6 +1373,7 @@ def main():
     algu_related.apply(cursor)
     kartverket_names.apply(cursor)
     nob_forms.add_nob_forms(cursor)
+    auta_vastaukset.apply(cursor)  # Auta käännöksissä -vastaukset (2026-12-05), ennen suomen muotoja
     fin_forms.add_fin_forms(cursor)
     sme_passive.apply(cursor)
     sme_extra.apply(cursor)

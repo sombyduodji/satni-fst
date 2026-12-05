@@ -641,6 +641,8 @@ function lauseUsage(tokens) {
       || ["paljon", "vähän", "usein", "harvoin", "aikaisin", "myöhään", "pian", "kauan"].includes(next.word)))) lauseUse(t, "bures", "Adv");
     // Lukusana, ei samannäköinen substantiivi (viisi = vihtta, ei viđas); kuusi puuna (guossa) vain ilman kelloa ja laskettavaa
     if (base === "viisi" && cellOf(t).startsWith("Sg")) lauseUse(t, "vihtta", "Num");
+    // lähteä = vuolgit (äidinkielinen puhuja 4.12.: son ferte vuolgit); mannat = mennä
+    if (base === "lähteä") lauseUse(t, "vuolgit", "V");
     if (base === "kuusi" && cellOf(t) === "Sg+Nom" && (before.some((x) => x.word === "kello") || /Sg\+Par$/.test(cellOf(next)))) lauseUse(t, "guhtta", "Num");
     // Luvun genetiivi: viiden minuutin = viđa minuhta, kuuden kuukauden = guđa mánu (sanakirjan esimerkit)
     if (["viiden", "kuuden"].includes(t.word) && next?.pick?.pos === "N" && /Gen$/.test(cellOf(next)) && lauseUse(t, t.word === "viiden" ? "vihtta" : "guhtta", "Num")) fix(t, t.word === "viiden" ? "viđa" : "guđa");
@@ -700,7 +702,7 @@ function lauseUsage(tokens) {
     // sitä = dan (en tiedä sitä); dađi vain vertailussa (sitä parempi)
     if (t.word === "sitä" && t.choice?.sme_lemma === "dađi" && next?.word !== "mieltä" && !/Comp/.test(cellOf(next)) && !/(mpi|mpaa|mmin)$/.test(next?.word || "")
       && lauseUse(t, "dat", "Pron")) fix(t, "dan");
-    if (t.word === "kotona") lauseUse(t, "ruovttus", "Adv");
+    if (t.word === "kotona" || t.word === "kotoa") lauseUse(t, "ruovttus", "Adv");  // kotoa = ruovttus (lähdin kotoa = vulgen ruovttus)
     // minusta tulee opettaja = mus šaddá oahpaheaddji; näyttää väsyneeltä = orrut
     if (base === "tulla" && /Sg3$/.test(cellOf(t)) && prev && /(^|\+)Ela$/.test(cellOf(prev)) && (prev.choice?.human || LAUSE_PRONOUN[prev.pick?.base])
       && next?.choice?.human && /Nom$/.test(cellOf(next))) lauseUse(t, "šaddat", "V");
@@ -738,7 +740,8 @@ function lauseUsage(tokens) {
     if (!sb || sb.punct || sb.post != null || !/(^|\+)Gen$/.test(cellOf(sb)) || !(LAUSE_PRONOUN[sb.pick.base] || sb.choice?.human)) return;
     const a = lauseFinForms(v.word.slice(0, -3) + "iin").find((x) => x.pos === "V" && x.cell === "Pss+Prt");
     if (!a) return;
-    const cand = lauseCandidates(a.base, "V"); if (!cand.length || !lauseUse(t, "fertet", "V")) return;
+    let cand = lauseCandidates(a.base, "V"); if (!cand.length || !lauseUse(t, "fertet", "V")) return;
+    if (a.base === "lähteä") cand = [...cand.filter((c) => c.sme_lemma === "vuolgit"), ...cand.filter((c) => c.sme_lemma !== "vuolgit")];
     const per = LAUSE_PERSON[sb.pick.base] || (/^Pl/.test(cellOf(sb)) ? "Pl3" : "Sg3");
     sb.pick = { ...sb.pick, cell: cellOf(sb).replace("Gen", "Nom") };
     t.pick = { base: "täytyä", cell: cellOf(t).replace("Sg3", per), pos: "V" };
@@ -757,12 +760,37 @@ function lauseUsage(tokens) {
     if (YEAR) { set(t, YEAR[0]); set(nx, YEAR[1]); }
     if (t.word === "tänä" && nx?.word === "iltana") { set(t, "odne"); set(nx, "eahkes"); }
     if (t.word === "totta" && nx?.word === "kai") { set(t, "dieđusge"); set(nx, ""); }
+    // olen ollut = lean leamaš (perfektin partisiippi; generaattorin ensimmäinen muoto lean on preesens)
+    if ((t.word === "ollut" || t.word === "olleet") && tokens.slice(0, i).some((x) => x.pick?.base === "olla")) set(t, "leamaš");
+    // kolmen aikaan = golmma áigge: lukusana genetiivissä
+    if (t.word === "aikaan" && tokens[i - 1]?.choice?.id && /Gen$/.test(tokens[i - 1].pick?.cell || "") && tokens[i - 1].pick?.pos === "Num") {
+      const nm = tokens[i - 1], g = (() => { try { const par = loadWord(nm.choice.id).paradigm; const f = par.get("Sg+Gen") || par.get("Gen"); return Array.isArray(f) ? f[0] : typeof f === "string" ? f : f?.[0]?.surface; } catch (e) { return null; } })();
+      if (g) set(nm, typeof g === "string" ? g : g.surface || "");
+    }
+    // Äidinkielisen puhujan vastaukset 4.12.2026
+    if (t.word === "voin" && nx?.word === "hyvin") { set(t, "veaján"); set(nx, "bures"); }
+    if (t.word === "minuun" && nx?.word === "sattuu") { set(t, "mus"); set(nx, "lea bávččas"); }
+    if (t.word === "olen" && nx?.word === "pahoillani") { set(t, "vuoi"); set(nx, "váivi"); }  // ei suoraa vastinetta; osanotto = válddán oasi
+    if (t.word === "pidä" && nx?.word === "hauskaa") { set(t, "návddaš"); set(nx, ""); }
+    if (t.word === "nähdään") set(t, "oaidnalit");  // kaksi: oaidnaletne
+    if (t.word === "terveisiä" && nx?.word === "kotiin") set(t, "dearvvuođat");
+    if (t.word === "väsyneeltä" && tokens[i - 1]?.pick?.base === "näyttää") set(t, "váiban");
+    if (t.word === "sairas" && tokens[i - 1]?.pick?.base === "olla" && !nx?.pick) set(t, "buozus");  // predikatiivina, ei substantiivin edellä
+    // soittaa puhelimella (soitan sinulle) = riŋget; čuojahit on soittimen soittamista
+    const RING = /(^|\+)All$/.test(nx?.pick?.cell || "") && wordMap({ soitan: "riŋgen", soitat: "riŋget", soittaa: "riŋge", soitamme: "riŋget", soitatte: "riŋgebehtet", soittavat: "riŋgejit" })[t.word];
+    if (RING) set(t, RING);
     if (t.word === "mitä" && nx?.pick?.base === "tapahtua") set(t, "mii");
     // viisi vuotta sitten = vihtta jagi dassái; minuutin päästä = minuhta geahčen
     const pv = tokens[i - 1];
     if (["minuutti", "tunti", "päivä", "viikko", "kuukausi", "vuosi"].includes(pv?.pick?.base)) {
       if (t.word === "sitten" && /Par$/.test(pv.pick.cell || "")) set(t, "dassái");
-      if (t.word === "päästä" && /Gen$/.test(pv.pick.cell || "")) set(t, "geahčen");
+      if (t.word === "päästä" && /Gen$/.test(pv.pick.cell || "")) {
+        set(t, "geahčen");
+        // Lukusana perusmuodossa: vihtta minuhta geahčen (äidinkielinen puhuja 4.12.; ei viđa minuhta)
+        const nm = tokens[i - 2];
+        if (nm?.num && nm.choice?.sme_lemma && /Gen$/.test(nm.pick?.cell || "")) set(nm, nm.choice.sme_lemma);
+        else if (nm?.pick?.pos === "Num" && nm.choice?.sme_lemma && /Gen$/.test(nm.pick?.cell || "")) set(nm, nm.choice.sme_lemma);
+      }
     }
     if (t.word === "kuinka" && nx?.word === "monta") { set(t, ""); set(nx, "galle"); }
     if (t.word === "montako" && t.clitic !== "go") set(t, "galle");
@@ -1068,8 +1096,11 @@ function lauseSave() {
   lause.tokens.forEach((tok, i) => {
     const p = {};
     if (tok.fixed) p.w = tok.raw;
-    if (tok.analyses?.length > 1 && tok.pick !== tok.analyses[0]) p.r = tok.analyses.indexOf(tok.pick);
-    if (tok.choice && tok.candidates?.[0] && tok.choice !== tok.candidates[0]) p.c = tok.choice.id;
+    // Valinnat sisällöllä, ei järjestysnumerolla tai sanan numerolla: sanakirjan päivitys vaihtaa numerot ja järjestyksen
+    // (Auta käännöksissä -virhe 4.12.: numerolla tallennettu valinta osui päivityksen jälkeen toiseen sanaan)
+    const akey = (a) => `${a.base}|${a.pos || ""}|${a.cell || ""}`;
+    if (tok.analyses?.length > 1 && tok.pick !== tok.analyses[0]) p.r = akey(tok.pick);
+    if (tok.choice && tok.candidates?.[0] && tok.choice !== tok.candidates[0]) p.c = `${tok.choice.sme_lemma}|${tok.choice.pos}`;
     if (tok.skip) p.s = 1;
     if (tok.muoto) p.m = tok.muoto;
     if (tok.smeTag) p.f = tok.smeTag;
@@ -1091,12 +1122,15 @@ function lauseParseRestoring(text) {
       const tok = tokens[Number(i)];
       if (!tok) continue;
       if (p.w) Object.assign(tok, lauseParse(p.w)[0], { raw: p.w, fixed: true });
-      if (p.r != null && tok.analyses?.[p.r]) {
-        tok.pick = tok.analyses[p.r];
+      // Vanha muoto (numerot) ohitetaan: oletusvalinta on parempi kuin päivityksen jälkeen väärä sana
+      const ra = typeof p.r === "string" ? tok.analyses?.find((a) => `${a.base}|${a.pos || ""}|${a.cell || ""}` === p.r) : null;
+      if (ra) {
+        tok.pick = ra;
         tok.candidates = lauseCandidates(tok.pick.base, tok.pick.pos);
         tok.choice = tok.candidates[0] || null;
       }
-      if (p.c != null) { tok.choice = tok.candidates?.find((c) => c.id === p.c) || tok.choice; tok.userChoice = true; }
+      const rc = typeof p.c === "string" ? tok.candidates?.find((c) => `${c.sme_lemma}|${c.pos}` === p.c) : null;
+      if (rc) { tok.choice = rc; tok.userChoice = true; }
       if (p.s) { tok.skip = true; tok.known = true; }
       if (p.m) tok.muoto = p.m;
       if (p.f) tok.smeTag = p.f;

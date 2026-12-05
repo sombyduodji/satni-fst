@@ -1,0 +1,128 @@
+# Auta käännöksissä -vastaukset (äidinkielinen pohjoissaamen puhuja, beta.8, käyttäjä toimitti 2026-12-05): sme, sanaluokka, suomennokset pilkuin.
+# Lisätään vain sanoille, joilla ei ole suomennosta (auta_vastaukset.py). Voikon hylkäämät termit pois (nylkypaino, puucee);
+# odottavat käyttäjää: oahpahusdepartemeanta = opetusosasto (norjaksi ministeriö), láttegiella = suomenkieli (kirjoitusasu).
+sme	pos	fi
+prošeaktaraporta	N	projektiraportti
+oahppobáiki	N	opiskelupaikkakunta, opiskelupaikka
+lassioahppu	N	täydennyskoulutus, lisäkoulutus
+fanashámman	N	laivasatama, venesatama
+luohttámušdoaibma	N	luottamustoimi, luottamustehtävä
+oahpahuspolitihkka	N	koulutuspolitiikka, opetuspolitiikka
+boazodoalloealáhus	N	poronhoitoelinkeino, poroelinkeino
+diehtojuohkinbargu	N	tiedotustyö, tiedonjakotyö
+álgoálbmotservodat	N	alkuperäiskansayhteisö
+oahpaheaddjeoahpahus	N	opettajakoulutus
+riddoguolástanlávdegoddi	N	rannikkokalastuslautakunta
+liegganeapmi	N	lämmitys, lämpeneminen
+vuođđogeađgi	N	peruskivi
+kulturovdanbuktin	N	kulttuurinilmaus, kulttuuriesitys
+katekismus	N	katekismus
+boazoguovlu	N	poronhoitoalue, poroalue
+prošeaktačilgehus	N	projektin kuvaus, projektin selitys
+rituála	N	rituaali
+vuođđooahppu	N	perusopetus, peruskoulutus
+hutkan	N	keksintö
+bajásšaddanbiras	N	kasvuympäristö
+ekspeartajoavku	N	asiantuntijaryhmä
+sátneriggodat	N	sanavarasto, sanasto
+dearvvašvuođadutkan	N	terveystutkimus
+loahppaárvvoštallan	N	loppukatsaus, loppuarvostelu
+rávisolbmuidoahpahus	N	aikuisopetus, aikuiskoulutus
+plánenbargu	N	suunnittelu, suunnittelutyö
+luonddubiras	N	luontoympäristö, luonnonympäristö
+oahppobiras	N	oppimisympäristö
+váldoprošeakta	N	pääprojekti
+giellaášši	N	kielikysymys, kieliasia
+prošeaktaáigodat	N	hankeaika
+ámmátolmmoš	N	ammattilainen, ammattimies, ammattihenkilö
+njuovvandeaddu	N	teuraspaino
+vuolláičállin	N	allekirjoitus
+skuvlagirjerádju	N	koulukirjasto
+territoria	N	alue, territorio
+boazoáidi	N	poroaita, kaarre
+terminologiijabargu	N	terminologiatyö
+dearvvašvuođafitnodat	N	terveydenhoitoalan yritys, terveydenhoitoalan toimija
+ovdakursa	N	esikurssi
+jietnagirji	N	äänikirja
+miessemearkun	N	vasanmerkintä
+hálddašanmálle	N	hallintomalli
+duottarguovlu	N	tunturialue, vuoristoalue
+amasgiella	N	vieraskieli
+guollenálli	N	kalakanta
+jienastanlohku	N	äänimäärä
+jahkečuohtemolsun	N	vuosisadanvaihde
+mearrádusproseassa	N	päätöksentekoprosessi, päätösprosessi
+boazodoalloášši	N	poronhoitoasia
+ovttasbargosoahpamuš	N	yhteistyösopimus
+kulturfálaldat	N	kulttuuritarjonta
+olmmošvuoigatvuođalávdegoddi	N	ihmisoikeuskomitea, ihmisoikeuslautakunta
+goalmmátoassi	N	kolmasosa, kolmannes
+genaresursa	N	geenivara
+guovddášguovlu	N	ydinalue
+rahpanáigi	N	aukioloaika
+giellaválljen	N	kielen valinta, kielivalinta
+mátkeealáhusdoaibma	N	matkailutoiminta, matkailuelinkeinotoimi
+stáhtusraporta	N	tilaraportti, statusraportti
+distribušuvdna	N	jakelu
+sohkabealperspektiiva	N	sukupuolinäkökulma
+bibliotehkabálvalus	N	kirjastopalvelu
+olgohivsset	N	huussi, huusi, ulkohuussi
+prošeaktabargi	N	projektityöntekijä
+lobálašvuohta	N	laillisuus, legitimiteetti, luvallisuus
+loahppadokumeanta	N	loppuasiakirja, päätösasiakirja
+spesialistadearvvašvuođabálvalus	N	erikoissairaanhoito
+loahpparaporta	N	loppuraportti
+boazoguohtunguovlu	N	poronhoitoalue, poronlaidunalue
+šleađgaboasta	N	sähköposti
+jahkeraporta	N	vuosikertomus, vuosiraportti
+medium	N	keskikoko
+čálagiella	N	kirjoituskieli, kirjakieli
+roassodilli	N	kriisitilanne, katastrofitilanne
+resursavuođđu	N	resurssipohja
+sámekonferánsa	N	saamelaiskonferenssi
+kulturduogáš	N	kulttuuritausta
+analysajoavku	N	analyysiryhmä
+delegeret	V	valtuuttaa
+ruoktosiidu	N	kotisivu
+einnostanvejolašvuohta	N	ennustettavuus, ennustusmahdollisuus
+prográmmaáigodat	N	ohjelmakausi
+guollefanas	N	kalastusvene
+hálddahusriekti	N	hallinto-oikeus
+girjerádjobálvalus	N	kirjastopalvelu
+álgoálbmotkultuvra	N	alkuperäiskansakulttuuri
+lassidieđáhus	N	lisäviesti, lisätiedote
+produseret	V	tuottaa
+kulturiešstivren	N	kulttuuri-itsehallinto, kulttuuri-itsemääräämisoikeus
+giellavuoigatvuohta	N	kielioikeus
+boraspirenálli	N	petokanta
+lassiealáhus	N	sivuelinkeino, lisäelinkeino
+asttuáigi	N	vapaa-aika
+eamiálbmotpolitihkka	N	alkuperäiskansapolitiikka
+hupmangiella	N	puhekieli
+ministtarčoahkkin	N	ministerikokous
+friijavuohta	N	vapaus
+bargohárjáneapmi	N	työkokemus
+sierraduopmostuollu	N	erikoistuomioistuin
+bieggafápmohuksen	N	tuulivoimarakentaminen
+nationálastáhta	N	kansallisvaltio
+báikkálašservodat	N	paikallisyhteisö
+árbemáhttu	N	perintötieto, perimätieto, perinnetieto
+kulturárvu	N	kulttuuriarvo
+oahppanstrategiija	N	oppimisstrategia
+ovdánahttinprošeakta	N	kehittämishanke, kehityshanke
+ohppiidjoavku	N	oppilasryhmä
+teakstabihttá	N	jakso, tekstikappale
+religiovdna	N	uskonto
+luohkkájođiheaddji	N	luokanvalvoja
+guovttegielatvuođadoarjja	N	kaksikielisyystuki
+aktivitehtadássi	N	aktiviteettitaso
+viidáneapmi	N	laajeneminen, laajentuminen, paisuminen
+iešráđđen	N	itsehallinto
+ovddidandoaibma	N	kehittämistoimi
+dearvvašvuođaveahkki	N	terveydenhoito, terveysapu
+plánaáigodat	N	suunnitelmakausi, suunnittelukausi
+replihkkavuorru	N	repliikkivuoro
+riektejoavku	N	oikeusryhmä
+sámeálbmotfoanda	N	saamelaisrahasto
+sárdnunlistu	N	puhelista, puhujalista
+vuođđogálga	N	perustaito, perusosaaminen, pohjataito

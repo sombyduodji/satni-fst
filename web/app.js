@@ -4979,14 +4979,11 @@ function bindSettings() {
 
 // Viimeksi haetut ja suosikit (enintään 10) tyhjän hakukentän napautuksella; aloitussivulla niitä ei enää ole, historia ja suosikit
 // ovat myös Lisää-valikossa (käyttäjä 2026-12-03)
-// Viimeksi haetut ensin (suosikki tähdellä), loput paikat suosikeista (käyttäjätesti 2026-11-30: 10 suosikkia peitti
-// koko hakuhistorian)
+// Vain haetut sanat (suosikki tähdellä). Suosikit eivät enää täytä tyhjiä paikkoja (käyttäjä 05.12., yötesti: alle neljän
+// sanan historia täyttyi suosikeista otsikon "Viimeksi haetut" alla); suosikit ovat Lisää-valikossa
 function recentWords() {
   const favs = new Set(settings.favourites);
-  const hist = settings.history.filter((w) => typeof w === "string" && w.trim()).slice(0, 10).map((w) => ({ recent: w, fav: favs.has(w) }));
-  const seen = new Set(hist.map((r) => r.recent));
-  const fav = settings.favourites.filter((w) => typeof w === "string" && w.trim() && !seen.has(w)).map((w) => ({ recent: w, fav: true }));
-  return [...hist, ...fav].slice(0, 10);
+  return settings.history.filter((w) => typeof w === "string" && w.trim()).slice(0, 10).map((w) => ({ recent: w, fav: favs.has(w) }));
 }
 // Neljä viimeisintä merkityksineen (käyttäjä 2026-12-03: kahdeksan peitti puoli sivua); loput Lisää-valikon historiassa
 function recentSuggestions() {
@@ -9582,11 +9579,14 @@ const LICENSE_FILES = ["NOTICES.txt", "GPL-3.0.txt", "LGPL-3.0.txt", "CC-BY-4.0.
   "../vendor/LICENSE-sql.js.txt"];
 // Kiitos auttajille (ei lahjoittajia, käyttäjä 2026-12-02): yleiset ryhmät ilman nimiä ja erityismaininnat, joissa vain
 // ihmisiä, jotka ovat antaneet luvan nimeensä. n = nimi, r = rooli kielittäin (valinnainen). Tyhjä lista ei näy.
-const KIITOS = [];
+// Käyttäjä 05.12.: nimet ilman rooleja (myös Play-versioon), kaikki antoivat luvan; aakkosjärjestys etunimen mukaan
+const KIITOS = [{ n: "Ari Halvari" }, { n: "Eemeli Somby" }, { n: "Kultur-Ville" }];
 function openKiitos() {
   const li = (n, r) => `<li>${esc(n)}${r ? `<small>${esc(r)}</small>` : ""}</li>`;
-  $("kiitos-groups").innerHTML = `<section class="kiitos-group"><ul>${t("kiitosAllOf").map((x) => li(x)).join("")}</ul></section>` +
-    (KIITOS.length ? `<section class="kiitos-group special"><h3>${esc(t("kiitosSpecial"))}</h3><ul>${KIITOS.map((p) => li(p.n, p.r && (p.r[settings.uiLang] || p.r.fi))).join("")}</ul></section>` : "");
+  // Erityiskiitos ensin, sitten yleiset ryhmät ja pyyntö ottaa yhteyttä, jos joku puuttuu (käyttäjä 05.12.)
+  $("kiitos-groups").innerHTML = (KIITOS.length ? `<section class="kiitos-group special"><h3>${esc(t("kiitosSpecial"))}</h3><ul>${KIITOS.map((p) => li(p.n, p.r && (p.r[settings.uiLang] || p.r.fi))).join("")}</ul></section>` : "") +
+    `<section class="kiitos-group"><ul>${t("kiitosAllOf").map((x) => li(x)).join("")}</ul></section>` +
+    `<p class="kiitos-forgot">${esc(t("kiitosForgot"))} <a href="mailto:${REPORT_ADDRESS}">${esc(REPORT_ADDRESS)}</a></p>`;
   $("kiitos-dlg").showModal();
 }
 // Kortti näyttää olevansa painike: sydän sykkii ja nuoli nytkähtää, kun kortti tulee näkyviin (alle 5 s, ei jää pyörimään)

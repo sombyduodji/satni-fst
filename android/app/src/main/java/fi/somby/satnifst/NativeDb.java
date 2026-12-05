@@ -152,10 +152,15 @@ public class NativeDb {
     // avata muita sovelluksen SQLite-tiedostoja. Sallittu: SELECT, WITH ja PRAGMA table_info (app.js tarkistaa sarakkeet).
     private static final java.util.regex.Pattern SQL_OK = java.util.regex.Pattern.compile(
             "^[\\s(]*(select|with|pragma\\s+table_info\\s*\\()", java.util.regex.Pattern.CASE_INSENSITIVE);
+    // Myös kirjoittavat lauseet WITH-alun takana (yötesti 05.12.: WITH x AS (...) INSERT/UPDATE/DELETE ...). Merkkijonot
+    // ('...') poistetaan ensin, ettei haettava sana (esim. 'delete') estä hakua; replace() on sallittu funktio, REPLACE INTO ei.
     private static final java.util.regex.Pattern SQL_BAD = java.util.regex.Pattern.compile(
-            "\\b(attach|detach)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+            "\\b(attach|detach|insert|update|delete|create|drop|alter|vacuum|reindex|analyze|replace\\s+into)\\b|;\\s*\\S",
+            java.util.regex.Pattern.CASE_INSENSITIVE);
     static String refused(String sql) {
-        if (sql == null || !SQL_OK.matcher(sql).find() || SQL_BAD.matcher(sql).find()) return "only read queries are allowed";
+        if (sql == null || !SQL_OK.matcher(sql).find()) return "only read queries are allowed";
+        String bare = sql.replaceAll("'(?:[^']|'')*'", "''");
+        if (SQL_BAD.matcher(bare).find()) return "only read queries are allowed";
         return null;
     }
 

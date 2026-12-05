@@ -61,6 +61,7 @@ All possessive forms, in search, on the word card and in the inflection table; m
 - **Start page and search:** recent searches now show when you tap the empty search field, the latest four with their meanings; the history is in the More menu, which has two buttons: Settings and Take part and support.
 - **Back** always closes the most recently opened window when several are on top of each other.
 - **Parallel forms:** when a noun has two accepted forms, the more common one comes first in the table (*bearraša* before *bearraha*, *geavaheamis* before *geavaheames*). Both are still shown and found in search.
+- **Thanks:** the *Support* window has a new *Giitu!* card that opens a page thanking those who have helped (special thanks: Ari Halvari, Eemeli Somby and Kultur-Ville). The *About* window has a new *Sátni FST in the media* section (Anarâš aavis, 4 Dec 2026).
 
 ## 1.2.0 — 2026-11-29
 

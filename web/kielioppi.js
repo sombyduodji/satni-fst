@@ -366,7 +366,7 @@ function drawA() {
 // --- Avaaminen, sulkeminen ja tapahtumat ---
 // Työkalut-asetuksen BETA-kytkin (käyttäjä 04.12.): DEV ja BETA kytkevät sen kerran päälle (CHANNEL_FEATURES), julkaistussa pois
 const available = () => !!settings.exp?.kg && ["fi", "nb", "en"].includes(settings.uiLang);
-function openKielioppi(part = "T") { relang(); sec = part === "A" ? "A" : "T"; open = false; path = []; if (typeof closeDrawer === "function") closeDrawer(); stopTts(); $k("kielioppi-view").hidden = false; render(); $k("kg-body").scrollTop = 0; overlayOpened(); }
+function openKielioppi(part = "T") { relang(); sec = part === "A" ? "A" : "T"; open = false; menu = false; path = []; if (typeof closeDrawer === "function") closeDrawer(); stopTts(); $k("kielioppi-view").hidden = false; render(); $k("kg-body").scrollTop = 0; overlayOpened(); }
 function hideKielioppi() { const was = !$k("kielioppi-view").hidden; tapGuard(); if (was && document.activeElement?.closest?.("#sanasto-view")) document.activeElement.blur(); if ($k("kg-dlg").open) $k("kg-dlg").close(); $k("kielioppi-view").hidden = true; grpLayer = 0; open = false; $k("kg-body").textContent = ""; recs.clear(); if (was) overlayClosed(); return was; }
 window.openKielioppi = openKielioppi; window.hideKielioppi = hideKielioppi; window.kgAvailable = available;
 // Sanastojen etusivu (asettelu C, käyttäjä 2026-12-03): pikahaku aiheista, sanoista, taivutusryhmistä ja astevaihtelusta,

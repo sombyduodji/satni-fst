@@ -10,7 +10,11 @@
 const PUU_BATCH = 10;
 const PUU_TO = ["fin", "nob", "eng"];
 const PUU_KEY = "satni-puuttuvat", PUU_PICK = "satni-puuttuvat-valinta";
-const PUU_MAIL_MAX = 1800;  // mailto-osoitteen enimmäispituus (Windowsin sähköpostiohjelmat katkaisevat noin 2 000 merkin jälkeen)
+// mailto-osoitteen enimmäispituus (koodattuna). Windowsin sähköpostiohjelmat katkaisevat noin 2 000 merkin jälkeen, joten siellä
+// viesti jaetaan osiin. Muualla (Android-sovellus ja -selain, Linux, macOS) pitkäkin osoite menee perille: 1 800 merkkiä
+// jakoi viestin 14 vastauksen osiin (saamen kirjaimet vievät koodattuna 6 merkkiä; käyttäjän ystävä 05.12.: lähes 100 vastausta).
+// 60 000 merkkiä = noin 500 vastausta yhdessä viestissä.
+const PUU_MAIL_MAX = /Windows/i.test(navigator.userAgent) ? 1800 : 60000;
 const PUU_SAMI = { sme: "Davvisámegiella", smn: "Anarâškielâ", sms: "Nuõrttsääʹmǩiõll" };
 // Tila: sami = autettava kieli, to = käännöskieli (pohjoissaame), screen: ask, home, card, sum
 const puu = { sami: null, to: null, task: "con", screen: "home", deck: [], i: 0, sheet: false };

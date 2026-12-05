@@ -801,6 +801,13 @@ table.paradigm.boxed tbody tr:not(.gap):not(.section):nth-child(even) td { backg
 .kiitos-group h3 + ul li:first-child { border-top: 1px solid var(--border); }
 .kiitos-group ul { list-style: none; margin: 0; padding: 0; }
 .kiitos-group li { padding: 9px 14px; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+/* Tietoa: Sátni FST mediassa (käyttäjä 05.12.: Anarâš aavis 4.12.2026) */
+.media-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; margin: 0 0 12px; border: 1px solid var(--border); border-left: 5px solid var(--flag-green); border-radius: 12px; background: var(--section); }
+.media-card .media-src { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--muted); }
+.media-card b { font-size: 15.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.media-card a { align-self: flex-start; font-weight: 600; margin-top: 4px; }
+.kiitos-forgot { margin: 4px 2px 12px; line-height: 1.5; }
+.kiitos-forgot a { overflow-wrap: anywhere; }
 .kiitos-group li small { display: block; color: var(--muted); font-size: 13.5px; }
 .feedback-address { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; margin: 0 0 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; }
 .feedback-address strong { overflow-wrap: anywhere; }
