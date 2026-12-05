@@ -459,6 +459,10 @@ function bindPuuttuvat() {
       case "revback": closePuuttuvat(); break;
     }
   });
+  // Alapalkin painike näppäimistö auki: kenttä pitää kohdistuksen, ettei näppäimistö ala sulkeutua kesken napautuksen.
+  // Muuten ikkuna kasvoi sormen ollessa painikkeella, painikkeet siirtyivät ja napautus meni ohi (Seuraava ei vaihtanut
+  // sanaa; kaikki neljä puhelinta 05.12., kbtap.js). Näppäimistö sulkeutuu, kun kortti vaihtuu.
+  body.addEventListener("mousedown", (e) => { if (e.target.closest(".pu-foot button") && document.activeElement?.closest?.(".pu-in")) e.preventDefault(); });
   // Oma vastaus tallentuu kirjoitettaessa; tyhjä kenttä ilman valintoja poistaa merkinnän
   body.addEventListener("input", (e) => {
     if (!e.target.closest(".pu-in")) return;
