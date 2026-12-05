@@ -8,6 +8,9 @@
    tilan. Selaimessa ja työpöydällä soitto tässä tiedostossa; sovelluksen siirtyessä taustalle harjoitus pysähtyy.
    Vain suomenkielinen käyttöliittymä ja pohjoissaame toistaiseksi (norjalle ei ole ääntä). */
 "use strict";
+const HARJ_WHOLE = ["talo", "huonekalut", "syominen", "liha"];  // Harjoittele: pienet listat ilman osia (käyttäjä 05.12.)
+// 1.3.0:n jälkeen lisätyt listat (Koti ja Ruoka): alle 10 sanaa aina ilman osia (käyttäjä 05.12.)
+const HARJ_NEW = ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut", "maito", "leipa", "liha", "kuivat", "juomat"];
 
 let harjIndex = null;          // harjoitus.json
 let harjRun = null;            // käynnissä oleva harjoitus: { deck, pos, phase, opts, timer, audio, paused }
@@ -69,6 +72,8 @@ async function harjLoad() {
       // Harjoituksen omat osiot (kysymyssanojen taivutusmuodot omissa osioissaan, käyttäjä 2026-12-03): listan kortissa gean on
       // gii-rivillä, joten osio tulee harjoitus.json:sta eikä sanaston riveistä
       if (l.sections && l.rows.every((r) => r.sec != null)) { l.v2only = true; continue; }
+      // Pienet listat yhtenä harjoituksena ilman osia (käyttäjä 05.12.: Talo ja huoneet, Huonekalut, Syöminen ja juominen)
+      if (HARJ_WHOLE.includes(l.id) || (HARJ_NEW.includes(l.id) && l.rows.length < 10)) continue;
       if (!src || !src.sections || src.sections.length < 2) continue;
       // Kaikki rivin sanat (taulukon solussa dát ja dán): ensimmäinen sana voittaa, kuten ennen
       const sec = Object.fromEntries(src.rows.flatMap((r) => r.sme[0].w.map((w) => [w, r.sec])).reverse());

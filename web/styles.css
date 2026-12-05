@@ -3018,3 +3018,24 @@ p.kg-msg { display: block; }
 .pu-rv.gone { opacity: .75; border-style: dashed; }
 .pu-rv.gone b { text-decoration: line-through; }
 .pu-rv-h::first-letter { text-transform: uppercase; }
+
+/* Taivutuspeli (1.4.0, mockupit A–D): sija ja kysymyssanat kysymyksessä, sääntö oikean vastauksen jälkeen */
+.kg-gl { margin: 2px 0 8px; color: var(--muted); font-size: 15px; }
+.kg-cell { display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--tb); color: #fff; font-weight: 700; font-size: 16px; }
+.kg-qw { margin: 8px 0 0; font-size: 16px; font-weight: 600; color: var(--tc); }
+.kg-qfi { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+.kg-retry { margin: 0; text-align: center; color: var(--muted); font-size: 13.5px; }
+.kg-why { margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: var(--text); }
+.kg-step { margin: 6px 0 0; font-size: 14px; line-height: 1.4; text-align: left; }
+.peli-splash.kg { overflow-y: auto; cursor: pointer; padding: 12px; }
+.peli-splash.kg .ps-thumb { font-size: 64px; }
+.peli-splash.kg .ps-in > span:not(.ps-thumb):not(.ps-pts):not(.ps-almost):not(.ps-better) { font-size: 15px; }
+.kg-rule { margin-top: 12px; max-width: 34em; text-align: left; border: 1px solid var(--tc); border-radius: 16px; padding: 10px 14px;
+  background: var(--surface); color: var(--text); font-size: 14.5px; line-height: 1.45; animation: ps-rise .4s .25s both; }
+.kg-rule h4 { margin: 0 0 4px; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--tc); }
+.kg-rule p { margin: 4px 0 0; }
+.kg-rule .kg-auto { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.peli-sheet .kg-rule { animation: none; margin: 8px auto 0; }
+.peli-splash .kg-rule b { margin: 0; font-size: inherit; font-weight: 700; letter-spacing: 0; color: var(--tc); animation: none; }
+.peli-splash .kg-rule b.gd { color: var(--flag-green); } .peli-splash .kg-rule b.hd { color: var(--flag-red); }
+.pm-row .pt-name small.pm-n { white-space: nowrap; }

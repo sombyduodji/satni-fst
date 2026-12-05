@@ -192,7 +192,7 @@ function why(d) {
 // --- Valmiit taulukot (pronominit, lukusanat, leat) suoraan sanakirjasta ---
 const ST_CASES = ["Nom", "Gen", "Acc", "Ill", "Loc", "Com", "Ess"];
 function formTable(w, pos, sub, title) {
-  const r = all(`SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? ${sub ? "AND subtype = ?" : ""} AND id IN (SELECT word_id FROM paradigms) ORDER BY id LIMIT 1`, sub ? [w, pos, sub] : [w, pos])[0];
+  const r = all(`SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? ${sub ? "AND subtype = ?" : ""} AND EXISTS (SELECT 1 FROM paradigms q WHERE q.word_id = dictionary.id) ORDER BY id LIMIT 1`, sub ? [w, pos, sub] : [w, pos])[0];
   if (!r) return "";
   const d = rec(r.id), pl = d.F.has("Pl+Nom") && !d.F.has("Sg+Nom"), tags = d.F.has("Nom") ? ST_CASES : CASES.map((c) => c[0]), one = (t) => translationOfForm(d.word, [t], null, splitList(d.word[trCol()] || "").slice(0, 1));
   const line = (t, l) => `<tr><th scope="row">${l}</th><td lang="se"><b>${esc((d.F.get(t) || ["–"]).slice(0, 3).join("/"))}</b></td>${lng() === "en" || pl ? "" : `<td>${esc(one(t))}</td>`}</tr>`;
@@ -498,5 +498,71 @@ function bind() {
 }
 // Sanastojen jälkeen: Takaisin sulkee päällimmäisen näkymän ensin (sanastot.js kytkeytyy vasta DOMContentLoadedissa)
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind();
-window.__kg = { rec, gid, build, G, tagsOf };  // testit
+// --- Taivutuspeli (käyttäjä 05.12., 1.4.0; mockupit A–D): minipeli kysyy sanan muodon, sama BETA-kytkin kuin Taivutus.
+// Muodot sanakirjan paradigms-taulusta; sana kelpaa vain, kun Kieliopin ryhmän säännöt antavat sen kaikki muodot
+// (rec: d.g), joten vastauksen jälkeinen sääntö pitää aina paikkansa. Kysymyssanat: gii- ja mii-sanojen omat muodot
+// sanakirjasta (gii Sg+Loc geas, mii Sg+Loc mas, Pl+Loc geain/main) sekä paikan gos/gosa; essiivillä vain suomen selitys.
+const KG_QW = { "Sg+Nom": "gii? mii?", "Sg+Gen": "gean? man?", "Sg+Acc": "gean? maid?", "Sg+Ill": "gosa? geasa? masa?", "Sg+Loc": "gos? geas? mas?", "Sg+Com": "geainna? mainna?",
+  "Pl+Nom": "geat? mat?", "Pl+Gen": "geaid? maid?", "Pl+Acc": "geaid? maid?", "Pl+Ill": "gosa? geaidda? maidda?", "Pl+Loc": "gos? geain? main?", "Pl+Com": "geaiguin? maiguin?", Ess: "" };
+// Kysyttävät muodot: akkusatiivi on sama kuin genetiivi, joten sitä ei kysytä erikseen; verbeistä ensin yksikkö ja monikko (kaksikko myöhemmin)
+const KG_TAGS = { N: ["Sg+Gen", "Sg+Ill", "Sg+Loc", "Sg+Com", "Ess", "Pl+Nom", "Pl+Gen", "Pl+Ill", "Pl+Loc", "Pl+Com"],
+  V: [..."Sg1 Sg2 Sg3 Pl1 Pl2 Pl3".split(" ").flatMap((p) => ["Ind+Prs+" + p, "Ind+Prt+" + p]), "Ind+Prs+ConNeg"] };
+const KG_OTHER = { N: ["Sg+Nom", ...KG_TAGS.N], V: KG_TAGS.V };
+const kgOk = new Map();  // lemma|pos -> id tai 0 (ei kelpaa)
+function kgRec(lemma, pos) {
+  relang();
+  const key = lemma + "|" + pos;
+  if (kgOk.has(key)) return kgOk.get(key) ? rec(kgOk.get(key)) : null;
+  let d = null;
+  try {
+    for (const r of all(`SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? AND EXISTS (SELECT 1 FROM paradigms q WHERE q.word_id = dictionary.id) ORDER BY COALESCE(freq, 0) DESC LIMIT 3`, [lemma, pos])) {
+      const x = rec(r.id);
+      if (!x.g || !gid(x) || /^(Vleat|Vneg|Npl)$/.test(x.g)) continue;
+      if (KG_TAGS[pos].every((t) => (x.F.get(t) || []).length && build(x, t))) { d = x; break; }
+    }
+  } catch (e) { d = null; }
+  kgOk.set(key, d ? d.id : 0);
+  return d;
+}
+const kgCell = (p, t) => {
+  if (p === "V") return t === "Ind+Prs+ConNeg" ? lab({ p }, t) : `${MOOD[t.includes("Prt") ? 1 : 0][1].split(" (")[0]} · ${PRN[PN.indexOf(t.slice(-3))]} (${PFI[PN.indexOf(t.slice(-3))]})`;
+  const c = CASES.find((x) => x[0] === t);
+  return c[1] + (t === "Ess" ? "" : t.startsWith("Pl") ? L(" (monikko)") : L(" (yksikkö)"));
+};
+const kgFi = (p, t) => (p === "V" ? "" : (CASES.find((x) => x[0] === t) || [])[2] || "");
+const kgQw = (p, t) => (p === "V" ? (t === "Ind+Prs+ConNeg" ? "" : `${PRN[PN.indexOf(t.slice(-3))]} ___`) : KG_QW[t] || "");
+window.kgPeli = {
+  ok: () => available() && !!db,
+  // Kysymys sanasta: null, jos sana ei kelpaa (ei ryhmää tai muotoja puuttuu)
+  ask(lemma, pos, write) {
+    const d = kgRec(lemma, pos);
+    if (!d) return null;
+    const tags = KG_TAGS[pos], tag = tags[Math.floor(Math.random() * tags.length)], forms = d.F.get(tag);
+    const answer = forms[0], other = [...new Set(KG_OTHER[pos].filter((t) => t !== tag).flatMap((t) => d.F.get(t) || []))].filter((f) => !forms.includes(f));
+    for (let i = other.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [other[i], other[j]] = [other[j], other[i]]; }
+    if (!write && other.length < 3) return null;
+    return { kg: true, kgPos: pos, lemma, tag, sme: answer, answer, accept: forms.slice(), cell: kgCell(pos, tag), qw: kgQw(pos, tag), qfi: kgFi(pos, tag),
+      fiForm: pos === "V" ? fiOf(d, tag) : "", opts: write ? null : [answer, ...other.slice(0, 3)] };
+  },
+  // Kysymyksen tekstit näyttöhetken kielellä (kielen vaihto kesken pelin; testi 05.12.: sija jäi suomeksi)
+  label(q) {
+    relang();
+    const d = kgRec(q.lemma, q.kgPos);
+    return { cell: kgCell(q.kgPos, q.tag), qw: kgQw(q.kgPos, q.tag), qfi: kgFi(q.kgPos, q.tag), fiForm: q.kgPos === "V" && d ? fiOf(d, q.tag) : "" };
+  },
+  // Valitun (väärän) muodon selitys: missä soluissa se on, ja niiden kysymyssanat
+  explain(q, surface) {
+    const d = kgRec(q.lemma, q.kgPos);
+    if (!d) return "";
+    const s = surface.toLowerCase(), cells = KG_OTHER[q.kgPos].filter((t) => (d.F.get(t) || []).some((f) => f.toLowerCase() === s));
+    return cells.map((t) => [kgCell(q.kgPos, t), kgQw(q.kgPos, t), kgFi(q.kgPos, t)].filter(Boolean).join(" · ")).join(` ${L("tai")} `);
+  },
+  // Sääntö vastauksen jälkeen: ryhmä ja vaiheet Kieliopin Ohjeesta
+  rule(q) {
+    const d = kgRec(q.lemma, q.kgPos);
+    if (!d) return null;
+    try { return { head: gname(gid(d)), lines: tips(d, q.tag) }; } catch (e) { return null; }
+  },
+};
+window.__kg = { rec, gid, build, G, tagsOf, kgRec };  // testit
 })();

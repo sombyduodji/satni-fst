@@ -15,6 +15,7 @@ norjalaiset kirjaimet korjataan (ks. CREDITS.md: "Changes made to the dictionary
 import sqlite3
 import subprocess
 import os
+import shutil
 import re
 import glob
 import sys
@@ -1394,6 +1395,10 @@ def main():
     conn.commit()
     conn.execute("VACUUM;")
     conn.close()
+    # Edellinen tietokanta talteen: omistusliitedata (satni-px.db) on sanan tunnisteella, ja uusi hakusana siirtää
+    # tunnisteita (05.12.: dassá go siirsi 59 330 sanaa). Numeroi px uudelleen: python3 px_remap.py satni.db.edellinen satni.db web/data/satni-px.db.gz
+    if os.path.exists(DB_FILE):
+        shutil.copy(DB_FILE, DB_FILE + ".edellinen")
     os.replace(tmp_db, DB_FILE)
 
     print("\nSanaluokka      sanoja   joilla taivutusmuotoja")

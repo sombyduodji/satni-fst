@@ -138,6 +138,9 @@ goabbá	kumpi	hvilken av de to	kuábáš	kuábbáš, kuábbáš peri, kuábbáš
 galles	monelta	hva tid			
 gáhttu	kissa	katt	káttu	kaasi, kissá	
 beahceloddi	metso	storfugl		kuáppil, čuhčá	
+rotnu	maho vaadin	gjeldsimle	ronno		
+heargi	ajoporo, kuohittu urosporo	kjørerein	ergi	läbžiloje, vuájáán, vyeijimergi	
+vuonjal	vuonelo, naarasporo toisella ikävuodella	simle i toårsalderen	vuonjâl		
 eanamuorji	mansikka	jordbær	eennâmmyerji	mansik, mansikka	
 lávki	sipuli	løk	lävkki	siipuul	
 kálla	kaali	kål		kaali, kaalâ	
@@ -157,9 +160,6 @@ muoŧŧá	äidin nuorempi sisar	mors yngre søster	muáđá
 siessá	isän sisar	fars søster	siäsá		
 eahki	isän vanhempi veli	fars eldre bror	eehi		
 čeahci	isän nuorempi veli	fars yngre bror	čeeci		
-rotnu	maho vaadin	gjeldsimle	ronno		
-heargi	ajoporo, kuohittu urosporo	kjørerein	ergi	läbžiloje, vuájáán, vyeijimergi	
-vuonjal	vuonelo, naarasporo toisella ikävuodella	simle i toårsalderen	vuonjâl		
 arvi	sade	regn		arve-, arven, arvesiiđâr, arvešoŋŋâ, njuáskáduh, raddâ	
 njáhcu	suojasää	tøvær		kolgonjäbbi, njabbuđ, njuáskáduh, njäbbi, njäbbiđ	
 vahca	vitilumi, uusi lumi	nysnø		vasme	
@@ -182,7 +182,6 @@ Mana dearvan	näkemiin (lähtevälle)	ha det (til den som går)		päccee tiervâ
 Oaidnaleapmái	näkemiin, nähdään	på gjensyn		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
 Dearvvuođat	terveisiä	hilsener			
 Lihkku beivviin!	hyvää syntymäpäivää, onnea päivän johdosta	gratulerer med dagen			
-dot	tuo (kauempana)	den lengst borte	tot	toovl, tovben, tovgo, tuo, tuogu, tuot	
 diekko	siinä	der	tiegu	nuuvt, tagopeht, tast, tastan, taste, tie	
 duos	tuossa, tuosta	akkurat der		tuo, tuogu, tuođee	
 ruovttus	kotona	hjemme		koođijn, kuáttun, pääihist	
@@ -196,11 +195,23 @@ berret	pitäisi	burde	perriđ
 vuolláičálus	allekirjoitus	underskrift		vuáláčáálus, vuáláčäällim	
 gáhtta	katu	gate		kaatâ, káátu	
 njuolgga	suoraan	rett		njuolgist, njuolgâ	
-iđitborramuš	aamiainen	frokost		iiđeedpittá, iđedâs, iđedâsmäälis, iđedâspurrâmuš	
-lunša	lounas	lunsj		koskâpeivimäälis, maadâuárji, maadâviestâr, peivimäälis, sävrispieggâ, uárji	
 gaskkas	kataja	einer	kooskâst	riätká, rátká, ráđkká	
 bárku	kaarna	bark		pecikorrâ, párkku	
 beassi	tuohi	never	piervâl	naarvâ, pessi	
+keaksa	keksi	kjeks			
+jáffu	jauho	mel		jávvu, jáávuh	
+biergodáigi	jauheliha	kjøttdeig		millum piärgu, millumpiärgu	
+kakáo	kaakao	kakao			
+pizza	pizza	pizza			
+iđitborramuš	aamiainen	frokost		iiđeedpittá, iđedâs, iđedâsmäälis, iđedâspurrâmuš	
+lunša	lounas	lunsj		koskâpeivimäälis, maadâuárji, maadâviestâr, peivimäälis, sävrispieggâ, uárji	
+dáhkki	katto	tak	täkki	káttu, káttudiđ	
+basadanlatnja	kylpyhuone	bad			
+lohkki	kansi	lokk	lohhee	lokke, olgooš, tekkâ, uulguš	
+mugga	muki	mugge	kánnu		
+giehtatelefovdna	kännykkä	mobiltelefon		kánnyk, kännyk, mätkipuhelin	
+šámpu	shampoo	sjampo			
+basttat	pihdit	tang		poostah, poostâs, tooŋgih	
 mun lean	minä olen	jeg er			
 don leat	sinä olet	du er			
 son lea	hän on	han, hun er			

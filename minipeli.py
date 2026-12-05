@@ -87,14 +87,18 @@ def english(db, data, lists):
             src["list" if w[0] in from_lists else "dict" if dict_en(w[0], w[3]) else "mt"] += 1
     # Aiheet omina karttoinaan: sama saamen sana voi olla kahdessa listassa eri merkityksessä (mii = me / mikä)
     cats = {"ordinals": {o[0]: sanastot_en.en_ord(o[3]) for o in data["cats"]["ordinals"]},
-            "animals": {it[0]: ANIMALS_EN[it[0]] for it in data["cats"]["animals"]},
+            "animals": {it[0]: ANIMALS_EN[it[0]] for it in data["cats"]["animals"] if it[0] in ANIMALS_EN},
             "berries": {it[0]: marjat.EN[it[0]] for it in data["cats"]["berries"]}}
     for k, lids in (("time", ("viikonpaivat", "vuodenajat", "kuukaudet")), ("colours", ("varit",)), ("questions", ("kysymykset",))):
         own = {r["sme"][0]["w"][0]: first(r["en"][0], 1) for lid in lids for r in lists[lid]["rows"] if r.get("en")}
         cats[k] = {it[0]: own[it[0]] for it in data["cats"][k] if it[0] in own}
     cats["nearfar"] = {r["sme"][0]["w"][0]: r["en"][0].split(" · ")[0] for r in lists["lahellajakaukana"]["rows"] if r.get("en")}
     for mode, lid in LIST_GAMES.items():
-        cats[mode] = {it[0]: it[3] for it in list_game(lists[lid]) if it[3]}
+        cats[mode] = {it[0]: it[3] for it in list_games(lists, lid) if it[3]}
+    for mode, lid in MERGE_INTO.items():
+        for it in list_games(lists, lid):
+            if it[3] and it[0] not in cats[mode]:
+                cats[mode][it[0]] = it[3]
     data["enCats"] = cats
     print(f"Englanti: {len(en)} sanaa (sanoista {sum(src.values())} / {len(data['words'])}: sanastot {src['list']}, "
           f"sanakirja {src['dict']}, konekäännös {src['mt']})")
@@ -103,17 +107,23 @@ def english(db, data, lists):
 
 # Sanastojen pelit (2026-11-26): pelin tila -> sanaston id. Sanat ja käännökset sanastoista (perusmuoto, ensimmäinen
 # merkitys). Ilmansuunnat jätettiin pois (käyttäjä); Poroista pois miessi ja čearpmat (suomeksi molemmat "vasa").
-LIST_GAMES = {"daytime": "aika", "family": "suku", "reindeer": "porot", "weather": "saa", "pronouns": "pronominit",
-              "greetings": "tervehdykset", "thisthat": "tamajase", "herethere": "taallajatuolla", "beforeafter": "aikasanat",
+LIST_GAMES = {"daytime": "aika", "family": "suku", "weather": "saa", "pronouns": "pronominit",
+              "greetings": "tervehdykset", "herethere": "taallajatuolla", "beforeafter": "aikasanat",
               "smallwords": "sidesanat",
               # Arki (arki.py, 2026-11-26)
-              "shop": "kaupassa", "bank": "pankissa", "travel": "liikkeella", "meals": "syominen",
+              # Arki yhtenä pelinä (käyttäjä 05.12.)
+              "arki": ("kaupassa", "pankissa", "liikkeella"),
               "plants": "kasvit",
+              # Ruoka ja Koti (1.4.0): yksi peli koko ryhmästä (käyttäjä 05.12.: 7–9 sanan pelit olivat liian helppoja)
+              "ruoka": ("maito", "leipa", "liha", "kuivat", "juomat", "syominen"),
+              "koti": ("talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut"),
               # Olla: leat ja kieltoverbi (leat.py, 2026-11-28)
               "tobe": "leat",
               # Omistusliitteet (omistus.py, 2026-11-30)
               "possessive": "omistus"}
 LIST_GAME_SKIP = {"miessi", "čearpmat"}
+# Pienet pelit isompien osaksi (käyttäjä 05.12.): Porot Eläimiin, Tämä ja se Lähellä ja kaukana -peliin
+MERGE_INTO = {"animals": "porot", "nearfar": "tamajase"}
 # Sukulaissanat pelissä sanakirjan tarkalla merkityksellä (dict-sme-fin ja norjan käyttörajoitukset "om mors eldre
 # søster" jne.), muuten kysymyksessä olisi kaksi oikeaa vastausta (täti, setä; käyttäjä hyväksyi 2026-11-26)
 KIN = {"goaski": ("äidin vanhempi sisar", "mors eldre søster", "mother's elder sister"),
@@ -126,6 +136,16 @@ KIN = {"goaski": ("äidin vanhempi sisar", "mors eldre søster", "mother's elder
 
 # Sanastot, joiden pelissä ovat kaikki rivin muodot eivätkä vain ensimmäinen (pronominien sijamuodot)
 ALL_FORMS_GAMES = ("pronominit",)
+
+
+def list_games(lists, lid):
+    """Pelin sanat yhdestä tai useammasta sanastosta (sama saamen sana vain kerran)."""
+    out, seen = [], set()
+    for x in (lid if isinstance(lid, tuple) else (lid,)):
+        for it in list_game(lists[x]):
+            if it[0] not in seen:
+                seen.add(it[0]); out.append(it)
+    return out
 
 
 def list_game(lst):
@@ -408,9 +428,12 @@ def main():
     nearfar = [[r["sme"][0]["w"][0], base(r["fi"][0]), base(r["nb"][0])] for r in lists["lahellajakaukana"]["rows"]]
     data = {"words": words, "cats": {"ordinals": ordinals(), "time": time, "colours": colours, "questions": questions,
                                      "animals": [list(a) for a in ANIMALS], "berries": [list(a) for a in marjat.WORDS], "nearfar": nearfar}}
-    lg = {mode: list_game(lists[lid]) for mode, lid in LIST_GAMES.items()}
+    lg = {mode: list_games(lists, lid) for mode, lid in LIST_GAMES.items()}
     for mode, items in lg.items():
         data["cats"][mode] = [it[:3] for it in items]
+    for mode, lid in MERGE_INTO.items():
+        have = {it[0] for it in data["cats"][mode]}
+        data["cats"][mode] += [it[:3] for it in list_games(lists, lid) if it[0] not in have]
     data["en"] = english(db, data, lists)
     # Inarinsaame (asetuksista valittava, kokeellinen): samat käsitteet, sana kahdesta lähteestä tarkistettuna
     data["smn"] = inari(db, data)

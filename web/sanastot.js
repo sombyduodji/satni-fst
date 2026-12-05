@@ -19,6 +19,19 @@ function sanastoRestoreScroll(key) {
 let sanastoCardHash = null;   // sanakortti, jolta palattiin listaan: näkymän sulkeminen vie aloitussivulle, ei kortille
 
 const SANASTO_ICON = {
+  // Ruoka (1.4.0): maitopurkki, leipä, kala, purkki, pullo
+  milk: '<path d="M8.5 3.5h7v3l2 3.5V20.5h-11V10l2-3.5z"/><path d="M6.5 12.5h11"/>',
+  bread: '<path d="M5 10.5a3.5 3.5 0 0 1 1.5-6.5h11a3.5 3.5 0 0 1 1.5 6.5V19.5H5z"/><path d="M9 9.5v6M12 9v7M15 9.5v6"/>',
+  fish: '<path d="M3 12c3-4.5 8-6 12-4l3.5-3v14L15 16c-4 2-9 .5-12-4z"/><circle cx="8" cy="11" r=".8"/>',
+  jar: '<path d="M7.5 4.5h9v3h-9z"/><path d="M6.5 7.5h11l.5 2V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V9.5z"/><path d="M9 13h6"/>',
+  bottle: '<path d="M10 3.5h4v4l2 2.5V20.5H8V10l2-2.5z"/><path d="M8 13.5h8"/>',
+  // Koti (1.4.0): talo, sohva, kattila, pistoke, pisara, vasara
+  house: '<path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>',
+  sofa: '<path d="M5 11V8.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V11"/><path d="M3.5 11.5a1.5 1.5 0 0 1 3 0V14h11v-2.5a1.5 1.5 0 0 1 3 0V17h-17z"/><path d="M5.5 17v2M18.5 17v2"/>',
+  pot: '<path d="M4.5 10h15v5.5a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4z"/><path d="M2.5 11.5h2M19.5 11.5h2"/><path d="M8 10V8.5h8V10"/><path d="M12 8.5V7"/>',
+  plug: '<path d="M9 3.5v4M15 3.5v4"/><path d="M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5V21"/>',
+  drop: '<path d="M12 3.5s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.2 14.5a2.8 2.8 0 0 0 2.8 2.8"/>',
+  tool: '<path d="M14.5 4.5l5 5-3 3-5-5z"/><path d="M12.5 8.5L4 17l3 3 8.5-8.5"/>',
   // Kellonajat ja eläimet (2026-11-23): herätyskello (sama kuin harjoituksessa ja pelissä), tassu
   alarm: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9.2V13l2.6 1.8"/><path d="M4.2 6.2l3-2.4M19.8 6.2l-3-2.4M7.3 19.2l-1.6 1.9M16.7 19.2l1.6 1.9"/>',
   paw: '<circle cx="7.5" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="16.5" cy="9" r="1.8"/><path d="M12 11.5c-3 0-5.5 3.5-5.5 5.6 0 1.6 1.3 2.4 2.7 2.4 1.1 0 1.8-.6 2.8-.6s1.7.6 2.8.6c1.4 0 2.7-.8 2.7-2.4 0-2.1-2.5-5.6-5.5-5.6z"/>',
@@ -122,9 +135,13 @@ const SANASTO_GROUPS = [
   { id: "perus", color: "yellow", lists: ["luvut", "varit", "kysymykset", "tamajase", "lahellajakaukana", "sidesanat"] },
   { id: "aika", color: "blue", lists: ["viikonpaivat", "kuukaudet", "vuodenajat", "aika", "kellonajat", "aikasanat"] },
   { id: "ihmiset", color: "red", lists: ["suku", "pronominit", "omistus", "leat", "tervehdykset"] },
-  { id: "luonto", color: "green", lists: ["suunnat", "taallajatuolla", "saa", "porot", "elaimet", "marjat", "kasvit"] },
+  { id: "luonto", color: "green", lists: ["suunnat", "taallajatuolla", "saa", "porot", "elaimet", "kasvit"] },
   // Arki (käyttäjä 2026-11-26): arjen tilanteet, aluksi vain sanoja (arki.py)
-  { id: "arki", color: "blue", lists: ["kaupassa", "pankissa", "liikkeella", "syominen"] },
+  { id: "arki", color: "blue", lists: ["kaupassa", "pankissa", "liikkeella"] },
+  // Ruoka (ruoka.py, 1.4.0): kaupan osastot, hedelmät ja kasvikset sekä syöminen
+  { id: "ruoka", color: "yellow", lists: ["maito", "leipa", "liha", "kuivat", "juomat", "marjat", "syominen"] },
+  // Koti (koti.py, 1.4.0): vain varmat sanat
+  { id: "koti", color: "red", lists: ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut"] },
 ];
 // Analoginen kello (kellopeli ja kuunteluharjoitus, 2026-11-22): SVG, värit teeman muuttujista, numerot 1–12.
 // Tuntiosoitin liikkuu minuuttien mukana (puoli neljä: osoitin kolmen ja neljän puolivälissä), kuten oikeassa kellossa.
@@ -805,7 +822,7 @@ function sanastoSpeakAll() {
 // Listan yläreunan painikkeet (2026-11-23): Harjoittele kuunnellen ja Pelaa (jos listalle on pelitila)
 const SANASTO_GAME = { varit: "colours", kysymykset: "questions", viikonpaivat: "time", kuukaudet: "time", vuodenajat: "time",
   luvut: "ordinals", elaimet: "animals", marjat: "berries", kellonajat: "clock", lahellajakaukana: "nearfar",
-  aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "reindeer", saa: "weather", taallajatuolla: "herethere", tamajase: "thisthat", sidesanat: "smallwords", kaupassa: "shop", pankissa: "bank", liikkeella: "travel", syominen: "meals", kasvit: "plants" };
+  maito: "dairy", leipa: "bread", liha: "meat", kuivat: "pantry", juomat: "drinks", talo: "house", huonekalut: "furniture", keittio: "kitchen", sahko: "devices", kylpyhuone: "bathroom", tyokalut: "tools", aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "reindeer", saa: "weather", taallajatuolla: "herethere", tamajase: "thisthat", sidesanat: "smallwords", kaupassa: "shop", pankissa: "bank", liikkeella: "travel", syominen: "meals", kasvit: "plants" };
 const SANASTO_GAME_SMN = ["time", "colours", "questions", "animals", "berries"];
 function sanastoActions(listId) {
   const harj = typeof harjListButton === "function" ? harjListButton(listId === "kellonajat" ? "kello" : listId) : "";

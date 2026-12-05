@@ -129,3 +129,15 @@ sárdnunlistu	N	puhelista, puhujalista
 vuođđogálga	N	perustaito, perusosaaminen, pohjataito
 oahpahusdepartemeanta	N	opetusministeriö
 láttegiella	N	suomen kieli, suomi
+# 05.12. (1.4.0): ystävän vastaukset beta.8:sta
+kulturinstitušuvdna	N	kulttuurilaitos
+geavaheaddjejoavku	N	käyttäjäryhmä
+preassakonferánsa	N	lehdistötilaisuus, tiedotustilaisuus
+giellaprográmma	N	kieliohjelma
+hávdesadji	N	hautausmaa, hautapaikka
+oahppaplána	N	opetussuunnitelma
+doaimmahusjoavku	N	toimituskunta, toimitus
+ovdánahttinprográmma	N	kehittämisohjelma
+bivdoáigi	N	metsästysaika, pyyntiaika
+# 05.12. (1.4.0, Koti): suomi rinnakkaisteksteistä (Sámediggi: kännykkä/mobiltelefon -> giehtatelefovdna, ihmisen käännös)
+giehtatelefovdna	N	kännykkä, matkapuhelin
