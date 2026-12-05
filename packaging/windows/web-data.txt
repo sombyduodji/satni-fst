@@ -5,5 +5,5 @@
 #   tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='YYYY-MM-DD 00:00Z' -cf satni-fst-web-data-X.Y.Z.tar -C web data
 # then sha256sum, and attach the tar to the release named in url= when that release is published.
 # 1.3.0 adds satni-px.db.gz (possessive forms, 33 MB) and the new word lists.
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.3.0-beta.9/satni-fst-web-data-1.3.0-beta.9.tar
-sha256=eeb3edd972fd5b8d6178f22898bd12f1f4d0f3042ab348be4908730efae925f9
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.3.0/satni-fst-web-data-1.3.0.tar
+sha256=7171c5205a09866ad1fd940bda30c53a8b1dd2108cd74d96140f37ebc3227738

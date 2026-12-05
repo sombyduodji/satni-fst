@@ -3,7 +3,7 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
-## 1.3.0 — kommer
+## 1.3.0 — 2026-12-05
 
 Alle former med eiendomssuffiks i søket, på ordkortet og i bøyningstabellen; flere betydninger på ordkortet.
 
@@ -52,14 +52,17 @@ Alle former med eiendomssuffiks i søket, på ordkortet og i bøyningstabellen; 
 - **Hilsener:** *buorre beaivi*, *buorre eahket*, *buorre iđit* og *buorre idja* har nå finske oversettelser.
 - **Delt tekst (Android):** 1–3 ord søkes som en helhet (ord, uttrykk eller ordpar); 4 eller flere åpnes i Lause når grensesnittet er på finsk. Retningen følger teksten, og høyst de første 20 ordene tas med.
 - **Sende meldinger:** rapporter og oversettelsesforslag vises først i et vindu: Send med e-postprogram åpner standardappen, og for nettpost (for eksempel Gmail i nettleseren) kan meldingen og adressen kopieres etter en kort veiledning. Skrivebords-BETA er en egen app med egne innstillinger.
-- **Hjelp med oversettelser** (Mer → Bidra og støtt): hjelp med ti ord om gangen, de vanligste først. Velg samisk språk (enaresamisk og skoltesamisk hvis de er slått på i innstillingene) og oppgave: bekreft et maskinelt forslag, oversett et ord som mangler, eller fortell om en mistenkelig oversettelse er riktig. Svar som ikke er sendt, blir hos riktig ord når ordboka oppdateres. Svarene sendes fra din egen e-post og kontrolleres før noe endres i ordboka.
+- **Hjelp med oversettelser** (startsiden og Mer → Bidra og støtt): hjelp med ti ord om gangen; de to vanligste først, resten varierer. Velg samisk språk (enare- og skoltesamisk hvis de er slått på i innstillingene) og en oppgave: bekreft et maskinforslag, oversett et manglende ord eller si om en mistenkelig oversettelse er riktig. *Se over og send* viser alle svar før sending: fjern et svar som ble feil (det ordet spørres ikke om igjen) eller angre. Alle svar sendes i én melding (til et e-postprogram i Windows i deler; *Kopier melding* tar alltid alle). Svar som ikke er sendt, blir værende på riktig ord når ordboka oppdateres. Svarene sendes fra din egen e-post og kontrolleres før noe endres i ordboka. De første svarene ga allerede 126 nye finske oversettelser (*rahpanáigi* = aukioloaika, *jietnagirji* = äänikirja).
 - **Flerordsuttrykk:** de 45 vanligste i korpuset (*earret eará*, *danne go*, *maŋŋel go*, *dan botta go*) er kontrollert av en morsmålsbruker (finsk): 34 rettet og 12 nye oppslagsord. Lause oversetter dem som én enhet.
 - **Velg setning (bilde):** trykk på første og siste ord i setningen; alt mellom dem oversettes. Samme ord to ganger velger fortsatt setningen automatisk.
 - **Rettelser:** *goabbat* og *guhtet* bøyes (*goappat*); *goappat beale joga* = på begge sider av elva; et ord delt fra en annen app åpnes øverst på siden; lange former brytes på smale telefoner; tabelldeler kan slås sammen.
 - **Lause fra samisk:** *In mun mana*, *Iihan son mana* = *jeg går ikke*, *han går ikke*, og *Boađát go?* = *kommer du?*; til finsk *Ferten vuolgit* = *minun täytyy lähteä*, *Mus ii leat dilli* = *minulla ei ole aikaa*.
-- **Startside og søk:** de siste søkene vises nå når du trykker i det tomme søkefeltet, de fire siste med betydning; historikken er i Mer-menyen, som har to knapper: Innstillinger og Bidra og støtt.
+- **Ny startside:** hilsen og dato på samisk, dagens ord med lyd, hurtigknapper (Ordlister, Øv, Spill, Bilde, Setning), sist søkte ord med betydning og *Hjelp med oversettelser*. Sist søkte vises også når du trykker i det tomme søkefeltet; historikk og favoritter er i Mer-menyen, som har to knapper: Innstillinger og Bidra og støtt.
+- **Setning, finsk til samisk (svar fra en morsmålsbruker):** *voin hyvin* = *veaján bures*, *minuun sattuu* = *mus lea bávččas*, *pidä hauskaa* = *návddaš*, *nähdään* = *oaidnalit*, *terveisiä kotiin* = *dearvvuođat ruoktot*, *näytät väsyneeltä* = *orut váiban*, *soitan sinulle huomenna* = *riŋgen dutnje ihttin*; *lähteä* = *vuolgit*, *olen ollut* = *lean leamaš*, *kotoa* = *ruovttus*, *kolmen aikaan* = *golmma áigge*. Ordvalg i Setning lagres som selve ordet, så en oppdatering ikke flytter dem til et annet ord.
 - **Tilbake** lukker alltid det sist åpnede vinduet når flere ligger oppå hverandre.
 - **Parallellformer:** når et substantiv har to godkjente former, står den vanligste først i tabellen (*bearraša* før *bearraha*, *geavaheamis* før *geavaheames*). Begge vises og finnes fortsatt i søket.
+- **Ordlister: søk og stadieveksling.** Ordlistene begynner med et søk som finner emner, ord og regler, og gruppen Grammatikk har en tabell over stadieveksling med eksempler (*sámegiella → sámegiela*): alle tre stadier III, II og I, søkbar med konsonanter eller ord.
+- **Engelsk:** *house* finner nå *viessu* først.
 - **Takk:** støttevinduet har et nytt *Giitu!*-kort som åpner en side med takk til dem som har hjulpet (spesiell takk: Ari Halvari, Eemeli Somby og Kultur-Ville). *Om*-vinduet har en ny del *Sátni FST i media* (Anarâš aavis 4.12.2026).
 
 ## 1.2.0 — 2026-11-29

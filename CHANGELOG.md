@@ -3,7 +3,7 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
-## 1.3.0 — unreleased
+## 1.3.0 — 2026-12-05
 
 All possessive forms, in search, on the word card and in the inflection table; more meanings on the word card.
 
@@ -53,14 +53,17 @@ All possessive forms, in search, on the word card and in the inflection table; m
 - **Greetings:** *buorre beaivi*, *buorre eahket*, *buorre iđit* and *buorre idja* now have Finnish translations.
 - **Shared text (Android):** 1–3 words are searched as a whole (word, expression or word pair); 4 or more open in Lause when the interface is in Finnish. The direction follows the text, and at most the first 20 words are used.
 - **Sending messages:** reports and translation suggestions are shown in a window first: Send with email app opens your default app, and for webmail (such as Gmail in a browser) the message and the address can be copied with short instructions. The desktop BETA is an app of its own with its own settings.
-- **Help with translations** (More → Take part and support): help with ten words at a time, most common first. Choose the Sámi language (Inari and Skolt Sámi if they are turned on in the settings) and a task: confirm a machine suggestion, translate a missing word, or say whether a suspicious translation is right. Unsent answers stay with the right word when the dictionary is updated. Answers are sent from your own email and are checked before anything changes in the dictionary.
+- **Help with translations** (start page and More → Take part and support): help with ten words at a time; the two most common first, the rest vary. Choose the Sámi language (Inari and Skolt if enabled in the settings) and a task: confirm a machine suggestion, translate a missing word, or say whether a suspicious translation is right. *Check and send* lists every answer before sending: remove one that went wrong (that word is not asked again) or bring it back. All answers go in one message (to a Windows email program in parts; *Copy message* always takes them all). Unsent answers stay with the right word when the dictionary updates. Answers are sent from your own email and checked before anything changes in the dictionary. The first answers already brought 126 new Finnish translations (*rahpanáigi* = aukioloaika, *jietnagirji* = äänikirja).
 - **Multi-word expressions:** the 45 most common in the corpus (*earret eará* = among other things, *danne go* = because, *maŋŋel go* = after, *dan botta go* = while) were checked in Finnish by a native speaker: 34 corrected and 12 new headwords. Lause translates them as one unit.
 - **Pick sentence (photo):** tap the first and the last word of the sentence; everything between them is translated. Tapping the same word twice still picks the sentence automatically.
 - **Fixes:** *kumpi* has its plural nominative (*goappát* = kummat); *goabbat* and *guhtet* inflect (*goappat* = kummankin); *goappat beale joga* = molemmin puolin jokea; a word shared from another app opens at the top of the page; long possessive forms wrap on narrow phones; table sections can be collapsed.
 - **Lause from Sámi:** into Norwegian, *In mun mana*, *Iihan son mana* = *jeg går ikke*, *han går ikke*, and *Boađát go?* = *kommer du?*; into Finnish, *Ferten vuolgit* = *minun täytyy lähteä*, *Mun galggan mannat* = *minun pitää mennä*, *Mus ii leat dilli* = *minulla ei ole aikaa*, *Lea go dus dilli?* = *onko sinulla aikaa?*
-- **Start page and search:** recent searches now show when you tap the empty search field, the latest four with their meanings; the history is in the More menu, which has two buttons: Settings and Take part and support.
+- **New start page:** greeting and date in Sámi, word of the day with audio, quick tiles (Word lists, Practise, Game, Photo, Sentence), recent searches with meanings, and *Help with translations*. Recent searches also show when you tap the empty search box; history and favourites are in the More menu, which has two buttons: Settings and Take part and support.
+- **Sentence, Finnish to Sámi (a native speaker's answers):** *voin hyvin* = *veaján bures*, *minuun sattuu* = *mus lea bávččas*, *pidä hauskaa* = *návddaš*, *nähdään* = *oaidnalit*, *terveisiä kotiin* = *dearvvuođat ruoktot*, *näytät väsyneeltä* = *orut váiban*, *soitan sinulle huomenna* = *riŋgen dutnje ihttin*; *lähteä* = *vuolgit*, *olen ollut* = *lean leamaš*, *kotoa* = *ruovttus*, *kolmen aikaan* = *golmma áigge*. Word choices in Sentence are saved as the word itself, so an update can't move them to another word.
 - **Back** always closes the most recently opened window when several are on top of each other.
 - **Parallel forms:** when a noun has two accepted forms, the more common one comes first in the table (*bearraša* before *bearraha*, *geavaheamis* before *geavaheames*). Both are still shown and found in search.
+- **Word lists: search and consonant gradation.** Word lists start with a search that finds topics, words and rules, and the Grammar group has a consonant gradation table with examples (*sámegiella → sámegiela*): all three grades III, II and I, searchable by consonants or by word.
+- **English:** *house* now finds *viessu* first.
 - **Thanks:** the *Support* window has a new *Giitu!* card that opens a page thanking those who have helped (special thanks: Ari Halvari, Eemeli Somby and Kultur-Ville). The *About* window has a new *Sátni FST in the media* section (Anarâš aavis, 4 Dec 2026).
 
 ## 1.2.0 — 2026-11-29

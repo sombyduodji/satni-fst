@@ -80,7 +80,34 @@ def drop_pron_abbr(cursor):
     print(f"  pronominien lyhennemuotoja pois: {cursor.rowcount}")
 
 
+# Puuttuva tavallinen käännös hakusanan eteen (käyttäjä 05.12.: viessu = talo = house; englanniksi vain "dwelling house",
+# joten house-haku ei löytänyt sanaa). Lisätään sarakkeeseen, ensimmäiseen merkitykseen ja käänteishakuun; ei kahdesti.
+EXTRA_TRANS = {("viessu", "N", "eng"): ["house"]}
+COLS_ALL = {"eng": "eng_translation", "fin": "finnish_translation", "nob": "nob_translation"}
+
+
+def add_extra(cursor):
+    n = 0
+    for (lemma, pos, lang), terms in EXTRA_TRANS.items():
+        col = COLS_ALL[lang]
+        for wid, v in cursor.execute(f"SELECT id, {col} FROM dictionary WHERE sme_lemma = ? AND pos = ?", (lemma, pos)).fetchall():
+            have = [x.strip() for x in (v or "").split(",") if x.strip()]
+            new = [t for t in terms if t not in have]
+            if not new:
+                continue
+            cursor.execute(f"UPDATE dictionary SET {col} = ? WHERE id = ?", (", ".join(new + have), wid))
+            m = cursor.execute("SELECT rowid, translations FROM meanings WHERE word_id = ? AND lang = ? ORDER BY nr LIMIT 1", (wid, lang)).fetchone()
+            if m:
+                cursor.execute("UPDATE meanings SET translations = ? WHERE rowid = ?", (", ".join(new + [m[1]] if m[1] else new), m[0]))
+            else:
+                cursor.execute("INSERT INTO meanings (word_id, lang, nr, translations, explanations, restrictions, labels, geo) VALUES (?, ?, 1, ?, '', '', '', '')", (wid, lang, ", ".join(new)))
+            cursor.executemany("INSERT INTO reverse_index (word_id, lang, headword, nr) VALUES (?, ?, ?, 0)", [(wid, lang, t) for t in new])
+            n += 1
+    print(f"  lisäkäännökset: {n} sanaa")
+
+
 def apply(cursor):
+    add_extra(cursor)
     drop_pron_abbr(cursor)
     drop_sma(cursor)
     drop_smj(cursor)

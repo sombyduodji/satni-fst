@@ -329,12 +329,12 @@ function puuPending() {
   return out;
 }
 // Viesti osissa: yksi mailto-osoite enintään PUU_MAIL_MAX merkkiä
-function puuMessage(items) {
+function puuMessage(items, max = PUU_MAIL_MAX) {
   const head = `${t("puuMailHead")}\n${$("about-version").textContent}\n`, ids = [];
   let body = head, name = "", used = encodeURIComponent(`mailto:${REPORT_ADDRESS}?subject=${t("puuMailSubject", items.length)}&body=${head}`).length;
   for (const it of items) {
     const add = (it.name !== name ? `\n${it.name}:\n` : "") + it.line + "\n", len = encodeURIComponent(add).length;
-    if (ids.length && used + len > PUU_MAIL_MAX) break;
+    if (ids.length && used + len > max) break;
     body += add; used += len; name = it.name; ids.push(it.id);
   }
   return { subject: t("puuMailSubject", ids.length), body, ids };
@@ -376,15 +376,19 @@ function puuReviewToggle(idStr, act) {
 function puuSendAll() {
   const items = puuPending();
   if (!items.length) { toast(t("puuSendNone")); return; }
-  const msg = puuMessage(items);
-  openMail(msg.subject, msg.body, () => {
+  // Kopioi viesti vie aina kaikki vastaukset (kopioinnilla ei ole pituusrajaa). Sähköpostiohjelmalle menee osa vain, jos
+  // mailto-osoite olisi liian pitkä (Windows, 1 800 merkkiä): silloin vain sen osan vastaukset merkitään lähetetyiksi
+  // (RC-testi 05.12.: Windowsin kopio sisälsi vain 16 vastausta).
+  const all_ = puuMessage(items, Infinity), part = puuMessage(items);
+  const done = (msg) => () => {
     const s = puuStore();
     for (const [lang, key] of msg.ids) if (s[lang]?.[key]) s[lang][key].st = "sent";
     puuSave(s); puuOpenLabel();
     if (puu.screen === "review") { puu.screen = puu.prev && puu.prev !== "review" ? puu.prev : "home"; puu.removed = []; if (!$("puu-view").hidden) overlayClosed(); }
     if (!$("puu-view").hidden) renderPuu();
     if (puuPending().length) setTimeout(() => toast(t("puuMorePart"), 6000), 300);
-  });
+  };
+  openMail(all_.subject, all_.body, done(all_), part.ids.length < all_.ids.length ? { subject: part.subject, body: part.body, onDone: done(part) } : null);
 }
 
 // Aloitussivu (käyttäjä 2026-12-03): kerran käyttäjää kohden, 1.3.0:n ensimmäisellä käynnistyksellä (myöhemmät päivitykset eivät tuo

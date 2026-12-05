@@ -509,8 +509,9 @@ function openReportMail(subject, body) {
 // Sähköpostiohjelman avautumista ei voi tietää (verkkoposti, ei oletusohjelmaa); Androidissa MainActivity kutsuu
 // noMailApp, jos sovellusta ei ole, ja ikkuna kertoo sen. onDone: kun viesti on avattu sovellukseen tai kopioitu.
 let mailMsg = null;
-function openMail(subject, body, onDone) {
-  mailMsg = { subject, body, onDone };
+// mail: sähköpostiohjelmalle lähtevä lyhyempi osa, jos koko viesti ei mahdu mailto-osoitteeseen (Auta käännöksissä, Windows)
+function openMail(subject, body, onDone, mail = null) {
+  mailMsg = { subject, body, onDone, mail };
   showMailText(REPORT_ADDRESS, subject, body, false);
 }
 function mailDone() {
@@ -10393,9 +10394,10 @@ function bindEvents() {
   $("no-mail-send").onclick = () => {
     if (!mailMsg) return;
     const a = document.createElement("a");
-    a.href = `mailto:${noMailTo}?subject=${encodeURIComponent(mailMsg.subject)}&body=${encodeURIComponent(mailMsg.body)}`;
+    const m = mailMsg.mail || mailMsg;
+    a.href = `mailto:${noMailTo}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
     a.click();
-    mailDone();
+    if (mailMsg.mail) { const f = mailMsg.mail.onDone; mailMsg.mail = null; mailMsg.onDone = null; f(); } else mailDone();
     // Androidissa sähköpostisovellus avautuu päälle; jos sitä ei ole, noMailApp avaa ikkunan uudelleen. Muualla ikkuna
     // jää auki, jos ohjelma ei avautunut (verkkoposti).
     if (IS_ANDROID) $("no-mail-dlg").close();

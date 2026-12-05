@@ -365,21 +365,24 @@ function drawA() {
 }
 // --- Avaaminen, sulkeminen ja tapahtumat ---
 // Työkalut-asetuksen BETA-kytkin (käyttäjä 04.12.): DEV ja BETA kytkevät sen kerran päälle (CHANNEL_FEATURES), julkaistussa pois
-const available = () => !!settings.exp?.kg && ["fi", "nb", "en"].includes(settings.uiLang);
-function openKielioppi(part = "T") { relang(); sec = part === "A" ? "A" : "T"; open = false; menu = false; path = []; if (typeof closeDrawer === "function") closeDrawer(); stopTts(); $k("kielioppi-view").hidden = false; render(); $k("kg-body").scrollTop = 0; overlayOpened(); }
+// Astevaihtelu näkyy aina (käyttäjä 05.12.), Taivutus vain BETA-kytkimellä (settings.exp.kg), kunnes saamen opettaja on tarkistanut sen
+const langOk = () => ["fi", "nb", "en"].includes(settings.uiLang);
+const available = () => !!settings.exp?.kg && langOk();
+function openKielioppi(part = "T") { if (!langOk()) return; relang(); sec = part === "A" || !available() ? "A" : "T"; open = false; menu = false; path = []; if (typeof closeDrawer === "function") closeDrawer(); stopTts(); $k("kielioppi-view").hidden = false; render(); $k("kg-body").scrollTop = 0; overlayOpened(); }
 function hideKielioppi() { const was = !$k("kielioppi-view").hidden; tapGuard(); if (was && document.activeElement?.closest?.("#sanasto-view")) document.activeElement.blur(); if ($k("kg-dlg").open) $k("kg-dlg").close(); $k("kielioppi-view").hidden = true; grpLayer = 0; open = false; $k("kg-body").textContent = ""; recs.clear(); if (was) overlayClosed(); return was; }
 window.openKielioppi = openKielioppi; window.hideKielioppi = hideKielioppi; window.kgAvailable = available;
 // Sanastojen etusivu (asettelu C, käyttäjä 2026-12-03): pikahaku aiheista, sanoista, taivutusryhmistä ja astevaihtelusta,
 // Kielioppi omana aiheryhmänään ja Harjoittele otsikkorivillä. Toistaiseksi vain DEV; muualla entinen Harjoittele-laatta.
 const ICO_T = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h7M4 12h7M4 18h7M15 6h5M15 12h3M15 18h5"/></svg>';
 const ICO_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>';
-const homeOn = () => available() && sanastoSami() !== "smn";
+const homeOn = () => available() && sanastoSami() !== "smn";  // Taivutus ja uusi Harjoittele (BETA-kytkin)
+const asteOn = () => langOk() && sanastoSami() !== "smn";  // Kielioppi-ryhmä, pikahaku ja Astevaihtelu: aina
 window.sanastoTop = () => {
-  if (!homeOn()) return "";
+  if (!asteOn()) return "";
   relang();
   const b = (part, icon, l) => `<button type="button" class="sanasto-tile" data-kg-open="${part}" style="--tc: var(--flag-red); --tb: var(--btn-red)"><span class="st-ico">${icon}</span><span class="st-txt"><span class="st-title">${l}</span></span></button>`;
   return `<div class="kg-form"><input id="san-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${L("Etsi aihetta, sanaa tai sääntöä")}" placeholder="${L("Etsi aihetta, sanaa tai sääntöä")}"></div><div id="san-res" class="san-res" aria-live="polite"></div>
-    <section class="sanasto-group" style="--tc: var(--flag-red); --tb: var(--btn-red)"><h3>${L("Kielioppi")}</h3><div class="sanasto-grid">${b("T", ICO_T, L("Taivutus"))}${b("A", ICO_A, L("Astevaihtelu"))}</div></section>`;
+    <section class="sanasto-group" style="--tc: var(--flag-red); --tb: var(--btn-red)"><h3>${L("Kielioppi")}</h3><div class="sanasto-grid">${available() ? b("T", ICO_T, L("Taivutus")) : ""}${b("A", ICO_A, L("Astevaihtelu"))}</div></section>`;
 };
 // Harjoittele otsikkorivillä vain etusivulla. Asettuu paikalleen puolessa sekunnissa, jotta siirron huomaa; enintään viisi
 // ensimmäistä kertaa, eikä lainkaan, jos puhelin vähentää animaatioita (styles.css)
@@ -414,11 +417,11 @@ function searchSanastot(v) {
     }
   }
   const dict = q.length > 1 ? findWords(v.slice(0, 60), "N").filter((d) => gid(d) && d.g).slice(0, 2) : [];
-  const groups = G.map((x, i) => [x, i]).filter(([x]) => starts(x[2]) || starts(TOP.find((y) => y[0] === x[0])[1])).slice(0, 8);
+  const groups = available() ? G.map((x, i) => [x, i]).filter(([x]) => starts(x[2]) || starts(TOP.find((y) => y[0] === x[0])[1])).slice(0, 8) : [];
   const cl = v.trim().toLowerCase(), grad = (window.KIELIOPPI_ASTE || []).flatMap((x) => x[2]).filter((x) => x[0].includes(cl)).slice(0, 4), gw = dict.find((d) => d.gd);
   box.innerHTML = sect(L("Aiheet"), lists.filter((l) => starts((l.title[lk] || l.title.fi))).map((l) => line(`data-list="${esc(l.id)}"`, `<b>${esc((l.title[lk] || l.title.fi))}</b>`, ""))) +
     sect(L("Sanat sanastoissa"), words.sort((a, b) => a[0] - b[0]).slice(0, 8).map((x) => x[1])) +
-    sect(L("Taivutus"), [...dict.map((d) => line(`data-kg-open="T" data-kg-word="${d.id}"`, `<b lang="se">${esc(d.w)}</b> ${esc(d.fi)}`, esc(gname(gid(d))))), ...groups.map(([x, i]) => line(`data-kg-open="T" data-kg-group="${i}"`, `<b>${esc(x[2])}</b>`, esc(TOP.find((y) => y[0] === x[0])[1])))]) +
+    sect(L("Taivutus"), [...(available() ? dict : []).map((d) => line(`data-kg-open="T" data-kg-word="${d.id}"`, `<b lang="se">${esc(d.w)}</b> ${esc(d.fi)}`, esc(gname(gid(d))))), ...groups.map(([x, i]) => line(`data-kg-open="T" data-kg-group="${i}"`, `<b>${esc(x[2])}</b>`, esc(TOP.find((y) => y[0] === x[0])[1])))]) +
     sect(L("Astevaihtelu"), [...(gw ? [line(`data-kg-open="A" data-kg-aq="${esc(gw.w)}"`, `<b lang="se">${esc(gw.w)}</b> <b class="gd">${esc(gw.gd)}</b> → <b class="hd">${esc(gw.hd)}</b>`, esc(gw.fi))] : []), ...grad.map((x) => line(`data-kg-open="A" data-kg-aq="${esc(cl)}"`, `<b lang="se">${esc(x[0].filter(Boolean).join(" → "))}</b>`, ""))]) ||
     `<p class="kg-msg no">${L("Ei osumia haulle")} <b>${esc(v.trim().slice(0, 60))}</b>.</p>`;
 }
@@ -491,7 +494,7 @@ function bind() {
   window.closeOcr = () => { if (!$k("kielioppi-view").hidden) { const x = topDialog(); if (x) { x.close(); return true; } backStep(); return true; } return base ? base() : false; };
   // Kieli vaihtui: tekstit ja suomennokset uudella kielellä
   const ui = window.setUiLanguage;
-  window.setUiLanguage = (code) => { ui(code); if (!$k("kielioppi-view").hidden && !available()) hideKielioppi(); else relang() && !$k("kielioppi-view").hidden && render(); };
+  window.setUiLanguage = (code) => { ui(code); if (!$k("kielioppi-view").hidden && (!langOk() || (sec === "T" && !available()))) hideKielioppi(); else relang() && !$k("kielioppi-view").hidden && render(); };
 }
 // Sanastojen jälkeen: Takaisin sulkee päällimmäisen näkymän ensin (sanastot.js kytkeytyy vasta DOMContentLoadedissa)
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind();

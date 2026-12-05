@@ -1,6 +1,7 @@
 # Auta käännöksissä -vastaukset (äidinkielinen pohjoissaamen puhuja, beta.8, käyttäjä toimitti 2026-12-05): sme, sanaluokka, suomennokset pilkuin.
 # Lisätään vain sanoille, joilla ei ole suomennosta (auta_vastaukset.py). Voikon hylkäämät termit pois (nylkypaino, puucee);
-# odottavat käyttäjää: oahpahusdepartemeanta = opetusosasto (norjaksi ministeriö), láttegiella = suomenkieli (kirjoitusasu).
+# Käyttäjä 05.12. (lisää molemmat, kirjoitusasu korjattuna): oahpahusdepartemeanta = opetusministeriö (ystävä: opetusosasto;
+# norjaksi utdanningsdepartement = ministeriö), láttegiella = suomen kieli, suomi (ystävä: suomenkieli).
 sme	pos	fi
 prošeaktaraporta	N	projektiraportti
 oahppobáiki	N	opiskelupaikkakunta, opiskelupaikka
@@ -126,3 +127,5 @@ riektejoavku	N	oikeusryhmä
 sámeálbmotfoanda	N	saamelaisrahasto
 sárdnunlistu	N	puhelista, puhujalista
 vuođđogálga	N	perustaito, perusosaaminen, pohjataito
+oahpahusdepartemeanta	N	opetusministeriö
+láttegiella	N	suomen kieli, suomi

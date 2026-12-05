@@ -3,7 +3,7 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
-## 1.3.0 — tulossa
+## 1.3.0 — 2026-12-05
 
 Kaikki omistusliitteelliset muodot hakuun, sanakorttiin ja taivutustaulukkoon; sanakortilla useampi merkitys.
 
@@ -53,14 +53,17 @@ Kaikki omistusliitteelliset muodot hakuun, sanakorttiin ja taivutustaulukkoon; s
 - **Tervehdykset:** *buorre beaivi* (hyvää päivää), *buorre eahket* (hyvää iltaa), *buorre iđit* (hyvää huomenta) ja *buorre idja* (hyvää yötä) saivat suomennokset.
 - **Jaettu teksti (Android):** 1–3 sanaa haetaan kokonaisena (sana, ilmaus tai sanapari), ja 4 tai enemmän avautuu Lauseeseen suomenkielisessä käyttöliittymässä. Suunta valitaan tekstin mukaan, ja mukaan otetaan enintään 20 ensimmäistä sanaa.
 - **Viestin lähetys:** palaute, virheilmoitus ja käännösehdotukset näytetään ensin ikkunassa: Lähetä sähköpostiohjelmalla avaa oletussovelluksen, ja verkkopostia (esim. Gmail selaimessa) varten viestin ja osoitteen voi kopioida ohjeiden mukaan. Työpöydän BETA on oma sovelluksensa omine asetuksineen.
-- **Auta käännöksissä** (Lisää → Osallistu ja tue): auta kymmenen sanaa kerrallaan, yleisimmät ensin. Valitse saamen kieli (inarin- ja koltansaame, jos ne ovat käytössä asetuksissa) ja tehtävä: vahvista koneellinen ehdotus, käännä puuttuva sana tai kerro, onko epäilyttävä käännös oikein. Lähettämättömät vastaukset säilyvät oikealla sanalla, kun sanakirja päivittyy. Vastaukset lähetetään omasta sähköpostista, ja ne tarkistetaan ennen kuin mitään muuttuu sanakirjassa.
+- **Auta käännöksissä** (aloitussivu ja Lisää → Osallistu ja tue): auta kymmenen sanaa kerrallaan; kaksi yleisintä ensin, muut vaihtelevat. Valitse saamen kieli (inarin- ja koltansaame, jos ne ovat käytössä asetuksissa) ja tehtävä: vahvista koneellinen ehdotus, käännä puuttuva sana tai kerro, onko epäilyttävä käännös oikein. *Tarkista ja lähetä* näyttää kaikki vastaukset ennen lähetystä: väärin menneen voi poistaa (sitä sanaa ei kysytä uudelleen) tai palauttaa. Kaikki vastaukset lähtevät yhdessä viestissä (Windowsin sähköpostiohjelmaan osissa; *Kopioi viesti* vie aina kaikki). Lähettämättömät vastaukset säilyvät oikealla sanalla, kun sanakirja päivittyy. Vastaukset lähetetään omasta sähköpostista, ja ne tarkistetaan ennen kuin mitään muuttuu sanakirjassa. Ensimmäisistä vastauksista tuli jo 126 uutta suomennosta (*rahpanáigi* = aukioloaika, *jietnagirji* = äänikirja).
 - **Monisanaiset ilmaukset:** korpuksen 45 yleisintä (*earret eará* = muun muassa, *danne go* = koska, *maŋŋel go* = sen jälkeen kun, *dan botta go* = sillä aikaa kun) tarkisti äidinkielinen puhuja: 34 korjattu ja 12 uutta hakusanaa. Lause kääntää ne yhtenä.
 - **Poimi lause (kuva):** napauta lauseen ensimmäistä ja viimeistä sanaa; niiden väliltä kaikki käännetään. Saman sanan kaksi napautusta valitsee lauseen yhä automaattisesti.
 - **Korjauksia:** *kumpi* sai monikon nominatiivin (*goappát* = kummat); *goabbat* (kumpikin) ja *guhtet* (kukin) taipuvat (*goappat* = kummankin); *goappat beale joga* = molemmin puolin jokea; toisesta sovelluksesta jaettu sana avautuu sivun yläreunasta; pitkät omistusliitemuodot rivittyvät kapealla puhelimella; taulukon osiot voi taittaa kokoon.
 - **Lause saamesta:** *In mun mana*, *Iihan son mana* = *jeg går ikke*, *han går ikke* ja *Boađát go?* = *kommer du?* norjaksi; suomeksi *Ferten vuolgit* = *minun täytyy lähteä*, *Mun galggan mannat* = *minun pitää mennä*, *Mus ii leat dilli* = *minulla ei ole aikaa*, *Lea go dus dilli?* = *onko sinulla aikaa?*
-- **Aloitussivu ja haku:** Viimeksi haetut näkyvät nyt tyhjän hakukentän napautuksella, neljä viimeisintä merkityksineen; historia on Lisää-valikossa, jossa on kaksi painiketta: Asetukset ja Osallistu ja tue.
+- **Uusi aloitussivu:** tervehdys ja päivämäärä saameksi, päivän sana äänineen, pikalaatat (Sanastot, Harjoittele, Peli, Kuva, Lause), viimeksi haetut merkityksineen ja *Auta käännöksissä*. Viimeksi haetut myös tyhjän hakukentän napautuksella; historia ja suosikit ovat Lisää-valikossa, jossa on kaksi painiketta: Asetukset ja Osallistu ja tue.
+- **Lause, suomesta saameksi (äidinkielisen puhujan vastaukset):** *voin hyvin* = *veaján bures*, *minuun sattuu* = *mus lea bávččas*, *pidä hauskaa* = *návddaš*, *nähdään* = *oaidnalit*, *terveisiä kotiin* = *dearvvuođat ruoktot*, *näytät väsyneeltä* = *orut váiban*, *soitan sinulle huomenna* = *riŋgen dutnje ihttin*; *lähteä* = *vuolgit*, *olen ollut* = *lean leamaš*, *kotoa* = *ruovttus*, *kolmen aikaan* = *golmma áigge*. Lauseen sanavalinnat tallentuvat sanana, joten päivitys ei siirrä niitä toiselle sanalle.
 - **Takaisin** sulkee päällekkäisistä ikkunoista aina viimeksi avatun.
 - **Rinnakkaismuodot:** kun substantiivilla on kaksi hyväksyttyä muotoa, yleisempi on taulukossa ensin (*bearraša* ennen muotoa *bearraha*, *geavaheamis* ennen muotoa *geavaheames*). Molemmat näkyvät ja löytyvät haulla kuten ennenkin.
+- **Sanastot: haku ja astevaihtelu.** Sanastojen alussa on haku, joka löytää aiheet, sanat ja säännöt, ja Kielioppi-ryhmässä astevaihtelun taulukko esimerkkeineen (*sámegiella → sámegiela*). Kaikki asteet III, II ja I sekä haku konsonanteilla tai sanalla.
+- **Englanti:** *house* löytää nyt ensimmäisenä sanan *viessu* (talo).
 - **Kiitos:** *Osallistu ja tue* -ikkunassa on uusi *Giitu!*-kortti, joka avaa kiitossivun auttajille (erityiskiitos: Ari Halvari, Eemeli Somby ja Kultur-Ville). *Tietoa*-ikkunassa on uusi kohta *Sátni FST mediassa* (Anarâš aavis 4.12.2026).
 
 ## 1.2.0 — 2026-11-29
