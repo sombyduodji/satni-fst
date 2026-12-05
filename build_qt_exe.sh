@@ -75,7 +75,14 @@ fi
 
 # build.sh on jo kasvattanut versiota, jotta .exe ja AppImage saavat saman numeron
 [ -n "$SKIP_VERSION_BUMP" ] || python3 bump_version.py || exit 1
+# --beta: testiversio GitHubin pre-releaseen (BETA_VERSION tai release.py beta), oma nimi ja profiili (satni_desktop.py)
+if [ "$1" = "--beta" ]; then
+    BETA_VERSION="${BETA_VERSION:-$(python3 release.py beta)}" || exit 1
+    sed -i "s/^VERSION = .*/VERSION = \"$BETA_VERSION\"/" version.py || exit 1
+    [ -n "$SATNI_WIN_OUT" ] || OUT=dist/satni-fst-windows-beta.zip
+fi
 [ -f web/data/satni-web.db.gz ] || python3 export_web_data.py || exit 1
+python3 check_web_data.py || exit 1
 
 # Lähdekoodi Windows-koneelle (vain sovelluksen tarvitsemat tiedostot)
 SRC_TAR="${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/satni-src.tar"

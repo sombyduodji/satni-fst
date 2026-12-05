@@ -20,6 +20,7 @@ from PySide6.QtGui import QDesktopServices, QIcon
 from PySide6.QtWebEngineCore import (
     QWebEnginePage, QWebEngineProfile, QWebEngineSettings, QWebEngineUrlRequestJob, QWebEngineUrlScheme,
     QWebEngineUrlSchemeHandler,
+    QWebEngineScript,
 )
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QApplication, QMainWindow
@@ -219,6 +220,15 @@ class MainWindow(QMainWindow):
         self.page = AppPage(profile, self.view)
         self.view.setPage(self.page)
         self.view.loadFinished.connect(self.on_loaded)
+        # Versionumero sivulle jo ennen sen skriptejä, ettei tekstejä tarvitse piirtää uudelleen latauksen jälkeen:
+        # uudelleenpiirto pyyhki sivulle lisätyn sisällön (Android, yötesti 04.12.; sama polku täällä)
+        early = QWebEngineScript()
+        early.setName("satni-version")
+        early.setSourceCode(f"window.SATNI_VERSION = '{VERSION}';")
+        early.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+        early.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+        early.setRunsOnSubFrames(False)
+        self.page.scripts().insert(early)
         self.setCentralWidget(self.view)
 
         # Ikkunan koko, paikka ja suurennus säilyvät (Linux: ~/.config/Satni FST/, Windows: rekisteri)
@@ -230,7 +240,8 @@ class MainWindow(QMainWindow):
     def on_loaded(self, ok):
         # Tietoa-ikkunaan työpöytäversion versionumero (teksti käyttöliittymän kielellä, ks. web/i18n.js)
         self.page.runJavaScript(
-            f"window.SATNI_VERSION = '{VERSION}'; if (window.applyStaticTexts) applyStaticTexts();"
+            f"if (window.SATNI_VERSION !== '{VERSION}') {{ window.SATNI_VERSION = '{VERSION}';"
+            " if (window.applyStaticTexts) applyStaticTexts(); }"
         )
 
     def closeEvent(self, event):
@@ -252,17 +263,24 @@ def main():
     )
     QWebEngineUrlScheme.registerScheme(scheme)
 
+    # Testi- ja kehitysversio (versio päättyy -beta.N / -dev.N) omalla nimellään ja omalla profiilillaan: asetukset,
+    # historia ja suosikit eivät sekoitu julkaistun version kanssa (kuten Androidin BETA, käyttäjä 2026-12-01)
+    channel = "BETA" if "-beta." in VERSION else "DEV" if "-dev." in VERSION else ""
+    suffix = f"-{channel.lower()}" if channel else ""
     QApplication.setOrganizationName("Satni FST")
-    QApplication.setApplicationName("Satni FST")
-    QApplication.setDesktopFileName("satni-fst")
+    QApplication.setApplicationName(f"Satni FST {channel}".strip())
+    QApplication.setDesktopFileName("satni-fst" + suffix)
     app = QApplication(sys.argv)
 
     # Pysyvä profiili: asetukset, historia, suosikit ja ääntämisten välimuisti säilyvät
-    profile = QWebEngineProfile("satni-fst", app)
+    profile = QWebEngineProfile("satni-fst" + suffix, app)
     handler = WebFileHandler(app)
     profile.installUrlSchemeHandler(SCHEME, handler)
     # Ääntämisen haku voi kestää useita sekunteja; ääni saa soida, vaikka napsautuksesta on jo aikaa
     profile.settings().setAttribute(QWebEngineSettings.WebAttribute.PlaybackRequiresUserGesture, False)
+    # Sivu ei tarvitse file://-osoitteita (tietoturvakatselmus 2026-12-04): oma osoitejärjestelmä on paikallinen, joten
+    # oletuksena se saisi lukea tiedostoja file://-osoitteista
+    profile.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, False)
 
     window = MainWindow(profile)
     window.show()

@@ -15,6 +15,7 @@ Taulukoiden muotojen kaikkia omistusliitteitä ei generoida (noin 600 000 muotoa
 Aja yksinään olemassa olevaan tietokantaan: python3 sme_extra.py
 """
 import collections
+import buildpaths
 import os
 import re
 import sqlite3
@@ -23,9 +24,9 @@ import zipfile
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(SCRIPT_DIR, "satni.db")
-ANALYSERS = [os.path.expanduser("~/.cache/satni-fst-build/fst/lang-sme/src/fst/analyser-gt-norm.hfstol"),
+ANALYSERS = [os.path.join(buildpaths.FST, "analyser-gt-norm.hfstol"),
              os.path.join(SCRIPT_DIR, "src", "fst", "analyser-gt-norm.hfstol")]
-SIKOR = os.environ.get("SIKOR_ZIP", os.path.expanduser("~/Git/sami-data-candidates/sikor/SIKOR_sme_20151010.zip"))
+SIKOR = os.environ.get("SIKOR_ZIP") or buildpaths.sources("sikor", "SIKOR_sme_20151010.zip")
 SIKOR_XML = "SIKOR_sme_20151010/SIKOR_free_sme_20151010.xml"
 WORD = re.compile(r"^[a-záčđŋšŧž]+$")
 POS = {"N": "N", "V": "V", "A": "A", "Adv": "Adv", "Po": "Po", "Pr": "Pr", "Pron": "Pron"}

@@ -16,6 +16,7 @@ on idiomaattinen.
 Aja yksinään olemassa olevaan tietokantaan: python3 sme_dominant.py
 """
 import collections
+import buildpaths
 import os
 import re
 import sqlite3
@@ -23,7 +24,7 @@ import zipfile
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(SCRIPT_DIR, "satni.db")
-SIKOR = os.environ.get("SIKOR_ZIP", os.path.expanduser("~/Git/sami-data-candidates/sikor/SIKOR_sme_20151010.zip"))
+SIKOR = os.environ.get("SIKOR_ZIP") or buildpaths.sources("sikor", "SIKOR_sme_20151010.zip")
 SIKOR_XML = "SIKOR_sme_20151010/SIKOR_free_sme_20151010.xml"
 MIN_COUNT, MIN_SHARE = 50, 0.9
 SKIP_HEAD = {"Po", "Pr", "CC", "CS", "Pcle", "MWE", "Interj"}

@@ -84,6 +84,13 @@ Norwegian translations (experimental): Apertium apertium-sme-nob
   Changes: only the bilingual dictionary is used, for nouns, verbs,
   adjectives and adverbs with no Norwegian translation in GiellaLT.
 
+Norwegian suggestions (experimental): accepted only when at least three
+  independent routes agree. Routes: GiellaLT dict-fin-nob, dict-nob-fin,
+  dict-swe-nob, dict-nob-sma and dict-nob-smj (CC BY 4.0, CC-BY-4.0.txt);
+  Lexin Swedish-Finnish (Institutet för språk och folkminnen, CC BY 4.0);
+  Wiktionary via kaikki.org (CC BY-SA 4.0); smi-mt (TartuNLP Smugri, see
+  machine translation above).
+
 North Sámi morphology: GiellaLT lang-sme
   Authors: Linda Wiechetek, Katri Hiovain-Asikainen, Inga Lill Sigga
   Mikkelsen, Sjur N. Moshagen, Flammie A Pirinen, Trond Trosterud,
@@ -91,6 +98,9 @@ North Sámi morphology: GiellaLT lang-sme
   Licence: GNU GPL version 3 (GPL-3.0.txt)
   Source: https://github.com/giellalt/lang-sme
   The inflection tables were generated with it.
+  Also the possessive forms (eadnán, ruovttustis) and comparative and
+  superlative forms in all cases (data/satni-px.db), checked with the
+  same analyser and the Divvun speller.
 
 Inari Sámi inflection (photos, experimental): GiellaLT lang-smn
 (Giellatekno, UiT)
@@ -124,6 +134,8 @@ Finnish inflection: GiellaLT lang-fin, based on the Omorfi lexicon
 others)
   Licence: GNU GPL version 3 (GPL-3.0.txt)
   Source: https://github.com/giellalt/lang-fin
+  Also the Finnish possessive forms of the translations (äitini,
+  kodissaan), checked with Voikko (build tool only, not distributed).
 
 English translations from Wiktionary (where GiellaLT has no English)
   © Wiktionary contributors, https://en.wiktionary.org
@@ -207,6 +219,8 @@ Possessive word forms: SIKOR North Saami free corpus 2015-10-10
   forms and comparative essives confirmed by the GiellaLT analyser.
   The corpus's part-of-speech counts choose the usual reading of
   common word forms in photo sentences.
+  The corpus's own lemmas and analyses let search find older or
+  non-standard spellings, short forms and compound first parts.
 
 Compound translations from parallel texts: GiellaLT free corpus
 (corpus-fin, corpus-nob: North Sámi texts and their human
@@ -326,7 +340,7 @@ GLib, OpenSSL, NSS, Cairo, HarfBuzz, FriBidi and Kerberos
 
 Android app only
 ----------------
-Google ML Kit Text Recognition v2 16.0.1 (experimental photo search)
+Google ML Kit Text Recognition v2 16.0.1 (photo search)
   Closed source, used under the ML Kit Terms of Service:
   https://developers.google.com/ml-kit/terms
   It runs on the phone and photos are not sent anywhere. ML Kit's upload of
@@ -343,7 +357,7 @@ Google Play services base libraries (dependencies of ML Kit)
   https://developer.android.com/studio/terms
 
 Tesseract4Android 4.9.0 (second reading of unknown Sámi words in the
-experimental photo search)
+photo search)
   © 2019 Adaptech s.r.o., Robert Pösel
   Licence: Apache License 2.0 (Apache-2.0.txt)
   https://github.com/adaptech-cz/Tesseract4Android

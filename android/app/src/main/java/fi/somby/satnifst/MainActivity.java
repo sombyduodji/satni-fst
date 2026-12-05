@@ -131,7 +131,10 @@ public class MainActivity extends Activity {
             return null;
         }
         CharSequence text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
-        return text == null || text.toString().trim().isEmpty() ? null : text.toString();
+        if (text == null || text.toString().trim().isEmpty()) return null;
+        // Raja jo täällä (sivu käyttää enintään 4 000 merkkiä): megatavujen teksti toisesta sovelluksesta ei jumita sivua
+        String s = text.toString();
+        return s.length() > 4000 ? s.substring(0, 4000) : s;
     }
 
     private WindowInsets lastInsets;
@@ -174,21 +177,29 @@ public class MainActivity extends Activity {
         statusBar.requestLayout();
     }
 
-    /** Tietoa-ikkunaan sovelluksen versionumero (teksti käyttöliittymän kielellä, ks. web/i18n.js). */
-    private void showVersion(WebView view) {
-        String version;
+    /** Sovelluksen versionumero; DEV-versiossa myös koontinumero (versionName on sama kaikissa DEV-koonneissa,
+     *  joten muuten ei näe, onko puhelimessa uusin APK, 2026-11-19). null, jos tietoa ei saada. */
+    private String appVersion() {
         try {
             android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
-            version = pi.versionName;
-            // DEV-versiossa myös koontinumero: versionName on sama kaikissa DEV-koonneissa, joten muuten ei näe,
-            // onko puhelimessa uusin APK (2026-11-19)
+            String version = pi.versionName;
             @SuppressWarnings("deprecation") int code = pi.versionCode;
             if (version != null && version.toUpperCase(java.util.Locale.ROOT).contains("-DEV")) version += " · " + code;
+            return version;
         } catch (android.content.pm.PackageManager.NameNotFoundException e) {
-            return;
+            return null;
         }
-        view.evaluateJavascript("window.SATNI_VERSION = '" + version + "'; window.SATNI_PLATFORM = 'android';"
-                + " if (window.applyStaticTexts) applyStaticTexts();", null);
+    }
+
+    /** Tietoa-ikkunaan sovelluksen versionumero (teksti käyttöliittymän kielellä, ks. web/i18n.js). Sivu lukee version
+     *  yleensä jo latautuessaan (SatniApp.version(), boot.js); tämä varmistaa vain, ja tekstit piirretään uudelleen vain,
+     *  jos versio puuttui. Aiemmin uudelleenpiirto joka latauksen jälkeen pyyhki sivulle lisätyn sisällön (yötesti 04.12.). */
+    private void showVersion(WebView view) {
+        String version = appVersion();
+        if (version == null) return;
+        String v = version.replace("\\", "\\\\").replace("'", "\\'");
+        view.evaluateJavascript("if (window.SATNI_VERSION !== '" + v + "') { window.SATNI_VERSION = '" + v + "';"
+                + " window.SATNI_PLATFORM = 'android'; if (window.applyStaticTexts) applyStaticTexts(); }", null);
     }
 
     // Näppäimistö takaisin, kun ikkuna saa kohdistuksen takaisin (OnePlus OxygenOS 16: Gboardin näppäimistön vaihto
@@ -346,9 +357,16 @@ public class MainActivity extends Activity {
             if (HOST.equals(url.getHost())) {
                 return false;
             }
+            // Vain verkkolinkit ja sähköposti järjestelmälle (tietoturvakatselmus 2026-12-04, kuten työpöytäversio):
+            // file:// kaatoi sovelluksen (FileUriExposedException), tel:/sms:/market: avautuivat
+            String scheme = url.getScheme() == null ? "" : url.getScheme().toLowerCase(java.util.Locale.ROOT);
+            if (!scheme.equals("https") && !scheme.equals("http") && !scheme.equals("mailto")) {
+                return true;
+            }
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, url));
-            } catch (ActivityNotFoundException e) {
+            } catch (RuntimeException e) {
+                if (!(e instanceof ActivityNotFoundException)) return true;
                 // Ei sovellusta, joka osaisi avata linkin. Sähköposti (virheilmoitus, palaute): web-käyttöliittymä
                 // kertoo, ettei sähköpostisovellusta löytynyt, ja tarjoaa viestin kopioimista (käyttäjä 2026-11-25)
                 if ("mailto".equals(url.getScheme())) {
@@ -396,6 +414,13 @@ public class MainActivity extends Activity {
     /** Sivulle näkyvä silta (window.SatniApp): vain tekstin koko. Tallennetaan, jotta se on käytössä heti seuraavalla
      *  käynnistyksellä ennen sivun latautumista. */
     private class AppBridge {
+        /** Versionumero sivulle heti latautuessa (web/boot.js), ennen ensimmäistä piirtoa. */
+        @android.webkit.JavascriptInterface
+        public String version() {
+            String v = appVersion();
+            return v == null ? "" : v;
+        }
+
         /** Kuunteluharjoitus (web/harjoitus.js): soittolista, miettimisaika ja ilmoituksen tekstit JSONina. */
         @android.webkit.JavascriptInterface
         public void drillStart(String config) {

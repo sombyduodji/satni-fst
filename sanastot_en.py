@@ -6,7 +6,7 @@ lopussa ongelmana. Käännökset on kirjoitettu käsin sanakirjan suomen- ja nor
 """
 
 TITLES = {"luvut": "Numbers and ordinals", "viikonpaivat": "Days of the week", "kuukaudet": "Months",
-          "vuodenajat": "Seasons (8)", "aika": "Times of day", "suunnat": "Points of the compass", "suku": "Family and relatives",
+          "vuodenajat": "Seasons", "aika": "Times of day", "suunnat": "Points of the compass", "suku": "Family and relatives",
           "varit": "Colours", "porot": "Reindeer", "saa": "Weather and snow", "pronominit": "Pronouns",
           "kysymykset": "Question words", "tervehdykset": "Greetings"}
 
@@ -48,7 +48,7 @@ ROWS = {
                    "giđđageassi": ["early summer", "in early summer"], "geassi": ["summer", "in summer"],
                    "čakčageassi": ["late summer", "in late summer"], "čakča": ["autumn", "in autumn"],
                    "čakčadálvi": ["early winter", "in early winter"], "dálvi": ["winter", "in winter"]},
-    "aika": {"iđit": ["morning", "in the morning"], "beaivi": ["day", "during the day"], "gaskabeaivi": ["noon, midday"],
+    "aika": {"ovddit beaivi": ["the day before yesterday"], "don beaivve": ["the day after tomorrow"], "iđit": ["morning", "in the morning"], "beaivi": ["day", "during the day"], "gaskabeaivi": ["noon, midday"],
              "maŋŋelgaskabeaivi": ["afternoon", "in the afternoon"], "eahket": ["evening", "in the evening"],
              "idja": ["night", "at night"], "gaskaidja": ["midnight"], "odne": ["today"], "ihttin": ["tomorrow"],
              "ikte": ["yesterday"], "dál": ["now"], "vahkku": ["week"], "diibmu": ["clock, hour"], "minuhtta": ["minute"],
@@ -75,13 +75,13 @@ ROWS = {
             "njáhcu": ["thaw"], "arvi": ["rain"], "biegga": ["wind"], "buolaš": ["frost, freezing cold"], "liekkas": ["warm"],
             "galmmas": ["cold"], "beaivváš": ["sun"], "balva": ["cloud"], "mierká": ["fog"], "jiekŋa": ["ice"],
             "stoarbma": ["storm"], "baján": ["thunder"]},
-    "pronominit": {"mun": ["I · my · to me · with me · together with me"], "don": ["you · your · to you · with you · together with you"],
-                   "son": ["he/she · his/her · to him/her · with him/her · together with him/her"],
-                   "moai": ["we two · our (two) · to us two · with us two · together with us two"],
-                   "doai": ["you two · your (two) · to you two · with you two · together with you two"],
-                   "soai": ["they two · their (two) · to them two · with them two · together with them two"],
-                   "mii": ["we · our · to us · with us · together with us"], "dii": ["you (all) · your · to you · with you · together with you"],
-                   "sii": ["they · their · to them · with them · together with them"]},
+    "pronominit": {"mun": ["I · my, me · to me · with me · together with me"], "don": ["you · your, you · to you · with you · together with you"],
+                   "son": ["he/she · his/her, him/her · to him/her · with him/her · together with him/her"],
+                   "moai": ["we two · our (two), us two · to us two · with us two · together with us two"],
+                   "doai": ["you two · your (two), you two · to you two · with you two · together with you two"],
+                   "soai": ["they two · their (two), them two · to them two · with them two · together with them two"],
+                   "mii": ["we · our, us · to us · with us · together with us"], "dii": ["you (all) · your, you (all) · to you · with you · together with you"],
+                   "sii": ["they · their, them · to them · with them · together with them"]},
     "kysymykset": {"gii": ["who · whose · to whom · from whom · with whom"], "mii": ["what · what (object) · to what · from what, in what · with what"], "gos": ["where, from where"], "gosa": ["where to"], "goas": ["when"],
                    "manne": ["why"], "mo": ["how"], "galle": ["how many"], "galles": ["at what time"],
                    "goabbá": ["which (of two)"], "makkár": ["what kind of"]},
@@ -225,3 +225,10 @@ for _l in _leat.LISTS:
     SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]
     ROWS[_l[0]] = {w[0]: [w[4]] for w in _leat.words(_l)}
     HINTS[_l[0]] = _leat.HINTS[_l[0]][2]
+# Omistusliitteet (omistus.py, 2026-11-30)
+import omistus as _omistus
+for _l in _omistus.LISTS:
+    TITLES[_l[0]] = _l[2][2]
+    SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]
+    ROWS[_l[0]] = {w[0]: [w[4]] for w in _omistus.words(_l)}
+    HINTS[_l[0]] = _omistus.HINTS[_l[0]][2]

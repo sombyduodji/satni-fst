@@ -18,10 +18,12 @@ import subprocess
 import unicodedata
 
 import apertium_data
+import muotojarjestys
 import pivot_fin
 import sanaperhe
 import der_fin
 import cmp_fin
+import name_fin
 import wiktionary_eng
 import fin_also
 import fin_compound
@@ -44,8 +46,21 @@ EXTRA_LETTERS = str.maketrans({"đ": "d", "ŋ": "n", "ŧ": "t", "æ": "ae", "ø"
 
 
 
+def paradigm_rows(src):
+    """Taivutusmuodot tuontijärjestyksessä; rinnakkaismuodoista yleisin ensin (muotojarjestys.tsv)"""
+    first = muotojarjestys.read()
+    names = {i: (w, p) for i, w, p in src.execute("SELECT id, sme_lemma, pos FROM dictionary")}
+    rows = src.execute("SELECT word_id, tag, surface, grade FROM paradigms ORDER BY word_id, rowid").fetchall()
+    start = {}  # (sana, tagi) -> solun ensimmäinen rivi; kahden kirjoitusasun sanalla solun rivit eivät ole peräkkäin
+    for k, (w, t, s, _) in enumerate(rows):
+        at = start.setdefault((w, t), k)
+        if at < k and first.get((*names.get(w, ("", "")), t)) == s:
+            rows[at], rows[k] = rows[k], rows[at]
+    return rows
+
+
 def eng_mt_table(src, lang="eng"):
-    """eng_mt.tsv (eng_mt.py) tai fin_mt.tsv (fin_mt.py) -> [(word_id, käännös, taso)] sanoille, joilla ei ole
+    """eng_mt.tsv (eng_mt.py), fin_mt.tsv (fin_mt.py) tai nob_mt.tsv (nob_mt.py) -> [(word_id, käännös, taso)] sanoille, joilla ei ole
     sanakirjan käännöstä kyseisellä kielellä."""
     path = os.path.join(SCRIPT_DIR, f"{lang}_mt.tsv")
     if not os.path.exists(path):
@@ -326,6 +341,8 @@ def main():
         CREATE TABLE sme_definitions (word_id INTEGER, nr INTEGER, definition TEXT, synonyms TEXT, examples TEXT);
         -- test-lahteet: sukulaissanat muissa saamen kielissä (algu_related.py, Álgu / Kotus, CC BY 4.0)
         CREATE TABLE related_sami (word_id INTEGER, lang TEXT, word TEXT);
+        -- Sijoissa taipumaton sana ja sen monikon sana (taipumattomat.py: ollu -> ollugat)
+        CREATE TABLE indecl_plural (word_id INTEGER, word TEXT);
         -- test-lahteet: Norjan saamenkieliset paikannimet (kartverket_names.py, Kartverket, CC BY 4.0)
         CREATE TABLE placenames (sme TEXT, nob TEXT, smj TEXT, sma TEXT, type TEXT, municipality TEXT);
         -- Käännösten taivutus: norja (Norsk ordbank, nob_forms.py) ja suomi (GiellaLT lang-fin, fin_forms.py).
@@ -343,6 +360,8 @@ def main():
         CREATE TABLE sme_passive (word_id INTEGER, tag TEXT, surface TEXT, PRIMARY KEY (word_id, tag)) WITHOUT ROWID;
         -- Omistusliitteelliset muodot ja vertailumuotojen essiivit (sme_extra.py: SIKOR CC BY 3.0 + GiellaLT lang-sme)
         CREATE TABLE sme_extra (word_id INTEGER, tag TEXT, surface TEXT, PRIMARY KEY (word_id, tag, surface)) WITHOUT ROWID;
+        -- Tekstin kirjoitusasut (sme_variant.py: SIKOR CC BY 3.0): vanhat asut, allegromuodot, yhdyssanan alkuosat
+        CREATE TABLE sme_variant (surface TEXT, word_id INTEGER, tag TEXT, n INTEGER);
         -- SIKOR-korpusfrekvenssi sanoille, joilta GiellaLT:n frekvenssi puuttuu (sikor_freq.py; buorre 58 815):
         -- vain homografien vertailuun lauseessa, ei hakujärjestykseen
         CREATE TABLE sikor_freq (word_id INTEGER PRIMARY KEY, n INTEGER) WITHOUT ROWID;
@@ -351,6 +370,13 @@ def main():
         -- Saamen sanamuotojen esiintymät sanakirjan esimerkkilauseissa: lausekääntäjä valitsee rinnakkaismuodoista
         -- yleisimmän (lei eikä leai: 465 / 1)
         CREATE TABLE sme_seen (form TEXT PRIMARY KEY, n INTEGER) WITHOUT ROWID;
+        -- Puuttuvat käännökset -näkymä (puuttuvat.py, SIKOR CC BY 3.0): käännöksettömän sanan esiintymät korpuksessa
+        -- (ilman lyhenteitä ja moniselitteisiä muotoja) ja yksi korpuksen esimerkkilause
+        CREATE TABLE missing_tr (word_id INTEGER PRIMARY KEY, n INTEGER, sent TEXT) WITHOUT ROWID;
+        -- Tarkistamattomat ehdotukset näkymään (puuttuvat_vihjeet.py): ehdokkaat " | " eroteltuina
+        CREATE TABLE missing_hint (word_id INTEGER, lang TEXT, cands TEXT, PRIMARY KEY (word_id, lang)) WITHOUT ROWID;
+        -- Auta käännöksissä: sanat ilman inarin- tai koltansaamen vastinetta ja koneellinen ehdotus (puuttuvat_sukukielet.py)
+        CREATE TABLE missing_minor (word_id INTEGER, lang TEXT, n INTEGER, cands TEXT, PRIMARY KEY (word_id, lang)) WITHOUT ROWID;
         -- Suomen käännöslistan sanat yksitellen (trans_search.fold pilkuista jaettuna): lausekääntäjän haku indeksillä
         -- LIKE '%, sana'-haun sijaan (17 ms -> 0,01 ms hakua kohden); first = 0, kun sana on listan ensimmäinen
         CREATE TABLE fin_items (item TEXT, word_id INTEGER, first INTEGER, nr INTEGER, PRIMARY KEY (item, word_id)) WITHOUT ROWID;
@@ -377,6 +403,9 @@ def main():
                              PRIMARY KEY (child_id, kind, parent_id, nr)) WITHOUT ROWID;
         -- Yhdyssanojen tarkistetut suomennokset sanoille ilman suomennosta (cmp_fin.py, cmp_fin_hyvaksytyt.tsv)
         CREATE TABLE cmp_fin (word_id INTEGER PRIMARY KEY, fin TEXT, parts TEXT) WITHOUT ROWID;
+        -- Paikannimien suomennokset osista (name_fin.py, 2026-11-29): Ohcejohnjálbmi ≈ Utsjoensuu (Ohcejohka + njálbmi);
+        -- prefix = nimen genetiivi, last = loppuosa perusmuodossa (sovellus taivuttaa), likimääräinen
+        CREATE TABLE name_fin (word_id INTEGER PRIMARY KEY, fin TEXT, prefix TEXT, last TEXT, parts TEXT) WITHOUT ROWID;
         -- Englanti Wiktionarysta suomen ja norjan kautta, kun molemmat antavat saman (wiktionary_eng.py, tarkistamaton)
         CREATE TABLE wikt_eng (word_id INTEGER PRIMARY KEY, eng TEXT) WITHOUT ROWID;
         -- Konekäännetty englanti (kokeellinen, eng_mt.py / eng_mt.tsv): sanoille ilman englantia, kun vähintään kaksi
@@ -384,6 +413,9 @@ def main():
         CREATE TABLE eng_mt (word_id INTEGER PRIMARY KEY, eng TEXT, level INTEGER) WITHOUT ROWID;
         -- Konekäännetyt suomennosehdotukset (kokeellinen, fin_mt.py / fin_mt.tsv), samat säännöt riippumattomin reitein
         CREATE TABLE fin_mt (word_id INTEGER PRIMARY KEY, fin TEXT, level INTEGER) WITHOUT ROWID;
+        -- Norjannosehdotukset (kokeellinen, nob_mt.py / nob_mt.tsv): vain kun vähintään kolme reittiä on samaa mieltä
+        -- (käyttäjä 2026-11-30; pistokoe 5/5 oikein, kalibrointi 93 %)
+        CREATE TABLE nob_mt (word_id INTEGER PRIMARY KEY, nob TEXT, level INTEGER) WITHOUT ROWID;
         -- Konekäännetty espanja (kokeellinen, spa_mt.py / spa_mt.tsv): vähintään kolme lähdettä samaa mieltä
         CREATE TABLE spa_mt (word_id INTEGER PRIMARY KEY, spa TEXT, level INTEGER) WITHOUT ROWID;
         -- Konekäännetty saksa (kokeellinen BETA-kieli, deu_mt.py / deu_mt.tsv): ei sanakirjaa, vähintään 3/5 lähdettä
@@ -432,6 +464,8 @@ def main():
     search_rows += [(w, "fin", fold(f), -1) for w, f, _, _ in der_fin_rows]
     cmp_fin_rows = cmp_fin.rows(src)
     search_rows += [(w, "fin", fold(f), -1) for w, f, _ in cmp_fin_rows]
+    name_fin_rows = name_fin.rows(src)
+    search_rows += [(w, "fin", fold(f), -1) for w, f, _, _, _ in name_fin_rows]
     # Konekäännetty englanti (eng_mt.tsv) hakuun omalla kielikoodillaan engmt: app.js käyttää sitä vain
     # Kokeelliset-asetuksella ja sanakirjan englannin jälkeen
     eng_mt_rows = eng_mt_table(src)
@@ -442,6 +476,8 @@ def main():
             search_rows.append((w, "engmt", fold(plain), None))
     fin_mt_rows = eng_mt_table(src, "fin")
     search_rows += [(w, "finmt", fold(fin), None) for w, fin, _ in fin_mt_rows]
+    nob_mt_rows = [r for r in eng_mt_table(src, "nob") if r[2] >= 3]
+    search_rows += [(w, "nobmt", fold(nob), None) for w, nob, _ in nob_mt_rows]
     spa_mt_rows = eng_mt_table(src, "spa")
     search_rows += [(w, "spamt", fold(spa), None) for w, spa, _ in spa_mt_rows]
     deu_mt_rows = eng_mt_table(src, "deu")
@@ -476,9 +512,29 @@ def main():
     dst.executemany("INSERT INTO tags VALUES (?, ?)", [(i, t) for t, i in tag_ids.items()])
     dst.executemany(
         "INSERT INTO paradigms VALUES (?,?,?,?,?)",
-        ((w, ord_, tag_ids[t], s, g) for ord_, (w, t, s, g) in
-         enumerate(src.execute("SELECT word_id, tag, surface, grade FROM paradigms ORDER BY word_id, rowid")))
+        ((w, ord_, tag_ids[t], s, g) for ord_, (w, t, s, g) in enumerate(paradigm_rows(src)))
     )
+    # Lyhyet puhekieliset rinnakkaismuodot (GiellaLT +Allegro: girjje girjji-muodon rinnalla): merkintä taulukkoon ja haetun
+    # muodon riville. Generaattori antaa ne tavallisen muodon rinnalla ilman merkintää (käyttäjä 2026-12-04: girjje).
+    dst.execute("CREATE TABLE allegro (word_id INTEGER, tag_id INTEGER, surface TEXT, PRIMARY KEY (word_id, tag_id, surface)) WITHOUT ROWID")
+    gen = "/usr/share/giella/sme/generator-gt-norm.hfstol"
+    if os.path.exists(gen) and shutil.which("hfst-lookup"):
+        multi = dst.execute("""SELECT p.word_id, d.sme_lemma, d.pos, t.tag, p.tag_id, group_concat(p.surface, '\t')
+            FROM paradigms p JOIN dictionary d ON d.id = p.word_id JOIN tags t ON t.id = p.tag_id
+            WHERE d.pos IN ('N', 'A', 'Num', 'Pron') GROUP BY p.word_id, p.tag_id HAVING count(DISTINCT p.surface) > 1""").fetchall()
+        res = subprocess.run(["hfst-lookup", "-q", gen], input="".join(f"{l}+{pos}+{tg}+Allegro\n" for _, l, pos, tg, _, _ in multi),
+                             capture_output=True, text=True).stdout
+        made = collections.defaultdict(set)
+        for line in res.split("\n"):
+            f = line.split("\t")
+            if len(f) >= 2 and not f[1].endswith("+?"):
+                made[f[0]].add(f[1])
+        al = [(w, ti, s_) for w, l, pos, tg, ti, ss in multi for s_ in set(ss.split("\t"))
+              if s_ in made.get(f"{l}+{pos}+{tg}+Allegro", ()) and len(set(ss.split("\t")) - made[f"{l}+{pos}+{tg}+Allegro"])]
+        dst.executemany("INSERT OR IGNORE INTO allegro VALUES (?,?,?)", al)
+        print(f"Lyhyet puhekieliset muodot (Allegro): {len(al)}")
+    else:
+        print("Lyhyet puhekieliset muodot: giella-sme tai hfst-lookup puuttuu, taulu tyhjä")
     dst.executemany("INSERT INTO meanings VALUES (?,?,?,?,?,?,?,?)", src.execute(
         "SELECT word_id, lang, nr, translations, explanations, restrictions, labels, geo FROM meanings "
         "ORDER BY word_id, rowid"))
@@ -487,6 +543,8 @@ def main():
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'sme_definitions'").fetchone():
         dst.executemany("INSERT INTO sme_definitions VALUES (?,?,?,?,?)", src.execute(
             "SELECT word_id, nr, definition, synonyms, examples FROM sme_definitions ORDER BY word_id, nr"))
+    if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'indecl_plural'").fetchone():
+        dst.executemany("INSERT INTO indecl_plural VALUES (?,?)", src.execute("SELECT word_id, word FROM indecl_plural ORDER BY word_id"))
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'related_sami'").fetchone():
         dst.executemany("INSERT INTO related_sami VALUES (?,?,?)", src.execute(
             "SELECT word_id, lang, word FROM related_sami ORDER BY word_id, lang, rowid"))
@@ -507,6 +565,49 @@ def main():
     seen = collections.Counter(w.lower() for (sme,) in src.execute("SELECT sme FROM examples WHERE sme IS NOT NULL")
                                for w in re.findall(r"[\wáčđŋšŧžÁČĐŊŠŦŽ]+", sme) if not w.isdigit())
     dst.executemany("INSERT INTO sme_seen VALUES (?,?)", sorted(seen.items()))
+    # Pronominien muodot omina hakusanoina -> perussana ja muoto (muotohakusanat.py, käyttäjä 2026-12-03)
+    mh = os.path.join(SCRIPT_DIR, "muotohakusanat.tsv")
+    if os.path.exists(mh):
+        dst.execute("CREATE TABLE form_of (word_id INTEGER PRIMARY KEY, base_id INTEGER, tags TEXT) WITHOUT ROWID")
+        ids = {(l, s_): i for i, l, s_ in src.execute("SELECT id, sme_lemma, COALESCE(subtype, '') FROM dictionary WHERE pos = 'Pron' ORDER BY id DESC")}
+        have = {i for (i,) in src.execute("SELECT id FROM dictionary WHERE pos = 'Pron'")}
+        fo = []
+        for line in open(mh, encoding="utf-8"):
+            f = line.rstrip("\n").split("\t")
+            if line.startswith("#") or len(f) != 5 or (f[0], f[1]) not in ids or int(f[3]) not in have:
+                continue
+            fo.append((ids[(f[0], f[1])], int(f[3]), f[4]))
+        dst.executemany("INSERT OR IGNORE INTO form_of VALUES (?,?,?)", sorted(fo))
+        print(f"Pronominien muotohakusanat: {len(fo)}")
+    puu = os.path.join(SCRIPT_DIR, "puuttuvat.tsv")
+    if os.path.exists(puu):
+        ids = {(l, p): i for i, l, p in src.execute("SELECT id, sme_lemma, pos FROM dictionary ORDER BY id DESC")}
+        rows = []
+        for line in open(puu, encoding="utf-8"):
+            f = line.rstrip("\n").split("\t")
+            if line.startswith("#") or len(f) < 4 or (f[0], f[1]) not in ids:
+                continue
+            rows.append((ids[(f[0], f[1])], int(f[2]), f[3]))
+        dst.executemany("INSERT OR IGNORE INTO missing_tr VALUES (?,?,?)", sorted(rows))
+        print(f"Puuttuvat käännökset: {len(rows)} sanaa")
+        hp = os.path.join(SCRIPT_DIR, "puuttuvat_vihjeet.tsv")
+        if os.path.exists(hp):
+            hints = []
+            for line in open(hp, encoding="utf-8"):
+                f = line.rstrip("\n").split("\t")
+                if not line.startswith("#") and len(f) == 4 and (f[0], f[1]) in ids:
+                    hints.append((ids[(f[0], f[1])], f[2], f[3]))
+            dst.executemany("INSERT OR IGNORE INTO missing_hint VALUES (?,?,?)", sorted(hints))
+            print(f"Puuttuvien ehdotukset: {len(hints)}")
+        mp = os.path.join(SCRIPT_DIR, "puuttuvat_sukukielet.tsv")
+        if os.path.exists(mp):
+            minor = []
+            for line in open(mp, encoding="utf-8"):
+                f = line.rstrip("\n").split("\t")
+                if not line.startswith("#") and len(f) == 5 and (f[0], f[1]) in ids:
+                    minor.append((ids[(f[0], f[1])], f[2], int(f[3]), f[4]))
+            dst.executemany("INSERT OR IGNORE INTO missing_minor VALUES (?,?,?,?)", sorted(minor))
+            print(f"Inarin- ja koltansaamesta puuttuvat: {len(minor)}")
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'sme_passive'").fetchone():
         dst.executemany("INSERT OR IGNORE INTO sme_passive VALUES (?,?,?)",
                         src.execute("SELECT word_id, tag, surface FROM sme_passive ORDER BY word_id, tag"))
@@ -515,6 +616,9 @@ def main():
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'freq_sources'").fetchone():
         dst.executemany("INSERT OR IGNORE INTO sikor_freq VALUES (?,?)",
                         src.execute("SELECT word_id, MAX(n) FROM freq_sources WHERE source LIKE 'SIKOR%' GROUP BY word_id ORDER BY word_id"))
+    if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'sme_variant'").fetchone():
+        dst.executemany("INSERT INTO sme_variant VALUES (?,?,?,?)",
+                        src.execute("SELECT surface, word_id, tag, n FROM sme_variant ORDER BY surface"))
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'sme_extra'").fetchone():
         dst.executemany("INSERT OR IGNORE INTO sme_extra VALUES (?,?,?)",
                         src.execute("SELECT word_id, tag, surface FROM sme_extra ORDER BY word_id, tag, surface"))
@@ -567,6 +671,8 @@ def main():
 
     dst.executemany("INSERT INTO eng_mt VALUES (?,?,?)", eng_mt_rows)
     dst.executemany("INSERT INTO fin_mt VALUES (?,?,?)", fin_mt_rows)
+    dst.executemany("INSERT INTO nob_mt VALUES (?,?,?)", nob_mt_rows)
+    print(f"Norjannosehdotukset (kokeellinen, 3+ reittiä): {len(nob_mt_rows)} sanaa" if nob_mt_rows else "nob_mt.tsv puuttuu")
     dst.executemany("INSERT INTO spa_mt VALUES (?,?,?)", spa_mt_rows)
     dst.executemany("INSERT INTO deu_mt VALUES (?,?,?)", deu_mt_rows)
     print(f"Konekäännetty saksa (kokeellinen): {len(deu_mt_rows)} sanaa" if deu_mt_rows else "deu_mt.tsv puuttuu")
@@ -591,6 +697,8 @@ def main():
     print(f"Sanaperhe: {sum(1 for r in family_rows if r[1] == 'der')} johdosta, "
           f"{len({r[0] for r in family_rows if r[1] == 'cmp'})} yhdyssanaa")
     dst.executemany("INSERT INTO cmp_fin VALUES (?,?,?)", cmp_fin_rows)
+    dst.executemany("INSERT INTO name_fin VALUES (?,?,?,?,?)", name_fin_rows)
+    print(f"  name_fin: {len(name_fin_rows)} paikannimen suomennosta osista (Utsjoensuu, Tenonlaakso)")
     print(f"Yhdyssanojen tarkistetut suomennokset: {len(cmp_fin_rows)}")
     print(f"Johdokset: {len(der_base_rows)} pohjasanaa, {len(der_fin_rows)} johdettua suomennosta"
           if der_base_rows else "Johdokset: analysaattori puuttuu (rakenna_fst.sh)")
@@ -626,6 +734,7 @@ def main():
         CREATE INDEX idx_trans_bare ON trans_bare(bare);
         CREATE INDEX idx_sme_passive_surface ON sme_passive(surface);
         CREATE INDEX idx_sme_extra_surface ON sme_extra(surface);
+        CREATE INDEX idx_sme_variant_surface ON sme_variant(surface);
         CREATE INDEX idx_examples_word ON examples(word_id);
         CREATE INDEX idx_sme_definitions_word ON sme_definitions(word_id);
         CREATE INDEX idx_related_sami_word ON related_sami(word_id);

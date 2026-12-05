@@ -15,12 +15,13 @@ Taulu family (child_id, kind, parent_id, nr, tag): child on johdos tai yhdyssana
 järjestysnumero yhdyssanassa (johdoksella 0). Tyhjä, jos analysaattoria ei ole (sovellus toimii ilman).
 """
 import os
+import buildpaths
 import re
 import shutil
 import subprocess
 
 ANALYSER_PATHS = [
-    os.path.expanduser("~/.cache/satni-fst-build/fst/lang-sme/src/fst/analyser-gt-desc.hfstol"),
+    os.path.join(buildpaths.FST, "analyser-gt-desc.hfstol"),
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "lang-sme", "src", "fst", "analyser-gt-desc.hfstol"),
 ]
 # Johdin -> johdoksen päätteen tarkistus

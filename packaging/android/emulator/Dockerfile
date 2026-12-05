@@ -1,6 +1,6 @@
 # Android-emulaattorin ajoympäristö (emulaattori.sh): käännösympäristö (packaging/android/Dockerfile) ja
 # emulaattorin tarvitsemat kirjastot. Emulaattori, järjestelmäkuva ja virtuaalilaitteet (AVD) ovat
-# välimuistikansiossa ~/.cache/satni-fst-build/android/emu, eivät kuvassa.
+# välimuistikansiossa $XDG_CACHE_HOME/satni-fst-build/android/emu, eivät kuvassa.
 FROM satni-fst-android-build
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

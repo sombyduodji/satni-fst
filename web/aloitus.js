@@ -1,0 +1,147 @@
+"use strict";
+// --- Aloitussivu (malli A, käyttäjä 2026-12-04): päivän sana, pikalaatat, viimeksi haetut ja Auta käännöksissä;
+// entinen ohjeteksti Ohjeet-painikkeen takana omassa ikkunassaan.
+// Päivän sana: käsin valittu lista kuukauden mukaan (kuukauden nimi, vuodenajat, porovuosi, marjat, kalastus, juhlat),
+// ei satunnaisia sanoja (käyttäjä: satunnainen voi olla hassu tai loukkaava). Lista odottaa käyttäjän tarkistusta.
+const PAIVAN_SANA = {
+  1: ["ođđajagemánnu", "ođđajahki", "dálvi", "buolaš", "jeagil", "geatki", "muohta", "čuoigat", "beahci", "sabet", "jievjaskuolfi", "heargi", "guossa", "geres", "ráidu", "albbas", "gaskaidja", "násti", "mánnu", "skábma", "áhkku", "vielgat", "čuovga", "dolla", "áddjá", "goahti", "galmmas", "seavdnjadas", "davvi", "idja", "eahket"],
+  2: ["guovvamánnu", "leavga", "beaivváš", "heargi", "eadni", "gumpe", "boazu", "sápmelaš", "áhčči", "giella", "rieban", "Sápmi", "mánná", "álbmot", "luohti", "ruoksat", "nieida", "juoigat", "duodji", "bivttas", "bárdni", "alit", "dálvi", "buolaš", "oabbá", "čuoigat", "ruoná", "eallu", "viellja", "fiskat", "jeagil"],
+  3: ["njukčamánnu", "njukča", "giđđadálvi", "iđit", "beaivváš", "beaivi", "eahket", "goahppil", "cuoŋu", "gaskabeaivi", "muohta", "biegga", "soahki", "čuoigat", "beahceloddi", "lageš", "ráidu", "njoammil", "skierri", "rievssat", "guohtun", "oaksi", "dálki", "eallu", "áhkku", "čuovga", "balva", "áddjá", "nuorta", "davvi", "lulli"],
+  4: ["cuoŋománnu", "cuoŋu", "lulli", "beassážat", "oarji", "giđđa", "sieđga", "rievssat", "suhpi", "beaivváš", "leaibi", "guovža", "máddu", "jiekŋa", "bárku", "čáhci", "skáhpi", "johtit", "sámil", "eallu", "iđit", "njoammil", "soahki", "goaskin", "eahket", "oarri", "nuorta", "loddi", "lávvu", "girku", "njáhcu"],
+  5: ["miessemánnu", "miessi", "giđđageassi", "áldu", "lieđđi", "giđđa", "šaddu", "lasta", "gollerássi", "cuoppu", "sieđga", "jiekŋa", "soahki", "johka", "skáhpi", "loddi", "iđit", "rássi", "eahket", "arvi", "beahci", "guohtun", "oaksi", "eallu", "máddu", "beaivváš", "mánná", "čáhci", "lulli", "ruoná", "johtit"],
+  6: ["geassemánnu", "geassi", "giđđageassi", "idja", "lieđđi", "beaivváš", "gollerássi", "čuoika", "biellorássi", "luossa", "báhpačehporas", "beaiveloddi", "ruvsu", "fanas", "šaddu", "guolli", "gaskaidja", "jávri", "sieđga", "johka", "lageš", "rássi", "skierri", "liekkas", "soahki", "loddi", "oarji", "lávvu", "guolásteapmi", "bivdu", "ruoná"],
+  7: ["suoidnemánnu", "suoidni", "luomi", "eanamuorji", "čuoika", "luossa", "váđot", "baján", "fanas", "gáiccamuorji", "guolli", "geassi", "biellorássi", "mearra", "liekkas", "báhpačehporas", "rássi", "gieddi", "lieđđi", "dolla", "lávvu", "gaskaidja", "beaiveloddi", "bálggis", "beahci", "meahcci", "goaskin", "guossa", "sámil", "jeagil", "šaddu"],
+  8: ["borgemánnu", "luomi", "jokŋa", "sarrit", "guoppar", "guovža", "čáhppesmuorji", "čakčageassi", "muorji", "jeaggemuorji", "vuovdi", "sáhpán", "ehtemas", "meahcci", "bálggis", "váđot", "rávdu", "arvi", "gáiccamuorji", "guolli", "johka", "eanamuorji", "loddi", "mierká", "buđet", "oarri", "fiskat", "sámil", "jeagil", "lieđđi", "beahci"],
+  9: ["čakčamánnu", "čakča", "guoppar", "jeaggemuorji", "jokŋa", "rieban", "čáhppesmuorji", "lasta", "suhpi", "sarrit", "rátkit", "beana", "buđet", "rátkin", "boazu", "náppoš", "eallu", "oránša", "návrraš", "gárdi", "sarvvis", "skáhpi", "muorji", "mierká", "bihcebáhce", "vuovdi", "biegga", "beahci", "stoarbma", "guossa", "lageš"],
+  10: ["golggotmánnu", "sarvvis", "boazu", "skáhpi", "eallu", "albbas", "bihcebáhce", "gárdi", "muohta", "sámil", "čakčadálvi", "gumpe", "jeagil", "čakča", "sieđga", "beahci", "biegga", "ruškat", "guossa", "goahti", "muorra", "eahket", "dolla", "stoarbma", "davvi", "leaibi", "njoammil", "iđit", "balva", "áhkku", "áddjá"],
+  11: ["skábmamánnu", "skábma", "dálvi", "gaskaidja", "jievjaskuolfi", "muohta", "eahket", "buolaš", "geatki", "jeagil", "násti", "mánnu", "beahci", "čáhppat", "seavdnjadas", "guossa", "idja", "ránis", "davvi", "čuovga", "dolla", "áhkku", "balva", "goahti", "áddjá", "muorra", "galmmas", "eadni", "ráidu", "heargi", "áhčči"],
+  12: ["juovlamánnu", "juovllat", "áhkku", "skábma", "áddjá", "násti", "eadni", "muohta", "áhčči", "dálvi", "mánná", "rieban", "oabbá", "juovlamuorra", "viellja", "čuovga", "guossa", "skeaŋka", "beahci", "girku", "gaskaidja", "ruoktu", "eahket", "vielgat", "láibi", "biebmu", "gáffe", "dolla", "idja", "seavdnjadas", "galmmas"]
+};
+// Merkkipäivät: uusivuosi, saamelaisten kansallispäivä (6.2.) ja jouluaatto
+const PAIVAN_SANA_PV = { "1-1": "ođđajahki", "2-6": "leavga", "12-24": "juovllat" };
+function homeWord(d = new Date()) {
+  const list = [...(PAIVAN_SANA_PV[`${d.getMonth() + 1}-${d.getDate()}`] ? [PAIVAN_SANA_PV[`${d.getMonth() + 1}-${d.getDate()}`]] : []), ...(PAIVAN_SANA[d.getMonth() + 1] || [])];
+  if (list.length > (PAIVAN_SANA[d.getMonth() + 1] || []).length) { const r = db && all("SELECT * FROM dictionary WHERE sme_lemma = ? ORDER BY COALESCE(freq, 0) DESC LIMIT 1", [list[0]])[0]; if (r && translationOf(r, 1)) return r; list.shift(); }
+  for (let k = 0; k < list.length; k++) {
+    const w = list[(d.getDate() - 1 + k) % list.length];
+    const r = db && all("SELECT * FROM dictionary WHERE sme_lemma = ? ORDER BY COALESCE(freq, 0) DESC LIMIT 1", [w])[0];
+    if (r && translationOf(r, 1)) return r;
+  }
+  return null;
+}
+const HOME_ICO = {
+  sanasto: '<path d="M3 5.5C5.6 4 9 4 12 6c3-2 6.4-2 9-.5V19c-2.6-1.5-6-1.5-9 .5-3-2-6.4-2-9-.5z"/><path d="M12 6v13.5"/>',
+  harj: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.500"/><rect x="17" y="14" width="4" height="6" rx="1.500"/>',
+  peli: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.200"/><circle cx="15" cy="15" r="1.200"/><circle cx="15" cy="9" r="1.200"/><circle cx="9" cy="15" r="1.200"/>',
+  ocr: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/>',
+  lause: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  kg: '<path d="M4 6h7M4 12h7M4 18h7M15 6h5M15 12h5M15 18h5"/>',
+  help: '<path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>',
+};
+const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HOME_ICO[k]}</svg>`;
+function homeTiles() {
+  const navOn = (n) => { const b = document.querySelector(`.bottom-nav [data-nav="${n}"], [data-nav="${n}"]`); return !!b && !b.hidden && b.offsetParent !== null; };
+  const t = [["sanasto", "sanasto", t_("sanastot"), () => document.querySelector('[data-nav="sanasto"]').click()]];
+  if (typeof harjAvailable === "function" && harjAvailable() && typeof openHarj === "function") t.push(["harj", "harj", t_("homeHarj"), () => { openSanastot(); openHarj(null); }]);
+  if (navOn("peli")) t.push(["peli", "peli", t_("navGame"), () => document.querySelector('[data-nav="peli"]').click()]);
+  if (navOn("ocr")) t.push(["ocr", "ocr", t_("navPhoto"), () => document.querySelector('[data-nav="ocr"]').click()]);
+  if (navOn("lause")) t.push(["lause", "lause", t_("navSentence"), () => document.querySelector('[data-nav="lause"]').click()]);
+  if (typeof window.kgAvailable === "function" && window.kgAvailable()) t.push(["kg", "kg", t_("homeKg"), () => { openSanastot(); openKielioppi("T"); }]);
+  return t;
+}
+const t_ = (k) => t(k);
+let homeActs = [];
+function renderHome() {
+  const box = $("home-box"); if (!box || !db) return;
+  const now = window.__homeDate || new Date();
+  const w = homeWord(now), rec = typeof recentSuggestions === "function" ? recentSuggestions().filter((r) => r.recent) : [];
+  // Saamelaisten kansallispäivä 6.2. koko päivän (käyttäjä 04.12.): päivän nimi saameksi (álbmotbeaivi, sanakirja ja korpus) ja lippu
+  const nd = now.getMonth() === 1 && now.getDate() === 6;
+  // Suosikit aloitussivulla (käyttäjä 04.12.): neljä merkityksineen; Kaikki avaa Lisää-valikon koko listan
+  const favs = (settings.favourites || []).slice(0, 4).map((f) => { const r = all("SELECT * FROM dictionary WHERE sme_lemma = ? ORDER BY COALESCE(freq, 0) DESC", [f]); return [f, r.map((x) => translationOf(x, 1)).find(Boolean) || ""]; });
+  homeActs = homeTiles();
+  // Tasaiset rivit (käyttäjä 04.12.): enintään kolme riviin, rivit yhtä täysiä, jokainen rivi koko leveydeltä (6 saraketta)
+  const n = homeActs.length, rows = Math.ceil(n / 3), spans = [];
+  for (let r = 0, left = n; r < rows; r++) { const k = Math.ceil(left / (rows - r)); for (let j = 0; j < k; j++) spans.push(6 / k); left -= k; }
+  box.innerHTML = `${nd ? `<div class="home-nd" role="note"><svg class="nd-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="13" height="24" fill="#d11231"/><rect x="13" width="3" height="24" fill="#007c40"/><rect x="16" width="3" height="24" fill="#ffc61e"/><rect x="19" width="17" height="24" fill="#005bbb"/><path d="M14.500 5.500a6.500 6.500 0 0 0 0 13" fill="none" stroke="#005bbb" stroke-width="2.200"/><path d="M14.500 5.500a6.500 6.500 0 0 1 0 13" fill="none" stroke="#d11231" stroke-width="2.200"/></svg><div><b lang="se">Sámi álbmotbeaivi</b><small>${esc(t("homeNd"))}</small></div></div>` : ""}${w ? `<div class="home-card home-wod" role="button" tabindex="0" data-home-word="${esc(w.sme_lemma)}"><p class="home-lbl">${esc(t("homeWod"))}</p>
+      <div class="home-wod-row"><div><b lang="se">${esc(w.sme_lemma)}</b><em>${esc(translationOf(w, 1))}${w.pos ? ` · ${esc(wordClassLabel(w.pos, w.subtype).toLowerCase())}` : ""}</em></div>
+      <button type="button" class="speak-btn home-spk" data-home-say="${esc(w.sme_lemma)}" title="${esc(t("listen"))}" aria-label="${esc(t("listen"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7"/><path d="M18.500 5.500a9 9 0 0 1 0 13"/></svg></button></div></div>` : ""}
+    <div class="home-tiles">${homeActs.map((a, i) => `<button type="button" class="home-tile" data-home-act="${i}" style="grid-column: span ${spans[i]}"><span class="home-ic i-${a[1]}">${svg(a[1])}</span>${esc(a[2])}</button>`).join("")}</div>
+    ${homeList(t("homeRecent"), rec.map((r) => [r.recent, r.mean || ""]), settings.history.length, "history")}
+    ${homeList(t("favourites").replace(/^★\s*/, "★ "), favs, settings.favourites.length, "favourites")}
+    <button type="button" class="home-auta" data-puu-open>${'<span class="home-ic i-help">' + svg("help") + "</span>"}<span><b>${esc(t("puuHelp"))}</b><small>${esc(t("homeAutaSub"))}</small></span><span class="home-ar" aria-hidden="true">›</span></button>`;
+  for (const b of box.querySelectorAll("[data-puu-open]")) b.onclick = () => openPuuttuvat();
+}
+// Kortti: otsikko, Kaikki (N) › kun sanoja on enemmän kuin näkyy, ja enintään neljä sanaa merkityksineen
+function homeList(title, items, total, tab) {
+  if (!items.length) return "";
+  return `<div class="home-card home-mini"><div class="home-lh"><p class="home-lbl">${esc(title)}</p>${total > items.length ? `<button type="button" class="link-btn home-all" data-home-all="${tab}">${esc(t("historyAll", total))} ›</button>` : ""}</div>
+    <div class="home-rec">${items.map(([w, m]) => `<button type="button" class="home-rc" data-home-word="${esc(w)}"><b lang="se">${esc(w)}</b><small>${esc(m)}</small></button>`).join("")}</div></div>`;
+}
+function homeClick(e) {
+  const all_ = e.target.closest("[data-home-all]"); if (all_ && $("home-box")?.contains(all_)) { document.querySelector('[data-nav="more"]').click(); setTimeout(() => $("menu-tab-" + all_.dataset.homeAll)?.click(), 50); return; }
+  const box = $("home-box"); if (!box || !box.contains(e.target)) return;
+  const say = e.target.closest("[data-home-say]"); if (say) { e.stopPropagation(); speak(say.dataset.homeSay, say); return; }
+  const a = e.target.closest("[data-home-act]"); if (a) { homeActs[+a.dataset.homeAct]?.[3](); return; }
+  const w = e.target.closest("[data-home-word]"); if (w) search(w.dataset.homeWord);
+}
+function bindHome() {
+  document.addEventListener("click", homeClick);
+  document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".home-wod")) { e.preventDefault(); search(e.target.dataset.homeWord); } });
+  const g = $("home-guide"); if (g) g.onclick = () => $("guide-dlg").showModal();
+  const c = $("guide-close"); if (c) c.onclick = () => $("guide-dlg").close();
+}
+bindHome();
+{ const base = window.setUiLanguage; window.setUiLanguage = (code) => { base(code); if (!$("welcome").hidden) renderHome(); }; }
+// Lisää-valikon historiasta tai suosikeista avattu sana näkymän (Peli, Sanastot, Lause, Kielioppi, Kuva …) päältä:
+// Takaisin palauttaa näkymän sellaisena kuin se jäi (käyttäjä 04.12.: palasi aloitussivulle). Sama tapa kuin pelin tuloksissa.
+{
+  let pending = null, menuReturn = null;
+  const openViews = () => [...document.querySelectorAll("[id$='-view']")].filter((v) => !v.hidden).map((v) => v.id);
+  const restore = () => {
+    const r = menuReturn; menuReturn = null;
+    for (const id of r.views) { const v = $(id); if (v && v.hidden) { v.hidden = false; overlayOpened(); } }
+    // Kielioppi sulkee itsensä historian palatessa: avataan uudelleen samaan osaan
+    if (r.views.includes("kielioppi-view")) setTimeout(() => { if ($("kielioppi-view").hidden && typeof openKielioppi === "function") openKielioppi(r.kg || "T"); }, 0);
+  };
+  // Lisää-painike piilottaa näkymät valikon alta: avoimet näkymät talteen jo silloin
+  let underMenu = [];
+  document.addEventListener("click", (e) => {
+    const nav = e.target.closest("[data-nav]");
+    if (nav) { underMenu = nav.dataset.nav === "more" ? openViews() : []; pending = menuReturn = null; return; }
+    const link = e.target.closest("#history a, #favourites a"); if (!link) return;
+    const v = openViews().length ? openViews() : underMenu; pending = null;
+    // Paluukohta heti napautuksesta (sama sana uudelleen ei muuta osoitetta eikä laukaise hashchangea)
+    menuReturn = v.length ? { views: v, hash: new URL(link.getAttribute("href"), location.href).hash, kg: $("kg-title")?.textContent === t("kgAste") ? "A" : "T" } : null;
+  }, true);
+  const base = window.backToOcr;
+  window.backToOcr = () => { if (menuReturn && location.hash === menuReturn.hash) { restore(); return true; } return base ? base() : false; };
+  window.addEventListener("popstate", () => { if (menuReturn && location.hash !== menuReturn.hash) restore(); });
+}
+// Päivä vaihtuu, kun sovellus on auki (keskiyö, aikavyöhykkeen vaihto matkalla): aloitussivun päivämäärä, päivän sana ja
+// kansallispäivä päivittyvät, kun sovellus tulee näkyviin tai minuutin välein aloitussivun ollessa auki (käyttäjä 04.12.)
+{
+  const dayKey = () => { const d = window.__homeDate || new Date(); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+  const greet = () => (typeof smeGreeting === "function" ? smeGreeting(new Date().getHours()) : "");
+  let shown = dayKey(), hello = greet();
+  const check = () => {
+    if (document.hidden || !$("welcome") || $("welcome").hidden) return;
+    const k = dayKey(), g = greet();
+    if (k !== shown || g !== hello) { hello = g; if (typeof renderToday === "function") renderToday(); }
+    if (k !== shown) { shown = k; renderHome(); }
+  };
+  document.addEventListener("visibilitychange", check);
+  window.addEventListener("focus", check);
+  setInterval(check, 60000);
+}
+// Ominaisuuden kytkentä (Peli, Kuva, Lause, Harjoittele) tai näkymän sulkeminen piirtää aloitussivun laatat uudelleen
+// (käyttäjä 04.12.: laatat päivittyivät vasta sovelluksen uudelleenkäynnistyksessä)
+{
+  let t0 = 0;
+  const again = () => { clearTimeout(t0); t0 = setTimeout(() => { if ($("welcome") && !$("welcome").hidden && !document.body.classList.contains("sidebar-open")) renderHome(); }, 60); };
+  const mo = new MutationObserver(again);
+  const watch = () => { for (const el of document.querySelectorAll('[data-nav], [id$="-view"], #welcome')) mo.observe(el, { attributes: true, attributeFilter: ["hidden"] }); };
+  watch();
+  document.body.classList && new MutationObserver(again).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  document.addEventListener("change", (e) => { if (e.target.closest?.("#settings-view, #sidebar")) again(); });
+}

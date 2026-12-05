@@ -4,7 +4,7 @@ import collections, json, os, re, sqlite3, sys, pickle
 
 lang = sys.argv[1]
 H = os.path.expanduser("~")
-DEV = H + "/.cache/satni-fst-night/dev"
+DEV = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 db = sqlite3.connect(DEV + "/satni.db")
 
 # saamen sanamuoto -> {(lemma, pos)}

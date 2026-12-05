@@ -34,16 +34,17 @@ OTHER_WORD = [
 VARIANTS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kirjoitusasut.tsv")
 
 
-def spelling_variants():
-    """[(hakusana, toinen asu, sanaluokka)] tiedostosta kirjoitusasut.tsv."""
+def spelling_variants(with_kind=False):
+    """[(hakusana, toinen asu, sanaluokka)] tiedostosta kirjoitusasut.tsv; with_kind: myös ero-sarake (accent, form …)."""
     if not os.path.exists(VARIANTS_FILE):
         return []
     rows = []
     for line in open(VARIANTS_FILE, encoding="utf-8"):
         if line.startswith("#") or not line.strip():
             continue
-        keep, other, pos = line.rstrip("\n").split("\t")[:3]
-        rows.append((keep, other, pos))
+        parts = line.rstrip("\n").split("\t")
+        keep, other, pos = parts[:3]
+        rows.append((keep, other, pos, parts[3] if len(parts) > 3 else "") if with_kind else (keep, other, pos))
     return rows
 
 
@@ -65,8 +66,9 @@ def _union(first, second):
     return ", ".join(dict.fromkeys(words))
 
 
-def _merge(cursor, keep, other):
-    """Siirtää sanan other tiedot sanalle keep ja poistaa sanan other."""
+def _merge(cursor, keep, other, forms=True):
+    """Siirtää sanan other tiedot sanalle keep ja poistaa sanan other. forms=False: toinen asu on vain sanan taivutusmuoto
+    (rehpo = rehppo-sanan genetiivi; käyttäjä 2026-11-30): sen väärästä perusmuodosta tehtyä taulukkoa ei siirretä."""
     columns = ", ".join(TRANSLATION_COLUMNS)
     a = cursor.execute(f"SELECT {columns}, freq FROM dictionary WHERE id = ?", (keep,)).fetchone()
     b = cursor.execute(f"SELECT {columns}, freq FROM dictionary WHERE id = ?", (other,)).fetchone()
@@ -76,7 +78,7 @@ def _merge(cursor, keep, other):
     have = set(cursor.execute("SELECT tag, surface FROM paradigms WHERE word_id = ?", (keep,)))
     for rowid, tag, surface in cursor.execute(
             "SELECT rowid, tag, surface FROM paradigms WHERE word_id = ?", (other,)).fetchall():
-        if (tag, surface) in have:
+        if (tag, surface) in have or not forms:
             cursor.execute("DELETE FROM paradigms WHERE rowid = ?", (rowid,))
         else:
             cursor.execute("UPDATE paradigms SET word_id = ? WHERE rowid = ?", (keep, rowid))
@@ -135,14 +137,17 @@ def apply(cursor):
             print(f"  ei löydy: {east} / {west}")
 
     merged = 0
-    for keep_lemma, other_lemma, pos in spelling_variants():
+    for keep_lemma, other_lemma, pos, kind in spelling_variants(with_kind=True):
         keep = cursor.execute("SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? AND dial_same IS NULL "
                               "AND dial_other IS NULL", (keep_lemma, pos)).fetchone()
         other = cursor.execute("SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? AND dial_same IS NULL "
                                "AND dial_other IS NULL", (other_lemma, pos)).fetchone()
         if keep and other:
-            _merge(cursor, keep[0], other[0])
-            cursor.execute("UPDATE dictionary SET dialect = 'variant', dial_same = ? WHERE id = ?", (other_lemma, keep[0]))
+            # form = toinen "asu" on sanan oma taivutusmuoto (heikko aste: rehpo = rehppo Gen): ei taulukkoa eikä Myös-merkintää;
+            # haku löytää muodon taulukosta
+            _merge(cursor, keep[0], other[0], forms=kind != "form")
+            if kind != "form":
+                cursor.execute("UPDATE dictionary SET dialect = 'variant', dial_same = ? WHERE id = ?", (other_lemma, keep[0]))
             merged += 1
     print(f"  kirjoitusasut: {merged} sanaparia yhdistetty (kirjoitusasut.tsv)")
 

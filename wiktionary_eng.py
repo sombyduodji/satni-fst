@@ -14,6 +14,7 @@ Pelkkä suomen tai norjan kautta tuleva selitys jätetään pois: monimerkityksi
 (galgat -> pitää -> "to hold"). Selitykset kuten "synonym of henkilö" ja taivutusmuotojen selitykset ohitetaan.
 """
 import collections
+import buildpaths
 import gzip
 import json
 import os
@@ -23,7 +24,7 @@ import urllib.request
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(SCRIPT_DIR, "wiktionary")
-CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "satni-fst-build", "kaikki")
+CACHE = buildpaths.cache("kaikki")
 SOURCES = {
     "se": "https://kaikki.org/dictionary/Northern%20Sami/kaikki.org-dictionary-NorthernSami.jsonl",
     "en": "https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl",

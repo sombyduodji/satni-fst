@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 
 import dedupe
 import dialects
+import taipumattomat
 import gradation
 import inflection_class
 import semantics
@@ -34,12 +35,15 @@ import kartverket_names
 import fin_forms
 import sme_passive
 import sme_extra
+import sme_variant
+import termikorjaukset
 import sme_dominant
 import nob_forms
 import spa_data
 import wiktionary_eng
 import rinnakkais_sanat
 import omat_sanat
+import auta_vastaukset
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 GENERATOR = os.path.join(SCRIPT_DIR, "src", "fst", "generator-gt-norm.hfst")
@@ -1089,6 +1093,9 @@ def find_fst_prefixes(words, analyses):
     return prefixes
 
 
+KNOWN_ACC_FORMS = [("Sg+Acc", "+Sg+Acc+Known")]
+
+
 def forms_for(pos, prefix):
     if pos == "V":
         return VERB_FORMS
@@ -1096,10 +1103,21 @@ def forms_for(pos, prefix):
         return ADJECTIVE_FORMS
     if pos == "Pron" and any(p in prefix.split("+") for p in PERSONS):
         return PERSONAL_PRONOUN_FORMS
+    if pos == "Pron" and any(p in prefix.split("+") for p in ("Interr", "Rel")):
+        # mii: akkusatiivi máid / maid ja tunnetusta joukosta man (+Known, Oahpa: "Man don siđat?"); käyttäjä 2026-12-03
+        return NUM_PRON_FORMS + KNOWN_ACC_FORMS
     if pos in ("Num", "Pron"):
         return NUM_PRON_FORMS
     if pos == "N":
         return NOMINAL_FORMS
+    return []
+
+
+def numberless_forms(pos, prefix):
+    """Luvuton pronomini (goabbat = kumpikin: goabbat+Pron+Indef+Gen = goappat, guhtet = kukin): sijat ilman Sg/Pl-merkintää.
+    Käytetään vain, jos lukumerkinnällä ei synny yhtään muotoa (käyttäjä 2026-11-30: goappat beale ei löytynyt)."""
+    if pos == "Pron" and not any(p in prefix.split("+") for p in PERSONS):
+        return PERSONAL_PRONOUN_FORMS
     return []
 
 
@@ -1164,7 +1182,7 @@ def main():
     queries = []
     for lemma, pos, subtype, _, _ in words_list:
         for prefix in prefixes.get((lemma, pos, subtype), []):
-            for _, suffix in forms_for(pos, prefix):
+            for _, suffix in forms_for(pos, prefix) + numberless_forms(pos, prefix):
                 queries.append(prefix + suffix)
     print(f"  {len(queries)} generointikyselyä, {WORKERS} rinnakkaista prosessia")
     generated = run_hfst_lookup(GENERATOR, queries)
@@ -1246,6 +1264,18 @@ def main():
         for line in open(os.path.join(SCRIPT_DIR, "esimerkkikorjaukset.tsv"), encoding="utf-8"):
             c = line.rstrip("\n").split("\t")
             if not line.startswith("#") and len(c) == 4: example_fixes.append(c)
+    swapped = {(l, t) for f, l, t, _ in example_fixes if f == "vaihda"}
+    dropped = {(l, t) for f, l, t, _ in example_fixes if f == "pois"}
+
+    def fix_examples(lang, examples):
+        """Vaihtuneet kielet oikein päin ja vieraskieliset esimerkit pois (esimerkkikorjaukset.tsv), välilyönti pisteen edestä pois."""
+        for sme, t, src in examples:
+            if (lang, sme) in dropped:
+                continue
+            if (lang, sme) in swapped:
+                sme, t = t, sme
+            yield fix_example("sme", lang, re.sub(r"\s+\.$", ".", sme or "")), fix_example("tr", lang, t), src
+
     def fix_example(field, lang, text):
         for f, l, wrong, right in example_fixes:
             if f != field or l not in (lang, "*") or not text or wrong not in text:
@@ -1280,7 +1310,7 @@ def main():
             )
             cursor.executemany(
                 "INSERT INTO examples (word_id, lang, meaning_nr, sme, translation, source) VALUES (?, ?, ?, ?, ?, ?)",
-                [(w_id, lang, nr, fix_example("sme", lang, sme), fix_example("tr", lang, t), src) for sme, t, src in meaning["examples"]]
+                [(w_id, lang, nr, sme, t, src) for sme, t, src in fix_examples(lang, meaning["examples"])]
             )
 
         cursor.executemany(
@@ -1303,7 +1333,10 @@ def main():
                 last = prefix.rsplit("#", 1)[1].split("+")[0]
                 if last and lemma.lower().endswith(last.lower()) and len(lemma) > len(last):
                     head = lemma[:-len(last)].lower()
-            for tag, suffix in forms_for(pos, prefix):
+            fl = forms_for(pos, prefix)
+            if not any(generated.get(prefix + sx) for _, sx in fl):
+                fl = fl + numberless_forms(pos, prefix)
+            for tag, suffix in fl:
                 if "+ACR" in prefix.rsplit("#", 1)[-1] and tag not in ACRONYM_TAGS:
                     continue
                 for surf in generated.get(prefix + suffix, []):
@@ -1329,6 +1362,8 @@ def main():
     omat_sanat.add_paradigms(cursor)
     add_gradation(cursor)
     dialects.apply(cursor)
+    # Sijoissa taipumattomat (ollu, olu): GiellaLT:n adjektiivitaivutus pois (taipumattomat.tsv, käyttäjä 2026-12-01)
+    taipumattomat.apply(cursor)
     # Luokka vasta kirjoitusasujen yhdistämisen jälkeen, kuten --vain-taivutusluokka-ajossa: yhdistetyn sanan
     # taulukossa ovat molempien asujen muodot (oambealle ja oarpmealle), ja luokka näytetään vain, jos ne sopivat
     inflection_class.apply(cursor)
@@ -1338,9 +1373,12 @@ def main():
     algu_related.apply(cursor)
     kartverket_names.apply(cursor)
     nob_forms.add_nob_forms(cursor)
+    auta_vastaukset.apply(cursor)  # Auta käännöksissä -vastaukset (2026-12-05), ennen suomen muotoja
     fin_forms.add_fin_forms(cursor)
     sme_passive.apply(cursor)
     sme_extra.apply(cursor)
+    sme_variant.apply(cursor)
+    termikorjaukset.apply(cursor)  # Lapp -> Sámi (käyttäjätesti 2026-11-30)
     sme_dominant.apply(cursor)
 
     dedupe.apply(cursor)  # toistuvat käännökset, merkitykset, esimerkit ja käänteishakemiston rivit (kieliajo 2026-11-28)

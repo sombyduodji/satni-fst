@@ -2,7 +2,7 @@
 # Rakentaa src/fst/:n FST-mallit (analyser-gt-norm.hfst, generator-gt-norm.hfst) GiellaLT:n lähteistä täsmälleen
 # näistä versioista, ks. src/fst/SOURCE.md. Tiedostot kopioidaan src/fst/:iin vain, jos anna --asenna.
 # Vaatii: HFST 3.17.3 (hfst-lexc ym. PATHissa), foma, vislcg3, autotools, gawk, uconv.
-# Väliaikaiset tiedostot: ~/.cache/satni-fst-build/fst
+# Väliaikaiset tiedostot: $XDG_CACHE_HOME/satni-fst-build/fst
 set -e
 cd "$(dirname "$0")"
 OUT="$PWD/src/fst"

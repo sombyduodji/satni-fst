@@ -18,12 +18,13 @@ syötteenä tai tarkistuksena. Kalibroinnin vertailukohta on aina sanakirjan oma
 Tulos eng_mt.tsv (saame, sanaluokka, englanti, taso 3/2, reitit) on repossa; export_web_data.py vie sen tauluun eng_mt.
 Sovellus näyttää ne vain Kokeelliset-asetuksella, merkittyinä konekäännöksiksi.
 
-Käännösten välimuisti (~/.cache/satni-fst-build/engcal) tehdään kerran GPU:lla:
+Käännösten välimuisti ($SATNI_CACHE/engcal) tehdään kerran GPU:lla:
   python3 eng_mt.py --kaanna   (smi-mt ja Helsinki-mallit, ks. README:t; noin 30 min)
   python3 eng_mt.py            (pisteytys ja eng_mt.tsv, muutama minuutti)
-Lähdetiedostot (Wiktionary, FinnWordNet, Apertium) ovat hakemistossa ~/Git/sami-data-candidates/english.
+Lähdetiedostot (Wiktionary, FinnWordNet, Apertium) ovat hakemistossa $SATNI_SOURCES/english.
 """
 import collections
+import buildpaths
 import json
 import os
 import re
@@ -34,9 +35,9 @@ import sys
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(SCRIPT_DIR, "satni.db")
 OUT = os.path.join(SCRIPT_DIR, "eng_mt.tsv")
-CACHE = os.path.expanduser("~/.cache/satni-fst-build/engcal")
-SRC_DIR = os.path.expanduser("~/Git/sami-data-candidates/english")
-OPUS_DIR = os.path.expanduser("~/.cache/opus-mt-en")
+CACHE = buildpaths.cache("engcal")
+SRC_DIR = buildpaths.sources("english")
+OPUS_DIR = os.environ.get("OPUS_MT_EN") or os.path.join(os.path.dirname(buildpaths.CACHE), "opus-mt-en")
 STOP = re.compile(r"^(to|a|an|the|be)\s+", re.I)
 
 

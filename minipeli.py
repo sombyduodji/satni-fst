@@ -4,7 +4,7 @@ Sanat ja tasot ovat tiedostossa minipeli_sanat.tsv (koottu ja tarkistettu 2026-1
 (satni.db) tai sanastoista (web/data/sanastot.json). Erikoiskategoriat:
 - järjestysluvut 1–100: GiellaLT lang-sme -analysaattorilla vahvistetut (sanastot.py:n apufunktiot),
 - viikonpäivät, vuodenajat ja kuukaudet, värit ja kysymyssanat sanastoista,
-- eläimet: samat 23 kuin Máhtte-pelissä (~/Git/mahtte, data/starter-words.js).
+- eläimet: samat 23 kuin Máhtte-pelissä (Máhtte-projektin data/starter-words.js).
 
 Aja: python3 minipeli.py   (sanastot.py ja export_web_data.py ensin, koska käännökset tulevat niistä)
 """
@@ -110,7 +110,9 @@ LIST_GAMES = {"daytime": "aika", "family": "suku", "reindeer": "porot", "weather
               "shop": "kaupassa", "bank": "pankissa", "travel": "liikkeella", "meals": "syominen",
               "plants": "kasvit",
               # Olla: leat ja kieltoverbi (leat.py, 2026-11-28)
-              "tobe": "leat"}
+              "tobe": "leat",
+              # Omistusliitteet (omistus.py, 2026-11-30)
+              "possessive": "omistus"}
 LIST_GAME_SKIP = {"miessi", "čearpmat"}
 # Sukulaissanat pelissä sanakirjan tarkalla merkityksellä (dict-sme-fin ja norjan käyttörajoitukset "om mors eldre
 # søster" jne.), muuten kysymyksessä olisi kaksi oikeaa vastausta (täti, setä; käyttäjä hyväksyi 2026-11-26)

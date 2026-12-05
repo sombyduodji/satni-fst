@@ -4,19 +4,19 @@
 # (Android ei asenna toisella avaimella allekirjoitettua versiota vanhan päälle):
 #   dev   kehitysversiot debug-avaimella: ./build_apk.sh --debug -> dist/satni-fst-debug.apk
 #   main  julkaisuversiot julkaisuavaimella: dist/satni-fst.apk (käyttäjien versio) ja päivitystesti
-#         ./build_apk.sh --testi -> ~/.cache/satni-fst-build/android/satni-fst-testi.apk (ei dist-kansioon)
+#         ./build_apk.sh --testi -> $XDG_CACHE_HOME/satni-fst-build/android/satni-fst-testi.apk (ei dist-kansioon)
 #
 # Käyttö:
 #   ./emulaattori.sh kaynnista dev|main       käynnistää laitteen (luo sen ensimmäisellä kerralla) ja odottaa
 #   ./emulaattori.sh asenna dev|main [APK]    asentaa APK:n; oletus dev: debug-APK, main: dist/satni-fst.apk,
 #                                             main testi: julkaisuavaimella tehty testiversio
 #   ./emulaattori.sh jaa dev|main TEKSTI      jakaa tekstin sovellukselle kuten Androidin jakovalikko
-#   ./emulaattori.sh kuva dev|main [PNG]      kuvakaappaus (oletus: ~/.cache/satni-fst-build/android/kuvat/)
+#   ./emulaattori.sh kuva dev|main [PNG]      kuvakaappaus (oletus: $XDG_CACHE_HOME/satni-fst-build/android/kuvat/)
 #   ./emulaattori.sh adb dev|main ARGS...     muu adb-komento, esim. shell input tap 400 600
 #   ./emulaattori.sh pysayta [dev|main]       pysäyttää laitteen (ilman nimeä molemmat)
 #   ./emulaattori.sh tila                     käynnissä olevat laitteet
 #
-# Emulaattori, Android 15 -järjestelmäkuva (~5 Gt) ja laitteet ovat kansiossa ~/.cache/satni-fst-build/android/emu.
+# Emulaattori, Android 15 -järjestelmäkuva (~5 Gt) ja laitteet ovat kansiossa $XDG_CACHE_HOME/satni-fst-build/android/emu.
 cd "$(dirname "$0")" || exit 1
 
 WORK="${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/android"

@@ -13,11 +13,12 @@ Kalibrointi 2026-11-21 (muistiinpanot/englanti-testi-2026-11-21.md, kohta 6) san
 neljä 85 %, viisi tai kuusi 90–97 % sama tai synonyymi; käsin otoksessa uusista kolmen lähteen sanoista 15/15 oikein.
 
 EI KONEKÄÄNNÖSTEN KETJUJA: syötteinä vain meanings-taulu (ihmisen tekemät sanakirjat) ja avoimet sanakirjat.
-Välimuistit: ~/.cache/satni-fst-build/espanja/mt/all_results.json (mtfi, mtno, Wiktionary/WikDict, 2026-11-09),
-~/.cache/satni-fst-build/escal/mt_sme_es.json ja mt_en_es.json. Aja: python3 spa_mt.py -> spa_mt.tsv
+Välimuistit: $SATNI_CACHE/espanja/mt/all_results.json (mtfi, mtno, Wiktionary/WikDict, 2026-11-09),
+$SATNI_CACHE/escal/mt_sme_es.json ja mt_en_es.json. Aja: python3 spa_mt.py -> spa_mt.tsv
 """
 
 import collections
+import buildpaths
 import json
 import random
 import re
@@ -27,11 +28,11 @@ import os
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DB = sqlite3.connect(os.path.join(SCRIPT_DIR, "satni.db"))
 HOME = os.path.expanduser("~")
-OLD = json.load(open(HOME + "/.cache/satni-fst-build/espanja/mt/all_results.json"))
-C = HOME + "/.cache/satni-fst-build/escal/"
+OLD = json.load(open(buildpaths.cache("espanja", "mt", "all_results.json")))
+C = buildpaths.cache("escal") + "/"
 SME = json.load(open(C + "mt_sme_es.json"))
 MTEN = json.load(open(C + "mt_en_es.json"))
-E = HOME + "/Git/sami-data-candidates/"
+E = buildpaths.sources() + "/"
 ART = re.compile(r"^(el|la|los|las|un|una|lo|a)\s+")
 
 

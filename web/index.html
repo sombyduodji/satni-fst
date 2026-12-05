@@ -94,8 +94,7 @@
       </section>
       <nav class="menu-links menu-acts">
         <button id="settings-btn" class="menu-act pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.8H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.8-1.2V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.8h.1a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.2 1.1z"/></svg><span data-i18n="settings">Asetukset</span></button>
-        <button id="feedback-btn" class="menu-act" data-i18n-title="sendFeedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="menuFeedback">Palaute</span></button>
-        <button id="support-btn" class="menu-act" data-i18n-title="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg><span data-i18n="menuSupport">Tue</span></button>
+        <button id="support-btn" class="menu-act" data-i18n-title="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg><span data-i18n="support">Osallistu ja tue</span></button>
       </nav>
       <div class="menu-foot">
         <button class="menu-author" id="author-btn"><span class="ma-by"><span data-i18n="madeBy">Tekijä</span> Juha Somby</span><span class="ma-link"><span data-i18n="menuAbout">Tietoa ja lisenssit</span> ›</span></button>
@@ -113,15 +112,11 @@
       <section id="welcome" class="card welcome" hidden>
         <div id="welcome-lang" class="lang-switch" role="radiogroup" data-i18n-aria="uiLanguage"></div>
         <!-- Tervehdys vuorokaudenajan mukaan ja tämä päivä saameksi (app.js: renderToday) -->
-        <h1 id="welcome-title" lang="se">Bures boahtin!</h1>
-        <p id="today" class="today" lang="se"></p>
-        <!-- Viimeksi haetut ja suosikit aloitussivulla (app.js: renderRecent) -->
-        <div id="welcome-recent" hidden>
-          <p class="muted small" data-i18n="recentHead">Viimeksi haetut</p>
-          <div id="recent-chips" class="chips"></div>
-        </div>
-        <p class="lead" data-i18n="welcomeLead"></p>
-        <dl class="tips" data-i18n-html="welcomeTips"></dl>
+        <div class="home-head"><div><h1 id="welcome-title" lang="se">Bures boahtin!</h1>
+        <p id="today" class="today" lang="se"></p></div>
+        <button type="button" id="home-guide" class="chip-btn home-guide" data-i18n="homeGuide">Ohjeet</button></div>
+        <!-- Aloitussivu (malli A, 2026-12-04): päivän sana, pikalaatat, viimeksi haetut ja Auta käännöksissä (aloitus.js) -->
+        <div id="home-box" class="home-box"></div>
         <p class="muted small" data-i18n="tryThese">Kokeile:</p>
         <div id="examples" class="chips"></div>
       </section>
@@ -138,7 +133,7 @@
             <!-- Sana ja sen alla pienellä kursiivilla sanaluokka ja rakenne: (substantiivi · yhdyssana: sápmi + mánná)
                  (käyttäjä 2026-11-25); sulut ja erottimet CSS:stä -->
             <div class="word-head">
-              <h1 id="lemma"></h1>
+              <h1 id="lemma" role="button" tabindex="0"></h1>
               <div id="word-sub" class="word-sub">
                 <span id="pos-badge" class="badge"></span>
                 <p id="der-of-line" class="der-of-line" hidden></p>
@@ -167,6 +162,16 @@
           <div id="form-translation" class="form-translation" hidden></div>
         </div>
         <!-- Haku ei löytänyt mitään: ilmoitus puuttuvasta sanasta (app.js: openMissingReport, 2026-11-24) -->
+        <!-- Sanapari (BETA, app.js: renderPairCard): käännös koottu sanoista, siru jokaiselle sanalle -->
+        <div id="pair-card" class="pair-card" hidden>
+          <p id="pair-note" class="muted small"></p>
+          <p id="pair-hint" class="pair-hint" hidden></p>
+          <h3 class="pair-h" data-i18n="pairWords">Sanoista</h3>
+          <div id="pair-chips" class="pair-chips"></div>
+          <p id="pair-one" class="pair-one" hidden></p>
+          <button type="button" id="pair-lause" class="link-btn pair-lause" data-i18n="pairLause">Käännä Lauseessa ›</button>
+        </div>
+        <p id="px-offer" class="px-offer" hidden><button type="button" id="px-offer-btn" class="cl-chip" data-i18n="pxOffer"></button></p>
         <p id="missing-line" class="report-line" hidden><a href="#" id="missing-btn" class="report-link"><span aria-hidden="true">⚑</span> <span data-i18n="reportMissing">Ilmoita puuttuvasta sanasta</span></a></p>
         <!-- Haku ei löytänyt sanaa: yhdyssanan osat ja koko sanan käännös (app.js: renderSearchParts) -->
         <div id="search-parts" class="search-parts" hidden></div>
@@ -221,6 +226,11 @@
     <div id="first-run-lang" class="first-run-lang"></div>
   </dialog>
 
+  <!-- Aloitussivun ohje (ennen aloitussivulla, 2026-12-04 Ohjeet-painikkeen takana) -->
+  <dialog id="guide-dlg" class="guide-dlg"><div class="guide-head"><h2 data-i18n="homeGuideTitle">Näin käytät Sátnia</h2><button type="button" id="guide-close" class="chip-btn" data-i18n-aria="close">✕</button></div>
+    <p class="lead" data-i18n="welcomeLead"></p>
+    <dl class="tips" data-i18n-html="welcomeTips"></dl>
+  </dialog>
   <dialog id="about">
     <div class="about-head">
       <img src="icons/icon-192.png" alt="" class="about-logo">
@@ -255,18 +265,40 @@
     <h2 data-i18n="support">Osallistu ja tue</h2>
     <div data-i18n-html="supportStory"></div>
     <h3 data-i18n="supportHelpTitle">Näin voit auttaa</h3>
-    <ul class="support-ways" data-i18n-html="supportWays"></ul>
-    <p class="support-actions">
+    <!-- Sydänpainike heti otsikon alla, palaute ja GitHub sen alla vierekkäin (käyttäjä 2026-12-03) -->
+    <button type="button" class="auta-btn" id="puu-open" data-puu-open><b data-i18n="puuHelp">Auta käännöksissä</b><span class="auta-n" data-puu-label hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.500 6l6 6-6 6"/></svg></button>
+    <p class="support-actions support-two">
       <button class="chip-btn" id="support-feedback" data-i18n="sendFeedback">Lähetä palautetta</button>
       <a class="chip-btn" href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">GitHub</a>
     </p>
+    <ul class="support-ways" data-i18n-html="supportWays"></ul>
     <h3 data-i18n="supportCoffeeTitle">Miksi tukea?</h3>
     <div data-i18n-html="supportCoffee"></div>
     <a class="coffee-btn" href="https://buymeacoffee.com/sombyduodji" target="_blank" rel="noopener"><img src="icons/coffee.svg" alt="">Buy me a coffee</a>
     <p class="muted small" data-i18n="supportNote"></p>
     <p data-i18n="supportThanks"></p>
+    <button type="button" class="kiitos-card" id="kiitos-open" aria-haspopup="dialog" hidden>
+      <span class="kiitos-stripe" aria-hidden="true"></span>
+      <svg class="kiitos-heart" viewBox="0 0 100 94" aria-hidden="true"><!-- Sydän saamen lipun väreissä, kuten logon pisara (packaging/icon/satni-icon.svg) -->
+        <defs><clipPath id="kh-clip"><path d="M50 92 C22 72 3 53 3 30 A25 25 0 0 1 50 19 A25 25 0 0 1 97 30 C97 53 78 72 50 92 Z"/></clipPath>
+          <clipPath id="kh-l"><rect width="50" height="100"/></clipPath><clipPath id="kh-r"><rect x="50" width="50" height="100"/></clipPath></defs>
+        <g clip-path="url(#kh-clip)"><rect width="44" height="100" fill="#dc241f"/><rect x="44" width="6" height="100" fill="#007229"/><rect x="50" width="6" height="100" fill="#ffce00"/><rect x="56" width="44" height="100" fill="#0035ad"/></g>
+        <g fill="none" stroke-width="6"><circle cx="50" cy="46" r="20" stroke="#0035ad" clip-path="url(#kh-l)"/><circle cx="50" cy="46" r="20" stroke="#dc241f" clip-path="url(#kh-r)"/></g></svg>
+      <span class="kiitos-txt"><b lang="se">Giitu!</b><small data-i18n="kiitosSub"></small></span>
+      <span class="kiitos-chev" aria-hidden="true">›</span>
+    </button>
     <form method="dialog" class="dialog-actions">
       <button class="chip-btn" data-i18n="close">Sulje</button>
+    </form>
+  </dialog>
+
+  <!-- Kiitos auttajille (avautuu tämän ikkunan kortista; app.js: KIITOS) -->
+  <dialog id="kiitos-dlg" class="kiitos-dlg" aria-labelledby="kiitos-title">
+    <div class="kiitos-hero"><h2 id="kiitos-title" lang="se">Giitu!</h2><p id="kiitos-intro" data-i18n="kiitosIntro"></p><span class="kiitos-stripe" aria-hidden="true"></span></div>
+    <div id="kiitos-groups"></div>
+    <p class="muted small" data-i18n="kiitosData"></p>
+    <form method="dialog" class="dialog-actions">
+      <button class="chip-btn" data-i18n="close" autofocus>Sulje</button>
     </form>
   </dialog>
 
@@ -281,12 +313,18 @@
     </div>
   </dialog>
   <!-- Android: sähköpostisovellusta ei löytynyt (MainActivity kutsuu noMailApp) -->
-  <dialog id="no-mail-dlg" class="exp-dlg">
-    <h2 data-i18n="noMailTitle">Sähköpostisovellusta ei löytynyt</h2>
-    <p data-i18n="noMailBody"></p>
+  <!-- Viestin lähetys: viesti näkyvissä, Lähetä sähköpostiohjelmalla tai kopioi (app.js: openMail, noMailApp) -->
+  <dialog id="no-mail-dlg" class="exp-dlg mail-dlg">
+    <h2 id="no-mail-title" data-i18n="noMailTitle">Sähköpostisovellusta ei löytynyt</h2>
+    <p id="no-mail-body" data-i18n="noMailBody"></p>
+    <ol id="no-mail-steps" class="mail-steps"></ol>
+    <div class="feedback-address"><strong id="no-mail-to">satni@somby.fi</strong>
+      <button type="button" class="chip-btn" id="no-mail-copy-to" data-i18n="mailCopyAddr">Kopioi osoite</button></div>
+    <textarea id="no-mail-text" class="mail-text" rows="8" readonly></textarea>
     <div class="dialog-actions">
-      <button type="button" class="chip-btn" id="no-mail-cancel" data-i18n="cancel">Peruuta</button>
-      <button type="button" class="chip-btn primary" id="no-mail-copy" data-i18n="noMailCopy">Kopioi viesti</button>
+      <button type="button" class="chip-btn" id="no-mail-cancel" data-i18n="close">Sulje</button>
+      <button type="button" class="chip-btn" id="no-mail-copy" data-i18n="noMailCopy">Kopioi viesti</button>
+      <button type="button" class="chip-btn primary" id="no-mail-send" data-i18n="mailSendApp">Lähetä sähköpostiohjelmalla</button>
     </div>
   </dialog>
   <!-- Ohjetila: koko näytön dialogi, jossa renkaat ja numerot näkymän osien päällä ja selitykset alhaalla; napautus tai
@@ -465,6 +503,15 @@
         <div class="set-card">
           <div id="extra-langs" class="extra-langs"></div>
         </div>
+        <!-- Muiden kielten näkymä sanakortilla (käyttäjä 2026-11-30): laaja (rivi per kieli) tai tiivis (yksi rivi) -->
+        <h3 class="set-h" data-i18n="extraViewTitle">Muut kielet sanakortilla</h3>
+        <div class="set-card set-pad">
+          <div id="extraview-seg" class="seg-ctl" role="radiogroup" data-i18n-aria="extraViewTitle">
+            <button role="radio" data-xview="full" data-i18n="extraViewFull">Laaja</button>
+            <button role="radio" data-xview="compact" data-i18n="extraViewCompact">Tiivis</button>
+          </div>
+          <p class="set-note" data-i18n="extraViewNote"></p>
+        </div>
         <!-- Kokeelliset käännökset kieliluettelon alla (käyttäjä 2026-11-21: samaan paikkaan kuin muut kielet) -->
         <p class="set-beta-note" data-i18n="experimentalHint"></p>
         <section id="experimental-section" class="experimental">
@@ -475,6 +522,11 @@
               <span class="switch-text"><span class="set-title"><span data-i18n="expDeuMt">Saksa</span><span class="beta-tag">BETA</span></span>
                 <span class="muted small" data-i18n="expDeuMtDesc"></span></span>
               <input type="checkbox" class="switch" role="switch" data-exp="deuMt">
+            </label>
+            <label class="switch-row" id="exp-pair-row">
+              <span class="switch-text"><span class="set-title"><span data-i18n="expPair">Sanaparit haussa</span><span class="beta-tag">BETA</span></span>
+                <span class="muted small" data-i18n="expPairDesc"></span></span>
+              <input type="checkbox" class="switch" role="switch" data-exp="pair">
             </label>
             <label class="switch-row" id="exp-tabletr-row">
               <span class="switch-text"><span class="set-title"><span data-i18n="expTableTr">Taivutusmuotojen käännökset</span><span class="beta-tag">BETA</span></span>
@@ -509,8 +561,6 @@
             <label class="switch-row" id="game-option"><span class="switch-text"><span class="set-title"><span data-i18n="minipeli">Minipeli</span></span>
               <span class="muted small" data-i18n="toolGameDesc"></span></span>
               <input type="checkbox" class="switch" role="switch" id="game-toggle" checked></label>
-            <div class="switch-row tool-fixed"><span class="switch-text"><span class="set-title"><span data-i18n="sanastot">Sanastot</span></span>
-              <span class="muted small" data-i18n="toolWordlistsDesc"></span></span><span class="tool-always" data-i18n="toolAlways">Aina</span></div>
             <label class="switch-row" id="exp-ocr-row" hidden>
               <span class="switch-text"><span class="set-title"><span data-i18n="expOcr">Valokuvahaku</span></span>
                 <span class="muted small" data-i18n="expOcrDesc"></span></span>
@@ -523,12 +573,13 @@
                 <span class="muted small" data-i18n="expLauseDesc"></span></span>
               <input type="checkbox" class="switch" role="switch" data-exp="lause">
             </label>
-            <label class="switch-row" id="game-smn-option"><span class="switch-text"><span class="set-title"><span data-i18n="gameSmn">Inarinsaame minipelissä ja sanastoissa</span><span class="beta-tag">BETA</span></span>
-              <span class="muted small" data-i18n="toolSmnDesc"></span></span>
-              <input type="checkbox" class="switch" role="switch" id="game-smn-toggle"></label>
+            <label class="switch-row" id="exp-kg-row">
+              <span class="switch-text"><span class="set-title"><span data-i18n="expKg">Kielioppi</span><span class="beta-tag">BETA</span></span>
+                <span class="muted small" data-i18n="expKgDesc"></span></span>
+              <input type="checkbox" class="switch" role="switch" data-exp="kg">
+            </label>
           </div>
         </div>
-        <p class="setting-note" id="game-smn-note" data-i18n="gameSmnNote"></p>
       </div>
       <div class="set-page" data-page="history" hidden>
         <div class="set-card">
@@ -542,24 +593,48 @@
   <!-- Alapalkki kapealla näytöllä (kokeilu, haara test-fable; muistiinpanot/tutkimus-ui): yläpalkin työkalut peukalon ulottuville
        nimettyinä. Painikkeet käyttävät samoja toimintoja kuin yläpalkin painikkeet (app.js: bindBottomNav). -->
   <nav id="bottom-nav" class="bottom-nav" data-i18n-aria="navLabel">
-    <button type="button" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span data-i18n="navSearch">Haku</span></button>
+    <button type="button" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.500V20h13V9.500"/><path d="M10 20v-5.500h4V20"/></svg><span data-i18n="navSearch">Koti</span></button>
     <button type="button" data-nav="sanasto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.6 4 9 4 12 6c3-2 6.4-2 9-.5V19c-2.6-1.5-6-1.5-9 .5-3-2-6.4-2-9-.5z"/><path d="M12 6v13.5"/></svg><span data-i18n="sanastot">Sanastot</span></button>
     <button type="button" data-nav="peli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01" stroke-width="2.6"/></svg><span data-i18n="navGame">Peli</span></button>
     <button type="button" data-nav="lause" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 10h8"/></svg><span data-i18n="navSentence">Lause</span></button>
     <button type="button" data-nav="ocr" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i18n="navPhoto">Kuva</span></button>
     <button type="button" data-nav="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i18n="navMore">Lisää</span></button>
   </nav>
+  <!-- Auta käännöksissä (puuttuvat.js): saamen kieli, tehtävä ja kymmenen sanaa kerrallaan, vastaukset sähköpostilla -->
+  <div id="puu-view" class="sanasto-view puu-view" hidden>
+    <div class="sanasto-head">
+      <button type="button" class="chip-btn" id="puu-back" data-i18n-aria="back" hidden>←</button>
+      <h2 id="puu-title" data-i18n="puuHelp">Auta käännöksissä</h2>
+      <button type="button" class="chip-btn" id="puu-close" data-i18n="close">Sulje</button>
+    </div>
+    <div class="stripe"><span></span><span></span><span></span><span></span></div>
+    <div id="puu-body" class="sanasto-body puu-body"></div>
+  </div>
+
   <div id="sanasto-view" class="sanasto-view" hidden>
     <div class="sanasto-head">
       <button type="button" class="chip-btn" id="sanasto-back" data-i18n-aria="back" hidden>←</button>
       <span id="sanasto-ico" class="st-ico head-ico" hidden></span>
       <h2 id="sanasto-title"></h2>
       <span id="sanasto-pos" class="sanasto-pos"></span>
+      <button type="button" id="harj-head" class="harj-head" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><span data-i18n="harjHead">Harjoittele</span></button>
       <button type="button" id="sanasto-speak" class="speak-btn" data-i18n-title="listen" data-i18n-aria="listen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
       <button type="button" class="chip-btn" id="sanasto-close" data-i18n="close">Sulje</button>
     </div>
     <div class="stripe"><span></span><span></span><span></span><span></span></div>
     <div id="sanasto-body" class="sanasto-body"></div>
+  </div>
+
+  <!-- Kielioppi (kielioppi.js): taivutus ja astevaihtelu, avautuvat Sanastojen etusivulta; toistaiseksi vain DEV -->
+  <div id="kielioppi-view" class="sanasto-view kielioppi-view" hidden>
+    <div class="sanasto-head">
+      <h2 id="kg-title">Taivutus</h2>
+      <button type="button" class="report-icon" id="kg-report" data-i18n-title="reportError" data-i18n-aria="reportError"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4.5 3.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M12 7.5v4"/><circle cx="12" cy="14.2" r=".6" fill="currentColor"/></svg></button>
+      <button type="button" class="chip-btn" id="kg-close" data-i18n="close">Sulje</button>
+    </div>
+    <div class="stripe"><span></span><span></span><span></span><span></span></div>
+    <div id="kg-body" class="sanasto-body kg-body"></div>
+    <dialog id="kg-dlg" class="kg-dlg" aria-label="Kokeile omaa sanaa"></dialog>
   </div>
 
   <div id="lause-view" class="lause-view" hidden>
@@ -575,9 +650,11 @@
     <p class="muted small" id="lause-hint"></p>
     <!-- × tyhjentää lauseen ja sanojen valinnat (lauseet.js: lauseClear); näkyy vain, kun kentässä on tekstiä -->
     <div class="lause-input-wrap">
-      <textarea id="lause-input" rows="2" data-i18n-placeholder="lausePlaceholder"></textarea>
+      <textarea id="lause-input" rows="2" maxlength="300" data-i18n-placeholder="lausePlaceholder"></textarea>
       <button type="button" id="lause-clear" class="lause-clear" data-i18n-title="lauseClear" data-i18n-aria="lauseClear" hidden>×</button>
     </div>
+    <!-- Pituusraja (käyttäjätesti 2026-11-30: 500 sanaa jäädytti näkymän 106 s): näkyy, kun raja on täynnä -->
+    <p id="lause-limit" class="set-note" data-i18n="lauseLimit" hidden></p>
     <!-- Suomi -> saame: käännös ensin, sanat sen alla -->
     <div id="lause-fi" class="lause-part">
       <div id="lause-result" class="lause-result" hidden>
@@ -633,6 +710,11 @@
         <button class="ocr-round" id="ocr-more" aria-haspopup="dialog" data-i18n-aria="ocrMore" data-i18n-title="ocrMore"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
       </div>
       <p id="ocr-status" class="ocr-status" role="status"></p>
+      <!-- Poimi lause -tila (käyttäjä 2026-11-30): ohje ja peruutus; kuvan sanat sykkivät (app.js: setPickMode) -->
+      <div id="ocr-pick-hint" class="ocr-pick-hint" role="status" hidden>
+        <span data-i18n="sentPickHint">Napauta lauseen ensimmäistä sanaa (tai samaa sanaa kahdesti: koko lause)</span>
+        <button type="button" id="ocr-pick-cancel" data-i18n-aria="cancel" data-i18n-title="cancel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
       <!-- Kuvassa on kieli, jota ei ole otettu käyttöön (inarinsaame): vihje asetuksiin (app.js: showOcrHint) -->
       <div id="ocr-offer" class="ocr-offer" role="status" hidden></div>
     </div>
@@ -645,7 +727,7 @@
     <div class="ocr-bottom">
       <button class="ocr-tool" id="ocr-gallery"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><b data-i18n="ocrGalleryShort">Valitse kuva</b></button>
       <button class="ocr-shutter" id="ocr-camera" data-i18n-aria="ocrShoot" data-i18n-title="ocrShoot"><span></span></button>
-      <button class="ocr-tool" id="ocr-pick"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><b data-i18n="sentPick">Poimi lause</b></button>
+      <button class="ocr-tool" id="ocr-pick" aria-pressed="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><b data-i18n="sentPick">Poimi lause</b></button>
       <button class="ocr-tool" id="ocr-selfsel"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="10.5" rx="8.5" ry="6.5" stroke-dasharray="3 2.6"/><path d="M14 14.5l1.6 6.5 1.6-2.6 2.8-.6z" fill="currentColor"/></svg></span><b data-i18n="sentSelectShort">Valitse itse</b></button>
     </div>
     <!-- ⋯ ja kielipainike: kuvan kieli, käännöskieli, kuvan kääntö 90°, merkintätapa ja väri (app.js: renderOcrSettings) -->
@@ -687,5 +769,11 @@
   <script src="sanastot.js"></script>
   <script src="harjoitus.js"></script>
   <script src="minipeli.js"></script>
+  <script src="tarkistettavat.js"></script>
+  <script src="puuttuvat.js"></script>
+  <script src="kielioppi-aste.js"></script>
+  <script src="kielioppi-i18n.js"></script>
+  <script src="kielioppi.js"></script>
+  <script src="aloitus.js"></script>
 </body>
 </html>

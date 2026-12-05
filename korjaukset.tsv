@@ -906,3 +906,158 @@ váimmoguovdobiebmu	N	lempiruoka
 dulvejohka	N	tulviva joki
 # Sulkeet auki (kieliajo 2026-11-29)
 dulbestit	V	tasoittaa (päältä, nopeasti), jyrätä (päältä), latistaa
+# Käyttäjä 2026-11-30 (Vuorokausi-sanasto): ovddit beaivi = toissapäivänä (norjaksi i forgårs); Lause ei tuntenut sanaa
+ovddit beaivi	Adv	toissapäivänä
+# Käyttäjätesti 2026-11-30: englannissa saksaa (Geld) ja saksan huudahdus (ach o o weh)
+ruhta	N		money
+vuoi	Interj		oh, alas
+# Käyttäjätesti 2026-11-30: adjektiivi sápmelaš = saamelainen (ei vanhentunutta "lappalainen")
+sápmelaš	A	saamelainen
+# Käyttäjätesti 2026-11-30: englannissa ensin verbin álbmot merkitys (fill with water); substantiivi = people
+álbmot	N		people
+# Käyttäjä 2026-12-01: lulli = etelä (ei itä), myös etelä- ja eteläinen
+lulli	N	etelä, etelä-, eteläinen
+# Käyttäjän ilmoitukset 2026-12-01 (Käännös puuttuu, 1.3.0-beta.2): pohjoissaamen äidinkielinen puhuja
+vuođđobuvttadeapmi	N	alkutuotanto
+biebmobuvttadeapmi	N	ruoantuotanto
+skábmadeaivvadeapmi	N	kaamostapaaminen
+goatnil	N	koste, akanvirta, virraton paikka joessa
+# Monisanaiset ilmaukset (SIKOR-korpuksen 45 yleisintä), suomennokset tarkistanut äidinkielinen puhuja 30.11.2026 (käyttäjä 2026-12-01)
+earret eará	Adv	muun muassa
+ovdal go	CS	ennen kuin
+danne go	CS	koska, sillä
+dan dihte	Adv	siksi, sen takia
+danin go	CS	koska
+seammás go	CS	samalla kun
+seamma láhkai	Adv	samalla tavalla, samoin
+muhtun muddui	Adv	jossain määrin, tavallaan
+seamma ládje	Adv	samalla tavalla, samoin
+eará láhkai	Adv	toisin, toisella tavalla
+das go	CS	siitä, että
+dassážii go	CS	kunnes, siihen asti kun
+ovddos guvlui	Adv	eteenpäin
+eará ládje	Adv	toisin, toisella tavalla, muulla lailla
+ovddas guvlui	Adv	eteenpäin
+mii nu	Pron	jokin
+man láhkai	Adv	millä tavalla, miten
+ovdamearkka dihte	Adv	esimerkiksi
+dan botta go	CS	sillä aikaa kun, sen ajan kun
+dainna lágiin	Adv	sillä tavalla
+bures boahtin	MWE	tervetuloa
+nu gohčoduvvon	A	niin sanottu
+dasa lassin	Adv	lisäksi, sen lisäksi
+iešguđet ládje	Adv	eri tavoin
+duollet dálle	Adv	silloin tällöin, ajoittain, toisinaan
+dáinna lágiin	Adv	tällä tavalla, näin ollen
+ohcan láhkai	Adv	haettavaksi
+máŋgga láhkai	Adv	monella tavalla
+nuppe láhkai	Adv	toisin, päinvastoin
+nuppe ládje	Adv	toisin, päinvastoin
+gii nu	Pron	joku
+albma láhkai	Adv	kunnolla, toden teolla
+iešguđet láhkai	Adv	eri tavoin
+dušše go	CS	vain jos
+
+# Puuttuvat käännökset -näkymästä, käyttäjä tarkisti 2026-12-01 (äidinkielinen puhuja; ehdotuksista valitut mukana)
+bargagoahtit	V	alkaa työskennellä
+doaibmanjuolggadus	N	toimintasääntö
+duodjeinstituhtta	N	saamenkäsityöinstituutti
+geavatkeahtes	A	käyttämätön
+giellajoavku	N	kieliryhmä
+han	Pcle	-hän
+kulturdoaibmabidju	N	kulttuuritoimenpide
+meahcástanealáhus	N	erätalous, metsästyselinkeino
+mielkeearri	N	maitokiintiö
+mátketelefovdna	N	matkapuhelin, kännykkä
+oahpaheaddjeskuvla	N	opettajakoulu, opettajankoulutuslaitos
+oahpahusfálaldat	N	opetustarjonta, koulutustarjonta
+viidásabbot	Adv	edelleen, eteenpäin
+váhnenruhta	N	vanhempainpäiväraha, vanhempainraha
+# ollugo (MWE): vain suomennos oli, joten norjan haussa sana oli tuntematon (käyttäjä 2026-12-01); suomennos ennallaan
+ollugo	MWE		how much	hvor mye
+
+# Puuttuvat käännökset -näkymästä, käyttäjä tarkisti 2026-12-01 ilta (adjektiivit; -giel-sanat odottavat käyttäjää:
+# ehdotettu muoto -kielinen; ulbmilmeahttun: "tavoitte" katkennut)
+duhtivaš	A	tyytyväinen
+eahpemearálaš	A	epämääräinen
+eaŋgals	A	englantilainen, englannin-
+golmmakultuvrrat	A	kolmikulttuurinen
+leaboheapme	A	levoton
+norgga-ruošša	A	Norjan-Venäjän
+ollesbeaivásaš	A	kokopäiväinen
+ovttalágaš	A	samanlainen, yhtäläinen, yhdenmukainen
+riddolagaš	A	rannikonläheinen
+rievdatkeahtes	A	muuttumaton
+subárktalaš	A	subarktinen
+áigodatlaš	A	ajankohtainen, aikakaudellinen
+áššáigulavaš	A	asiaankuuluva
+diagnostalaš	A	diagnostinen
+ii-stáhtalaš	A	ei-valtiollinen
+jáhkihahtti	A	uskottava
+liberálalaš	A	liberaali, liberaalinen, vapaamielinen
+milliibáhcci	A	mieleen jäävä
+rašuvnnalaš	A	rationaalinen
+soahtehistorjjálaš	A	sotahistoriallinen
+ulbmilmeahttun	A	päämäärätön, hyödytön, tavoitteeton, tarkoitukseton
+vástitkeahtes	A	vastaamaton, ei-vastattu
+# -giel-adjektiivit (käyttäjä 2026-12-01: -kielinen-muoto)
+davvisámegiel	A	pohjoissaamenkielinen
+julevsámegiel	A	luulajansaamenkielinen
+lullisámegiel	A	eteläsaamenkielinen
+oarjelsámegiel	A	eteläsaamenkielinen
+nuortalašgiel	A	koltansaamenkielinen, itäsaamenkielinen
+ođđadárogiel	A	uusnorjankielinen
+
+# Tervehdykset (käyttäjä hyväksyi 2026-12-02; samat suomennokset kuin Sanastot-näkymässä)
+buorre beaivi	Phrase	hyvää päivää
+buorre eahket	Phrase	hyvää iltaa
+buorre iđit	Phrase	hyvää huomenta
+buorre idja	Phrase	hyvää yötä
+
+# Puuttuvat käännökset -näkymästä (1.3.0-beta.5), käyttäjä tarkisti 2026-12-02
+alitoahppu	N	korkea-aste, korkeakoulutus
+geahččalanprošeakta	N	kokeiluprojekti, koeprojekti
+giellaarena	N	kieliareena
+guolleresursa	N	kalaresurssi
+guovttegielalašvuođaruhta	N	kaksikielisyysraha
+iešmearridanriekti	N	itsemääräämisoikeus, itsemäärääminen
+julev	N	Luulaja
+kulturipmárdus	N	kulttuuriymmärrys
+kulturvuođđu	N	kulttuuriperusta
+mátkkoštusealáhus	N	matkailu, matkailuelinkeino
+oahpahusášši	N	koulutusasia, opetusasia
+ovttasbargočoahkkin	N	yhteistyökokous
+skuvlavisti	N	koulurakennus, kouluasunto
+sosiálaprošeakta	N	sosiaaliprojekti
+unnitlogugiella	N	vähemmistökieli
+veahkkegiella	N	apukieli
+
+# Puuttuvat käännökset -näkymästä (1.3.0-beta.5), käyttäjä tarkisti 2026-12-02 ilta (Voikon hyväksymässä asussa)
+birrajándora	Adv	ympäri vuorokauden, ympärivuorokautinen
+easka	Adv	vasta, äskettäin
+gaskkal	Pr	välillä
+guoktečuođi	Num	kaksisataa
+maŋŋel	Pr	jälkeen, myöhemmin
+maŋŋelgo	CS	sen jälkeen kun, jälkeen kun
+maŋŋágo	CS	sen jälkeen kun, jälkeen kun
+máŋgalogi	Num	monta kymmentä
+máŋgačuođi	Num	monta sataa, monensadan
+rastá	Pr	poikki (jonkun), yli (jonkun)
+veaháš	Pron	vähän, hieman, vähänen
+áin	Adv	yhä, vielä, edelleen
+dearvvašvuođabargiidláhka	N	terveydenhuollon henkilöstöä koskeva laki
+giliskuvla	N	kyläkoulu
+guovddášdoaimmahat	N	keskustoimisto
+huksenášši	N	rakennusasia
+luonddusuodjalanláhka	N	luonnonsuojelulaki
+oktiiheivehit	V	koordinoida, sovittaa yhteen, yhteensovittaa
+ovddidanprošeakta	N	kehittämishanke, kehityshanke
+ruhtadanplána	N	rahoitussuunnitelma
+sámegielfálaldat	N	saamenkielentarjonta
+áššedovdijoavku	N	asiantuntijaryhmä
+čielggadanbargu	N	selvitystyö
+
+# Tikka puuttui: norja hakkespett, tretåspett, fregne; ruonáčáihni = vihertikka (käyttäjä 2026-12-03)
+čáihni	N	tikka | pisama
+# 2026-12-03: huudahdus maid (GiellaLT interjections.lexc maid, ma-maid, maid-á; julev majt; Sammallahti: maid? mitä?, ma-maid? häh?)
+maid	Interj	mitä?, häh?	what?, huh?	hva?, hæ?

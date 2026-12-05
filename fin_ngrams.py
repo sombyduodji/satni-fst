@@ -11,9 +11,9 @@ Collection: From 100 to 200 Languages. LREC 2012.
 Sanasto rajataan sanoihin, joita sovellus voi tuottaa: suomen käännökset (dictionary.finnish_translation) ja niiden
 taivutusmuodot (fin_forms). Pari otetaan mukaan, jos se esiintyy vähintään MIN_COUNT kertaa.
 
-Aja: python3 fin_ngrams.py ~/.cache/satni-fst-build/corpora/leipzig/fin_*/*-sentences.txt
+Aja: python3 fin_ngrams.py $SATNI_CACHE/corpora/leipzig/fin_*/*-sentences.txt
 Norja samalla tavalla (nob_vocab, nob_bigram, nob_unigram; käännökset nob_translation, muodot nob_forms):
-     python3 fin_ngrams.py --lang nob ~/.cache/satni-fst-build/corpora/leipzig/{nob,nor}_*/*-sentences.txt
+     python3 fin_ngrams.py --lang nob $SATNI_CACHE/corpora/leipzig/{nob,nor}_*/*-sentences.txt
      (nob_newscrawl_2019_1M, nor_wikipedia_2021_1M; sama Leipzigin CC BY -lisenssi)
 Taulut satni.db:hen: fin_vocab(id, w), fin_bigram(a, b, n), fin_unigram(id, n) (sanan yleisyys: harvinainen ensimmäinen
 käännös, kuten "kans", väistyy yleiselle, kuten "myös").
