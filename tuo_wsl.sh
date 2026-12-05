@@ -8,7 +8,7 @@
 #   SATNI_WSL_WORKERS=12     rinnakkaisia hfst-lookup-prosesseja PC:llä
 #   SATNI_WIN_PC_LOG=komento kutsutaan tekstillä "START/DONE/FAILED: ..." (esim. oma toimintaloki)
 #   SATNI_SALLI_VAJAA=1      hyväksy tulos, vaikka taulukoita olisi yli 1 % vähemmän kuin nykyisessä satni.db:ssä
-# Tulos tarkistetaan ja vaihdetaan satni.db:n tilalle; vanha jää tiedostoon ~/.cache/satni-fst-build/satni.db.edellinen.
+# Tulos tarkistetaan ja vaihdetaan satni.db:n tilalle; vanha jää tiedostoon $XDG_CACHE_HOME/satni-fst-build/satni.db.edellinen.
 cd "$(dirname "$0")" || exit 1
 [ -f ./build_qt_exe.local ] && . ./build_qt_exe.local
 [ -n "$SATNI_WIN_PC_HOST" ] || { echo "SATNI_WIN_PC_HOST puuttuu (build_qt_exe.local)"; exit 1; }

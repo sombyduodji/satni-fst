@@ -45,6 +45,8 @@ one through Inari Sámi (the word's Inari Sámi translation and its Finnish tran
 `dict-fin-smn`) or, failing that, the Finnish translation other words have for the same Norwegian word. Finnish words
 are checked with the GiellaLT lang-fin analyser. The suggestions are marked as unchecked in the app.
 
+**Norwegian suggestions (experimental):** shown only when at least three independent routes give the same Norwegian word: GiellaLT dict-fin-nob, dict-nob-fin, dict-swe-nob, dict-nob-sma and dict-nob-smj (CC BY 4.0), Lexin Swedish–Finnish (Institutet för språk och folkminnen, CC BY 4.0), Wiktionary via kaikki.org (CC BY-SA 4.0) and the smi-mt translation model. Marked as machine translation on the word card.
+
 **Apertium Norwegian translations (experimental):** the bilingual dictionary of [apertium/apertium-sme-nob](https://github.com/apertium/apertium-sme-nob) (GPL-2.0-or-later, © Francis M. Tyers, Kevin Brubeck Unhammer, Trond Trosterud and the Apertium contributors; most of the bilingual dictionary comes from Giellatekno), used for words with no Norwegian translation in GiellaLT and marked as unchecked (`apertium_data.py`).
 
 **English from Wiktionary:** for words with no English in GiellaLT's dictionary, [`wiktionary_eng.py`](wiktionary_eng.py)
@@ -119,6 +121,12 @@ The inflection tables are generated with the North Sámi analyser and generator 
 Inga Lill Sigga Mikkelsen, Sjur N. Moshagen, Flammie A Pirinen, Trond Trosterud, Børre Gaup and the
 lang-sme contributors. The compiled models are in [`src/fst/`](src/fst/SOURCE.md).
 
+The possessive forms (*eadnán*, *ruovttustis*, *mánáidasaset*; about 4.9 million forms in `data/satni-px.db`) and the
+comparative and superlative forms in all cases come from the same generator ([`px_forms.py`](px_forms.py)). Every form is
+checked with the North Sámi analyser (the form must analyse back to the same word and the same tags) and with the Divvun
+speller ([`px_check.py`](px_check.py)); forms that fail are left out. Hyphenated compounds (*ABC-girji*) take the forms of
+their last part only when their own forms match it and the analyser confirms them ([`px_hyphen.py`](px_hyphen.py)).
+
 ## Inari Sámi in photos — GiellaLT lang-smn, GPL-3.0 (experimental)
 
 Inari Sámi words in photos (Inari Sámi → Finnish, North Sámi or Norwegian, and North Sámi → Inari Sámi) use the
@@ -154,6 +162,9 @@ The forms are checked when the database is built with [Voikko](https://voikko.pu
 GPL-2.0-or-later; Harri Pitkänen and the Voikko contributors, based on the Kotus word list). It runs offline. It drops
 spoken and dialect variants (*haluun*, *kauns*) and corrects forms that lang-fin gets wrong (*pelastusliiveilta* →
 *pelastusliiveiltä*). A change is made only when Voikko analyses the new form as the same word and the same grammatical form.
+The Finnish possessive forms of the translations (*äitini*, *kodissaan*, *työskennellessäni*) are generated with lang-fin
+in the same way ([`fin_px.py`](fin_px.py)) and kept only when Voikko analyses them as the same word, case, number and
+possessive suffix.
 Voikko is a build tool only. None of its data is distributed with the app.
 
 ## Finnish and Norwegian word pairs — Leipzig Corpora Collection, CC BY
@@ -176,12 +187,18 @@ Downloaded by [`hae_lahteet.sh`](hae_lahteet.sh) from the publishers' own addres
 - **Corpus frequencies:** [SIKOR North Saami lemma frequency list 2015-10-10](http://hdl.handle.net/11509/106),
   © UiT The Arctic University of Norway (Giellatekno and Divvun), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
   [`sikor_freq.py`](sikor_freq.py) fills the frequency only for words that have none; letters and abbreviations are left out.
+- **Order of parallel forms:** [SIKOR North Saami free corpus 2015-10-10](http://hdl.handle.net/11509/100),
+  © UiT The Arctic University of Norway (Giellatekno and Divvun) and the Norwegian Sámi Parliament, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+  [`muotojarjestys.py`](muotojarjestys.py) uses only how often each word form occurs, to list the more common of two accepted forms first.
 - **Possessive word forms:** [SIKOR North Saami free corpus 2015-10-10](http://hdl.handle.net/11509/100),
   © UiT The Arctic University of Norway (Giellatekno and Divvun) and the Norwegian Sámi Parliament, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
   [`sme_extra.py`](sme_extra.py) takes only the list of word forms that occur in the corpus (no text) and keeps possessive
   forms and comparative essives that the GiellaLT analyser confirms and the Divvun speller accepts (barggustis, álkibun).
   [`sme_dominant.py`](sme_dominant.py) uses the corpus's own part-of-speech counts to choose the usual reading of 353
   common word forms in photo sentences (garra = garas "hard", not garra "crust").
+  [`sme_variant.py`](sme_variant.py) uses the corpus's own lemma and analysis to let search find older or non-standard
+  spellings, short (allegro) forms and hyphenated compound first parts of dictionary words (našunála = nationála,
+  riikaráji = riikkarádji, plána- = plána); only forms seen at least three times, no text.
 - **Compound translations from parallel texts (group D in `cmp_fin_hyvaksytyt.tsv`):** the free part of GiellaLT's
   [corpus-fin](https://github.com/giellalt/corpus-fin) and [corpus-nob](https://github.com/giellalt/corpus-nob)
   (North Sámi texts with their human Finnish/Norwegian translations, sentence-aligned TMX; texts GiellaLT can redistribute,
@@ -277,7 +294,7 @@ Linux app, the Debian copyright files of the bundled system libraries.
 | [certifi](https://github.com/certifi/python-certifi) | desktop builds only | MPL-2.0 |
 | [ICU](https://icu.unicode.org/) (inside Qt) | desktop builds only | Unicode License |
 | [HFST](https://hfst.github.io/) (`hfst-lookup`) | used when building the database, not distributed | see HFST |
-| [Google ML Kit Text Recognition v2](https://developers.google.com/ml-kit/vision/text-recognition/v2) 16.0.1 (bundled model) | Android app only (experimental photo search), downloaded by Gradle, not in this repository | [ML Kit Terms of Service](https://developers.google.com/ml-kit/terms); closed source, free to use. Runs on the phone: photos are not sent anywhere. ML Kit's upload of usage statistics to Google (its datatransport CCT backend) is removed from the app's manifest, so no statistics are sent |
+| [Google ML Kit Text Recognition v2](https://developers.google.com/ml-kit/vision/text-recognition/v2) 16.0.1 (bundled model) | Android app only (photo search), downloaded by Gradle, not in this repository | [ML Kit Terms of Service](https://developers.google.com/ml-kit/terms); closed source, free to use. Runs on the phone: photos are not sent anywhere. ML Kit's upload of usage statistics to Google (its datatransport CCT backend) is removed from the app's manifest, so no statistics are sent |
 | [AndroidX Core](https://developer.android.com/jetpack/androidx/releases/core) 1.13.1 (FileProvider) | Android app only, downloaded by Gradle | Apache-2.0 |
 | [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android) 4.9.0 with [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) 5.5.1, [Leptonica](https://github.com/DanBloomberg/leptonica) 1.85.0, libpng 1.6.48, libjpeg 9f | Android app only (photo search: second reading of Sámi words not found in the dictionary), downloaded by Gradle from JitPack (only this group), not in this repository | Tesseract4Android and Tesseract: Apache-2.0; Leptonica: BSD-2-Clause style; libpng: PNG Reference Library License v2; libjpeg: IJG licence. Full notices in `web/licenses/NOTICES.txt` |
 | Sámi Tesseract model `synth_base` ([National Library of Norway](https://www.nb.no/sbfil/samisk_ocr/), Språkbanken), converted to integer format | `android/app/src/main/tessassets/tessdata/smi.traineddata` (1.7 MB), Android app only | CC BY 4.0. Cite: Enstad T, Trosterud T, Røsok MI, Beyer Y, Roald M. *Comparative analysis of optical character recognition methods for Sámi texts from the National Library of Norway.* NoDaLiDa 2025. [arXiv:2501.07300](https://arxiv.org/abs/2501.07300) |
@@ -304,4 +321,4 @@ the source code for the parts of Google ML Kit used.
 
 This permission is given by Juha Somby for the parts of Sátni FST he holds the copyright to. It does
 not change the licences of the third-party parts listed above. The Android app uses ML Kit only for
-the experimental photo search; the desktop apps and the web version do not contain it.
+photo search; the desktop apps and the web version do not contain it.

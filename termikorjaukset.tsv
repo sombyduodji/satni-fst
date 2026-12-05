@@ -1,0 +1,34 @@
+# Vanhentuneet ja loukkaavat termit käännöksissä (käyttäjätesti 2026-11-30, käyttäjä hyväksyi korjauksen).
+# termikorjaukset.py korvaa järjestyksessä (säännöllinen lauseke, kirjainkoko merkitsee) sanakirjan käännössarakkeissa ja
+# merkitysten käännöksissä ja selitteissä. Englanti: Lapp -> Sámi. Suomi: lapinpuku ja lapintakki -> saamenpuku (käyttäjä 2026-12-04), myös esimerkkilauseissa; kasvien ja eläinten viralliset lapin-nimet (lapinsirkku) säilyvät.
+# Paikannimiä ja historiallisia nimiä (Lappekommisjonen, Lappskardet) ei muuteta (vain englannin sarake).
+# kieli	lauseke	korvaus
+eng	\bsing \(in the Lapp style\)	joik
+eng	\bsing a little in the Lapp style\b	joik a little
+eng	\bbegin to sing in the Lapp style\b	begin to joik
+eng	\bsinging in the Lapp way\b	joiking
+eng	\bsing(ing)? in the Lapp (style|way)\b	joik\1
+eng	\bsinging in the Lapp style\b	joiking
+eng	\bin the Lapp way\b	in the Sámi way
+eng	\ba Lapp song\b	a joik
+eng	\bLapp song\b	joik
+eng	\bLapp tune\b	joik
+eng	\bnomad Lapps\b	nomadic Sámi
+eng	\bMountain Lapps\b	mountain Sámi
+eng	\bMountain Lapp\b	mountain Sámi
+eng	\bSea Lapp\b	Sea Sámi
+eng	\bEnare Lapp\b	Inari Sámi
+eng	\bKola Lapp\b	Kola Sámi
+eng	\bLappish\b	Sámi
+eng	\bLapps\b	Sámi
+eng	\bLapp\b	Sámi
+# Latinalainen nimi ensin (Canis vulpes (fox)) -> tavallinen nimi ensin: fox (Canis vulpes) (käyttäjätesti 2026-11-30)
+eng	(^|, )([A-Z][a-z]+(?: [a-z]+){1,2}) \((?![A-Z][a-z]+(?: [a-z]+){1,2}\))([^()]+)\)(?=,|$)	\1\3 (\2)
+fin	verkalapintakki	verkainen saamenpuku
+fin	lapintakkiin	saamenpukuun
+fin	lapintakissa	saamenpuvussa
+fin	lapintakista	saamenpuvusta
+fin	lapintakin	saamenpuvun
+fin	lapintakki	saamenpuku
+fin	Lapinpuku	Saamenpuku
+fin	lapinpuku	saamenpuku

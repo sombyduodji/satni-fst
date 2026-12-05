@@ -410,7 +410,14 @@ def pronoun_rows():
     """Muiden pronominien rivit fin_forms-tauluun: ("kuka", "Pron", "Sg+Nom=kuka;Sg+Gen=kenen;...")."""
     queries = {(word, f"{number}+{case}"): f"{stem}+Pron+{number}+{case}" for word, stems_ in PRONOUNS.items()
                for number, stem in zip(("Sg", "Pl"), stems_) for case in PRONOUN_CASES}
-    generated = lookup(GENERATOR, sorted(queries.values()), generate=True)
+    # Muoto vain alaluokan kanssa (käyttäjä 2026-11-30: kumpi+Pron+Pl+Nom puuttui, kumpi+Pron+Interr+Pl+Nom = kummat):
+    # tyhjä kysely uudelleen Interr- ja Rel-merkinnällä
+    alt = {q: [q.replace("+Pron+", f"+Pron+{sub}+") for sub in ("Interr", "Rel")] for q in queries.values()}
+    generated = lookup(GENERATOR, sorted(set(queries.values()) | {x for v in alt.values() for x in v}), generate=True)
+    for q, subs in alt.items():
+        # vain monikon nominatiivi ja akkusatiivi, ilman kysymysliitettä (mikä: ei miksikäs, kuka: ei ketkäs)
+        if not generated.get(q) and q.endswith(("+Pl+Nom", "+Pl+Acc")):
+            generated[q] = [f for f in next((generated[x] for x in subs if generated.get(x)), []) if not re.search(r"k[aä]s$", f)]
     cells = {}
     for (word, cell), query in queries.items():
         # Yleisempi muoto ensin: mihin, johon, johonkin (ei minne, jonne, jonnekin)
@@ -436,6 +443,14 @@ def proper_names(cursor):
     return names
 
 
+def also_words(cursor):
+    """Käänteisen dict-fin-sme:n yksisanaiset verbit {(sana, "V")}: samat säännöt kuin haussa (reverse_index)."""
+    if not cursor.execute("SELECT 1 FROM sqlite_master WHERE name = 'reverse_index'").fetchone():
+        return set()
+    return {(w, "V") for (w,) in cursor.execute("SELECT DISTINCT r.headword FROM reverse_index r JOIN dictionary d ON d.id = r.word_id "
+                                                "WHERE r.lang = 'fin' AND d.pos = 'V'") if re.fullmatch(r"[a-zåäöšž]{2,}[aä]", w or "")}
+
+
 def add_fin_forms(cursor):
     print("Taivutetaan suomenkieliset käännökset (GiellaLT lang-fin)...")
     cursor.execute("DROP TABLE IF EXISTS fin_forms")
@@ -445,6 +460,10 @@ def add_fin_forms(cursor):
         return
     words = sorted(w for w in translation_words(cursor, "fin", "finnish_translation", ("N", "V", "A", "Num"))
                    if not (w[1] == "Num" and w[0] in APPROXIMATE_NUMERALS))
+    # Lisäsuomennokset (fin_also, käänteinen dict-fin-sme): näkyvät kortilla ja haussa, joten myös niiden muodot
+    # (todeta, harkita, pelätä, muodostaa puuttuivat 2026-12-02)
+    also = also_words(cursor) - set(words)
+    words = sorted(set(words) | also)
     # Erisnimet (Anár = Inari, Roavvenjárga = Rovaniemi): isolla alkavat yksisanaiset suomennokset, jotta taivutettu
     # nimi tunnistetaan (Inariin -> Anárii); translation_words ottaa vain pienellä alkavat
     words = sorted(set(words) | proper_names(cursor))
@@ -592,6 +611,7 @@ def add_fin_forms(cursor):
                 cells[c] = new; fixed += 1
     print(f"  yhdyssanan jälkiosan mukaan korjattu {fixed} solua")
     voikko_case_repair(found)
+    pl_nom_fill(found)
     # Rinnakkaismuoto, jota Voikko ei tunne, kun samassa solussa on Voikon hyväksymä muoto: vain yleiskielinen jää
     # (hyvä: parhaasta, ei hyvimmästä; yhdeksän: yhdeksien, ei yhdeksäin; kieliajo 2026-11-28, 61 solua)
     multi = {f for _, _, cells in found for v in cells.values() if len(v) > 1 for f in v}
@@ -600,6 +620,23 @@ def add_fin_forms(cursor):
         for c, v in cells.items():
             if len(v) > 1 and any(f not in bad for f in v):
                 cells[c] = [f for f in v if f not in bad]
+    # Lisäsuomennosten verbeistä vain muodot, jotka eivät ole jo toisen sanan muotoja: muuten rajaa = rajata, kukista =
+    # kukistaa, ikää = iätä ja siitä = siitä (sikiää) peittäisivät tavallisen sanan; perusmuodon törmätessä koko verbi pois
+    taken = {f for w, p, cells in found if (w, p) not in also for v in cells.values() for f in v}
+    taken |= {w for w, p, _ in found if (w, p) not in also}
+
+    def possessive(form):
+        """Muoto on myös substantiivin omistusliitemuoto: nimesi (nimi, ei nimetä), rajasi, palkkasi."""
+        return any(form.endswith(x) and (form[:-len(x)] in nominal or form[:-len(x)] + "n" in nominal) for x in ("ni", "si", "mme", "nne", "nsa", "nsä"))
+
+    nominal = {f for w, p, cells in found if p in ("N", "A") for v in cells.values() for f in v}
+    for word, pos, cells in found:
+        if (word, pos) not in also:
+            continue
+        if word in taken or word in ("iätä", "siitä", "omata", "laskettaa"):
+            cells.clear()
+        for c in list(cells):
+            cells[c] = [f for f in cells[c] if f not in taken and not possessive(f)]
     for word, pos, cells in found:
         forms = ";".join(f"{c}={'/'.join(cells[c])}" for c in CELLS[pos] if cells.get(c))
         if forms:
@@ -617,6 +654,30 @@ ENDING_SWAPS = [("ien", "öjen"), ("ien", "ojen"), ("iä", "öjä"), ("ia", "oja
                 ("iä", "öitä"), ("ia", "oita"), ("issä", "öissä"), ("issa", "oissa"), ("istä", "öistä"), ("ista", "oista"),
                 ("iin", "öihin"), ("iin", "oihin"), ("ille", "öille"), ("illa", "oilla"), ("illä", "öillä"), ("ilta", "oilta"),
                 ("iltä", "öiltä"), ("ina", "oina"), ("inä", "öinä"), ("iksi", "oiksi"), ("iksi", "öiksi"), ("ien", "iden")]
+
+
+def pl_nom_fill(found):
+    """Monikon nominatiivi puuttuu, vaikka muut sijat ovat (2026-11-30: tuhannes, Sydney): yksikön genetiivin -n -> -t
+    (tuhannennen -> tuhannennet), vain jos Voikon jäsennys antaa saman perusmuodon, monikon ja nominatiivin."""
+    try:
+        import libvoikko
+        v = libvoikko.Voikko("fi")
+    except Exception:
+        return
+    fixed = 0
+    for word, pos, cells in found:
+        if "Pl+Nom" in cells or not cells.get("Sg+Gen") or not cells.get("Pl+Gen"):
+            continue
+        ok = []
+        for g in cells["Sg+Gen"]:
+            c = g[:-1] + "t" if g.endswith("n") else None
+            if c and v.spell(c) and any((x.get("BASEFORM", "").lower(), x.get("SIJAMUOTO"), x.get("NUMBER")) == (word.lower(), "nimento", "plural")
+                                        for x in v.analyze(c)):
+                ok.append(c)
+        if ok:
+            cells["Pl+Nom"] = ok
+            fixed += 1
+    print(f"  monikon nominatiivi lisätty {fixed} sanalle")
 
 
 def voikko_case_repair(found):

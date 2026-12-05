@@ -34,6 +34,10 @@ def entry(lemma, pos=None):
     q = "SELECT id, sme_lemma, pos, finnish_translation, nob_translation FROM dictionary WHERE sme_lemma = ?"
     rows = db.execute(q + (" AND pos = ?" if pos else "") + " ORDER BY COALESCE(freq, 0) DESC", (lemma, pos) if pos else (lemma,)).fetchall()
     if not rows:
+        # Saman sanan toinen kirjoitusasu (kirjoitusasut.tsv, dialects.py): deike -> kortti deikke ("Myös: deike")
+        q2 = "SELECT id, sme_lemma, pos, finnish_translation, nob_translation FROM dictionary WHERE dial_same = ?"
+        rows = db.execute(q2 + (" AND pos = ?" if pos else "") + " ORDER BY COALESCE(freq, 0) DESC", (lemma, pos) if pos else (lemma,)).fetchall()
+    if not rows:
         problems.append(f"ei sanakirjassa: {lemma} {pos or ''}")
         return None
     return rows[0]
@@ -231,7 +235,7 @@ def lists():
                ("syksy", "høst", "čakča", ["=čakčat"], None),
                ("syystalvi", "høstvinter", "čakčadálvi", ["Sg+Loc"], "loka–marraskuu"),
                ("talvi", "vinter", "dálvi", ["=dálvet"], None)]
-    L.append({"id": "vuodenajat", "icon": "season", "title": {"fi": "Vuodenajat (8)", "nb": "Årstider (8)"},
+    L.append({"id": "vuodenajat", "icon": "season", "title": {"fi": "Vuodenajat", "nb": "Årstider"},
               "hint": {"fi": "saamelaisessa vuodessa kahdeksan vuodenaikaa · giđđadálvi = kevättalvi · giđđadálvvis = kevättalvella", "nb": "åtte årstider i det samiske året · giđđadálvi = vårvinter · giđđadálvvis = på vårvinteren"},
               "rows": [row([fi, fin_form(fi, "Sg+Ade")], [nb, NB_WHEN[nb]], [sme(s, "N", tags, fi=fi, nb=nb)],
                            {"fi": note, "nb": NB_MONTHS[note]} if note else None)
@@ -248,6 +252,8 @@ def lists():
             ("vuorokausi", "døgn", "jándor", []), ("sekunti", "sekund", "sekunda", []),  # 1072, 397
             ("puoli tuntia", "halvtime", "diibmobealli", []), ("vartti", "kvarter", "kvárta", []),  # 223, 109
             ("aikaisin", "tidlig", "árrat", []), ("myöhään", "sent", "maŋŋit", []),  # 1334, 384
+            # Käyttäjä 2026-11-30: toissapäivänä ja ylihuomenna (sanakirja: ovddit beaivi Adv = i forgårs, don beaivve Adv = ylihuomenna)
+            ("toissapäivänä", "i forgårs", "ovddit beaivi", []), ("ylihuomenna", "i overmorgen", "don beaivve", []),
             ("kohta, pian", "snart", "fargga", []), ("äsken, vasta", "nettopp", "easkka", [])]  # 2471, 931
     L.append({"id": "aika", "icon": "clock", "title": {"fi": "Vuorokausi", "nb": "Døgnet"},
               "hint": {"fi": "iđit = aamu · iđđes = aamulla · eahket = ilta · eahkes = illalla", "nb": "iđit = morgen · iđđes = om morgenen · eahket = kveld · eahkes = om kvelden"},
@@ -318,16 +324,16 @@ def lists():
     L.append({"id": "saa", "icon": "snow", "title": {"fi": "Sää ja lumi", "nb": "Vær og snø"},
               "rows": [row([fi], [WEATHER_NB.get(s) or (first(entry(s)[4]) if entry(s) else "")], [sme(s, None, [], fi=fi)]) for s, fi in weather]})
 
-    # Komitatiivi (käyttäjä 2026-11-23: muinna, minguin …; sama kuin lang-sme-generaattori mun+Pron+Pers+Sg1+Com)
-    prons = [("minä · minun · minulle · minulla · minun kanssani", "jeg · min · til meg · hos meg · med meg", "mun"),
-             ("sinä · sinun · sinulle · sinulla · sinun kanssasi", "du · din · til deg · hos deg · med deg", "don"),
-             ("hän · hänen · hänelle · hänellä · hänen kanssaan", "han/hun · hans/hennes · til ham/henne · hos ham/henne · med ham/henne", "son"),
-             ("me kaksi · meidän kahden · meille kahdelle · meillä kahdella · meidän kahden kanssa", "vi to · vår (to) · til oss to · hos oss to · med oss to", "moai"),
-             ("te kaksi · teidän kahden · teille kahdelle · teillä kahdella · teidän kahden kanssa", "dere to · deres (to) · til dere to · hos dere to · med dere to", "doai"),
-             ("he kaksi · heidän kahden · heille kahdelle · heillä kahdella · heidän kahden kanssa", "de to · deres (to) · til dem to · hos dem to · med dem to", "soai"),
-             ("me · meidän · meille · meillä · meidän kanssamme", "vi · vår · til oss · hos oss · med oss", "mii"),
-             ("te · teidän · teille · teillä · teidän kanssanne", "dere · deres · til dere · hos dere · med dere", "dii"),
-             ("he · heidän · heille · heillä · heidän kanssaan", "de · deres · til dem · hos dem · med dem", "sii")]
+    # Genetiivi = akkusatiivi (mu = minun, minut; käyttäjän oppikirjan mukaan 2026-11-29). Komitatiivi (käyttäjä 2026-11-23: muinna, minguin …; sama kuin lang-sme-generaattori mun+Pron+Pers+Sg1+Com)
+    prons = [("minä · minun, minut · minulle · minulla · minun kanssani", "jeg · min, meg · til meg · hos meg · med meg", "mun"),
+             ("sinä · sinun, sinut · sinulle · sinulla · sinun kanssasi", "du · din, deg · til deg · hos deg · med deg", "don"),
+             ("hän · hänen, hänet · hänelle · hänellä · hänen kanssaan", "han/hun · hans/hennes, ham/henne · til ham/henne · hos ham/henne · med ham/henne", "son"),
+             ("me kaksi · meidän kahden, meidät kaksi · meille kahdelle · meillä kahdella · meidän kahden kanssa", "vi to · vår (to), oss to · til oss to · hos oss to · med oss to", "moai"),
+             ("te kaksi · teidän kahden, teidät kaksi · teille kahdelle · teillä kahdella · teidän kahden kanssa", "dere to · deres (to), dere to · til dere to · hos dere to · med dere to", "doai"),
+             ("he kaksi · heidän kahden, heidät kaksi · heille kahdelle · heillä kahdella · heidän kahden kanssa", "de to · deres (to), dem to · til dem to · hos dem to · med dem to", "soai"),
+             ("me · meidän, meidät · meille · meillä · meidän kanssamme", "vi · vår, oss · til oss · hos oss · med oss", "mii"),
+             ("te · teidän, teidät · teille · teillä · teidän kanssanne", "dere · deres, dere · til dere · hos dere · med dere", "dii"),
+             ("he · heidän, heidät · heille · heillä · heidän kanssaan", "de · deres, dem · til dem · hos dem · med dem", "sii")]
     prow = []
     for fi, nb, s in prons:
         e = db.execute("SELECT id FROM dictionary WHERE sme_lemma = ? AND subtype = 'Pers'", (s,)).fetchone()
@@ -452,6 +458,16 @@ def lists():
                 for s_, pos, fi, nb, _en in leat.words(lst)]
         L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows,
                   "hint": {"fi": leat.HINTS[lst[0]][0], "nb": leat.HINTS[lst[0]][1]}})
+    # Omistusliitteet (omistus.py, käyttäjä 2026-11-30): perhesanat omistusliitteellä; napautus avaa perusmuodon
+    # sanakortin (eadnán -> eadni), jonka omistusliitetaulukossa muoto näkyy
+    import omistus
+    for lst in omistus.LISTS:
+        rows = []
+        for s_, pos, fi, nb, _en in omistus.words(lst):
+            e = entry(omistus.BASE[s_], "N")
+            rows.append(row([fi], [nb], [{"w": [s_], "id": e[0] if e else None, "fi": fi, "nb": nb}]))
+        L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows,
+                  "hint": {"fi": omistus.HINTS[lst[0]][0], "nb": omistus.HINTS[lst[0]][1]}})
     # Kellonajat (kello.py ja kello.json, käyttäjä 2026-11-23): kello, saame ja suomi; norjaksi ja englanniksi
     # digitaalinen aika. Napautus soittaa Biretin lauseen (audio/w/kello-<i>-sme.ogg)
     clock = json.load(open(os.path.join(SCRIPT_DIR, "kello.json"), encoding="utf-8"))["rows"]
@@ -496,7 +512,7 @@ SECTIONS = {
     "vuodenajat": [("Kevät", "Vår", ["giđđadálvi", "giđđa"]), ("Kesä", "Sommer", ["giđđageassi", "geassi"]),
                    ("Syksy", "Høst", ["čakčageassi", "čakča"]), ("Talvi", "Vinter", ["čakčadálvi", "dálvi"])],
     "aika": [("Vuorokauden ajat", "Tider på døgnet", ["iđit", "beaivi", "gaskabeaivi", "maŋŋelgaskabeaivi", "eahket", "idja", "gaskaidja"]),
-             ("Päivät", "Dager", ["odne", "ihttin", "ikte", "dál", "fargga", "easkka"]),
+             ("Päivät", "Dager", ["odne", "ihttin", "ikte", "ovddit beaivi", "don beaivve", "dál", "fargga", "easkka"]),
              ("Aikaisin ja myöhään", "Tidlig og sent", ["árrat", "maŋŋit"]),
              ("Kello ja aika", "Klokke og tid", ["jándor", "vahkku", "diibmu", "diibmobealli", "kvárta", "minuhtta", "sekunda", "galles"])],
     # Lähiperhe pareittain rinnakkain: äiti | isä, sisar | veli, pikkusisko | pikkuveli, tytär | poika, lapsi
@@ -531,7 +547,8 @@ SECTIONS["marjat"] = [(t[0], t[1], t[3]) for t in _mar.SECTIONS]
 import arki as _arki
 import kasvit as _kasvit
 import leat as _leat
-for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS:
+import omistus as _omistus
+for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS:
     SECTIONS[_l[0]] = [(sec[0], sec[1], [w[0] for w in sec[3]]) for sec in _l[3]]
 # Apusanojen osiot samasta tiedostosta (apusanat.py)
 import apusanat as _apu
@@ -637,7 +654,7 @@ if __name__ == "__main__":
     add_sections(L)
     import sanastot_en  # englanti (2026-11-21)
     sanastot_en.apply(L, problems)
-    # Valmiit äänilistat (suomi + saame, Ogg Opus, web/audio/, ks. ~/Git/fi-tts): listan yläreunan kaiutin soittaa
+    # Valmiit äänilistat (suomi + saame, Ogg Opus, web/audio/, fi-tts): listan yläreunan kaiutin soittaa
     # <id>.ogg:n; lukutaulukon osioilla omat painikkeet perus- ja järjestysluvuille (luvut-N.ogg, jarjestysluvut-N.ogg)
     audio = lambda name: f"audio/{name}.ogg" if os.path.exists(os.path.join(os.path.dirname(OUT), "..", "audio", name + ".ogg")) else None
     # 2026-11-19: koko listan äänitteet poistettu (kuunteluharjoitus ja sanojen omat äänet korvaavat ne); jäljellä vain

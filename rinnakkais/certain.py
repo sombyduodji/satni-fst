@@ -6,10 +6,13 @@ jos ihmisen tekemä sanakirjadata vahvistaa sen:
      ja sanaluokka täsmää (Voikko / ordbank).
 Tarkkuus mitataan sanoilla, joilla sanakirjassa on jo käännös. Tulos: certain-{fin,nob}.tsv"""
 import collections, glob, json, os, pickle, re, sqlite3, subprocess
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import buildpaths
 import xml.etree.ElementTree as ET
 
 H = os.path.expanduser("~")
-DEV = H + "/.cache/satni-fst-night/dev"
+DEV = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 db = sqlite3.connect(DEV + "/satni.db")
 R = {l: pickle.load(open(f"res2-{l}.pkl", "rb"))["cnt"] for l in ("fin", "nob")}
 MIN_N, MIN_SHARE = 5, 0.6
@@ -49,7 +52,7 @@ def compose(lang, parts, target):
 # Saamen yhdyssanojen osat
 cands = {k for l in R for k in R[l]}
 words = sorted({k[0] for k in cands})
-A = H + "/.cache/satni-fst-build/fst/lang-sme/src/fst/analyser-gt-norm.hfstol"
+A = os.path.join(buildpaths.FST, "analyser-gt-norm.hfstol")
 out = subprocess.run(["hfst-optimized-lookup", "-q", A], input="\n".join(words) + "\n", capture_output=True, text=True).stdout
 splits = collections.defaultdict(list)
 for line in out.splitlines():
@@ -60,7 +63,7 @@ for line in out.splitlines():
 
 # fin-nob-parit ja sanaluokat
 pairs = set()
-D = H + "/.cache/satni-fst-build/dicts-2026-11-25/"
+D = buildpaths.cache("dicts-2026-11-25") + "/"
 for d, rev in (("dict-fin-nob", False), ("dict-nob-fin", True)):
     for f in glob.glob(D + d + "/src/*.xml"):
         try: root = ET.parse(f).getroot()

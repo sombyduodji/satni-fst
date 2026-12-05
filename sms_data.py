@@ -4,7 +4,7 @@ LÄHTEET (ks. CREDITS.md):
 - dict-sms-mul (koltansaame -> suomi, norja, pohjoissaame ym.; CC BY 4.0), dict-fin-sms (CC BY 3.0) ja dict-nob-sms
   (CC BY 4.0), GiellaLT
 - GiellaLT lang-sms (giella-sms-paketti, GPL-3.0): analysaattori ja generaattori. Paketti puretaan ilman pääkäyttäjän
-  oikeuksia: apt-get download giella-sms && dpkg -x giella-sms_*.deb ~/.cache/giella-sms-deb/root
+  oikeuksia: apt-get download giella-sms && dpkg -x giella-sms_*.deb $SATNI_CACHE/giella-sms-deb/root
   (tai asennetaan järjestelmään /usr/share/giella/sms). FST-malleja käytetään vain tässä, ei sovelluksessa.
 
 Taulut: sms_words(id, lemma, pos, fin, nob, sme), sms_forms(surface, word_id, tag), sms_cmp(stem, word_id).
@@ -12,6 +12,7 @@ Pohjoissaame on suoraan vain noin 400 sanalle; sovellus hakee muut suomennoksen 
 Kokeilu 2026-11-18: Yle Sápmin kolttaartikkeleista 95 % sanoista analysoitui, 90 %:n perusmuoto on dict-sms-mul:ssa.
 """
 import collections
+import buildpaths
 import os
 import re
 import sqlite3
@@ -21,7 +22,7 @@ import import_full_dict as ifd
 from smn_data import read_dict, NOMINAL, ADJECTIVE, PRONOUN_PERS, NOMACT
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-FST_DIR = next((d for d in ("/usr/share/giella/sms", os.path.expanduser("~/.cache/giella-sms-deb/root/usr/share/giella/sms"))
+FST_DIR = next((d for d in ("/usr/share/giella/sms", buildpaths.cache("giella-sms-deb", "root", "usr", "share", "giella", "sms"))
                 if os.path.exists(os.path.join(d, "generator-gt-norm.hfstol"))), None)
 DB_FILE = os.path.join(SCRIPT_DIR, "satni.db")
 CMP_HEAD = "ǩeʹrjj"  # kirja: alkumuodon tarkistus analysaattorilla (ehdokas + ǩeʹrjj = yhdyssana, alkuosa oikea sana)
@@ -67,7 +68,7 @@ def main():
                     rev[lang][s].append(word)
     entries = collections.OrderedDict()
     for (lemma, pos) in list(fin) + [k for k in nob if k not in fin]:
-        if " " in lemma or pos in ("MWE", "Abbr", "") or lemma.isupper():
+        if " " in lemma or pos in ("MWE", "Abbr", "") or lemma.isupper() or lemma.startswith("Der/"):
             continue
         e = entries.setdefault((lemma, pos), {"fin": [], "nob": [], "sme": []})
         for lang, d in (("fin", fin), ("nob", nob), ("sme", sme)):

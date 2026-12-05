@@ -1,6 +1,6 @@
 """Apertium (kokeellinen): norjan käännös sanoille, joilla sitä ei ole GiellaLT:n sanakirjoissa.
 
-Lähde (ei kuulu tähän repoon): apertium-sme-nob, ~/Git/apertium/apertium-sme-nob (GPL-2.0-or-later),
+Lähde (ei kuulu tähän repoon): apertium-sme-nob, $SATNI_EXT/apertium/apertium-sme-nob (GPL-2.0-or-later),
 tai polku ympäristömuuttujassa APERTIUM_SME_NOB. Tiedosto apertium-sme-nob.sme-nob.dix on konekääntimen
 sanasto, ei ihmiselle tehty sanakirja, joten käännös on usein vain yksi sana ja merkitys voi olla karkea.
 
@@ -13,11 +13,12 @@ Tarkistukset (2026-11-02, muistiinpanot/apertium-2026-11-02.md): samoista sanois
 kanssa, mutta suurin osa sanastosta on alun perin samasta lähteestä, joten luku ei ole riippumaton tarkistus.
 """
 import collections
+import buildpaths
 import os
 import re
 import xml.etree.ElementTree as ET
 
-DIX = os.path.join(os.environ.get("APERTIUM_SME_NOB", os.path.expanduser("~/Git/apertium/apertium-sme-nob")),
+DIX = os.path.join(os.environ.get("APERTIUM_SME_NOB", buildpaths.ext("apertium", "apertium-sme-nob")),
                    "apertium-sme-nob.sme-nob.dix")
 # Sanaluokat samoiksi kuin satni.db:n pos-sarakkeessa
 POS = {"n": "N", "vblex": "V", "vbser": "V", "adj": "A", "adv": "Adv"}

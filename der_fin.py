@@ -14,12 +14,13 @@ der_fin (word_id, fin, base, suffix): suomennos sanoille, joilla sitä ei ole, j
 Taulut jäävät tyhjiksi, jos analysaattoria tai Voikkoa ei ole (sovellus toimii ilman niitä).
 """
 import os
+import buildpaths
 import re
 import shutil
 import subprocess
 
 ANALYSER_PATHS = [
-    os.path.expanduser("~/.cache/satni-fst-build/fst/lang-sme/src/fst/analyser-gt-desc.hfstol"),
+    os.path.join(buildpaths.FST, "analyser-gt-desc.hfstol"),
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "lang-sme", "src", "fst", "analyser-gt-desc.hfstol"),
 ]
 SUFFIX = {"vuota": "vuohta", "lasj": "laš"}

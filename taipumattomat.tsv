@@ -1,0 +1,11 @@
+# Sanat, jotka GiellaLT taivuttaa adjektiivina, mutta jotka oikeassa kielessä eivät taivu sijoissa (käyttäjä 2026-12-01).
+# Taulukkoon jää vain perusmuoto (ja liitepartikkelit). import_full_dict.py lukee tämän paradigmojen jälkeen, joten
+# korjaus säilyy, vaikka data tuotaisiin uudelleen.
+# Lähteet: North Sámi: An Essential Grammar (ollu = adverbi 'paljon', vertailuasteet eambbo, eanemus; ollugat =
+# kvanttori 'monet', taipuu kuin substantiivi), Wiktionary (ollu: adverbi), SIKOR-korpus (CC BY 3.0, noin 30 miljoonaa
+# sanaa): ollu 22 607 ja olu 7 109 kertaa, ollui, olluide, olluin, olluid, olluiguin ja ollun 0 kertaa; ollugat 1 728,
+# ollugiidda 86, ollugiid 49, ollugiin 47.
+#
+# Sarakkeet (tab): saamen_lemma <TAB> sanaluokka <TAB> monikon sana ('monet'), jos on
+ollu	A	ollugat
+olu	A	ollugat

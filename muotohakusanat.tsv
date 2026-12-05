@@ -1,0 +1,276 @@
+# muotohakusanat.py: pronominien muodot omina hakusanoina -> perussana ja muoto (GiellaLT-analysaattori). Ei käsin.
+# sana	alaluokka	perussana	perussanan_id	muodot
+alccade	Refl	ieš	37897	Ill+PxDu2
+alccadet	Refl	ieš	37897	Ill+PxPl2
+alccame	Refl	ieš	37897	Ill+PxDu1
+alccamet	Refl	ieš	37897	Ill+PxPl1
+alccan	Refl	ieš	37897	Ill+PxSg1
+alccat	Refl	ieš	37897	Ill+PxSg2
+alccede	Refl	ieš	37897	Ill+PxDu2
+alccedet	Refl	ieš	37897	Ill+PxPl2
+alcceme	Refl	ieš	37897	Ill+PxDu1
+alccemet	Refl	ieš	37897	Ill+PxPl1
+alccen	Refl	ieš	37897	Ill+PxSg1
+alcces	Refl	ieš	37897	Ill+PxSg3
+alccesan	Refl	ieš	37897	Ill+PxSg1
+alccesat	Refl	ieš	37897	Ill+PxSg2
+alcceseame	Refl	ieš	37897	Ill+PxDu1
+alcceseamet	Refl	ieš	37897	Ill+PxPl1
+alcceseaset	Refl	ieš	37897	Ill+PxPl3
+alcceseaskka	Refl	ieš	37897	Ill+PxDu3
+alcceseatte	Refl	ieš	37897	Ill+PxDu2
+alcceseattet	Refl	ieš	37897	Ill+PxPl2
+alcceset	Refl	ieš	37897	Ill+PxPl3
+alccesis	Refl	ieš	37897	Ill+PxSg3
+alcceska	Refl	ieš	37897	Ill+PxDu3
+alccet	Refl	ieš	37897	Ill+PxSg2
+alccis	Refl	ieš	37897	Ill+PxSg3
+alcciset	Refl	ieš	37897	Ill+PxPl3
+alcciska	Refl	ieš	37897	Ill+PxDu3
+alddes	Refl	ieš	37897	Loc+PxSg3
+alddeset	Refl	ieš	37897	Loc+PxPl3
+alddeska	Refl	ieš	37897	Loc+PxDu3
+alddiineame	Refl	ieš	37897	Loc+PxDu1
+alddiineamet	Refl	ieš	37897	Loc+PxPl1
+alddiineaset	Refl	ieš	37897	Loc+PxPl3
+alddiineaskka	Refl	ieš	37897	Loc+PxDu3
+alddiineatte	Refl	ieš	37897	Loc+PxDu2
+alddiineattet	Refl	ieš	37897	Loc+PxPl2
+alddis	Refl	ieš	37897	Loc+PxSg3
+alddiset	Refl	ieš	37897	Loc+PxPl3
+alddiska	Refl	ieš	37897	Loc+PxDu3
+alddáde	Refl	ieš	37897	Loc+PxDu2
+alddádet	Refl	ieš	37897	Loc+PxPl2
+alddáme	Refl	ieš	37897	Loc+PxDu1
+alddámet	Refl	ieš	37897	Loc+PxPl1
+alddán	Refl	ieš	37897	Loc+PxSg1
+alddát	Refl	ieš	37897	Loc+PxSg2
+dakkára	Dem	dakkár	19594	Sg+Acc,Sg+Gen
+dakkárii	Dem	dakkár	19594	Sg+Ill
+dakkáriid	Dem	dakkár	19594	Pl+Acc,Pl+Com+Attr,Pl+Gen
+dakkáriidda	Dem	dakkár	19594	Pl+Ill
+dakkáriiguin	Dem	dakkár	19594	Pl+Com
+dakkáriin	Dem	dakkár	19594	Pl+Loc,Sg+Com
+dakkárin	Dem	dakkár	19594	Ess
+dakkáris	Dem	dakkár	19594	Sg+Loc
+didjiide	Pers	dii	21067	Ill
+dieid	Dem	diet	20808	Pl+Acc,Pl+Com+Attr,Pl+Gen,Pl+Ill+Attr
+dieidda	Dem	diet	20808	Pl+Ill
+dieiguin	Dem	diet	20808	Pl+Com+Attr,Pl+Com
+diein	Dem	diet	20808	Pl+Loc
+dieinna	Dem	diet	20808	Sg+Com
+dies	Dem	diet	20808	Sg+Loc
+diesa	Dem	diet	20808	Sg+Ill
+din	Pers	dii	21067	Acc,Gen
+dinguin	Pers	dii	21067	Com
+dinin	Pers	dii	21067	Ess
+dis	Pers	dii	21067	Loc
+doid	Dem	dot	22471	Pl+Acc,Pl+Com+Attr,Pl+Gen,Pl+Ill+Attr
+doidda	Dem	dot	22471	Pl+Ill
+doiguin	Dem	dot	22471	Pl+Com+Attr,Pl+Com
+doin	Dem	dot	22471	Pl+Loc
+du	Pers	don	22370	Acc,Gen
+dudno	Pers	doai	21531	Acc,Gen
+dudnon	Pers	doai	21531	Ess
+dudnos	Pers	doai	21531	Loc
+dudnuide	Pers	doai	21531	Ill
+dudnuin	Pers	doai	21531	Com
+duinna	Pers	don	22370	Com
+dunin	Pers	don	22370	Ess
+duoid	Dem	duot	23221	Pl+Acc,Pl+Com+Attr,Pl+Gen,Pl+Ill+Attr
+duoidda	Dem	duot	23221	Pl+Ill
+duoiguin	Dem	duot	23221	Pl+Com+Attr,Pl+Com
+duoin	Dem	duot	23221	Pl+Loc
+duoinna	Dem	duot	23221	Sg+Com
+duos	Dem	duot	23221	Sg+Loc
+duosa	Dem	duot	23221	Sg+Ill
+dus	Pers	don	22370	Loc
+dutnje	Pers	don	22370	Ill
+dáid	Dem	dát	24469	Pl+Acc,Pl+Com+Attr,Pl+Gen,Pl+Ill+Attr
+dáidda	Dem	dát	24469	Pl+Ill
+dáiguin	Dem	dát	24469	Pl+Com+Attr,Pl+Com
+dáin	Dem	dát	24469	Pl+Loc
+dáinna	Dem	dát	24469	Sg+Com
+dákkára	Dem	dákkár	23820	Sg+Acc,Sg+Gen
+dákkárii	Dem	dákkár	23820	Sg+Ill
+dákkáriid	Dem	dákkár	23820	Pl+Acc,Pl+Com+Attr,Pl+Gen
+dákkáriidda	Dem	dákkár	23820	Pl+Ill
+dákkáriiguin	Dem	dákkár	23820	Pl+Com
+dákkáriin	Dem	dákkár	23820	Pl+Loc,Sg+Com
+dákkárin	Dem	dákkár	23820	Ess
+dákkáris	Dem	dákkár	23820	Sg+Loc
+dán		dát	24469	Sg+Acc,Sg+Gen,Sg+Ill+Attr,Sg+Loc+Attr
+dás	Dem	dát	24469	Sg+Loc
+dása	Dem	dát	24469	Sg+Ill
+earáiguin		eará	25794	Pl+Com
+geaid	Rel	gii	30906	Pl+Acc,Pl+Gen
+geaidda	Rel	gii	30906	Pl+Ill
+geaiguin	Rel	gii	30906	Pl+Com
+geain	Rel	gii	30906	Pl+Loc
+geainna	Rel	gii	30906	Sg+Com
+geainna nu	Indef	gii nu	30908	Sg+Com
+gean	Rel	gii	30906	Sg+Acc,Sg+Gen
+gean nu	Indef	gii nu	30908	Sg+Acc,Sg+Gen
+geanin	Rel	gii	30906	Ess
+geanin nu	Indef	gii nu	30908	Sg+Ess
+geas	Rel	gii	30906	Sg+Loc
+geas nu	Indef	gii nu	30908	Sg+Loc
+geasa	Rel	gii	30906	Sg+Ill
+geasa nu	Indef	gii nu	30908	Sg+Ill
+geat	Rel	gii	30906	Pl+Nom
+goabbat guimmiineame	Recipr	goabbat guoibmi	31619	Com+Du1
+goabbat guimmiineaskka	Recipr	goabbat guoibmi	31619	Com+Du3
+goabbat guimmiineatte	Recipr	goabbat guoibmi	31619	Com+Du2
+goabbat guoibmáme	Recipr	goabbat guoibmi	31619	Acc+Du1,Gen+Du1
+goabbat guoibmáseame	Recipr	goabbat guoibmi	31619	Ill+Du1
+goabbat guoibmáseaskka	Recipr	goabbat guoibmi	31619	Ill+Du3
+goabbat guoibmáseatte	Recipr	goabbat guoibmi	31619	Ill+Du2
+goabbat guoimmiska	Recipr	goabbat guoibmi	31619	Acc+Du3,Gen+Du3
+goabbat guoimmisteame	Recipr	goabbat guoibmi	31619	Loc+Du1
+goabbat guoimmisteaskka	Recipr	goabbat guoibmi	31619	Loc+Du3
+goabbat guoimmisteatte	Recipr	goabbat guoibmi	31619	Loc+Du2
+goabbat guoimmáde	Recipr	goabbat guoibmi	31619	Acc+Du2,Gen+Du2
+goabbái	Rel	goabbá	31640	Sg+Ill
+goabbán	Rel	goabbá	31640	Ess
+goappá	Rel	goabbá	31640	Sg+Acc,Sg+Gen,Sg+Ill+Attr,Sg+Loc+Attr
+goappáid	Rel	goabbá	31640	Pl+Acc,Pl+Com+Attr,Pl+Gen
+goappáide	Rel	goabbá	31640	Pl+Ill
+goappáiguin	Rel	goabbá	31640	Pl+Com
+goappáin	Rel	goabbá	31640	Pl+Loc,Sg+Com
+goappás	Rel	goabbá	31640	Sg+Loc
+goappát	Rel	goabbá	31640	Pl+Nom
+guhten	Rel	guhte	33110	Ess
+guhtet guimmiidasadet	Recipr	guhtet guoibmi	33128	Ill+Pl2
+guhtet guimmiidasamet	Recipr	guhtet guoibmi	33128	Ill+Pl1
+guhtet guimmiidasaset	Recipr	guhtet guoibmi	33128	Ill+Pl3
+guhtet guimmiideamet	Recipr	guhtet guoibmi	33128	Acc+Pl1,Gen+Pl1
+guhtet guimmiideametguin	Recipr	guhtet guoibmi	33128	Com+Pl1
+guhtet guimmiideaset	Recipr	guhtet guoibmi	33128	Acc+Pl3,Gen+Pl3
+guhtet guimmiideasetguin	Recipr	guhtet guoibmi	33128	Com+Pl3
+guhtet guimmiideattet	Recipr	guhtet guoibmi	33128	Acc+Pl2,Gen+Pl2
+guhtet guimmiideattetguin	Recipr	guhtet guoibmi	33128	Com+Pl2
+guhtet guimmiineamet	Recipr	guhtet guoibmi	33128	Loc+Pl1
+guhtet guimmiineaset	Recipr	guhtet guoibmi	33128	Loc+Pl3
+guhtet guimmiineattet	Recipr	guhtet guoibmi	33128	Loc+Pl2
+guhtet guoibmámet	Recipr	guhtet guoibmi	33128	Acc+Pl1,Gen+Pl1
+guhtet guoibmáseamet	Recipr	guhtet guoibmi	33128	Ill+Pl1
+guhtet guoibmáseaset	Recipr	guhtet guoibmi	33128	Ill+Pl3
+guhtet guoibmáseattet	Recipr	guhtet guoibmi	33128	Ill+Pl2
+guhtet guoimmiset	Recipr	guhtet guoibmi	33128	Acc+Pl3,Gen+Pl3
+guhtet guoimmisteamet	Recipr	guhtet guoibmi	33128	Loc+Pl1
+guhtet guoimmisteaset	Recipr	guhtet guoibmi	33128	Loc+Pl3
+guhtet guoimmisteattet	Recipr	guhtet guoibmi	33128	Loc+Pl2
+guhtet guoimmádet	Recipr	guhtet guoibmi	33128	Acc+Pl2,Gen+Pl2
+guhtii	Rel	guhte	33110	Sg+Ill
+guđe	Rel	guhte	33110	Sg+Acc,Sg+Gen,Sg+Ill+Attr,Sg+Loc+Attr
+guđemuččat	Rel	guhtemuš	33112	Pl+Nom
+guđemuš	Rel	guhtemuš	33112	Sg+Nom
+guđes	Rel	guhte	33110	Sg+Loc
+guđet	Rel	guhtet	33115	Acc
+guđiid	Rel	guhte	33110	Pl+Acc,Pl+Com+Attr,Pl+Gen
+guđiide	Rel	guhte	33110	Pl+Ill
+guđiiguin	Rel	guhte	33110	Pl+Com
+guđiin	Rel	guhte	33110	Pl+Loc,Sg+Com
+iehčame	Refl	ieš	37897	Acc+PxDu1,Gen+PxDu1
+iehčamet	Refl	ieš	37897	Acc+PxPl1,Gen+PxPl1
+iehčan	Refl	ieš	37897	Acc+PxSg1,Gen+PxSg1
+iehčanan	Refl	ieš	37897	Ess+PxSg1
+iehčanat	Refl	ieš	37897	Ess+PxSg2
+iehčaneame	Refl	ieš	37897	Ess+PxDu1
+iehčaneamet	Refl	ieš	37897	Ess+PxPl1
+iehčaneaset	Refl	ieš	37897	Ess+PxPl3
+iehčaneaskka	Refl	ieš	37897	Ess+PxDu3
+iehčaneatte	Refl	ieš	37897	Ess+PxDu2
+iehčaneattet	Refl	ieš	37897	Ess+PxPl2
+iehčanis	Refl	ieš	37897	Ess+PxSg3
+iešguđet	Indef	iešguhtet	37938	Acc,Attr,Gen
+ieža	Refl	ieš	37897	Du+Nom,Pl+Nom
+iežade	Refl	ieš	37897	Acc+PxDu2,Gen+PxDu2
+iežadet	Refl	ieš	37897	Acc+PxPl2,Gen+PxPl2
+iežaideame	Refl	ieš	37897	Acc+PxDu1,Gen+PxDu1
+iežaideamet	Refl	ieš	37897	Acc+PxPl1,Gen+PxPl1
+iežaideaset	Refl	ieš	37897	Acc+PxPl3,Gen+PxPl3
+iežaideaskka	Refl	ieš	37897	Acc+PxDu3,Gen+PxDu3
+iežaideatte	Refl	ieš	37897	Acc+PxDu2,Gen+PxDu2
+iežaideattet	Refl	ieš	37897	Acc+PxPl2,Gen+PxPl2
+iežainan	Refl	ieš	37897	Com+PxSg1
+iežainat	Refl	ieš	37897	Com+PxSg2
+iežaineame	Refl	ieš	37897	Com+PxDu1
+iežaineamet	Refl	ieš	37897	Com+PxPl1
+iežaineaset	Refl	ieš	37897	Com+PxPl3
+iežaineaskka	Refl	ieš	37897	Com+PxDu3
+iežaineatte	Refl	ieš	37897	Com+PxDu2
+iežaineattet	Refl	ieš	37897	Com+PxPl2
+iežainis	Refl	ieš	37897	Com+PxSg3
+iežame	Refl	ieš	37897	Acc+PxDu1,Gen+PxDu1
+iežamet	Refl	ieš	37897	Acc+PxPl1,Gen+PxPl1
+iežan	Refl	ieš	37897	Acc+PxSg1,Gen+PxSg1
+iežas	Refl	ieš	37897	Acc+PxSg3,Gen+PxSg3
+iežaset	Refl	ieš	37897	Acc+PxPl3,Gen+PxPl3
+iežaska	Refl	ieš	37897	Acc+PxDu3,Gen+PxDu3
+iežat	Refl	ieš	37897	Acc+PxSg2,Gen+PxSg2
+juoidá	Indef	juoga	40161	Sg+Acc,Sg+Nom
+juonin		juoga	40161	Ess
+juostá		juoga	40161	Sg+Loc
+maid	Rel	mii	47453	Pl+Acc,Pl+Gen,Sg+Acc
+maid nu	Indef	mii nu	47457	Sg+Acc
+maidda	Rel	mii	47453	Pl+Ill
+maiguin	Rel	mii	47453	Pl+Com
+main	Rel	mii	47453	Pl+Loc
+mainna	Rel	mii	47453	Sg+Com
+mainna nu	Indef	mii nu	47457	Sg+Com
+makkára	Interr	makkár	45998	Sg+Acc,Sg+Gen
+makkárii	Interr	makkár	45998	Sg+Ill
+makkáriid	Interr	makkár	45998	Pl+Acc,Pl+Com+Attr,Pl+Gen
+makkáriidda	Interr	makkár	45998	Pl+Ill
+makkáriiguin	Interr	makkár	45998	Pl+Com
+makkáriin	Interr	makkár	45998	Pl+Loc,Sg+Com
+makkárin	Interr	makkár	45998	Ess
+makkáris	Interr	makkár	45998	Sg+Loc
+man	Rel	mii	47453	Sg+Acc+Known,Sg+Gen
+man nu	Indef	mii nu	47457	Sg+Gen
+manin	Rel	mii	47453	Ess
+manin nu	Indef	mii nu	47457	Sg+Ess
+mas	Rel	mii	47453	Sg+Loc
+mas nu	Indef	mii nu	47457	Sg+Loc
+masa	Rel	mii	47453	Sg+Ill
+masa nu	Indef	mii nu	47457	Sg+Ill
+mat	Rel	mii	47453	Pl+Nom
+midjiide	Pers	mii	47452	Ill
+min	Pers	mii	47452	Acc,Gen
+minguin	Pers	mii	47452	Com
+minin	Pers	mii	47452	Ess
+mis	Pers	mii	47452	Loc
+mu	Pers	mun	48344	Acc,Gen
+muhtimat		muhtin	48223	Pl+Nom
+muhtumat		muhtun	48240	Pl+Nom
+muinna	Pers	mun	48344	Com
+munin	Pers	mun	48344	Ess
+munnje	Pers	mun	48344	Ill
+munno	Pers	moai	47694	Acc,Gen
+munnon	Pers	moai	47694	Ess
+munnos	Pers	moai	47694	Loc
+munnuide	Pers	moai	47694	Ill
+munnuin	Pers	moai	47694	Com
+mus	Pers	mun	48344	Loc
+olusat		olus	54585	Pl+Nom
+sidjiide	Pers	sii	62558	Ill
+sin	Pers	sii	62558	Acc,Gen
+singuin	Pers	sii	62558	Com
+sinin	Pers	sii	62558	Ess
+sis	Pers	sii	62558	Loc
+soamis	Indef	soames	64747	Sg+Nom
+soapmása		soames	64747	Sg+Acc,Sg+Gen
+soapmásat		soames	64747	Pl+Nom
+soapmásii		soames	64747	Sg+Ill
+soapmásis		soames	64747	Sg+Loc
+su	Pers	son	65026	Acc,Gen
+sudno	Pers	soai	64678	Acc,Gen
+sudnon	Pers	soai	64678	Ess
+sudnos	Pers	soai	64678	Loc
+sudnuide	Pers	soai	64678	Ill
+sudnuin	Pers	soai	64678	Com
+suinna	Pers	son	65026	Com
+sunin	Pers	son	65026	Ess
+sus	Pers	son	65026	Loc
+sutnje	Pers	son	65026	Ill

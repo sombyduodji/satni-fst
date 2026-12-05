@@ -15,11 +15,12 @@ Kalibrointi 2026-11-22 (muistiinpanot/englanti-testi-2026-11-21.md, kohta 7): Wi
 Wiktionary-lähde ilman niitä käännösryhmiä, joissa sana itse on): 3 lähdettä 82 %, 4 lähdettä 92 %, 5 lähdettä 93 % sama
 tai synonyymi (448 / 292 / 83 sanaa). Álgun saksaa (Sammallahti & Nickel) käytettiin vain tarkistukseen, ei sovellukseen.
 
-EI KONEKÄÄNNÖSTEN KETJUJA: syötteinä vain meanings-taulu ja avoimet sanakirjat. Välimuisti ~/.cache/satni-fst-build/decal
+EI KONEKÄÄNNÖSTEN KETJUJA: syötteinä vain meanings-taulu ja avoimet sanakirjat. Välimuisti $SATNI_CACHE/decal
 (maps.json, mt_sme_de.json, mt_opus_de.json, recs.json). Aja: python3 deu_mt.py -> deu_mt.tsv
 """
 
 import collections
+import buildpaths
 import json
 import random
 import re
@@ -28,13 +29,13 @@ import xml.etree.ElementTree as ET
 
 import os
 HOME = os.path.expanduser("~")
-C = os.path.join(HOME, ".cache/satni-fst-build/decal/")
+C = buildpaths.cache("decal") + "/"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 M = json.load(open(C + "maps.json"))
 R = json.load(open(C + "recs.json"))
 SMI = json.load(open(C + "mt_sme_de.json"))
 OP = json.load(open(C + "mt_opus_de.json"))
-APT_DIX = os.path.join(HOME, "Git/sami-data-candidates/german/apertium-sme-deu/apertium-sme-deu.sme-deu.dix")
+APT_DIX = buildpaths.sources("german", "apertium-sme-deu", "apertium-sme-deu.sme-deu.dix")
 APT_POS = {"n": "N", "vblex": "V", "adj": "A", "adv": "Adv"}
 
 
@@ -64,8 +65,8 @@ def load_apertium(path=APT_DIX):
 
 
 APT = load_apertium()
-ALGU = json.load(open(os.path.join(HOME, ".cache/satni-fst-build/fincal/algu_sme_deu.json")))
-root = ET.parse(os.path.join(HOME, "Git/sami-data-candidates/german/deWordNet.xml")).getroot()
+ALGU = json.load(open(buildpaths.cache("fincal", "algu_sme_deu.json")))
+root = ET.parse(buildpaths.sources("german", "deWordNet.xml")).getroot()
 SYN, CASE, DEPOS = collections.defaultdict(set), {}, collections.defaultdict(set)
 for le in root.iter("LexicalEntry"):
     lem = le.find("Lemma")
@@ -174,6 +175,12 @@ for r in R:
     level = min(len(rs), 5)
     lv[level] += 1
     rows.append((r["lemma"], r["pos"], ", ".join(cands), level, "+".join(sorted(rs))))
+# Käsin korjatut perussanat (käyttäjätesti 2026-11-30: don = sie, lohkat = sagen, sáhttit = machen). Lähteet olivat samaa
+# mieltä väärästä merkityksestä (suomen/norjan monimerkityksiset sanat), joten oikea perusmerkitys korvaa ne.
+DEU_FIX = {("don", "Pron"): "du", ("sáhttit", "V"): "können", ("lohkat", "V"): "lesen, zählen", ("váldit", "V"): "nehmen",
+           ("geavahit", "V"): "benutzen, verwenden", ("orrut", "V"): "wohnen, bleiben", ("čájehit", "V"): "zeigen",
+           ("dat", "Pron"): "das, es", ("okta", "Num"): "eins"}
+rows = [(l, p, DEU_FIX.get((l, p), d), lev, (src + "+käsin") if (l, p) in DEU_FIX else src) for l, p, d, lev, src in rows]
 rows = sorted(set(rows))
 with open(os.path.join(SCRIPT_DIR, "deu_mt.tsv"), "w", encoding="utf-8") as f:
     f.write("# Konekäännetty saksa (kokeellinen), tehty deu_mt.py:llä. Sarakkeet: saame, sanaluokka, saksa, "

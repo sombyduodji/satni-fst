@@ -2,13 +2,13 @@
 # Julkaisee kotisivun GitHub Pagesiin (https://sombyduodji.github.io/satni-fst/):
 #   /      kotisivu (site/, kuvat docs/screenshots/)
 #   /app/  selainversio (web/ ja sen sanakirja web/data/satni-web.db.gz, luo: export_web_data.py)
-# Sivu kootaan kansioon ~/.cache/satni-fst-build/pages ja työnnetään haaraan gh-pages yhtenä committina
+# Sivu kootaan kansioon $XDG_CACHE_HOME/satni-fst-build/pages ja työnnetään haaraan gh-pages yhtenä committina
 # (vanha korvataan), jottei 40 Mt:n sanakirja kerry versiohistoriaan. GitHubissa kerran:
 # Settings -> Pages -> Deploy from a branch: gh-pages / (root).
 # --vain-kokoa: kootaan sivu testattavaksi, ei julkaista (esim. python3 -m http.server -d <kansio>).
 cd "$(dirname "$0")" || exit 1
 
-OUT="$HOME/.cache/satni-fst-build/pages"
+OUT="${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/pages"
 [ -f web/data/satni-web.db.gz ] || { echo "web/data/satni-web.db.gz puuttuu (aja export_web_data.py)"; exit 1; }
 
 rm -rf "$OUT" && mkdir -p "$OUT/screenshots" || exit 1
@@ -44,12 +44,14 @@ if [ "$1" = "--vain-kokoa" ]; then
     echo "Sivu koottu: $OUT"; exit 0
 fi
 
-# Vain projektidataa GitHubiin: sama tarkistus kuin pre-push-koukussa, jos se on tällä koneella
-GUARD=${GITHUB_GUARD:-$HOME/Git/satni-fst-notes/github-guard/github_guard.py}
+# Vain projektidataa GitHubiin: sama tarkistus kuin pre-push-koukussa (polku GITHUB_GUARD, local-paths.env); ilman sitä ei julkaista
+LP=./local-paths.env; [ -f "$LP" ] && . "$LP"  # skripti on jo cd:llä omassa kansiossaan (suhteellinen $0 ei toimisi)
+GUARD=${GITHUB_GUARD:-}
 if [ -x "$GUARD" ]; then
     "$GUARD" --dir "$OUT" --section gh-pages || exit 1
 else
-    echo "Varoitus: GitHub-tarkistusta ei löytynyt ($GUARD)" >&2
+    echo "GitHub-tarkistusta ei löytynyt (GITHUB_GUARD='$GUARD'); ei julkaista" >&2
+    exit 1
 fi
 
 # Oma väliaikainen git-repo, jottei sanakirja tallennu projektikansion .git-kansioon

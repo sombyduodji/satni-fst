@@ -94,7 +94,7 @@ def _lexicon(cursor):
         except Exception:
             pass
     for lang in ("smj", "sma"):
-        for path in glob.glob(os.path.join(SCRIPT_DIR, f"dict-{lang}-sme", "src", "*.xml")):
+        for path in sorted(glob.glob(os.path.join(SCRIPT_DIR, f"dict-{lang}-sme", "src", "*.xml"))):
             for l in ET.parse(path).getroot().iter("l"):
                 if l.text and l.text.strip():
                     out[lang].setdefault(_norm(l.text, lang), l.text.strip())
@@ -117,7 +117,8 @@ def apply(cursor):
         wids = {w for f in forms[lid] for w in app.get(_norm(f), [])}
         if not wids:
             continue
-        # Ehdokkaat: sanueen pääsana (eduslekseemi) ensin, sitten muodoltaan lähimmät (guolli: kyeli ennen kálládâh)
+        # Ehdokkaat: sanueen pääsana (eduslekseemi) ensin, sitten muodoltaan lähimmät (guolli: kyeli ennen kálládâh); tasatilanteessa
+        # aakkosjärjestys, jotta tuonti antaa joka kerta saman tuloksen
         cands = collections.defaultdict(dict)
         sme_forms = [_norm(f) for f in forms[lid]]
         for s in of_lex[lid]:
@@ -134,7 +135,7 @@ def apply(cursor):
                         key = (0 if other == sanue[t][1] else 1, -sim)
                         if hit not in cands[tl] or key < cands[tl][hit]:
                             cands[tl][hit] = key
-        found = {tl: [w for w, _ in sorted(c.items(), key=lambda kv: kv[1])] for tl, c in cands.items()}
+        found = {tl: [w for w, _ in sorted(c.items(), key=lambda kv: (kv[1], kv[0]))] for tl, c in cands.items()}
         for tl, ws in found.items():
             for wid in wids:
                 for w in ws[:PER_LANG]:

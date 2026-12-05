@@ -7,20 +7,22 @@
   - Suomi: minuutit 20, 25, 35 ja 40 puolesta tunnista kuten saamessa (kymmentä vaille puoli viisi); muuten säännöillä (yli: viisi, kymmenen, varttia, kaksikymmentä, kaksikymmentäviisi; vaille partitiivilla:
     kahtakymmentäviittä, kahtakymmentä, varttia, kymmentä, viittä), Voikko tarkistaa jokaisen sanan.
   - Äänet: Biret (Divvunin puhesynteesi, lupa koota valmiiksi) ja Harri (fi-tts). Raaka-äänet
-    ~/.cache/satni-fst-build/clock/{biret,harri}; tämä skripti tekee niistä Ogg Opus -tiedostot:
+    $SATNI_CACHE/clock/{biret,harri}; tämä skripti tekee niistä Ogg Opus -tiedostot:
       web/audio/w/kello-<i>-fi.ogg, kello-<i>-sme.ogg   (kuunteluharjoitus; myös pelin kuuntelukysymys)
       web/audio/peli/kello-<i>-ok.ogg, kello-<i>-no.ogg (pelin palaute: Riekta! / Boastut. + oikea aika)
       web/audio/peli/kello-q.ogg                         (Ollugo diibmu lea?)
 Aja: python3 kello.py [--texts-only]
 """
 import json
+import buildpaths
 import os
+import re
 import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-B = os.path.expanduser("~/.cache/satni-fst-build/clock/")
-T = os.path.expanduser("~/.cache/satni-fst-build/fst/lang-sme/src/fst/transcriptions/transcriptor-clock-digit2text.filtered.lookup.hfstol")
+B = buildpaths.cache("clock") + "/"
+T = os.path.join(buildpaths.FST, "transcriptions", "transcriptor-clock-digit2text.filtered.lookup.hfstol")
 FI = ["", "yksi", "kaksi", "kolme", "neljä", "viisi", "kuusi", "seitsemän", "kahdeksan", "yhdeksän", "kymmenen", "yksitoista", "kaksitoista"]
 YLI = {5: "viisi", 10: "kymmenen", 15: "varttia", 20: "kaksikymmentä", 25: "kaksikymmentäviisi"}
 VAILLE = {35: "kahtakymmentäviittä", 40: "kahtakymmentä", 45: "varttia", 50: "kymmentä", 55: "viittä"}
@@ -53,13 +55,13 @@ def texts():
 
 
 def audio(rows):
-    sys.path.insert(0, os.path.expanduser("~/.cache/satni-fst-build/drill-audio"))
+    sys.path.insert(0, buildpaths.cache("drill-audio"))
     import numpy as np
     import soundfile as sf
     # build.py:n apufunktiot (lataus, reunojen siistiminen, tasoitus); ei ajeta build.py:tä itseään
-    src = open(os.path.expanduser("~/.cache/satni-fst-build/drill-audio/build.py")).read()
+    src = open(buildpaths.cache("drill-audio", "build.py")).read()
     ns = {}
-    exec(src.split("def first(")[0].replace('OUT = os.path.expanduser("~/Git/satni-fst/web/audio/w/")', "OUT = ''"), ns)
+    exec(src.split("def first(")[0].replace(re.search(r'OUT = os\.path\.expanduser\([^)]*\)', src).group(0), "OUT = ''"), ns)
     load, trim, norm, SR, LEVEL = ns["load"], ns["trim"], ns["norm"], ns["SR"], ns["LEVEL"]
     trim_fi = ns.get("trim_fi", trim)  # Harrin loppu siihen, kun ääni on hiipunut (ei loppupursketta)
 

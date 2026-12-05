@@ -139,11 +139,13 @@ abstract class PlayAssets extends DefaultTask {
                            .replaceAll(/\n\s*supportThanks: ".*?",/, "")
                            .replace('support: "Osallistu ja tue"', 'support: "Osallistu"')
                            .replace('support: "Bidra og støtt"', 'support: "Bidra"')
+                           // Valikon nimi ohjeteksteissä (1.3.0: "Lisää → Osallistu ja tue → Auta käännöksissä")
+                           .replace("Osallistu ja tue", "Osallistu").replace("Bidra og støtt", "Bidra").replace("Take part and support", "Take part")
                            .replace('menuSupport: "Tue"', 'menuSupport: "Osallistu"')
                            .replace('menuSupport: "Støtt"', 'menuSupport: "Bidra"') },
             "sw.js": { it.replace(' "icons/coffee.svg",', "") },
             "styles.css": { it.replaceAll(/(?m)^\/\*[^\n]*coffee[^\n]*\n/, "")
-                              .replaceAll(/(?m)^[^\n{]*coffee[^\n{]*\{[^}]*\}\n/, "") },
+                              .replaceAll(/(?m)^[^\n{]*coffee[^\n{]*\{[^}]*\}\n/, "").replace("Osallistu ja tue", "Osallistu") },
         ]
         def out = outputDir.get().asFile
         out.mkdirs()

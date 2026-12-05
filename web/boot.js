@@ -8,6 +8,14 @@ try {
 } catch (e) {}
 // Android-sovellus jättää tilarivin tilan itse (MainActivity): yläpalkki ei lisää sitä toista kertaa
 if (location.hostname === "appassets.androidplatform.net") document.documentElement.classList.add("android-app");
+// Versionumero Android-sovellukselta heti, ennen ensimmäistä piirtoa (kanava DEV/BETA ja Tietoa-teksti). Aiemmin se tuli
+// vasta sivun latauduttua, ja tekstien uudelleenpiirto pyyhki jo lisätyn sisällön (yötesti 04.12.).
+try {
+  if (window.SatniApp && SatniApp.version) {
+    var v = SatniApp.version();
+    if (v) { window.SATNI_VERSION = v; window.SATNI_PLATFORM = "android"; }
+  }
+} catch (e) {}
 // Liian vanha selainmoottori (esim. Android 7–9:n alkuperäinen Android System WebView 69; tarvitaan Chrome/WebView 97+):
 // app.js ei jäsenny, ja sivu jäisi ikuisesti "Ladataan sanakirjaa…" -tilaan ilman syytä (yötesti 2026-11-21, Android 9
 // -emulaattori). Kerrotaan syy ja keino. Tämä tiedosto on tarkoituksella vanhaa JavaScriptiä (ES5), jotta se toimii siellä.

@@ -76,7 +76,7 @@ h3 { font-size: 17px; margin: 0 0 6px; }
 .phone-row img { border-radius: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); }
 .phone-row figcaption { text-align: center; color: var(--muted); font-size: 14px; margin-top: 10px; }
 
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 16px; }
 .card {
   display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 12px; text-decoration: none;
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
@@ -116,6 +116,7 @@ footer { text-align: center; padding: 28px 16px 40px; color: var(--muted); font-
   .hero, .new-grid { grid-template-columns: 1fr; }
   .features { grid-template-columns: 1fr 1fr; }
   .phone-row, .cards { grid-template-columns: 1fr 1fr; }
+  .cards > .card:last-child { grid-column: 1 / -1; }  /* viisi korttia: selainversio koko leveydeltä, ei yksin puolikkaana */
 }
 @media (max-width: 520px) {
   section { padding: 36px 0; }
