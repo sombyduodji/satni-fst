@@ -9581,13 +9581,16 @@ const LICENSE_FILES = ["NOTICES.txt", "GPL-3.0.txt", "LGPL-3.0.txt", "CC-BY-4.0.
 // Kiitos auttajille (ei lahjoittajia, käyttäjä 2026-12-02): yleiset ryhmät ilman nimiä ja erityismaininnat, joissa vain
 // ihmisiä, jotka ovat antaneet luvan nimeensä. n = nimi, r = rooli kielittäin (valinnainen). Tyhjä lista ei näy.
 // Käyttäjä 05.12.: nimet ilman rooleja (myös Play-versioon), kaikki antoivat luvan; aakkosjärjestys etunimen mukaan
-const KIITOS = [{ n: "Ari Halvari" }, { n: "Eemeli Somby" }, { n: "Kultur-Ville" }];
+// 06.12.: Anu Halvari lisätty (käyttäjä)
+const KIITOS = [{ n: "Anu Halvari" }, { n: "Ari Halvari" }, { n: "Eemeli Somby" }, { n: "Kultur-Ville" }];
 function openKiitos() {
   const li = (n, r) => `<li>${esc(n)}${r ? `<small>${esc(r)}</small>` : ""}</li>`;
   // Erityiskiitos ensin, sitten yleiset ryhmät ja pyyntö ottaa yhteyttä, jos joku puuttuu (käyttäjä 05.12.)
-  $("kiitos-groups").innerHTML = (KIITOS.length ? `<section class="kiitos-group special"><h3>${esc(t("kiitosSpecial"))}</h3><ul>${KIITOS.map((p) => li(p.n, p.r && (p.r[settings.uiLang] || p.r.fi))).join("")}</ul></section>` : "") +
+  // Erityiskiitoksen nimet omilla riveillään saamen lipun sydämen kanssa (käyttäjä 06.12.)
+  const nh = '<svg class="kiitos-nh" aria-hidden="true"><use href="#kiitos-nh"/></svg>';
+  $("kiitos-groups").innerHTML = (KIITOS.length ? `<section class="kiitos-group special"><h3>${esc(t("kiitosSpecial"))}</h3><ul>${KIITOS.map((p) => `<li>${nh}<span>${esc(p.n)}${p.r && (p.r[settings.uiLang] || p.r.fi) ? `<small>${esc(p.r[settings.uiLang] || p.r.fi)}</small>` : ""}</span></li>`).join("")}</ul></section>` : "") +
     `<section class="kiitos-group"><ul>${t("kiitosAllOf").map((x) => li(x)).join("")}</ul></section>` +
-    `<p class="kiitos-forgot">${esc(t("kiitosForgot"))} <a href="mailto:${REPORT_ADDRESS}">${esc(REPORT_ADDRESS)}</a></p>`;
+    `<p class="kiitos-forgot">${esc(t("kiitosForgot"))} <a href="mailto:${REPORT_ADDRESS}">${esc(REPORT_ADDRESS)}</a>.</p>`;
   $("kiitos-dlg").showModal();
 }
 // Kortti näyttää olevansa painike: sydän sykkii ja nuoli nytkähtää, kun kortti tulee näkyviin (alle 5 s, ei jää pyörimään)
@@ -10461,9 +10464,13 @@ async function main() {
   rnd.className = "random";
   rnd.id = "random-btn";
   rnd.onclick = () => {
-    const r = all(`SELECT sme_lemma FROM dictionary WHERE pos IN ('N','V','A') AND gradation IS NOT NULL
+    // Ei samaa sanaa uudelleen saman istunnon aikana (viimeiset 300; käyttäjä 06.12.)
+    const seen = (window.__rndSeen ||= []);
+    let r = null;
+    for (let k = 0; k < 8 && (!r || seen.includes(r.sme_lemma)); k++)
+      r = all(`SELECT sme_lemma FROM dictionary WHERE pos IN ('N','V','A') AND gradation IS NOT NULL
                    AND ${LANGUAGES[settings.lang].col} != '' AND (subtype IS NULL OR subtype = '') ORDER BY RANDOM() LIMIT 1`)[0];
-    if (r) search(r.sme_lemma);
+    if (r) { seen.push(r.sme_lemma); if (seen.length > 300) seen.shift(); search(r.sme_lemma); }
   };
   ex.appendChild(rnd);
   const channelNotice = applyChannelDefaults();

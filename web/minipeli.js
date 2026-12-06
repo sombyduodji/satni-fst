@@ -240,12 +240,15 @@ function peliPoolAll(mode, sami = "sme") {
   return peliLangWords((set.cats[mode] || []).map((w, i) => [w[0], w[1], w[2], mode === "time" ? w[3] : mode, i]), set, mode);
 }
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Sanapakka: jokainen sana kerran ennen toistoa, uusi kierros uudessa järjestyksessä; edellisen kierroksen viimeinen
+// sana ei heti uudelleen (käyttäjä 06.12.)
+const peliNewDeck = (n, last) => { const d = shuffle([...Array(n).keys()]); if (n > 1 && d[0] === last) { const j = 1 + Math.floor(Math.random() * (n - 1)); [d[0], d[j]] = [d[j], d[0]]; } return d; };
 
 function peliQuestion(run) {
   const sami = peliSamiOf(run);
   const pool = peliPool(run.mode, sami, !!run.listen);
   // Uusi pakka myös, jos tallennettu pakka on eri mittainen kuin sanalista (minipeli.json muuttui päivityksessä)
-  if (run.pos >= run.deck.length || run.deck.length !== pool.length) { run.deck = shuffle(pool.map((_, i) => i)); run.pos = 0; }
+  if (run.pos >= run.deck.length || run.deck.length !== pool.length) { run.deck = peliNewDeck(pool.length, run.deck?.length === pool.length ? run.deck[run.deck.length - 1] : -1); run.pos = 0; }
   let item = pool[run.deck[run.pos++]];
   const ui = peliUi();
   if (peliIsClock(run.mode)) {
@@ -301,7 +304,7 @@ function peliKgQuestion(run, pool, item) {
       return { ...q, prompt: item[0], gloss: item[peliUi()], lang: sanastoLang(), toSme: true, write: !!run.write, related: [], hints: 0, voice: null,
         kgSteps: steps.slice(0, 2), opts: q.opts ? shuffle(q.opts) : undefined };
     }
-    if (run.pos >= run.deck.length) { run.deck = shuffle(pool.map((_, i) => i)); run.pos = 0; }
+    if (run.pos >= run.deck.length) { run.deck = peliNewDeck(pool.length, run.deck?.length ? run.deck[run.deck.length - 1] : -1); run.pos = 0; }
     item = pool[run.deck[run.pos++]];
   }
   return null;
@@ -351,6 +354,8 @@ const peliClockText = (q, o) => (q && q.listen && /^\d+$/.test(o) ? peli.clock[+
 function peliHead(title, back) {
   renderPeliMute();  // kielen mukainen nimi
   $("peli-title").textContent = title;
+  // Pelissä nimi kortin yläreunassa, otsikossa vain pisteet (käyttäjä 06.12., malli B: nimi katkesi "…":llä)
+  $("peli-view").classList.toggle("ingame", !!back);
   $("peli-back").hidden = !back;
   $("peli-rules-btn").hidden = back;  // säännöt vain valikossa
   $("peli-rules-btn").textContent = "ⓘ " + pt().rulesBtn;
@@ -581,6 +586,8 @@ function peliMetaToHead() {
   const meta = $("peli-body").querySelector(".peli-meta");
   if (meta) $("peli-meta-head").replaceChildren(...meta.children);
   meta?.remove();
+  const st = $("peli-body").querySelector(".peli-stage");
+  if (st && !st.querySelector(".peli-gname")) { const n = document.createElement("p"); n.className = "peli-gname"; n.textContent = $("peli-title").textContent; st.prepend(n); }
 }
 
 // Parhaat tulokset: kolme parasta korokkeella (🥈 vasemmalla, 🥇 keskellä korkeimpana, 🥉 oikealla)

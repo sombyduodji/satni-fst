@@ -233,7 +233,7 @@ const ROMAN = (k, x) => { const m = (SHORT[k]?.[0] || x[2]).match(/(?:^|\s)(III|
 const badgeOf = (x, i) => { const r = ROMAN(x[1], x); const n = G.filter((y, j) => y[0] === x[0] && j <= i).length; return `<span class="kg-bd ${r ? "r" + r.length : "r0"}" aria-hidden="true">${r || n}</span>`; };
 const titleOf = (x) => { const h = SHORT[x[1]] || [x[2], "", x[3]]; let t = h[0].replace(/^(III|II|I)[,:]\s*/, ""); if (/^(Verbit|Adjektiivit)\s+(III|II|I)$/.test(h[0]) || /^(III|II|I)$/.test(t)) t = h[2].replace(/\.$/, "").split(/[.:]/)[0]; return [t, h[1], h[2]]; };
 const exOf = (x) => { const e = typeof x[5] === "object" ? Object.values(x[5]).join(" ") : x[5] || ""; return [...new Set(e.split(" ").filter(Boolean))].slice(0, 3).join(", "); };
-const grpCard = (x, i) => { const [t, hint, desc] = titleOf(x), ex = exOf(x); return `<button type="button" class="kg-gb" data-kg-g="${i}" aria-expanded="false">${badgeOf(x, i)}<span class="kg-gt"><b>${esc(t)}${hint ? ` <em lang="se">${esc(hint)}</em>` : ""}</b><small${ex ? ' lang="se"' : ""}>${esc(ex || desc)}</small></span><span class="kg-ar" aria-hidden="true">›</span></button>`; };
+const grpCard = (x, i) => { const [t, hint, desc] = titleOf(x), ex = exOf(x); return `<button type="button" class="kg-gb" data-kg-g="${i}" aria-expanded="false">${badgeOf(x, i)}<span class="kg-gt"><b>${esc(t)}${hint ? ` <em lang="se">${hint.split(", ").map((h) => `<span class="kg-nw">${esc(h)}</span>`).join(", ")}</em>` : ""}</b><small${ex ? ' lang="se"' : ""}>${esc(ex || desc)}</small></span><span class="kg-ar" aria-hidden="true">›</span></button>`; };
 const ol = (xs) => `<ol class="kg-ol">${xs.map((x, i) => `<li><span>${i + 1}</span><p>${x}</p></li>`).join("")}</ol>`;
 const tile = (ids) => ids.map((d) => `<button type="button" class="kg-sug" data-kg-pick="${d.id}"><b lang="se">${esc(d.w)}</b> ${esc(d.fi)}<small>${esc(gname(gid(d)) || L("ei ryhmää"))}</small></button>`).join("");
 function render() {
@@ -531,16 +531,24 @@ const kgCell = (p, t) => {
 };
 const kgFi = (p, t) => (p === "V" ? "" : (CASES.find((x) => x[0] === t) || [])[2] || "");
 const kgQw = (p, t) => (p === "V" ? (t === "Ind+Prs+ConNeg" ? "" : `${PRN[PN.indexOf(t.slice(-3))]} ___`) : KG_QW[t] || "");
+// Kysyttävä muoto pakasta: kaikki sijat / persoonat kerran ennen toistoa, ei samaa kahdesti peräkkäin (käyttäjä 06.12.)
+const kgTagBag = {};
+const kgNextTag = (pos) => {
+  const tags = KG_TAGS[pos], b = kgTagBag[pos] || (kgTagBag[pos] = { d: [], last: null });
+  if (!b.d.length) { b.d = tags.slice(); for (let i = b.d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b.d[i], b.d[j]] = [b.d[j], b.d[i]]; }
+    if (b.d.length > 1 && b.d[b.d.length - 1] === b.last) [b.d[0], b.d[b.d.length - 1]] = [b.d[b.d.length - 1], b.d[0]]; }
+  return (b.last = b.d.pop());
+};
 window.kgPeli = {
   ok: () => available() && !!db,
   // Kysymys sanasta: null, jos sana ei kelpaa (ei ryhmää tai muotoja puuttuu)
   ask(lemma, pos, write) {
     const d = kgRec(lemma, pos);
     if (!d) return null;
-    const tags = KG_TAGS[pos], tag = tags[Math.floor(Math.random() * tags.length)], forms = d.F.get(tag);
+    const tags = KG_TAGS[pos], tag = kgNextTag(pos), forms = d.F.get(tag);
     const answer = forms[0], other = [...new Set(KG_OTHER[pos].filter((t) => t !== tag).flatMap((t) => d.F.get(t) || []))].filter((f) => !forms.includes(f));
     for (let i = other.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [other[i], other[j]] = [other[j], other[i]]; }
-    if (!write && other.length < 3) return null;
+    if (!write && other.length < 3) { kgTagBag[pos].d.push(tag); return null; }  // muoto takaisin pakkaan
     return { kg: true, kgPos: pos, lemma, tag, sme: answer, answer, accept: forms.slice(), cell: kgCell(pos, tag), qw: kgQw(pos, tag), qfi: kgFi(pos, tag),
       fiForm: pos === "V" ? fiOf(d, tag) : "", opts: write ? null : [answer, ...other.slice(0, 3)] };
   },

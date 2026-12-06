@@ -196,8 +196,8 @@ const UI_TEXTS = {
     supportNote: `Tuki on vapaaehtoista eikä avaa mitään lisäominaisuuksia: sovellus ja sanakirja pysyvät kaikille maksuttomina.
       Tuki menee sovelluksen kehittäjälle, ei sanakirjojen tekijöille. Sanakirja-aineisto on GiellaLT:n, Divvunin,
       Giellateknon ja muiden tekijöiden työtä.`,
-    kiitosSub: "Kiitos kaikille, jotka ovat auttaneet", kiitosIntro: "Projektia tukeneet ja auttaneet henkilöt", kiitosSpecial: "Erityiskiitos", kiitosForgot: "Unohdinko sinut? Ota pian yhteyttä, niin lisään nimesi:",
-    kiitosAllOf: ["Kaikki alkuvaiheessa sovelluskehityksessä mukana olleet testaajat", "Suljetussa testissä mukana olleet", "Kaikki, jotka ovat lähettäneet käännöksiä tai palautetta"],
+    kiitosSub: "Kiitos kaikille, jotka ovat auttaneet", kiitosIntro: "Sátni FST on syntynyt monen ihmisen avulla. Kiitos jokaiselle, joka on testannut sovellusta, kääntänyt sanoja tai antanut palautetta.", kiitosSpecial: "Erityiskiitos avusta ja tuesta", kiitosForgot: "Puuttuuko nimesi? Ilmoita siitä osoitteeseen",
+    kiitosAllOf: ["Sovelluksen ensimmäiset testaajat", "Suljetun testin osallistujat", "Käännösten ja palautteen lähettäjät"],
     kiitosData: "Aineistojen tekijät ovat kohdassa Tietoa ja lisenssit.",
     supportThanks: "Giitu olu! Kiitos, että tuet saamen kieliteknologiaa!",
     supportWays: `<li><strong>Korjaa käännöksiä ja sanoja:</strong> kerro virheellisestä käännöksestä tai puuttuvasta sanasta.</li>
@@ -587,8 +587,8 @@ const UI_TEXTS = {
     supportNote: `Støtten er frivillig og gir ingen ekstra funksjoner: appen og ordboken forblir gratis for alle.
       Støtten går til appens utvikler, ikke til dem som har laget ordbøkene. Ordbokdataene er arbeidet til GiellaLT, Divvun,
       Giellatekno og andre bidragsytere.`,
-    kiitosSub: "Takk til alle som har hjulpet", kiitosIntro: "Personer som har støttet og hjulpet prosjektet", kiitosSpecial: "Spesiell takk", kiitosForgot: "Har jeg glemt deg? Ta kontakt snarest, så legger jeg til navnet ditt:",
-    kiitosAllOf: ["Alle testerne som var med tidlig i utviklingen", "Deltakerne i den lukkede testen", "Alle som har sendt oversettelser eller tilbakemeldinger"],
+    kiitosSub: "Takk til alle som har hjulpet", kiitosIntro: "Sátni FST har blitt til med hjelp fra mange. Takk til alle som har testet appen, oversatt ord eller gitt tilbakemeldinger.", kiitosSpecial: "Spesiell takk for hjelp og støtte", kiitosForgot: "Mangler navnet ditt? Gi beskjed til",
+    kiitosAllOf: ["Appens første testere", "Deltakerne i den lukkede testen", "De som har sendt oversettelser og tilbakemeldinger"],
     kiitosData: "De som har laget ordbokdataene, står under Om og lisenser.",
     supportThanks: "Giitu olu! Takk for at du støtter samisk språkteknologi!",
     supportWays: `<li><strong>Rett oversettelser og ord:</strong> si fra om feil oversettelser eller ord som mangler.</li>
@@ -971,8 +971,8 @@ UI_TEXTS.en = {
   supportNote: `Support is voluntary and does not unlock any extra features: the app and the dictionary stay free for everyone.
     Support goes to the developer of the app, not to the authors of the dictionaries. The dictionary data is the work of
     GiellaLT, Divvun, Giellatekno and other authors.`,
-  kiitosSub: "Thanks to everyone who has helped", kiitosIntro: "People who have supported and helped the project", kiitosSpecial: "Special thanks", kiitosForgot: "Did I forget you? Please get in touch as soon as possible and I will add your name:",
-  kiitosAllOf: ["All the testers who took part early in development", "Participants in the closed test", "Everyone who has sent translations or feedback"],
+  kiitosSub: "Thanks to everyone who has helped", kiitosIntro: "Sátni FST has been made with the help of many people. Thank you to everyone who has tested the app, translated words or given feedback.", kiitosSpecial: "Special thanks for help and support", kiitosForgot: "Is your name missing? Let me know at",
+  kiitosAllOf: ["The app's first testers", "Participants in the closed test", "Everyone who has sent translations and feedback"],
   kiitosData: "The makers of the dictionary data are listed under About and licences.",
   supportThanks: "Giitu olu! Thank you for supporting Sámi language technology!",
   supportWays: `<li><strong>Fix translations and words:</strong> tell me about a wrong translation or a missing word.</li>

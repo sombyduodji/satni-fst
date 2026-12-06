@@ -515,7 +515,8 @@ function harjAdvance() {
   r.pos++;
   if (r.pos % r.deck.length === 0) {
     r.round++;
-    if (r.opts.shuffle) harjShuffle(r.deck);
+    // Uusi kierros uudessa järjestyksessä; edellisen kierroksen viimeinen sana ei heti uudelleen (käyttäjä 06.12.)
+    if (r.opts.shuffle) { const last = r.deck[r.deck.length - 1]; harjShuffle(r.deck); if (r.deck.length > 1 && r.deck[0] === last) { const j = 1 + Math.floor(Math.random() * (r.deck.length - 1)); [r.deck[0], r.deck[j]] = [r.deck[j], r.deck[0]]; } }
   }
   harjStep();
 }
