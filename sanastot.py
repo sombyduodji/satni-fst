@@ -447,8 +447,9 @@ def lists():
             lst_d["layout"] = "ex"
         L.append(lst_d)
     # Koti ja Ruoka (koti.py, ruoka.py, 1.4.0): vain varmat sanat, rakenne kuten kasvit
-    import koti, ruoka
-    for mod in (koti, ruoka):
+    # Verbit, Keho, Vaatteet ja Tunteet (verbit.py, keho.py, tunteet.py, 1.4.0): samoin
+    import koti, ruoka, verbit, keho, tunteet
+    for mod in (koti, ruoka, verbit, keho, tunteet):
         for lst in mod.LISTS:
             rows = [row([fi], [nb], [sme_fi(s_, pos, fi, nb)]) for s_, pos, fi, nb, _en in mod.words(lst)]
             lst_d = {"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows}
@@ -559,7 +560,10 @@ import leat as _leat
 import omistus as _omistus
 import koti as _koti
 import ruoka as _ruoka
-for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS:
+import verbit as _verbit
+import keho as _keho
+import tunteet as _tunteet
+for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS:
     SECTIONS[_l[0]] = [(sec[0], sec[1], [w[0] for w in sec[3]]) for sec in _l[3]]
 # Apusanojen osiot samasta tiedostosta (apusanat.py)
 import apusanat as _apu

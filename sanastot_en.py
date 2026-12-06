@@ -208,10 +208,13 @@ for _k, _h in _arki.HINTS.items():
 import kasvit as _kasvit
 import koti as _koti
 import ruoka as _ruoka
+import verbit as _verbit
+import keho as _keho
+import tunteet as _tunteet
 for _k, _h in list(_kasvit.HINTS.items()) + list(_koti.HINTS.items()):
     HINTS[_k] = _h[2]
-for _l in _arki.LISTS + _kasvit.LISTS + _koti.LISTS + _ruoka.LISTS:
-    _w = _arki.words if _l in _arki.LISTS else _kasvit.words if _l in _kasvit.LISTS else _koti.words if _l in _koti.LISTS else _ruoka.words
+for _l in _arki.LISTS + _kasvit.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS:
+    _w = lambda l: [w for sec in l[3] for w in sec[3]]
     TITLES[_l[0]] = _l[2][2]
     SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]
     ROWS[_l[0]] = {w[0]: [w[4]] for w in _w(_l)}

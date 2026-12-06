@@ -8,9 +8,9 @@
    tilan. Selaimessa ja työpöydällä soitto tässä tiedostossa; sovelluksen siirtyessä taustalle harjoitus pysähtyy.
    Vain suomenkielinen käyttöliittymä ja pohjoissaame toistaiseksi (norjalle ei ole ääntä). */
 "use strict";
-const HARJ_WHOLE = ["talo", "huonekalut", "syominen", "liha"];  // Harjoittele: pienet listat ilman osia (käyttäjä 05.12.)
+const HARJ_WHOLE = ["talo", "huonekalut", "syominen", "liha", "vaatteet"];  // Harjoittele: pienet listat ilman osia (käyttäjä 05.12.)
 // 1.3.0:n jälkeen lisätyt listat (Koti ja Ruoka): alle 10 sanaa aina ilman osia (käyttäjä 05.12.)
-const HARJ_NEW = ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut", "maito", "leipa", "liha", "kuivat", "juomat"];
+const HARJ_NEW = ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut", "maito", "leipa", "liha", "kuivat", "juomat", "verbit", "keho", "vaatteet", "tunteet"];
 
 let harjIndex = null;          // harjoitus.json
 let harjRun = null;            // käynnissä oleva harjoitus: { deck, pos, phase, opts, timer, audio, paused }
@@ -24,8 +24,10 @@ const HARJ_NUMERIC = ["luvut", "jarjestysluvut"];
 const harjInRanges = (row, o) => row.n == null || o.ranges.some((i) => row.n >= HARJ_RANGES[i][0] && row.n <= HARJ_RANGES[i][1]);
 // Apusanalistat (2026-11-22): osiot valittavissa (o.secs[lista] = osioiden numerot; puuttuva = kaikki)
 const harjSecOk = (l, r, o) => (l.v2only && !harjV2()) || !(o.secs && Array.isArray(o.secs[l.id])) || r.sec == null || o.secs[l.id].includes(r.sec);
+// Verbit: preesens (käyttäjä 05.12.): luku (yksikkö, kaksikko, monikko) ja aihe valitaan erikseen; kortin on sovittava molempiin
+const harjNumOk = (l, r, o) => r.num == null || !harjV2() || !Array.isArray(o.nums) || o.nums.includes(r.num);
 const harjRowOk = (l, r, o) => (l.id === "kello" ? o.clock.includes(r.level)
-  : (!HARJ_NUMERIC.includes(l.id) || harjInRanges(r, o)) && harjSecOk(l, r, o));
+  : (!HARJ_NUMERIC.includes(l.id) || harjInRanges(r, o)) && harjSecOk(l, r, o) && harjNumOk(l, r, o));
 const harjRows = (l, o) => l.rows.filter((r) => harjRowOk(l, r, o));
 const HARJ_GAP = 1500;         // vastauksen jälkeen ennen seuraavaa sanaa (ms)
 const HARJ_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -49,6 +51,7 @@ function harjOpts() {
   if (!Array.isArray(r.ranges) || !r.ranges.length) r.ranges = HARJ_DEFAULT.ranges.slice();
   if (!Array.isArray(r.clock) || !r.clock.length) r.clock = HARJ_DEFAULT.clock.slice();
   if (!r.secs || typeof r.secs !== "object") r.secs = {};
+  if (!Array.isArray(r.nums) || !r.nums.length) r.nums = [0, 1, 2];
   return r;
 }
 function harjSave(o) { try { localStorage.setItem(HARJ_STORE, JSON.stringify(o)); } catch { /* ei tallennusta */ } }
@@ -93,6 +96,7 @@ async function harjLoad() {
 function harjTitle(id) {
   if (id === "luvut") return t("harjNumbers");
   if (id === "jarjestysluvut") return t("harjOrdinals");
+  if (id === "verbit_prs") return t("harjVerbPrs");
   if (id === "kello") return t("harjClock");
   const l = sanastot && sanastot.find((x) => x.id === id);
   return l ? l.title[sanastoLang()] || l.title.fi : id;
@@ -117,14 +121,16 @@ function openHarj(listId) {
 }
 
 // Aiheen ryhmä (Sanastojen värit ja kuvakkeet): järjestysluvut kulkevat lukujen kanssa
+// Harjoituslista, jolla ei ole omaa sanastoa: minkä sanaston kohdalla se näkyy (verbien preesens Verbien vieressä, 1.4.0)
+const harjBase = (id) => (id === "jarjestysluvut" ? "luvut" : id === "verbit_prs" ? "verbit" : id);
 function harjGroup(id) {
-  const key = id === "jarjestysluvut" ? "luvut" : id === "kello" ? "aika" : id;
+  const key = id === "kello" ? "aika" : harjBase(id);
   return SANASTO_GROUPS.find((g) => g.lists.includes(key)) || SANASTO_GROUPS[SANASTO_GROUPS.length - 1];
 }
 function harjIcon(id) {
   // Oma kuvake (herätyskello): sanastojen Vuorokausi-listan kellosta erottuva (käyttäjä 2026-11-22)
   if (id === "kello") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.2V13l2.6 1.8"/><path d="M4.2 6.2l3-2.4M19.8 6.2l-3-2.4M7.3 19.2l-1.6 1.9M16.7 19.2l1.6 1.9"/></svg>';
-  const l = sanastot && sanastot.find((x) => x.id === (id === "jarjestysluvut" ? "luvut" : id));
+  const l = sanastot && sanastot.find((x) => x.id === harjBase(id));
   return l ? sanastoSvg(l.icon) : HARJ_ICON;
 }
 const HJ_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -184,16 +190,20 @@ const HJ_THINK = [2, 3, 4, 5, 7];
 function harjRenderV2(o, last) {
   const el = $("harj"), ids = harjIndex.lists.map((l) => l.id), by = Object.fromEntries(harjIndex.lists.map((l) => [l.id, l]));
   const opt = (g, v, txt, l) => `<button type="button" class="chip-btn" data-g="${g}" data-v="${esc(String(v))}"${l ? ` data-l="${l}"` : ""} aria-pressed="false">${esc(txt)}</button>`;
+  // Osat tarkistuslistana (käyttäjä 06.12., malli B2): rivi = ruutu, nimi ja sanamäärä; paneeli taittuu, vain yksi auki kerrallaan
+  const row = (g, v, txt, l) => `<button type="button" class="hj2-row" data-g="${g}" data-v="${esc(String(v))}"${l ? ` data-l="${l}"` : ""} aria-pressed="false"><i aria-hidden="true">${HJ_CHECK}</i><span>${esc(txt)}</span><small></small></button>`;
   const parts = (id) => { const l = by[id], lang = sanastoLang();
-    const b = HARJ_NUMERIC.includes(id) ? HARJ_RANGES.map(([a, c], i) => opt("nr", i, `${a}–${c}`)) : id === "kello" ? t("harjClockLvs").map((x, i) => opt("cl", i, x)) : l.sections && l.sections.length > 1 ? l.sections.map((x, i) => (l.rows.some((r) => r.sec === i) ? opt("sec", i, x[lang] || x.fi, id) : "")).filter(Boolean) : [];
-    return b.length > 1 ? `<div class="hj2-pt" data-pt="${id}" hidden><p>${esc(t("harjParts", harjTitle(id)))}</p>${b.join("")}${id === "kello" ? `<p class="hj-cltip" hidden>${esc(t("harjClockTip"))}</p>` : ""}</div>` : ""; };
+    const b = HARJ_NUMERIC.includes(id) ? HARJ_RANGES.map(([a, c], i) => row("nr", i, `${a}–${c}`, id)) : id === "kello" ? t("harjClockLvs").map((x, i) => row("cl", i, x, id)) : l.sections && l.sections.length > 1 ? l.sections.map((x, i) => (l.rows.some((r) => r.sec === i) ? row("sec", i, x[lang] || x.fi, id) : "")).filter(Boolean) : [];
+    // Luku omana jaettuna palkkinaan, aiheet sen alla (vain listoilla, joiden riveillä on luku: Verbit: preesens)
+    const nums = l.rows.some((r) => r.num != null) ? `<p class="hj2-pl">${esc(t("harjNumLabel"))}</p><div class="hj2-seg" role="group" aria-label="${esc(t("harjNumLabel"))}">${t("harjNums").map((x, i) => opt("num", i, x, id)).join("")}</div><p class="hj2-pl">${esc(t("harjTopicLabel"))}</p>` : "";
+    return b.length > 1 ? `<div class="hj2-pt" data-pt="${id}" hidden><button type="button" class="hj2-ph" data-act="pt" data-v="${esc(id)}" aria-expanded="false" aria-controls="hj2-pb-${id}"><span>${esc(t("harjParts", harjTitle(id)))}</span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="hj2-ps"></p><div class="hj2-pb" id="hj2-pb-${id}">${nums}<div class="hj2-rows">${b.join("")}</div>${id === "kello" ? `<p class="hj-cltip" hidden>${esc(t("harjClockTip"))}</p>` : ""}</div></div>` : ""; };
   const tp = (id) => `<button type="button" class="hj2-tp" data-g="list" data-v="${esc(id)}" aria-pressed="false"><span>${esc(harjTitle(id))}<small>${by[id].rows.length}</small></span><i aria-hidden="true">${HJ_CHECK}</i></button>${parts(id)}`;
   const set = (g, label, xs) => `<div class="hj2-fr"><h4 id="hj2-${g}">${esc(label)}</h4><div role="group" aria-labelledby="hj2-${g}">${xs.map(([v, x]) => opt(g, v, x)).join("")}</div></div>`;
   const n = last && harjCount(last), lt = last && last.lists.map(harjTitle);
   el.innerHTML = `<div class="hj2" role="dialog" aria-modal="true" aria-labelledby="hj-title"><div class="sanasto-head"><h2 id="hj-title">${esc(t("harjHead"))}</h2><button type="button" class="chip-btn" data-act="close">${esc(t("close"))}</button></div><div class="stripe"><span></span><span></span><span></span><span></span></div>` +
     `<div class="hj2-bd"><p class="muted small">${esc(t("harjHelp"))}</p>` +
     (last ? `<div class="hj2-last"><span><b>${esc(t("harjLast"))}</b><small>${esc(lt.slice(0, 3).join(", ") + (lt.length > 3 ? t("harjMore", lt.length - 3) : ""))} · ${n[0] ? t("harjWords", n[0]) : ""}${n[0] && n[1] ? " + " : ""}${n[1] ? t("harjTimes", n[1]) : ""}</small></span><button type="button" class="hj2-play" data-act="last" aria-label="${esc(t("harjLast"))}">${PLAY_ICON_HJ}</button></div>` : "") +
-    SANASTO_GROUPS.map((g) => { const x = ids.filter((id) => harjGroup(id) === g).sort((a, b) => g.lists.indexOf(a === "jarjestysluvut" ? "luvut" : a) - g.lists.indexOf(b === "jarjestysluvut" ? "luvut" : b) || ids.indexOf(a) - ids.indexOf(b));
+    SANASTO_GROUPS.map((g) => { const x = ids.filter((id) => harjGroup(id) === g).sort((a, b) => g.lists.indexOf(harjBase(a)) - g.lists.indexOf(harjBase(b)) || ids.indexOf(a) - ids.indexOf(b));
       return x.length ? `<section class="hj2-gr" style="--tc: var(--flag-${g.color}); --tb: var(--btn-${g.color})"><div class="hj2-sh"><h3>${esc(t("sanastoGroup_" + g.id))}</h3><button type="button" class="hj-link" data-act="grp" data-v="${g.id}"></button></div><div class="hj2-g">${x.map(tp).join("")}</div></section>` : ""; }).join("") + `</div>` +
     `<div class="hj2-ft"><button type="button" class="hj2-set" data-act="set"><span></span><b>${esc(t("settings"))}</b></button><button type="button" class="hj-start" data-act="start">${PLAY_ICON_HJ}<span></span></button>${harjNative() ? `<p class="hj-note">${HJ_MOON}<span>${esc(t("harjScreenOff"))}</span></p>` : ""}</div>` +
     `<div class="hj2-sheet" hidden><div role="dialog" aria-modal="true" aria-label="${esc(t("settings"))}"><div class="hj2-sh"><h3>${esc(t("settings"))}</h3><button type="button" class="chip-btn" data-act="set" aria-label="${esc(t("close"))}">✕</button></div>${set("dir", t("harjDir"), [["fi", t("harjDirFi")], ["sme", t("harjDirSme")]])}${set("think", t("harjThink"), HJ_THINK.map((x) => [x, `${x} s`]))}${set("shuffle", t("harjOrder"), [[1, t("harjShuffle")], [0, t("harjInOrder")]])}</div></div></div>`;
@@ -201,6 +211,8 @@ function harjRenderV2(o, last) {
   const opening = el.hidden;
   if (opening) el._openedAt = performance.now();
   el.hidden = false; el._opts = o; el._last = last;
+  // Taitettavat osapaneelit: yksi auki; yhdestä listasta avattuna sen osat auki
+  if (opening || !o.lists.includes(el._ptOpen)) el._ptOpen = o.lists.length === 1 ? o.lists[0] : null;
   harjSyncV2(o);
   // Listasta avattuna se aihe näkyviin
   if (o.lists.length) { const b = el.querySelector(`.hj2-tp[data-v="${CSS.escape(o.lists[0])}"]`); if (b) el.querySelector(".hj2-bd").scrollTop = Math.max(0, b.offsetTop - 90); }
@@ -210,9 +222,24 @@ function harjSyncV2(o) {
   const el = $("harj"), press = (b, on) => { if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on)); };
   for (const b of el.querySelectorAll("[data-g]")) {
     const g = b.dataset.g, v = b.dataset.v, s = g === "sec" ? o.secs[b.dataset.l] : null;
-    press(b, g === "list" ? o.lists.includes(v) : g === "dir" ? o.dir === v : g === "think" ? o.think === Number(v) : g === "nr" ? o.ranges.includes(Number(v)) : g === "cl" ? o.clock.includes(Number(v)) : g === "sec" ? !Array.isArray(s) || s.includes(Number(v)) : o.shuffle === (v === "1"));
+    press(b, g === "list" ? o.lists.includes(v) : g === "dir" ? o.dir === v : g === "think" ? o.think === Number(v) : g === "nr" ? o.ranges.includes(Number(v)) : g === "cl" ? o.clock.includes(Number(v)) : g === "sec" ? !Array.isArray(s) || s.includes(Number(v)) : g === "num" ? o.nums.includes(Number(v)) : o.shuffle === (v === "1"));
   }
-  for (const x of el.querySelectorAll("[data-pt]")) x.hidden = !o.lists.includes(x.dataset.pt);
+  for (const x of el.querySelectorAll("[data-pt]")) {
+    const id = x.dataset.pt; x.hidden = !o.lists.includes(id);
+    if (x.hidden) continue;
+    const l = harjIndex.lists.find((y) => y.id === id), open = el._ptOpen === id;
+    // Rivin määrä muiden valintojen mukaan (aiheen määrä valitulla luvulla ja päinvastoin)
+    const cnt = (g, i) => l.rows.filter((r) => (g === "sec" ? r.sec === i && harjNumOk(l, r, o) : g === "num" ? r.num === i && harjSecOk(l, r, o) : g === "nr" ? r.n != null && r.n >= HARJ_RANGES[i][0] && r.n <= HARJ_RANGES[i][1] : r.level === i)).length;
+    for (const b of x.querySelectorAll(".hj2-row")) { const c = String(cnt(b.dataset.g, Number(b.dataset.v))); const s = b.querySelector("small"); if (s.textContent !== c) s.textContent = c; }
+    x.querySelector(".hj2-ph small").textContent = `${harjRows(l, o).length} / ${l.rows.length}`;
+    const h = x.querySelector(".hj2-ph"); if (h.getAttribute("aria-expanded") !== String(open)) h.setAttribute("aria-expanded", String(open));
+    x.classList.toggle("open", open);
+    // Taitetussa paneelissa yhteenveto: valitut osat nimeltä (enintään kolme), muuten "6 / 7 osaa"
+    const on = [...x.querySelectorAll('.hj2-row[aria-pressed="true"] span')].map((s) => s.textContent), all = x.querySelectorAll(".hj2-row").length;
+    const nums = [...x.querySelectorAll('.hj2-seg [aria-pressed="true"]')].map((s) => s.textContent);
+    const ps = (nums.length && nums.length < 3 ? nums.join(", ") + " · " : "") + (on.length === all ? t("harjAllParts") : on.length <= 3 ? on.join(", ") : t("harjPartsOf", on.length, all));
+    x.querySelector(".hj2-ps").textContent = ps;
+  }
   const tip = el.querySelector(".hj-cltip"); if (tip) tip.hidden = !o.clock.includes(3);
   for (const b of el.querySelectorAll('[data-act="grp"]')) b.textContent = harjGroupIds(b.dataset.v).every((id) => o.lists.includes(id)) ? t("harjClear") : t("harjAll");
   const [w, c] = harjCount(o), st = el.querySelector(".hj-start");
@@ -253,7 +280,9 @@ function harjSetupClick(e) {
   const ids = harjIndex.lists.map((l) => l.id);
   if (b.dataset.act === "all") o.lists = o.lists.length === ids.length ? [] : ids.slice();
   const g = b.dataset.g, v = b.dataset.v;
-  if (g === "list") o.lists = o.lists.includes(v) ? o.lists.filter((x) => x !== v) : ids.filter((id) => id === v || o.lists.includes(id));
+  if (b.dataset.act === "pt") el._ptOpen = el._ptOpen === b.dataset.v ? null : b.dataset.v;
+  if (g === "list") { const add = !o.lists.includes(v); o.lists = add ? ids.filter((id) => id === v || o.lists.includes(id)) : o.lists.filter((x) => x !== v);
+    if (add && el.querySelector(`[data-pt="${CSS.escape(v)}"]`)) el._ptOpen = v; else if (!add && el._ptOpen === v) el._ptOpen = null; }
   else if (g === "dir") o.dir = v;
   else if (g === "think") o.think = Number(v);
   else if (g === "shuffle") o.shuffle = v === "1";
@@ -261,6 +290,11 @@ function harjSetupClick(e) {
     const i = Number(v);
     if (!o.clock.includes(i)) o.clock = [...o.clock, i].sort((a, b) => a - b);
     else if (o.clock.length > 1) o.clock = o.clock.filter((x) => x !== i);  // vähintään yksi taso
+  }
+  else if (g === "num") {
+    const i = Number(v);
+    if (!o.nums.includes(i)) o.nums = [...o.nums, i].sort((a, b) => a - b);
+    else if (o.nums.length > 1) o.nums = o.nums.filter((x) => x !== i);  // vähintään yksi luku
   }
   else if (g === "sec") {
     const lid = b.dataset.l, i = Number(v), all = harjIndex.lists.find((l) => l.id === lid).sections.map((_, k) => k);
@@ -334,6 +368,8 @@ const harjSides = (it, dir) => {
   return dir === "sme" ? [sme, fi] : [fi, sme];
 };
 
+// Ajo natiivisoittimella (ei, jos palvelun käynnistys kiellettiin ja ajo siirtyi sivun soittimeen)
+const harjRunNative = () => harjNative() && !(harjRun && harjRun.web);
 function harjStart(o) {
   const deck = harjDeck(o);
   harjRun = { deck, deckOrig: deck.slice(), pos: 0, phase: null, opts: o, timer: null, audio: null, paused: false, round: 1 };
@@ -343,9 +379,13 @@ function harjStart(o) {
   if (harjNative()) {
     // Natiivi soitin hoitaa ajoituksen (myös näyttö pois); sivu saa tapahtumat satniDrill.event-kutsuina
     const items = deck.map((it) => { const [q, a] = harjSides(it, o.dir); return { q: q.src, a: a.src, qt: q.text, at: a.text, list: harjTitle(it.list) }; });
-    window.SatniApp.drillStart(JSON.stringify({ items, think: o.think, gap: HARJ_GAP, shuffle: o.shuffle,
-      title: t("harjNotifTitle"), pause: t("harjPause"), play: t("harjResume"), next: t("harjNext"), stop: t("stop") }));
-    return;
+    // Android 12+ kieltää taustapalvelun käynnistyksen, jos sovellus ei ole edessä (näyttö ehti sammua; Nothing-soak
+    // 06.12.): silloin sivun oma soitin
+    try {
+      window.SatniApp.drillStart(JSON.stringify({ items, think: o.think, gap: HARJ_GAP, shuffle: o.shuffle,
+        title: t("harjNotifTitle"), pause: t("harjPause"), play: t("harjResume"), next: t("harjNext"), stop: t("stop") }));
+      return;
+    } catch (e) { console.warn("drillStart", e && e.message); harjRun.web = true; $("harj").querySelector(".hj-card .hj-note")?.remove(); }
   }
   harjStep();
 }
@@ -377,7 +417,7 @@ function harjRenderRun() {
       `<button type="button" data-act="next" aria-label="${esc(t("harjNext"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13l9-6.5z" fill="currentColor"/><rect x="16" y="5.5" width="2.6" height="13" rx="1" fill="currentColor"/></svg></button>` +
       `</div>${harjAwakeSupported() ? `<button type="button" class="hj-awake" data-act="awake" aria-pressed="${harjAwakePref()}">` +
         `<span class="hj-sw" aria-hidden="true"></span><span>${esc(t("harjAwake"))}</span></button>` : ""}` +
-      `${harjNative() ? `<p class="hj-note">${HJ_MOON}<span>${esc(t("harjScreenOff"))}</span></p>` : ""}` +
+      `${harjRunNative() ? `<p class="hj-note">${HJ_MOON}<span>${esc(t("harjScreenOff"))}</span></p>` : ""}` +
       `<button type="button" class="hj-report report-link" data-act="report"><span aria-hidden="true">⚑</span> ${esc(t("reportError"))}</button></div>`;
     card = el.querySelector(".hj-card");
     harjSetAwake(harjAwakePref());
@@ -501,7 +541,7 @@ function harjReport() {
 function harjPause(on) {
   const r = harjRun;
   if (!r || r.paused === on) return;
-  if (harjNative()) { window.SatniApp.drillControl(on ? "pause" : "play"); return; }
+  if (harjRunNative()) { window.SatniApp.drillControl(on ? "pause" : "play"); return; }
   r.paused = on;
   if (on) harjHalt();
   harjRenderRun();
@@ -511,7 +551,7 @@ function harjPause(on) {
 function harjNext() {
   const r = harjRun;
   if (!r) return;
-  if (harjNative()) { window.SatniApp.drillControl("next"); return; }
+  if (harjRunNative()) { window.SatniApp.drillControl("next"); return; }
   harjHalt();
   r.paused = false;
   harjAdvance();
@@ -541,7 +581,7 @@ function closeHarj() {
   harjSetAwake(false);
   if (harjRun) {
     harjHalt();
-    if (harjNative()) window.SatniApp.drillControl("stop");
+    if (harjRunNative()) window.SatniApp.drillControl("stop");
     harjRun = null;
   }
   el.hidden = true;
@@ -610,7 +650,7 @@ function bindHarj() {
   }, true);
   window.addEventListener("popstate", () => { if (!el.hidden) closeHarj(); });
   // Selaimessa taustalle siirtyminen pysäyttää (Androidissa natiivi soitin jatkaa)
-  document.addEventListener("visibilitychange", () => { if (document.hidden && harjRun && !harjNative()) harjPause(true); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && harjRun && !harjRunNative()) harjPause(true); });
   // Sanastonäkymän sulkeminen sulkee myös harjoituksen
   new MutationObserver(() => { if (view.hidden) closeHarj(); }).observe(view, { attributes: true, attributeFilter: ["hidden"] });
 }

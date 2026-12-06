@@ -117,6 +117,8 @@ LIST_GAMES = {"daytime": "aika", "family": "suku", "weather": "saa", "pronouns":
               # Ruoka ja Koti (1.4.0): yksi peli koko ryhmästä (käyttäjä 05.12.: 7–9 sanan pelit olivat liian helppoja)
               "ruoka": ("maito", "leipa", "liha", "kuivat", "juomat", "syominen"),
               "koti": ("talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut"),
+              # Verbit sekä Keho, vaatteet ja tunteet (1.4.0): Vaatteet (10) ja Tunteet (9) Kehon peliin, liian pieniä omiksi
+              "verbs": "verbit", "body": ("keho", "vaatteet", "tunteet"),
               # Olla: leat ja kieltoverbi (leat.py, 2026-11-28)
               "tobe": "leat",
               # Omistusliitteet (omistus.py, 2026-11-30)

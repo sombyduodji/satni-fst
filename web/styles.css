@@ -1441,7 +1441,7 @@ body.drawer-layout .topbar > #sidebar-toggle { margin-right: 4px; }
 .peli-mode { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
 
 /* Kysymys: värillinen näyttämö ja sen alla neljä vastauskorttia */
-.peli-play { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.peli-play { position: relative; display: flex; flex-direction: column; gap: 12px; } .peli-play > * { flex-shrink: 0; }
 /* Oikein: iso peukalo kasvaa näkyviin, alla oikea sana */
 .peli-splash { position: absolute; inset: -6px; z-index: 2; display: grid; place-items: center; border-radius: 26px;
   background: color-mix(in srgb, var(--surface) 78%, transparent); backdrop-filter: blur(3px); animation: peli-fade .18s ease-out; }
@@ -1859,7 +1859,9 @@ html.grade-underline .hd { text-decoration-style: dashed; }
   .peli-tile .pt-best, .peli-tile.row .pt-best { position: static; grid-column: 2; justify-self: start; padding: 1px 6px 1px 4px; font-size: 12px; }
   /* P2: vastaukset alhaalla peukalon ulottuvilla, kysymys keskellä ylempänä */
   .peli-body:has(> .peli-play) { padding-bottom: 12px; }
-  .peli-play { flex: 1; min-height: 0; }
+  /* flex: 1 0 auto: täyttää tilan, mutta ei kutistu sisältöään pienemmäksi; näppäimistö auki kortti puristui ja
+     katkesi (overflow: hidden, Taivutus Čále, Pixel 06.12.), nyt näkymä vierittyy */
+  .peli-play { flex: 1 0 auto; }
   .peli-play .peli-stage { margin: auto 0; }
   .peli-play .peli-opts { margin-top: auto; gap: 9px; }
   .peli-play .peli-opt { min-height: 68px; }
@@ -2952,7 +2954,18 @@ p.kg-msg { display: block; }
 .hj2-tp i { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border); display: grid; place-items: center; color: transparent; } .hj2-tp i svg { width: 14px; height: 14px; }
 .hj2-tp[aria-pressed="true"] { border-color: var(--tb); background: color-mix(in srgb, var(--tc) 12%, var(--surface)); } .hj2-tp[aria-pressed="true"] small { color: var(--text); } .hj2-tp[aria-pressed="true"] i { background: var(--tb); border-color: var(--tb); color: var(--surface); }
 .hj2 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.hj2-pt { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px; border-radius: 12px; background: var(--section); } .hj2-pt[hidden] { display: none; } .hj2-pt p { width: 100%; font-size: 13px; font-weight: 600; } .hj2-pt .hj-cltip { font-weight: 400; } .hj2-pt .hj-cltip[hidden] { display: none; }
+.hj2-pt { grid-column: 1 / -1; display: grid; gap: 6px; padding: 4px 12px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); } .hj2-pt[hidden] { display: none; } .hj2-pt .hj-cltip { font-size: 13px; margin: 4px 0 0; } .hj2-pt .hj-cltip[hidden] { display: none; }
+.hj2-ph { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hj2-ph span { flex: 1; min-width: 0; overflow-wrap: break-word; } .hj2-ph small { flex: none; font-weight: 400; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; } .hj2-ph svg { flex: none; width: 20px; height: 20px; color: var(--muted); transition: transform .15s; } .hj2-pt.open .hj2-ph svg { transform: rotate(180deg); }
+.hj2-pt p.hj2-ps { margin: -6px 0 2px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; } .hj2-pt.open p.hj2-ps, .hj2-pt:not(.open) .hj2-pb { display: none; }
+.hj2-pb { display: grid; gap: 6px; } .hj2-rows { display: grid; }
+.hj2-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 2px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; } .hj2-rows .hj2-row:first-child { border-top: 0; }
+.hj2-row span { flex: 1; min-width: 0; overflow-wrap: break-word; hyphens: auto; } .hj2-row small { flex: none; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.hj2-row i { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border); display: grid; place-items: center; color: transparent; } .hj2-row i svg { width: 14px; height: 14px; }
+.hj2-row[aria-pressed="true"] i { background: var(--btn-blue); border-color: var(--btn-blue); color: var(--on-flag); }
+.hj2-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.hj2 .hj2-seg .chip-btn { min-height: 42px; margin: 0; border: 0; border-left: 1px solid var(--border); border-radius: 0; background: none; color: var(--text); padding: 4px 2px; overflow-wrap: anywhere; } .hj2 .hj2-seg .chip-btn:first-child { border-left: 0; }
+.hj2 .hj2-seg .chip-btn[aria-pressed="true"] { background: color-mix(in srgb, var(--btn-blue) 22%, var(--surface)); color: var(--text); border-color: var(--border); font-weight: 600; }
 .hj2 .chip-btn { min-height: 42px; } .hj2 .chip-btn[aria-pressed="true"] { background: var(--btn-blue); color: var(--on-flag); border-color: var(--btn-blue); }
 .hj2-ft { flex: none; display: grid; gap: 8px; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--surface); }
 .hj2-ft .hj-note { margin: 0; } .hj2-set { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; text-align: left; cursor: pointer; } .hj2-set span { flex: 1; min-width: 0; } .hj2-set b { color: var(--accent); }
@@ -3039,3 +3052,15 @@ p.kg-msg { display: block; }
 .peli-splash .kg-rule b { margin: 0; font-size: inherit; font-weight: 700; letter-spacing: 0; color: var(--tc); animation: none; }
 .peli-splash .kg-rule b.gd { color: var(--flag-green); } .peli-splash .kg-rule b.hd { color: var(--flag-red); }
 .pm-row .pt-name small.pm-n { white-space: nowrap; }
+.hj2-pt p.hj2-pl { margin: 4px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+/* Čále-kirjoitus (käyttäjä 06.12., malli B): vihje kortin alaosassa, saamen kirjaimet ja ohje ?-painikkeen takana; kortti tiiviimpi */
+.peli-stage.pw-stage { padding: 10px 14px 10px; }
+.pw-stage .peli-q { margin-top: 6px; }
+.pw-stage .pw-hint:empty { display: none; }
+.pw-ft { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--tc) 25%, var(--border)); }
+.pw-ft .pw-tools { flex: 1; min-width: 0; justify-content: flex-start; }
+.pw-ft .pw-hint-btn { min-height: 40px; padding: 6px 12px; font-size: 14px; text-align: left; }
+.pw-qm { flex: none; width: 40px; height: 40px; margin-left: auto; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pw-qm[aria-expanded="true"] { background: var(--btn-blue); border-color: var(--btn-blue); color: var(--on-flag); }
+.pw-help { display: grid; gap: 8px; } .pw-help[hidden] { display: none; }
+.pw-stage .pw-hint { text-align: center; }

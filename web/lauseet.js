@@ -1191,6 +1191,8 @@ function renderLause() {
 
 function lauseOpenChip(i) {
   const tok = lause.tokens[i], pop = $("lause-pop");
+  // Vanha siru (lause jäsennettiin uudelleen ennen sirujen piirtoa): ei sanaa tällä paikalla (yötesti 06.12.: kestotestin TypeError)
+  if (!tok) { lauseClosePop(); return; }
   let html = "";
   if (tok.known && tok.candidates?.length) {
     const cell = tok.pick.cell ? ` · ${lauseCellLabel(tok.pick.cell)}` : "";

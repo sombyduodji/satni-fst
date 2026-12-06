@@ -20,6 +20,11 @@ let sanastoCardHash = null;   // sanakortti, jolta palattiin listaan: näkymän 
 
 const SANASTO_ICON = {
   // Ruoka (1.4.0): maitopurkki, leipä, kala, purkki, pullo
+  // Verbit, Keho, Vaatteet ja Tunteet (1.4.0): juoksija, käsi, paita, hymy
+  run: '<circle cx="14" cy="4.5" r="2"/><path d="M8 21l3.5-6.5 3 2.5v4.5M6 12.5l3.5-4 4 1 2.5 3.5 3 1M11.5 14.5l1.5-5"/>',
+  hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V13M8 12.5l-1.6-1.8a1.6 1.6 0 0 0-2.4 2.1L7.5 18c1.2 1.8 3 3 5.5 3h.5a5 5 0 0 0 5-5v-4.5a1.5 1.5 0 0 0-3 0"/>',
+  shirt: '<path d="M8.5 3.5L3 6.5l2 4 2-1v11h10v-11l2 1 2-4-5.5-3c-.5 1.5-2 2.5-3.5 2.5s-3-1-3.5-2.5z"/>',
+  smile: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c.9 1.4 2.1 2.2 3.5 2.2s2.6-.8 3.5-2.2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.6"/>',
   milk: '<path d="M8.5 3.5h7v3l2 3.5V20.5h-11V10l2-3.5z"/><path d="M6.5 12.5h11"/>',
   bread: '<path d="M5 10.5a3.5 3.5 0 0 1 1.5-6.5h11a3.5 3.5 0 0 1 1.5 6.5V19.5H5z"/><path d="M9 9.5v6M12 9v7M15 9.5v6"/>',
   fish: '<path d="M3 12c3-4.5 8-6 12-4l3.5-3v14L15 16c-4 2-9 .5-12-4z"/><circle cx="8" cy="11" r=".8"/>',
@@ -132,9 +137,9 @@ function hideSanastot() {
 // muutama saamen sana esimakuna ja sanojen määrä.
 const APU_LISTS = ["tamajase", "taallajatuolla", "aikasanat", "sidesanat"];
 const SANASTO_GROUPS = [
-  { id: "perus", color: "yellow", lists: ["luvut", "varit", "kysymykset", "tamajase", "lahellajakaukana", "sidesanat"] },
+  { id: "perus", color: "yellow", lists: ["luvut", "varit", "kysymykset", "verbit", "tamajase", "lahellajakaukana", "sidesanat"] },
   { id: "aika", color: "blue", lists: ["viikonpaivat", "kuukaudet", "vuodenajat", "aika", "kellonajat", "aikasanat"] },
-  { id: "ihmiset", color: "red", lists: ["suku", "pronominit", "omistus", "leat", "tervehdykset"] },
+  { id: "ihmiset", color: "red", lists: ["suku", "pronominit", "omistus", "leat", "tervehdykset", "keho", "vaatteet", "tunteet"] },
   { id: "luonto", color: "green", lists: ["suunnat", "taallajatuolla", "saa", "porot", "elaimet", "kasvit"] },
   // Arki (käyttäjä 2026-11-26): arjen tilanteet, aluksi vain sanoja (arki.py)
   { id: "arki", color: "blue", lists: ["kaupassa", "pankissa", "liikkeella"] },
