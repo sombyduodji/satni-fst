@@ -30,7 +30,7 @@ SECTIONS = {
     "kalastus": ["Fish", "Fishing", "Hunting"],
     "pronominit": ["Singular", "Dual", "Plural"],
     "kysymykset": ["Who, what, what kind", "Where, where to, when", "Why, how, how many"],
-    "tervehdykset": ["Greeting", "How are you, thanks", "Goodbyes", "Celebration"],
+    "tervehdykset": ["Greetings", "Meeting", "Thanks and sorry", "Goodbyes", "Regards", "Holidays", "Congratulations", "Condolences"],
 }
 
 # Rivi: saamen ensimmäinen sana -> [englanti, muoto, ...] (sama järjestys kuin suomen ja norjan muodoilla)
@@ -88,13 +88,28 @@ ROWS = {
     "kysymykset": {"gii": ["who · whose · to whom · from whom · with whom"], "mii": ["what · what (object) · to what · from what, in what · with what"], "gos": ["where, from where"], "gosa": ["where to"], "goas": ["when"],
                    "manne": ["why"], "mo": ["how"], "galle": ["how many"], "galles": ["at what time"],
                    "goabbá": ["which (of two)"], "makkár": ["what kind of"]},
-    "tervehdykset": {"Bures!": ["hi, hello"], "Buorre iđit": ["good morning"], "Buorre beaivi": ["good day"],
-                     "Buorre eahket": ["good evening"], "Mo manná?": ["how are you?"], "Bures manná": ["I'm fine"],
-                     "Giitu": ["thanks"], "Ollu giitu": ["thank you very much"], "Bures boahtin": ["welcome"],
-                     "Báze dearvan": ["goodbye (to the one staying)"], "Mana dearvan": ["goodbye (to the one leaving)"],
-                     "Oaidnaleapmái": ["see you"], "Dearvvuođat": ["greetings"],
-                     "Lihkku beivviin!": ["happy birthday, congratulations on your day"]},
+    "tervehdykset": {"Bures!": ["hi, hello"], "Dearvva!": ["hi"], "Buorre iđit": ["good morning"], "Buorre beaivi": ["good day"],
+                     "Buorre eahket": ["good evening"], "Buorre idja": ["good night"], "Bures boahtin": ["welcome"],
+                     "Mo manná?": ["how are you?"], "Veaján bures": ["I'm well"], "Mu namma lea …": ["my name is …"],
+                     "Giitu": ["thanks"], "Ollu giitu": ["thank you very much"], "Leage buorre": ["here you are, you're welcome"],
+                     "Buresboahtin beavdái!": ["welcome to the table, help yourself"], "Ándagassii": ["sorry, excuse me"],
+                     "Bivddán ándagassii": ["I apologise"],
+                     "Mana dearvan": ["goodbye (to one who leaves)"], "Manni dearvan": ["goodbye (to two who leave)"],
+                     "Mannet dearvan": ["goodbye (to several who leave)"], "Báze dearvan": ["goodbye (to one who stays)"],
+                     "Báhcci dearvan": ["goodbye (to two who stay)"], "Báhccet dearvan": ["goodbye (to several who stay)"],
+                     "Oaidnaleapmái": ["see you"], "Oaidnalit ihttin!": ["see you tomorrow"],
+                     "Dearvvuođat": ["greetings, regards"], "Dearvvuođat ruoktot!": ["greetings to everyone at home"],
+                     "Dearvvuođaiguin": ["best regards (at the end of a letter)"],
+                     "Buorit juovllat!": ["merry Christmas"], "Lihkolaš ođđa jahki!": ["happy New Year"],
+                     "Buorit beassážat!": ["happy Easter"], "Buriid mihcamáraid!": ["happy Midsummer"], "Buori geasi!": ["have a nice summer"],
+                     "Lihkku sámi álbmotbeivviin!": ["happy Sámi National Day"],
+                     "Lihkku beivviin!": ["congratulations on your day"], "Buori šaddanbeaivvi!": ["happy birthday"],
+                     "Lihku dutnje!": ["congratulations"], "Válddán oasi morrašii": ["my condolences"], "Vuoiŋŋas ráfis": ["rest in peace"]},
 }
+
+# Tervehdysten vastaukset englanniksi (sanastot.py tervehdykset_data)
+REPLY_EN = {"Bures bures!": "hi, hi", "Dearvva dearvva!": "hi, hi", "Ipmel atti!": "same to you (literally: God grant)", "Buorre idja": "good night",
+            "Giitu": "thanks", "Bures dat manná": "I'm fine", "Ollu giitu": "thank you very much"}
 
 # Rivin huomautus (suomeksi ja norjaksi jo listassa): sama avain
 NOTES = {"vuodenajat": {"giđđadálvi": "March–April", "giđđageassi": "June", "čakčageassi": "August–September",
@@ -160,6 +175,10 @@ def apply(L, problems):
                 problems.append(f"en: puuttuu {lid}: {key}")
                 en = [""]
             r["en"] = en
+            if r.get("reply"):  # tervehdysten vastaukset (07.12.)
+                r["reply"]["en"] = REPLY_EN.get(r["reply"]["w"][0], "")
+                if not r["reply"]["en"]:
+                    problems.append(f"en: vastaus puuttuu {lid}: {r['reply']['w'][0]}")
             for s in r["sme"]:
                 s["en"] = en[0]
             if r.get("note"):

@@ -478,28 +478,31 @@ function renderSanasto(listId) {
         `<div class="kt-level">${cap("gk")}<div class="kt-row">${node("mánáidmánná")}</div></div></div>`;
       return finish();
     }
-    // Tervehdykset keskusteluna: puhekuplat parittain (tervehdys ja vastaus), muut ilmaukset siruina
+    // Tervehdykset (uudistettu 07.12., käyttäjä: ei keskustelua): osiot korteiksi, vastaus tervehdyksen alla omalla rivillään
+    // (Buorre iđit -> Ipmel atti!); hyvästit taulukkona lähtijälle ja jäävälle yhdelle, kahdelle ja useammalle
     if (l.id === "tervehdykset") {
-      const by = byLemma();
-      // Vastaus, jota ei ole listassa omana rivinään (Bures! -> Bures bures!)
-      const REPLY = { "Bures bures!": ["hei hei", "hei hei", "hi, hi"] };
-      const bubble = (lemma, side) => {
-        const r = by[lemma];
-        if (!r && REPLY[lemma] && sanastoSami() === "sme") {
-          return `<div class="cv-b ${side}"><span class="cv-sme"><span class="sw main" data-say="${esc(lemma)}">${esc(lemma)}</span></span>` +
-            `<span class="cv-fi">${esc(REPLY[lemma][nbi])}</span></div>`;
-        }
-        return r ? `<div class="cv-b ${side}"><span class="cv-sme">${tapX(r.sme[0], r.sme[0].w[0], true)}</span><span class="cv-fi">${esc(uiOf(r)[0] || "")}</span></div>` : "";
-      };
-      // Puhujat: vasemmalla poika (äänilistassa Máhtte), oikealla tyttö (Biret), molemmilla gákti
-      const face = (side) => `<span class="cv-face ${side}" aria-hidden="true">${side === "l" ? FACE_BOY : FACE_GIRL}</span>`;
-      const line = (lemma, side) => { const b = bubble(lemma, side); return b ? `<div class="cv-line ${side}">${face(side)}${b}</div>` : ""; };
-      const DIALOG = [["Bures!", "Bures bures!", "Tavatessa", "Når man møtes", "When meeting"], ["Mo manná?", "Bures manná", "Kuulumiset", "Hvordan går det", "How are you"],
-        ["Bures boahtin", "Giitu", "Vieraan tullessa", "Når noen kommer", "When a guest arrives"], ["Báze dearvan", "Mana dearvan", "Lähtiessä: lähtijä ja jäävä", "Ved avskjed: den som går og den som blir", "Saying goodbye: the one leaving and the one staying"]];
-      const used = new Set(DIALOG.flatMap((d) => [d[0], d[1]]));
-      html += DIALOG.map((d) => `<div class="cv"><span class="kt-cap">${esc(d[2 + nbi])}</span>${line(d[0], "l")}${line(d[1], "r")}</div>`).join("") +
-        `<div class="cv-more">${l.rows.filter((r) => !used.has(sanastoKey(r.sme[0]))).map((r) =>
-          `<div class="cv-chip"><span class="cv-sme">${tapX(r.sme[0], r.sme[0].w[0], true)}</span><span class="cv-fi">${esc(uiOf(r)[0] || "")}</span></div>`).join("")}</div>`;
+      const by = byLemma(), ui = (r) => esc(uiOf(r)[0] || "");
+      const sayW = (w) => `<span class="sw" data-say="${esc(w)}">${esc(w)}</span>`;
+      const reply = (r) => r.reply ? `<div class="tv-reply"><span class="tv-arrow" aria-hidden="true">↳</span>` +
+        `<span class="tv-sme">${sayW(r.reply.w[0])}</span><span class="tv-ui">${esc(r.reply[lang] || r.reply.fi || "")}</span></div>` : "";
+      const one = (r) => `<div class="tv-row"><div class="tv-main"><span class="tv-sme">${tapX(r.sme[0], r.sme[0].w[0], true)}</span><span class="tv-ui">${ui(r)}</span></div>${reply(r)}</div>`;
+      const BYE = [["Mana dearvan", "Báze dearvan"], ["Manni dearvan", "Báhcci dearvan"], ["Mannet dearvan", "Báhccet dearvan"]];
+      const BYE_ALT = { "Báhccet dearvan": "Báhcet dearvan" };  // monikon rinnakkaismuoto (GiellaLT, oikoluku)
+      const byeSet = new Set(BYE.flat());
+      const H = { fi: ["lähtijälle", "jäävälle", ["yksi", "kaksi", "useampi"]], nb: ["den som går", "den som blir", ["én", "to", "flere"]],
+        en: ["to who leaves", "to who stays", ["one", "two", "more"]] }[lang] || null;
+      const cell = (k) => { const r = by[k]; if (!r) return "<span></span>"; const alt = BYE_ALT[k];
+        return `<span class="tv-bc">${tapX(r.sme[0], r.sme[0].w[0], true)}${alt ? ` <span class="tv-alt">/ ${sayW(alt)}</span>` : ""}</span>`; };
+      const head = (H || [])[2] || ["1", "2", "3+"];
+      html += (l.sections || [{}]).map((sec, i) => {
+        const rows = l.rows.filter((r) => (r.sec || 0) === i);
+        if (!rows.length) return "";
+        const grid = rows.some((r) => byeSet.has(sanastoKey(r.sme[0])))
+          ? `<div class="tv-bye" role="table"><span></span><span class="tv-bh">${esc(H ? H[0] : "")}</span><span class="tv-bh">${esc(H ? H[1] : "")}</span>` +
+            BYE.map((p, k) => `<span class="tv-bn">${esc(head[k])}</span>${cell(p[0])}${cell(p[1])}`).join("") + `</div>` : "";
+        return `<section class="sl-sec">${sec[lang] ? `<h3>${esc(sec[lang])}</h3>` : ""}<div class="sl-card tv">${grid}` +
+          rows.filter((r) => !byeSet.has(sanastoKey(r.sme[0]))).map(one).join("") + `</div></section>`;
+      }).join("");
       return finish();
     }
     // Porot: poron elämä vasasta aikuiseksi (vasa, ensimmäinen talvi, sitten kaksi kaistaa urokset | naaraat), alla porot ja tokka

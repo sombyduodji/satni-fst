@@ -378,7 +378,12 @@ const ICO_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const homeOn = () => available() && sanastoSami() !== "smn";  // Taivutus ja uusi Harjoittele (BETA-kytkin)
 const asteOn = () => langOk() && sanastoSami() !== "smn";  // Kielioppi-ryhmä, pikahaku ja Astevaihtelu: aina
 window.sanastoTop = () => {
-  if (!asteOn()) return "";
+  // Inarinsaamessa (käyttäjä 07.12.) pelkkä haku aiheista ja sanoista: Kieliopin sisältö on vain pohjoissaameksi
+  if (!asteOn()) {
+    if (!(langOk() && sanastoSami() === "smn")) return "";
+    relang();
+    return `<div class="kg-form"><input id="san-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${L("Etsi aihetta tai sanaa")}" placeholder="${L("Etsi aihetta tai sanaa")}"></div><div id="san-res" class="san-res" aria-live="polite"></div>`;
+  }
   relang();
   const b = (part, icon, l) => `<button type="button" class="sanasto-tile" data-kg-open="${part}" style="--tc: var(--flag-red); --tb: var(--btn-red)"><span class="st-ico">${icon}</span><span class="st-txt"><span class="st-title">${l}</span></span></button>`;
   return `<div class="kg-form"><input id="san-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${L("Etsi aihetta, sanaa tai sääntöä")}" placeholder="${L("Etsi aihetta, sanaa tai sääntöä")}"></div><div id="san-res" class="san-res" aria-live="polite"></div>
@@ -408,17 +413,18 @@ function searchSanastot(v) {
   $k("sanasto-body").classList.toggle("searching", !!q);
   if (!q) { box.innerHTML = ""; return; }
   const line = (attr, a, b) => `<button type="button" class="kg-sug" ${attr}>${a}${b ? `<small>${b}</small>` : ""}</button>`, sect = (h, x) => (x.length ? `<section><h3>${h}</h3><div class="kg-sl">${x.join("")}</div></section>` : "");
+  const smn = sanastoSami() === "smn", sl = smn ? "smn" : "se";  // inari: vain aiheet ja sanat (07.12.)
   const lk = sanastoLang(), lists = sanastoLists(), starts = (x) => plainKey(x).split(/[^\p{L}\d]+/u).some((w) => w.startsWith(q)), words = [];
   for (const l of lists) {
     if (l.kind === "clock") continue;
     for (const x of l.rows) {
       const se = l.kind === "numbers" ? [x.card, x.ord].filter(Boolean) : (x.sme || []).flatMap((y) => y.w), fi = l.kind === "numbers" ? [x[lk + "_ord"]].filter(Boolean) : x[lk] || [];
-      if ([...se, ...fi].some(starts)) words.push([plainKey(se[0]) === q || fi.some((y) => plainKey(y) === q) ? 0 : 1, line(`data-list="${esc(l.id)}"`, `<b lang="se">${esc(se[0])}</b> ${esc(fi[0] || "")}`, esc((l.title[lk] || l.title.fi)))]);
+      if ([...se, ...fi].some(starts)) words.push([plainKey(se[0]) === q || fi.some((y) => plainKey(y) === q) ? 0 : 1, line(`data-list="${esc(l.id)}"`, `<b lang="${sl}">${esc(se[0])}</b> ${esc(fi[0] || "")}`, esc((l.title[lk] || l.title.fi)))]);
     }
   }
-  const dict = q.length > 1 ? findWords(v.slice(0, 60), "N").filter((d) => gid(d) && d.g).slice(0, 2) : [];
-  const groups = available() ? G.map((x, i) => [x, i]).filter(([x]) => starts(x[2]) || starts(TOP.find((y) => y[0] === x[0])[1])).slice(0, 8) : [];
-  const cl = v.trim().toLowerCase(), grad = (window.KIELIOPPI_ASTE || []).flatMap((x) => x[2]).filter((x) => x[0].includes(cl)).slice(0, 4), gw = dict.find((d) => d.gd);
+  const dict = !smn && q.length > 1 ? findWords(v.slice(0, 60), "N").filter((d) => gid(d) && d.g).slice(0, 2) : [];
+  const groups = !smn && available() ? G.map((x, i) => [x, i]).filter(([x]) => starts(x[2]) || starts(TOP.find((y) => y[0] === x[0])[1])).slice(0, 8) : [];
+  const cl = v.trim().toLowerCase(), grad = (smn ? [] : window.KIELIOPPI_ASTE || []).flatMap((x) => x[2]).filter((x) => x[0].includes(cl)).slice(0, 4), gw = dict.find((d) => d.gd);
   box.innerHTML = sect(L("Aiheet"), lists.filter((l) => starts((l.title[lk] || l.title.fi))).map((l) => line(`data-list="${esc(l.id)}"`, `<b>${esc((l.title[lk] || l.title.fi))}</b>`, ""))) +
     sect(L("Sanat sanastoissa"), words.sort((a, b) => a[0] - b[0]).slice(0, 8).map((x) => x[1])) +
     sect(L("Taivutus"), [...(available() ? dict : []).map((d) => line(`data-kg-open="T" data-kg-word="${d.id}"`, `<b lang="se">${esc(d.w)}</b> ${esc(d.fi)}`, esc(gname(gid(d))))), ...groups.map(([x, i]) => line(`data-kg-open="T" data-kg-group="${i}"`, `<b>${esc(x[2])}</b>`, esc(TOP.find((y) => y[0] === x[0])[1])))]) +

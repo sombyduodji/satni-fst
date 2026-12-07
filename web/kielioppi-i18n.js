@@ -115,6 +115,7 @@ window.KIELIOPPI_I18N = { nb: {}, en: {} };
   ["Sanoissa", "I ord", "In words"],
   ["Ei osumia. Kirjoita konsonantit (hk) tai sana, jossa on astevaihtelu (jahki).", "Ingen treff. Skriv konsonantene (hk) eller et ord med stadieveksling (jahki).", "No matches. Type the consonants (hk) or a word with gradation (jahki)."],
   ["Etsi aihetta, sanaa tai sääntöä", "Søk etter emne, ord eller regel", "Search topics, words or rules"],
+  ["Etsi aihetta tai sanaa", "Søk etter emne eller ord", "Search topics or words"],
   ["Kielioppi", "Grammatikk", "Grammar"],
   ["Aiheet", "Emner", "Topics"],
   ["Sanat sanastoissa", "Ord i ordlistene", "Words in the word lists"],

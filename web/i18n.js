@@ -47,7 +47,7 @@ const UI_TEXTS = {
       <p>Suunnan voi vaihtaa: saame → suomi kääntää pohjoissaamenkielisen lauseen suomeksi samoilla säännöillä kuin kuvahaku
       (sana sanalta, suuntaa antava). Myös ilman saamen näppäimistöä kirjoitettu sana löytyy (cahci = čáhci).</p>`,
     lauseHint: "Kirjoita lyhyt suomenkielinen lause. Napauta sanaa nähdäksesi tulkinnan tai vaihtaaksesi saamen sanan.",
-    lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseLimit: "Enintään 300 merkkiä kerralla: käännä pitkä teksti lause kerrallaan.", lauseUnknown: "tuntematon", lauseDidYouMean: "tarkoititko",
+    lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseLimit: "Enintään 300 merkkiä kerralla: käännä pitkä teksti lause kerrallaan.", lauseUnknown: "tuntematon", lauseLooksSme: "Teksti näyttää saamelta.", lauseSwitchSme: "Käännä saamesta suomeksi", lauseLooksFi: "Teksti näyttää suomelta.", lauseSwitchFi: "Käännä suomesta saameksi", lauseDidYouMean: "tarkoititko",
     lauseSkip: "Ohita sana", lauseResult: "Saameksi (likimääräinen, tarkista sanat)",
     lauseSearchWord: (w) => `Hae sanakirjasta: ${w}`,
     lauseReading: "Tulkinta", lauseSamiWord: "Saamen sana", lauseForm: "Muoto", lauseSmeForm: "Saamen taivutusmuoto", lauseAuto: "automaattinen",
@@ -441,7 +441,7 @@ const UI_TEXTS = {
       <p>Hvert ord vises i sin egen boks; trykk for å bytte tolkning eller samisk ord. Setningen er omtrentlig: den passer
       for korte hverdagssetninger, ikke lange eller vanskelige.</p>`,
     lauseHint: "Skriv en kort setning på finsk. Trykk på et ord for å se tolkningen eller bytte det samiske ordet.",
-    lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseLimit: "Høyst 300 tegn om gangen: oversett lang tekst én setning om gangen.", lauseUnknown: "ukjent", lauseDidYouMean: "mente du",
+    lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseLimit: "Høyst 300 tegn om gangen: oversett lang tekst én setning om gangen.", lauseUnknown: "ukjent", lauseLooksSme: "Teksten ser ut som samisk.", lauseSwitchSme: "Oversett fra samisk", lauseLooksFi: "Teksten ser ut som finsk.", lauseSwitchFi: "Oversett fra finsk til samisk", lauseDidYouMean: "mente du",
     lauseSkip: "Hopp over ordet", lauseResult: "På samisk (omtrentlig, sjekk ordene)",
     lauseSearchWord: (w) => `Søk i ordboken: ${w}`,
     lauseReading: "Tolkning", lauseSamiWord: "Samisk ord", lauseForm: "Form", lauseSmeForm: "Samisk bøyningsform", lauseAuto: "automatisk",
@@ -826,7 +826,7 @@ UI_TEXTS.en = {
   expKg: "Grammar: inflection", expKgDesc: "Inflection by group in Grammar in Word lists", expKgInfo: `<p>Grammar in Word lists gets Inflection: the inflection groups of nouns, verbs, adjectives, pronouns and numerals with rules and examples. (The consonant gradation table is always in Grammar.) You can also try which group a word of your own belongs to.</p><p>The explanations have not yet been checked by a Sámi teacher, so they may contain mistakes. Feedback helps!</p>`,
   expLauseInfo: `<p>The sentence translator turns a short Finnish sentence into North Sámi, and a North Sámi sentence into Finnish. It works only in the Finnish user interface.</p>`,
   lauseHint: "Write a short Finnish sentence. Tap a word to see how it was read or to change the Sámi word.",
-  lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseLimit: "At most 300 characters at a time: translate long text one sentence at a time.", lauseUnknown: "unknown", lauseDidYouMean: "did you mean",
+  lausePlaceholder: "saisinko yhden kahvin ja voileivän?", lauseLimit: "At most 300 characters at a time: translate long text one sentence at a time.", lauseUnknown: "unknown", lauseLooksSme: "The text looks like Sámi.", lauseSwitchSme: "Translate from Sámi", lauseLooksFi: "The text looks like Finnish.", lauseSwitchFi: "Translate from Finnish to Sámi", lauseDidYouMean: "did you mean",
   lauseSkip: "Skip word", lauseResult: "In Sámi (approximate, check the words)",
   lauseSearchWord: (w) => `Look up in the dictionary: ${w}`,
   lauseReading: "Reading", lauseSamiWord: "Sámi word", lauseForm: "Form", lauseSmeForm: "Sámi inflected form", lauseAuto: "automatic",

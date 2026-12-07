@@ -1200,7 +1200,18 @@ function showChannelNotice() {
 // Androidin DEV lisää perään koontinumeron ("1.1.0-dev.20 · 2026112215"), joten kanava voi olla myös ennen " · "
 const channelTag = (v) => { const m = /-(dev|beta)(?:\.\d+)?(?=\s|$)/i.exec(v || ""); return m ? m[1].toUpperCase() : null; };
 
+// Epänormatiiviset kirjoitusasut (käyttäjä 07.12., ihmisten kirjoittamista teksteistä tarkistettu): kun haulla ei löydy
+// mitään, haetaan normatiivisella asulla. komiššuvdna (Čálliid Lágádus, kommentti) ja komišuvdna (sdtsk.fi,
+// samediggi.fi 2025) = kommišuvdna (GiellaLT, sanakirja), myös yhdyssanoissa (soabadankomiššuvnna).
+const SME_SPELL = [[/komiššuv/g, "kommišuv"], [/komišuv/g, "kommišuv"], [/Komiššuv/g, "Kommišuv"], [/Komišuv/g, "Kommišuv"]];
+const smeSpellNormal = (s) => SME_SPELL.reduce((o, [re, to]) => o.replace(re, to), s);
 function queryDatabase(query) {
+  const rows = queryDatabaseRaw(query);
+  if (rows.length || isWildcard(query)) return rows;
+  const norm = smeSpellNormal(String(query));
+  return norm !== query ? queryDatabaseRaw(norm).map((r) => ({ ...r, spellFix: norm })) : rows;
+}
+function queryDatabaseRaw(query) {
   if (isWildcard(query)) {
     const w = wildcardQuery(query);
     // Liitetty kysymys (Boađátgo?, Leago?): loppu-? ei ollut jokeri, jos sillä ei löydy mitään (testi 2026-11-28)
@@ -6720,7 +6731,7 @@ function splitFinCompound(word) {
 // Yhdysmuoto -> perusmuoto (geaidno -> geaidnu): kuplassa osan käännös ja napautus haetaan perusmuodolla
 const cmpLemma = new Map();
 function splitCompound(word) {
-  const w = word.toLowerCase();
+  const w = smeSpellNormal(word.toLowerCase());  // soabadankomiššuvnna -> soabadan + kommišuvnna (07.12.)
   if (w.length < 8 || !/^\p{L}+$/u.test(w)) return null;
   const subs = new Set();
   for (let i = 0; i < w.length; i++) for (let j = i + 3; j <= w.length; j++) subs.add(w.slice(i, j));

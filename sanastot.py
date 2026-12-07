@@ -94,6 +94,57 @@ def sme(lemma, pos=None, tags=(), dial=None, fi=None, nb=None):
     return out
 
 
+# Tervehdykset (käyttäjä 07.12.): (osio, saame, suomi, norja, vastaus (saame, suomi, norja) tai None). Englanti: sanastot_en.
+TERV_SECTIONS = [("Tervehdys", "Hilsen", "Greetings"), ("Tavatessa", "Når man møtes", "Meeting"),
+                 ("Kiitos ja anteeksi", "Takk og unnskyld", "Thanks and sorry"), ("Hyvästit", "Avskjed", "Goodbyes"),
+                 ("Terveiset", "Hilsener", "Regards"), ("Juhlapäivät", "Høytider", "Holidays"),
+                 ("Onnittelut", "Gratulasjoner", "Congratulations"), ("Surussa", "I sorg", "Condolences")]
+_IPMEL = ("Ipmel atti!", "samoin, sinullekin (sanatarkasti: Jumala antakoon)", "i like måte, du også (ordrett: Gud gi)")
+
+
+def tervehdykset_data():
+    return [
+        (0, "Bures!", "hei, terve", "hei", ("Bures bures!", "hei hei", "hei hei")),
+        (0, "Dearvva!", "terve, moi", "hei", ("Dearvva dearvva!", "terve terve", "hei hei")),
+        (0, "Buorre iđit", "hyvää huomenta", "god morgen", _IPMEL),
+        (0, "Buorre beaivi", "hyvää päivää", "god dag", _IPMEL),
+        (0, "Buorre eahket", "hyvää iltaa", "god kveld", _IPMEL),
+        (0, "Buorre idja", "hyvää yötä", "god natt", ("Buorre idja", "hyvää yötä", "god natt")),
+        (1, "Bures boahtin", "tervetuloa", "velkommen", ("Giitu", "kiitos", "takk")),
+        (1, "Mo manná?", "miten menee?", "hvordan går det?", ("Bures dat manná", "hyvin menee", "det går bra")),
+        (1, "Veaján bures", "voin hyvin", "jeg har det bra", None),
+        (1, "Mu namma lea …", "nimeni on …", "jeg heter …", None),
+        (2, "Giitu", "kiitos", "takk", None),
+        (2, "Ollu giitu", "paljon kiitoksia", "tusen takk", None),
+        (2, "Leage buorre", "ole hyvä", "vær så god", None),
+        (2, "Buresboahtin beavdái!", "tervetuloa pöytään, ole hyvä (ruoka)", "velkommen til bords", None),
+        (2, "Ándagassii", "anteeksi", "unnskyld", None),
+        (2, "Bivddán ándagassii", "pyydän anteeksi", "jeg ber om unnskyldning", None),
+        (3, "Mana dearvan", "näkemiin (yhdelle lähtijälle)", "ha det (til én som går)", None),
+        (3, "Manni dearvan", "näkemiin (kahdelle lähtijälle)", "ha det (til to som går)", None),
+        (3, "Mannet dearvan", "näkemiin (useammalle lähtijälle)", "ha det (til flere som går)", None),
+        (3, "Báze dearvan", "näkemiin (yhdelle jäävälle)", "ha det (til én som blir)", None),
+        (3, "Báhcci dearvan", "näkemiin (kahdelle jäävälle)", "ha det (til to som blir)", None),
+        (3, "Báhccet dearvan", "näkemiin (useammalle jäävälle)", "ha det (til flere som blir)", None),
+        (3, "Oaidnaleapmái", "näkemiin, nähdään", "på gjensyn", None),
+        (3, "Oaidnalit ihttin!", "nähdään huomenna", "vi ses i morgen", None),
+        (4, "Dearvvuođat", "terveisiä", "hilsener", None),
+        (4, "Dearvvuođat ruoktot!", "terveisiä kotiin", "hilsen hjem", None),
+        (4, "Dearvvuođaiguin", "terveisin (kirjeen lopussa)", "med hilsen (i slutten av brev)", None),
+        (5, "Buorit juovllat!", "hyvää joulua", "god jul", None),
+        (5, "Lihkolaš ođđa jahki!", "onnellista uutta vuotta", "godt nytt år", None),
+        (5, "Buorit beassážat!", "hyvää pääsiäistä", "god påske", None),
+        (5, "Buriid mihcamáraid!", "hyvää juhannusta", "god sankthans", None),
+        (5, "Buori geasi!", "hyvää kesää", "god sommer", None),
+        (5, "Lihkku sámi álbmotbeivviin!", "onnea saamelaisten kansallispäivänä", "gratulerer med samefolkets dag", None),
+        (6, "Lihkku beivviin!", "onnea päivän johdosta", "gratulerer med dagen", ("Ollu giitu", "paljon kiitoksia", "tusen takk")),
+        (6, "Buori šaddanbeaivvi!", "hyvää syntymäpäivää", "god fødselsdag", ("Ollu giitu", "paljon kiitoksia", "tusen takk")),
+        (6, "Lihku dutnje!", "onnea sinulle", "gratulerer (til deg)", None),
+        (7, "Válddán oasi morrašii", "otan osaa suruunne", "jeg kondolerer", None),
+        (7, "Vuoiŋŋas ráfis", "lepää rauhassa", "hvil i fred", None),
+    ]
+
+
 def row(fi, nb, smes, note=None):
     r = {"fi": fi, "nb": nb, "sme": smes}
     if note:
@@ -433,19 +484,20 @@ def lists():
               "hint": {"fi": "kysymyssana taipuu · gii = kuka · gean = kenen · geasa = kenelle", "nb": "spørreordet bøyes · gii = hvem · gean = hvem sin · geasa = til hvem"},
               "rows": qrows})
 
-    greet = [("Bures!", "hei, terve", "hei"), ("Buorre iđit", "hyvää huomenta", "god morgen"), ("Buorre beaivi", "hyvää päivää", "god dag"),
-             ("Buorre eahket", "hyvää iltaa", "god kveld"), ("Mo manná?", "mitä kuuluu?", "hvordan går det?"),
-             ("Bures manná", "hyvin menee", "det går bra"), ("Giitu", "kiitos", "takk"), ("Ollu giitu", "paljon kiitoksia", "tusen takk"),
-             ("Bures boahtin", "tervetuloa", "velkommen"), ("Báze dearvan", "näkemiin (jäävälle)", "ha det (til den som blir)"),
-             ("Mana dearvan", "näkemiin (lähtevälle)", "ha det (til den som går)"), ("Oaidnaleapmái", "näkemiin, nähdään", "på gjensyn"),
-             ("Dearvvuođat", "terveisiä", "hilsener"),
-             # Syntymäpäivä ja muut juhlapäivät (Omniglot: Lihkku beivviin! = gratulerer med dagen)
-             ("Lihkku beivviin!", "hyvää syntymäpäivää, onnea päivän johdosta", "gratulerer med dagen")]
+    # Tervehdykset uudistettu (käyttäjä 07.12.): ei keskustelua; osiot tervehdyksistä surunvalitteluun, vastaukset rivillä.
+    # Lähteet: sanakirja ja sen esimerkit (Ipmel atti = vastaus huomenta/päivää/iltaa -tervehdyksiin), äidinkielisen puhujan
+    # vastaukset 4.12. (Veaján bures, Oaidnalit ihttin, Dearvvuođat ruoktot), käyttäjä (Dearvva dearvva, Buorre idja -vastaus,
+    # Ollu giitu onnitteluun, Mu namma lea), GiellaLT-analysaattori ja oikoluku (Manni/Mannet, Báhcci/Báhccet/Báhcet dearvan),
+    # Roavvenjárgga sámesearvi ja juovllat.wordpress (juhlapäivät, onnittelut, suru), Kárášjoga gielda, regjeringen.no.
+    GREET = tervehdykset_data()
     grows = []
-    for s, fi, nb in greet:
+    for sec, s, fi, nb, reply in GREET:
         lemma = s.rstrip("!?").lower()
         e = db.execute("SELECT id FROM dictionary WHERE lower(sme_lemma) = ?", (lemma,)).fetchone()
-        grows.append(row([fi], [nb], [{"w": [s], "id": e[0] if e else None, "fi": fi, "nb": nb}]))
+        r = row([fi], [nb], [{"w": [s], "id": e[0] if e else None, "fi": fi, "nb": nb}])
+        if reply:
+            r["reply"] = {"w": [reply[0]], "fi": reply[1], "nb": reply[2]}
+        grows.append(r)
     L.append({"id": "tervehdykset", "icon": "greet", "title": {"fi": "Tervehdykset", "nb": "Hilsener"}, "rows": grows})
     # Eläimet (elaimet.py, käyttäjä 2026-11-23): samat sanat kuin minipelissä, nyt myös sanastona
     import elaimet
@@ -595,10 +647,7 @@ SECTIONS = {
     "kysymykset": [("Kuka, mikä, millainen", "Hvem, hva, hvordan", ["gii", "mii", "goabbá", "makkár"]),
                    ("Missä, mihin, milloin", "Hvor, hvorhen, når", ["gos", "gosa", "goas", "galles"]),
                    ("Miksi, miten, montako", "Hvorfor, hvordan, hvor mange", ["manne", "mo", "galle"])],
-    "tervehdykset": [("Tervehdys", "Hilsen", ["Bures!", "Buorre iđit", "Buorre beaivi", "Buorre eahket"]),
-                     ("Kuulumiset ja kiitos", "Hvordan går det, takk", ["Mo manná?", "Bures manná", "Giitu", "Ollu giitu", "Bures boahtin"]),
-                     ("Hyvästit", "Avskjed", ["Báze dearvan", "Mana dearvan", "Oaidnaleapmái", "Dearvvuođat"]),
-                     ("Juhlapäivä", "Merkedag", ["Lihkku beivviin!"])],
+    "tervehdykset": [(t[0], t[1], [g[1] for g in tervehdykset_data() if g[0] == k]) for k, t in enumerate(TERV_SECTIONS)],
 }
 
 # Eläinten osiot (elaimet.py)
@@ -730,8 +779,6 @@ if __name__ == "__main__":
     # tervehdysten keskustelu saameksi (Máhtte ja Biret), sama kummassakin käyttöliittymässä. Sanojen napautus soittaa
     # paketoidun äänen (web/audio/s/, kolme ääntä).
     for lst in L:
-        if lst["id"] == "tervehdykset" and audio("tervehdykset-sme"):
-            lst["audio"] = audio("tervehdykset-sme")
         if lst["id"] == "luvut":
             lst["numSections"] = [{"label": lab, "playLabel": pl, "from": start, "card": None, "ord": None}
                                   for lab, pl, start in [("1–29", "1–29", 1), ("30–100", "30–100", 30), ("101–1000", "100–120", 101)]]

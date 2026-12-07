@@ -3332,3 +3332,26 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
   body:has(#welcome:not([hidden])) .home-guide-top { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; }
   #welcome .home-guide { display: none; }
 }
+
+/* Tervehdykset (07.12.): tervehdys ja sen vastaus allekkain, hyvästit taulukkona */
+.sl-card.tv { display: block; padding: 4px 14px; }
+.tv-row { padding: 9px 0; border-top: 1px solid var(--border); }
+.tv-row:first-child, .tv-bye + .tv-row { border-top: 0; }
+.tv-bye + .tv-row { border-top: 1px solid var(--border); }
+.tv-main, .tv-reply { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tv-main .tv-sme { font-weight: 600; font-size: 1.05em; }
+.tv-ui { color: var(--muted); text-align: right; margin-left: auto; min-width: 0; overflow-wrap: anywhere; }
+.tv-reply { margin-top: 4px; padding-left: 4px; font-size: .95em; }
+.tv-reply .tv-arrow { color: var(--tc, var(--accent)); margin-right: -6px; }
+.tv-reply .tv-sme { font-weight: 500; }
+.tv-bye { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 8px 12px; align-items: baseline; padding: 10px 0; }
+.tv-bh { color: var(--muted); font-size: .85em; }
+.tv-bn { color: var(--muted); font-size: .85em; }
+.tv-bc { font-weight: 600; overflow-wrap: anywhere; }
+.tv-alt { font-weight: 500; color: var(--muted); }
+
+/* Lauseen kieliehdotus (07.12.) */
+.lause-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 0; padding: 8px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); }
+.lause-switch[hidden] { display: none; }
+.lause-switch button { min-height: 36px; }
