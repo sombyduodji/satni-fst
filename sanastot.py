@@ -319,10 +319,59 @@ def lists():
     weather = [("dálki", "sää"), ("muohta", "lumi"), ("vahca", "vitilumi, uusi lumi"), ("cuoŋu", "hanki"), ("oppas", "umpilumi"),
                ("seaŋáš", "rakeinen pohjalumi"), ("njáhcu", "suojasää"), ("arvi", "sade"), ("biegga", "tuuli"), ("buolaš", "pakkanen"),
                ("liekkas", "lämmin"), ("galmmas", "kylmä"), ("beaivváš", "aurinko"), ("balva", "pilvi"), ("mierká", "sumu"),
-               ("jiekŋa", "jää"), ("stoarbma", "myrsky"), ("baján", "ukkonen")]
-    WEATHER_NB = {"seaŋáš": "sukkersnø"}  # sanakirjassa ei norjaa
+               ("jiekŋa", "jää"), ("stoarbma", "myrsky"), ("baján", "ukkonen"),
+               # Lumi ja jää laajennettu (käyttäjä 06.12.): sanakirjan omat suomen ja norjan merkitykset
+               ("čearga", "kinos"), ("šlahtti", "räntä"), ("bihci", "kuura"), ("ritni", "huurre, tykkylumi"), ("bievla", "pälvi"), ("girse", "routa"), ("jiehkki", "jäätikkö"), ("jieŋas", "jäätie"), ("muohtačalbmi", "lumihiutale"), ("láhttu", "latu"), ("sabet", "suksi"), ("gielká", "kelkka"), ("geres", "ahkio"), ("muohtaskohter", "moottorikelkka"), ("muohttit", "sataa lunta"), ("čuoigat", "hiihtää")]
+    WEATHER_NB = {"seaŋáš": "sukkersnø", "čearga": "snøskavl", "šlahtti": "sludd", "bihci": "rimfrost", "ritni": "rim", "bievla": "barmark", "girse": "tele", "jiehkki": "isbre", "jieŋas": "isvei", "muohtačalbmi": "snøfnugg", "láhttu": "løype", "sabet": "ski", "gielká": "kjelke", "geres": "pulk", "muohtaskohter": "snøskuter", "muohttit": "snø", "čuoigat": "gå på ski"}  # sanakirjassa ei norjaa tai ensimmäinen norja on toinen merkitys
     L.append({"id": "saa", "icon": "snow", "title": {"fi": "Sää ja lumi", "nb": "Vær og snø"},
               "rows": [row([fi], [WEATHER_NB.get(s) or (first(entry(s)[4]) if entry(s) else "")], [sme(s, None, [], fi=fi)]) for s, fi in weather]})
+
+    # Kalastus ja metsästys (käyttäjä 06.12.): kalat, kalastus ja metsästys; sanakirjan merkitykset, joista väärät
+    # ensimmäiset (hávga, vuoskku: "uer") korjattu
+    fishing = [("guolli", "N", "kala", "fisk"),
+               ("luossa", "N", "lohi", "laks"),
+               ("čuovža", "N", "siika", "sik"),
+               ("hávga", "N", "hauki", "gjedde"),
+               ("rávdu", "N", "rautu, nieriä", "røye"),
+               ("dápmot", "N", "tammukka, purotaimen", "ørret"),
+               ("vuoskku", "N", "ahven", "abbor"),
+               ("njáhká", "N", "made, matikka", "lake"),
+               ("soavvil", "N", "harjus", "harr"),
+               ("dorski", "N", "turska", "torsk"),
+               ("sallit", "N", "silli", "sild"),
+               ("fierbmi", "N", "verkko", "fiskegarn"),
+               ("nuohtti", "N", "nuotta", "not"),
+               ("vuogga", "N", "viehe, onki", "sluk, fiskekrok"),
+               ("stággu", "N", "vapa", "stang"),
+               ("duorgu", "N", "siima", "fiskesnøre"),
+               ("seakti", "N", "syötti", "agn"),
+               ("giehtaváđđu", "N", "pilkki", "jukse"),
+               ("bivddus", "N", "pyydys", "fangstredskap"),
+               ("fanas", "N", "vene", "båt"),
+               ("áiru", "N", "airo", "åre"),
+               ("suhkat", "V", "soutaa", "ro"),
+               ("oaggut", "V", "onkia", "fiske"),
+               ("guolástit", "V", "kalastaa", "fiske"),
+               ("guolásteaddji", "N", "kalastaja", "fisker"),
+               ("sálaš", "N", "saalis", "fangst"),
+               ("luossajohka", "N", "lohijoki", "lakseelv"),
+               ("suovastit", "V", "savustaa", "røyke"),
+               ("bivdi", "N", "metsästäjä", "jeger"),
+               ("bissu", "N", "pyssy", "gevær"),
+               ("báhčit", "V", "ampua", "skyte"),
+               ("dávgi", "N", "jousi", "bue"),
+               ("njuolla", "N", "nuoli", "pil"),
+               ("fuođđu", "N", "riista", "vilt"),
+               ("bivdolohpi", "N", "kalastuslupa, pyyntilupa", "fiskekort, jaktkort"),
+               ("ealga", "N", "hirvi", "elg"),
+               ("hurri", "N", "teeri", "orrfugl"),
+               ("čáhceloddi", "N", "sorsa", "and"),
+               ("čuonjá", "N", "hanhi", "gås"),
+               ("neahti", "N", "näätä", "mår"),
+               ("mádjit", "N", "majava", "bever"),
+               ("čeavrris", "N", "saukko", "oter")]
+    L.append({"id": "kalastus", "icon": "fish", "title": {"fi": "Kalastus ja metsästys", "nb": "Fiske og jakt"},
+              "rows": [row([fi], [nb], [sme(s_, pos, [], fi=fi, nb=nb)]) for s_, pos, fi, nb in fishing]})
 
     # Genetiivi = akkusatiivi (mu = minun, minut; käyttäjän oppikirjan mukaan 2026-11-29). Komitatiivi (käyttäjä 2026-11-23: muinna, minguin …; sama kuin lang-sme-generaattori mun+Pron+Pers+Sg1+Com)
     prons = [("minä · minun, minut · minulle · minulla · minun kanssani", "jeg · min, meg · til meg · hos meg · med meg", "mun"),
@@ -535,7 +584,12 @@ SECTIONS = {
                ["áldu", "rotnu", "sarvvis", "heargi", "miessi", "čearpmat", "vuonjal", "varit"])],
     "saa": [("Sää", "Vær", ["dálki", "beaivváš", "balva", "arvi", "biegga", "stoarbma", "baján", "mierká", "njáhcu",
                             "buolaš", "liekkas", "galmmas"]),
-            ("Lumi ja jää", "Snø og is", ["muohta", "vahca", "cuoŋu", "oppas", "seaŋáš", "jiekŋa"])],
+            ("Lumi ja jää", "Snø og is", ["muohta", "vahca", "cuoŋu", "oppas", "seaŋáš", "čearga", "muohtačalbmi", "šlahtti", "bihci",
+                                          "ritni", "bievla", "jiekŋa", "jiehkki", "jieŋas", "girse", "muohttit",
+                                          "láhttu", "sabet", "čuoigat", "gielká", "geres", "muohtaskohter"])],
+    "kalastus": [("Kalat", "Fisk", ["guolli", "luossa", "čuovža", "hávga", "rávdu", "dápmot", "vuoskku", "njáhká", "soavvil", "dorski", "sallit"]),
+                 ("Kalastus", "Fiske", ["fierbmi", "nuohtti", "vuogga", "stággu", "duorgu", "seakti", "giehtaváđđu", "bivddus", "fanas", "áiru", "suhkat", "oaggut", "guolástit", "guolásteaddji", "sálaš", "luossajohka", "suovastit"]),
+                 ("Metsästys", "Jakt", ["bivdi", "bissu", "báhčit", "dávgi", "njuolla", "fuođđu", "bivdolohpi", "ealga", "hurri", "čáhceloddi", "čuonjá", "neahti", "mádjit", "čeavrris"])],
     "pronominit": [("Yksikkö", "Entall", ["mun", "don", "son"]), ("Kaksikko", "Totall", ["moai", "doai", "soai"]),
                    ("Monikko", "Flertall", ["mii", "dii", "sii"])],
     "kysymykset": [("Kuka, mikä, millainen", "Hvem, hva, hvordan", ["gii", "mii", "goabbá", "makkár"]),

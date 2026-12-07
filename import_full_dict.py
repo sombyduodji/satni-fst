@@ -29,7 +29,6 @@ import taipumattomat
 import gradation
 import inflection_class
 import semantics
-import sme_definitions
 import sikor_freq
 import algu_related
 import kartverket_names
@@ -1369,7 +1368,9 @@ def main():
     # taulukossa ovat molempien asujen muodot (oambealle ja oarpmealle), ja luokka näytetään vain, jos ne sopivat
     inflection_class.apply(cursor)
     semantics.apply(cursor)
-    sme_definitions.apply(cursor)
+    # GiellaLT dict-sme (saamenkieliset määritelmät) ei enää mukana 06.12. alkaen: keskeneräinen ja tarkistamaton, Giellatekno
+    # pyysi poistamaan (lisenssimerkintä virheellinen). sme_definitions.py jää odottamaan sanakirjan julkaisua.
+    cursor.execute("DROP TABLE IF EXISTS sme_definitions")
     sikor_freq.apply(cursor)
     algu_related.apply(cursor)
     kartverket_names.apply(cursor)
@@ -1427,9 +1428,9 @@ if __name__ == "__main__":
         conn.commit()
         conn.close()
     elif "--vain-maaritelmat" in sys.argv:
-        # Päivittää vain saamenkieliset määritelmät (sme_definitions.py, dict-sme; nopea, ei FST-ajoa)
+        # Saamenkieliset määritelmät (dict-sme) poistettu 06.12.: taulu pois, jos se on vielä tietokannassa
         conn = sqlite3.connect(DB_FILE)
-        sme_definitions.apply(conn.cursor())
+        conn.execute("DROP TABLE IF EXISTS sme_definitions")
         conn.commit()
         conn.close()
     elif "--vain-sikor" in sys.argv:

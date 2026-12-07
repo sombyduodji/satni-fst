@@ -10,7 +10,6 @@ combines their work into one offline app.
 
 | Dictionary | Used for | Source |
 |---|---|---|
-| North Sámi (monolingual) | North Sámi definitions on the word card and in Meanings | [giellalt/dict-sme](https://github.com/giellalt/dict-sme) |
 | North Sámi → Finnish | Finnish translations, meanings and examples | [giellalt/dict-sme-fin](https://github.com/giellalt/dict-sme-fin) |
 | North Sámi → Norwegian | Norwegian translations, meanings and examples | [giellalt/dict-sme-nob](https://github.com/giellalt/dict-sme-nob) |
 | North Sámi → English | English translations (partly based on Konrad Nielsen's *Lappisk ordbok*) | [giellalt/dict-sme-eng](https://github.com/giellalt/dict-sme-eng) |

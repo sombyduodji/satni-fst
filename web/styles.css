@@ -3085,3 +3085,226 @@ p.kg-msg { display: block; }
 .kiitos-group.special li small { display: block; font-weight: 400; }
 .kiitos-nh { width: 21px; height: 20px; flex: none; overflow: visible; }
 .kiitos-hero p { text-wrap: pretty; }
+/* Parit ja Árvádus (peli2.js, käyttäjä 06.12.): omat laatat pelivalikon yläreunassa */
+.p2-tiles { display: grid; gap: 8px; margin: 2px 0 10px; }
+.p2-tile { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 58px; padding: 9px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.p2-tile.word { --tc: var(--flag-green); border-color: color-mix(in srgb, var(--flag-green) 45%, var(--border)); background: color-mix(in srgb, var(--flag-green) 10%, var(--surface)); }
+.p2-tile.pairs { --tc: var(--flag-blue); border-color: color-mix(in srgb, var(--flag-blue) 45%, var(--border)); background: color-mix(in srgb, var(--flag-blue) 9%, var(--surface)); }
+.p2-tile .pt-ico { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--tc) 18%, var(--surface)); color: var(--tc); }
+.p2-tile .pt-ico svg { width: 22px; height: 22px; }
+.p2-tile .pm-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.p2-tile .pt-name { font-weight: 700; font-size: 15.5px; }
+.p2-tile small { color: var(--muted); font-size: 13px; }
+.p2-badge { flex: none; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+.p2-badge.done { color: var(--flag-green); }
+.p2-pill { white-space: nowrap; } .p2-pill b { font-variant-numeric: tabular-nums; }
+.p2-pick h3 { margin: 12px 2px 8px; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.p2-lead { margin: 4px 2px 0; color: var(--muted); line-height: 1.45; }
+/* Parit: 4 x 5 korttia koko näytön levyisenä */
+.p2-pairs { max-width: 520px; width: 100%; margin: 0 auto; }
+.p2-pairs .peli-gname { text-align: center; }
+.p2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.p2-card { position: relative; aspect-ratio: 5 / 6; min-height: 64px; padding: 4px; border-radius: 12px; border: 1px solid var(--border); font: inherit; font-weight: 700; font-size: 14px; line-height: 1.15; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  display: grid; place-items: center; text-align: center; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; color: var(--text);
+  background: var(--btn-blue); background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .09) 0 7px, transparent 7px 14px); transition: transform .15s; }
+.p2-card:active { transform: scale(.95); }
+.p2-card.up { background: var(--surface); background-image: none; border: 2px solid var(--btn-blue); }
+.p2-card.up.sme { color: var(--accent); }
+.p2-card.ok { background: color-mix(in srgb, var(--flag-green) 16%, var(--surface)); border-color: color-mix(in srgb, var(--flag-green) 60%, var(--border)); color: var(--text); cursor: default; }
+.p2-card.long { font-size: 13px; font-weight: 600; }
+.p2-card span { display: block; max-width: 100%; overflow-wrap: normal; }
+.p2-win { margin-top: 12px; padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); text-align: center; display: grid; gap: 8px; }
+.p2-win h3 { margin: 0; font-size: 19px; }
+.p2-res { margin: 0; color: var(--muted); }
+.p2-res b { color: var(--flag-green); }
+.p2-list { list-style: none; margin: 4px 0 0; padding: 0; text-align: left; display: grid; gap: 2px; }
+.p2-list li { display: flex; gap: 10px; justify-content: space-between; padding: 6px 4px; border-top: 1px solid var(--border); }
+.p2-list li span { color: var(--muted); text-align: right; }
+/* Árvádus: 6 x 5 kirjainruudukko */
+.arv-stage { padding-bottom: 12px; }
+.arv-grid { display: grid; gap: 6px; justify-content: center; margin: 6px 0 2px; }
+.arv-row { display: grid; grid-template-columns: repeat(5, 48px); gap: 6px; }
+.arv-c { height: 48px; border-radius: 9px; border: 2px solid var(--border); display: grid; place-items: center; font-size: 22px; font-weight: 800; text-transform: lowercase; background: var(--surface); color: var(--text); }
+.arv-c.g { background: #3b8a2a; border-color: #3b8a2a; color: #fff; }
+.arv-c.y { background: #c98410; border-color: #c98410; color: #fff; }
+.arv-c.x { background: #6b6a66; border-color: #6b6a66; color: #fff; }
+.arv-msg { margin: 6px 0 0; min-height: 1.3em; font-size: 14px; font-weight: 600; color: var(--flag-red); }
+.arv-form .pw-in { letter-spacing: .25em; text-transform: lowercase; }
+.arv-form .pw-qm { margin-left: 0; align-self: center; }
+.arv-rules { margin: 0; padding: 0 0 0 4px; list-style: none; display: grid; gap: 4px; font-size: 14px; line-height: 1.4; }
+.arv-rules li.arv-k { display: flex; gap: 8px; align-items: center; }
+.arv-rules li.arv-k::before { content: ""; width: 18px; height: 18px; border-radius: 4px; flex: none; }
+.arv-rules li.g::before { background: #3b8a2a; } .arv-rules li.y::before { background: #c98410; } .arv-rules li.x::before { background: #6b6a66; }
+.arv-word { margin: 0; font-size: 18px; } .arv-word b { font-size: 22px; }
+@media (max-width: 360px) { .arv-row { grid-template-columns: repeat(5, 42px); } .arv-c { height: 42px; font-size: 19px; } }
+.p2-size { margin-bottom: 4px; } .p2-size .ps-opt { padding: 11px 12px 10px; }
+.p2-grid.r6 .p2-card { aspect-ratio: 1 / 1; }
+.p2-title { text-align: center; font-size: 15px; color: var(--accent); }
+.p2-mode.p2-off { opacity: .5; cursor: default; box-shadow: none; } .p2-mode.p2-off .pm-best { visibility: hidden; }
+/* Árvádus tiiviimmäksi (käyttäjä 06.12.: kenttä jäi näppäimistön alle): pienemmät ruudut, ? otsikkorivillä */
+.arv-stage { padding: 8px 10px 6px; }
+.arv-grid { gap: 5px; margin: 4px 0 0; }
+.arv-row { grid-template-columns: repeat(5, var(--arv-c, 42px)); gap: 5px; }
+.arv-c { height: var(--arv-c, 42px); border-radius: 8px; font-size: 20px; }
+.arv-msg { margin: 4px 0 0; min-height: 1.2em; font-size: 13px; }
+.peli-play.arv { justify-content: flex-start; gap: 8px; }
+.peli-play.arv .peli-stage { margin: 0; }
+.arv-qm { min-width: 38px; min-height: 34px; padding: 0 10px; font-size: 17px; font-weight: 800; border-radius: 99px; }
+.arv-keys { margin-top: 0; }
+.arv-sheet .arv-rules { margin: 8px 0 12px; }
+.arv-sw { margin: 0 0 12px; }
+/* (ei korkeuden mukaista pienennystä: näppäimistön avautuessa ruudut pienenivät, käyttäjä 06.12.) */
+@media (max-width: 360px) { .arv-row, .arv-c { --arv-c: 38px; } }
+/* Pelin nimi takaisin otsikkoriville ja pisteet pelikorttiin (käyttäjä 06.12. iltapäivä) */
+.peli-view.ingame #peli-title { position: static; width: auto; height: auto; overflow: hidden; clip-path: none;
+  white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: normal; line-height: 1.15; font-size: 18px; }
+.peli-view.ingame .peli-meta-head { margin-left: 0; }
+.peli-stage .peli-meta { gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+.p2-meta { justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+/* Pelikortin laskurit yhtenä ryhmänä keskellä ylhäällä (käyttäjä 06.12.) */
+.peli-stage .peli-meta { justify-content: center; gap: 6px; }
+.peli-stage .peli-meta .peli-pill { margin: 0; }
+.arv-stage .peli-meta { justify-content: center; }
+/* Árvádus: putki ja päivä kortin vasempaan yläkulmaan ruudukon viereen (käyttäjä 06.12.: ei vie korkeutta) */
+.arv-stage { position: relative; }
+.arv-stage .peli-meta { position: absolute; top: 10px; left: 10px; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0; z-index: 1; }
+.arv-stage .peli-meta .peli-pill { font-size: 13px; padding: 2px 8px; }
+.arv-stage .arv-grid { margin-top: 2px; }
+.arv-stage .peli-meta.arv-top { position: static; flex-direction: row; justify-content: center; margin-bottom: 4px; }
+/* Pelin otsikko yhdellä rivillä, pitkä liukuu edestakaisin (käyttäjä 06.12.) */
+.peli-view.ingame #peli-title, #peli-title { display: block; white-space: nowrap; overflow: hidden; text-overflow: clip; -webkit-line-clamp: unset; }
+#peli-title > span { display: inline-block; }
+#peli-title.mq > span { animation: peli-mq var(--mqt, 6s) ease-in-out infinite alternate; }
+@keyframes peli-mq { 0%, 18% { transform: translateX(0); } 82%, 100% { transform: translateX(calc(-1 * var(--mq))); } }
+@media (prefers-reduced-motion: reduce) { #peli-title.mq > span { animation: none; } #peli-title { text-overflow: ellipsis; } }
+/* Laskurit otsikkorivillä (malli B, käyttäjä 06.12.): pienet merkit, nimi saa loput tilasta */
+.peli-view.ingame .sanasto-head { gap: 6px; }
+.peli-view.ingame #peli-title { flex: 1 1 auto; min-width: 3em; }
+.peli-view.ingame .peli-meta-head { gap: 4px; }
+.peli-view.ingame .peli-meta-head .peli-pill { padding: 2px 7px; font-size: 13px; }
+/* Uusi kysymys ja vaihtoehdot liukuvat esiin (0,35 s); vastaukset hyväksytään vasta 0,45 s jälkeen */
+.peli-play .peli-stage, .peli-play .peli-opts, .peli-play .pw-form { animation: peli-in .35s cubic-bezier(.2, .7, .3, 1) both; }
+.peli-play .peli-opts { animation-delay: .06s; }
+@keyframes peli-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+/* Muistipeli: kortti kääntyy (0,3 s) */
+.p2-card.up:not(.ok) { animation: p2-flip .3s ease-out; }
+@keyframes p2-flip { from { transform: rotateY(90deg); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .peli-play .peli-stage, .peli-play .peli-opts, .peli-play .pw-form, .p2-card.up { animation: none; } }
+/* === Pelivalikko v3 (käyttäjä 06.12.): tiivis yläosa, neljä pelitapaa, pelit osioittain kahdessa sarakkeessa === */
+.pm3-stats { display: flex; gap: 6px; flex-wrap: wrap; margin: 2px 0 10px; }
+.pm3-st { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 11px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; }
+.pm3-st b { font-size: 15px; font-variant-numeric: tabular-nums; } .pm3-st small { color: var(--muted); font-size: 12.5px; }
+.pm3-st svg { width: 16px; height: 16px; }
+.pm3-lives { cursor: pointer; margin-left: auto; } .pm3-lives .pli-h svg { width: 13px; height: 13px; }
+.pm3-arv { margin-bottom: 10px; }
+/* Pelitapa: neljä tyylikästä valintaa rinnakkain, valittu nousee esiin liukuvärillä */
+.pm3-style { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 20px; background: var(--surface-alt, var(--section)); border: 1px solid var(--border); margin-bottom: 8px; }
+.pm3-style .pm3-opt { align-items: center; text-align: center; gap: 5px; padding: 9px 4px 8px; border-radius: 15px; border: 0; box-shadow: none; background: transparent; }
+.pm3-style .pm3-opt .ps-art { height: 24px; justify-content: center; transform: scale(.85); }
+.pm3-style .pm3-opt .ps-txt b { font-size: 15.5px; }
+.pm3-style .pm3-opt .ps-txt small { font-size: 11.5px; }
+.pm3-style .pm3-opt[aria-checked="true"] { box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent); }
+.ps-mem { display: grid; grid-template-columns: repeat(2, 13px); gap: 3px; }
+.ps-mem i { height: 11px; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); }
+.ps-mem i.on { background: var(--flag-green); }
+.pm3-opt[aria-checked="true"] .ps-mem i.on { background: #4ade80; }
+/* Muitte-koko */
+.pm3-size { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.pm3-sz { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.pm3-sz b { font-size: 15px; } .pm3-sz small { font-size: 11.5px; color: var(--muted); }
+.pm3-sz[aria-checked="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+/* Osiot: otsikko värillisellä merkillä, pelit kahdessa sarakkeessa */
+.pm3-sec { margin-top: 14px; }
+.pm3-sh { display: flex; align-items: baseline; gap: 8px; margin: 0 2px 7px; }
+.pm3-sh h3 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; color: var(--text); }
+.pm3-sh h3::before { content: ""; width: 18px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--sc), color-mix(in srgb, var(--sc) 40%, transparent)); }
+.pm3-sh small { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+.pm3-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .pm3-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Laatta: kuvake ja ennätys ylhäällä, nimi ja määrä alla, palkki alimpana */
+.pm3-tile.pm-row, .pm3-tile { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "ico best" "txt txt"; align-items: start; gap: 6px 6px; min-height: 0; padding: 10px 10px 9px; border-radius: 16px; text-align: left; }
+.pm3-tile .pt-ico { grid-area: ico; width: 32px; height: 32px; border-radius: 10px; margin: 0; }
+.pm3-tile .pm-best { grid-area: best; justify-self: end; flex-direction: row; gap: 4px; align-items: baseline; font-size: 12px; }
+.pm3-tile .pm-best small { font-size: 11px; }
+.pm3-tile .pm-best b { font-size: 15px; }
+.pm3-tile .pm-text { grid-area: txt; min-width: 0; }
+.pm3-tile .pt-name { font-size: 14.5px; line-height: 1.2; display: block; overflow-wrap: break-word; hyphens: auto; }
+.pm3-tile .pm-n { display: block; margin-top: 1px; font-size: 12px; }
+.pm3-tile .pm-bar { margin-top: 7px; }
+/* Muitte-laatta */
+button.pm3-tile { grid-template-areas: "ico best" "nm nm" "sm sm"; border: 1px solid var(--border); background: color-mix(in srgb, var(--tc) 9%, var(--surface)); color: var(--text); font: inherit; cursor: pointer; }
+button.pm3-tile .pm3-name { grid-area: nm; font-weight: 700; font-size: 14.5px; line-height: 1.2; overflow-wrap: break-word; }
+button.pm3-tile > small { grid-area: sm; color: var(--muted); font-size: 12px; }
+button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-mix(in srgb, var(--tc) 18%, var(--surface)); color: var(--tc); }
+.pm3-best { grid-area: best; justify-self: end; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); }
+.pm3-style .pm3-opt[aria-checked="true"] { color: #fff; background: linear-gradient(150deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 70%, #0b1220) 100%); }
+.pm3-style .pm3-opt[aria-checked="true"] .ps-txt small { opacity: .85; }
+.pm3-stats { flex-wrap: nowrap; } .pm3-st { padding: 4px 10px; min-width: 0; } .pm3-st small { white-space: nowrap; }
+.pm3-lives { padding: 4px 10px; }
+
+/* Árvit-kortti ilman tyhjää alareunaa (käyttäjä 06.12.) */
+.peli-stage.arv-stage { padding-bottom: 4px; }
+.arv-stage .arv-msg:empty { min-height: 0; margin: 0; }
+.arv-stage .arv-msg { margin: 4px 0 2px; }
+/* Árvit-logolaatta (käyttäjä 06.12., malli A) */
+.arv-logo { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "lts play" "sub play"; gap: 6px 10px; align-items: center; padding: 12px 14px; }
+.arv-lts { grid-area: lts; display: flex; gap: 5px; }
+.arv-lt { width: 34px; height: 34px; border-radius: 7px; display: grid; place-items: center; font-weight: 800; font-size: 19px; color: #fff; }
+.arv-lt.g { background: #3b8a2a; } .arv-lt.y { background: #c98410; } .arv-lt.x { background: #6b6a66; }
+.arv-lsub { grid-area: sub; font-size: 13px; color: var(--muted); }
+.arv-play { grid-area: play; align-self: center; padding: 8px 16px; border-radius: 99px; background: var(--btn-green); color: var(--on-green); font-weight: 800; font-size: 14px; white-space: nowrap; }
+.pm3-tile .pm3-unf { display: block; font-size: 12px; color: var(--accent); font-weight: 600; }
+.pm3-arv, .pm3-stats, .pm3-style, .pm3-size, .pm3-sec, .peli-rules, .pm-fresh { flex-shrink: 0; }  /* valikon osat eivät puristu (Árvit-laatan alaotsikko valui ulos) */
+/* ⚙ Peliasetukset (käyttäjä 06.12.): kieli, elämät, tulokset ja säännöt arkissa; otsikossa vain ⚙ ja kielen lyhenne */
+.peli-rules-btn.pm3-gear { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; min-height: 36px; }
+.pm3-gear .pm3-gi { width: 19px; height: 19px; flex: none; }
+.pm3-chip { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); }
+.pm3-set.still, .pm3-set.still .peli-sheet-in { animation: none; }
+.pm3-set .peli-sheet-in { text-align: start; }
+.pm3-set h3 { text-align: center; margin-bottom: 4px; }
+.pm3-set-l { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 14px 2px 6px; }
+.pm3-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 14px; background: var(--bg); }
+.pm3-seg .pl-opt, .pm3-seg .pli-opt { justify-content: center; min-height: 40px; border-radius: 11px; margin: 0; min-width: 0; white-space: normal; text-align: center; }
+.pm3-seg .pli-opt { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; padding: 6px 8px; }
+.pm3-seg .pli-opt[aria-checked="true"] { color: #fff; background: #2563eb; }
+.pm3-seg .pli-opt[aria-checked="true"] .pli-h svg { color: #fff; }
+.pm3-set-sts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pm3-set-st { background: var(--bg); border-radius: 12px; padding: 8px 4px; text-align: center; display: grid; justify-items: center; gap: 1px; }
+.pm3-set-st svg { width: 16px; height: 16px; }
+.pm3-set-st b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.pm3-set-st small { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+.pm3-set-rules { margin: 0; }
+.pm3-set .peli-actions { margin-top: 16px; }
+.pm3-set { bottom: var(--nav-h, 0px); }  /* alapalkki ei peitä Valmis-painiketta */
+.pm3-seg:has(.pl-opt) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.pm3-seg .pl-opt { flex-wrap: wrap; row-gap: 2px; padding: 6px 8px; }
+/* Muitte matalassa ikkunassa (testi 06.12.: 1280 × 720 -selaimessa ruudukko jatkui ikkunan alle): leveys korkeuden mukaan,
+   jotta kaikki kortit näkyvät vierittämättä. Puhelimessa pystyssä raja ei tule vastaan. */
+.p2-pairs { max-width: min(520px, calc((100dvh - var(--nav-h, 0px) - 200px - (var(--rows, 5) - 1) * 7px) / var(--rows, 5) * var(--ar, .8333) * 4 + 21px), 100%); min-width: min(300px, 100%); }
+.peli-mute { min-height: 36px; align-self: center; }  /* 40 × 20 oli liian pieni kosketusalue (testi 06.12.); sama korkeus kuin ⚙ */
+.peli-mute, #peli-rules-btn, #peli-close, #peli-back { flex-shrink: 0; }  /* pelissä laskurit puristivat äänipainikkeen 20 × 20:ksi (testi 06.12.) */
+/* Pelitavan alavalinnat (käyttäjä 06.12.): sama korkeus kaikissa tavoissa ja Muitten koko-rivissä, ettei alla oleva hyppää */
+.pm3-sub { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+.pm3-size .pm3-sz { min-height: 3.35em; justify-content: center; min-width: 0; }
+.pm3-size .pm3-sz b, .pm3-size .pm3-sz small { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm3-sub .pm3-sz b { font-size: 14px; }
+/* 60 sekunnin haaste: palkki pelikortin yläreunassa ja jäljellä oleva aika otsikkorivillä */
+.peli-tbar { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--text) 12%, transparent); overflow: hidden; margin: 0 2px 8px; flex-shrink: 0; }
+.peli-tbar i { display: block; height: 100%; border-radius: inherit; background: var(--flag-green); transition: width .2s linear; }
+.peli-tbar.low i { background: var(--flag-red); }
+.peli-pill.timer { position: relative; font-variant-numeric: tabular-nums; }
+.peli-pill.timer .pt-ico svg { width: 16px; height: 16px; }
+.peli-pill.timer.shake { animation: peli-shake .4s; }
+.pt-fx { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); font-size: 12px; font-weight: 800; white-space: nowrap; pointer-events: none; animation: pt-fx 1.1s ease-out forwards; }
+.pt-fx.good { color: var(--flag-green); } .pt-fx.bad { color: var(--flag-red); }
+@keyframes pt-fx { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, 12px); } }
+@media (prefers-reduced-motion: reduce) { .pt-fx, .peli-pill.timer.shake { animation: none; } .peli-tbar i { transition: none; } }
+.arv-end .arv-share { justify-self: center; min-width: 60%; }
+.pm3-size .pm3-sz { height: 3.6em; min-height: 0; padding-block: 0; gap: 0; }
+.pm3-size .pm3-sz b { font-size: 14px; line-height: 1.3; } .pm3-size .pm3-sz small { font-size: 11.5px; line-height: 1.3; }
+.peli-pill.timer .pt-ico { display: inline-flex; }
+.pm3-sub.n3 { gap: 4px; } .pm3-sub.n3 .pm3-sz { padding-inline: 2px; } .pm3-sub.n3 .pm3-sz b { font-size: 13px; } .pm3-sub.n3 .pm3-sz small { font-size: 11px; }
+.pm-fresh .link-btn { min-height: 40px; padding: 8px 14px; }  /* "Aloita kesken jäänyt peli alusta" oli 24 px korkea (testi 06.12.) */
+/* Ajastinpalkki muunnoksella (ei leveyttä): ei asettelun uudelleenlaskentaa 5 kertaa sekunnissa (yötesti 07.12.) */
+.peli-tbar i { width: 100%; transform-origin: left center; transition: transform .2s linear, background-color .3s; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .peli-tbar i { transition: none; } }

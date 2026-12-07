@@ -8,7 +8,7 @@ lopussa ongelmana. Käännökset on kirjoitettu käsin sanakirjan suomen- ja nor
 TITLES = {"luvut": "Numbers and ordinals", "viikonpaivat": "Days of the week", "kuukaudet": "Months",
           "vuodenajat": "Seasons", "aika": "Times of day", "suunnat": "Points of the compass", "suku": "Family and relatives",
           "varit": "Colours", "porot": "Reindeer", "saa": "Weather and snow", "pronominit": "Pronouns",
-          "kysymykset": "Question words", "tervehdykset": "Greetings"}
+          "kysymykset": "Question words", "tervehdykset": "Greetings", "kalastus": "Fishing and hunting"}
 
 HINTS = {"viikonpaivat": "vuossárga = Monday · vuossárgga = on Monday",
          "kuukaudet": "ođđajagemánnu = January · ođđajagemánu = January's · ođđajagemánus = in January",
@@ -27,6 +27,7 @@ SECTIONS = {
     "suku": ["Close family", "Relatives"],
     "porot": ["Reindeer and herd", "Bulls, does and calves"],
     "saa": ["Weather", "Snow and ice"],
+    "kalastus": ["Fish", "Fishing", "Hunting"],
     "pronominit": ["Singular", "Dual", "Plural"],
     "kysymykset": ["Who, what, what kind", "Where, where to, when", "Why, how, how many"],
     "tervehdykset": ["Greeting", "How are you, thanks", "Goodbyes", "Celebration"],
@@ -74,7 +75,9 @@ ROWS = {
             "oppas": ["deep untrodden snow"], "seaŋáš": ["granular snow at the bottom of the snow cover"],
             "njáhcu": ["thaw"], "arvi": ["rain"], "biegga": ["wind"], "buolaš": ["frost, freezing cold"], "liekkas": ["warm"],
             "galmmas": ["cold"], "beaivváš": ["sun"], "balva": ["cloud"], "mierká": ["fog"], "jiekŋa": ["ice"],
-            "stoarbma": ["storm"], "baján": ["thunder"]},
+            "stoarbma": ["storm"], "baján": ["thunder"],
+            "čearga": ["snowdrift"], "šlahtti": ["sleet"], "bihci": ["hoarfrost"], "ritni": ["rime on trees"], "bievla": ["bare ground (snow melted)"], "girse": ["ground frost"], "jiehkki": ["glacier"], "jieŋas": ["ice road"], "muohtačalbmi": ["snowflake"], "láhttu": ["ski track"], "sabet": ["ski"], "gielká": ["sledge"], "geres": ["pulka (sled)"], "muohtaskohter": ["snowmobile"], "muohttit": ["to snow"], "čuoigat": ["to ski"]},
+    "kalastus": {"guolli": ["fish"], "luossa": ["salmon"], "čuovža": ["whitefish"], "hávga": ["pike"], "rávdu": ["Arctic char"], "dápmot": ["trout"], "vuoskku": ["perch"], "njáhká": ["burbot"], "soavvil": ["grayling"], "dorski": ["cod"], "sallit": ["herring"], "fierbmi": ["net"], "nuohtti": ["seine net"], "vuogga": ["fishhook, lure"], "stággu": ["fishing rod"], "duorgu": ["fishing line"], "seakti": ["bait"], "giehtaváđđu": ["jig (ice fishing)"], "bivddus": ["trap, fishing gear"], "fanas": ["boat"], "áiru": ["oar"], "suhkat": ["to row"], "oaggut": ["to angle"], "guolástit": ["to fish"], "guolásteaddji": ["fisherman"], "sálaš": ["catch"], "luossajohka": ["salmon river"], "suovastit": ["to smoke (fish, meat)"], "bivdi": ["hunter"], "bissu": ["gun"], "báhčit": ["to shoot"], "dávgi": ["bow"], "njuolla": ["arrow"], "fuođđu": ["game (animals)"], "bivdolohpi": ["fishing or hunting licence"], "ealga": ["elk"], "hurri": ["black grouse"], "čáhceloddi": ["duck"], "čuonjá": ["goose"], "neahti": ["pine marten"], "mádjit": ["beaver"], "čeavrris": ["otter"]},
     "pronominit": {"mun": ["I · my, me · to me · with me · together with me"], "don": ["you · your, you · to you · with you · together with you"],
                    "son": ["he/she · his/her, him/her · to him/her · with him/her · together with him/her"],
                    "moai": ["we two · our (two), us two · to us two · with us two · together with us two"],

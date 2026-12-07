@@ -457,6 +457,28 @@ public class MainActivity extends Activity {
             DrillService.control(MainActivity.this, cmd);
         }
 
+        /** Árvit-tuloksen kuva (PNG base64) Androidin jakovalikkoon (käyttäjä 06.12.). Kuva välimuistiin ja FileProviderin
+         *  kautta, lukulupa vain vastaanottajalle; mukana lyhyt teksti. */
+        @android.webkit.JavascriptInterface
+        public boolean shareImage(String base64Png, String text) {
+            try {
+                byte[] png = android.util.Base64.decode(base64Png, android.util.Base64.DEFAULT);
+                java.io.File dir = new java.io.File(getCacheDir(), "share");
+                if (!dir.isDirectory() && !dir.mkdirs()) return false;
+                java.io.File f = new java.io.File(dir, "arvit.png");
+                try (java.io.FileOutputStream out = new java.io.FileOutputStream(f)) { out.write(png); }
+                android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
+                Intent send = new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                if (text != null && !text.isEmpty()) send.putExtra(Intent.EXTRA_TEXT, text);
+                send.setClipData(android.content.ClipData.newRawUri("", uri));
+                runOnUiThread(() -> startActivity(Intent.createChooser(send, null)));
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
         /** Suosikit ja historia JSONina (app.js: saveSettings): julkaistu sovellus tarjoaa ne BETA:lle (ShareProvider). */
         @android.webkit.JavascriptInterface
         public void shareSave(String json) {

@@ -114,6 +114,8 @@ LIST_GAMES = {"daytime": "aika", "family": "suku", "weather": "saa", "pronouns":
               # Arki yhtenä pelinä (käyttäjä 05.12.)
               "arki": ("kaupassa", "pankissa", "liikkeella"),
               "plants": "kasvit",
+              # Kalastus ja metsästys (käyttäjä 06.12.)
+              "fishing": "kalastus",
               # Ruoka ja Koti (1.4.0): yksi peli koko ryhmästä (käyttäjä 05.12.: 7–9 sanan pelit olivat liian helppoja)
               "ruoka": ("maito", "leipa", "liha", "kuivat", "juomat", "syominen"),
               "koti": ("talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut"),

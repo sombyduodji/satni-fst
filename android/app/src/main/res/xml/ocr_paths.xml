@@ -2,4 +2,6 @@
 <!-- Tekstintunnistuksen kuva välimuistissa (MainActivity.Ocr) -->
 <paths>
     <cache-path name="ocr" path="ocr/" />
+    <!-- Árvit-tuloskuva jaettavaksi (MainActivity.shareImage) -->
+    <cache-path name="share" path="share/" />
 </paths>

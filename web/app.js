@@ -1838,11 +1838,9 @@ function loadWord(id) {
   }
   const meanings = all(`SELECT * FROM meanings WHERE word_id = ? ORDER BY rowid`, [id])
     .map((m) => ({ ...m, examples: examples.get(m.lang + m.nr) || [] }));
-  // Pohjoissaamenkieliset määritelmät (sme_definitions.py, GiellaLT dict-sme)
-  let definitions = [];
-  try {
-    definitions = all(`SELECT nr, definition, synonyms, examples FROM sme_definitions WHERE word_id = ? ORDER BY nr`, [id]);
-  } catch (e) { /* vanha aineisto ilman määritelmiä */ }
+  // Pohjoissaamenkieliset määritelmät (GiellaLT dict-sme) poistettu 06.12.: sanakirja on keskeneräinen ja tarkistamaton, ja
+  // Giellatekno pyysi poistamaan sen (lisenssimerkintä oli virheellinen); julkaistaan myöhemmin samalla lisenssillä
+  const definitions = [];
   // Lisäsuomennokset käänteisestä suomi–saame-sanakirjasta (fin_also.py: gieddi -> aho, keto, vainio)
   let alsoFin = "";
   try {
@@ -3468,6 +3466,7 @@ function finPhrase(tag, pos, f, human = false) {
     if (tag === "Imprt+ConNeg") return f["Prs+ConNeg"] && `(älä) ${f["Prs+ConNeg"]}`;
     if (!person) return null;
     if (parts[0] === "Ind") return f[`${parts[1]}+${person}`];
+    if (parts[0] === "Imprt" && person === "Sg1") return f.Inf ? finNoSg1Imprt(`anna minun ${f.Inf}`) : null;
     if (parts[0] === "Cond" || parts[0] === "Pot" || parts[0] === "Imprt") return f[`${parts[0]}+${person}`];
     return null;
   }
@@ -3819,6 +3818,8 @@ const FIN_IMPERSONAL = new Set(["täytyä"]);
 const FIN_GEN_PRONOUNS = { Sg1: "minun", Sg2: "sinun", Sg3: "hänen", Du1: "meidän (2)", Du2: "teidän (2)", Du3: "heidän (2)",
                            Pl1: "meidän", Pl2: "teidän", Pl3: "heidän" };
 
+// Suomessa ei ole yksikön 1. persoonan imperatiivia (käyttäjä 06.12.): selitys ja lähin vastine
+const finNoSg1Imprt = (near) => `Ei saatavilla suomeksi, lähin vastine on: ${near}`;
 // Kielteinen muoto persoonan mukaan (mun in daga = minä en tee, jeg gjør ikke). tag on saamen ConNeg-tagi.
 function negVerbPhrase(lang, tag, person, f) {
   const plural = person.startsWith("Pl") || person.startsWith("Du");
@@ -3828,7 +3829,17 @@ function negVerbPhrase(lang, tag, person, f) {
     const prt = f.PrfPrc && (plural ? f.PrfPrc.replace(/[uy]t$/, "eet") : f.PrfPrc);
     const main = { "Ind+Prs+ConNeg": f["Prs+ConNeg"], "Ind+Prt+ConNeg": prt, "Cond+Prs+ConNeg": f["Cond+ConNeg"],
                    "Pot+Prs+ConNeg": f["Pot+ConNeg"] }[tag];
-    if (tag === "Imprt+ConNeg") return person === "Sg2" && f["Prs+ConNeg"] ? `älä ${f["Prs+ConNeg"]}` : null;
+    // Kielteinen imperatiivi kaikissa persoonissa (käyttäjä 06.12.): älä näy, älköön näkykö, älkäämme / älkää / älkööt
+    // näkykö; -kO-muoto 3. persoonan imperatiivista (näkyköön -> näkykö, olkoon -> olko). Yks. 1. persoonaa suomessa ei ole.
+    if (tag === "Imprt+ConNeg") {
+      if (person === "Sg2") return f["Prs+ConNeg"] ? `älä ${f["Prs+ConNeg"]}` : null;
+      // Kielteiselle yks. 1. persoonalle (allon) ei ole varmaa vastinetta: "älä anna minun" tarkoittaisi muuta (Giellatekno:
+      // 1. persoonan imperatiivi = kehotus / ehdotus; allon-muodolle ei käännöstä), joten vain selitys
+      if (person === "Sg1") return "Ei saatavilla suomeksi";
+      const ko = f["Imprt+Sg3"] && /(oo|öö)n$/.test(f["Imprt+Sg3"]) ? f["Imprt+Sg3"].replace(/(o|ö)\1n$/, "$1") : null;
+      const aux = { Sg3: "älköön", Du1: "älkäämme", Du2: "älkää", Du3: "älkööt", Pl1: "älkäämme", Pl2: "älkää", Pl3: "älkööt" }[person];
+      return ko && aux ? `${aux} ${ko}${person.startsWith("Du") ? " (2)" : ""}` : null;
+    }
     // Persoonaton: minun ei täydy, meidän ei täytynyt (yksikön partisiippi)
     if (FIN_IMPERSONAL.has(f.__word) && FIN_GEN_PRONOUNS[person]) {
       const m1 = { "Ind+Prs+ConNeg": f["Prs+ConNeg"], "Ind+Prt+ConNeg": f.PrfPrc, "Cond+Prs+ConNeg": f["Cond+ConNeg"], "Pot+Prs+ConNeg": f["Pot+ConNeg"] }[tag];
@@ -4177,16 +4188,6 @@ function renderMeanings(meanings) {
       html += `<div class="meaning also-meanings" lang="fi"><span class="muted" title="${esc(t("alsoFinSource"))}">${esc(t("alsoFin"))}</span> ${esc(state.alsoFin)}</div>`;
     }
   }
-  const defs = state.definitions || [];
-  // dict-sme:n esimerkit ovat yleensä jo käännösten alla (sama lähde): vain uudet näytetään
-  const shownEx = new Set(meanings.flatMap((m) => m.examples.map((ex) => ex.sme)));
-  if (defs.length) {
-    html += `<h3 class="lang-head">${esc(t("smeDef"))}</h3><div lang="se">`;
-    html += defs.map((d) => `<div class="meaning"><div class="head">${defs.length > 1 ? `<span class="nr">${d.nr}.</span>` : ""}` +
-      `${esc(d.definition)}${d.synonyms ? ` <span class="expl">(${esc(t("smeDefSyn"))} ${esc(d.synonyms)})</span>` : ""}</div>` +
-      (d.examples || "").split("\n").filter((x) => x && !shownEx.has(x)).map((x) => `<div class="example"><span class="sme">${esc(x)}</span></div>`).join("") +
-      `</div>`).join("") + `</div>`;
-  }
   // Sukulaissanat (Álgu): kielittäin, inari ja koltta ensin. Ei käännös: sama alkuperä, merkitys voi poiketa.
   const rel = state.related || [];
   if (rel.length) {
@@ -4197,11 +4198,11 @@ function renderMeanings(meanings) {
         `<div><span class="muted">${esc(t("langName")[l])}:</span> <span lang="${l}">${esc(by.get(l).join(", "))}</span></div>`).join("") +
       `<div class="muted small">${esc(t("relatedNote"))}</div></div>`;
   }
-  if (!meanings.length && !defs.length && !rel.length) html += `<p class="muted">${esc(t("noMeanings"))}</p>`;
+  if (!meanings.length && !rel.length) html += `<p class="muted">${esc(t("noMeanings"))}</p>`;
   $("panel-meanings").innerHTML = html;
   // Välilehti ilman lukumäärää ja piiloon, kun näytettävää ei ole (käyttäjä 2026-11-25: tiiviimpi välilehtirivi)
   $("meanings-tab").textContent = t("tabMeanings");
-  const empty = !meanings.length && !defs.length && !rel.length;
+  const empty = !meanings.length && !rel.length;
   $("meanings-tab").hidden = empty;
   if (empty && state.tab === "meanings") setTab("table");
 }
