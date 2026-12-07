@@ -40,7 +40,9 @@ const HOME_ICO = {
 };
 const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HOME_ICO[k]}</svg>`;
 function homeTiles() {
-  const navOn = (n) => { const b = document.querySelector(`.bottom-nav [data-nav="${n}"], [data-nav="${n}"]`); return !!b && !b.hidden && b.offsetParent !== null; };
+  // Käytössä = alapalkin painike ei ole piilotettu (hidden). Ei näkyvyyttä (offsetParent): leveällä näytöllä alapalkki on
+  // piilossa, ja Peli- ja Lause-laatat puuttuivat aloitussivulta tietokoneella (käyttäjä 07.12.)
+  const navOn = (n) => { const b = document.querySelector(`.bottom-nav [data-nav="${n}"], [data-nav="${n}"]`); return !!b && !b.hidden; };
   const t = [["sanasto", "sanasto", t_("sanastot"), () => document.querySelector('[data-nav="sanasto"]').click()]];
   if (typeof harjAvailable === "function" && harjAvailable() && typeof openHarj === "function") t.push(["harj", "harj", t_("homeHarj"), () => { openSanastot(); openHarj(null); }]);
   if (navOn("peli")) t.push(["peli", "peli", t_("navGame"), () => document.querySelector('[data-nav="peli"]').click()]);
@@ -89,6 +91,7 @@ function bindHome() {
   document.addEventListener("click", homeClick);
   document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".home-wod")) { e.preventDefault(); search(e.target.dataset.homeWord); } });
   const g = $("home-guide"); if (g) g.onclick = () => $("guide-dlg").showModal();
+  const gt = $("home-guide-top"); if (gt) gt.onclick = () => $("guide-dlg").showModal();
   const c = $("guide-close"); if (c) c.onclick = () => $("guide-dlg").close();
 }
 bindHome();

@@ -55,6 +55,8 @@
     <button class="primary-btn" id="search-btn" data-i18n-aria="search" disabled><span class="sb-label" data-i18n="search">Hae</span><svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button>
     <!-- Ohje tälle sivulle: numeroidut selitykset näkymän osien päällä (app.js: openHelp, käyttäjä 2026-11-25).
          Näkyy vain näkymissä, joille ohje on kirjoitettu (aluksi sanakortti). -->
+    <!-- Leveällä näytöllä aloitussivun Ohjeet hakurivin lopussa (käyttäjä 07.12.); kapealla se on tervehdyksen vieressä -->
+    <button type="button" id="home-guide-top" class="chip-btn home-guide-top" data-i18n="homeGuide">Ohjeet</button>
     <button type="button" class="help-btn" id="help-btn" data-i18n-aria="helpBtn" data-i18n-title="helpBtn" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button>
   </div>
   <!-- Hidas jokerihaku (*ortnega): tila ja edistyminen; hakukenttää voi muokata sillä aikaa (app.js: wildcardSearch) -->
@@ -110,7 +112,6 @@
       </section>
 
       <section id="welcome" class="card welcome" hidden>
-        <div id="welcome-lang" class="lang-switch" role="radiogroup" data-i18n-aria="uiLanguage"></div>
         <!-- Tervehdys vuorokaudenajan mukaan ja tämä päivä saameksi (app.js: renderToday) -->
         <div class="home-head"><div><h1 id="welcome-title" lang="se">Bures boahtin!</h1>
         <p id="today" class="today" lang="se"></p></div>

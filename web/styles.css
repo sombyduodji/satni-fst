@@ -1691,7 +1691,6 @@ body.drawer-layout .topbar > #sidebar-toggle { margin-right: 4px; }
 @container (max-width: 340px) {
   .settings-view .lang-switch.seg-full button { flex-direction: column; gap: 3px; padding: 6px 4px; border-radius: 12px; }
 }
-#welcome-lang { flex-wrap: wrap; justify-content: center; }
 .seg-ctl { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--chip); }
 .seg-ctl button { flex: 1; min-width: 0; padding: 8px 4px; border: 0; border-radius: 9px; background: none; color: var(--muted);
   font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -3326,3 +3325,10 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .pg-item p, .pg-list, .pg-note { margin: 3px 0 0; font-size: 14px; line-height: 1.45; }
 .pg-list { padding-left: 18px; display: grid; gap: 4px; }
 .pg-note { color: var(--muted); margin-top: 12px; }
+
+/* Aloitussivun Ohjeet: leveällä näytöllä hakurivin oikeassa reunassa, kapealla tervehdyksen vieressä (käyttäjä 07.12.) */
+.home-guide-top { display: none; }
+@media (min-width: 821px) {
+  body:has(#welcome:not([hidden])) .home-guide-top { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; }
+  #welcome .home-guide { display: none; }
+}

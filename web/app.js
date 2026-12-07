@@ -214,11 +214,11 @@ function applyStaticTexts() {
   $("random-btn").textContent = t("randomWord");
   renderExtraLangs();
 
-  // Käyttöliittymän kieli valikossa ja aloitussivulla
+  // Käyttöliittymän kieli valikossa (aloitussivulta poistettu 07.12.: kieli valitaan ensimmäisellä käynnistyksellä,
+  // ja sen voi vaihtaa valikosta ja asetuksista)
   const langButtons = Object.entries(UI_LANGUAGES).map(([code, l]) =>
     `<button role="radio" aria-checked="${code === settings.uiLang}" data-lang="${code}"` +
     `${code === settings.uiLang ? ' class="active"' : ""}>${FLAGS[code]}<span>${esc(l.name)}</span></button>`).join("");
-  $("welcome-lang").innerHTML = langButtons;
   $("drawer-lang").innerHTML = langButtons;
   renderVoiceList();
 }
@@ -1139,13 +1139,28 @@ const smsPlain = (s) => (s || "").toLowerCase().replace(/[ʹ'’ʼ]/g, "").repla
 // eikä niitä kytketä uudelleen. Julkaistussa versiossa ei mitään.
 const CHANNEL_DEFAULTS = "v1";
 // Myöhemmin lisätyt ominaisuudet: kytketään päälle kerran myös testaajille, joilla v1 on jo käytetty (satni-channel-features)
-const CHANNEL_FEATURES = { deuMt: ["DEV", "BETA"], pair: ["DEV", "BETA"], kg: ["DEV", "BETA"] };
+// Sanaparit, taivutusmuotojen käännökset ja suomennosehdotukset päälle DEVissä ja BETAssa (käyttäjä 07.12.); DEVissä
+// myös kaikki kielet ja asetukset, ml. valokuvahaun inari ja koltta sekä inari kuvan käännöskielenä (devAll)
+const CHANNEL_FEATURES = { deuMt: ["DEV", "BETA"], pair: ["DEV", "BETA"], kg: ["DEV", "BETA"], tableTr: ["DEV", "BETA"],
+  pivotFin: ["DEV", "BETA"], devAll: ["DEV"] };
+const CHANNEL_SPECIAL = {
+  devAll() {
+    settings.exp = { ...settings.exp, ...Object.fromEntries(Object.keys(DEFAULT_SETTINGS.exp).map((k) => [k, true])) };
+    settings.extraLangs = [...new Set([...settings.extraLangs, ...Object.keys(LANGUAGES).filter((l) => !LANGUAGES[l].main)])];
+    settings.skolt = true; settings.skoltViaSme = true; settings.gameSmn = true;
+    settings.ocrLangs = [...new Set([...settings.ocrLangs, "smn", "sms"])];
+    settings.ocrTargets = [...new Set([...settings.ocrTargets, "fin", "nob", "sme", "smn"])];
+  },
+};
 function applyChannelFeatures(tag) {
   let seen = [];
   try { seen = JSON.parse(localStorage.getItem("satni-channel-features") || "[]"); } catch (e) { return false; }
   const add = Object.keys(CHANNEL_FEATURES).filter((f) => CHANNEL_FEATURES[f].includes(tag) && !seen.includes(f));
   if (!add.length) return false;
-  for (const f of add) settings.exp = { ...settings.exp, [f]: true };
+  for (const f of add) {
+    if (CHANNEL_SPECIAL[f]) CHANNEL_SPECIAL[f]();
+    else settings.exp = { ...settings.exp, [f]: true };
+  }
   try { localStorage.setItem("satni-channel-features", JSON.stringify([...seen, ...add])); } catch (e) { /* yksityinen tila */ }
   saveSettings();
   return tag === "BETA";
@@ -1875,8 +1890,6 @@ function showOnly(view) {
   $("welcome").hidden = view !== "welcome";
   if (view === "welcome") {
     renderToday();
-    // Kielen valinta vain uudelle käyttäjälle: kun on hakuja tai suosikkeja, kieli vaihdetaan valikosta
-    $("welcome-lang").hidden = settings.history.length > 0 || settings.favourites.length > 0;
     if (typeof helpIntro === "function") helpIntro();
     if (typeof renderHome === "function") renderHome();
   }
@@ -10263,10 +10276,6 @@ function bindEvents() {
   $("licenses-btn").onclick = showLicenses;
   $("did-you-mean").onclick = (e) => { const b = e.target.closest("[data-q]"); if (b) search(b.dataset.q); };
   $("lic-select").onchange = (e) => showLicenseFile(e.target.value);
-  $("welcome-lang").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-lang]");
-    if (b) setUiLanguage(b.dataset.lang);
-  });
   $("sidebar-toggle").onclick = () => {
     // Avattaessa lista lyhyenä ja käännökset ajan tasalla (sanakirja on voinut latautua valikon piirtämisen jälkeen)
     if (document.body.classList.toggle("sidebar-open")) { historyExpanded = false; renderSidebar(); }

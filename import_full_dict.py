@@ -1369,7 +1369,7 @@ def main():
     inflection_class.apply(cursor)
     semantics.apply(cursor)
     # GiellaLT dict-sme (saamenkieliset määritelmät) ei enää mukana 06.12. alkaen: keskeneräinen ja tarkistamaton, Giellatekno
-    # pyysi poistamaan (lisenssimerkintä virheellinen). sme_definitions.py jää odottamaan sanakirjan julkaisua.
+    # pyysi poistamaan (lisenssimerkintä virheellinen). sme_definitions.py poistettu 07.12. (git-historiassa).
     cursor.execute("DROP TABLE IF EXISTS sme_definitions")
     sikor_freq.apply(cursor)
     algu_related.apply(cursor)

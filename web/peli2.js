@@ -446,7 +446,8 @@ function arvEndHtml(st) {
   const T = p2t(), w = arvWord(), lang = sanastoLang(), mean = w[lang] || (w.fi + (lang === "fi" ? "" : " " + T.wInFinnish));  // puuttuva käännös: suomeksi ja merkintä (testi 06.12.)
   const audio = arvSami === "sme" && !settings.gameMute && typeof canOpus !== "undefined" && canOpus && peliHasAudio(w.w);
   return `<div class="p2-win arv-end"><h3>${esc(st.won ? T.wWon(st.guesses.length) : T.wLost)}</h3>` +
-    `<button type="button" class="peli-primary arv-share" data-p2act="share">↗ ${esc(T.share)}</button>` +
+    // Jaa vain voitetusta pelistä (käyttäjä 07.12.)
+    (st.won ? `<button type="button" class="peli-primary arv-share" data-p2act="share">↗ ${esc(T.share)}</button>` : "") +
     `<p class="arv-word"><b lang="${arvSami === "smn" ? "smn" : "se"}">${esc(w.w)}</b> · ${esc(mean)}</p>` +
     `<div class="peli-actions">${audio ? `<button type="button" class="peli-secondary" data-p2act="listen">🔊 ${esc(T.wListen)}</button>` : ""}${arvSami === "sme" ? `<button type="button" class="peli-secondary" data-p2act="card">${esc(T.wOpen)}</button>` : ""}</div>` +
     `<p class="p2-res">${esc(T.wStats(st.played, st.wins, st.streak, st.bestStreak))}</p><p class="p2-res">${esc(T.wTomorrow)}</p></div>`;
@@ -518,12 +519,14 @@ function arvShareCanvas(st) {
 }
 async function arvShare(btn) {
   const T = p2t(), st = arvState();
-  if (!st || !st.done) return;
+  if (!st || !st.done || !st.won) return;
   if (btn) { if (btn.dataset.busy) return; btn.dataset.busy = "1"; setTimeout(() => delete btn.dataset.busy, 1500); }
   const text = arvShareText(st), c = arvShareCanvas(st);
   try {
     if (window.SatniApp?.shareImage) {
-      if (window.SatniApp.shareImage(c.toDataURL("image/png").split(",")[1], text)) return;
+      // Vain PNG (toDataURL palauttaa muuten "data:,"); Android tarkistaa vielä koon, tunnisteen ja mitat (07.12.)
+      const url = c.toDataURL("image/png");
+      if (url.startsWith("data:image/png;base64,") && window.SatniApp.shareImage(url.slice(22), text)) return;
       throw new Error("native");
     }
     const blob = await new Promise((r) => c.toBlob(r, "image/png"));
