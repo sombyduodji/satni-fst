@@ -135,6 +135,7 @@ function harjIcon(id) {
 }
 const HJ_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const HJ_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const HJ_GEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const HJ_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 // Asetusikkuna: aiheet ryhmittäin laattoina (kuvake, nimi, sanamäärä), sitten suunta, miettimisaika ja järjestys
@@ -200,13 +201,14 @@ function harjRenderV2(o, last) {
   const tp = (id) => `<button type="button" class="hj2-tp" data-g="list" data-v="${esc(id)}" aria-pressed="false"><span>${esc(harjTitle(id))}<small>${by[id].rows.length}</small></span><i aria-hidden="true">${HJ_CHECK}</i></button>${parts(id)}`;
   const set = (g, label, xs) => `<div class="hj2-fr"><h4 id="hj2-${g}">${esc(label)}</h4><div role="group" aria-labelledby="hj2-${g}">${xs.map(([v, x]) => opt(g, v, x)).join("")}</div></div>`;
   const n = last && harjCount(last), lt = last && last.lists.map(harjTitle);
-  el.innerHTML = `<div class="hj2" role="dialog" aria-modal="true" aria-labelledby="hj-title"><div class="sanasto-head"><h2 id="hj-title">${esc(t("harjHead"))}</h2><button type="button" class="chip-btn" data-act="close">${esc(t("close"))}</button></div><div class="stripe"><span></span><span></span><span></span><span></span></div>` +
+  el.innerHTML = `<div class="hj2" role="dialog" aria-modal="true" aria-labelledby="hj-title"><div class="sanasto-head"><h2 id="hj-title">${esc(t("harjHead"))}</h2><button type="button" class="chip-btn hj2-gear" data-act="set" aria-haspopup="dialog" aria-label="${esc(t("harjSetTitle"))}" title="${esc(t("harjSetTitle"))}">${HJ_GEAR}</button><button type="button" class="chip-btn" data-act="close">${esc(t("close"))}</button></div><div class="stripe"><span></span><span></span><span></span><span></span></div>` +
     `<div class="hj2-bd"><p class="muted small">${esc(t("harjHelp"))}</p>` +
     (last ? `<div class="hj2-last"><span><b>${esc(t("harjLast"))}</b><small>${esc(lt.slice(0, 3).join(", ") + (lt.length > 3 ? t("harjMore", lt.length - 3) : ""))} · ${n[0] ? t("harjWords", n[0]) : ""}${n[0] && n[1] ? " + " : ""}${n[1] ? t("harjTimes", n[1]) : ""}</small></span><button type="button" class="hj2-play" data-act="last" aria-label="${esc(t("harjLast"))}">${PLAY_ICON_HJ}</button></div>` : "") +
     SANASTO_GROUPS.map((g) => { const x = ids.filter((id) => harjGroup(id) === g).sort((a, b) => g.lists.indexOf(harjBase(a)) - g.lists.indexOf(harjBase(b)) || ids.indexOf(a) - ids.indexOf(b));
       return x.length ? `<section class="hj2-gr" style="--tc: var(--flag-${g.color}); --tb: var(--btn-${g.color})"><div class="hj2-sh"><h3>${esc(t("sanastoGroup_" + g.id))}</h3><button type="button" class="hj-link" data-act="grp" data-v="${g.id}"></button></div><div class="hj2-g">${x.map(tp).join("")}</div></section>` : ""; }).join("") + `</div>` +
-    `<div class="hj2-ft"><button type="button" class="hj2-set" data-act="set"><span></span><b>${esc(t("settings"))}</b></button><button type="button" class="hj-start" data-act="start">${PLAY_ICON_HJ}<span></span></button>${harjNative() ? `<p class="hj-note">${HJ_MOON}<span>${esc(t("harjScreenOff"))}</span></p>` : ""}</div>` +
-    `<div class="hj2-sheet" hidden><div role="dialog" aria-modal="true" aria-label="${esc(t("settings"))}"><div class="hj2-sh"><h3>${esc(t("settings"))}</h3><button type="button" class="chip-btn" data-act="set" aria-label="${esc(t("close"))}">✕</button></div>${set("dir", t("harjDir"), [["fi", t("harjDirFi")], ["sme", t("harjDirSme")]])}${set("think", t("harjThink"), HJ_THINK.map((x) => [x, `${x} s`]))}${set("shuffle", t("harjOrder"), [[1, t("harjShuffle")], [0, t("harjInOrder")]])}</div></div></div>`;
+    `<div class="hj2-ft"><button type="button" class="hj-start" data-act="start">${PLAY_ICON_HJ}<span></span></button></div>` +
+    `<div class="hj2-sheet" hidden><div role="dialog" aria-modal="true" aria-label="${esc(t("settings"))}"><div class="hj2-sh"><h3>${esc(t("harjSetTitle"))}</h3><button type="button" class="chip-btn" data-act="set" aria-label="${esc(t("close"))}">✕</button></div>${set("dir", t("harjDir"), [["fi", t("harjDirFi")], ["sme", t("harjDirSme")]])}${set("think", t("harjThink"), HJ_THINK.map((x) => [x, `${x} s`]))}${set("shuffle", t("harjOrder"), [[1, t("harjShuffle")], [0, t("harjInOrder")]])}` +
+    `${harjNative() ? `<p class="hj-note">${HJ_MOON}<span>${esc(t("harjScreenOff"))}</span></p>` : ""}<button type="button" class="hj-start hj2-done" data-act="set">${esc(t("harjSetDone"))}</button></div></div></div>`;
   el.dataset.mode = "setup"; el.dataset.v2 = "1";
   const opening = el.hidden;
   if (opening) el._openedAt = performance.now();
@@ -245,7 +247,8 @@ function harjSyncV2(o) {
   const [w, c] = harjCount(o), st = el.querySelector(".hj-start");
   st.querySelector("span").textContent = !o.lists.length ? t("harjPick") : c ? t("harjStartMix", w, c) : t("harjStartN", w);
   st.disabled = !o.lists.length; st.classList.toggle("off", !o.lists.length);
-  el.querySelector(".hj2-set span").textContent = [t(o.dir === "sme" ? "harjDirSme" : "harjDirFi"), `${o.think} s`, t(o.shuffle ? "harjShuffle" : "harjInOrder")].join(" · ");
+  // Aloita-painikkeessa myös suunta (asetukset ⚙-painikkeen takana, käyttäjä 07.12.)
+  if (o.lists.length) st.querySelector("span").textContent += " · " + t(o.dir === "sme" ? "harjDirSme" : "harjDirFi");
 }
 const harjGroupIds = (gid) => harjIndex.lists.map((l) => l.id).filter((id) => harjGroup(id).id === gid);
 // Asetuspaneeli auki tai kiinni; oma kerros, jotta Takaisin sulkee ensin sen

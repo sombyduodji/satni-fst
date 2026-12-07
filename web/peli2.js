@@ -7,6 +7,17 @@ const P2_TEXTS = {
   fi: {
     vLabel: "Pelin muoto", vNormal: "Tavallinen", vTimed: "⏱ 60 s", vTimedSub: "aikahaaste", vMeaning: "Käännös", vMeaningSub: "suomesta", vDict: "Sanelu", vDictSub: "korvakuulolta",
     share: "Jaa tulos", shStreak: "putki", shBest: "paras putki", shWins: "voitot", shareText: "Árvit – päivän saamen sana", shareFail: "Jakaminen ei onnistunut", copied: "Tulos kopioitu",
+    gTitle: "Pelien ohje", gDone: "Selvä", gStyles: "Pelitavat", gVariants: "Pelin muoto", gArv: "Päivän arvoitus",
+    gChoose: "Valitse oikea vastaus neljästä. Kysymys on joko saameksi tai suomeksi.",
+    gWrite: "Kirjoita sana saameksi. Vihjeet (kirjainten määrä, ensimmäinen kirjain, kuuntele) maksavat pisteen.",
+    gListen: "Kuuntele saamenkielinen sana ja valitse sen merkitys.",
+    gMemory: "Muistipeli: käännä kaksi korttia, saamen sana ja sen merkitys. Oikea pari jää näkyviin. Koko 4 × 4, 4 × 5 tai 4 × 6.",
+    gNormal: "Tavallinen: väärä vastaus vie elämän; valitse ⚙-asetuksista 3 elämää tai yksi yritys.",
+    gTimed: "⏱ 60 s: niin monta oikein kuin ehdit minuutissa. Väärä vastaus −3 s, viisi oikein peräkkäin +2 s.",
+    gMeaning: "Käännös (Čále): näet sanan suomeksi ja kirjoitat sen saameksi.",
+    gDict: "Sanelu (Čále): kuulet sanan ja kirjoitat sen saameksi. Vain sanat, joilla on äänite.",
+    gArvText: "Arvaa päivän viisikirjaiminen saamen sana kuudella yrityksellä: vihreä = oikea kirjain oikeassa paikassa, oranssi = kirjain on sanassa, harmaa = ei sanassa. Sama sana kaikille, uusi joka päivä; tuloksen voi jakaa.",
+    gRecords: "Ennätykset pidetään erikseen jokaiselle pelitavalle ja muodolle.",
     settings: "Peliasetukset", settingsBtn: "Peliasetukset", done: "Valmis", results: "Tulokset", rulesHead: "Säännöt", langShort: { sme: "Davvi", smn: "Anár" },
     secVocab: "Sanavarasto", playedShort: "pelattu", secArki: "Arki, ruoka ja koti", secGrammar: "Kielioppi", secOther: "Muut", played: (a, b) => `${a}/${b} pelattu`, memory: "Muitte", memorySub: "muista", bestMovesShort: (n) => `${n} siirtoa`,
     pairs: "Muistipeli", pairsSub: "Valitse aihe ja koko", pairsPick: "Valitse aihe", size: "Koko", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} paria`, tooFew: (n) => `${n} sanaa`, pairsHelp: "Käännä kaksi korttia: saamen sana ja sen merkitys. Oikea pari jää näkyviin.",
@@ -25,6 +36,17 @@ const P2_TEXTS = {
   nb: {
     vLabel: "Spillvariant", vNormal: "Vanlig", vTimed: "⏱ 60 s", vTimedSub: "på tid", vMeaning: "Oversett", vMeaningSub: "fra norsk", vDict: "Diktat", vDictSub: "etter gehør",
     share: "Del resultatet", shStreak: "rekke", shBest: "beste rekke", shWins: "seire", shareText: "Árvit – dagens samiske ord", shareFail: "Delingen mislyktes", copied: "Resultatet er kopiert",
+    gTitle: "Spillguide", gDone: "Greit", gStyles: "Spillmåter", gVariants: "Spillvariant", gArv: "Dagens gåte",
+    gChoose: "Velg riktig svar blant fire. Spørsmålet er enten på samisk eller norsk.",
+    gWrite: "Skriv ordet på samisk. Hint (antall bokstaver, første bokstav, lytt) koster et poeng.",
+    gListen: "Lytt til det samiske ordet og velg betydningen.",
+    gMemory: "Memory: snu to kort, det samiske ordet og betydningen. Et riktig par blir liggende med forsiden opp. Størrelse 4 × 4, 4 × 5 eller 4 × 6.",
+    gNormal: "Vanlig: feil svar koster et liv; velg 3 liv eller ett forsøk i ⚙-innstillingene.",
+    gTimed: "⏱ 60 s: så mange riktige som mulig på ett minutt. Feil svar −3 s, fem riktige på rad +2 s.",
+    gMeaning: "Oversett (Čále): du ser ordet på norsk og skriver det på samisk.",
+    gDict: "Diktat (Čále): du hører ordet og skriver det på samisk. Bare ord med lydopptak.",
+    gArvText: "Gjett dagens samiske ord på fem bokstaver på seks forsøk: grønn = riktig bokstav på riktig plass, oransje = bokstaven er i ordet, grå = ikke i ordet. Samme ord for alle, nytt hver dag; resultatet kan deles.",
+    gRecords: "Rekordene holdes for hver spillmåte og variant for seg.",
     settings: "Spillinnstillinger", settingsBtn: "Spillinnstillinger", done: "Ferdig", results: "Resultater", rulesHead: "Regler", langShort: { sme: "Davvi", smn: "Anár" },
     secVocab: "Ordforråd", playedShort: "spilt", secArki: "Hverdag, mat og hjem", secGrammar: "Grammatikk", secOther: "Andre", played: (a, b) => `${a}/${b} spilt`, memory: "Muitte", memorySub: "husk", bestMovesShort: (n) => `${n} trekk`,
     pairs: "Memory", pairsSub: "Velg emne og størrelse", pairsPick: "Velg emne", size: "Størrelse", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} par`, tooFew: (n) => `${n} ord`, pairsHelp: "Snu to kort: det samiske ordet og betydningen. Et riktig par blir liggende med forsiden opp.",
@@ -43,6 +65,17 @@ const P2_TEXTS = {
   en: {
     vLabel: "Game variant", vNormal: "Standard", vTimed: "⏱ 60 s", vTimedSub: "timed", vMeaning: "Translate", vMeaningSub: "from English", vDict: "Dictation", vDictSub: "by ear",
     share: "Share result", shStreak: "streak", shBest: "best streak", shWins: "wins", shareText: "Árvit – today's Sámi word", shareFail: "Sharing didn't work", copied: "Result copied",
+    gTitle: "How the games work", gDone: "Got it", gStyles: "Ways to play", gVariants: "Game variant", gArv: "Daily puzzle",
+    gChoose: "Choose the right answer out of four. The question is either in Sámi or in English.",
+    gWrite: "Write the word in Sámi. Hints (number of letters, first letter, listen) cost a point.",
+    gListen: "Listen to the Sámi word and choose its meaning.",
+    gMemory: "Memory: turn over two cards, the Sámi word and its meaning. A matching pair stays face up. Size 4 × 4, 4 × 5 or 4 × 6.",
+    gNormal: "Standard: a wrong answer costs a life; choose 3 lives or one try in ⚙ settings.",
+    gTimed: "⏱ 60 s: as many right as you can in one minute. A wrong answer costs 3 s, five right in a row add 2 s.",
+    gMeaning: "Translate (Čále): you see the word in English and write it in Sámi.",
+    gDict: "Dictation (Čále): you hear the word and write it in Sámi. Only words with a recording.",
+    gArvText: "Guess today's five-letter Sámi word in six tries: green = right letter in the right place, orange = the letter is in the word, grey = not in the word. The same word for everyone, a new one every day; you can share your result.",
+    gRecords: "Records are kept separately for each way to play and variant.",
     settings: "Game settings", settingsBtn: "Game settings", done: "Done", results: "Results", rulesHead: "Rules", langShort: { sme: "Davvi", smn: "Anár" },
     secVocab: "Vocabulary", playedShort: "played", secArki: "Everyday, food and home", secGrammar: "Grammar", secOther: "Other", played: (a, b) => `${a}/${b} played`, memory: "Muitte", memorySub: "remember", bestMovesShort: (n) => `${n} moves`,
     pairs: "Memory", pairsSub: "Choose a topic and size", pairsPick: "Choose a topic", size: "Size", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} pairs`, tooFew: (n) => `${n} words`, pairsHelp: "Turn over two cards: the Sámi word and its meaning. A matching pair stays face up.",
@@ -128,6 +161,31 @@ function pm3SubRow(T, P, sami, cur) {
     : [opt("normal", !peliTimed, P.vNormal, low(lives === 3 ? T.lives3 : T.lives1)), timed];
   return `<div class="pm3-size pm3-sub${items.length > 2 ? " n3" : ""}" role="radiogroup" aria-label="${esc(P.vLabel)}" style="--n:${items.length}">${items.join("")}</div>`;
 }
+// ? Pelitapojen ohje (käyttäjä 07.12.): pelitavat, niiden muodot ja Árvit yhdessä arkissa; saamen nimet valitun kielen mukaan
+function pm3Guide() {
+  pm3GuideClose(); if (pm3SetOpen) pm3SetShow(false);
+  const P = p2t(), T = pt(), sami = p2Sami(), L = PELI_SAMI[sami], lang = sami === "smn" ? "smn" : "se";
+  const item = (name, sub, text) => `<div class="pg-item"><b lang="${lang}">${esc(name)}</b>${sub ? ` <small>${esc(sub)}</small>` : ""}<p>${esc(text)}</p></div>`;
+  const sh = document.createElement("div");
+  sh.className = "peli-sheet pm3-guide";
+  sh.innerHTML = `<div class="peli-sheet-in" role="dialog" aria-modal="true" aria-label="${esc(P.gTitle)}" style="--tc: var(--flag-blue)"><h3>${esc(P.gTitle)}</h3>` +
+    `<div class="pg-sec">${esc(P.gStyles)}</div>` +
+    item(L.choose, T.choose, P.gChoose) + item(L.write, T.write, P.gWrite) + (L.listen ? item(L.listen, T.listen, P.gListen) : "") + item(P.memory, P.memorySub, P.gMemory) +
+    `<div class="pg-sec">${esc(P.gVariants)}</div><ul class="pg-list"><li>${esc(P.gNormal)}</li><li>${esc(P.gTimed)}</li><li>${esc(P.gMeaning)}</li>${sami === "sme" ? `<li>${esc(P.gDict)}</li>` : ""}</ul>` +
+    `<div class="pg-sec">${esc(P.gArv)}</div>` + item(P.word, "", P.gArvText) +
+    `<p class="pg-note">${esc(P.gRecords)}</p>` +
+    `<div class="peli-actions"><button type="button" class="peli-primary" data-p2act="guideclose">${esc(P.gDone)}</button></div></div>`;
+  $("peli-body").append(sh);
+  sh.addEventListener("click", (e) => { if (e.target === sh) pm3GuideClose(); });
+  sh.querySelector("[data-p2act=guideclose]").focus({ preventScroll: true });
+}
+function pm3GuideClose() {
+  const sh = $("peli-body").querySelector(".pm3-guide");
+  if (!sh) return false;
+  sh.remove(); $("peli-guide-btn")?.focus({ preventScroll: true });
+  return true;
+}
+window.pm3Guide = pm3Guide; window.pm3GuideClose = pm3GuideClose; window.p2t = p2t;
 // ⚙ Peliasetukset: alhaalta nouseva arkki; muutos piirtää valikon uudelleen ja arkki pysyy auki
 let pm3SetOpen = false, pm3SetAnim = false;
 function pm3SettingsHtml({ T, sami, mem, best, tried, total, rules }) {
@@ -511,6 +569,7 @@ function bindPeli2() {
   $("peli-body").addEventListener("pointerdown", (e) => { if (e.target.closest(".arv-key")) e.preventDefault(); });
   // ?-painike on otsikkorivillä (peli-meta-head), ei peli-bodyssa
   $("peli-meta-head").addEventListener("click", (e) => { if (e.target.closest("[data-p2act=help]")) { e.stopPropagation(); arvHelp(); } });
+  $("peli-guide-btn")?.addEventListener("click", () => ($("peli-body").querySelector(".pm3-guide") ? pm3GuideClose() : pm3Guide()));
   $("peli-body").addEventListener("click", (e) => {
     if (e.target.classList.contains("pm3-set")) { e.stopPropagation(); return pm3SetShow(false); }  // napautus arkin ulkopuolelle
     const vb = e.target.closest("[data-v]");
@@ -552,6 +611,7 @@ function bindPeli2() {
     if (act === "help") return arvHelp();
     if (act === "helpclose") return arvHelpClose();
     if (act === "setclose") return pm3SetShow(false);
+    if (act === "guideclose") return pm3GuideClose();
     if (act === "listen") return p2Say(arvWord().w);
     if (act === "share") return arvShare(e.target.closest("[data-p2act]"));
     if (act === "card") { const w = arvWord().w; hidePeli(); if (typeof search === "function") { search(w); peliCardReturn = location.hash; } }

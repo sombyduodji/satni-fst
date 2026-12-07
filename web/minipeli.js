@@ -372,6 +372,8 @@ function peliHead(title, back) {
   requestAnimationFrame(peliTitleFit);
   $("peli-back").hidden = !back;
   $("peli-rules-btn").hidden = back;  // säännöt vain valikossa
+  // Pelitapojen ohje (?) vain uudessa valikossa (käyttäjä 07.12.)
+  if ($("peli-guide-btn")) { $("peli-guide-btn").hidden = back || typeof window.pm3Guide !== "function"; $("peli-guide-btn").setAttribute("aria-label", window.p2t ? p2t().gTitle : "?"); }
   // Uusi valikko: ⚙ ja valitun saamen kielen lyhenne avaavat peliasetukset (kieli, elämät, tulokset, säännöt)
   if (typeof window.pm3SetToggle === "function") {
     const P = p2t(), rb = $("peli-rules-btn");
@@ -1155,6 +1157,7 @@ function closePeli() {
   if ($("peli-view").hidden) return false;
   if (window.arvHelpClose?.()) return true;  // Árvádus-ohje ensin kiinni
   if (window.pm3SetClose?.()) return true;  // peliasetukset ensin kiinni
+  if (window.pm3GuideClose?.()) return true;  // pelitapojen ohje ensin kiinni
   if (peliInnerLayer()) { renderPeliMenu(); return true; }
   hidePeli();
   return true;
