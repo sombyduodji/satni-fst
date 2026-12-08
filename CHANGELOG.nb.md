@@ -8,7 +8,7 @@ Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.c
 Nye ordlister og spill, ny startside og Øving i bunnlinjen.
 
 - **Ny startside.** Dagens ord er hovedkortet, med to av bøyningsformene (trykk på en for å åpne bøyningstabellen ved den formen) og en høyttalerknapp. *Fortsett der du slapp* starter den siste øvingen igjen. På telefon ligger verktøyene i bunnlinjen; på brede skjermer (nett og skrivebord) er de ikoner øverst til høyre, og siden har to spalter.
-- **Øving i bunnlinjen** (i toppfeltet på brede skjermer). Innstillingene (retning, tenketid, rekkefølge) ligger bak ⚙ og veiledningen bak ?.
+- **Øving i bunnlinjen** (finsk brukergrensesnitt; i toppfeltet på brede skjermer). Innstillingene (retning, tenketid, rekkefølge) ligger bak ⚙ og veiledningen bak ?.
 - **Nye ordlister**, med opptak i tre stemmer (Biret, Máhtte, Sunná, fra Divvun) og lytteøving:
   - *Hjem*: Hus og rom, Møbler, Kjøkken, Strøm og apparater, Bad og rengjøring, Verktøy.
   - *Mat*, ordnet som i butikken: Melk og egg, Brød og korn, Kjøtt og fisk, Tørrvarer, Drikke og ferdigmat.
