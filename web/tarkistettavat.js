@@ -10,13 +10,10 @@ window.TARKISTETTAVAT = {
     ["amas", "A", "eng", "strange, unknown"], ["earri", "N", "eng", "quota, amount"], ["duovdda", "N", "eng", "area"], ["olgeš", "A", "eng", "right"],
     ["maŋŋonit", "V", "eng", "to be late"], ["laktásit", "V", "eng", "to join, to be connected"], ["rumbu", "N", "eng", "drum"], ["skuolfi", "N", "eng", "owl"],
     ["girji", "N", "eng", "book"], ["lássa", "N", "eng", "glass"], ["ruonas", "N", "eng", "vegetable"], ["kálla", "N", "eng", "cabbage"],
-    ["lihkkat", "V", "fin", "nousta ylös, liikkua"], ["čearru", "N", "fin", "paljakka"], ["gákti", "N", "fin", "saamenpuku, gákti"],
+    ["gákti", "N", "fin", "saamenpuku, gákti"],
   ],
   questions: [
     { w: "viiddis", opts: ["viiddes", "viiddis"], both: true, fi: ["Kumpi on oikea muoto substantiivin edellä?", "Taulukossa on viiddes. Teksteissä yleisempi on viiddis."], nb: ["Hvilken form er riktig foran et substantiv?", "Tabellen har viiddes. I tekster er viiddis vanligere."], en: ["Which form is right before a noun?", "The table has viiddes. In texts, viiddis is more common."] },
     { w: "girjái", opts: ["girjáid"], both: false, fi: ["Onko monikon akkusatiivi girjáid?", "Oikoluku hylkää muodon. Kirjoita oikea, jos se on muu."], nb: ["Er akkusativ flertall girjáid?", "Stavekontrollen avviser formen. Skriv den riktige hvis den er en annen."], en: ["Is the accusative plural girjáid?", "The spell checker rejects it. Type the right form if it is another one."] },
-    { w: "gudni / gutni", opts: ["gudni", "gutni"], both: true, fi: ["Kumpi kirjoitusasu on oikea?", "Sana tarkoittaa kunniaa."], nb: ["Hvilken skrivemåte er riktig?", "Ordet betyr ære."], en: ["Which spelling is right?", "The word means honour."] },
-    { w: "dearvvašvuohta", opts: ["dearvvašvuohta", "dearvvasvuohta"], both: true, fi: ["Kumpi kirjoitusasu on oikea?", "Sana tarkoittaa terveyttä."], nb: ["Hvilken skrivemåte er riktig?", "Ordet betyr helse."], en: ["Which spelling is right?", "The word means health."] },
-    { w: "dassá go", opts: ["kunnes"], both: false, fi: ["Mitä tämä on suomeksi?", "Ehdotus kunnes jäi vahvistamatta."], nb: ["Hva er dette på finsk?", "Forslaget kunnes er ikke bekreftet."], en: ["What is this in Finnish?", "The suggestion kunnes is unconfirmed."] },
   ],
 };

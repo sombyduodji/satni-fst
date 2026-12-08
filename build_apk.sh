@@ -32,7 +32,7 @@ else
         --beta)  TASK=assembleGithubBeta; APK=apk/github/beta/app-github-beta.apk; OUT=dist/satni-fst-beta.apk ;;
         --play)  # Play jakaa paketin suoritintyypeittäin, joten x86_64 ei kasvata puhelimien latausta
             TASK=bundlePlayRelease; APK=bundle/playRelease/app-play-release.aab; OUT=dist/satni-fst-play.aab
-            ABIS=arm64-v8a,armeabi-v7a,x86_64 ;;
+            ABIS=arm64-v8a,armeabi-v7a,x86_64; PACKS=1 ;;  # data/ ja audio/ install-time-asset packeina (1.4.0)
         --play-testi)
             TASK=assemblePlayRelease; APK=apk/play/release/app-play-release.apk; OUT="$CACHE_DIR/satni-fst-play-testi.apk"
             ABIS=arm64-v8a,x86_64 ;;
@@ -67,7 +67,7 @@ docker run --rm \
     -w /src/android \
     satni-fst-android-build \
     gradle --quiet --no-daemon --project-cache-dir /work/project-cache \
-        -PsatniVersionName="$VERSION" -PsatniVersionCode="$VERSION_CODE" ${ABIS:+-PsatniAbis=$ABIS} "$TASK" || exit 1
+        -PsatniVersionName="$VERSION" -PsatniVersionCode="$VERSION_CODE" ${ABIS:+-PsatniAbis=$ABIS} ${PACKS:+-PsatniPacks=1} "$TASK" || exit 1
 
 # Kaikki APK:t allekirjoitetaan julkaisuavaimella (DEV ja BETA 2026-11-22). Koventaminen (yötesti 23.11.): tarkistetaan
 # allekirjoitus (apksigner verify, varmenteen SHA-256 = julkaisuavain) ja ettei APK ole debuggable; muuten koonti

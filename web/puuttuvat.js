@@ -53,8 +53,11 @@ function puuMigrate() {
 }
 const puuWords = (x) => new Set(String(x || "").toLowerCase().split(/[,;|/]/).map((w) => w.replace(/\(.*?\)/g, "").trim()).filter(Boolean));
 async function puuRepairOld() {
-  // Kertakorjaus (PUU_FIX) koskee beta.7:n jo muuntamia sanoja; numeroavaimet muunnetaan aina, kun niitä on
-  let fixed = true; try { fixed = !!localStorage.getItem(PUU_FIX); } catch (e) { /* yksityinen tila: vain numerot */ }
+  // Kertakorjaus (PUU_FIX) koski beta.7:n jo muuntamia sanoja ja tarvitsi beta.7:n sananumerot. Sanakirjan numerot ovat
+  // sen jälkeen muuttuneet (uudet tuonnit, testi 06.12.: dev ja puu-vanhat eivät täsmää), joten korjaus voisi nyt siirtää
+  // vastauksen väärälle sanalle: se on pois päältä. Numeroavaimet muunnetaan vain puu-vanhat-taulun avulla (samat numerot,
+  // joilla ne tallennettiin), ei nykyisen sanakirjan numeroilla.
+  const fixed = true;
   if (typeof db === "undefined" || !db) return;
   const s = puuStore(), todo = [];
   for (const [lang, marks] of Object.entries(s)) {
@@ -63,13 +66,11 @@ async function puuRepairOld() {
     for (const [key, m] of Object.entries(marks)) {
       const num = /^\d+$/.test(key);
       if (fixed && !num) continue;
-      const ids = num ? [+key] : all("SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ?", key.split("|").slice(0, 2)).map((r) => r.id);
-      if (!ids.length) continue;
+      if (!num) continue;
+      const ids = [+key];
       const cur = all(`SELECT d.id, d.sme_lemma AS lemma, d.pos, COALESCE(d.${col}, '') AS tr, EXISTS (SELECT 1 FROM missing_tr x WHERE x.word_id = d.id) AS miss FROM dictionary d WHERE d.id = ?`, [ids[0]])[0];
       // Nykyinen sana on ollut kysyttävänä (puuttuvien listalla eikä käännöstä): vastaus kuuluu sille
-      const asked = cur && cur.miss && !cur.tr.trim();
-      const tw = puuWords(cur?.tr), same = [...puuWords(m.s)].some((w) => tw.has(w));
-      todo.push({ lang, key, num, ids, cur, keep: asked || same });
+      todo.push({ lang, key, num, ids, cur, keep: false });
     }
   }
   const need = todo.filter((x) => x.num || !x.keep);
@@ -89,7 +90,8 @@ async function puuRepairOld() {
   for (const x of need) {
     const marks = s2[x.lang]; if (!marks || !marks[x.key]) continue;
     const old = x.keep ? null : x.ids.map((i) => map.get(i)).find((o) => o && (o.f & PUU_BIT[x.lang]));
-    const to = old ? `${old.l}|${old.p}` : x.num && x.cur ? `${x.cur.lemma}|${x.cur.pos}` : null;
+    // Vanhan taulun sana (tallennushetken numero); ilman sitä avain jää ennalleen (ei arvata nykyisillä numeroilla)
+    const to = old ? `${old.l}|${old.p}` : null;
     if (!to || to === x.key) continue;
     if (!marks[to]) marks[to] = marks[x.key];
     delete marks[x.key]; moved++;

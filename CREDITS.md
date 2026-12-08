@@ -10,7 +10,6 @@ combines their work into one offline app.
 
 | Dictionary | Used for | Source |
 |---|---|---|
-| North Sámi (monolingual) | North Sámi definitions on the word card and in Meanings | [giellalt/dict-sme](https://github.com/giellalt/dict-sme) |
 | North Sámi → Finnish | Finnish translations, meanings and examples | [giellalt/dict-sme-fin](https://github.com/giellalt/dict-sme-fin) |
 | North Sámi → Norwegian | Norwegian translations, meanings and examples | [giellalt/dict-sme-nob](https://github.com/giellalt/dict-sme-nob) |
 | North Sámi → English | English translations (partly based on Konrad Nielsen's *Lappisk ordbok*) | [giellalt/dict-sme-eng](https://github.com/giellalt/dict-sme-eng) |
@@ -255,7 +254,20 @@ interface plays the North Sámi only). The Finnish was synthesised offline with
 AI's Chatterbox, MIT; its training data and attribution are listed in the model card). The voice is modelled on a
 [LibriVox recording](https://archive.org/details/salmelan_heinatalkoot_1509_librivox) read by **Harri Tapani Ylilammi**
 (public domain). The generated audio carries Resemble AI's inaudible Perth watermark. The North Sámi is Divvun's and
-Giellatekno's speech synthesis, voices Biret and Máhtte, with Divvun's permission (see Pronunciation).
+Giellatekno's speech synthesis, voices Biret, Máhtte and Sunná, with Divvun's permission (see Pronunciation).
+The single-word clips (`web/audio/s/`, every tappable North Sámi word in the word lists and every word of the topic
+games, in all three voices) and the listening-practice clips (`web/audio/w/`: Finnish by Chatterbox Finnish, Harri;
+North Sámi by Divvun) are made the same way and included in the app, so they play without a network connection.
+
+## Greetings word list
+
+The greetings, replies and wishes in the Greetings list ([`sanastot.py`](sanastot.py), `tervehdykset_data`) were checked
+against the GiellaLT dictionaries and their examples (for example *Buorre iđit · Ipmel atti*), a North Sámi textbook,
+[Oahpa](https://oahpa.no/) and public Sámi greeting lists: Roavvenjárgga sámesearvi (Rovaniemi Sámi association), the
+*juovllat* greetings blog, Kárášjoga gielda, the Norwegian government's and the Sámi Parliaments' greetings (*Lihkku sámi
+álbmotbeivviin*; Saamelaiskäräjät's *Tervehdyksiä saamen kielillä*, Sámás muinna campaign: *Buori sámi
+álbmotbeaivvi*, *Buori ustibabeaivvi*, *Buori iehčanasvuođabeaivvi*). The dual and plural goodbyes (*Manni / Mannet dearvan*, *Báhcci / Báhccet dearvan*) are from GiellaLT's
+lang-sme and the Divvun speller. Short set phrases like these are not copyrighted; the sources are named as thanks.
 
 ## Mini game
 
@@ -264,7 +276,8 @@ chosen from the dictionary by ranking words that are common both in the North S�
 subtitles. The ranking used [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (Hermit Dave,
 OpenSubtitles 2018 frequency lists, content CC BY-SA 4.0); the lists themselves are not included. The animal words
 are the same as in the Máhtte learning game. The spoken feedback for weekdays, seasons, months and question words is
-Divvun's speech synthesis, voice Biret, with Divvun's permission.
+Divvun's speech synthesis, voice Biret, with Divvun's permission. The topic games also play the North Sámi word itself from the bundled
+single-word clips (see Spoken word lists).
 
 The clock game and the clock times in listening practice ([`kello.py`](kello.py), `web/data/kello.json`) use the North
 Sámi time expressions of GiellaLT's clock transducer in lang-sme (`transcriptor-clock-digit2text`, GPL-3.0): *beal

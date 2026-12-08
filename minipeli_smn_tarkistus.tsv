@@ -24,9 +24,12 @@ goabbá	kumpi	hvilken av de to	kuábáš	kuábbáš, kuábbáš peri, kuábbáš
 Giitu	kiitos	takk		kiijtos, kijtto, spaassip, takkâ	
 Oaidnaleapmái	näkemiin	på gjensyn		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
 Dearvvuođat	terveisiä	hilsener			
-lohkat	lukea, opiskella	lese, telle	ettâđ	luuhâđ, lyeštiđ, máttááttâllâđ, oppâđ	
+lohkat	lukea	lese	ettâđ	luuhâđ, lyeštiđ	
 ollis	koko, kokonainen	hel, full	ubâ	heeilâ, oles, stuárudâh, ubbâ, ubâ, ubâlâš	
+bidjat	laittaa	sette	pieijâđ	laannâđ, läjidiđ, málástâllâđ, mälistiđ, pevviruššâđ, vierâdiđ	
 olmmái	ystävä, kaveri	mann, venn	almai	kyeimi, skippáár, ustev, veerdi	
+sávvat	toivoa	ønske	tuáivuttiđ	tuáivuđ	
+ráhkadit	valmistaa	lage	rähtiđ	rahtâččiđ, valmâštiđ	
 eanet	enemmän	mer		eenâb, enâbiššáá, paijeel, čyevtib	
 doaivut	toivoa, luulla	håpe, tro	nabdeđ	epidiđ, iäpádâllâđ, jurdeđ, oskođ, tuáivuđ, vaarrâđ	
 rievdadit	muuttaa	forandre	nubástuttiđ	mutteđ, nubásmittiđ, rievdâdiđ, varriistâllâđ, varriđ	
@@ -79,6 +82,7 @@ kapihtal	luku, kappale	kapittel		káppálâh, kápuluh, loho, pittá, stukkâ
 bistevaš	pysyvä	varig, fast	pištee	fastâ, pisovâš, pissoo, pištevâš	
 siivui	kiltti	snill, rolig	sijvuu	nánnáá	
 sirdin	siirto	flytting, overføring			
+vuokta	tukka	hår	vuoptâ	vuoptah	
 doahttalit	noudattaa määräyksiä, totella	akte, overholde		jiäháttâllâđ, jáháttâllâđ, kiäldálittiđ, paittuđ, tottâliđ	
 neahtta	netti	nett	netti		
 imaš	kummallinen, ihmeellinen	merkelig		imâšlâš, komálâš, omâslâš, oomâs, suámálâš, ärttig	
@@ -89,7 +93,7 @@ sihkkarvuohta	turvallisuus, varmuus	sikkerhet		torvolâšvuotâ, visesvuotâ
 illudit	ilahtua	glede seg	ilodiđ	iloskiđ, ilosmiđ, ávugyettiđ	
 teáhter	teatteri	teater	teatter		
 várrepresideanta	varapresidentti	visepresident			
-surgat	surullinen	sørgelig, forskrekkelig	surgâd	murrâšlâš, murâšlâš, sorolâš	
+surgat	surullinen	sørgelig	surgâd	murrâšlâš, murâšlâš, sorolâš	
 almennet	yhteismaa, yleismaa	allmenning			
 gráda	aste	grad, rad		cekki, muddo, tääsi	
 gihppu	nippu, kimppu	bunt, klase		haŋkkâ, kiemârdâs, kiästu, punttâ, sparro, čoovdâkiästu	
@@ -138,6 +142,9 @@ goabbá	kumpi	hvilken av de to	kuábáš	kuábbáš, kuábbáš peri, kuábbáš
 galles	monelta	hva tid			
 gáhttu	kissa	katt	káttu	kaasi, kissá	
 beahceloddi	metso	storfugl		kuáppil, čuhčá	
+rotnu	maho vaadin	gjeldsimle	ronno		
+heargi	ajoporo, kuohittu urosporo	kjørerein	ergi	läbžiloje, vuájáán, vyeijimergi	
+vuonjal	vuonelo, naarasporo toisella ikävuodella	simle i toårsalderen	vuonjâl		
 eanamuorji	mansikka	jordbær	eennâmmyerji	mansik, mansikka	
 lávki	sipuli	løk	lävkki	siipuul	
 kálla	kaali	kål		kaali, kaalâ	
@@ -157,32 +164,56 @@ muoŧŧá	äidin nuorempi sisar	mors yngre søster	muáđá
 siessá	isän sisar	fars søster	siäsá		
 eahki	isän vanhempi veli	fars eldre bror	eehi		
 čeahci	isän nuorempi veli	fars yngre bror	čeeci		
-rotnu	maho vaadin	gjeldsimle	ronno		
-heargi	ajoporo, kuohittu urosporo	kjørerein	ergi	läbžiloje, vuájáán, vyeijimergi	
-vuonjal	vuonelo, naarasporo toisella ikävuodella	simle i toårsalderen	vuonjâl		
 arvi	sade	regn		arve-, arven, arvesiiđâr, arvešoŋŋâ, njuáskáduh, raddâ	
 njáhcu	suojasää	tøvær		kolgonjäbbi, njabbuđ, njuáskáduh, njäbbi, njäbbiđ	
 vahca	vitilumi, uusi lumi	nysnø		vasme	
 oppas	umpilumi	snø uten spor			
 seaŋáš	rakeinen pohjalumi	sukkersnø			
+šlahtti	räntä	sludd			
+bihci	kuura	rimfrost		pice, rine	
+ritni	huurre, tykkylumi	rim		pice, rine	
 moai	me kaksi	vi to	muoi		
 doai	te kaksi	dere to	tuoi		
 mii	me	vi		mij, muoi	
 Bures!	hei, terve	hei		puurist, pyereest, pyeŋes, tiervâ, tiervâs	
+Dearvva!	terve, moi	hei		puurist, pyereest, pyeŋes, tiervâ, tiervâs	
 Buorre iđit	hyvää huomenta	god morgen			
 Buorre beaivi	hyvää päivää	god dag			
 Buorre eahket	hyvää iltaa	god kveld			
-Mo manná?	mitä kuuluu?	hvordan går det?			
-Bures manná	hyvin menee	det går bra			
+Buorre idja	hyvää yötä	god natt			
+Bures boahtin	tervetuloa	velkommen		pyereestpuáttim, pyeripuáttim, tiervâpuáttim	
+Mo manná?	miten menee?	hvordan går det?			
+Veaján bures	voin hyvin	jeg har det bra			
+Mu namma lea …	nimeni on …	jeg heter …			
 Giitu	kiitos	takk		kiijtos, kijtto, spaassip, takkâ	
 Ollu giitu	paljon kiitoksia	tusen takk			
-Bures boahtin	tervetuloa	velkommen		pyereestpuáttim, pyeripuáttim, tiervâpuáttim	
-Báze dearvan	näkemiin (jäävälle)	ha det (til den som blir)		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
-Mana dearvan	näkemiin (lähtevälle)	ha det (til den som går)		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
+Leage buorre	ole hyvä	vær så god			
+Buresboahtin beavdái!	tervetuloa pöytään, ole hyvä (ruoka)	velkommen til bords			
+Ándagassii	anteeksi	unnskyld		adde addâgâs, addâgâs, pivdeđ addâgâs, áánnuđ addâgâs	
+Bivddán ándagassii	pyydän anteeksi	jeg ber om unnskyldning			
+Mana dearvan	näkemiin (yhdelle lähtijälle)	ha det (til én som går)		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
+Manni dearvan	näkemiin (kahdelle lähtijälle)	ha det (til to som går)		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
+Mannet dearvan	näkemiin (useammalle lähtijälle)	ha det (til flere som går)		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
+Báze dearvan	näkemiin (yhdelle jäävälle)	ha det (til én som blir)		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
+Báhcci dearvan	näkemiin (kahdelle jäävälle)	ha det (til to som blir)		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
+Báhccet dearvan	näkemiin (useammalle jäävälle)	ha det (til flere som blir)		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
 Oaidnaleapmái	näkemiin, nähdään	på gjensyn		päccee tiervân, pääcciđ tiervân, pääsi tiervân	
+Oaidnalit ihttin!	nähdään huomenna	vi ses i morgen			
 Dearvvuođat	terveisiä	hilsener			
-Lihkku beivviin!	hyvää syntymäpäivää, onnea päivän johdosta	gratulerer med dagen			
-dot	tuo (kauempana)	den lengst borte	tot	toovl, tovben, tovgo, tuo, tuogu, tuot	
+Dearvvuođat ruoktot!	terveisiä kotiin	hilsen hjem			
+Dearvvuođaiguin	terveisin (kirjeen lopussa)	med hilsen (i slutten av brev)			
+Buorit juovllat!	hyvää joulua	god jul			
+Lihkolaš ođđa jahki!	onnellista uutta vuotta	godt nytt år			
+Buori sámi álbmotbeaivvi!	hyvää saamelaisten kansallispäivää	god samefolkets dag			
+Buori ustibabeaivvi!	hyvää ystävänpäivää	god valentinsdag			
+Buorit beassážat!	hyvää pääsiäistä	god påske			
+Buriid mihcamáraid!	hyvää juhannusta	god sankthans			
+Buori geasi!	hyvää kesää	god sommer			
+Lihkku beivviin!	onnea päivän johdosta	gratulerer med dagen			
+Buori šaddanbeaivvi!	hyvää syntymäpäivää	god fødselsdag			
+Lihku dutnje!	onnea sinulle	gratulerer (til deg)			
+Válddán oasi morrašii	otan osaa suruunne	jeg kondolerer			
+Vuoiŋŋas ráfis	lepää rauhassa	hvil i fred			
 diekko	siinä	der	tiegu	nuuvt, tagopeht, tast, tastan, taste, tie	
 duos	tuossa, tuosta	akkurat der		tuo, tuogu, tuođee	
 ruovttus	kotona	hjemme		koođijn, kuáttun, pääihist	
@@ -196,11 +227,41 @@ berret	pitäisi	burde	perriđ
 vuolláičálus	allekirjoitus	underskrift		vuáláčáálus, vuáláčäällim	
 gáhtta	katu	gate		kaatâ, káátu	
 njuolgga	suoraan	rett		njuolgist, njuolgâ	
-iđitborramuš	aamiainen	frokost		iiđeedpittá, iđedâs, iđedâsmäälis, iđedâspurrâmuš	
-lunša	lounas	lunsj		koskâpeivimäälis, maadâuárji, maadâviestâr, peivimäälis, sävrispieggâ, uárji	
 gaskkas	kataja	einer	kooskâst	riätká, rátká, ráđkká	
 bárku	kaarna	bark		pecikorrâ, párkku	
 beassi	tuohi	never	piervâl	naarvâ, pessi	
+njáhká	made, matikka	lake		njäähi	
+seakti	syötti	agn		septi, sieptâs, siäptuđ	
+luossajohka	lohijoki	lakseelv			
+dávgi	jousi	bue		táávgáš, tävgi	
+fuođđu	riista	vilt	pivdoellee		
+bivdolohpi	kalastuslupa, pyyntilupa	fiskekort, jaktkort			
+keaksa	keksi	kjeks			
+jáffu	jauho	mel		jávvu, jáávuh	
+biergodáigi	jauheliha	kjøttdeig		millum piärgu, millumpiärgu	
+kakáo	kaakao	kakao			
+pizza	pizza	pizza			
+iđitborramuš	aamiainen	frokost		iiđeedpittá, iđedâs, iđedâsmäälis, iđedâspurrâmuš	
+lunša	lounas	lunsj		koskâpeivimäälis, maadâuárji, maadâviestâr, peivimäälis, sävrispieggâ, uárji	
+dáhkki	katto	tak	täkki	káttu, káttudiđ	
+basadanlatnja	kylpyhuone	bad			
+lohkki	kansi	lokk	lohhee	lokke, olgooš, tekkâ, uulguš	
+mugga	muki	mugge	kánnu		
+giehtatelefovdna	kännykkä	mobiltelefon		kánnyk, kännyk, mätkipuhelin	
+šámpu	shampoo	sjampo			
+basttat	pihdit	tang		poostah, poostâs, tooŋgih	
+gakcut	kiivetä	klatre		korŋiđ, kuánttuđ, kuárŋuliđ, kuárŋuđ	
+riŋget	soittaa puhelimella	ringe	suáittiđ		
+lohkat	lukea	lese	ettâđ	luuhâđ, lyeštiđ	
+ráhkadit	valmistaa	lage	rähtiđ	rahtâččiđ, valmâštiđ	
+duddjot	tehdä käsitöitä	gjøre håndarbeid	tuáijuđ	tuoijuđ, tuájáruššâđ	
+govvet	valokuvata	fotografere	kuvviđ		
+čuojahit	soittaa soitinta	spille (instrument)	suáittiđ		
+vuokta	tukka	hår	vuoptâ	vuoptah	
+skávžá	parta	skjegg	njäävvil	siämu, siämuluđ	
+fáhcca	tumppu	vott	vaccâ		
+surgat	surullinen	sørgelig	surgâd	murrâšlâš, murâšlâš, sorolâš	
+árgi	pelokas	redd	ärgi	palolâš, pooliš	
 mun lean	minä olen	jeg er			
 don leat	sinä olet	du er			
 son lea	hän on	han, hun er			

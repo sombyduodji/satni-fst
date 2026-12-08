@@ -15,6 +15,7 @@ norjalaiset kirjaimet korjataan (ks. CREDITS.md: "Changes made to the dictionary
 import sqlite3
 import subprocess
 import os
+import shutil
 import re
 import glob
 import sys
@@ -28,7 +29,6 @@ import taipumattomat
 import gradation
 import inflection_class
 import semantics
-import sme_definitions
 import sikor_freq
 import algu_related
 import kartverket_names
@@ -1368,7 +1368,9 @@ def main():
     # taulukossa ovat molempien asujen muodot (oambealle ja oarpmealle), ja luokka näytetään vain, jos ne sopivat
     inflection_class.apply(cursor)
     semantics.apply(cursor)
-    sme_definitions.apply(cursor)
+    # GiellaLT dict-sme (saamenkieliset määritelmät) ei enää mukana 06.12. alkaen: keskeneräinen ja tarkistamaton, Giellatekno
+    # pyysi poistamaan (lisenssimerkintä virheellinen). sme_definitions.py poistettu 07.12. (git-historiassa).
+    cursor.execute("DROP TABLE IF EXISTS sme_definitions")
     sikor_freq.apply(cursor)
     algu_related.apply(cursor)
     kartverket_names.apply(cursor)
@@ -1394,6 +1396,10 @@ def main():
     conn.commit()
     conn.execute("VACUUM;")
     conn.close()
+    # Edellinen tietokanta talteen: omistusliitedata (satni-px.db) on sanan tunnisteella, ja uusi hakusana siirtää
+    # tunnisteita (05.12.: dassá go siirsi 59 330 sanaa). Numeroi px uudelleen: python3 px_remap.py satni.db.edellinen satni.db web/data/satni-px.db.gz
+    if os.path.exists(DB_FILE):
+        shutil.copy(DB_FILE, DB_FILE + ".edellinen")
     os.replace(tmp_db, DB_FILE)
 
     print("\nSanaluokka      sanoja   joilla taivutusmuotoja")
@@ -1422,9 +1428,9 @@ if __name__ == "__main__":
         conn.commit()
         conn.close()
     elif "--vain-maaritelmat" in sys.argv:
-        # Päivittää vain saamenkieliset määritelmät (sme_definitions.py, dict-sme; nopea, ei FST-ajoa)
+        # Saamenkieliset määritelmät (dict-sme) poistettu 06.12.: taulu pois, jos se on vielä tietokannassa
         conn = sqlite3.connect(DB_FILE)
-        sme_definitions.apply(conn.cursor())
+        conn.execute("DROP TABLE IF EXISTS sme_definitions")
         conn.commit()
         conn.close()
     elif "--vain-sikor" in sys.argv:

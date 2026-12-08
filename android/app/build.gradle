@@ -25,6 +25,10 @@ android {
     // Kaksi versiota samasta koodista: github = APK GitHub-julkaisuun, play = Google Play (tiedostoista poistetaan
     // rahalliseen tukeen liittyvä, ks. PlayAssets). Sama applicationId ja allekirjoitusavain, joten Play-versio
     // päivittyy APK:n päälle ja päinvastoin.
+    // Google Play (1.4.0): sanakirjadata ja äänet install-time-asset packeina (../datapack, ../audiopack), koska
+    // yhdessä APK oli ~206 Mt ja Playn perusmoduulin raja on 200 Mt. Pakettit tulevat vain App Bundleen; GitHubin APK,
+    // Play-testi-APK, työpöytä ja verkko sisältävät tiedostot kuten ennenkin.
+    assetPacks = [":datapack", ":audiopack"]
     flavorDimensions "store"
     productFlavors {
         github { dimension "store" }
@@ -152,7 +156,7 @@ abstract class PlayAssets extends DefaultTask {
         sources.files.each { file ->
             def text = edits[file.name](file.getText("UTF-8"))
             // kahvi/kaffe kokonaisena sanana: lausekääntäjän esimerkki "saisinko yhden kahvin" ei ole tukilinkki (1.0.0)
-            def left = (text =~ /(?i)coffee|\bkahvi(t)?\b|\bkaffe\b|supportNote|supportThanks|ja tue|og støtt|menuSupport: "(Tue|Støtt)"|>Tue</)
+            def left = (text =~ /(?i)coffee|\bkahvi(t)?\b|\bkaffe\b|supportNote|supportThanks|ja tue\b|og støtt\b|menuSupport: "(Tue|Støtt)"|>Tue</)
             if (left.find()) throw new GradleException("Play-versioon jäi tukilinkin tekstiä (${file.name}): ${left.group()}")
             new File(out, file.name).setText(text, "UTF-8")
         }
@@ -168,5 +172,9 @@ androidComponents {
     onVariants(selector().withFlavor("store", "play")) { variant ->
         variant.sources.assets.addGeneratedSourceDirectory(playAssets, { it.outputDir })
         variant.androidResources.ignoreAssetsPatterns.add("coffee.svg")
+        // build_apk.sh --play (-PsatniPacks=1): data/ ja audio/ vain asset packeissa, ei perusmoduulissa
+        if (project.findProperty("satniPacks") == "1") {
+            variant.androidResources.ignoreAssetsPatterns.addAll(["<dir>data", "<dir>audio"])
+        }
     }
 }

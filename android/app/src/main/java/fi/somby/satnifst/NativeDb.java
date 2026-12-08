@@ -66,6 +66,34 @@ public class NativeDb {
       }
     }
 
+    /** Lähdetiedosto: APK:ssa data/satni-{name}.db (Android-käännös purkaa .gz-assetit); Google Playn install-time-
+     *  asset packissa (1.4.0, datapack) bundletool jättää tiedoston pakatuksi data/satni-{name}.db.gz, joten se puretaan
+     *  kopioitaessa. Edistyminen lasketaan silloin pakatuista tavuista (koko tiedetään tiedostokuvaajasta). */
+    private static final class Source {
+        final InputStream in; final long total; final long unpacked; final boolean counted;
+        Source(InputStream in, long total, long unpacked, boolean counted) { this.in = in; this.total = total; this.unpacked = unpacked; this.counted = counted; }
+    }
+    private Source openSource(String name, boolean progress) throws java.io.IOException {
+        String path = "data/satni-" + name + ".db";
+        try {
+            InputStream in = ctx.getAssets().open(path);
+            long size = in.available();
+            return new Source(in, size, size, false);
+        } catch (java.io.IOException e) {
+            long len = gzLength(path + ".gz");
+            InputStream raw = ctx.getAssets().open(path + ".gz");
+            InputStream counting = new java.io.FilterInputStream(raw) {
+                @Override public int read() throws java.io.IOException { int b = super.read(); if (b >= 0 && progress) copied++; return b; }
+                @Override public int read(byte[] b, int off, int n) throws java.io.IOException { int r = super.read(b, off, n); if (r > 0 && progress) copied += r; return r; }
+            };
+            return new Source(new java.util.zip.GZIPInputStream(counting, 1 << 16), len, len * 4, true);
+        }
+    }
+    /** Pakatun assetin koko (0, jos ei selviä: tiedosto pakattuna paketissa). */
+    private long gzLength(String path) {
+        try (android.content.res.AssetFileDescriptor fd = ctx.getAssets().openFd(path)) { return fd.getLength(); } catch (Exception e) { return 0; }
+    }
+
     /** APK:n data/satni-{name}.db sovelluksen kansioon (kerran asennusta kohden) ja avaus vain luku -tilassa. */
     private SQLiteDatabase copyAndOpen(String name, boolean progress) throws Exception {
         File dir = ctx.getFilesDir();
@@ -74,14 +102,14 @@ public class NativeDb {
         File f = new File(dir, prefix + BuildConfig.VERSION_CODE + "-" + installed + ".db");
         if (!f.exists()) {
             File tmp = new File(f.getPath() + ".tmp");
-            try (InputStream in = ctx.getAssets().open("data/satni-" + name + ".db")) {
-                long size = in.available();
-                if (progress) total = size;
+            Source src = openSource(name, progress);
+            try (InputStream in = src.in) {
+                if (progress) total = src.total;
                 // Tilaa tarvitaan tiedoston verran ja vähän päälle; muuten sovellus käyttää sql.js:ää
-                if (dir.getUsableSpace() < size + (32L << 20)) throw new IllegalStateException("no space");
+                if (dir.getUsableSpace() < src.unpacked + (32L << 20)) throw new IllegalStateException("no space");
                 try (OutputStream out = new FileOutputStream(tmp)) {
                     byte[] buf = new byte[1 << 16];
-                    for (int n; (n = in.read(buf)) > 0; ) { out.write(buf, 0, n); if (progress) copied += n; }
+                    for (int n; (n = in.read(buf)) > 0; ) { out.write(buf, 0, n); if (progress && !src.counted) copied += n; }
                 }
             }
             if (!tmp.renameTo(f)) throw new IllegalStateException("rename failed");
@@ -214,7 +242,7 @@ public class NativeDb {
     @JavascriptInterface
     public long size() {
         if (total > 0) return total;
-        try (InputStream in = ctx.getAssets().open("data/satni-web.db")) { return in.available(); } catch (Exception e) { return 0; }
+        try (InputStream in = ctx.getAssets().open("data/satni-web.db")) { return in.available(); } catch (Exception e) { return gzLength("data/satni-web.db.gz"); }
     }
 
     /** Tarkistaa kyselyn kuten sql.js:n prepare: tyhjä merkkijono = kunnossa, muuten virheilmoitus. */

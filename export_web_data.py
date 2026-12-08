@@ -337,8 +337,6 @@ def main():
                                restrictions TEXT, labels TEXT, geo TEXT);
         CREATE TABLE examples (word_id INTEGER, lang TEXT, meaning_nr INTEGER, sme TEXT, translation TEXT,
                                source TEXT);
-        -- Pohjoissaamenkieliset määritelmät (sme_definitions.py, GiellaLT dict-sme): synonyms pilkuin, examples rivinvaihdoin
-        CREATE TABLE sme_definitions (word_id INTEGER, nr INTEGER, definition TEXT, synonyms TEXT, examples TEXT);
         -- test-lahteet: sukulaissanat muissa saamen kielissä (algu_related.py, Álgu / Kotus, CC BY 4.0)
         CREATE TABLE related_sami (word_id INTEGER, lang TEXT, word TEXT);
         -- Sijoissa taipumaton sana ja sen monikon sana (taipumattomat.py: ollu -> ollugat)
@@ -540,9 +538,7 @@ def main():
         "ORDER BY word_id, rowid"))
     dst.executemany("INSERT INTO examples VALUES (?,?,?,?,?,?)", src.execute(
         "SELECT word_id, lang, meaning_nr, sme, translation, source FROM examples ORDER BY word_id, rowid"))
-    if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'sme_definitions'").fetchone():
-        dst.executemany("INSERT INTO sme_definitions VALUES (?,?,?,?,?)", src.execute(
-            "SELECT word_id, nr, definition, synonyms, examples FROM sme_definitions ORDER BY word_id, nr"))
+    # sme_definitions (GiellaLT dict-sme) ei enää mukana (poistettu 06.12. Giellateknon pyynnöstä)
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'indecl_plural'").fetchone():
         dst.executemany("INSERT INTO indecl_plural VALUES (?,?)", src.execute("SELECT word_id, word FROM indecl_plural ORDER BY word_id"))
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'related_sami'").fetchone():
@@ -736,7 +732,6 @@ def main():
         CREATE INDEX idx_sme_extra_surface ON sme_extra(surface);
         CREATE INDEX idx_sme_variant_surface ON sme_variant(surface);
         CREATE INDEX idx_examples_word ON examples(word_id);
-        CREATE INDEX idx_sme_definitions_word ON sme_definitions(word_id);
         CREATE INDEX idx_related_sami_word ON related_sami(word_id);
         CREATE INDEX idx_placenames_sme ON placenames(sme COLLATE NOCASE);
         CREATE INDEX idx_placenames_nob ON placenames(nob COLLATE NOCASE);

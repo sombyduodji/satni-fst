@@ -82,7 +82,11 @@ def drop_pron_abbr(cursor):
 
 # Puuttuva tavallinen käännös hakusanan eteen (käyttäjä 05.12.: viessu = talo = house; englanniksi vain "dwelling house",
 # joten house-haku ei löytänyt sanaa). Lisätään sarakkeeseen, ensimmäiseen merkitykseen ja käänteishakuun; ei kahdesti.
-EXTRA_TRANS = {("viessu", "N", "eng"): ["house"]}
+EXTRA_TRANS = {("viessu", "N", "eng"): ["house"],
+               # Auta käännöksissä, Tarkista epäilyttävä (äidinkielinen puhuja 05.12.): ehdotus "nousta ylös, liikkua" oikein
+               ("lihkkat", "V", "fin"): ["nousta ylös", "liikkua"]}
+# Selitys merkitykseen (Tarkista epäilyttävä 05.12.: čearru ei ole paljakka vaan laaja, tasainen, karu vaara)
+EXTRA_EXPL = {("čearru", "N", "fin"): "laaja, tasainen, karu"}
 COLS_ALL = {"eng": "eng_translation", "fin": "finnish_translation", "nob": "nob_translation"}
 
 
@@ -103,7 +107,11 @@ def add_extra(cursor):
                 cursor.execute("INSERT INTO meanings (word_id, lang, nr, translations, explanations, restrictions, labels, geo) VALUES (?, ?, 1, ?, '', '', '', '')", (wid, lang, ", ".join(new)))
             cursor.executemany("INSERT INTO reverse_index (word_id, lang, headword, nr) VALUES (?, ?, ?, 0)", [(wid, lang, t) for t in new])
             n += 1
-    print(f"  lisäkäännökset: {n} sanaa")
+    for (lemma, pos, lang), ex in EXTRA_EXPL.items():
+        for (rid, e) in cursor.execute("SELECT m.rowid, m.explanations FROM meanings m JOIN dictionary d ON d.id = m.word_id WHERE d.sme_lemma = ? AND d.pos = ? AND m.lang = ? ORDER BY m.nr LIMIT 1", (lemma, pos, lang)).fetchall():
+            if ex not in (e or ""):
+                cursor.execute("UPDATE meanings SET explanations = ? WHERE rowid = ?", ("; ".join(x for x in (e, ex) if x), rid)); n += 1
+    print(f"  lisäkäännökset ja selitykset: {n}")
 
 
 def apply(cursor):

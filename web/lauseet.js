@@ -78,6 +78,7 @@ function renderLauseDir() {
   $("lause-hint").textContent = t(d === "fi" ? "lauseHint" : "lauseHintSme");
   $("lause-input").placeholder = t(d === "fi" ? "lausePlaceholder" : "lausePlaceholderSme");
   $("lause-input").lang = d === "fi" ? "fi" : "se";
+  lauseSwitchNote();
   $("lause-fi").hidden = d !== "fi";
   $("lause-smeui").hidden = d === "fi";
 }
@@ -1191,6 +1192,8 @@ function renderLause() {
 
 function lauseOpenChip(i) {
   const tok = lause.tokens[i], pop = $("lause-pop");
+  // Vanha siru (lause jäsennettiin uudelleen ennen sirujen piirtoa): ei sanaa tällä paikalla (yötesti 06.12.: kestotestin TypeError)
+  if (!tok) { lauseClosePop(); return; }
   let html = "";
   if (tok.known && tok.candidates?.length) {
     const cell = tok.pick.cell ? ` · ${lauseCellLabel(tok.pick.cell)}` : "";
@@ -1240,6 +1243,34 @@ function lauseCellLabel(cell) {
   }).join(", ").replace(/^(yks\.|mon\.|ent\.|fl\.), /, "$1 ");
 }
 
+// Kieliehdotus (käyttäjä 07.12.: saamenkielinen teksti suomi -> saame -suunnassa jäi lähes kokonaan tuntemattomaksi):
+// vähintään kolme sanaa; saamen kirjaimet (á č đ ŋ š ŧ ž) tai ä/ö ratkaisevat, kun vain toisia on; muuten kumpi tunnistaa
+// enemmän sanoja (sharedLauseDir). Vain suomenkielisessä käyttöliittymässä (muilla kielillä suunta on aina saame -> kieli).
+let lauseGuessText = null, lauseGuessDir = null;
+function lauseGuess(text) {
+  if ((text.match(/\p{L}+/gu) || []).length < 3) return null;
+  const sme = /[áčđŋšŧž]/i.test(text), fi = /[äö]/i.test(text);
+  if (sme !== fi) return sme ? "sme" : "fi";
+  if (sme && fi) return null;
+  const g = sharedLauseDir(text);
+  return g === lauseDir() ? null : g;
+}
+function lauseSwitchNote() {
+  const el = $("lause-switch");
+  if (!el) return;
+  const text = $("lause-input").value.trim();
+  let g = null;
+  if (settings.uiLang === "fi" && text) {
+    if (text !== lauseGuessText) { lauseGuessText = text; try { lauseGuessDir = lauseGuess(text); } catch (e) { lauseGuessDir = null; } }
+    g = lauseGuessDir;
+  }
+  el.hidden = !g || g === lauseDir();
+  if (el.hidden) return;
+  el.querySelector("span").textContent = t(g === "sme" ? "lauseLooksSme" : "lauseLooksFi");
+  const b = el.querySelector("button");
+  b.textContent = t(g === "sme" ? "lauseSwitchSme" : "lauseSwitchFi");
+  b.dataset.dir = g;
+}
 // Pituusraja 300 merkkiä (textarea maxlength; tallennettu tai siirretty teksti katkaistaan samaan)
 const LAUSE_MAX = 300;
 function lauseLimitNote() {
@@ -1387,6 +1418,19 @@ function bindLause() {
     if (lause.dir === "fi") lause.tokens = lauseParseRestoring(input.value);
     lauseRender();
   };
+  // Kieliehdotuksen napautus: suunta vaihtuu ja kirjoitettu teksti siirtyy mukaan (väärän suunnan tallennus tyhjenee)
+  $("lause-switch").onclick = (e) => {
+    const b = e.target.closest("button[data-dir]");
+    if (!b || b.dataset.dir === lauseDir()) return;
+    const input = $("lause-input"), text = input.value, d = b.dataset.dir;
+    try { localStorage.setItem(lauseKey(lauseDir()), ""); localStorage.setItem("satni-lause-dir", d); localStorage.setItem(lauseKey(d), text); } catch (err) { /* yksityinen tila */ }
+    lause.dir = d;
+    input.value = text;
+    input.dataset.dir = d;
+    lauseLimitNote();
+    if (d === "fi") lause.tokens = lauseParseRestoring(text);
+    lauseRender();
+  };
   // Virheilmoitus koko lauseesta: suomi, saame ja sanojen valinnat
   $("lause-report").onclick = (e) => {
     e.preventDefault();
@@ -1450,12 +1494,14 @@ function bindLause() {
         if ($("lause-input").value === lause.smeText) return;
         renderLauseSme();
         try { localStorage.setItem(lauseKey("sme"), $("lause-input").value); } catch (e) { /* yksityinen tila */ }
+        lauseSwitchNote();
         return;
       }
       if ($("lause-input").value === lause.parsedText) return;
       lause.tokens = lauseParseRestoring($("lause-input").value);
       renderLause();
       lauseSave();
+      lauseSwitchNote();
     }, 300);
   };
   // Puhelimen näppäimistö: viimeinen sana voi olla vielä kesken (alleviivattu), joten luetaan myös sanan valmistuttua

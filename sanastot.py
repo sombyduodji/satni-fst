@@ -94,6 +94,64 @@ def sme(lemma, pos=None, tags=(), dial=None, fi=None, nb=None):
     return out
 
 
+# Tervehdykset (käyttäjä 07.12.): (osio, saame, suomi, norja, vastaus (saame, suomi, norja) tai None). Englanti: sanastot_en.
+TERV_SECTIONS = [("Tervehdys", "Hilsen", "Greetings"), ("Tavatessa", "Når man møtes", "Meeting"),
+                 ("Kiitos ja anteeksi", "Takk og unnskyld", "Thanks and sorry"), ("Hyvästit", "Avskjed", "Goodbyes"),
+                 ("Terveiset", "Hilsener", "Regards"), ("Juhlapäivät", "Høytider", "Holidays"),
+                 ("Onnittelut", "Gratulasjoner", "Congratulations"), ("Surussa", "I sorg", "Condolences")]
+# Käyttöhuomautus (oppikirja "Dearvvaheapmi", käyttäjä 07.12.): englanti sanastot_en.NOTES
+TERV_NOTES = {"Bures!": ("kun ei ole nähty vähään aikaan; kädestä tervehtien", "når man ikke har sett hverandre på en stund; med håndhilsen")}
+# Suomen itsenäisyyspäivä vain suomenkielisessä käyttöliittymässä (käyttäjä 07.12.)
+TERV_UI_ONLY = {"Buori iehčanasvuođabeaivvi!": "fi"}
+_IPMEL = ("Ipmel atti!", "samoin, sinullekin (sanatarkasti: Jumala antakoon)", "i like måte, du også (ordrett: Gud gi)")
+
+
+def tervehdykset_data():
+    return [
+        (0, "Bures!", "hei, terve", "hei", ("Bures bures!", "hei hei", "hei hei")),
+        (0, "Dearvva!", "terve, moi", "hei", ("Dearvva dearvva!", "terve terve", "hei hei")),
+        (0, "Buorre iđit", "hyvää huomenta", "god morgen", _IPMEL),
+        (0, "Buorre beaivi", "hyvää päivää", "god dag", _IPMEL),
+        (0, "Buorre eahket", "hyvää iltaa", "god kveld", _IPMEL),
+        (0, "Buorre idja", "hyvää yötä", "god natt", ("Buorre idja", "hyvää yötä", "god natt")),
+        (1, "Bures boahtin", "tervetuloa", "velkommen", ("Giitu", "kiitos", "takk")),
+        (1, "Mo manná?", "miten menee?", "hvordan går det?", ("Bures dat manná", "hyvin menee", "det går bra")),
+        (1, "Veaján bures", "voin hyvin", "jeg har det bra", None),
+        (1, "Mu namma lea …", "nimeni on …", "jeg heter …", None),
+        (2, "Giitu", "kiitos", "takk", None),
+        (2, "Ollu giitu", "paljon kiitoksia", "tusen takk", None),
+        (2, "Leage buorre", "ole hyvä", "vær så god", None),
+        (2, "Buresboahtin beavdái!", "tervetuloa pöytään, ole hyvä (ruoka)", "velkommen til bords", None),
+        (2, "Ándagassii", "anteeksi", "unnskyld", None),
+        (2, "Bivddán ándagassii", "pyydän anteeksi", "jeg ber om unnskyldning", None),
+        (3, "Mana dearvan", "näkemiin (yhdelle lähtijälle)", "ha det (til én som går)", None),
+        (3, "Manni dearvan", "näkemiin (kahdelle lähtijälle)", "ha det (til to som går)", None),
+        (3, "Mannet dearvan", "näkemiin (useammalle lähtijälle)", "ha det (til flere som går)", None),
+        (3, "Báze dearvan", "näkemiin (yhdelle jäävälle)", "ha det (til én som blir)", None),
+        (3, "Báhcci dearvan", "näkemiin (kahdelle jäävälle)", "ha det (til to som blir)", None),
+        (3, "Báhccet dearvan", "näkemiin (useammalle jäävälle)", "ha det (til flere som blir)", None),
+        (3, "Oaidnaleapmái", "näkemiin, nähdään", "på gjensyn", None),
+        (3, "Oaidnalit ihttin!", "nähdään huomenna", "vi ses i morgen", None),
+        (4, "Dearvvuođat", "terveisiä", "hilsener", None),
+        (4, "Dearvvuođat ruoktot!", "terveisiä kotiin", "hilsen hjem", None),
+        (4, "Dearvvuođaiguin", "terveisin (kirjeen lopussa)", "med hilsen (i slutten av brev)", None),
+        (5, "Buorit juovllat!", "hyvää joulua", "god jul", None),
+        (5, "Lihkolaš ođđa jahki!", "onnellista uutta vuotta", "godt nytt år", None),
+        # Saamelaiskäräjien Tervehdyksiä saamen kielillä -sivu (käyttäjä 07.12.): kansallispäivä, ystävänpäivä, itsenäisyyspäivä
+        (5, "Buori sámi álbmotbeaivvi!", "hyvää saamelaisten kansallispäivää", "god samefolkets dag", None),
+        (5, "Buori ustibabeaivvi!", "hyvää ystävänpäivää", "god valentinsdag", None),
+        (5, "Buorit beassážat!", "hyvää pääsiäistä", "god påske", None),
+        (5, "Buriid mihcamáraid!", "hyvää juhannusta", "god sankthans", None),
+        (5, "Buori geasi!", "hyvää kesää", "god sommer", None),
+        (5, "Buori iehčanasvuođabeaivvi!", "hyvää itsenäisyyspäivää", "god uavhengighetsdag", None),
+        (6, "Lihkku beivviin!", "onnea päivän johdosta", "gratulerer med dagen", ("Ollu giitu", "paljon kiitoksia", "tusen takk")),
+        (6, "Buori šaddanbeaivvi!", "hyvää syntymäpäivää", "god fødselsdag", ("Ollu giitu", "paljon kiitoksia", "tusen takk")),
+        (6, "Lihku dutnje!", "onnea sinulle", "gratulerer (til deg)", None),
+        (7, "Válddán oasi morrašii", "otan osaa suruunne", "jeg kondolerer", None),
+        (7, "Vuoiŋŋas ráfis", "lepää rauhassa", "hvil i fred", None),
+    ]
+
+
 def row(fi, nb, smes, note=None):
     r = {"fi": fi, "nb": nb, "sme": smes}
     if note:
@@ -319,10 +377,59 @@ def lists():
     weather = [("dálki", "sää"), ("muohta", "lumi"), ("vahca", "vitilumi, uusi lumi"), ("cuoŋu", "hanki"), ("oppas", "umpilumi"),
                ("seaŋáš", "rakeinen pohjalumi"), ("njáhcu", "suojasää"), ("arvi", "sade"), ("biegga", "tuuli"), ("buolaš", "pakkanen"),
                ("liekkas", "lämmin"), ("galmmas", "kylmä"), ("beaivváš", "aurinko"), ("balva", "pilvi"), ("mierká", "sumu"),
-               ("jiekŋa", "jää"), ("stoarbma", "myrsky"), ("baján", "ukkonen")]
-    WEATHER_NB = {"seaŋáš": "sukkersnø"}  # sanakirjassa ei norjaa
+               ("jiekŋa", "jää"), ("stoarbma", "myrsky"), ("baján", "ukkonen"),
+               # Lumi ja jää laajennettu (käyttäjä 06.12.): sanakirjan omat suomen ja norjan merkitykset
+               ("čearga", "kinos"), ("šlahtti", "räntä"), ("bihci", "kuura"), ("ritni", "huurre, tykkylumi"), ("bievla", "pälvi"), ("girse", "routa"), ("jiehkki", "jäätikkö"), ("jieŋas", "jäätie"), ("muohtačalbmi", "lumihiutale"), ("láhttu", "latu"), ("sabet", "suksi"), ("gielká", "kelkka"), ("geres", "ahkio"), ("muohtaskohter", "moottorikelkka"), ("muohttit", "sataa lunta"), ("čuoigat", "hiihtää")]
+    WEATHER_NB = {"seaŋáš": "sukkersnø", "čearga": "snøskavl", "šlahtti": "sludd", "bihci": "rimfrost", "ritni": "rim", "bievla": "barmark", "girse": "tele", "jiehkki": "isbre", "jieŋas": "isvei", "muohtačalbmi": "snøfnugg", "láhttu": "løype", "sabet": "ski", "gielká": "kjelke", "geres": "pulk", "muohtaskohter": "snøskuter", "muohttit": "snø", "čuoigat": "gå på ski"}  # sanakirjassa ei norjaa tai ensimmäinen norja on toinen merkitys
     L.append({"id": "saa", "icon": "snow", "title": {"fi": "Sää ja lumi", "nb": "Vær og snø"},
               "rows": [row([fi], [WEATHER_NB.get(s) or (first(entry(s)[4]) if entry(s) else "")], [sme(s, None, [], fi=fi)]) for s, fi in weather]})
+
+    # Kalastus ja metsästys (käyttäjä 06.12.): kalat, kalastus ja metsästys; sanakirjan merkitykset, joista väärät
+    # ensimmäiset (hávga, vuoskku: "uer") korjattu
+    fishing = [("guolli", "N", "kala", "fisk"),
+               ("luossa", "N", "lohi", "laks"),
+               ("čuovža", "N", "siika", "sik"),
+               ("hávga", "N", "hauki", "gjedde"),
+               ("rávdu", "N", "rautu, nieriä", "røye"),
+               ("dápmot", "N", "tammukka, purotaimen", "ørret"),
+               ("vuoskku", "N", "ahven", "abbor"),
+               ("njáhká", "N", "made, matikka", "lake"),
+               ("soavvil", "N", "harjus", "harr"),
+               ("dorski", "N", "turska", "torsk"),
+               ("sallit", "N", "silli", "sild"),
+               ("fierbmi", "N", "verkko", "fiskegarn"),
+               ("nuohtti", "N", "nuotta", "not"),
+               ("vuogga", "N", "viehe, onki", "sluk, fiskekrok"),
+               ("stággu", "N", "vapa", "stang"),
+               ("duorgu", "N", "siima", "fiskesnøre"),
+               ("seakti", "N", "syötti", "agn"),
+               ("giehtaváđđu", "N", "pilkki", "jukse"),
+               ("bivddus", "N", "pyydys", "fangstredskap"),
+               ("fanas", "N", "vene", "båt"),
+               ("áiru", "N", "airo", "åre"),
+               ("suhkat", "V", "soutaa", "ro"),
+               ("oaggut", "V", "onkia", "fiske"),
+               ("guolástit", "V", "kalastaa", "fiske"),
+               ("guolásteaddji", "N", "kalastaja", "fisker"),
+               ("sálaš", "N", "saalis", "fangst"),
+               ("luossajohka", "N", "lohijoki", "lakseelv"),
+               ("suovastit", "V", "savustaa", "røyke"),
+               ("bivdi", "N", "metsästäjä", "jeger"),
+               ("bissu", "N", "pyssy", "gevær"),
+               ("báhčit", "V", "ampua", "skyte"),
+               ("dávgi", "N", "jousi", "bue"),
+               ("njuolla", "N", "nuoli", "pil"),
+               ("fuođđu", "N", "riista", "vilt"),
+               ("bivdolohpi", "N", "kalastuslupa, pyyntilupa", "fiskekort, jaktkort"),
+               ("ealga", "N", "hirvi", "elg"),
+               ("hurri", "N", "teeri", "orrfugl"),
+               ("čáhceloddi", "N", "sorsa", "and"),
+               ("čuonjá", "N", "hanhi", "gås"),
+               ("neahti", "N", "näätä", "mår"),
+               ("mádjit", "N", "majava", "bever"),
+               ("čeavrris", "N", "saukko", "oter")]
+    L.append({"id": "kalastus", "icon": "fish", "title": {"fi": "Kalastus ja metsästys", "nb": "Fiske og jakt"},
+              "rows": [row([fi], [nb], [sme(s_, pos, [], fi=fi, nb=nb)]) for s_, pos, fi, nb in fishing]})
 
     # Genetiivi = akkusatiivi (mu = minun, minut; käyttäjän oppikirjan mukaan 2026-11-29). Komitatiivi (käyttäjä 2026-11-23: muinna, minguin …; sama kuin lang-sme-generaattori mun+Pron+Pers+Sg1+Com)
     prons = [("minä · minun, minut · minulle · minulla · minun kanssani", "jeg · min, meg · til meg · hos meg · med meg", "mun"),
@@ -384,19 +491,24 @@ def lists():
               "hint": {"fi": "kysymyssana taipuu · gii = kuka · gean = kenen · geasa = kenelle", "nb": "spørreordet bøyes · gii = hvem · gean = hvem sin · geasa = til hvem"},
               "rows": qrows})
 
-    greet = [("Bures!", "hei, terve", "hei"), ("Buorre iđit", "hyvää huomenta", "god morgen"), ("Buorre beaivi", "hyvää päivää", "god dag"),
-             ("Buorre eahket", "hyvää iltaa", "god kveld"), ("Mo manná?", "mitä kuuluu?", "hvordan går det?"),
-             ("Bures manná", "hyvin menee", "det går bra"), ("Giitu", "kiitos", "takk"), ("Ollu giitu", "paljon kiitoksia", "tusen takk"),
-             ("Bures boahtin", "tervetuloa", "velkommen"), ("Báze dearvan", "näkemiin (jäävälle)", "ha det (til den som blir)"),
-             ("Mana dearvan", "näkemiin (lähtevälle)", "ha det (til den som går)"), ("Oaidnaleapmái", "näkemiin, nähdään", "på gjensyn"),
-             ("Dearvvuođat", "terveisiä", "hilsener"),
-             # Syntymäpäivä ja muut juhlapäivät (Omniglot: Lihkku beivviin! = gratulerer med dagen)
-             ("Lihkku beivviin!", "hyvää syntymäpäivää, onnea päivän johdosta", "gratulerer med dagen")]
+    # Tervehdykset uudistettu (käyttäjä 07.12.): ei keskustelua; osiot tervehdyksistä surunvalitteluun, vastaukset rivillä.
+    # Lähteet: sanakirja ja sen esimerkit (Ipmel atti = vastaus huomenta/päivää/iltaa -tervehdyksiin), äidinkielisen puhujan
+    # vastaukset 4.12. (Veaján bures, Oaidnalit ihttin, Dearvvuođat ruoktot), käyttäjä (Dearvva dearvva, Buorre idja -vastaus,
+    # Ollu giitu onnitteluun, Mu namma lea), GiellaLT-analysaattori ja oikoluku (Manni/Mannet, Báhcci/Báhccet/Báhcet dearvan),
+    # Roavvenjárgga sámesearvi ja juovllat.wordpress (juhlapäivät, onnittelut, suru), Kárášjoga gielda, regjeringen.no.
+    GREET = tervehdykset_data()
     grows = []
-    for s, fi, nb in greet:
+    for sec, s, fi, nb, reply in GREET:
         lemma = s.rstrip("!?").lower()
         e = db.execute("SELECT id FROM dictionary WHERE lower(sme_lemma) = ?", (lemma,)).fetchone()
-        grows.append(row([fi], [nb], [{"w": [s], "id": e[0] if e else None, "fi": fi, "nb": nb}]))
+        r = row([fi], [nb], [{"w": [s], "id": e[0] if e else None, "fi": fi, "nb": nb}])
+        if reply:
+            r["reply"] = {"w": [reply[0]], "fi": reply[1], "nb": reply[2]}
+        if s in TERV_UI_ONLY:  # vain tällä käyttöliittymän kielellä (sanastot.js, haku), ei peleihin (minipeli.LIST_GAME_SKIP)
+            r["ui"] = TERV_UI_ONLY[s]
+        if s in TERV_NOTES:
+            r["note"] = {"fi": TERV_NOTES[s][0], "nb": TERV_NOTES[s][1]}
+        grows.append(r)
     L.append({"id": "tervehdykset", "icon": "greet", "title": {"fi": "Tervehdykset", "nb": "Hilsener"}, "rows": grows})
     # Eläimet (elaimet.py, käyttäjä 2026-11-23): samat sanat kuin minipelissä, nyt myös sanastona
     import elaimet
@@ -446,6 +558,16 @@ def lists():
         if any(r.get("ex") for r in rows):
             lst_d["layout"] = "ex"
         L.append(lst_d)
+    # Koti ja Ruoka (koti.py, ruoka.py, 1.4.0): vain varmat sanat, rakenne kuten kasvit
+    # Verbit, Keho, Vaatteet ja Tunteet (verbit.py, keho.py, tunteet.py, 1.4.0): samoin
+    import koti, ruoka, verbit, keho, tunteet
+    for mod in (koti, ruoka, verbit, keho, tunteet):
+        for lst in mod.LISTS:
+            rows = [row([fi], [nb], [sme_fi(s_, pos, fi, nb)]) for s_, pos, fi, nb, _en in mod.words(lst)]
+            lst_d = {"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows}
+            if lst[0] in mod.HINTS:
+                lst_d["hint"] = {"fi": mod.HINTS[lst[0]][0], "nb": mod.HINTS[lst[0]][1]}
+            L.append(lst_d)
     # Olla: leat ja kieltoverbi (leat.py, käyttäjä 2026-11-28), Ihmiset-ryhmään pronominien perään. Napautus avaa
     # leat-verbin sanakortin (kielteisissä kieltoverbin ii)
     import leat
@@ -525,16 +647,18 @@ SECTIONS = {
                ["áldu", "rotnu", "sarvvis", "heargi", "miessi", "čearpmat", "vuonjal", "varit"])],
     "saa": [("Sää", "Vær", ["dálki", "beaivváš", "balva", "arvi", "biegga", "stoarbma", "baján", "mierká", "njáhcu",
                             "buolaš", "liekkas", "galmmas"]),
-            ("Lumi ja jää", "Snø og is", ["muohta", "vahca", "cuoŋu", "oppas", "seaŋáš", "jiekŋa"])],
+            ("Lumi ja jää", "Snø og is", ["muohta", "vahca", "cuoŋu", "oppas", "seaŋáš", "čearga", "muohtačalbmi", "šlahtti", "bihci",
+                                          "ritni", "bievla", "jiekŋa", "jiehkki", "jieŋas", "girse", "muohttit",
+                                          "láhttu", "sabet", "čuoigat", "gielká", "geres", "muohtaskohter"])],
+    "kalastus": [("Kalat", "Fisk", ["guolli", "luossa", "čuovža", "hávga", "rávdu", "dápmot", "vuoskku", "njáhká", "soavvil", "dorski", "sallit"]),
+                 ("Kalastus", "Fiske", ["fierbmi", "nuohtti", "vuogga", "stággu", "duorgu", "seakti", "giehtaváđđu", "bivddus", "fanas", "áiru", "suhkat", "oaggut", "guolástit", "guolásteaddji", "sálaš", "luossajohka", "suovastit"]),
+                 ("Metsästys", "Jakt", ["bivdi", "bissu", "báhčit", "dávgi", "njuolla", "fuođđu", "bivdolohpi", "ealga", "hurri", "čáhceloddi", "čuonjá", "neahti", "mádjit", "čeavrris"])],
     "pronominit": [("Yksikkö", "Entall", ["mun", "don", "son"]), ("Kaksikko", "Totall", ["moai", "doai", "soai"]),
                    ("Monikko", "Flertall", ["mii", "dii", "sii"])],
     "kysymykset": [("Kuka, mikä, millainen", "Hvem, hva, hvordan", ["gii", "mii", "goabbá", "makkár"]),
                    ("Missä, mihin, milloin", "Hvor, hvorhen, når", ["gos", "gosa", "goas", "galles"]),
                    ("Miksi, miten, montako", "Hvorfor, hvordan, hvor mange", ["manne", "mo", "galle"])],
-    "tervehdykset": [("Tervehdys", "Hilsen", ["Bures!", "Buorre iđit", "Buorre beaivi", "Buorre eahket"]),
-                     ("Kuulumiset ja kiitos", "Hvordan går det, takk", ["Mo manná?", "Bures manná", "Giitu", "Ollu giitu", "Bures boahtin"]),
-                     ("Hyvästit", "Avskjed", ["Báze dearvan", "Mana dearvan", "Oaidnaleapmái", "Dearvvuođat"]),
-                     ("Juhlapäivä", "Merkedag", ["Lihkku beivviin!"])],
+    "tervehdykset": [(t[0], t[1], [g[1] for g in tervehdykset_data() if g[0] == k]) for k, t in enumerate(TERV_SECTIONS)],
 }
 
 # Eläinten osiot (elaimet.py)
@@ -548,7 +672,12 @@ import arki as _arki
 import kasvit as _kasvit
 import leat as _leat
 import omistus as _omistus
-for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS:
+import koti as _koti
+import ruoka as _ruoka
+import verbit as _verbit
+import keho as _keho
+import tunteet as _tunteet
+for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS:
     SECTIONS[_l[0]] = [(sec[0], sec[1], [w[0] for w in sec[3]]) for sec in _l[3]]
 # Apusanojen osiot samasta tiedostosta (apusanat.py)
 import apusanat as _apu
@@ -661,8 +790,6 @@ if __name__ == "__main__":
     # tervehdysten keskustelu saameksi (Máhtte ja Biret), sama kummassakin käyttöliittymässä. Sanojen napautus soittaa
     # paketoidun äänen (web/audio/s/, kolme ääntä).
     for lst in L:
-        if lst["id"] == "tervehdykset" and audio("tervehdykset-sme"):
-            lst["audio"] = audio("tervehdykset-sme")
         if lst["id"] == "luvut":
             lst["numSections"] = [{"label": lab, "playLabel": pl, "from": start, "card": None, "ord": None}
                                   for lab, pl, start in [("1–29", "1–29", 1), ("30–100", "30–100", 30), ("101–1000", "100–120", 101)]]

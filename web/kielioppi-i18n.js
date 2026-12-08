@@ -115,6 +115,7 @@ window.KIELIOPPI_I18N = { nb: {}, en: {} };
   ["Sanoissa", "I ord", "In words"],
   ["Ei osumia. Kirjoita konsonantit (hk) tai sana, jossa on astevaihtelu (jahki).", "Ingen treff. Skriv konsonantene (hk) eller et ord med stadieveksling (jahki).", "No matches. Type the consonants (hk) or a word with gradation (jahki)."],
   ["Etsi aihetta, sanaa tai sääntöä", "Søk etter emne, ord eller regel", "Search topics, words or rules"],
+  ["Etsi aihetta tai sanaa", "Søk etter emne eller ord", "Search topics or words"],
   ["Kielioppi", "Grammatikk", "Grammar"],
   ["Aiheet", "Emner", "Topics"],
   ["Sanat sanastoissa", "Ord i ordlistene", "Words in the word lists"],
@@ -438,4 +439,5 @@ window.KIELIOPPI_I18N = { nb: {}, en: {} };
   ["Kuuluvat ryhmään II, ja konsonantti vaihtuu: golmmas → golbmasa. <b>guovttis</b> on ryhmää II (<b>guoktása</b>) tai III (<b>guoktá</b>).", "Hører til gruppe II, og konsonanten veksler: golmmas → golbmasa. <b>guovttis</b> hører til gruppe II (<b>guoktása</b>) eller III (<b>guoktá</b>).", "Belong to group II, and the consonant changes: golmmas → golbmasa. <b>guovttis</b> belongs to group II (<b>guoktása</b>) or III (<b>guoktá</b>)."],
   ["<p><b>Parillinen ja pariton:</b> laske tavut sanan viimeisestä tahdista. Tahti alkaa painollisesta tavusta. <b>mui-ta-lit</b>: kolme tavua, pariton. <b>reh-ke / nas-tit</b>: viimeisessä tahdissa kaksi tavua, parillinen. Substantiivista ja adjektiivista lasketaan monikon nominatiivi: <b>rie-ba-nat</b>, pariton.</p>", "<p><b>Likt og ulikt antall stavelser:</b> tell stavelsene i siste takt. En takt begynner med en trykksterk stavelse. <b>mui-ta-lit</b>: tre stavelser, ulikt. <b>reh-ke / nas-tit</b>: to stavelser i siste takt, likt. For substantiv og adjektiv teller du nominativ flertall: <b>rie-ba-nat</b>, ulikt.</p>", "<p><b>Even and odd:</b> count the syllables in the last foot of the word. A foot begins with a stressed syllable. <b>mui-ta-lit</b>: three syllables, odd. <b>reh-ke / nas-tit</b>: two syllables in the last foot, even. For nouns and adjectives, count the nominative plural: <b>rie-ba-nat</b>, odd.</p>"],
   ["Sanan <b>mii</b> yksikön akkusatiivi on <b>máid</b> tai <b>maid</b>. Muoto <b>man</b> tarkoittaa: mikä näistä.", "Akkusativ entall av <b>mii</b> er <b>máid</b> eller <b>maid</b>. Formen <b>man</b> betyr: hvilken av disse.", "The accusative singular of <b>mii</b> is <b>máid</b> or <b>maid</b>. The form <b>man</b> means: which one of these."],
+  ["tai", "eller", "or"],
 ].forEach(([fi, nb, en]) => { window.KIELIOPPI_I18N.nb[fi] = nb; window.KIELIOPPI_I18N.en[fi] = en; });

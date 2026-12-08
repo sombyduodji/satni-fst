@@ -1,0 +1,8 @@
+// Google Playn install-time-asset pack (1.4.0, käyttäjän päätös 29.11.): data/ erillisenä pakettina, jotta perusmoduuli
+// pysyy Playn 200 Mt:n rajan alla. Play asentaa paketin sovelluksen mukana; sisältö näkyy sovellukselle tavallisina
+// assetteina (getAssets()), joten koodi ei muutu. Ei Play Core -kirjastoa. Sisältö: symbolinen linkki web/data-kansioon.
+plugins { id "com.android.asset-pack" }
+assetPack {
+    packName = "datapack"
+    dynamicDelivery { deliveryType = "install-time" }
+}
