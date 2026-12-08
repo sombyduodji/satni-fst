@@ -457,6 +457,41 @@ public class MainActivity extends Activity {
             DrillService.control(MainActivity.this, cmd);
         }
 
+        /** Árvit-tuloksen kuva (PNG base64) Androidin jakovalikkoon (käyttäjä 06.12.). Kuva välimuistiin ja FileProviderin
+         *  kautta, lukulupa vain vastaanottajalle; mukana lyhyt teksti. Tarkistukset (käyttäjä 07.12.): enintään
+         *  SHARE_MAX_BYTES, PNG-tunniste, kuva purkautuu ja on enintään SHARE_MAX_SIDE pikseliä kummaltakin sivulta,
+         *  teksti enintään SHARE_MAX_TEXT merkkiä; muuten ei jaeta (sivu käyttää varatapaa). */
+        private static final int SHARE_MAX_BYTES = 4 * 1024 * 1024, SHARE_MAX_SIDE = 4096, SHARE_MAX_TEXT = 1000;
+        @android.webkit.JavascriptInterface
+        public boolean shareImage(String base64Png, String text) {
+            try {
+                if (base64Png == null || base64Png.isEmpty() || base64Png.length() > SHARE_MAX_BYTES / 3 * 4 + 4) return false;
+                if (text != null && text.length() > SHARE_MAX_TEXT) text = text.substring(0, SHARE_MAX_TEXT);
+                byte[] png = android.util.Base64.decode(base64Png, android.util.Base64.DEFAULT);
+                final byte[] SIG = {(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A};
+                if (png.length < 33 || png.length > SHARE_MAX_BYTES) return false;
+                for (int i = 0; i < SIG.length; i++) if (png[i] != SIG[i]) return false;
+                android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
+                o.inJustDecodeBounds = true;
+                android.graphics.BitmapFactory.decodeByteArray(png, 0, png.length, o);
+                if (!"image/png".equals(o.outMimeType) || o.outWidth <= 0 || o.outHeight <= 0
+                        || o.outWidth > SHARE_MAX_SIDE || o.outHeight > SHARE_MAX_SIDE) return false;
+                java.io.File dir = new java.io.File(getCacheDir(), "share");
+                if (!dir.isDirectory() && !dir.mkdirs()) return false;
+                java.io.File f = new java.io.File(dir, "arvit.png");
+                try (java.io.FileOutputStream out = new java.io.FileOutputStream(f)) { out.write(png); }
+                android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
+                Intent send = new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                if (text != null && !text.isEmpty()) send.putExtra(Intent.EXTRA_TEXT, text);
+                send.setClipData(android.content.ClipData.newRawUri("", uri));
+                runOnUiThread(() -> startActivity(Intent.createChooser(send, null)));
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
         /** Suosikit ja historia JSONina (app.js: saveSettings): julkaistu sovellus tarjoaa ne BETA:lle (ShareProvider). */
         @android.webkit.JavascriptInterface
         public void shareSave(String json) {

@@ -192,7 +192,7 @@ function why(d) {
 // --- Valmiit taulukot (pronominit, lukusanat, leat) suoraan sanakirjasta ---
 const ST_CASES = ["Nom", "Gen", "Acc", "Ill", "Loc", "Com", "Ess"];
 function formTable(w, pos, sub, title) {
-  const r = all(`SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? ${sub ? "AND subtype = ?" : ""} AND id IN (SELECT word_id FROM paradigms) ORDER BY id LIMIT 1`, sub ? [w, pos, sub] : [w, pos])[0];
+  const r = all(`SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? ${sub ? "AND subtype = ?" : ""} AND EXISTS (SELECT 1 FROM paradigms q WHERE q.word_id = dictionary.id) ORDER BY id LIMIT 1`, sub ? [w, pos, sub] : [w, pos])[0];
   if (!r) return "";
   const d = rec(r.id), pl = d.F.has("Pl+Nom") && !d.F.has("Sg+Nom"), tags = d.F.has("Nom") ? ST_CASES : CASES.map((c) => c[0]), one = (t) => translationOfForm(d.word, [t], null, splitList(d.word[trCol()] || "").slice(0, 1));
   const line = (t, l) => `<tr><th scope="row">${l}</th><td lang="se"><b>${esc((d.F.get(t) || ["–"]).slice(0, 3).join("/"))}</b></td>${lng() === "en" || pl ? "" : `<td>${esc(one(t))}</td>`}</tr>`;
@@ -233,13 +233,13 @@ const ROMAN = (k, x) => { const m = (SHORT[k]?.[0] || x[2]).match(/(?:^|\s)(III|
 const badgeOf = (x, i) => { const r = ROMAN(x[1], x); const n = G.filter((y, j) => y[0] === x[0] && j <= i).length; return `<span class="kg-bd ${r ? "r" + r.length : "r0"}" aria-hidden="true">${r || n}</span>`; };
 const titleOf = (x) => { const h = SHORT[x[1]] || [x[2], "", x[3]]; let t = h[0].replace(/^(III|II|I)[,:]\s*/, ""); if (/^(Verbit|Adjektiivit)\s+(III|II|I)$/.test(h[0]) || /^(III|II|I)$/.test(t)) t = h[2].replace(/\.$/, "").split(/[.:]/)[0]; return [t, h[1], h[2]]; };
 const exOf = (x) => { const e = typeof x[5] === "object" ? Object.values(x[5]).join(" ") : x[5] || ""; return [...new Set(e.split(" ").filter(Boolean))].slice(0, 3).join(", "); };
-const grpCard = (x, i) => { const [t, hint, desc] = titleOf(x), ex = exOf(x); return `<button type="button" class="kg-gb" data-kg-g="${i}" aria-expanded="false">${badgeOf(x, i)}<span class="kg-gt"><b>${esc(t)}${hint ? ` <em lang="se">${esc(hint)}</em>` : ""}</b><small${ex ? ' lang="se"' : ""}>${esc(ex || desc)}</small></span><span class="kg-ar" aria-hidden="true">›</span></button>`; };
+const grpCard = (x, i) => { const [t, hint, desc] = titleOf(x), ex = exOf(x); return `<button type="button" class="kg-gb" data-kg-g="${i}" aria-expanded="false">${badgeOf(x, i)}<span class="kg-gt"><b>${esc(t)}${hint ? ` <em lang="se">${hint.split(", ").map((h) => `<span class="kg-nw">${esc(h)}</span>`).join(", ")}</em>` : ""}</b><small${ex ? ' lang="se"' : ""}>${esc(ex || desc)}</small></span><span class="kg-ar" aria-hidden="true">›</span></button>`; };
 const ol = (xs) => `<ol class="kg-ol">${xs.map((x, i) => `<li><span>${i + 1}</span><p>${x}</p></li>`).join("")}</ol>`;
 const tile = (ids) => ids.map((d) => `<button type="button" class="kg-sug" data-kg-pick="${d.id}"><b lang="se">${esc(d.w)}</b> ${esc(d.fi)}<small>${esc(gname(gid(d)) || L("ei ryhmää"))}</small></button>`).join("");
 function render() {
   tapGuard();
   const keep = $k("kg-body").scrollTop;
-  $k("kg-title").textContent = sec === "A" ? L("Astevaihtelu") : L("Taivutus"); $k("kg-dlg").setAttribute("aria-label", L("Kokeile omaa sanaa"));
+  $k("kg-title").textContent = sec === "A" ? L("Astevaihtelu") : L("Taivutus"); $k("kg-title").dataset.sec = sec; $k("kg-dlg").setAttribute("aria-label", L("Kokeile omaa sanaa"));
   $k("kg-body").innerHTML = `<div id="kg-main"></div>`;
   if (sec === "A") renderA(); else renderT();
   $k("kg-body").scrollTop = keep;
@@ -378,7 +378,12 @@ const ICO_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const homeOn = () => available() && sanastoSami() !== "smn";  // Taivutus ja uusi Harjoittele (BETA-kytkin)
 const asteOn = () => langOk() && sanastoSami() !== "smn";  // Kielioppi-ryhmä, pikahaku ja Astevaihtelu: aina
 window.sanastoTop = () => {
-  if (!asteOn()) return "";
+  // Inarinsaamessa (käyttäjä 07.12.) pelkkä haku aiheista ja sanoista: Kieliopin sisältö on vain pohjoissaameksi
+  if (!asteOn()) {
+    if (!(langOk() && sanastoSami() === "smn")) return "";
+    relang();
+    return `<div class="kg-form"><input id="san-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${L("Etsi aihetta tai sanaa")}" placeholder="${L("Etsi aihetta tai sanaa")}"></div><div id="san-res" class="san-res" aria-live="polite"></div>`;
+  }
   relang();
   const b = (part, icon, l) => `<button type="button" class="sanasto-tile" data-kg-open="${part}" style="--tc: var(--flag-red); --tb: var(--btn-red)"><span class="st-ico">${icon}</span><span class="st-txt"><span class="st-title">${l}</span></span></button>`;
   return `<div class="kg-form"><input id="san-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${L("Etsi aihetta, sanaa tai sääntöä")}" placeholder="${L("Etsi aihetta, sanaa tai sääntöä")}"></div><div id="san-res" class="san-res" aria-live="polite"></div>
@@ -388,7 +393,8 @@ window.sanastoTop = () => {
 // ensimmäistä kertaa, eikä lainkaan, jos puhelin vähentää animaatioita (styles.css)
 let sanOpened = false;
 window.sanastoHead = (home) => {
-  const b = $k("harj-head"), on = home && homeOn() && typeof harjAvailable === "function" && harjAvailable();
+  // Harjoittele siirtyi Pelit-välilehdelle (käyttäjä 07.12.): otsikkorivin painike pois, listojen omat painikkeet jäävät
+  const b = $k("harj-head"), on = false;
   if (!b) return;
   b.hidden = !on; $k("sanasto-pos").hidden = on;
   b.classList.remove("in");
@@ -408,17 +414,19 @@ function searchSanastot(v) {
   $k("sanasto-body").classList.toggle("searching", !!q);
   if (!q) { box.innerHTML = ""; return; }
   const line = (attr, a, b) => `<button type="button" class="kg-sug" ${attr}>${a}${b ? `<small>${b}</small>` : ""}</button>`, sect = (h, x) => (x.length ? `<section><h3>${h}</h3><div class="kg-sl">${x.join("")}</div></section>` : "");
+  const smn = sanastoSami() === "smn", sl = smn ? "smn" : "se";  // inari: vain aiheet ja sanat (07.12.)
   const lk = sanastoLang(), lists = sanastoLists(), starts = (x) => plainKey(x).split(/[^\p{L}\d]+/u).some((w) => w.startsWith(q)), words = [];
   for (const l of lists) {
     if (l.kind === "clock") continue;
     for (const x of l.rows) {
+      if (x.ui && x.ui !== lk) continue;  // vain tietyllä käyttöliittymän kielellä (Tervehdykset: itsenäisyyspäivä)
       const se = l.kind === "numbers" ? [x.card, x.ord].filter(Boolean) : (x.sme || []).flatMap((y) => y.w), fi = l.kind === "numbers" ? [x[lk + "_ord"]].filter(Boolean) : x[lk] || [];
-      if ([...se, ...fi].some(starts)) words.push([plainKey(se[0]) === q || fi.some((y) => plainKey(y) === q) ? 0 : 1, line(`data-list="${esc(l.id)}"`, `<b lang="se">${esc(se[0])}</b> ${esc(fi[0] || "")}`, esc((l.title[lk] || l.title.fi)))]);
+      if ([...se, ...fi].some(starts)) words.push([plainKey(se[0]) === q || fi.some((y) => plainKey(y) === q) ? 0 : 1, line(`data-list="${esc(l.id)}"`, `<b lang="${sl}">${esc(se[0])}</b> ${esc(fi[0] || "")}`, esc((l.title[lk] || l.title.fi)))]);
     }
   }
-  const dict = q.length > 1 ? findWords(v.slice(0, 60), "N").filter((d) => gid(d) && d.g).slice(0, 2) : [];
-  const groups = available() ? G.map((x, i) => [x, i]).filter(([x]) => starts(x[2]) || starts(TOP.find((y) => y[0] === x[0])[1])).slice(0, 8) : [];
-  const cl = v.trim().toLowerCase(), grad = (window.KIELIOPPI_ASTE || []).flatMap((x) => x[2]).filter((x) => x[0].includes(cl)).slice(0, 4), gw = dict.find((d) => d.gd);
+  const dict = !smn && q.length > 1 ? findWords(v.slice(0, 60), "N").filter((d) => gid(d) && d.g).slice(0, 2) : [];
+  const groups = !smn && available() ? G.map((x, i) => [x, i]).filter(([x]) => starts(x[2]) || starts(TOP.find((y) => y[0] === x[0])[1])).slice(0, 8) : [];
+  const cl = v.trim().toLowerCase(), grad = (smn ? [] : window.KIELIOPPI_ASTE || []).flatMap((x) => x[2]).filter((x) => x[0].includes(cl)).slice(0, 4), gw = dict.find((d) => d.gd);
   box.innerHTML = sect(L("Aiheet"), lists.filter((l) => starts((l.title[lk] || l.title.fi))).map((l) => line(`data-list="${esc(l.id)}"`, `<b>${esc((l.title[lk] || l.title.fi))}</b>`, ""))) +
     sect(L("Sanat sanastoissa"), words.sort((a, b) => a[0] - b[0]).slice(0, 8).map((x) => x[1])) +
     sect(L("Taivutus"), [...(available() ? dict : []).map((d) => line(`data-kg-open="T" data-kg-word="${d.id}"`, `<b lang="se">${esc(d.w)}</b> ${esc(d.fi)}`, esc(gname(gid(d))))), ...groups.map(([x, i]) => line(`data-kg-open="T" data-kg-group="${i}"`, `<b>${esc(x[2])}</b>`, esc(TOP.find((y) => y[0] === x[0])[1])))]) +
@@ -498,5 +506,79 @@ function bind() {
 }
 // Sanastojen jälkeen: Takaisin sulkee päällimmäisen näkymän ensin (sanastot.js kytkeytyy vasta DOMContentLoadedissa)
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind();
-window.__kg = { rec, gid, build, G, tagsOf };  // testit
+// --- Taivutuspeli (käyttäjä 05.12., 1.4.0; mockupit A–D): minipeli kysyy sanan muodon, sama BETA-kytkin kuin Taivutus.
+// Muodot sanakirjan paradigms-taulusta; sana kelpaa vain, kun Kieliopin ryhmän säännöt antavat sen kaikki muodot
+// (rec: d.g), joten vastauksen jälkeinen sääntö pitää aina paikkansa. Kysymyssanat: gii- ja mii-sanojen omat muodot
+// sanakirjasta (gii Sg+Loc geas, mii Sg+Loc mas, Pl+Loc geain/main) sekä paikan gos/gosa; essiivillä vain suomen selitys.
+const KG_QW = { "Sg+Nom": "gii? mii?", "Sg+Gen": "gean? man?", "Sg+Acc": "gean? maid?", "Sg+Ill": "gosa? geasa? masa?", "Sg+Loc": "gos? geas? mas?", "Sg+Com": "geainna? mainna?",
+  "Pl+Nom": "geat? mat?", "Pl+Gen": "geaid? maid?", "Pl+Acc": "geaid? maid?", "Pl+Ill": "gosa? geaidda? maidda?", "Pl+Loc": "gos? geain? main?", "Pl+Com": "geaiguin? maiguin?", Ess: "" };
+// Kysyttävät muodot: akkusatiivi on sama kuin genetiivi, joten sitä ei kysytä erikseen; verbeistä ensin yksikkö ja monikko (kaksikko myöhemmin)
+const KG_TAGS = { N: ["Sg+Gen", "Sg+Ill", "Sg+Loc", "Sg+Com", "Ess", "Pl+Nom", "Pl+Gen", "Pl+Ill", "Pl+Loc", "Pl+Com"],
+  V: [..."Sg1 Sg2 Sg3 Pl1 Pl2 Pl3".split(" ").flatMap((p) => ["Ind+Prs+" + p, "Ind+Prt+" + p]), "Ind+Prs+ConNeg"] };
+const KG_OTHER = { N: ["Sg+Nom", ...KG_TAGS.N], V: KG_TAGS.V };
+const kgOk = new Map();  // lemma|pos -> id tai 0 (ei kelpaa)
+function kgRec(lemma, pos) {
+  relang();
+  const key = lemma + "|" + pos;
+  if (kgOk.has(key)) return kgOk.get(key) ? rec(kgOk.get(key)) : null;
+  let d = null;
+  try {
+    for (const r of all(`SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? AND EXISTS (SELECT 1 FROM paradigms q WHERE q.word_id = dictionary.id) ORDER BY COALESCE(freq, 0) DESC LIMIT 3`, [lemma, pos])) {
+      const x = rec(r.id);
+      if (!x.g || !gid(x) || /^(Vleat|Vneg|Npl)$/.test(x.g)) continue;
+      if (KG_TAGS[pos].every((t) => (x.F.get(t) || []).length && build(x, t))) { d = x; break; }
+    }
+  } catch (e) { d = null; }
+  kgOk.set(key, d ? d.id : 0);
+  return d;
+}
+const kgCell = (p, t) => {
+  if (p === "V") return t === "Ind+Prs+ConNeg" ? lab({ p }, t) : `${MOOD[t.includes("Prt") ? 1 : 0][1].split(" (")[0]} · ${PRN[PN.indexOf(t.slice(-3))]} (${PFI[PN.indexOf(t.slice(-3))]})`;
+  const c = CASES.find((x) => x[0] === t);
+  return c[1] + (t === "Ess" ? "" : t.startsWith("Pl") ? L(" (monikko)") : L(" (yksikkö)"));
+};
+const kgFi = (p, t) => (p === "V" ? "" : (CASES.find((x) => x[0] === t) || [])[2] || "");
+const kgQw = (p, t) => (p === "V" ? (t === "Ind+Prs+ConNeg" ? "" : `${PRN[PN.indexOf(t.slice(-3))]} ___`) : KG_QW[t] || "");
+// Kysyttävä muoto pakasta: kaikki sijat / persoonat kerran ennen toistoa, ei samaa kahdesti peräkkäin (käyttäjä 06.12.)
+const kgTagBag = {};
+const kgNextTag = (pos) => {
+  const tags = KG_TAGS[pos], b = kgTagBag[pos] || (kgTagBag[pos] = { d: [], last: null });
+  if (!b.d.length) { b.d = tags.slice(); for (let i = b.d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b.d[i], b.d[j]] = [b.d[j], b.d[i]]; }
+    if (b.d.length > 1 && b.d[b.d.length - 1] === b.last) [b.d[0], b.d[b.d.length - 1]] = [b.d[b.d.length - 1], b.d[0]]; }
+  return (b.last = b.d.pop());
+};
+window.kgPeli = {
+  ok: () => available() && !!db,
+  // Kysymys sanasta: null, jos sana ei kelpaa (ei ryhmää tai muotoja puuttuu)
+  ask(lemma, pos, write) {
+    const d = kgRec(lemma, pos);
+    if (!d) return null;
+    const tags = KG_TAGS[pos], tag = kgNextTag(pos), forms = d.F.get(tag);
+    const answer = forms[0], other = [...new Set(KG_OTHER[pos].filter((t) => t !== tag).flatMap((t) => d.F.get(t) || []))].filter((f) => !forms.includes(f));
+    for (let i = other.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [other[i], other[j]] = [other[j], other[i]]; }
+    if (!write && other.length < 3) { kgTagBag[pos].d.push(tag); return null; }  // muoto takaisin pakkaan
+    return { kg: true, kgPos: pos, lemma, tag, sme: answer, answer, accept: forms.slice(), cell: kgCell(pos, tag), qw: kgQw(pos, tag), qfi: kgFi(pos, tag),
+      fiForm: pos === "V" ? fiOf(d, tag) : "", opts: write ? null : [answer, ...other.slice(0, 3)] };
+  },
+  // Kysymyksen tekstit näyttöhetken kielellä (kielen vaihto kesken pelin; testi 05.12.: sija jäi suomeksi)
+  label(q) {
+    relang();
+    const d = kgRec(q.lemma, q.kgPos);
+    return { cell: kgCell(q.kgPos, q.tag), qw: kgQw(q.kgPos, q.tag), qfi: kgFi(q.kgPos, q.tag), fiForm: q.kgPos === "V" && d ? fiOf(d, q.tag) : "" };
+  },
+  // Valitun (väärän) muodon selitys: missä soluissa se on, ja niiden kysymyssanat
+  explain(q, surface) {
+    const d = kgRec(q.lemma, q.kgPos);
+    if (!d) return "";
+    const s = surface.toLowerCase(), cells = KG_OTHER[q.kgPos].filter((t) => (d.F.get(t) || []).some((f) => f.toLowerCase() === s));
+    return cells.map((t) => [kgCell(q.kgPos, t), kgQw(q.kgPos, t), kgFi(q.kgPos, t)].filter(Boolean).join(" · ")).join(` ${L("tai")} `);
+  },
+  // Sääntö vastauksen jälkeen: ryhmä ja vaiheet Kieliopin Ohjeesta
+  rule(q) {
+    const d = kgRec(q.lemma, q.kgPos);
+    if (!d) return null;
+    try { return { head: gname(gid(d)), lines: tips(d, q.tag) }; } catch (e) { return null; }
+  },
+};
+window.__kg = { rec, gid, build, G, tagsOf, kgRec };  // testit
 })();

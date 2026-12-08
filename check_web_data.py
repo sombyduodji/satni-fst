@@ -13,4 +13,16 @@ if bad:
     print("web/data: puuttuu tai tyhjä: " + ", ".join(bad), file=sys.stderr)
     print("Aja export_web_data.py (smn_data.py ja sms_data.py ensin, jos satni.db:stä puuttuvat smn_forms/sms_forms)", file=sys.stderr)
     sys.exit(1)
+# Omistusliitedata on sanan tunnisteella: sen numeroinnin pitää olla sama kuin sanakirjan (05.12.: uusi hakusana siirsi
+# 59 330 tunnistetta, ja mu namma näytti sanan nammaarkiiva muodot). Korjaus: px_remap.py edellinen.db satni.db web/data/satni-px.db.gz
+SATNI = os.path.join(os.path.dirname(DIR), "..", "satni.db")
+if os.path.isfile(SATNI):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import px_remap
+    want, have = px_remap.fingerprint(SATNI), px_remap.px_ids(os.path.join(DIR, "satni-px.db.gz"))
+    if want != have:
+        print(f"satni-px.db.gz: sanojen tunnisteet eivät vastaa satni.db:tä ({(have or 'ei merkintää')[:8]} ≠ {want[:8]}).", file=sys.stderr)
+        print("Aja: python3 px_remap.py satni.db.edellinen satni.db web/data/satni-px.db.gz", file=sys.stderr)
+        sys.exit(1)
+    print("satni-px.db.gz: tunnisteet vastaavat satni.db:tä")
 print(f"web/data: kaikki {len(NEEDED)} tiedostoa mukana")

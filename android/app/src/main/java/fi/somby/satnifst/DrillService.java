@@ -235,7 +235,12 @@ public final class DrillService extends Service {
         boolean wrapped = pos % order.size() == 0;
         if (wrapped) {
             round++;
-            if (shuffle) Collections.shuffle(order);
+            if (shuffle) {
+                // Uusi kierros uudessa järjestyksessä; edellisen viimeinen ei heti uudelleen (käyttäjä 06.12.)
+                Integer last = order.get(order.size() - 1);
+                Collections.shuffle(order);
+                if (order.size() > 1 && order.get(0).equals(last)) Collections.swap(order, 0, 1 + new java.util.Random().nextInt(order.size() - 1));
+            }
         }
         if (wrapped) emit("state", true);
         step();

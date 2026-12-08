@@ -3,6 +3,27 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.4.0 — 2026-12-08
+
+Nye ordlister og spill, ny startside og Øving i bunnlinjen.
+
+- **Ny startside.** Dagens ord er hovedkortet, med to av bøyningsformene (trykk på en for å åpne bøyningstabellen ved den formen) og en høyttalerknapp. *Fortsett der du slapp* starter den siste øvingen igjen. På telefon ligger verktøyene i bunnlinjen; på brede skjermer (nett og skrivebord) er de ikoner øverst til høyre, og siden har to spalter.
+- **Øving i bunnlinjen** (i toppfeltet på brede skjermer). Innstillingene (retning, tenketid, rekkefølge) ligger bak ⚙ og veiledningen bak ?.
+- **Nye ordlister**, med opptak i tre stemmer (Biret, Máhtte, Sunná, fra Divvun) og lytteøving:
+  - *Hjem*: Hus og rom, Møbler, Kjøkken, Strøm og apparater, Bad og rengjøring, Verktøy.
+  - *Mat*, ordnet som i butikken: Melk og egg, Brød og korn, Kjøtt og fisk, Tørrvarer, Drikke og ferdigmat.
+  - *Verb*: 109 verb etter emne, også Bevegelse og hvile (*vuoiŋŋastit*, *nohkkat*, *čohkkedit*, *njuiket*). *Verb: presens* øver dem i alle ni personer (981 kort: *jeg går* → *mun manan*).
+  - *Kroppen*, *Klær*, *Følelser* og *Fiske og jakt* (42 ord: fisk, fiske, jakt); ord for snø og is.
+  - *Hilsener* fornyet: 8 deler, 38 uttrykk med svar, og avskjed til én, to eller flere.
+  - Ordlistene kan også søkes på enaresamisk.
+- **Nye spill:** *Muitte* (memory), *Árvit* (dagens ordgåte; del et vunnet spill), *Diktat* i Čále (lytt og skriv) og en 60-sekunders utfordring i Vállje, Čále og Guldal (feil −3 s, fem på rad +2 s, egne rekorder).
+- **Spill:** i emnespillene høres det samiske ordet (spørsmålet når det kommer, riktig svar etter at du har svart); hvert ord i emnespillene har opptak i tre stemmer. Beslektede spill er slått sammen (Hverdag: i butikken, i banken, på vei; mat og drikke i Mat; rein i Dyr), og *Klokkeslett* er ett spill som går fra hele og halve timer til femminuttersteg. Den nye spillmenyen har deler og antall ord; språk, liv, resultater og regler ligger bak ⚙.
+- **Nordsamiske definisjoner fjernet** (GiellaLT dict-sme) etter ønske fra Giellatekno: ordboka er uferdig og ikke kontrollert.
+- **Lause** foreslår den andre retningen når teksten ser ut som det andre språket. Ikke-normative *komiššuvdna* og *komišuvdna* finner *kommišuvdna*.
+- **Hjelp med oversettelser:** svar fra en morsmålsbruker ga nye finske oversettelser (*kulturinstitušuvdna* = kulttuurilaitos, *hávdesadji* = hautausmaa).
+- **Veiledningen** er fornyet i fire grupper: Søk og ordkort, Lær, Verktøy, Innstillinger og hjelp. Søket tar 1–3 ord; lengre tekst hører hjemme i Lause.
+- **Rettelser:** tallet 1 skrives riktig på alle språk (*1 ord*, *+1 betydning*); nedlasting av ordboka i Firefox stopper ikke lenger med «Error in input stream»; nektende imperativ har finske oversettelser i alle personer; andre språk på ordkortet viser betydningene i rekkefølge; bytte av språk midt i et spillspørsmål stiller det på nytt på det nye språket; trykk på en gammel Lause-brikke feiler ikke lenger.
+
 ## 1.3.0 — 2026-12-05
 
 Alle former med eiendomssuffiks i søket, på ordkortet og i bøyningstabellen; flere betydninger på ordkortet.

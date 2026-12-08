@@ -214,11 +214,11 @@ function applyStaticTexts() {
   $("random-btn").textContent = t("randomWord");
   renderExtraLangs();
 
-  // Käyttöliittymän kieli valikossa ja aloitussivulla
+  // Käyttöliittymän kieli valikossa (aloitussivulta poistettu 07.12.: kieli valitaan ensimmäisellä käynnistyksellä,
+  // ja sen voi vaihtaa valikosta ja asetuksista)
   const langButtons = Object.entries(UI_LANGUAGES).map(([code, l]) =>
     `<button role="radio" aria-checked="${code === settings.uiLang}" data-lang="${code}"` +
     `${code === settings.uiLang ? ' class="active"' : ""}>${FLAGS[code]}<span>${esc(l.name)}</span></button>`).join("");
-  $("welcome-lang").innerHTML = langButtons;
   $("drawer-lang").innerHTML = langButtons;
   renderVoiceList();
 }
@@ -1139,13 +1139,28 @@ const smsPlain = (s) => (s || "").toLowerCase().replace(/[ʹ'’ʼ]/g, "").repla
 // eikä niitä kytketä uudelleen. Julkaistussa versiossa ei mitään.
 const CHANNEL_DEFAULTS = "v1";
 // Myöhemmin lisätyt ominaisuudet: kytketään päälle kerran myös testaajille, joilla v1 on jo käytetty (satni-channel-features)
-const CHANNEL_FEATURES = { deuMt: ["DEV", "BETA"], pair: ["DEV", "BETA"], kg: ["DEV", "BETA"] };
+// Sanaparit, taivutusmuotojen käännökset ja suomennosehdotukset päälle DEVissä ja BETAssa (käyttäjä 07.12.); DEVissä
+// myös kaikki kielet ja asetukset, ml. valokuvahaun inari ja koltta sekä inari kuvan käännöskielenä (devAll)
+const CHANNEL_FEATURES = { deuMt: ["DEV", "BETA"], pair: ["DEV", "BETA"], kg: ["DEV", "BETA"], tableTr: ["DEV", "BETA"],
+  pivotFin: ["DEV", "BETA"], devAll: ["DEV"] };
+const CHANNEL_SPECIAL = {
+  devAll() {
+    settings.exp = { ...settings.exp, ...Object.fromEntries(Object.keys(DEFAULT_SETTINGS.exp).map((k) => [k, true])) };
+    settings.extraLangs = [...new Set([...settings.extraLangs, ...Object.keys(LANGUAGES).filter((l) => !LANGUAGES[l].main)])];
+    settings.skolt = true; settings.skoltViaSme = true; settings.gameSmn = true;
+    settings.ocrLangs = [...new Set([...settings.ocrLangs, "smn", "sms"])];
+    settings.ocrTargets = [...new Set([...settings.ocrTargets, "fin", "nob", "sme", "smn"])];
+  },
+};
 function applyChannelFeatures(tag) {
   let seen = [];
   try { seen = JSON.parse(localStorage.getItem("satni-channel-features") || "[]"); } catch (e) { return false; }
   const add = Object.keys(CHANNEL_FEATURES).filter((f) => CHANNEL_FEATURES[f].includes(tag) && !seen.includes(f));
   if (!add.length) return false;
-  for (const f of add) settings.exp = { ...settings.exp, [f]: true };
+  for (const f of add) {
+    if (CHANNEL_SPECIAL[f]) CHANNEL_SPECIAL[f]();
+    else settings.exp = { ...settings.exp, [f]: true };
+  }
   try { localStorage.setItem("satni-channel-features", JSON.stringify([...seen, ...add])); } catch (e) { /* yksityinen tila */ }
   saveSettings();
   return tag === "BETA";
@@ -1185,7 +1200,18 @@ function showChannelNotice() {
 // Androidin DEV lisää perään koontinumeron ("1.1.0-dev.20 · 2026112215"), joten kanava voi olla myös ennen " · "
 const channelTag = (v) => { const m = /-(dev|beta)(?:\.\d+)?(?=\s|$)/i.exec(v || ""); return m ? m[1].toUpperCase() : null; };
 
+// Epänormatiiviset kirjoitusasut (käyttäjä 07.12., ihmisten kirjoittamista teksteistä tarkistettu): kun haulla ei löydy
+// mitään, haetaan normatiivisella asulla. komiššuvdna (Čálliid Lágádus, kommentti) ja komišuvdna (sdtsk.fi,
+// samediggi.fi 2025) = kommišuvdna (GiellaLT, sanakirja), myös yhdyssanoissa (soabadankomiššuvnna).
+const SME_SPELL = [[/komiššuv/g, "kommišuv"], [/komišuv/g, "kommišuv"], [/Komiššuv/g, "Kommišuv"], [/Komišuv/g, "Kommišuv"]];
+const smeSpellNormal = (s) => SME_SPELL.reduce((o, [re, to]) => o.replace(re, to), s);
 function queryDatabase(query) {
+  const rows = queryDatabaseRaw(query);
+  if (rows.length || isWildcard(query)) return rows;
+  const norm = smeSpellNormal(String(query));
+  return norm !== query ? queryDatabaseRaw(norm).map((r) => ({ ...r, spellFix: norm })) : rows;
+}
+function queryDatabaseRaw(query) {
   if (isWildcard(query)) {
     const w = wildcardQuery(query);
     // Liitetty kysymys (Boađátgo?, Leago?): loppu-? ei ollut jokeri, jos sillä ei löydy mitään (testi 2026-11-28)
@@ -1838,11 +1864,9 @@ function loadWord(id) {
   }
   const meanings = all(`SELECT * FROM meanings WHERE word_id = ? ORDER BY rowid`, [id])
     .map((m) => ({ ...m, examples: examples.get(m.lang + m.nr) || [] }));
-  // Pohjoissaamenkieliset määritelmät (sme_definitions.py, GiellaLT dict-sme)
-  let definitions = [];
-  try {
-    definitions = all(`SELECT nr, definition, synonyms, examples FROM sme_definitions WHERE word_id = ? ORDER BY nr`, [id]);
-  } catch (e) { /* vanha aineisto ilman määritelmiä */ }
+  // Pohjoissaamenkieliset määritelmät (GiellaLT dict-sme) poistettu 06.12.: sanakirja on keskeneräinen ja tarkistamaton, ja
+  // Giellatekno pyysi poistamaan sen (lisenssimerkintä oli virheellinen); julkaistaan myöhemmin samalla lisenssillä
+  const definitions = [];
   // Lisäsuomennokset käänteisestä suomi–saame-sanakirjasta (fin_also.py: gieddi -> aho, keto, vainio)
   let alsoFin = "";
   try {
@@ -1877,8 +1901,6 @@ function showOnly(view) {
   $("welcome").hidden = view !== "welcome";
   if (view === "welcome") {
     renderToday();
-    // Kielen valinta vain uudelle käyttäjälle: kun on hakuja tai suosikkeja, kieli vaihdetaan valikosta
-    $("welcome-lang").hidden = settings.history.length > 0 || settings.favourites.length > 0;
     if (typeof helpIntro === "function") helpIntro();
     if (typeof renderHome === "function") renderHome();
   }
@@ -2736,8 +2758,11 @@ function renderExtraTranslations(w, groups) {
     : `<span class="xl-lang">${esc(langName(lang) || lang)}</span><span class="xl-val">${html}</span>`;
   const first = (s) => (compact ? splitList(s).slice(0, 1).join(", ") : s);
   const lines = activeExtraLangs().map((lang) => {
-    const own = (groups.find(([l]) => l === lang) || [lang, []])[1][0];
-    const text = own ? splitList(own.translations || own.explanations).slice(0, compact ? 1 : 4).join(", ") : first(translationOf(w, 3, lang));
+    // Kaikki kielen merkitykset numerojärjestyksessä (loppukatselmus 07.12.: dearvvašvuohta näytti eteläsaameksi vain
+    // merkityksen 2 healsoe eikä starnea; 267 eteläsaamen, 143 englannin, 122 inarin ja 2 044 espanjan sanaa näytti vain yhden)
+    const mine = [...(groups.find(([l]) => l === lang) || [lang, []])[1]].sort((a, b) => (a.nr ?? 0) - (b.nr ?? 0));
+    const ownList = [...new Set(mine.flatMap((m) => splitList(m.translations || m.explanations)))];
+    const text = ownList.length ? ownList.slice(0, compact ? 1 : 4).join(", ") : first(translationOf(w, 3, lang));
     if (!text && lang === "eng") {
       // Wiktionaryn englanti suomen ja norjan kautta (taulu wikt_eng, wiktionary_eng.py): tarkistamaton, ei hakuun
       let r = null;
@@ -3468,6 +3493,7 @@ function finPhrase(tag, pos, f, human = false) {
     if (tag === "Imprt+ConNeg") return f["Prs+ConNeg"] && `(älä) ${f["Prs+ConNeg"]}`;
     if (!person) return null;
     if (parts[0] === "Ind") return f[`${parts[1]}+${person}`];
+    if (parts[0] === "Imprt" && person === "Sg1") return f.Inf ? finNoSg1Imprt(`anna minun ${f.Inf}`) : null;
     if (parts[0] === "Cond" || parts[0] === "Pot" || parts[0] === "Imprt") return f[`${parts[0]}+${person}`];
     return null;
   }
@@ -3819,6 +3845,8 @@ const FIN_IMPERSONAL = new Set(["täytyä"]);
 const FIN_GEN_PRONOUNS = { Sg1: "minun", Sg2: "sinun", Sg3: "hänen", Du1: "meidän (2)", Du2: "teidän (2)", Du3: "heidän (2)",
                            Pl1: "meidän", Pl2: "teidän", Pl3: "heidän" };
 
+// Suomessa ei ole yksikön 1. persoonan imperatiivia (käyttäjä 06.12.): selitys ja lähin vastine
+const finNoSg1Imprt = (near) => `Ei saatavilla suomeksi, lähin vastine on: ${near}`;
 // Kielteinen muoto persoonan mukaan (mun in daga = minä en tee, jeg gjør ikke). tag on saamen ConNeg-tagi.
 function negVerbPhrase(lang, tag, person, f) {
   const plural = person.startsWith("Pl") || person.startsWith("Du");
@@ -3828,7 +3856,17 @@ function negVerbPhrase(lang, tag, person, f) {
     const prt = f.PrfPrc && (plural ? f.PrfPrc.replace(/[uy]t$/, "eet") : f.PrfPrc);
     const main = { "Ind+Prs+ConNeg": f["Prs+ConNeg"], "Ind+Prt+ConNeg": prt, "Cond+Prs+ConNeg": f["Cond+ConNeg"],
                    "Pot+Prs+ConNeg": f["Pot+ConNeg"] }[tag];
-    if (tag === "Imprt+ConNeg") return person === "Sg2" && f["Prs+ConNeg"] ? `älä ${f["Prs+ConNeg"]}` : null;
+    // Kielteinen imperatiivi kaikissa persoonissa (käyttäjä 06.12.): älä näy, älköön näkykö, älkäämme / älkää / älkööt
+    // näkykö; -kO-muoto 3. persoonan imperatiivista (näkyköön -> näkykö, olkoon -> olko). Yks. 1. persoonaa suomessa ei ole.
+    if (tag === "Imprt+ConNeg") {
+      if (person === "Sg2") return f["Prs+ConNeg"] ? `älä ${f["Prs+ConNeg"]}` : null;
+      // Kielteiselle yks. 1. persoonalle (allon) ei ole varmaa vastinetta: "älä anna minun" tarkoittaisi muuta (Giellatekno:
+      // 1. persoonan imperatiivi = kehotus / ehdotus; allon-muodolle ei käännöstä), joten vain selitys
+      if (person === "Sg1") return "Ei saatavilla suomeksi";
+      const ko = f["Imprt+Sg3"] && /(oo|öö)n$/.test(f["Imprt+Sg3"]) ? f["Imprt+Sg3"].replace(/(o|ö)\1n$/, "$1") : null;
+      const aux = { Sg3: "älköön", Du1: "älkäämme", Du2: "älkää", Du3: "älkööt", Pl1: "älkäämme", Pl2: "älkää", Pl3: "älkööt" }[person];
+      return ko && aux ? `${aux} ${ko}${person.startsWith("Du") ? " (2)" : ""}` : null;
+    }
     // Persoonaton: minun ei täydy, meidän ei täytynyt (yksikön partisiippi)
     if (FIN_IMPERSONAL.has(f.__word) && FIN_GEN_PRONOUNS[person]) {
       const m1 = { "Ind+Prs+ConNeg": f["Prs+ConNeg"], "Ind+Prt+ConNeg": f.PrfPrc, "Cond+Prs+ConNeg": f["Cond+ConNeg"], "Pot+Prs+ConNeg": f["Pot+ConNeg"] }[tag];
@@ -4177,16 +4215,6 @@ function renderMeanings(meanings) {
       html += `<div class="meaning also-meanings" lang="fi"><span class="muted" title="${esc(t("alsoFinSource"))}">${esc(t("alsoFin"))}</span> ${esc(state.alsoFin)}</div>`;
     }
   }
-  const defs = state.definitions || [];
-  // dict-sme:n esimerkit ovat yleensä jo käännösten alla (sama lähde): vain uudet näytetään
-  const shownEx = new Set(meanings.flatMap((m) => m.examples.map((ex) => ex.sme)));
-  if (defs.length) {
-    html += `<h3 class="lang-head">${esc(t("smeDef"))}</h3><div lang="se">`;
-    html += defs.map((d) => `<div class="meaning"><div class="head">${defs.length > 1 ? `<span class="nr">${d.nr}.</span>` : ""}` +
-      `${esc(d.definition)}${d.synonyms ? ` <span class="expl">(${esc(t("smeDefSyn"))} ${esc(d.synonyms)})</span>` : ""}</div>` +
-      (d.examples || "").split("\n").filter((x) => x && !shownEx.has(x)).map((x) => `<div class="example"><span class="sme">${esc(x)}</span></div>`).join("") +
-      `</div>`).join("") + `</div>`;
-  }
   // Sukulaissanat (Álgu): kielittäin, inari ja koltta ensin. Ei käännös: sama alkuperä, merkitys voi poiketa.
   const rel = state.related || [];
   if (rel.length) {
@@ -4197,11 +4225,11 @@ function renderMeanings(meanings) {
         `<div><span class="muted">${esc(t("langName")[l])}:</span> <span lang="${l}">${esc(by.get(l).join(", "))}</span></div>`).join("") +
       `<div class="muted small">${esc(t("relatedNote"))}</div></div>`;
   }
-  if (!meanings.length && !defs.length && !rel.length) html += `<p class="muted">${esc(t("noMeanings"))}</p>`;
+  if (!meanings.length && !rel.length) html += `<p class="muted">${esc(t("noMeanings"))}</p>`;
   $("panel-meanings").innerHTML = html;
   // Välilehti ilman lukumäärää ja piiloon, kun näytettävää ei ole (käyttäjä 2026-11-25: tiiviimpi välilehtirivi)
   $("meanings-tab").textContent = t("tabMeanings");
-  const empty = !meanings.length && !defs.length && !rel.length;
+  const empty = !meanings.length && !rel.length;
   $("meanings-tab").hidden = empty;
   if (empty && state.tab === "meanings") setTab("table");
 }
@@ -4755,11 +4783,17 @@ function closeAllViews() {
 function syncBottomNav() {
   const nav = $("bottom-nav");
   if (!nav) return;
-  nav.querySelector('[data-nav="lause"]').hidden = $("lause-btn").hidden;
-  nav.querySelector('[data-nav="ocr"]').hidden = $("ocr-btn").hidden;
-  nav.querySelector('[data-nav="peli"]').hidden = $("peli-btn").hidden;
+  // Arvo kirjoitetaan vain muuttuessa (08.12.): hidden = true jo piilossa olevaan on silti attribuuttimuutos, jota
+  // aloitussivun tarkkailija seuraa -> aloitussivu piirtyi uudelleen ~15 kertaa sekunnissa, eikä napautus osunut
+  const hide = (el, v) => { if (el && el.hidden !== v) el.hidden = v; };
+  hide(nav.querySelector('[data-nav="lause"]'), $("lause-btn").hidden);
+  hide(nav.querySelector('[data-nav="ocr"]'), $("ocr-btn").hidden);
+  hide(nav.querySelector('[data-nav="peli"]'), $("peli-btn").hidden);
+  // Harjoitus omana painikkeena (käyttäjä 07.12.): kuunteluharjoitus Sanastojen päällä
+  hide(nav.querySelector('[data-nav="harj"]'), !(typeof harjAvailable === "function" && harjAvailable()));
+  hide($("harj-btn"), nav.querySelector('[data-nav="harj"]').hidden);  // yläpalkki (leveä näyttö)
   nav.classList.toggle("many", nav.querySelectorAll("button:not([hidden])").length >= 6);  // kuusi painiketta: pienempi teksti
-  const open = Object.keys(NAV_VIEWS).find((k) => !$(NAV_VIEWS[k]).hidden) ||
+  const open = ($("harj") && !$("harj").hidden && !$("sanasto-view").hidden ? "harj" : null) || Object.keys(NAV_VIEWS).find((k) => !$(NAV_VIEWS[k]).hidden) ||
     (document.body.classList.contains("sidebar-open") || !$("settings-view").hidden ? "more" : "home");
   for (const b of nav.querySelectorAll("button")) {
     b.classList.toggle("active", b.dataset.nav === open);
@@ -4774,6 +4808,20 @@ function bindBottomNav() {
     const b = e.target.closest("[data-nav]");
     if (!b) return;
     const what = b.dataset.nav;
+    if (what === "harj") {
+      if ($("harj") && !$("harj").hidden) return;  // jo auki
+      closeAllViews(); closeDrawer();
+      whenOverlayHistoryIdle(() => { openHarjAlone(); syncBottomNav(); });
+      return;
+    }
+    // Sanastot harjoituksen ollessa auki (yötesti 08.12.: Harjoitus on Sanastojen päällä, joten napautus ei tehnyt mitään):
+    // harjoitus kiinni; alapalkista avattu harjoitus sulkee myös Sanastot, joten ne avataan uudelleen
+    if (what === "sanasto" && $("harj") && !$("harj").hidden && typeof closeHarj === "function") {
+      const alone = !!window.harjAlone;
+      closeHarj();
+      if (alone) whenOverlayHistoryIdle(() => { $(openers.sanasto).click(); syncBottomNav(); });
+      return;
+    }
     if (what !== "home" && what !== "more" && !$(NAV_VIEWS[what]).hidden) return;  // jo auki
     const closed = closeAllViews();
     const drawer = closeDrawer();
@@ -6706,7 +6754,7 @@ function splitFinCompound(word) {
 // Yhdysmuoto -> perusmuoto (geaidno -> geaidnu): kuplassa osan käännös ja napautus haetaan perusmuodolla
 const cmpLemma = new Map();
 function splitCompound(word) {
-  const w = word.toLowerCase();
+  const w = smeSpellNormal(word.toLowerCase());  // soabadankomiššuvnna -> soabadan + kommišuvnna (07.12.)
   if (w.length < 8 || !/^\p{L}+$/u.test(w)) return null;
   const subs = new Set();
   for (let i = 0; i < w.length; i++) for (let j = i + 3; j <= w.length; j++) subs.add(w.slice(i, j));
@@ -9581,13 +9629,16 @@ const LICENSE_FILES = ["NOTICES.txt", "GPL-3.0.txt", "LGPL-3.0.txt", "CC-BY-4.0.
 // Kiitos auttajille (ei lahjoittajia, käyttäjä 2026-12-02): yleiset ryhmät ilman nimiä ja erityismaininnat, joissa vain
 // ihmisiä, jotka ovat antaneet luvan nimeensä. n = nimi, r = rooli kielittäin (valinnainen). Tyhjä lista ei näy.
 // Käyttäjä 05.12.: nimet ilman rooleja (myös Play-versioon), kaikki antoivat luvan; aakkosjärjestys etunimen mukaan
-const KIITOS = [{ n: "Ari Halvari" }, { n: "Eemeli Somby" }, { n: "Kultur-Ville" }];
+// 06.12.: Anu Halvari lisätty (käyttäjä)
+const KIITOS = [{ n: "Anu Halvari" }, { n: "Ari Halvari" }, { n: "Eemeli Somby" }, { n: "Kultur-Ville" }];
 function openKiitos() {
   const li = (n, r) => `<li>${esc(n)}${r ? `<small>${esc(r)}</small>` : ""}</li>`;
   // Erityiskiitos ensin, sitten yleiset ryhmät ja pyyntö ottaa yhteyttä, jos joku puuttuu (käyttäjä 05.12.)
-  $("kiitos-groups").innerHTML = (KIITOS.length ? `<section class="kiitos-group special"><h3>${esc(t("kiitosSpecial"))}</h3><ul>${KIITOS.map((p) => li(p.n, p.r && (p.r[settings.uiLang] || p.r.fi))).join("")}</ul></section>` : "") +
+  // Erityiskiitoksen nimet omilla riveillään saamen lipun sydämen kanssa (käyttäjä 06.12.)
+  const nh = '<svg class="kiitos-nh" aria-hidden="true"><use href="#kiitos-nh"/></svg>';
+  $("kiitos-groups").innerHTML = (KIITOS.length ? `<section class="kiitos-group special"><h3>${esc(t("kiitosSpecial"))}</h3><ul>${KIITOS.map((p) => `<li>${nh}<span>${esc(p.n)}${p.r && (p.r[settings.uiLang] || p.r.fi) ? `<small>${esc(p.r[settings.uiLang] || p.r.fi)}</small>` : ""}</span></li>`).join("")}</ul></section>` : "") +
     `<section class="kiitos-group"><ul>${t("kiitosAllOf").map((x) => li(x)).join("")}</ul></section>` +
-    `<p class="kiitos-forgot">${esc(t("kiitosForgot"))} <a href="mailto:${REPORT_ADDRESS}">${esc(REPORT_ADDRESS)}</a></p>`;
+    `<p class="kiitos-forgot">${esc(t("kiitosForgot"))} <a href="mailto:${REPORT_ADDRESS}">${esc(REPORT_ADDRESS)}</a>.</p>`;
   $("kiitos-dlg").showModal();
 }
 // Kortti näyttää olevansa painike: sydän sykkii ja nuoli nytkähtää, kun kortti tulee näkyviin (alle 5 s, ei jää pyörimään)
@@ -10259,10 +10310,6 @@ function bindEvents() {
   $("licenses-btn").onclick = showLicenses;
   $("did-you-mean").onclick = (e) => { const b = e.target.closest("[data-q]"); if (b) search(b.dataset.q); };
   $("lic-select").onchange = (e) => showLicenseFile(e.target.value);
-  $("welcome-lang").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-lang]");
-    if (b) setUiLanguage(b.dataset.lang);
-  });
   $("sidebar-toggle").onclick = () => {
     // Avattaessa lista lyhyenä ja käännökset ajan tasalla (sanakirja on voinut latautua valikon piirtämisen jälkeen)
     if (document.body.classList.toggle("sidebar-open")) { historyExpanded = false; renderSidebar(); }
@@ -10461,9 +10508,13 @@ async function main() {
   rnd.className = "random";
   rnd.id = "random-btn";
   rnd.onclick = () => {
-    const r = all(`SELECT sme_lemma FROM dictionary WHERE pos IN ('N','V','A') AND gradation IS NOT NULL
+    // Ei samaa sanaa uudelleen saman istunnon aikana (viimeiset 300; käyttäjä 06.12.)
+    const seen = (window.__rndSeen ||= []);
+    let r = null;
+    for (let k = 0; k < 8 && (!r || seen.includes(r.sme_lemma)); k++)
+      r = all(`SELECT sme_lemma FROM dictionary WHERE pos IN ('N','V','A') AND gradation IS NOT NULL
                    AND ${LANGUAGES[settings.lang].col} != '' AND (subtype IS NULL OR subtype = '') ORDER BY RANDOM() LIMIT 1`)[0];
-    if (r) search(r.sme_lemma);
+    if (r) { seen.push(r.sme_lemma); if (seen.length > 300) seen.shift(); search(r.sme_lemma); }
   };
   ex.appendChild(rnd);
   const channelNotice = applyChannelDefaults();
