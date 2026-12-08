@@ -102,7 +102,8 @@ ROWS = {
                      "Dearvvuođaiguin": ["best regards (at the end of a letter)"],
                      "Buorit juovllat!": ["merry Christmas"], "Lihkolaš ođđa jahki!": ["happy New Year"],
                      "Buorit beassážat!": ["happy Easter"], "Buriid mihcamáraid!": ["happy Midsummer"], "Buori geasi!": ["have a nice summer"],
-                     "Lihkku sámi álbmotbeivviin!": ["happy Sámi National Day"],
+                     "Buori sámi álbmotbeaivvi!": ["happy Sámi National Day"], "Buori ustibabeaivvi!": ["happy Valentine's Day (Friends' Day)"],
+                     "Buori iehčanasvuođabeaivvi!": ["happy Independence Day (Finland)"],
                      "Lihkku beivviin!": ["congratulations on your day"], "Buori šaddanbeaivvi!": ["happy birthday"],
                      "Lihku dutnje!": ["congratulations"], "Válddán oasi morrašii": ["my condolences"], "Vuoiŋŋas ráfis": ["rest in peace"]},
 }
@@ -112,7 +113,7 @@ REPLY_EN = {"Bures bures!": "hi, hi", "Dearvva dearvva!": "hi, hi", "Ipmel atti!
             "Giitu": "thanks", "Bures dat manná": "I'm fine", "Ollu giitu": "thank you very much"}
 
 # Rivin huomautus (suomeksi ja norjaksi jo listassa): sama avain
-NOTES = {"vuodenajat": {"giđđadálvi": "March–April", "giđđageassi": "June", "čakčageassi": "August–September",
+NOTES = {"tervehdykset": {"Bures!": "when you haven't seen each other for a while; with a handshake"}, "vuodenajat": {"giđđadálvi": "March–April", "giđđageassi": "June", "čakčageassi": "August–September",
                         "čakčadálvi": "October–November"},
          "suku": {"siessá": "father's sister", "goaski": "mother's older sister", "muoŧŧá": "mother's younger sister",
                   "eahki": "father's older brother", "čeahci": "father's younger brother", "eanu": "mother's brother"}}

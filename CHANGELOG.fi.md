@@ -3,6 +3,27 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.4.0 — 2026-12-08
+
+Uusia sanastoja ja pelejä, uusi aloitussivu ja Harjoitus alapalkkiin.
+
+- **Uusi aloitussivu.** Päivän sana on pääkortti, jossa on kaksi sen taivutusmuotoa (napautus avaa taivutustaulukon siihen muotoon) ja kaiutinpainike. *Jatka siitä mihin jäit* aloittaa viimeisimmän harjoituksen uudelleen. Puhelimessa työkalut ovat alapalkissa; leveällä näytöllä (verkko ja työpöytä) ne ovat kuvakkeina oikeassa yläkulmassa ja sivu on kaksipalstainen.
+- **Harjoitus alapalkissa** (leveällä näytöllä yläpalkissa). Asetukset (suunta, miettimisaika, järjestys) ovat ⚙-painikkeen ja ohje ?-painikkeen takana.
+- **Uudet sanastot**, äänitteet kolmella äänellä (Biret, Máhtte, Sunná, Divvun) ja kuunteluharjoitus:
+  - *Koti*: Talo ja huoneet, Huonekalut, Keittiö, Sähkö ja laitteet, Kylpyhuone ja siivous, Työkalut.
+  - *Ruoka* kaupan osastojen mukaan: Maito ja munat, Leipä ja vilja, Liha ja kala, Kuivat tuotteet, Juomat ja valmisruoka.
+  - *Verbit*: 109 verbiä aiheittain, myös Liikkuminen ja lepo (*vuoiŋŋastit*, *nohkkat*, *čohkkedit*, *njuiket*). *Verbit: preesens* harjoittaa niitä kaikissa yhdeksässä persoonassa (981 korttia: *minä menen* → *mun manan*).
+  - *Keho*, *Vaatteet*, *Tunteet ja olo* sekä *Kalastus ja metsästys* (42 sanaa: kalat, kalastus, metsästys); lumen ja jään sanoja.
+  - *Tervehdykset* uudistettu: 8 osiota, 38 ilmausta vastauksineen ja hyvästit yhdelle, kahdelle tai useammalle.
+  - Sanastoja voi hakea myös inarinsaameksi.
+- **Uudet pelit:** *Muitte* (muistipeli), *Árvit* (päivän sana-arvoitus; voitetun pelin voi jakaa), *Sanelu* Čálessa (kuuntele ja kirjoita) ja 60 sekunnin haaste Vállje-, Čále- ja Guldal-tavoissa (väärä −3 s, viisi putkeen +2 s, omat ennätykset).
+- **Pelit:** aihepeleissä saamenkielinen sana kuuluu (kysymys sen tullessa, oikea vastaus vastaamisen jälkeen); jokaisella aihepelin sanalla on äänite kolmella äänellä. Toisiinsa liittyvät pelit on yhdistetty (Arki: kaupassa, pankissa, liikkeellä; syöminen ja juominen Ruokaan; porot Eläimiin), ja *Kellonajat* on yksi peli, joka etenee tasan- ja puolitunneista viiden minuutin väleihin. Uudessa pelivalikossa on osiot ja sanamäärät; kieli, elämät, tulokset ja säännöt ovat ⚙-painikkeen takana.
+- **Pohjoissaamenkieliset määritelmät poistettu** (GiellaLT dict-sme) Giellateknon pyynnöstä: sanakirja on keskeneräinen ja tarkistamaton.
+- **Lause** ehdottaa toista suuntaa, kun teksti näyttää toiselta kieleltä. Epänormatiiviset *komiššuvdna* ja *komišuvdna* löytävät sanan *kommišuvdna*.
+- **Auta käännöksissä:** äidinkielisen puhujan vastaukset toivat uusia suomennoksia (*kulturinstitušuvdna* = kulttuurilaitos, *hávdesadji* = hautausmaa).
+- **Ohjeet** uudistettu neljään ryhmään: Haku ja sanakortti, Opi, Työkalut, Asetukset ja apu. Haku ottaa 1–3 sanaa; pidempi teksti kuuluu Lauseeseen.
+- **Korjauksia:** luku 1 kirjoitetaan oikein kaikilla kielillä (*1 sana*, *+1 merkitys*); sanakirjan lataus Firefoxissa ei enää katkea virheeseen "Error in input stream"; kielteisellä imperatiivilla on suomennokset kaikissa persoonissa; sanakortin muut kielet näyttävät merkitykset järjestyksessä; kielen vaihto kesken pelin kysymyksen kysyy sen uudelleen uudella kielellä; Lauseen vanhan sirun napautus ei enää kaadu.
+
 ## 1.3.0 — 2026-12-05
 
 Kaikki omistusliitteelliset muodot hakuun, sanakorttiin ja taivutustaulukkoon; sanakortilla useampi merkitys.

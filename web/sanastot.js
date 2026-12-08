@@ -209,7 +209,8 @@ function renderSanastoGrid() {
   // Määrä otsikkorivillä; inarinsaamessa lisäksi selite (perusmuodot, ei ääntä)
   $("sanasto-pos").textContent = t("sanastoCount", all.length, words);
   $("sanasto-body").innerHTML = sanastoSamiSwitch() + (sanastoSami() === "smn" ? `<p class="sanasto-intro">${esc(t("sanastoIntroSmn", all.length, words))}</p>` : "") +
-    ((typeof sanastoTop === "function" && sanastoTop()) || (typeof harjGridTile === "function" ? harjGridTile() : "")) +
+    // Yleinen Harjoittele-laatta pois (käyttäjä 07.12.): se on Pelit-välilehdellä; listan oma painike jää
+    ((typeof sanastoTop === "function" && sanastoTop()) || "") +
     groups.filter((g) => g.lists.length).map((g) => `<section class="sanasto-group" style="--tc: var(--flag-${g.color}); --tb: var(--btn-${g.color})">` +
       `<h3>${esc(t("sanastoGroup_" + g.id))}</h3><div class="sanasto-grid">${g.lists.map((id) => tile(byId[id], g.color)).join("")}</div></section>`).join("");
   if (typeof sanastoHead === "function") sanastoHead(true);
@@ -485,7 +486,8 @@ function renderSanasto(listId) {
       const sayW = (w) => `<span class="sw" data-say="${esc(w)}">${esc(w)}</span>`;
       const reply = (r) => r.reply ? `<div class="tv-reply"><span class="tv-arrow" aria-hidden="true">↳</span>` +
         `<span class="tv-sme">${sayW(r.reply.w[0])}</span><span class="tv-ui">${esc(r.reply[lang] || r.reply.fi || "")}</span></div>` : "";
-      const one = (r) => `<div class="tv-row"><div class="tv-main"><span class="tv-sme">${tapX(r.sme[0], r.sme[0].w[0], true)}</span><span class="tv-ui">${ui(r)}</span></div>${reply(r)}</div>`;
+      const note = (r) => (r.note && r.note[lang] ? `<div class="tv-note">${esc(r.note[lang])}</div>` : "");
+      const one = (r) => `<div class="tv-row"><div class="tv-main"><span class="tv-sme">${tapX(r.sme[0], r.sme[0].w[0], true)}</span><span class="tv-ui">${ui(r)}</span></div>${note(r)}${reply(r)}</div>`;
       const BYE = [["Mana dearvan", "Báze dearvan"], ["Manni dearvan", "Báhcci dearvan"], ["Mannet dearvan", "Báhccet dearvan"]];
       const BYE_ALT = { "Báhccet dearvan": "Báhcet dearvan" };  // monikon rinnakkaismuoto (GiellaLT, oikoluku)
       const byeSet = new Set(BYE.flat());
@@ -495,7 +497,7 @@ function renderSanasto(listId) {
         return `<span class="tv-bc">${tapX(r.sme[0], r.sme[0].w[0], true)}${alt ? ` <span class="tv-alt">/ ${sayW(alt)}</span>` : ""}</span>`; };
       const head = (H || [])[2] || ["1", "2", "3+"];
       html += (l.sections || [{}]).map((sec, i) => {
-        const rows = l.rows.filter((r) => (r.sec || 0) === i);
+        const rows = l.rows.filter((r) => (r.sec || 0) === i && (!r.ui || r.ui === lang));  // r.ui: vain tällä kielellä
         if (!rows.length) return "";
         const grid = rows.some((r) => byeSet.has(sanastoKey(r.sme[0])))
           ? `<div class="tv-bye" role="table"><span></span><span class="tv-bh">${esc(H ? H[0] : "")}</span><span class="tv-bh">${esc(H ? H[1] : "")}</span>` +
@@ -831,7 +833,7 @@ function sanastoSpeakAll() {
 // Listan yläreunan painikkeet (2026-11-23): Harjoittele kuunnellen ja Pelaa (jos listalle on pelitila)
 const SANASTO_GAME = { varit: "colours", kysymykset: "questions", viikonpaivat: "time", kuukaudet: "time", vuodenajat: "time",
   luvut: "ordinals", elaimet: "animals", marjat: "berries", kellonajat: "clock", lahellajakaukana: "nearfar",
-  maito: "dairy", leipa: "bread", liha: "meat", kuivat: "pantry", juomat: "drinks", talo: "house", huonekalut: "furniture", keittio: "kitchen", sahko: "devices", kylpyhuone: "bathroom", tyokalut: "tools", aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "reindeer", saa: "weather", taallajatuolla: "herethere", tamajase: "thisthat", sidesanat: "smallwords", kaupassa: "shop", pankissa: "bank", liikkeella: "travel", syominen: "meals", kasvit: "plants", kalastus: "fishing" };
+  maito: "ruoka", leipa: "ruoka", liha: "ruoka", kuivat: "ruoka", juomat: "ruoka", talo: "koti", huonekalut: "koti", keittio: "koti", sahko: "koti", kylpyhuone: "koti", tyokalut: "koti", aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "animals", saa: "weather", taallajatuolla: "herethere", tamajase: "nearfar", sidesanat: "smallwords", kaupassa: "arki", pankissa: "arki", liikkeella: "arki", syominen: "ruoka", kasvit: "plants", kalastus: "fishing", verbit: "verbs", keho: "body", vaatteet: "body", tunteet: "body" };  // yhdistetyt pelit 05.12. (Ruoka, Koti, Arki, Eläimet, Lähellä ja kaukana) ja 1.4.0:n listat (audit 07.12.)
 const SANASTO_GAME_SMN = ["time", "colours", "questions", "animals", "berries"];
 function sanastoActions(listId) {
   const harj = typeof harjListButton === "function" ? harjListButton(listId === "kellonajat" ? "kello" : listId) : "";
@@ -961,6 +963,8 @@ function bindSanastot() {
     if (g && typeof peliOpenMode === "function") { sanastoStopAudio(); peliOpenMode(g.dataset.peli); }
   });
   $("sanasto-btn").onclick = openSanastot;
+  // Harjoitus yläpalkissa (leveä näyttö, käyttäjä 07.12.), kuten alapalkissa
+  if ($("harj-btn")) $("harj-btn").onclick = () => { if ($("harj") && !$("harj").hidden) return; closeAllViews(); openHarjAlone(); };
   $("sanasto-close").onclick = () => { sanastoStopAudio(); closeFormPop(); hideSanastot(); };
   $("sanasto-back").onclick = () => { sanastoStopAudio(); sanastoAuki = null; renderSanastoGrid(); };
   $("sanasto-speak").onclick = sanastoSpeakAll;
@@ -1007,7 +1011,7 @@ function bindSanastot() {
     const tile = e.target.closest(".sanasto-tile[data-list], .sn-btn[data-list], .kg-sug[data-list]");
     if (tile) { if (!sanastoAuki) sanastoKeepScroll("grid"); return renderSanasto(tile.dataset.list); }
     const lang = e.target.closest(".pl-opt");
-    if (lang) { try { localStorage.setItem("satni-peli-sami", JSON.stringify(lang.dataset.sami)); } catch (err) { /* ei tallennusta */ } return renderSanastoGrid(); }
+    if (lang) { try { localStorage.setItem("satni-peli-sami", JSON.stringify(lang.dataset.sami)); } catch (err) { /* ei tallennusta */ } if (typeof syncBottomNav === "function") syncBottomNav(); return renderSanastoGrid(); }
     if (e.target.closest(".sanasto-report-link")) { e.preventDefault(); return sanastoReport(); }
     const play = e.target.closest(".nt-play");
     if (play) {

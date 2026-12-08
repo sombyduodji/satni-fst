@@ -99,6 +99,10 @@ TERV_SECTIONS = [("Tervehdys", "Hilsen", "Greetings"), ("Tavatessa", "Når man m
                  ("Kiitos ja anteeksi", "Takk og unnskyld", "Thanks and sorry"), ("Hyvästit", "Avskjed", "Goodbyes"),
                  ("Terveiset", "Hilsener", "Regards"), ("Juhlapäivät", "Høytider", "Holidays"),
                  ("Onnittelut", "Gratulasjoner", "Congratulations"), ("Surussa", "I sorg", "Condolences")]
+# Käyttöhuomautus (oppikirja "Dearvvaheapmi", käyttäjä 07.12.): englanti sanastot_en.NOTES
+TERV_NOTES = {"Bures!": ("kun ei ole nähty vähään aikaan; kädestä tervehtien", "når man ikke har sett hverandre på en stund; med håndhilsen")}
+# Suomen itsenäisyyspäivä vain suomenkielisessä käyttöliittymässä (käyttäjä 07.12.)
+TERV_UI_ONLY = {"Buori iehčanasvuođabeaivvi!": "fi"}
 _IPMEL = ("Ipmel atti!", "samoin, sinullekin (sanatarkasti: Jumala antakoon)", "i like måte, du også (ordrett: Gud gi)")
 
 
@@ -133,10 +137,13 @@ def tervehdykset_data():
         (4, "Dearvvuođaiguin", "terveisin (kirjeen lopussa)", "med hilsen (i slutten av brev)", None),
         (5, "Buorit juovllat!", "hyvää joulua", "god jul", None),
         (5, "Lihkolaš ođđa jahki!", "onnellista uutta vuotta", "godt nytt år", None),
+        # Saamelaiskäräjien Tervehdyksiä saamen kielillä -sivu (käyttäjä 07.12.): kansallispäivä, ystävänpäivä, itsenäisyyspäivä
+        (5, "Buori sámi álbmotbeaivvi!", "hyvää saamelaisten kansallispäivää", "god samefolkets dag", None),
+        (5, "Buori ustibabeaivvi!", "hyvää ystävänpäivää", "god valentinsdag", None),
         (5, "Buorit beassážat!", "hyvää pääsiäistä", "god påske", None),
         (5, "Buriid mihcamáraid!", "hyvää juhannusta", "god sankthans", None),
         (5, "Buori geasi!", "hyvää kesää", "god sommer", None),
-        (5, "Lihkku sámi álbmotbeivviin!", "onnea saamelaisten kansallispäivänä", "gratulerer med samefolkets dag", None),
+        (5, "Buori iehčanasvuođabeaivvi!", "hyvää itsenäisyyspäivää", "god uavhengighetsdag", None),
         (6, "Lihkku beivviin!", "onnea päivän johdosta", "gratulerer med dagen", ("Ollu giitu", "paljon kiitoksia", "tusen takk")),
         (6, "Buori šaddanbeaivvi!", "hyvää syntymäpäivää", "god fødselsdag", ("Ollu giitu", "paljon kiitoksia", "tusen takk")),
         (6, "Lihku dutnje!", "onnea sinulle", "gratulerer (til deg)", None),
@@ -497,6 +504,10 @@ def lists():
         r = row([fi], [nb], [{"w": [s], "id": e[0] if e else None, "fi": fi, "nb": nb}])
         if reply:
             r["reply"] = {"w": [reply[0]], "fi": reply[1], "nb": reply[2]}
+        if s in TERV_UI_ONLY:  # vain tällä käyttöliittymän kielellä (sanastot.js, haku), ei peleihin (minipeli.LIST_GAME_SKIP)
+            r["ui"] = TERV_UI_ONLY[s]
+        if s in TERV_NOTES:
+            r["note"] = {"fi": TERV_NOTES[s][0], "nb": TERV_NOTES[s][1]}
         grows.append(r)
     L.append({"id": "tervehdykset", "icon": "greet", "title": {"fi": "Tervehdykset", "nb": "Hilsener"}, "rows": grows})
     # Eläimet (elaimet.py, käyttäjä 2026-11-23): samat sanat kuin minipelissä, nyt myös sanastona

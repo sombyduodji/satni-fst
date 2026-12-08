@@ -477,7 +477,7 @@ function arvSubmit() {
 // paras ja voitot sekä sovelluksen osoite. Ei nimeä eikä muuta henkilötietoa. Android: SatniApp.shareImage (jakovalikko);
 // selain: Web Share -tiedosto, muuten tulos tekstinä leikepöydälle.
 const ARV_COL = { g: "#3b8a2a", y: "#c98410", x: "#6b6a66" };
-const ARV_URL = "sombyduodji.github.io/app/";
+const ARV_URL = "sombyduodji.github.io";  // kotisivu (sovellus ja lataukset); ennen /app/, joka oli 404 (loppukatselmus 07.12.)
 function arvShareText(st) {
   const word = arvWord().w, d = new Date(), date = d.toLocaleDateString(sanastoLang() === "nb" ? "nb" : sanastoLang() === "en" ? "en-GB" : "fi", { day: "numeric", month: "numeric", year: "numeric" });
   const grid = st.guesses.map((g) => arvScore(g, word).map((c) => ({ g: "🟩", y: "🟨", x: "⬛" })[c]).join("")).join("\n");

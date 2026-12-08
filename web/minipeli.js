@@ -17,10 +17,10 @@ const PELI_TEXTS = {
     title: "Minipeli", pick: "Valitse peli", best: "Paras", none: "–", score: (n) => `${n} oikein`,
     lead: "Valitse oikea käännös neljästä. Yksi väärä vastaus päättää pelin.",
     kgAsk: "Mikä muoto?", kgAskWrite: "Kirjoita muoto", kgRetry: "Elämä meni, sama sana jatkuu – yritä uudelleen", kgAuto: "Seuraava kysymys tulee itsestään", kgHints: ["Vihje: ensimmäinen vaihe", "Vihje: seuraava vaihe", "Vihje: koko muoto"], kgForm: "Muoto:", kgYouWrote: (w) => `Kirjoitit ${w}`,
-    modes: { verbs: ["Verbit", "52 sanaa"], body: ["Keho, vaatteet ja tunteet", "48 sanaa"], arki: ["Arki", "40 sanaa"], koti: ["Koti", "61 sanaa"], ruoka: ["Ruoka", "54 sanaa"], kgN: ["Taivutus: substantiivit", "Sijamuodot yksikössä ja monikossa"], kgV: ["Taivutus: verbit", "Preesens, preteriti ja kielto"], beginner: ["Aloittelija", "Yleisimmät sanat"], advanced: ["Edistynyt", "Kaikki sanat"],
+    modes: { verbs: ["Verbit", "109 sanaa"], body: ["Keho, vaatteet ja tunteet", "48 sanaa"], arki: ["Arki", "40 sanaa"], koti: ["Koti", "61 sanaa"], ruoka: ["Ruoka", "54 sanaa"], kgN: ["Taivutus: substantiivit", "Sijamuodot yksikössä ja monikossa"], kgV: ["Taivutus: verbit", "Preesens, preteriti ja kielto"], beginner: ["Aloittelija", "Yleisimmät sanat"], advanced: ["Edistynyt", "Kaikki sanat"],
       ordinals: ["Järjestysluvut", "1.–100."], time: ["Viikonpäivät, vuodenajat ja kuukaudet", "Biret sanoo oikean vastauksen"],
       colours: ["Värit", "9 väriä"], questions: ["Kysymyssanat", "Biret sanoo oikean vastauksen"], animals: ["Eläimet", "31 eläintä"], berries: ["Marjat, hedelmät ja kasvikset", "33 sanaa"], nearfar: ["Osoittavat sanat", "dát, diet, duot, dot, dákkár …"],
-      daytime: ["Vuorokausi", "25 sanaa"], beforeafter: ["Ennen ja jälkeen", "12 sanaa"], family: ["Perhe ja suku", "18 sanaa"], pronouns: ["Pronominit", "9 sanaa"], possessive: ["Omistusliitteet: eadnán", "33 sanaa"], tobe: ["Olla: leat", "18 sanaa"], greetings: ["Tervehdykset", "38 sanaa"],  weather: ["Sää ja lumi", "18 sanaa"], herethere: ["Täällä ja tuolla", "17 sanaa"],  smallwords: ["Sidesanat ja pikkusanat", "38 sanaa"],  plants: ["Puut ja kasvit", "27 sanaa"], fishing: ["Kalastus ja metsästys", "42 sanaa"],
+      daytime: ["Vuorokausi", "25 sanaa"], beforeafter: ["Ennen ja jälkeen", "12 sanaa"], family: ["Perhe ja suku", "18 sanaa"], pronouns: ["Pronominit", "9 sanaa"], possessive: ["Omistusliitteet: eadnán", "33 sanaa"], tobe: ["Olla: leat", "18 sanaa"], greetings: ["Tervehdykset", "39 sanaa"],  weather: ["Sää ja lumi", "18 sanaa"], herethere: ["Täällä ja tuolla", "17 sanaa"],  smallwords: ["Sidesanat ja pikkusanat", "38 sanaa"],  plants: ["Puut ja kasvit", "27 sanaa"], fishing: ["Kalastus ja metsästys", "42 sanaa"],
       clock: ["Kellonajat", "Tasan ja puoli, sitten vartit ja viiden minuutin välein"] },
     clockListen: "Kuuntele ja valitse kello", clockAsk: "Paljonko kello on?", clockAgain: "Kuuntele uudelleen", clockText: "Näytä teksti", seeList: "Katso sanasto",
     groups: { words: "Sanat", cats: "Aiheet" }, groupSub: { words: "Sanakirjan sanoja kahdella tasolla", cats: "Lyhyitä teemapelejä" },
@@ -46,10 +46,10 @@ const PELI_TEXTS = {
     title: "Minispill", pick: "Velg spill", best: "Best", none: "–", score: (n) => `${n} riktige`,
     lead: "Velg riktig oversettelse av fire. Ett feil svar avslutter spillet.",
     kgAsk: "Hvilken form?", kgAskWrite: "Skriv formen", kgRetry: "Et liv gikk tapt, samme ord fortsetter – prøv igjen", kgAuto: "Neste spørsmål kommer av seg selv", kgHints: ["Hint: første steg", "Hint: neste steg", "Hint: hele formen"], kgForm: "Form:", kgYouWrote: (w) => `Du skrev ${w}`,
-    modes: { verbs: ["Verb", "52 ord"], body: ["Kropp, klær og følelser", "48 ord"], arki: ["Hverdag", "40 ord"], koti: ["Hjemme", "61 ord"], ruoka: ["Mat", "54 ord"], kgN: ["Bøying: substantiv", "Kasus i entall og flertall"], kgV: ["Bøying: verb", "Presens, preteritum og nektelse"], beginner: ["Nybegynner", "De vanligste ordene"], advanced: ["Viderekommen", "Alle ordene"],
+    modes: { verbs: ["Verb", "109 ord"], body: ["Kropp, klær og følelser", "48 ord"], arki: ["Hverdag", "40 ord"], koti: ["Hjemme", "61 ord"], ruoka: ["Mat", "54 ord"], kgN: ["Bøying: substantiv", "Kasus i entall og flertall"], kgV: ["Bøying: verb", "Presens, preteritum og nektelse"], beginner: ["Nybegynner", "De vanligste ordene"], advanced: ["Viderekommen", "Alle ordene"],
       ordinals: ["Ordenstall", "1.–100."], time: ["Ukedager, årstider og måneder", "Biret sier riktig svar"],
       colours: ["Farger", "9 farger"], questions: ["Spørreord", "Biret sier riktig svar"], animals: ["Dyr", "31 dyr"], berries: ["Bær, frukt og grønnsaker", "33 ord"], nearfar: ["Påpekende ord", "dát, diet, duot, dot, dákkár …"],
-      daytime: ["Døgnet", "25 ord"], beforeafter: ["Før og etter", "12 ord"], family: ["Familie og slekt", "18 ord"], pronouns: ["Pronomen", "9 ord"], possessive: ["Eiendomssuffiks: eadnán", "33 ord"], tobe: ["Å være: leat", "18 ord"], greetings: ["Hilsener", "38 ord"],  weather: ["Vær og snø", "18 ord"], herethere: ["Her og der", "17 ord"],  smallwords: ["Bindeord og småord", "38 ord"],  plants: ["Trær og planter", "27 ord"], fishing: ["Fiske og jakt", "42 ord"],
+      daytime: ["Døgnet", "25 ord"], beforeafter: ["Før og etter", "12 ord"], family: ["Familie og slekt", "18 ord"], pronouns: ["Pronomen", "9 ord"], possessive: ["Eiendomssuffiks: eadnán", "33 ord"], tobe: ["Å være: leat", "18 ord"], greetings: ["Hilsener", "39 ord"],  weather: ["Vær og snø", "18 ord"], herethere: ["Her og der", "17 ord"],  smallwords: ["Bindeord og småord", "38 ord"],  plants: ["Trær og planter", "27 ord"], fishing: ["Fiske og jakt", "42 ord"],
       clock: ["Klokkeslett", "Hel og halv, så kvarter og hvert femte minutt"] },
     clockListen: "Lytt og velg klokka", clockAsk: "Hva er klokka?", clockAgain: "Lytt igjen", clockText: "Vis teksten", seeList: "Se ordlisten",
     groups: { words: "Ord", cats: "Emner" }, groupSub: { words: "Ord fra ordboka på to nivåer", cats: "Korte temaspill" },
@@ -75,10 +75,10 @@ const PELI_TEXTS = {
     title: "Mini game", pick: "Choose a game", best: "Best", none: "–", score: (n) => `${n} right`,
     lead: "Choose the right translation of four. One wrong answer ends the game.",
     kgAsk: "Which form?", kgAskWrite: "Write the form", kgRetry: "You lost a life, the same word continues – try again", kgAuto: "The next question comes by itself", kgHints: ["Hint: first step", "Hint: next step", "Hint: the whole form"], kgForm: "Form:", kgYouWrote: (w) => `You wrote ${w}`,
-    modes: { verbs: ["Verbs", "52 words"], body: ["Body, clothes and feelings", "48 words"], arki: ["Everyday", "40 words"], koti: ["Home", "61 words"], ruoka: ["Food", "54 words"], kgN: ["Inflection: nouns", "Cases in singular and plural"], kgV: ["Inflection: verbs", "Present, past and negation"], beginner: ["Beginner", "The most common words"], advanced: ["Advanced", "All words"],
+    modes: { verbs: ["Verbs", "109 words"], body: ["Body, clothes and feelings", "48 words"], arki: ["Everyday", "40 words"], koti: ["Home", "61 words"], ruoka: ["Food", "54 words"], kgN: ["Inflection: nouns", "Cases in singular and plural"], kgV: ["Inflection: verbs", "Present, past and negation"], beginner: ["Beginner", "The most common words"], advanced: ["Advanced", "All words"],
       ordinals: ["Ordinal numbers", "1st–100th"], time: ["Days, seasons and months", "Biret says the right answer"],
       colours: ["Colours", "9 colours"], questions: ["Question words", "Biret says the right answer"], animals: ["Animals", "31 animals"], berries: ["Berries, fruit and vegetables", "33 words"], nearfar: ["Demonstratives", "dát, diet, duot, dot, dákkár …"],
-      daytime: ["Times of day", "25 words"], beforeafter: ["Before and after", "12 words"], family: ["Family and relatives", "18 words"], pronouns: ["Pronouns", "9 words"], possessive: ["Possessive suffixes: eadnán", "33 words"], tobe: ["To be: leat", "18 words"], greetings: ["Greetings", "38 words"],  weather: ["Weather and snow", "18 words"], herethere: ["Here and there", "17 words"],  smallwords: ["Linking and little words", "38 words"],  plants: ["Trees and plants", "27 words"], fishing: ["Fishing and hunting", "42 words"],
+      daytime: ["Times of day", "25 words"], beforeafter: ["Before and after", "12 words"], family: ["Family and relatives", "18 words"], pronouns: ["Pronouns", "9 words"], possessive: ["Possessive suffixes: eadnán", "33 words"], tobe: ["To be: leat", "18 words"], greetings: ["Greetings", "39 words"],  weather: ["Weather and snow", "18 words"], herethere: ["Here and there", "17 words"],  smallwords: ["Linking and little words", "38 words"],  plants: ["Trees and plants", "27 words"], fishing: ["Fishing and hunting", "42 words"],
       clock: ["Clock times", "O'clock and half, then quarters and every five minutes"] },
     clockListen: "Listen and pick the clock", clockAsk: "What time is it?", clockAgain: "Listen again", clockText: "Show text", seeList: "See the word list",
     groups: { words: "Words", cats: "Topics" }, groupSub: { words: "Dictionary words on two levels", cats: "Short topic games" },
@@ -450,7 +450,7 @@ function peliRulesLead(T) {
 function renderPeliMenu() {
   if (typeof p2Stop === "function") p2Stop();  // Parit / Árvádus (peli2.js) kiinni
   if (!peli) return;  // vasta loadPeli:n jälkeen (openPeli piirtää valikon, kun data on ladattu; yötesti 2026-11-24)
-  peliHead(pt().title, false);
+  peliHead(t("navGameTitle"), false);
   const T = pt();
   const sami = peliMenuSami();
   const modes = peliModesFor(sami);
@@ -1273,7 +1273,7 @@ function bindPeli() {
     const tile = e.target.closest(".peli-tile");
     if (tile) return tile.dataset.resume && peliRun?.q && peliPausedKey(peliRun) === peliMenuKey(tile.dataset.mode) ? renderPeliQuestion() : peliStart(tile.dataset.mode);
     const lang = e.target.closest(".pl-opt");
-    if (lang) { peliStore.set("satni-peli-sami", lang.dataset.sami); return renderPeliMenu(); }
+    if (lang) { peliStore.set("satni-peli-sami", lang.dataset.sami); if (typeof syncBottomNav === "function") syncBottomNav(); return renderPeliMenu(); }
     const style = e.target.closest(".ps-opt");
     if (style) {
       peliWrite = style.dataset.style === "write"; peliListen = style.dataset.style === "listen";

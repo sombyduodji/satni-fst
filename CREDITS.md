@@ -259,6 +259,16 @@ The single-word clips (`web/audio/s/`, every tappable North Sámi word in the wo
 games, in all three voices) and the listening-practice clips (`web/audio/w/`: Finnish by Chatterbox Finnish, Harri;
 North Sámi by Divvun) are made the same way and included in the app, so they play without a network connection.
 
+## Greetings word list
+
+The greetings, replies and wishes in the Greetings list ([`sanastot.py`](sanastot.py), `tervehdykset_data`) were checked
+against the GiellaLT dictionaries and their examples (for example *Buorre iđit · Ipmel atti*), a North Sámi textbook,
+[Oahpa](https://oahpa.no/) and public Sámi greeting lists: Roavvenjárgga sámesearvi (Rovaniemi Sámi association), the
+*juovllat* greetings blog, Kárášjoga gielda, the Norwegian government's and the Sámi Parliaments' greetings (*Lihkku sámi
+álbmotbeivviin*; Saamelaiskäräjät's *Tervehdyksiä saamen kielillä*, Sámás muinna campaign: *Buori sámi
+álbmotbeaivvi*, *Buori ustibabeaivvi*, *Buori iehčanasvuođabeaivvi*). The dual and plural goodbyes (*Manni / Mannet dearvan*, *Báhcci / Báhccet dearvan*) are from GiellaLT's
+lang-sme and the Divvun speller. Short set phrases like these are not copyrighted; the sources are named as thanks.
+
 ## Mini game
 
 The mini game's everyday word list ([`minipeli_sanat.tsv`](minipeli_sanat.tsv), [`minipeli.py`](minipeli.py)) was

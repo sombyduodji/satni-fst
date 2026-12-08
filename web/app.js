@@ -2758,8 +2758,11 @@ function renderExtraTranslations(w, groups) {
     : `<span class="xl-lang">${esc(langName(lang) || lang)}</span><span class="xl-val">${html}</span>`;
   const first = (s) => (compact ? splitList(s).slice(0, 1).join(", ") : s);
   const lines = activeExtraLangs().map((lang) => {
-    const own = (groups.find(([l]) => l === lang) || [lang, []])[1][0];
-    const text = own ? splitList(own.translations || own.explanations).slice(0, compact ? 1 : 4).join(", ") : first(translationOf(w, 3, lang));
+    // Kaikki kielen merkitykset numerojärjestyksessä (loppukatselmus 07.12.: dearvvašvuohta näytti eteläsaameksi vain
+    // merkityksen 2 healsoe eikä starnea; 267 eteläsaamen, 143 englannin, 122 inarin ja 2 044 espanjan sanaa näytti vain yhden)
+    const mine = [...(groups.find(([l]) => l === lang) || [lang, []])[1]].sort((a, b) => (a.nr ?? 0) - (b.nr ?? 0));
+    const ownList = [...new Set(mine.flatMap((m) => splitList(m.translations || m.explanations)))];
+    const text = ownList.length ? ownList.slice(0, compact ? 1 : 4).join(", ") : first(translationOf(w, 3, lang));
     if (!text && lang === "eng") {
       // Wiktionaryn englanti suomen ja norjan kautta (taulu wikt_eng, wiktionary_eng.py): tarkistamaton, ei hakuun
       let r = null;
@@ -4780,11 +4783,17 @@ function closeAllViews() {
 function syncBottomNav() {
   const nav = $("bottom-nav");
   if (!nav) return;
-  nav.querySelector('[data-nav="lause"]').hidden = $("lause-btn").hidden;
-  nav.querySelector('[data-nav="ocr"]').hidden = $("ocr-btn").hidden;
-  nav.querySelector('[data-nav="peli"]').hidden = $("peli-btn").hidden;
+  // Arvo kirjoitetaan vain muuttuessa (08.12.): hidden = true jo piilossa olevaan on silti attribuuttimuutos, jota
+  // aloitussivun tarkkailija seuraa -> aloitussivu piirtyi uudelleen ~15 kertaa sekunnissa, eikä napautus osunut
+  const hide = (el, v) => { if (el && el.hidden !== v) el.hidden = v; };
+  hide(nav.querySelector('[data-nav="lause"]'), $("lause-btn").hidden);
+  hide(nav.querySelector('[data-nav="ocr"]'), $("ocr-btn").hidden);
+  hide(nav.querySelector('[data-nav="peli"]'), $("peli-btn").hidden);
+  // Harjoitus omana painikkeena (käyttäjä 07.12.): kuunteluharjoitus Sanastojen päällä
+  hide(nav.querySelector('[data-nav="harj"]'), !(typeof harjAvailable === "function" && harjAvailable()));
+  hide($("harj-btn"), nav.querySelector('[data-nav="harj"]').hidden);  // yläpalkki (leveä näyttö)
   nav.classList.toggle("many", nav.querySelectorAll("button:not([hidden])").length >= 6);  // kuusi painiketta: pienempi teksti
-  const open = Object.keys(NAV_VIEWS).find((k) => !$(NAV_VIEWS[k]).hidden) ||
+  const open = ($("harj") && !$("harj").hidden && !$("sanasto-view").hidden ? "harj" : null) || Object.keys(NAV_VIEWS).find((k) => !$(NAV_VIEWS[k]).hidden) ||
     (document.body.classList.contains("sidebar-open") || !$("settings-view").hidden ? "more" : "home");
   for (const b of nav.querySelectorAll("button")) {
     b.classList.toggle("active", b.dataset.nav === open);
@@ -4799,6 +4808,20 @@ function bindBottomNav() {
     const b = e.target.closest("[data-nav]");
     if (!b) return;
     const what = b.dataset.nav;
+    if (what === "harj") {
+      if ($("harj") && !$("harj").hidden) return;  // jo auki
+      closeAllViews(); closeDrawer();
+      whenOverlayHistoryIdle(() => { openHarjAlone(); syncBottomNav(); });
+      return;
+    }
+    // Sanastot harjoituksen ollessa auki (yötesti 08.12.: Harjoitus on Sanastojen päällä, joten napautus ei tehnyt mitään):
+    // harjoitus kiinni; alapalkista avattu harjoitus sulkee myös Sanastot, joten ne avataan uudelleen
+    if (what === "sanasto" && $("harj") && !$("harj").hidden && typeof closeHarj === "function") {
+      const alone = !!window.harjAlone;
+      closeHarj();
+      if (alone) whenOverlayHistoryIdle(() => { $(openers.sanasto).click(); syncBottomNav(); });
+      return;
+    }
     if (what !== "home" && what !== "more" && !$(NAV_VIEWS[what]).hidden) return;  // jo auki
     const closed = closeAllViews();
     const drawer = closeDrawer();

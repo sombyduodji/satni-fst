@@ -3,6 +3,27 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.4.0 — 2026-12-08
+
+New word lists and games, a new start page and Practice in the bottom bar.
+
+- **New start page.** The word of the day is the main card, with two of its inflected forms (tap one to open the inflection table at that form) and a speaker button. *Continue where you left off* starts your latest practice again. On phones the tools are in the bottom bar; on wide screens (web and desktop) they are icons at the top right and the page has two columns.
+- **Practice in the bottom bar** (in the header on wide screens). Its settings (direction, thinking time, order) are behind ⚙ and the instructions behind ?.
+- **New word lists**, with recordings in three voices (Biret, Máhtte, Sunná, from Divvun) and listening practice:
+  - *Home*: House and rooms, Furniture, Kitchen, Electricity and devices, Bathroom and cleaning, Tools.
+  - *Food*, grouped like a shop: Milk and eggs, Bread and grain, Meat and fish, Dry goods, Drinks and ready meals.
+  - *Verbs*: 109 verbs by topic, including Moving and resting (*vuoiŋŋastit*, *nohkkat*, *čohkkedit*, *njuiket*). *Verbs: present tense* practises them in all nine persons (981 cards: *I go* → *mun manan*).
+  - *The body*, *Clothes*, *Feelings*, and *Fishing and hunting* (42 words: fish, fishing, hunting); snow and ice words.
+  - *Greetings* renewed: 8 sections, 38 expressions with answers, and farewells to one, two or more people.
+  - Word lists can also be searched in Inari Sámi.
+- **New games:** *Muitte* (memory game), *Árvit* (a daily word puzzle; share a won game), *Dictation* in Čále (listen and write), and a 60-second challenge in Vállje, Čále and Guldal (wrong −3 s, five in a row +2 s, your own records).
+- **Games:** in the topic games the Sámi word is spoken (the question when it appears, the right answer after you answer); every topic-game word has recordings in three voices. Related games are combined (Everyday: in the shop, at the bank, getting around; eating and drinking in Food; reindeer in Animals), and *Clock times* is one game that moves from whole and half hours to five-minute steps. The new game menu has sections and word counts; language, lives, results and rules are behind ⚙.
+- **North Sámi definitions removed** (GiellaLT dict-sme) at Giellatekno's request: that dictionary is unfinished and unchecked.
+- **Lause** suggests the other direction when the text looks like the other language. Non-normative *komiššuvdna* and *komišuvdna* find *kommišuvdna*.
+- **Help with translations:** answers from a native speaker brought new Finnish translations (*kulturinstitušuvdna* = kulttuurilaitos, *hávdesadji* = hautausmaa).
+- **Guide** renewed in four groups: Search and word card, Learn, Tools, Settings and help. Search takes 1–3 words; longer text goes to Lause.
+- **Fixes:** the number 1 is written correctly in every language (*1 word*, *+1 meaning*); downloading the dictionary in Firefox no longer stops with "Error in input stream"; negative imperatives have Finnish translations in all persons; other languages on the word card list their meanings in order; changing the language in the middle of a game question asks it again in the new language; tapping an old Lause chip no longer fails.
+
 ## 1.3.0 — 2026-12-05
 
 All possessive forms, in search, on the word card and in the inflection table; more meanings on the word card.

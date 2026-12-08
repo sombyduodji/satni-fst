@@ -125,7 +125,7 @@ LIST_GAMES = {"daytime": "aika", "family": "suku", "weather": "saa", "pronouns":
               "tobe": "leat",
               # Omistusliitteet (omistus.py, 2026-11-30)
               "possessive": "omistus"}
-LIST_GAME_SKIP = {"miessi", "čearpmat"}
+LIST_GAME_SKIP = {"miessi", "čearpmat", "Buori iehčanasvuođabeaivvi!"}  # itsenäisyyspäivä vain suomeksi (07.12.)
 # Pienet pelit isompien osaksi (käyttäjä 05.12.): Porot Eläimiin, Tämä ja se Lähellä ja kaukana -peliin
 MERGE_INTO = {"animals": "porot", "nearfar": "tamajase"}
 # Sukulaissanat pelissä sanakirjan tarkalla merkityksellä (dict-sme-fin ja norjan käyttörajoitukset "om mors eldre

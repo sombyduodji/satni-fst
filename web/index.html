@@ -31,13 +31,14 @@
         <div class="brand-sub" data-i18n="brandSub">Pohjoissaamen avoin sanakirja ja taivutusgeneraattori</div>
       </div>
     </a>
-    <!-- Työkalut oikeassa yläkulmassa: kamera (tekstintunnistus, vain Android-sovelluksessa: window.SatniOcr), lausekääntäjä
+    <!-- Työkalut oikeassa yläkulmassa alapalkin järjestyksessä (Sanastot, Harjoitus, Pelit, Lause, Kuva; käyttäjä 07.12.): kamera (tekstintunnistus, vain Android-sovelluksessa: window.SatniOcr), lausekääntäjä
          (kokeellinen, lauseet.js) ja sanastot (sanastot.js). Piilotettu painike ei vie tilaa. -->
     <div class="header-tools">
-    <button class="chip-btn head-btn ocr-btn" id="ocr-btn" data-i18n-title="ocrTitle" data-i18n-aria="ocrTitle" hidden disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-    <button class="chip-btn head-btn lause-btn" id="lause-btn" data-i18n-title="lauseTitle" data-i18n-aria="lauseTitle" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 10h6"/><path d="M12 7.5l2.5 2.5-2.5 2.5"/></svg></button>
-    <button class="chip-btn head-btn peli-btn" id="peli-btn" data-i18n-aria="minipeli" data-i18n-title="minipeli"></button>
     <button class="chip-btn head-btn sanasto-btn" id="sanasto-btn" data-i18n-aria="sanastot" data-i18n-title="sanastot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.6 4 9 4 12 6c3-2 6.4-2 9-.5V19c-2.6-1.5-6-1.5-9 .5-3-2-6.4-2-9-.5z"/><path d="M12 6v13.5"/><path d="M15.5 5.2v5.3l1.5-1.2 1.5 1.2V4.9"/></svg></button>
+    <button class="chip-btn head-btn harj-btn" id="harj-btn" data-i18n-aria="navPractice" data-i18n-title="navPractice" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.5"/></svg></button>
+    <button class="chip-btn head-btn peli-btn" id="peli-btn" data-i18n-aria="minipeli" data-i18n-title="minipeli"></button>
+    <button class="chip-btn head-btn lause-btn" id="lause-btn" data-i18n-title="lauseTitle" data-i18n-aria="lauseTitle" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 10h6"/><path d="M12 7.5l2.5 2.5-2.5 2.5"/></svg></button>
+    <button class="chip-btn head-btn ocr-btn" id="ocr-btn" data-i18n-title="ocrTitle" data-i18n-aria="ocrTitle" hidden disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
     </div>
   </header>
   <div class="stripe"><span></span><span></span><span></span><span></span></div>
@@ -115,7 +116,7 @@
         <!-- Tervehdys vuorokaudenajan mukaan ja tämä päivä saameksi (app.js: renderToday) -->
         <div class="home-head"><div><h1 id="welcome-title" lang="se">Bures boahtin!</h1>
         <p id="today" class="today" lang="se"></p></div>
-        <button type="button" id="home-guide" class="chip-btn home-guide" data-i18n="homeGuide">Ohjeet</button></div>
+        <button type="button" id="home-guide" class="chip-btn home-guide" data-i18n-aria="homeGuide" data-i18n-title="homeGuide" aria-label="Ohjeet">?</button></div>
         <!-- Aloitussivu (malli A, 2026-12-04): päivän sana, pikalaatat, viimeksi haetut ja Auta käännöksissä (aloitus.js) -->
         <div id="home-box" class="home-box"></div>
         <p class="muted small" data-i18n="tryThese">Kokeile:</p>
@@ -230,7 +231,7 @@
   <!-- Aloitussivun ohje (ennen aloitussivulla, 2026-12-04 Ohjeet-painikkeen takana) -->
   <dialog id="guide-dlg" class="guide-dlg"><div class="guide-head"><h2 data-i18n="homeGuideTitle">Näin käytät Sátnia</h2><button type="button" id="guide-close" class="chip-btn" data-i18n-aria="close">✕</button></div>
     <p class="lead" data-i18n="welcomeLead"></p>
-    <dl class="tips" data-i18n-html="welcomeTips"></dl>
+    <div class="guide-body" data-i18n-html="guideHtml"></div>
   </dialog>
   <dialog id="about">
     <div class="about-head">
@@ -603,6 +604,7 @@
   <nav id="bottom-nav" class="bottom-nav" data-i18n-aria="navLabel">
     <button type="button" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.500V20h13V9.500"/><path d="M10 20v-5.500h4V20"/></svg><span data-i18n="navSearch">Koti</span></button>
     <button type="button" data-nav="sanasto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.6 4 9 4 12 6c3-2 6.4-2 9-.5V19c-2.6-1.5-6-1.5-9 .5-3-2-6.4-2-9-.5z"/><path d="M12 6v13.5"/></svg><span data-i18n="sanastot">Sanastot</span></button>
+    <button type="button" data-nav="harj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.5"/></svg><span data-i18n="navPractice">Harjoitus</span></button>
     <button type="button" data-nav="peli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01" stroke-width="2.6"/></svg><span data-i18n="navGame">Peli</span></button>
     <button type="button" data-nav="lause" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 10h8"/></svg><span data-i18n="navSentence">Lause</span></button>
     <button type="button" data-nav="ocr" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i18n="navPhoto">Kuva</span></button>

@@ -239,7 +239,7 @@ const tile = (ids) => ids.map((d) => `<button type="button" class="kg-sug" data-
 function render() {
   tapGuard();
   const keep = $k("kg-body").scrollTop;
-  $k("kg-title").textContent = sec === "A" ? L("Astevaihtelu") : L("Taivutus"); $k("kg-dlg").setAttribute("aria-label", L("Kokeile omaa sanaa"));
+  $k("kg-title").textContent = sec === "A" ? L("Astevaihtelu") : L("Taivutus"); $k("kg-title").dataset.sec = sec; $k("kg-dlg").setAttribute("aria-label", L("Kokeile omaa sanaa"));
   $k("kg-body").innerHTML = `<div id="kg-main"></div>`;
   if (sec === "A") renderA(); else renderT();
   $k("kg-body").scrollTop = keep;
@@ -393,7 +393,8 @@ window.sanastoTop = () => {
 // ensimmäistä kertaa, eikä lainkaan, jos puhelin vähentää animaatioita (styles.css)
 let sanOpened = false;
 window.sanastoHead = (home) => {
-  const b = $k("harj-head"), on = home && homeOn() && typeof harjAvailable === "function" && harjAvailable();
+  // Harjoittele siirtyi Pelit-välilehdelle (käyttäjä 07.12.): otsikkorivin painike pois, listojen omat painikkeet jäävät
+  const b = $k("harj-head"), on = false;
   if (!b) return;
   b.hidden = !on; $k("sanasto-pos").hidden = on;
   b.classList.remove("in");
@@ -418,6 +419,7 @@ function searchSanastot(v) {
   for (const l of lists) {
     if (l.kind === "clock") continue;
     for (const x of l.rows) {
+      if (x.ui && x.ui !== lk) continue;  // vain tietyllä käyttöliittymän kielellä (Tervehdykset: itsenäisyyspäivä)
       const se = l.kind === "numbers" ? [x.card, x.ord].filter(Boolean) : (x.sme || []).flatMap((y) => y.w), fi = l.kind === "numbers" ? [x[lk + "_ord"]].filter(Boolean) : x[lk] || [];
       if ([...se, ...fi].some(starts)) words.push([plainKey(se[0]) === q || fi.some((y) => plainKey(y) === q) ? 0 : 1, line(`data-list="${esc(l.id)}"`, `<b lang="${sl}">${esc(se[0])}</b> ${esc(fi[0] || "")}`, esc((l.title[lk] || l.title.fi)))]);
     }

@@ -106,6 +106,13 @@ function harjTitle(id) {
 // Uusi asettelu (käyttäjä 2026-12-03, vaihtoehto 1): aiheet Sanastojen ryhmissä, osat valitun aiheen alla, asetukset yhdellä
 // rivillä ja Jatka viimeisintä. Sama valinta kuin Sanastojen uudella etusivulla (kielioppi.js): toistaiseksi vain DEV
 const harjV2 = () => typeof harjUusi === "function" && harjUusi();
+// Harjoitus omana näkymänään (alapalkki, yläpalkki, aloitussivu; käyttäjä 07.12.): Sanastot vain alustana, joten
+// harjoituksen sulkeminen sulkee myös Sanastot ja Takaisin vie sinne, mistä harjoitus avattiin
+function openHarjAlone() {
+  window.harjAlone = true;
+  openSanastot();
+  openHarj(null);
+}
 function openHarj(listId) {
   if (!harjAvailable()) return;
   sanastoStopAudio();
@@ -173,6 +180,7 @@ function harjRenderSetup(o) {
   const opening = el.hidden;
   if (opening) el._openedAt = performance.now();
   el.hidden = false;
+  if (typeof syncBottomNav === "function") syncBottomNav();
   el._opts = o;
   harjSyncSetup(o);
   // Verkkoversio: oma historiamerkintä, jotta Takaisin sulkee vain harjoituksen eikä samalla listaa (yötesti 27.11)
@@ -201,8 +209,9 @@ function harjRenderV2(o, last) {
   const tp = (id) => `<button type="button" class="hj2-tp" data-g="list" data-v="${esc(id)}" aria-pressed="false"><span>${esc(harjTitle(id))}<small>${by[id].rows.length}</small></span><i aria-hidden="true">${HJ_CHECK}</i></button>${parts(id)}`;
   const set = (g, label, xs) => `<div class="hj2-fr"><h4 id="hj2-${g}">${esc(label)}</h4><div role="group" aria-labelledby="hj2-${g}">${xs.map(([v, x]) => opt(g, v, x)).join("")}</div></div>`;
   const n = last && harjCount(last), lt = last && last.lists.map(harjTitle);
-  el.innerHTML = `<div class="hj2" role="dialog" aria-modal="true" aria-labelledby="hj-title"><div class="sanasto-head"><h2 id="hj-title">${esc(t("harjHead"))}</h2><button type="button" class="chip-btn hj2-gear" data-act="set" aria-haspopup="dialog" aria-label="${esc(t("harjSetTitle"))}" title="${esc(t("harjSetTitle"))}">${HJ_GEAR}</button><button type="button" class="chip-btn" data-act="close">${esc(t("close"))}</button></div><div class="stripe"><span></span><span></span><span></span><span></span></div>` +
-    `<div class="hj2-bd"><p class="muted small">${esc(t("harjHelp"))}</p>` +
+  el.innerHTML = `<div class="hj2" role="dialog" aria-modal="true" aria-labelledby="hj-title"><div class="sanasto-head"><h2 id="hj-title">${esc(t("harjHead"))}</h2><button type="button" class="chip-btn hj2-q" data-act="help" aria-expanded="false" aria-controls="hj2-help" aria-label="${esc(t("harjHelpBtn"))}" title="${esc(t("harjHelpBtn"))}">?</button><button type="button" class="chip-btn hj2-gear" data-act="set" aria-haspopup="dialog" aria-label="${esc(t("harjSetTitle"))}" title="${esc(t("harjSetTitle"))}">${HJ_GEAR}</button><button type="button" class="chip-btn" data-act="close">${esc(t("close"))}</button></div><div class="stripe"><span></span><span></span><span></span><span></span></div>` +
+    // Ohjeteksti ?-painikkeen takana (käyttäjä 07.12.: vei tilaa listan yläpuolelta)
+    `<div class="hj2-bd"><p class="muted small hj2-help" id="hj2-help" hidden>${esc(t("harjHelp"))}</p>` +
     (last ? `<div class="hj2-last"><span><b>${esc(t("harjLast"))}</b><small>${esc(lt.slice(0, 3).join(", ") + (lt.length > 3 ? t("harjMore", lt.length - 3) : ""))} · ${n[0] ? t("harjWords", n[0]) : ""}${n[0] && n[1] ? " + " : ""}${n[1] ? t("harjTimes", n[1]) : ""}</small></span><button type="button" class="hj2-play" data-act="last" aria-label="${esc(t("harjLast"))}">${PLAY_ICON_HJ}</button></div>` : "") +
     SANASTO_GROUPS.map((g) => { const x = ids.filter((id) => harjGroup(id) === g).sort((a, b) => g.lists.indexOf(harjBase(a)) - g.lists.indexOf(harjBase(b)) || ids.indexOf(a) - ids.indexOf(b));
       return x.length ? `<section class="hj2-gr" style="--tc: var(--flag-${g.color}); --tb: var(--btn-${g.color})"><div class="hj2-sh"><h3>${esc(t("sanastoGroup_" + g.id))}</h3><button type="button" class="hj-link" data-act="grp" data-v="${g.id}"></button></div><div class="hj2-g">${x.map(tp).join("")}</div></section>` : ""; }).join("") + `</div>` +
@@ -213,6 +222,7 @@ function harjRenderV2(o, last) {
   const opening = el.hidden;
   if (opening) el._openedAt = performance.now();
   el.hidden = false; el._opts = o; el._last = last;
+  if (typeof syncBottomNav === "function") syncBottomNav();
   // Taitettavat osapaneelit: yksi auki; yhdestä listasta avattuna sen osat auki
   if (opening || !o.lists.includes(el._ptOpen)) el._ptOpen = o.lists.length === 1 ? o.lists[0] : null;
   harjSyncV2(o);
@@ -273,6 +283,7 @@ function harjSetupClick(e) {
   // Tuplanapautus Harjoittele-painikkeeseen ei saa osua uuteen näkymään (Jatka viimeisintä on saman kohdan alla)
   if (el.dataset.v2 && performance.now() - (el._openedAt || 0) < 350) return;
   if (b.dataset.act === "set") { harjSheet(el.querySelector(".hj2-sheet").hidden); return; }
+  if (b.dataset.act === "help") { const h = el.querySelector("#hj2-help"); h.hidden = !h.hidden; b.setAttribute("aria-expanded", String(!h.hidden)); return; }
   if (b.dataset.act === "last") { if (el._last) harjStart(el._last); return; }
   if (b.dataset.act === "grp") { const x = harjGroupIds(b.dataset.v), all = x.every((id) => o.lists.includes(id)); o.lists = harjIndex.lists.map((l) => l.id).filter((id) => (x.includes(id) ? !all : o.lists.includes(id))); }
   if (b.dataset.act === "start") {
@@ -592,6 +603,8 @@ function closeHarj() {
   el.innerHTML = "";
   delete el.dataset.mode; delete el.dataset.v2;
   if (typeof overlayClosed === "function") overlayClosed();
+  if (window.harjAlone) { window.harjAlone = false; if (!$("sanasto-view").hidden) hideSanastot(); }
+  if (typeof syncBottomNav === "function") syncBottomNav();  // alapalkin Harjoitus-korostus pois
   return true;
 }
 
