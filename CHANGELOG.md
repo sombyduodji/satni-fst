@@ -8,7 +8,7 @@ All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/somb
 New word lists and games, a new start page and Practice in the bottom bar.
 
 - **New start page.** The word of the day is the main card, with two of its inflected forms (tap one to open the inflection table at that form) and a speaker button. *Continue where you left off* starts your latest practice again. On phones the tools are in the bottom bar; on wide screens (web and desktop) they are icons at the top right and the page has two columns.
-- **Practice in the bottom bar** (in the header on wide screens). Its settings (direction, thinking time, order) are behind ⚙ and the instructions behind ?.
+- **Practice in the bottom bar** (Finnish user interface; in the header on wide screens). Its settings (direction, thinking time, order) are behind ⚙ and the instructions behind ?.
 - **New word lists**, with recordings in three voices (Biret, Máhtte, Sunná, from Divvun) and listening practice:
   - *Home*: House and rooms, Furniture, Kitchen, Electricity and devices, Bathroom and cleaning, Tools.
   - *Food*, grouped like a shop: Milk and eggs, Bread and grain, Meat and fish, Dry goods, Drinks and ready meals.
