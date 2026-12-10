@@ -110,10 +110,18 @@ function harjOpts() {
   let o = {};
   try { o = JSON.parse(localStorage.getItem(HARJ_STORE) || "{}") || {}; } catch { /* yksityinen tila */ }
   const r = { ...HARJ_DEFAULT, ...o };
-  if (!Array.isArray(r.ranges) || !r.ranges.length) r.ranges = HARJ_DEFAULT.ranges.slice();
-  if (!Array.isArray(r.clock) || !r.clock.length) r.clock = HARJ_DEFAULT.clock.slice();
-  if (!r.secs || typeof r.secs !== "object") r.secs = {};
-  if (!Array.isArray(r.nums) || !r.nums.length) r.nums = [0, 1, 2];
+  // Tallennettu tai jaetulla linkillä tullut arvo voi olla mitä tahansa (turvatesti 10.12.: ranges [99] kaatoi harjoituksen
+  // pysyvästi): vain olemassa olevat indeksit, tunnetut listat ja tauko vaihtoehdoista
+  const idx = (x, n, d) => { const v = Array.isArray(x) ? [...new Set(x.filter((i) => Number.isInteger(i) && i >= 0 && i < n))] : []; return v.length ? v : d.slice(); };
+  r.ranges = idx(r.ranges, HARJ_RANGES.length, HARJ_DEFAULT.ranges);
+  r.clock = idx(r.clock, HARJ_CLOCK_LV, HARJ_DEFAULT.clock);
+  r.nums = idx(r.nums, 3, [0, 1, 2]);
+  if (!Array.isArray(r.lists)) r.lists = HARJ_DEFAULT.lists.slice();
+  r.lists = [...new Set(r.lists.filter((x) => typeof x === "string"))].slice(0, 200);
+  if (!r.secs || typeof r.secs !== "object" || Array.isArray(r.secs)) r.secs = {};
+  for (const k of Object.keys(r.secs)) if (!Array.isArray(r.secs[k]) || !r.secs[k].every(Number.isInteger)) delete r.secs[k];
+  if (r.gap != null && !HARJ_GAPS.includes(r.gap)) delete r.gap;
+  if (!HJ_THINK.includes(r.think)) r.think = HARJ_DEFAULT.think;
   return r;
 }
 function harjSave(o) { try { localStorage.setItem(HARJ_STORE, JSON.stringify(o)); } catch { /* ei tallennusta */ } }
@@ -212,7 +220,7 @@ function openHarj(listId) {
     const known = lists.filter((id) => harjIndex.lists.some((l) => l.id === id));
     if (harjV2()) harjRenderV2({ ...o, lists: listId ? known : [] }, listId ? null : harjLast());
     else harjRenderSetup({ ...o, lists: known });
-  }).catch(() => toast(t("loadFailed", "harjoitus.json")));
+  }, () => toast(t("loadFailed", "harjoitus.json"))).catch((e) => { console.error(e); toast(t("harjBroken")); });
 }
 
 // Jaettava harjoitus (käyttäjä 10.12.: opettaja antaa suoran linkin harjoitukseen): valitut aiheet, osat ja asetukset
@@ -237,16 +245,16 @@ function openHarjShared(c) {
     const ok = (id) => typeof id === "string" && harjIndex.lists.some((l) => l.id === id);
     const lists = (Array.isArray(c.l) ? c.l : []).filter(ok);
     if (!lists.length) { openHarj(null); return; }
-    const o = harjOpts(), num = (x, d) => (Array.isArray(x) && x.length && x.every(Number.isInteger) ? x : d);
+    const o = harjOpts(), num = (x, d, n) => { const v = Array.isArray(x) ? [...new Set(x.filter((i) => Number.isInteger(i) && i >= 0 && i < n))] : []; return v.length ? v : d; };
     const r = { ...o, lists,
       dir: c.d === "sme" ? "sme" : "fi",
       think: HJ_THINK.includes(c.t) ? c.t : o.think,
       shuffle: c.o === 0 ? false : c.o === 2 ? 2 : true,
-      ranges: num(c.r, o.ranges), clock: num(c.c, o.clock), nums: num(c.n, [0, 1, 2]),
-      secs: { ...o.secs, ...Object.fromEntries(Object.entries(c.s && typeof c.s === "object" ? c.s : {}).filter(([k, v]) => ok(k) && Array.isArray(v) && v.every(Number.isInteger))) } };
-    if (Number.isInteger(c.g)) r.gap = c.g;
+      ranges: num(c.r, o.ranges, HARJ_RANGES.length), clock: num(c.c, o.clock, HARJ_CLOCK_LV), nums: num(c.n, [0, 1, 2], 3),
+      secs: { ...o.secs, ...Object.fromEntries(Object.entries(c.s && typeof c.s === "object" && !Array.isArray(c.s) ? c.s : {}).filter(([k, v]) => ok(k) && Array.isArray(v) && v.every(Number.isInteger))) } };
+    if (HARJ_GAPS.includes(c.g)) r.gap = c.g;
     if (harjV2()) harjRenderV2(r, null); else harjRenderSetup(r);
-  }).catch(() => toast(t("loadFailed", "harjoitus.json")));
+  }, () => toast(t("loadFailed", "harjoitus.json"))).catch((e) => { console.error(e); toast(t("harjBroken")); });
 }
 window.openHarjShared = openHarjShared;
 

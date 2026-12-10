@@ -386,7 +386,7 @@ public class MainActivity extends Activity {
      *  kuvaan; sitten edellinen haku (#/sana/...) tai aloitussivu;
      *  vasta sen jälkeen sovellus suljetaan. */
     private void goBackOrFinish() {
-        web.evaluateJavascript("(window.closeOpenDialog && closeOpenDialog()) || (window.closeFormPop && closeFormPop()) || (window.closeOcr && closeOcr())"
+        web.evaluateJavascript("(window.closeOpenDialog && closeOpenDialog()) || (window.closeFormPop && closeFormPop()) || (window.closeSuggestions && closeSuggestions()) || (window.closeOcr && closeOcr())"
                 + " || (window.backToOcr && backToOcr())"
                 + " || (window.closeDrawer ? closeDrawer() : false)", result -> {
             if ("true".equals(result)) {

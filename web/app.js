@@ -78,7 +78,8 @@ const DEFAULT_SETTINGS = {
   ttsLimitMb: 1024,
 };
 // Ensimmäinen käynnistys: asetuksia ei ole vielä tallennettu, joten kysytään käyttöliittymän kieli
-const FIRST_RUN = (() => { try { return localStorage.getItem("satni-settings") === null; } catch (e) { return false; } })();
+// Kesken jäänyt kielivalinta (UI-testi 10.12.: Esc ohitti sen ja asetukset tallentuivat jo, eikä valinta tullut takaisin)
+const FIRST_RUN = (() => { try { return localStorage.getItem("satni-settings") === null || localStorage.getItem("satni-first-run") === "1"; } catch (e) { return false; } })();
 let settings = loadSettings();
 // Tuplanapautuksen toinen napautus ei osu seuraavan näkymän painikkeeseen (käyttäjätesti 2026-11-30: Kieli ja ulkoasu
 // tuplana vaihtoi käyttöliittymän kielen norjaksi, Sulje tuplana avasi ?-oppaan). Näkymän vaihdon jälkeen 350 ms
@@ -95,6 +96,7 @@ document.addEventListener("click", (e) => {
   const GRADUATED = ["ocr", "lause", "pair"];
   let done = [];
   try { done = JSON.parse(localStorage.getItem("satni-graduated") || "[]"); } catch (e) { return; }
+  if (!Array.isArray(done)) done = [];  // vioittunut arvo (null, {}) pysäytti koko käynnistyksen (turvatesti 10.12.)
   const add = GRADUATED.filter((f) => !done.includes(f));
   if (!add.length) return;
   for (const f of add) settings.exp = { ...settings.exp, [f]: true };
@@ -186,7 +188,8 @@ function applyStaticTexts() {
   // julkaise_sivu.sh kirjoittaa julkaisun numeron (<meta name="satni-web-version">)
   const version = window.SATNI_VERSION;
   const webVersion = document.querySelector('meta[name="satni-web-version"]')?.content || window.SATNI_WEB_VERSION;
-  $("about-version").textContent = !version ? t("aboutWeb", webVersion)
+  // Verkkosivun DEV/BETA (satni-channel.js) antaa myös SATNI_VERSION:n: se on verkko eikä työpöytä (UI-testi 10.12.)
+  $("about-version").textContent = !version || (window.SATNI_PLATFORM !== "android" && location.protocol !== "satni:") ? t("aboutWeb", webVersion || version)
     : window.SATNI_PLATFORM === "android" ? t("aboutAndroid", version) : t("aboutDesktop", version);
   $("menu-version").textContent = $("about-version").textContent;
   // Kehitysversio (build_apk.sh --debug: versio päättyy -dev.N): nimeen "DEV", ettei sitä sekoita julkaistuun
@@ -256,8 +259,12 @@ function showFirstRun() {
     const b = e.target.closest("[data-lang]");
     if (!b) return;
     setUiLanguage(b.dataset.lang);
+    try { localStorage.removeItem("satni-first-run"); } catch (e) { /* yksityinen tila */ }
     $("first-run").close();
   };
+  // Esc ei ohita kielen valintaa
+  $("first-run").oncancel = (e) => e.preventDefault();
+  try { localStorage.setItem("satni-first-run", "1"); } catch (e) { /* yksityinen tila */ }
   $("first-run").showModal();
 }
 
@@ -1208,6 +1215,7 @@ const CHANNEL_SPECIAL = {
 function applyChannelFeatures(tag) {
   let seen = [];
   try { seen = JSON.parse(localStorage.getItem("satni-channel-features") || "[]"); } catch (e) { return false; }
+  if (!Array.isArray(seen)) seen = [];
   const add = Object.keys(CHANNEL_FEATURES).filter((f) => CHANNEL_FEATURES[f].includes(tag) && !seen.includes(f));
   if (!add.length) return false;
   for (const f of add) {
@@ -2132,6 +2140,13 @@ function showOnly(view) {
 // Haun pituusraja: sama kuin hakukentän maxlength (index.html); koskee myös osoitetta #/sana/… ja jaettua tekstiä.
 // 5 000 merkin haku vei 375 ms (yötesti 2026-11-14). Lausekääntäjällä on oma kenttänsä.
 const MAX_QUERY = 100;
+// Hakukenttään liitetty jakolinkki on usein yli 100 merkkiä (maxlength katkaisi sen, turvatesti 10.12.): avataan liitettäessä
+document.getElementById("search")?.addEventListener("paste", (e) => {
+  const tx = e.clipboardData?.getData("text") || "";
+  if (!/#\/(lista|sanasto|harjoittele|peli)\/[A-Za-z0-9._~%-]+/.test(tx) || typeof db === "undefined" || !db) return;
+  e.preventDefault();
+  openShared(tx);
+});
 // Hakukentän ×: näkyvissä, kun kentässä on tekstiä
 function syncSearchClear() { if ($("search-clear")) $("search-clear").hidden = !$("search").value; }
 function search(query, index = 0, pushHistory = true) {
@@ -5092,6 +5107,10 @@ function updateSuggestions(withForms = true) {
   list.hidden = false;
 }
 function hideSuggestions() { clearTimeout(suggestTimer); clearTimeout(formTimer); $("suggestions").hidden = true; activeSuggestion = -1; }
+// Androidin Takaisin sulkee avoimen ehdotuslistan ensin (puhelintesti 10.12.: sovellus sulkeutui lista auki); historian
+// paluu piilottaa vanhan listan
+window.closeSuggestions = () => { if ($("suggestions").hidden) return false; hideSuggestions(); return true; };
+window.addEventListener("popstate", () => hideSuggestions());
 // Ehdotuksesta avataan juuri valittu sana: samannäköisistä (vuostá = vastaan / juusto) muuten avautuisi ensimmäinen
 function pickSuggestion(s) {
   if (s.recent) { search(s.recent); return; }
@@ -5274,11 +5293,16 @@ function applyTextSize() {
     window.SatniApp.setTextZoom(v === "system" ? -1 : Number(v));
     document.documentElement.style.zoom = "";
     setTimeout(fitTranslation, 250);
+    setTimeout(() => { if ($("lemma")?.textContent && typeof fitLemma === "function") fitLemma(); }, 300);
     return;
   }
   const z = v === "system" ? 1 : Number(v) / 100;
   document.documentElement.style.zoom = z === 1 ? "" : String(z);
+  // vw ei huomioi zoomia: ikkunat levenivät 130 %:lla yli ruudun (UI-testi 10.12.). --vw = näkyvä leveys CSS-pikseleinä
+  document.documentElement.style.setProperty("--vw", z === 1 ? "100vw" : `calc(100vw / ${z})`);
   setTimeout(fitTranslation, 50);
+  // Auki oleva sanakortti: hakusanan sovitus uudelle koolle (UI-testi 10.12.: ba/rg/u kirjain kerrallaan)
+  setTimeout(() => { if ($("lemma")?.textContent && typeof fitLemma === "function") fitLemma(); }, 80);
 }
 
 // --- Asetukset-näkymä (2026-11-14) ---
@@ -11706,7 +11730,8 @@ function openSharedLause(text) {
   openLause();
 }
 function openShared(text) {
-  text = String(text).slice(0, 4000);
+  // Linkki saa olla pitkä (500 sanan lista ~5 kt; turvatesti 10.12.: 4 000 merkin raja katkaisi sen); sanahakuun vain alku
+  text = String(text).slice(0, 300000);
   // Jaettu listalinkki tai .satni-tiedoston sisältö (Android: Jaa -> Sátni FST): lista eikä sanahaku
   const lk = text.match(/#\/(lista|sanasto|harjoittele|peli)\/[A-Za-z0-9._~%-]+/);
   if ((lk || /^\s*\{\s*"satni"\s*:\s*"lista"/.test(text)) && window.omRoute) {
@@ -11716,6 +11741,7 @@ function openShared(text) {
     if (lk) window.omRoute(lk[0]); else window.omOpenFileText(text);
     return true;
   }
+  text = text.slice(0, 4000);
   const plain = cleanQuery(text).replace(/https?:\/\/\S+/g, " ").split(/\s+/).filter(Boolean);
   const words = plain.map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")).filter(Boolean).slice(0, SHARE_MAX_WORDS);
   if (!words.length) return false;  // pelkkä linkki, välimerkit tai tyhjä: ei haettavaa

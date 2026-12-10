@@ -10,6 +10,6 @@
 # 1.4.0-beta.7: new Greetings list (sanastot.json, minipeli.json).
 # 1.4.0: Verbs (109, Moving and resting), Verbs: present tense, combined games.
 # 1.5.0-beta.1: own word lists, Practice in Norwegian and English, Lause data, new translations.
-# 1.5.0-beta.2: same data as 1.5.0-beta.1 (re-attached to 1.5.0-beta.2).
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.5.0-beta.2/satni-fst-web-data-1.5.0-beta.2.tar
+# 1.5.0-beta.2: same data as 1.5.0-beta.1 (re-attached to 1.5.0-beta.2 and 1.5.0-beta.3).
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.5.0-beta.3/satni-fst-web-data-1.5.0-beta.3.tar
 sha256=403171f40328378115aedf2b571e5117dd968810df6824ed8873e0edf9969171

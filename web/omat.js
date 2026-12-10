@@ -38,7 +38,7 @@ const OM_TEXTS = {
     dlNote: "Omien listojen sanaäänet, jotka olet ladannut listan rattaasta (Lataa äänet). Suomen, norjan ja englannin äänet haetaan GitHubista (sombyduodji.github.io), saamen äänet Divvunin puhepalvelusta.",
     dlClear: "Poista ladatut äänet", dlClearQ: "Poistetaanko ladatut äänet?", dlClearBody: "Omien listojen ladatut suomen-, norjan- ja englanninkieliset sanaäänet poistetaan laitteelta. Ne voi ladata uudelleen listan rattaasta.", dlCleared: "Ladatut äänet poistettu",
     shareTitle: "Jaa lista", shareLink: "Linkki", copyLink: "Kopioi linkki", sendLink: "Lähetä…", qr: "QR-koodi", qrBig: "Näytä isona", qrSave: "Tallenna kuvana",
-    file: "Tiedosto (.satni)", copyText: "Kopioi tekstinä", copied: "Kopioitu", shareNote: "Linkissä on listan nimi ja sanat. Ääniä ei lähetetä: vastaanottaja voi ladata ne itse. Linkki avautuu myös selaimessa ilman sovellusta.",
+    file: "Tiedosto (.satni)", copyText: "Kopioi tekstinä", copied: "Kopioitu", shareNoteSel: "Linkki avaa saman aiheen ja valinnat. Linkki avautuu myös selaimessa ilman sovellusta.", shareNote: "Linkissä on listan nimi ja sanat. Ääniä ei lähetetä: vastaanottaja voi ladata ne itse. Linkki avautuu myös selaimessa ilman sovellusta.",
     fileFirst: "Lista on pitkä: tiedosto toimii varmimmin. Linkki ja QR-koodi voivat olla liian pitkiä viestisovelluksille.",
     qrTooLong: "Lista on liian pitkä QR-koodiksi. Jaa se tiedostona tai linkkinä.", openIn: "Avaa Sátni FST:ssä",
     expire: "Poista lista automaattisesti", expNever: "Ei koskaan", expOpts: ["1 viikon", "1 kuukauden", "3 kuukauden", "6 kuukauden", "1 vuoden"],
@@ -80,7 +80,7 @@ const OM_TEXTS = {
     dlNote: "Ordlyd for egne lister som du har lastet ned fra listens tannhjul (Last ned lyd). Finsk, norsk og engelsk lyd hentes fra GitHub (sombyduodji.github.io), samisk lyd fra Divvuns taletjeneste.",
     dlClear: "Slett nedlastet lyd", dlClearQ: "Slette nedlastet lyd?", dlClearBody: "Nedlastet finsk, norsk og engelsk ordlyd for egne lister slettes fra enheten. Den kan lastes ned igjen fra listens tannhjul.", dlCleared: "Nedlastet lyd slettet",
     shareTitle: "Del listen", shareLink: "Lenke", copyLink: "Kopier lenken", sendLink: "Send …", qr: "QR-kode", qrBig: "Vis stort", qrSave: "Lagre som bilde",
-    file: "Fil (.satni)", copyText: "Kopier som tekst", copied: "Kopiert", shareNote: "Lenken inneholder navnet og ordene. Lyd sendes ikke: mottakeren kan laste den ned selv. Lenken åpnes også i nettleseren uten appen.",
+    file: "Fil (.satni)", copyText: "Kopier som tekst", copied: "Kopiert", shareNoteSel: "Lenken åpner samme emne og valg. Den åpnes også i nettleseren uten appen.", shareNote: "Lenken inneholder navnet og ordene. Lyd sendes ikke: mottakeren kan laste den ned selv. Lenken åpnes også i nettleseren uten appen.",
     fileFirst: "Listen er lang: en fil virker sikrest. Lenken og QR-koden kan bli for lange for meldingsapper.",
     qrTooLong: "Listen er for lang for en QR-kode. Del den som fil eller lenke.", openIn: "Åpne i Sátni FST",
     expire: "Slett listen automatisk", expNever: "Aldri", expOpts: ["1 uke", "1 måned", "3 måneder", "6 måneder", "1 år"],
@@ -122,7 +122,7 @@ const OM_TEXTS = {
     dlNote: "Word audio for your own lists that you downloaded from the list's gear menu (Download audio). Finnish, Norwegian and English audio comes from GitHub (sombyduodji.github.io), Sámi audio from Divvun's speech service.",
     dlClear: "Delete downloaded audio", dlClearQ: "Delete downloaded audio?", dlClearBody: "Downloaded Finnish, Norwegian and English word audio for your own lists is deleted from the device. You can download it again from the list's gear menu.", dlCleared: "Downloaded audio deleted",
     shareTitle: "Share list", shareLink: "Link", copyLink: "Copy link", sendLink: "Send…", qr: "QR code", qrBig: "Show large", qrSave: "Save as image",
-    file: "File (.satni)", copyText: "Copy as text", copied: "Copied", shareNote: "The link holds the list's name and words. Audio isn't sent: the receiver can download it. The link also opens in a browser without the app.",
+    file: "File (.satni)", copyText: "Copy as text", copied: "Copied", shareNoteSel: "The link opens the same topic and choices. It also opens in a browser without the app.", shareNote: "The link holds the list's name and words. Audio isn't sent: the receiver can download it. The link also opens in a browser without the app.",
     fileFirst: "This list is long: a file works best. The link and QR code may be too long for messaging apps.",
     qrTooLong: "This list is too long for a QR code. Share it as a file or link.", openIn: "Open in Sátni FST",
     expire: "Delete the list automatically", expNever: "Never", expOpts: ["1 week", "1 month", "3 months", "6 months", "1 year"],
@@ -150,7 +150,9 @@ function omAll() {
   if (!omat) {
     try { omat = JSON.parse(localStorage.getItem(OM_KEY) || "[]"); } catch (e) { omat = []; }
     if (!Array.isArray(omat)) omat = [];
-    omat = omat.filter((o) => o && typeof o.u === "string" && Array.isArray(o.w)).map((o) => ({ ...o, n: String(o.n || "").slice(0, OM_NAME_MAX) }));
+    omat = omat.filter((o) => o && typeof o.u === "string" && Array.isArray(o.w)).map((o) => ({ ...o, n: String(o.n || "").slice(0, OM_NAME_MAX),
+      // Vioittunut sana (null, pelkkä luku) kaatoi harjoituksen (turvatesti 10.12.)
+      w: o.w.filter((w) => w && typeof w === "object" && typeof w.l === "string" && w.l) }));
     omExpire(false);
   }
   return omat;
@@ -195,7 +197,8 @@ const omByUid = (u) => omAll().find((o) => o.u === u);
 const omById = (id) => (typeof id === "string" && id.startsWith("oma-") ? omByUid(id.slice(4)) : null);
 const omNewUid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const omKey = (w) => w.l + "|" + w.p;
-const omClean = (s) => String(s || "").replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim();
+// Ohjausmerkit pois, myös suunnanvaihdot ja näkymättömät merkit (turvatesti 10.12.: listan nimi näytti toiselta)
+const omClean = (s) => String(s || "").replace(/[\u0000-\u001f\u007f\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim();
 function omUniqueName(name, skipUid = null) {
   const base = omClean(name).slice(0, OM_NAME_MAX) || omT("newList");
   const taken = new Set(omAll().filter((o) => o.u !== skipUid).map((o) => o.n.toLowerCase()));
@@ -481,7 +484,8 @@ async function omHarjInject(all) {
 }
 window.omHarjInject = omHarjInject;
 // Laitteen puhesynteesi käyntiin jo harjoituksen valikossa, jos omia listoja on (ensimmäinen sana ehtii soida)
-if (localStorage.getItem("satni-omat")) setTimeout(() => { try { window.SatniApp?.sayPrepare?.(); } catch (e) { /* ei siltaa */ } }, 3000);
+let omHasStored = false; try { omHasStored = !!localStorage.getItem("satni-omat"); } catch (e) { /* sivuston tiedot estetty (turvatesti 10.12.: kaatoi käynnistyksen) */ }
+if (omHasStored) setTimeout(() => { try { window.SatniApp?.sayPrepare?.(); } catch (e) { /* ei siltaa */ } }, 3000);
 function omSyncHarj() {
   if (typeof harjAll === "undefined" || !harjAll) return;
   omHarjInject(harjAll).then(() => { harjIndex = null; });
@@ -489,6 +493,12 @@ function omSyncHarj() {
 
 // --- Ikkunat ---
 let omLastDlg = null;
+// Norjan- ja englanninkielisessä näkymässä puuttuva merkitys suomeksi merkittynä (UI-testi 10.12.: suomea ilman merkintää)
+const omFiFb = (v, lang) => (v && lang !== "fi" ? `fi: ${v}` : v || "");
+let omClickGuard = 0;
+document.addEventListener("click", (e) => {
+  if (performance.now() < omClickGuard && !e.target.closest?.("dialog[open]")) { e.stopImmediatePropagation(); e.preventDefault(); }
+}, true);
 function omDialog(html, cls = "") {
   // Nopea toistonapautus ennen kuin ensimmäinen ikkuna ehti auki (async-avaukset: Sanat ilman äänitettä): ei toista
   // samaa ikkunaa päällekkäin (yötyö 09.12.)
@@ -502,7 +512,8 @@ function omDialog(html, cls = "") {
   d.className = "exp-dlg om-dlg " + cls;
   d.innerHTML = html;
   document.body.appendChild(d);
-  d.addEventListener("close", () => setTimeout(() => d.remove(), 0));
+  // Suljetun ikkunan alta paljastuva painike ei saa toista napautusta (UI-testi 10.12.: Poista kahdesti -> Uusi lista aukesi)
+  d.addEventListener("close", () => { omClickGuard = performance.now() + 450; setTimeout(() => d.remove(), 0); });
   // Toistetut napautukset: suljetun ikkunan painikkeet eivät enää tee mitään (ei kolmea kopiota, ei kahta poistoa)
   d.addEventListener("click", (e) => { if (!d.open) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   d.addEventListener("click", (e) => { if (e.target === d) d.close(); });  // taustan napautus sulkee
@@ -639,7 +650,7 @@ function omRemoveWords(uid) {
   const lang = omLang();
   const rows = omResolve(o);
   const d = omDialog(`<h2>${esc(omT("removeWords"))}</h2><div class="om-checks">` +
-    rows.map((x, i) => `<label class="om-check"><input type="checkbox" data-i="${i}"><b lang="se">${esc(x.w.l)}</b><span>${esc(x[lang] || x.fi)}</span></label>`).join("") +
+    rows.map((x, i) => `<label class="om-check"><input type="checkbox" data-i="${i}"><b lang="se">${esc(x.w.l)}</b><span>${esc(x[lang] || omFiFb(x.fi, lang))}</span></label>`).join("") +
     `</div><div class="dialog-actions">${omBtn("cancel", omT("cancel"))}${omBtn("ok", omT("removeSel"), "danger-btn")}</div>`);
   d.addEventListener("click", (e) => {
     const a = e.target.closest("[data-om-act]")?.dataset.omAct;
@@ -680,7 +691,7 @@ function omAddWords(uid) {
   let hits = [];
   const draw = () => {
     const have = new Set(o.w.map(omKey));
-    box.innerHTML = hits.map((r, i) => { const on = have.has(r.sme_lemma + "|" + (r.pos || "")); const tr = omTr(lang === "nb" ? r.nob_translation : lang === "en" ? r.eng_translation : r.finnish_translation) || omTr(r.finnish_translation);
+    box.innerHTML = hits.map((r, i) => { const on = have.has(r.sme_lemma + "|" + (r.pos || "")); const tr = omTr(lang === "nb" ? r.nob_translation : lang === "en" ? r.eng_translation : r.finnish_translation) || omFiFb(omTr(r.finnish_translation), lang);
       return `<button type="button" class="om-hit${on ? " on" : ""}" data-i="${i}" ${on ? 'aria-disabled="true"' : ""}><b lang="se">${esc(r.sme_lemma)}</b><span>${esc(tr)}</span><em>${on ? esc(omT("already")) : OM_I.plus}</em></button>`; }).join("");
   };
   let tm = null;
@@ -900,18 +911,34 @@ async function omEncode(name, words) {
   if (typeof CompressionStream === "function") { try { return "1." + omB64(await omPipe(raw, new CompressionStream("deflate-raw"))); } catch (e) { /* varatapa */ } }
   return "0." + omB64(raw);
 }
+// Purku paloina ja katkaisu rajalla: pieni linkki voi purkautua gigatavuiksi (turvatesti 10.12.: 1,4 Mt:n linkki -> 2,4 Gt muistia)
+const OM_CODE_MAX = 200000;
+async function omInflate(bytes, max) {
+  const rd = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(), parts = [];
+  let n = 0;
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    n += value.length;
+    if (n > max) { try { await rd.cancel(); } catch (e) { /* jo suljettu */ } throw new Error("size"); }
+    parts.push(value);
+  }
+  const out = new Uint8Array(n); let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
 async function omDecode(code) {
   const m = String(code).match(/^([01])\.([A-Za-z0-9_-]+)$/);
-  if (!m) throw new Error("format");
+  if (!m || m[2].length > 400000) throw new Error("format");
   let bytes = omUnB64(m[2]);
   if (m[1] === "1") {
     if (typeof DecompressionStream !== "function") throw new Error("deflate");
-    bytes = await omPipe(bytes, new DecompressionStream("deflate-raw"));
+    bytes = await omInflate(bytes, OM_CODE_MAX);
   }
-  if (bytes.length > 200000) throw new Error("size");
+  if (bytes.length > OM_CODE_MAX) throw new Error("size");
   const [head, ...lines] = new TextDecoder("utf-8", { fatal: true }).decode(bytes).split("\n");
   const [name, count] = head.split("\t");
-  const words = lines.map((x) => { const [l, p, h] = x.split("\t"); return { l: omClean(l), p: omClean(p), ...(h ? { h: omClean(h).slice(0, 80) } : {}) }; }).filter((w) => w.l);
+  const words = lines.map((x) => { const [l, p, h] = x.split("\t"); return { l: omClean(l).slice(0, 120), p: omClean(p).slice(0, 40), ...(h ? { h: omClean(h).slice(0, 80) } : {}) }; }).filter((w) => w.l);
   if (count !== undefined && Number(count) !== words.length) throw new Error("truncated");
   return { n: omClean(name).slice(0, OM_NAME_MAX), w: words.slice(0, OM_MAX_WORDS) };
 }
@@ -975,7 +1002,7 @@ const omBuiltinLink = (kind, id) => omBaseUrl() + `#/${kind}/${encodeURIComponen
 // Teksti oppilaiden asiakirjaan: nimi, sanaparit ja linkki
 function omAsText(name, rows, link) {
   const lang = omLang();
-  return `${name} (${omT("words", rows.length)})\n` + rows.map((x) => `${x.w.l} – ${x[lang] || x.fi || ""}`.replace(/ – $/, "")).join("\n") + (link ? `\n\n${omT("openIn")}: ${link}` : "");
+  return `${name} (${omT("words", rows.length)})\n` + rows.map((x) => `${x.w.l} – ${x[lang] || omFiFb(x.fi, lang)}`.replace(/ – $/, "")).join("\n") + (link ? `\n\n${omT("openIn")}: ${link}` : "");
 }
 const omFileJson = (o, rows) => JSON.stringify({ satni: "lista", v: 1, n: o.n, w: rows.map((x) => ({ l: x.w.l, p: x.w.p, fi: x.fi || undefined, nb: x.nb || undefined, en: x.en || undefined })) }, null, 1);
 const omFileName = (n) => (omClean(n).replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, "-").slice(0, 40) || "lista") + ".satni";
@@ -1052,7 +1079,7 @@ async function omShare(target) {
     (rows && !long ? omMenuItem("file", OM_I.file, omT("file")) : "") +
     // Luvut, kellonajat, tervehdykset, leat, omistus: rivit ovat muotoja tai lausekkeita, ei kopioitavaa
     (target.kind === "sanasto" && omBuiltinWords(target.id).length ? omMenuItem("copyown", OM_I.addList || OM_I.plus, omT("copyOwn"), "", omT("words", omBuiltinWords(target.id).length)) : "") + `</div>` +
-    `<p class="om-note">${esc(omT("shareNote"))}</p><div class="dialog-actions">${omBtn("close", omT("close"), "primary")}</div>`, "om-share");
+    `<p class="om-note">${esc(omT(target.kind && target.kind !== "lista" ? "shareNoteSel" : "shareNote"))}</p><div class="dialog-actions">${omBtn("close", omT("close"), "primary")}</div>`, "om-share");
   d.querySelector(".om-link-in").addEventListener("focus", (e) => e.target.select());
   d.addEventListener("click", async (e) => {
     const a = e.target.closest("[data-om-act]")?.dataset.omAct;
@@ -1105,7 +1132,7 @@ function omReceive(data, after = null, onCancel = null) {
   const taken = omClean(data.n) && sugg !== omClean(data.n);
   const d = omDialog(`<h2>${esc(omT("recvTitle"))}</h2><div class="om-recv-head">${omSvg(OM_ICON)}<span><b>${esc(data.n || omT("newList"))}</b><small>${esc(omT("recvFound", rows.length, found))}</small></span></div>` +
     // Esikatselu samanlaisina ruutuina kuin listan näkymä (käyttäjä 10.12.: siistimmäksi): merkitys pienellä, saame alla
-    `<div class="om-recv-rows">` + first.map((x) => `<div class="om-recv-row${x.ok ? "" : " om-recv-miss"}">${x.ok ? `<span>${esc(omTr(x[lang] || x.fi))}</span>` : `<span class="om-miss">${esc(omT("missing"))}</span>`}<b lang="se">${esc(x.w.l)}</b></div>`).join("") +
+    `<div class="om-recv-rows">` + first.map((x) => `<div class="om-recv-row${x.ok ? "" : " om-recv-miss"}">${x.ok ? `<span>${esc(x[lang] ? omTr(x[lang]) : omFiFb(omTr(x.fi), lang))}</span>` : `<span class="om-miss">${esc(omT("missing"))}</span>`}<b lang="se">${esc(x.w.l)}</b></div>`).join("") +
     (rows.length > first.length ? `<div class="om-recv-more">${esc(omT("recvMore", rows.length - first.length))}</div>` : "") + `</div>` +
     `<label class="om-lab">${esc(omT("name"))}<input type="text" class="om-name" maxlength="${OM_NAME_MAX}" value="${esc(sugg)}"></label>` +
     (taken ? `<p class="om-sub">${esc(omT("nameTaken", sugg))}</p>` : "") +
@@ -1187,7 +1214,7 @@ function omRoute(hash) {
   const kind = m[1];
   let id;
   try { id = decodeURIComponent(m[2]); } catch (e) { id = m[2]; }
-  id = OM_ALIAS[id] || id;
+  id = Object.hasOwn(OM_ALIAS, id) ? OM_ALIAS[id] : id;  // __proto__, toString (turvatesti 10.12.)
   // Osoite pois, ettei uudelleenlataus avaa samaa uudelleen
   if (location.hash.startsWith("#/" + kind + "/")) history.replaceState(null, "", location.pathname + location.search);
   omWhenReady(async () => {
@@ -1462,7 +1489,8 @@ function omBindCard() {
   fav.after(b);
   const label = () => { b.title = omT("addTo"); b.setAttribute("aria-label", b.title); };
   label();
-  new MutationObserver(() => { b.hidden = fav.hidden; label(); }).observe(fav, { attributes: true, attributeFilter: ["hidden"] });
+  // Myös kielen vaihto (suosikkitähden otsikko vaihtuu): otsikko uudelle kielelle (UI-testi 10.12.)
+  new MutationObserver(() => { b.hidden = fav.hidden; label(); }).observe(fav, { attributes: true, attributeFilter: ["hidden", "title", "aria-label", "class"] });
   b.hidden = fav.hidden;
   b.onclick = () => { const w = typeof state !== "undefined" && state.word; if (w) omPick(omFromRow(w)); };
   // Hakutuloksen pitkä painallus (puhelin): Lisää listaan
@@ -1580,6 +1608,17 @@ async function omQrFromImage(file) {
 }
 function omOpenLinkText(text) {
   text = String(text || "").trim();
+  // Sanakortin jakolinkki (#/sana/beana; turvatesti 10.12.: Avaa linkki hylkäsi sen): sana avataan tämän sovelluksen haussa
+  const sw = text.match(/#\/sana\/([^?#\s]{1,300})/);
+  if (sw && !/#\/(lista|sanasto|harjoittele|peli)\//.test(text)) {
+    let w; try { w = decodeURIComponent(sw[1]); } catch (e) { return false; }
+    w = omClean(w).slice(0, 100);
+    if (!w || typeof search !== "function") return false;
+    while (typeof closeOpenDialog === "function" && closeOpenDialog()) { /* sanakortti edelle */ }
+    if (typeof closeAllViews === "function") closeAllViews();
+    setTimeout(() => search(w), 350);  // näkymien sulkeminen palaa historiassa taaksepäin: haku vasta sen jälkeen
+    return true;
+  }
   if (!/#\/(lista|sanasto|harjoittele|peli)\/[A-Za-z0-9._~%-]+/.test(text) && !/^\s*\{\s*"satni"\s*:\s*"lista"/.test(text)) return false;
   return typeof openShared === "function" && openShared(text) !== false;
 }

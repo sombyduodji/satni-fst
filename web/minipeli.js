@@ -1624,6 +1624,14 @@ function bindPeli() {
     if (d) { d.close(); return true; }
     return closePeli() || (closeOcrBase ? closeOcrBase() : false);
   };
+  // Esc askel kerrallaan kuten Sanastoissa (UI-testi 10.12.): jakovelho kiinni, pelistä valikkoon, vasta valikosta pois
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]") || $("peli-view").hidden) return;
+    const back = $("peli-back");
+    if ((typeof pgwClose === "function" && pgwClose()) || (back && !back.hidden && back.offsetParent && (back.click(), true))) {
+      e.preventDefault(); e.stopImmediatePropagation();
+    }
+  }, true);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]") && closePeli()) e.preventDefault();
   });
