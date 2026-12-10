@@ -155,7 +155,7 @@ const UI_TEXTS = {
     voice: "Ääni",
     // Asetukset omana näkymänään (2026-11-14)
     setGeneral: "Yleiset", setMore: "Lisää", setLook: "Kieli ja ulkoasu", setCard: "Sanakortti ja ääntäminen",
-    setLangs: "Käännöskielet", cardOnly: "vain sanakortilla, ei haussa", setTools: "Työkalut", setHistory: "Historia ja suosikit", setAbout: "Tietoa sovelluksesta",
+    setLangs: "Käännöskielet", cardOnly: "vain sanakortilla, ei haussa", setTools: "Työkalut", setBackup: "Varmuuskopio", setHistory: "Historia ja suosikit", setAbout: "Tietoa sovelluksesta",
     themeNote: "Automaattinen seuraa laitteen asetusta.",
     textSize: "Tekstin koko", textSizeSystem: "Laitteen", textSizeNote: "Laitteen: sama tekstikoko kuin laitteen omissa asetuksissa.",
     previewHouse: "talo", previewInHouse: "talossa",
@@ -540,7 +540,7 @@ const UI_TEXTS = {
     voice: "Stemme",
     // Innstillinger som egen visning (2026-11-14)
     setGeneral: "Generelt", setMore: "Mer", setLook: "Språk og utseende", setCard: "Ordkort og uttale",
-    setLangs: "Oversettelsesspråk", cardOnly: "bare på ordkortet, ikke i søket", setTools: "Verktøy", setHistory: "Historikk og favoritter", setAbout: "Om appen",
+    setLangs: "Oversettelsesspråk", cardOnly: "bare på ordkortet, ikke i søket", setTools: "Verktøy", setBackup: "Sikkerhetskopi", setHistory: "Historikk og favoritter", setAbout: "Om appen",
     themeNote: "Automatisk følger innstillingen på enheten.",
     textSize: "Tekststørrelse", textSizeSystem: "Enhetens", textSizeNote: "Enhetens: samme tekststørrelse som i innstillingene på enheten.",
     previewHouse: "hus", previewInHouse: "i huset",
@@ -919,7 +919,7 @@ UI_TEXTS.en = {
   extraLangsHint: "Translations in the selected languages appear on the word card in addition to English, and you can also search with them.",
   voice: "Voice",
   setGeneral: "General", setMore: "More", setLook: "Language and appearance", setCard: "Word card and pronunciation",
-  setLangs: "Translation languages", cardOnly: "word card only, not in search", setTools: "Tools", setHistory: "History and favourites", setAbout: "About the app",
+  setLangs: "Translation languages", cardOnly: "word card only, not in search", setTools: "Tools", setBackup: "Backup", setHistory: "History and favourites", setAbout: "About the app",
   themeNote: "Automatic follows the device setting.",
   textSize: "Text size", textSizeSystem: "Device", textSizeNote: "Device: the same text size as in the device's own settings.",
   previewHouse: "house", previewInHouse: "in the house",

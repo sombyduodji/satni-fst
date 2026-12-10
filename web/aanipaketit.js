@@ -62,7 +62,9 @@ const VP_TEXTS = {
 // Suomen genetiivi (Máhtten, Sunnán): tekstit lisäävät n:n, joten nimet taivutetaan tässä
 const VP_GEN = { "Máhtte": "Máhtte", "Sunná": "Sunná" };
 const vpL = () => (typeof sanastoLang === "function" ? sanastoLang() : "fi");
-const vpT = (k, ...a) => { const L = VP_TEXTS[vpL()] || VP_TEXTS.fi; const v = L[k] ?? VP_TEXTS.fi[k]; return typeof v === "function" ? v(...a) : v; };
+// Luvut tuhaterottimin (testi 10.12.: "1646 uutta" muiden "1 000" -lukujen vieressä)
+const vpN = (x) => (typeof x === "number" && Number.isInteger(x) ? x.toLocaleString(vpL() === "en" ? "en" : vpL() === "nb" ? "nb" : "fi") : x);
+const vpT = (k, ...a) => { const L = VP_TEXTS[vpL()] || VP_TEXTS.fi; const v = L[k] ?? VP_TEXTS.fi[k]; return typeof v === "function" ? v(...a.map(vpN)) : v; };
 const vpNameFi = (v) => (vpL() === "fi" && v === "sunna" ? "Sunná" : VP_NAME[v]);
 const vpFmt = (b) => (typeof fmtBytes === "function" ? fmtBytes(b) : `${Math.round(b / 1e6)} MB`);
 const vpEsc = (s) => (typeof esc === "function" ? esc(s) : String(s));

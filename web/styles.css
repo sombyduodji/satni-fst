@@ -1798,8 +1798,11 @@ body.sidebar-open .bottom-nav { z-index: 38; }
   html { background: var(--frame-bg); }
   body { max-width: 1200px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 0 1px var(--border); }
   .sanasto-view, .lause-view, .ocr-view, .sent-view, .help-panel, .lause-smeui .sent-sheet { left: var(--frame-l, 0px); right: var(--frame-r, 0px); }
-  body.drawer-layout .sidebar { left: var(--frame-l, 0px); transform: translateX(calc(-105% - var(--frame-l, 0px))); }
-  body.drawer-layout.sidebar-open .sidebar { transform: none; }
+  /* Valikko tulee sovelluksen reunasta, ei selainikkunan reunasta (käyttäjä 10.12.): siirto ja leikkaus yhtä pitkät,
+     joten näkyvä reuna pysyy sarakkeen reunassa koko liu'un ajan; oikealla tilaa varjolle */
+  body.drawer-layout .sidebar { left: var(--frame-l, 0px); transform: translateX(-105%); clip-path: inset(0 -40px 0 105%);
+    transition: transform .2s ease-out, clip-path .2s ease-out; }
+  body.drawer-layout.sidebar-open .sidebar { transform: none; clip-path: inset(0 -40px 0 0); }
 }
 
 /* Kokeilu B (test-fable): astevaihtelu tiiviinä rivinä kortissa, täydet tiedot välilehdellä */
@@ -3752,3 +3755,7 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .ol-dlg.ol-over { outline: 2px dashed var(--accent); outline-offset: -6px; }
 @media (pointer: coarse) { .ol-dlg .ol-drop { display: none; } }
 
+/* Varmuuskopio (varmuuskopio.js) */
+.bk-sum { margin: 6px 0 10px; padding-left: 1.2em; line-height: 1.5; }
+.bk-warn { color: var(--warn, #b45309); font-size: 14px; }
+#bk-settings .set-intro { margin-top: 4px; }

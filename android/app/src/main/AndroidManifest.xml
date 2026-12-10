@@ -55,6 +55,14 @@
                 <data android:pathPattern=".*\\.satni" />
                 <data android:pathPattern=".*\\..*\\.satni" />
                 <data android:pathPattern=".*\\..*\\..*\\.satni" />
+                <!-- Varmuuskopio (.satnibackup, 10.12.) -->
+                <data android:pathPattern=".*\\.satnibackup" />
+                <data android:pathPattern=".*\\..*\\.satnibackup" />
+                <data android:pathPattern=".*\\..*\\..*\\.satnibackup" />
+                <!-- Äänet (.satnivoices, 10.12.) -->
+                <data android:pathPattern=".*\\.satnivoices" />
+                <data android:pathPattern=".*\\..*\\.satnivoices" />
+                <data android:pathPattern=".*\\..*\\..*\\.satnivoices" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

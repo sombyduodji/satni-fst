@@ -110,7 +110,7 @@ const OM_TEXTS = {
     removeSel: "Remove selected", removed: (n) => `${n} ${n === 1 ? "word" : "words"} removed`,
     full: `A list can have up to ${OM_MAX_WORDS} words.`, tooMany: `You can have up to ${OM_MAX_LISTS} lists.`,
     missing: "not in this version", missingN: (n) => `${n} ${n === 1 ? "word is" : "words are"} missing from this version's dictionary`,
-    barSme: (v) => `Sámi (${v})`, barUi: "English", loadingBoth: "Downloading…", loadedAll: "Downloaded! The list's audio is on this device, offline too.", allThere: "✓ The list's audio is already on this device, offline too.", uiNone: (n) => `${n} words don't have English audio yet.`,
+    barSme: (v) => `Sámi (${v})`, barUi: "English", loadingBoth: "Downloading…", loadedAll: "Downloaded! The list's audio is on this device, offline too.", allThere: "✓ The list's audio is already on this device, offline too.", uiNone: (n) => (n === 1 ? "1 word doesn't have English audio yet." : `${n} words don't have English audio yet.`),
     toLoad: (n, kb) => `${n} clips to download (about ${kb} kB).`, later: "Later", checkUi: "Check audio", missN: (n) => `${n} missing`, allHere: "all on this device", dlN: (n) => `${n} available`, dlMissing: (n) => `Download missing (${n})`, naN: (n) => `${n} not available`, uiLocal: "Use the device voice, don't download English audio", uiLocalN: (n) => `${n} with the device voice`, askN: (n) => `Request audio for words without it (${n})`, voiceMiss: (n) => `${n} clips missing on this device`, voiceAll: "All audio on this device ✓",
     audioTitle: "Audio on this device", audioBody: (b, n) => `${b} words already have audio in the app. Audio for ${n} words comes from Divvun's speech service and is saved on this device, so the list also works offline.`,
     listAudio: "Download the list's audio", audioVoice: (v) => `Download: ${v}`, audioAll: "Download all voices", audioDone: (n) => `Done: ${n} audio files on this device`, audioProg: (i, n) => `Downloading ${i} / ${n}…`,
@@ -198,12 +198,13 @@ const omById = (id) => (typeof id === "string" && id.startsWith("oma-") ? omByUi
 const omNewUid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const omKey = (w) => w.l + "|" + w.p;
 // Ohjausmerkit pois, myös suunnanvaihdot ja näkymättömät merkit (turvatesti 10.12.: listan nimi näytti toiselta)
-const omClean = (s) => String(s || "").replace(/[\u0000-\u001f\u007f\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim();
+const omClean = (s) => (typeof s === "string" || typeof s === "number" ? String(s) : "").replace(/[\u0000-\u001f\u007f\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim();
 function omUniqueName(name, skipUid = null) {
   const base = omClean(name).slice(0, OM_NAME_MAX) || omT("newList");
   const taken = new Set(omAll().filter((o) => o.u !== skipUid).map((o) => o.n.toLowerCase()));
   if (!taken.has(base.toLowerCase())) return base;
-  for (let i = 2; ; i++) { const s = `${base} (${i})`; if (!taken.has(s.toLowerCase())) return s; }
+  // Pääte mahtuu nimen enimmäispituuteen (testi 10.12.: 60 merkin nimi + " (2)" lyheni latauksessa samaksi nimeksi)
+  for (let i = 2; ; i++) { const suf = ` (${i})`, s = base.slice(0, OM_NAME_MAX - suf.length).trimEnd() + suf; if (!taken.has(s.toLowerCase())) return s; }
 }
 function omCreate(name, words = []) {
   if (omAll().length >= OM_MAX_LISTS) { toast(omT("tooMany")); return null; }
@@ -1006,7 +1007,8 @@ function omAsText(name, rows, link) {
 }
 const omFileJson = (o, rows) => JSON.stringify({ satni: "lista", v: 1, n: o.n, w: rows.map((x) => ({ l: x.w.l, p: x.w.p, fi: x.fi || undefined, nb: x.nb || undefined, en: x.en || undefined })) }, null, 1);
 const omFileName = (n) => (omClean(n).replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, "-").slice(0, 40) || "lista") + ".satni";
-function omDownload(name, text, type = "application/json") {
+// Tyyppi octet-stream: application/json sai Androidin Firefoxin lisäämään nimeen .json (käyttäjä 10.12.: .satnibackup(2).json)
+function omDownload(name, text, type = "application/octet-stream") {
   // Android: tiedosto jakovalikkoon (MainActivity.shareFile); muuten selaimen lataus
   if (window.SatniApp && typeof window.SatniApp.shareFile === "function") { try { if (window.SatniApp.shareFile(name, text)) return; } catch (e) { /* lataus */ } }
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -1185,6 +1187,7 @@ function omParseFile(text) {
   return { n: omClean(j.n).slice(0, OM_NAME_MAX), w: j.w.filter((w) => w && typeof w.l === "string").map((w) => ({ l: omClean(w.l), p: omClean(w.p), fi: omClean(w.fi), nb: omClean(w.nb), en: omClean(w.en) })) };
 }
 function omOpenFileText(text) {
+  if (window.bkIsBackup?.(text)) { omWhenReady(() => window.bkOpenText(String(text))); return true; }  // .satnibackup (varmuuskopio.js)
   const d = omParseFile(String(text || "").slice(0, 400000));
   if (!d) { toast(omT("badFile")); return false; }
   omWhenReady(() => omReceive(d));
@@ -1193,11 +1196,12 @@ function omOpenFileText(text) {
 window.omOpenFileText = omOpenFileText;
 function omPickFile() {
   const inp = document.createElement("input");
-  inp.type = "file"; inp.accept = ".satni,application/json,text/plain";
+  inp.type = "file"; inp.accept = ".satni,.satnibackup,.satnivoices,application/json,text/plain";
   inp.onchange = () => { const f = inp.files && inp.files[0]; if (f) omReadFile(f); };
   inp.click();
 }
 function omReadFile(f) {
+  if (/\.(satnibackup|satnivoices)$/i.test(f.name || "") && window.bkReadFile) { window.bkReadFile(f); return; }
   if (f.size > 400000) { toast(omT("badFile")); return; }
   const r = new FileReader();
   r.onload = () => omOpenFileText(r.result);

@@ -186,7 +186,8 @@ function bindHome() {
   const c = $("guide-close"); if (c) c.onclick = () => $("guide-dlg").close();
 }
 bindHome();
-{ const base = window.setUiLanguage; window.setUiLanguage = (code) => { base(code); if (!$("welcome").hidden) renderHome(); }; }
+// Myös piilossa: muuten sanakortilta tai asetuksista palatessa laatat jäivät edelliselle kielelle (testi 10.12., työpöytä)
+{ const base = window.setUiLanguage; window.setUiLanguage = (code) => { base(code); if ($("home-box")) renderHome(); }; }
 // Lisää-valikon historiasta tai suosikeista avattu sana näkymän (Peli, Sanastot, Lause, Kielioppi, Kuva …) päältä:
 // Takaisin palauttaa näkymän sellaisena kuin se jäi (käyttäjä 04.12.: palasi aloitussivulle). Sama tapa kuin pelin tuloksissa.
 {

@@ -87,7 +87,7 @@ python3 check_web_data.py || exit 1
 
 # Lähdekoodi Windows-koneelle (vain sovelluksen tarvitsemat tiedostot)
 SRC_TAR="${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/satni-src.tar"
-tar -cf "$SRC_TAR" satni_desktop.py tts.py version.py sami_icon.ico web || exit 1
+tar -cf "$SRC_TAR" satni_desktop.py desktop_files.py tts.py version.py sami_icon.ico web || exit 1
 ssh $SSH_OPTS "$WIN_USER@$IP" "Remove-Item -Recurse -Force C:\satni-build\src -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force C:\satni-build\src | Out-Null" || exit 1
 scp -q $SSH_OPTS "$SRC_TAR" "$WIN_USER@$IP":C:/satni-build/satni-src.tar || exit 1
 

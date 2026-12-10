@@ -109,7 +109,14 @@ function nblCandidates(base, pos) {
   });
 }
 let NBL_RANK = (a, b) => ((b.freq || 0) - (a.freq || 0)) || (a.nr - b.nr);
+// Konditionaali (testi 10.12.): Hvis jeg hadde tid, ville jeg komme = Jus mus livččii áigi, de mun boađášin. Ehtolauseen ja
+// ville-päälauseen virkkeessä preteriti tehdään konditionaaliksi (ennen "Jus mus lei áigi, háliidedjen mun boahtit").
+let NBL_COND = false, NBL_DEPTH = 0;
+const NBL_COND_LEAT = { ledjen: "livččen", ledjet: "livččet", lei: "livččii", leimme: "livččiime", leiddet: "livččiide", leigga: "livččiiga", leimmet: "livččiimet", ledje: "livčče" };
+function nblIsCond(text) { return /(?<!\p{L})(hvis|dersom|if)(?!\p{L})/iu.test(text) && /(?<!\p{L})(ville|would)(?!\p{L})|\p{L}'d(?!\p{L})/iu.test(text); }
 function nblForm(id, tag) {
+  // konditionaalin -š-/-čč- muoto ennen murteellista -l-muotoa (boađášin, ei boađálin)
+  if (NBL_COND && /^(Ind\+Prt\+|Cond\+)/.test(tag)) { const c = loadWord(id).paradigm.get(tag.replace("Ind+Prt+", "Cond+Prs+")); if (c && c.length) return c.find((f) => { const k = f.lastIndexOf("š"); return k >= 0 && c.includes(f.slice(0, k) + "l" + f.slice(k + 1)); }) || c[0]; }
   const p = loadWord(id).paradigm, f = p.get(tag);
   return f && f.length ? f[0] : null;
 }
@@ -451,6 +458,18 @@ function lauseNbParse(text) {
       if (inf.kind === "be") inf.tense = m.w === "ville" ? "Prt" : "Prs";
     }
   }
+  // Konditionaali: ville + infinitiivi = verbi konditionaalissa (ville jeg komme = boađášin); NBL_COND yllä
+  if (NBL_COND) {
+    const ws0 = toks.filter((x) => !x.punct && x.fixed !== "");
+    ws0.forEach((m, vi) => {
+      if (m.kind !== "modal" || m.w !== "ville") return;
+      const inf = ws0.slice(vi + 1, vi + 4).find((x) => (x.an || []).some((a) => a.pos === "V" && a.cell === "Inf") || x.kind === "be" && x.tense === "Inf");
+      if (!inf || inf.w === "ha" || ws0.slice(vi + 1, ws0.indexOf(inf)).some((x) => !(x.kind === "pron" || /^(ikke|aldri|også|gjerne|da|så)$/.test(x.w)))) return;
+      m.kind = null; m.fixed = ""; m.fixedWord = true;
+      inf.an = (inf.an || []).map((a) => a.pos === "V" && a.cell === "Inf" ? { ...a, cell: "Prt" } : a);
+      if (inf.kind === "be") inf.tense = "Prt";
+    });
+  }
   const ws = toks.filter((x) => !x.punct);
   ws.forEach((x, k) => { x.prevW = ws[k - 1]?.w || ""; x.nextW = ws[k + 1]?.w || ""; });
   return toks;
@@ -717,7 +736,7 @@ function lauseNbSentence(toks, inherit = null) {
         }
         const advStart = rest[0] && (rest[0].prep || rest[0].fixedWord || (rest[0].fixed && !rest[0].kind)) && !rest[0].article && rest[0].kind !== "num";
         if (prf && (pi <= 2 || (pi <= 7 && advStart && !rest.slice(0, pi).some((x) => x.w === "som" || NBL_CLAUSE[x.w] !== undefined || (x.an || []).some((a) => a.pos === "V" && /^(Prs|Prt)$/.test(a.cell)) && !(x.an || []).some((a) => a.pos === "N"))))) {
-          if (neg) out.push({ text: NBL_NEG[p] }, { text: tense === "Prt" ? "lean" : "leat", dropped: true });
+          if (neg) out.push({ text: NBL_NEG[p] }, { text: tense === "Prt" ? (NBL_COND ? "livčče" : "lean") : "leat", dropped: true });
           else out.push({ text: NBL_LEAT[tense][p] });
           prf.prfOnly = true; continue;
         }
@@ -727,7 +746,7 @@ function lauseNbSentence(toks, inherit = null) {
         else if (out.length && !toks.slice(0, i).some((x) => x.fixed && /^(galle|man ollu|mii|maid|gii|gos)$/.test(x.fixed) || /^(hva|hvem|hvor|hvor mange|hvor mye)$/.test(x.w))) { const n = out.findLast((o) => o.noun); if (n && n.id) n.text = nblForm(n.id, n.num + "+Loc") || n.text; }
         const firstN = rest.find((x) => (x.an || []).some((a) => a.pos === "N"));
         const pl = rest.some((x) => x.kind === "num" && x.count > 1) || (!!firstN && nblPlural(firstN));
-        if (neg) out.push({ text: "ii", neghave: true }, { text: tense === "Prt" ? "lean" : "leat" }); else out.push({ text: NBL_LEAT[tense][pl ? "Pl3" : "Sg3"] });
+        if (neg) out.push({ text: "ii", neghave: true }, { text: tense === "Prt" ? (NBL_COND ? "livčče" : "lean") : "leat" }); else out.push({ text: NBL_LEAT[tense][pl ? "Pl3" : "Sg3"] });
         if (subj && toks.indexOf(subj) > i) subj.habitive = true;  // Har du ...? = Leago dus ...?
         t.haveRole = true; haveIdx = i; continue;
       }
@@ -740,7 +759,7 @@ function lauseNbSentence(toks, inherit = null) {
         const pv = vv && nblPick({ ...r[4], an: [vv] }, "V");
         const ae = pv && nblForm(pv.c.id, "Actio+Ess");
         if (ae) {
-          const lf = neg ? (tense === "Prt" ? "lean" : "leat") : NBL_LEAT[tense][p];
+          const lf = neg ? (tense === "Prt" ? (NBL_COND ? "livčče" : "lean") : "leat") : NBL_LEAT[tense][p];
           if (neg) out.push({ text: NBL_NEG[p] }); out.push({ text: lf }, { text: ae, verb: true });
           r.slice(0, 5).forEach((x) => { x.skip = true; x.prep = null; }); r[4].progV = true; verbSeen = true; nblGovern(pv.c.sme_lemma, toks, toks.indexOf(r[4])); continue;
         }
@@ -748,12 +767,12 @@ function lauseNbSentence(toks, inherit = null) {
       if (t.kind === "be" && toks.slice(i + 1).filter((x) => !x.punct && x.kind !== "neg").slice(0, 3).map((x) => x.w).join(" ") === "nødt til å") {
         const rest = toks.slice(i + 1).filter((x) => !x.punct && x.kind !== "neg").slice(0, 3); rest.forEach((x) => { x.skip = true; x.prep = null; });
         const id = nblCandidatesSme("šaddat");
-        const f = id && nblForm(id, neg ? (tense === "Prt" ? "PrfPrc" : "Ind+Prs+ConNeg") : `Ind+${tense}+${p}`);
+        const f = id && nblForm(id, neg ? (tense === "Prt" ? (NBL_COND ? "Cond+Prs+ConNeg" : "PrfPrc") : "Ind+Prs+ConNeg") : `Ind+${tense}+${p}`);
         if (neg) out.push({ text: NBL_NEG[p] }); out.push({ text: f || "šaddat" }); t.modalSeen = true; continue;
       }
       if (t.kind === "be" && nxw && nxw.w === "redd") {
         const id = nblCandidatesSme("ballat"); nxw.skip = true;
-        const f = id && nblForm(id, neg ? (tense === "Prt" ? "PrfPrc" : "Ind+Prs+ConNeg") : `Ind+${tense}+${p}`);
+        const f = id && nblForm(id, neg ? (tense === "Prt" ? (NBL_COND ? "Cond+Prs+ConNeg" : "PrfPrc") : "Ind+Prs+ConNeg") : `Ind+${tense}+${p}`);
         if (neg) out.push({ text: NBL_NEG[p] }); out.push({ text: f || "ballat" });
         const fj = toks.findIndex((x, m) => m > i && x.w === "for"); if (fj > 0) toks[fj].prepOverride = "Loc";
         continue;
@@ -773,7 +792,7 @@ function lauseNbSentence(toks, inherit = null) {
         }
       }
       if (t.kind === "be") {
-        if (neg) out.push({ text: NBL_NEG[p] }, { text: tense === "Prt" ? "lean" : "leat" });
+        if (neg) out.push({ text: NBL_NEG[p] }, { text: tense === "Prt" ? (NBL_COND ? "livčče" : "lean") : "leat" });
         else out.push({ text: NBL_LEAT[tense][p] || "lea" });
         continue;
       }
@@ -785,7 +804,7 @@ function lauseNbSentence(toks, inherit = null) {
         const ae = pv && nblForm(pv.c.id, "Actio+Ess");
         if (ae) {
           const lid = nblCandidatesSme("leat");
-          const lf = neg ? (tense === "Prt" ? "lean" : "leat") : lid && nblForm(lid, `Ind+${tense}+${p}`);
+          const lf = neg ? (tense === "Prt" ? (NBL_COND ? "livčče" : "lean") : "leat") : lid && nblForm(lid, `Ind+${tense}+${p}`);
           if (neg) out.push({ text: NBL_NEG[p] }); out.push({ text: lf || "leat" }, { text: ae, verb: true });
           r.slice(0, 3).forEach((x) => { x.skip = true; x.prep = null; }); r[2].progV = true; verbSeen = true; nblGovern(pv.c.sme_lemma, toks, toks.indexOf(r[2])); continue;
         }
@@ -817,10 +836,10 @@ function lauseNbSentence(toks, inherit = null) {
         const nx2 = toks.slice(i + 1).find((x) => !x.punct && x.kind !== "neg");
         // bli + komparatiivi = muutosverbi (Dagene blir lengre = Beaivvit guhkkot)
         const cv = nx2 && NBL_BLI_COMP[nx2.w], cid = cv && nblCandidatesSme(cv);
-        if (cid) { const f = nblForm(cid, neg ? (tense === "Prt" ? "PrfPrc" : "Ind+Prs+ConNeg") : `Ind+${tense}+${p}`); if (f) { if (neg) out.push({ text: NBL_NEG[p] }); out.push({ text: f, verb: true }); nx2.skip = true; continue; } }
+        if (cid) { const f = nblForm(cid, neg ? (tense === "Prt" ? (NBL_COND ? "Cond+Prs+ConNeg" : "PrfPrc") : "Ind+Prs+ConNeg") : `Ind+${tense}+${p}`); if (f) { if (neg) out.push({ text: NBL_NEG[p] }); out.push({ text: f, verb: true }); nx2.skip = true; continue; } }
         const c2 = nx2 && nx2.w === "lei" && !toks[toks.indexOf(nx2) + 1]?.w?.match(/^(deg|meg|seg)$/) ? { id: nblCandidatesSme("dolkat"), sme_lemma: "dolkat", pos: "V" } : nx2 && nx2.w === "født" ? { id: nblCandidatesSme("riegádit"), sme_lemma: "riegádit", pos: "V" } : nx2 && (/^ferdige?$/.test(nx2.w) || (!(nx2.an || []).some((a) => a.pos === "V" && a.cell === "PrfPrc") && !(nx2.an || []).some((a) => a.pos === "N" || a.pos === "A"))) && nblCandidates(nx2.w, null)[0];
         if (c2 && c2.pos === "V") {
-          const f = nblForm(c2.id, neg ? (tense === "Prt" ? "PrfPrc" : "Ind+Prs+ConNeg") : `Ind+${tense}+${p}`);
+          const f = nblForm(c2.id, neg ? (tense === "Prt" ? (NBL_COND ? "Cond+Prs+ConNeg" : "PrfPrc") : "Ind+Prs+ConNeg") : `Ind+${tense}+${p}`);
           if (f) { if (neg) out.push({ text: NBL_NEG[p] }); out.push({ text: f, verb: true }); nx2.skip = true; nblGovern(c2.sme_lemma, toks, i); continue; }
         }
         let prt = toks.slice(i + 1).find((x) => !x.punct && x.kind !== "neg" && !(x.kind === "pron" && x.pcase === "Nom") && !x.fixedWord && !((x.an || []).some((a) => a.pos === "A" || a.pos === "Adv") && toks[toks.indexOf(x) + 1] && (toks[toks.indexOf(x) + 1].an || []).some((a) => a.cell === "PrfPrc")));
@@ -830,7 +849,7 @@ function lauseNbSentence(toks, inherit = null) {
           const pp = nblPick({ ...prt, an: [pa] }, "V");
           let pf = null;
           if (pp && !neg) { try { pf = all("SELECT surface FROM sme_passive WHERE word_id = ? AND tag = ?", [pp.c.id, `Ind+${tense}+${p}`])[0]?.surface; } catch (e) { /* vanha aineisto */ } }
-          if (pp && neg) { try { pf = all("SELECT surface FROM sme_passive WHERE word_id = ? AND tag = ?", [pp.c.id, tense === "Prt" ? "PrfPrc" : "Ind+Prs+ConNeg"])[0]?.surface; } catch (e) { /* vanha aineisto */ } if (pf) out.push({ text: NBL_NEG[p] }); }
+          if (pp && neg) { try { pf = all("SELECT surface FROM sme_passive WHERE word_id = ? AND tag = ?", [pp.c.id, tense === "Prt" ? (NBL_COND ? "Cond+Prs+ConNeg" : "PrfPrc") : "Ind+Prs+ConNeg"])[0]?.surface; } catch (e) { /* vanha aineisto */ } if (pf) out.push({ text: NBL_NEG[p] }); }
           if (pf) { out.push({ text: pf, verb: true }); prt.skip = true; continue; }
         }
       }
@@ -862,7 +881,7 @@ function lauseNbSentence(toks, inherit = null) {
       pk = nblTransFix(pk, toks, i, !t.passive); t.chosen = pk.c;
       nblGovern(pk.c.sme_lemma, toks, i);
       let form;
-      if (neg) { out.push({ text: NBL_NEG[p] }); form = nblForm(pk.c.id, tense === "Prt" ? "PrfPrc" : "Ind+Prs+ConNeg"); }
+      if (neg) { out.push({ text: NBL_NEG[p] }); form = nblForm(pk.c.id, tense === "Prt" ? (NBL_COND ? "Cond+Prs+ConNeg" : "PrfPrc") : "Ind+Prs+ConNeg"); }
       else if (t.passive) {
         let pf = null;
         try { pf = all("SELECT surface FROM sme_passive WHERE word_id = ? AND tag = ?", [pk.c.id, `Ind+${tense}+Sg3`])[0]?.surface; } catch (e) { /* vanha aineisto */ }
@@ -1125,6 +1144,18 @@ function lauseNbTranslate0(text, choice = {}) {
   return lauseNbTranslate1(text, choice);
 }
 function lauseNbTranslate1(text, choice) {
+  if (NBL_DEPTH++ === 0) NBL_COND = nblIsCond(String(text || ""));
+  try {
+    let r = lauseNbTranslate1x(text, choice);
+    if (NBL_DEPTH === 1 && NBL_COND && r) {
+      r = String(r).replace(/(?<!\p{L})(\p{L}+)(?!\p{L})/gu, (w) => { const c = NBL_COND_LEAT[w.toLowerCase()]; return c ? (/^\p{Lu}/u.test(w) ? c.charAt(0).toUpperCase() + c.slice(1) : c) : w; });
+      // ehtolauseen jälkeen päälause alkaa de-sanalla (Jus ..., de mun boađášin)
+      r = r.replace(/^((?:Jus|jus) [^,]+), (?!de )/u, "$1, de ");
+    }
+    return r;
+  } finally { if (--NBL_DEPTH === 0) NBL_COND = false; }
+}
+function lauseNbTranslate1x(text, choice) {
   if (choice) NBL_CHOICE = choice; lauseNbLast = [];
   if (NBL_SRC !== "eng") text = String(text || "").replace(/[\p{L}]+/gu, (w) => { const n = NBL_NN[w.toLowerCase()]; return n && n !== w.toLowerCase() ? (/^\p{Lu}/u.test(w) ? n.charAt(0).toUpperCase() + n.slice(1) : n) : w; });
   if (NBL_SRC !== "eng") text = String(text || "").replace(/\b(ble|blei|blir) (du|han|hun|jeg|vi|de|dere|den|det|hen) (født|fødd)\b/giu, "$2 $1 $3");

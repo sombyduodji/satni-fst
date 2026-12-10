@@ -446,6 +446,7 @@
         <div class="set-card">
 <button type="button" class="set-nav" data-go="omat"><span class="set-ico" aria-hidden="true">🔖</span><span class="set-txt"><b data-i18n="setOmat"></b><small id="sum-omat"></small></span><span class="chev" aria-hidden="true">›</span></button>
 <button type="button" class="set-nav" data-go="history"><span class="set-ico" aria-hidden="true">🕘</span><span class="set-txt"><b data-i18n="setHistory"></b><small id="sum-history"></small></span><span class="chev" aria-hidden="true">›</span></button>
+<button type="button" class="set-nav" data-go="backup"><span class="set-ico" aria-hidden="true">💾</span><span class="set-txt"><b data-i18n="setBackup"></b><small id="sum-backup"></small></span><span class="chev" aria-hidden="true">›</span></button>
         </div>
         <div class="set-card">
           <button type="button" class="set-nav" id="settings-about"><span class="set-ico" aria-hidden="true">ℹ️</span><span class="set-txt"><b data-i18n="setAbout"></b><small id="sum-about"></small></span><span class="chev" aria-hidden="true">›</span></button>
@@ -536,6 +537,8 @@
             </div>
           </div>
         </details>
+        <!-- Äänet tiedostoon ja tiedostosta (.satnivoices; varmuuskopiosta erillään, käyttäjä 10.12.; varmuuskopio.js: vxRender) -->
+        <div id="vx-settings"></div>
       </div>
       <div class="set-page" data-page="langs" hidden>
         <p class="set-intro" data-i18n="extraLangsHint"></p>
@@ -622,6 +625,9 @@
       </div>
       <div class="set-page" data-page="omat" hidden>
         <div class="set-card om-set-card" id="om-settings"></div>
+      </div>
+      <div class="set-page" data-page="backup" hidden>
+        <div id="bk-settings"></div>
       </div>
       <div class="set-page" data-page="history" hidden>
         <div class="set-card">
@@ -832,5 +838,6 @@
   <script src="qr.js"></script>
   <script src="omat.js"></script>
   <script src="aanipaketit.js"></script>
+  <script src="varmuuskopio.js"></script>
 </body>
 </html>

@@ -514,7 +514,7 @@ const SEN_SUBJ = { Sg1: "I", Sg2: "you", Sg3: "he", Pl1: "we", Pl2: "you", Pl3: 
 const SEN_NEG = { in: "Sg1", it: "Sg2", ii: "Sg3", eat: "Pl1", ehpet: "Pl2", eai: "Pl3", ean: "Du1", eahppi: "Du2", eaba: "Du3" };
 const SEN_LEAT = new Set(["lea", "leat", "lei", "ledje", "leaba", "leigga", "lean", "ledjen", "ledjet", "leimmet", "leidde", "lehpet", "leahkit"]);
 const SEN_MOTION = new Set(["mannat", "boahtit", "vuolgit", "máhccat", "fitnat", "viehkat", "ruohttat", "mátkkoštit", "johtit"]);
-const SEN_PHRASE = { "makkár dálki lea odne": "What is the weather like today", "makkár dálki lea": "What is the weather like", "makkár dálki lei ikte": "What was the weather like yesterday", "juo": "Yes", "ii": "No", "juoba": "Yes", "movt manná": "How is it going", "galle jagi don leat": "How old are you", "galle jagi son lea": "How old is he/she", "galle jagi dii lehpet": "How old are you", "galle jagi sii leat": "How old are they", "galle jagi don ledjet": "How old were you", "galle jagi son lei": "How old was he/she", "galle jagi sii ledje": "How old were they", "galle jagi mun lean": "How old am I", "oaččut go veahkehit mu": "Can you help me", "oaččut go don veahkehit mu": "Can you help me", "man ollu dat máksá": "How much does it cost", "man ollu dát máksá": "How much does this cost", "man ollu dat mávssii": "How much did it cost", "giitu hui ollu": "Thank you very much", "giitu ollu": "Thank you very much", "mo manná": "How is it going", "oaidnaleapmái": "See you", "oaidnaleapmai": "See you", "giitu": "Thanks", "ollu giitu": "Thank you very much", "giitu eatnat": "Thank you very much", "giittos eatnat": "Thank you very much", "bures boahtin": "Welcome", "buorre beaivi": "Good day", "giitu veahkis": "Thanks for the help", "giittus veahkis": "Thanks for the help", "buorre iđit": "Good morning", "buorre eahket": "Good evening", "buorre idja": "Good night", "ii leat heahti": "No worries", "galle diibmu lea": "What time is it", "ollu lea diibmu": "What time is it", "man ollu diibmu lea": "What time is it", "maid don dagat": "What are you doing", "mii dáhpáhuvai": "What happened", "leage buorre": "You are welcome", "leage nu buorre": "Please" };
+const SEN_PHRASE = { "várut beatnagis": "Beware of the dog", "várut beanagis": "Beware of the dog", "makkár dálki lea odne": "What is the weather like today", "makkár dálki lea": "What is the weather like", "makkár dálki lei ikte": "What was the weather like yesterday", "juo": "Yes", "ii": "No", "juoba": "Yes", "movt manná": "How is it going", "galle jagi don leat": "How old are you", "galle jagi son lea": "How old is he/she", "galle jagi dii lehpet": "How old are you", "galle jagi sii leat": "How old are they", "galle jagi don ledjet": "How old were you", "galle jagi son lei": "How old was he/she", "galle jagi sii ledje": "How old were they", "galle jagi mun lean": "How old am I", "oaččut go veahkehit mu": "Can you help me", "oaččut go don veahkehit mu": "Can you help me", "man ollu dat máksá": "How much does it cost", "man ollu dát máksá": "How much does this cost", "man ollu dat mávssii": "How much did it cost", "giitu hui ollu": "Thank you very much", "giitu ollu": "Thank you very much", "mo manná": "How is it going", "oaidnaleapmái": "See you", "oaidnaleapmai": "See you", "giitu": "Thanks", "ollu giitu": "Thank you very much", "giitu eatnat": "Thank you very much", "giittos eatnat": "Thank you very much", "bures boahtin": "Welcome", "buorre beaivi": "Good day", "giitu veahkis": "Thanks for the help", "giittus veahkis": "Thanks for the help", "buorre iđit": "Good morning", "buorre eahket": "Good evening", "buorre idja": "Good night", "ii leat heahti": "No worries", "galle diibmu lea": "What time is it", "ollu lea diibmu": "What time is it", "man ollu diibmu lea": "What time is it", "maid don dagat": "What are you doing", "mii dáhpáhuvai": "What happened", "leage buorre": "You are welcome", "leage nu buorre": "Please" };
 // Man boaris + pronomini + leat = How old are you? (yötyö 10.12.)
 for (const [p, e] of [["mun", "am I"], ["mon", "am I"], ["don", "are you"], ["son", "is he"], ["mii", "are we"], ["dii", "are you"], ["sii", "are they"]])
   for (const v of ["lean", "leat", "lea"]) SEN_PHRASE[`man boaris ${p} ${v}`] = `How old ${e}`;
@@ -620,6 +620,12 @@ function smeEngRealize1(toks, words) {
   const isQ = toks.some((t) => /\?/.test(t.punct || ""));
   const whole = toks.map((t) => t.clean || "").filter(Boolean).join(" ").toLowerCase();
   if (SEN_PHRASE[whole]) { out.forEach((x, k) => { x[0] = k === 0 ? SEN_PHRASE[whole] : ""; }); return out; }
+  // Kyltti: <tekeminen> buorggos = No smoking / No parking (ennen "The smoking prohibited"; testi 10.12.)
+  if (toks.length === 2 && String(toks[1].clean || "").toLowerCase() === "buorggos") {
+    const g = String(out[0][0] || "").replace(/^(the|a|an)\s+/i, "").trim();
+    if (/^[a-z]+ing$/i.test(g)) { out[0][0] = "No " + g.toLowerCase(); out[1][0] = ""; return out; }
+    if (g) { out[0][0] = g.charAt(0).toUpperCase() + g.slice(1); out[1][0] = "prohibited"; return out; }
+  }
   // Passiivin partisiippi yksinään (kyltti): Giddejuvvon = Closed, Čállojuvvon = Written (yötyö 10.12.)
   { const w1 = toks.map((t, k) => k).filter((k) => /\p{L}/u.test(toks[k].clean || ""));
     if (w1.length === 1 && /(juvvon|uvvon|ovvon)$/i.test(toks[w1[0]].clean || "") && /t$/.test(toks[w1[0]].lemma || "")) {
@@ -640,7 +646,8 @@ function smeEngRealize1(toks, words) {
     const fin = (inf.tags || []).some((g) => /^Ind\+(Prs|Prt)\+/.test(g));
     if (lem === "šaddat" && fin && adjEss) out[i][0] = "to become";
     else if (lem === "šaddat" && fin && ni && (ni.tags || []).includes("Inf")) { out[i][0] = "to have"; out[n][0] = "to " + String(out[n][0] || "").replace(/^to /, ""); info[n] = null; }
-    else if (lem === "orrut" && fin && adjEss) out[i][0] = "to seem";
+    // ei kun adjektiivin/järjestysluvun jälkeen tulee paikka (orun nuppi etášas = I live on the second floor; testi 10.12.)
+    else if (lem === "orrut" && fin && adjEss && !(info[nextC(n)]?.tags || []).some((g) => /(Loc|Ill)$/.test(g))) out[i][0] = "to seem";
     else if (lem === "lohkat" && fin && i > 0 && /,/.test(String(toks[i - 1].punct || "")) && n >= 0 && (SEN_PRON[ni?.surf || ""] || toks[n].name)) {  // ..., lohká son = he says
       const prt = (inf.tags || []).some((g) => /^Ind\+Prt/.test(g)), sj = SEN_PRON[ni?.surf || ""] ? (SEN_PRON[ni.surf][0] === "he" && /she/i.test(String(out[n][0])) ? "she" : SEN_PRON[ni.surf][0]) : out[n][0];
       out[i][0] = sj + " " + (prt ? "said" : SEN_PRON[ni?.surf || ""] && !/^(he|she)$/.test(sj) ? "say" : "says"); out[n][0] = ""; info[i] = null; info[n] = null; continue;
@@ -898,10 +905,18 @@ function smeEngRealize1(toks, words) {
     const n = toks.findIndex((x, j) => j > i && !(x.punct && !x.clean));
     if (n < 0) break;
     const ow = String(out[i][0] || ""), nl = String(toks[n].lemma || "").toLowerCase() + " " + String(toks[n].clean || "").toLowerCase();
+    // järjestysluku + etášas = on the second floor (Mun orun nuppi etášas = I live on the second floor; ennen "second in floor";
+    // testi 10.12.)
+    const ordEn = { vuosttaš: "first", nubbi: "second", nuppi: "second", goalmmát: "third", njealját: "fourth", viđát: "fifth", guđát: "sixth", čihččet: "seventh", gávccát: "eighth", ovccát: "ninth", logát: "tenth" }[String(toks[i].clean || "").toLowerCase()];
+    if (ordEn && /^etáš(a)?$/.test(toks[n].lemma || "") && (senTags(toks[n])?.tags || []).some((g) => /^Sg\+Loc$/.test(g)) && !/[,.;:!?]/.test(toks[i].punct || "")) {
+      out[i][0] = (/^\p{Lu}/u.test(toks[i].clean || "") ? "On the " : "on the ") + ordEn; out[n][0] = "floor"; continue;
+    }
     // orrut + nominatiivi (ei paikkaa) = seem to be (Son orru buorre olmmoš = He seems to be a good person)
     if (toks[i].lemma === "orrut" && /\blive(s|d)?\b/.test(ow) && !/[,.;:!?]/.test(toks[i].punct || "")) {
       const nt = senTags(toks[n]), tg = nt?.tags || [];
-      if ((tg.includes("Attr") || tg.some((g) => /^(Sg|Pl)\+Nom$/.test(g))) && !tg.some((g) => /(Loc|Ill|Com)$/.test(g)) && !SEN_LOC[String(toks[n].clean || "").toLowerCase()])
+      // järjestysluku tai adjektiivi paikan edessä (nuppi etášas, stuorra viesus) ei ole "seem": seuraava sana paikallissijassa
+      const n2 = toks[n + 1], placeNext = n2 && (senTags(n2)?.tags || []).some((g) => /(Loc|Ill)$/.test(g));
+      if (!placeNext && (tg.includes("Attr") || tg.some((g) => /^(Sg|Pl)\+Nom$/.test(g))) && !tg.some((g) => /(Loc|Ill|Com)$/.test(g)) && !SEN_LOC[String(toks[n].clean || "").toLowerCase()])
         out[i][0] = ow.replace(/\blive(s|d)?\b/, (m0, e) => (e === "s" ? "seems to be" : e === "d" ? "seemed to be" : "seem to be"));
     }
     if (toks[i].lemma === "vázzit" && /(skuvla|skuvlla|universitehta|kursa|kurssa|gymnása)\b/.test(nl) && /\bwalk(s|ed)?\b/.test(ow)) {

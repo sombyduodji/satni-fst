@@ -23,8 +23,10 @@ from PySide6.QtWebEngineCore import (
     QWebEngineScript,
 )
 from PySide6.QtWebEngineWidgets import QWebEngineView
+from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication, QMainWindow
 
+import desktop_files
 import tts
 
 try:
@@ -57,6 +59,8 @@ WEB_DIR = os.path.join(BASE_DIR, "web")
 SCHEME = b"satni"
 START_URL = QUrl("satni://app/index.html")
 DEBUG = bool(os.environ.get("SATNI_DEBUG"))
+# Avattu äänitiedosto (.satnivoices): sivu hakee sen osoitteesta satni://app/satni-opened-voices (voi olla satoja megatavuja)
+OPENED_VOICES = {"path": None}
 
 MIME_TYPES = {
     ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm",
@@ -82,6 +86,8 @@ class WebFileHandler(QWebEngineUrlSchemeHandler):
         super().__init__(parent)
         self.tts_ready.connect(self.reply_tts)
         self.pending = set()
+        self.desktop_name = "satni-fst"
+        self.channel = ""
 
     def requestStarted(self, job):
         path = job.requestUrl().path().lstrip("/") or "index.html"
@@ -102,6 +108,25 @@ class WebFileHandler(QWebEngineUrlSchemeHandler):
             buffer.setData(QByteArray(json.dumps(tts.stats()).encode()))
             buffer.open(QBuffer.OpenModeFlag.ReadOnly)
             job.reply(b"application/json", buffer)
+            return
+        # Asetukset → Varmuuskopio: .satni- ja .satnibackup-tiedostot tälle ohjelmalle (desktop_files.py)
+        if path == "satni-register-files":
+            ok = desktop_files.register(self.desktop_name, os.path.join(WEB_DIR, "icons", "icon-512.png"), self.channel)
+            if not ok:
+                job.fail(QWebEngineUrlRequestJob.Error.RequestFailed)
+                return
+            buffer = QBuffer(parent=job)
+            buffer.setData(QByteArray(b"ok"))
+            buffer.open(QBuffer.OpenModeFlag.ReadOnly)
+            job.reply(b"text/plain", buffer)
+            return
+        if path == "satni-opened-voices":
+            from PySide6.QtCore import QFile, QIODevice
+            f = QFile(OPENED_VOICES["path"] or "", job)
+            if not OPENED_VOICES["path"] or not f.open(QIODevice.OpenModeFlag.ReadOnly):
+                job.fail(QWebEngineUrlRequestJob.Error.UrlNotFound)
+                return
+            job.reply(b"application/octet-stream", f)
             return
         if path == "copy":
             QApplication.clipboard().setText(parse_qs(job.requestUrl().query()).get("text", [""])[0])
@@ -235,9 +260,43 @@ class MainWindow(QMainWindow):
         self.settings = QSettings()
         if not self.restoreGeometry(self.settings.value("window/geometry", QByteArray())):
             self.resize(1200, 860)  # kehys alkaa yli 1200 px:n (styles.css): ensimmäisellä avauksella ei reunoja
+        self.loaded = False
+        self.pending_file = None
+        self.pending_voices = False
         self.view.load(START_URL)
 
+    def open_file(self, path):
+        """Avattu .satni- tai .satnibackup-tiedosto sivulle (omat.js: omOpenFileText tunnistaa varmuuskopion);
+        .satnivoices haetaan sivulta osoitteesta satni-opened-voices."""
+        if path.lower().endswith(".satnivoices"):
+            OPENED_VOICES["path"] = path
+            if not self.loaded:
+                self.pending_voices = True
+            else:
+                self.page.runJavaScript("window.vxOpenNative && vxOpenNative()")
+            return
+        text = desktop_files.read_text(path)
+        if text is None:
+            return
+        if not self.loaded:
+            self.pending_file = text
+            return
+        self.page.runJavaScript(f"window.omOpenFileText && omOpenFileText({json.dumps(text)})")
+
+    def bring_to_front(self):
+        if self.isMinimized():
+            self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
     def on_loaded(self, ok):
+        self.loaded = bool(ok)
+        if ok and self.pending_file is not None:
+            text, self.pending_file = self.pending_file, None
+            self.page.runJavaScript(f"window.omOpenFileText && omOpenFileText({json.dumps(text)})")
+        if ok and self.pending_voices:
+            self.pending_voices = False
+            self.page.runJavaScript("window.vxOpenNative && vxOpenNative()")
         # Tietoa-ikkunaan työpöytäversion versionumero (teksti käyttöliittymän kielellä, ks. web/i18n.js)
         self.page.runJavaScript(
             f"if (window.SATNI_VERSION !== '{VERSION}') {{ window.SATNI_VERSION = '{VERSION}';"
@@ -294,6 +353,19 @@ def main():
     QApplication.setDesktopFileName("satni-fst" + suffix)
     app = QApplication(sys.argv)
 
+    # Yksi ikkuna (10.12.): toinen käynnistys (kaksoisnapsautettu .satni- tai .satnibackup-tiedosto) antaa tiedoston
+    # jo auki olevalle ohjelmalle ja sulkeutuu
+    file_arg = desktop_files.file_arg(sys.argv)
+    server_name = f"satni-fst{suffix}-{os.environ.get('USERNAME') or os.environ.get('USER') or 'user'}"
+    if "--testaa" not in sys.argv:
+        sock = QLocalSocket()
+        sock.connectToServer(server_name)
+        if sock.waitForConnected(500):
+            sock.write((file_arg or "").encode("utf-8") + b"\n")
+            sock.waitForBytesWritten(1000)
+            sock.disconnectFromServer()
+            return
+
     # Pysyvä profiili: asetukset, historia, suosikit ja ääntämisten välimuisti säilyvät
     profile = QWebEngineProfile("satni-fst" + suffix, app)
     handler = WebFileHandler(app)
@@ -304,7 +376,33 @@ def main():
     # oletuksena se saisi lukea tiedostoja file://-osoitteista
     profile.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, False)
 
+    handler.desktop_name = "satni-fst" + suffix
+    handler.channel = channel
     window = MainWindow(profile)
+    if file_arg:
+        window.open_file(file_arg)
+
+    server = QLocalServer(app)
+    QLocalServer.removeServer(server_name)  # kaatuneen käynnistyksen jäänne (Linux: socket-tiedosto)
+
+    def on_client():
+        conn = server.nextPendingConnection()
+        if conn is None:
+            return
+
+        def got():
+            if not conn.canReadLine():
+                return
+            path = bytes(conn.readLine()).decode("utf-8", "replace").strip()
+            window.bring_to_front()
+            if path and os.path.isfile(path) and path.lower().endswith(desktop_files.EXTS):
+                window.open_file(path)
+            conn.disconnectFromServer()
+        conn.readyRead.connect(got)
+        got()
+    server.newConnection.connect(on_client)
+    if "--testaa" not in sys.argv:
+        server.listen(server_name)
     # Omien listojen tiedostot (.satni) ja QR-kuvat (1.5.0): sivun lataus kysyy tallennuspaikan
     profile.downloadRequested.connect(lambda item: save_download(window, item))
     window.show()

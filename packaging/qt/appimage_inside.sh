@@ -61,10 +61,11 @@ cat > "$APPDIR/satni-fst.desktop" <<EOF
 Type=Application
 Name=Sátni FST$TAG
 Comment=Pohjoissaamen sanakirja ja taivutusgeneraattori
-Exec=satni-fst
+Exec=satni-fst %f
 Icon=satni-fst
 Categories=Education;Languages;
 Terminal=false
+MimeType=application/x-satni-list;application/x-satni-backup;application/x-satni-voices;
 StartupWMClass=satni-fst$SUF
 X-AppImage-Version=$VERSION
 EOF

@@ -1413,7 +1413,8 @@ function queryDatabaseRaw(query) {
   const found = new Map();
   const add = (row, rank) => {
     const prev = found.get(row.id);
-    if (!prev || rank < prev.rank) found.set(row.id, { ...row, rank });
+    // Parempi osuma (esim. sanaston rivi 2.5) säilyttää aiemman osuman muototiedon (testi 10.12.: äitini = eadni, ≈ eadnán puuttui)
+    if (!prev || rank < prev.rank) found.set(row.id, { ...(prev?.via && !row.via ? { via: prev.via } : {}), ...row, rank });
   };
   const cols = `id, sme_lemma, pos, subtype, freq, ${TRANS_COLS}${hasHumanColumn() ? ", human" : ""}`;
   const searchLang = settings.lang;
@@ -4597,7 +4598,7 @@ function renderMeanings(meanings) {
   const fromLists = (buildListIndex()?.byId.get(w.id) || {})[settings.lang] || [];
   const shown = fold(meanings.map((m) => m.translations || "").join(" | "));
   const extra = fromLists.filter((x) => !shown.includes(fold(x)));
-  if (extra.length) html += `<div class="meaning also-meanings"><span class="muted" title="${esc(t("inListsSource"))}">${esc(t("inLists"))}</span> ${esc(extra.join(", "))}</div>`;
+  if (extra.length) html += `<div class="meaning also-meanings"><span class="muted" title="${esc(t("inListsSource"))}">${esc(t("inLists"))}</span> ${esc(extra.join(", "))}${window.omTrSayBtn ? window.omTrSayBtn(settings.lang, extra.join(", ")) : ""}</div>`;
   // Sukulaissanat (Álgu): kielittäin, inari ja koltta ensin. Ei käännös: sama alkuperä, merkitys voi poiketa.
   const rel = state.related || [];
   if (rel.length) {
@@ -5220,7 +5221,13 @@ function bindBottomNav() {
     if (!b) return;
     const what = b.dataset.nav;
     if (what === "harj") {
-      if ($("harj") && !$("harj").hidden) return;  // jo auki
+      // Jo auki: asetuksissa ei mitään; käynnissä olevasta harjoituksesta takaisin valintaan (testi 10.12.: napautus ei tehnyt mitään)
+      if ($("harj") && !$("harj").hidden) {
+        if (typeof harjRun === "undefined" || !harjRun) return;
+        closeHarj(); closeAllViews(); closeDrawer();
+        whenOverlayHistoryIdle(() => { openHarjAlone(); syncBottomNav(); });
+        return;
+      }
       closeAllViews(); closeDrawer();
       whenOverlayHistoryIdle(() => { openHarjAlone(); syncBottomNav(); });
       return;
@@ -5310,14 +5317,15 @@ function applyTextSize() {
 // muut kielet, minipeli, kokeilut, historia) ovat samoilla id:illä kuin ennen valikossa, joten niiden käsittelijät
 // ovat ennallaan. Takaisin, Esc ja Androidin takaisin-ele: alasivulta pääsivulle, sitten kiinni (verkossa oma
 // historiamerkintä kummallekin, overlayLayerFns).
-const SETTINGS_PAGES = { look: "setLook", card: "setCard", langs: "setLangs", tools: "setTools", exp: "experimental", omat: "setOmat", history: "setHistory" };
+const SETTINGS_PAGES = { look: "setLook", card: "setCard", langs: "setLangs", tools: "setTools", exp: "experimental", omat: "setOmat", backup: "setBackup", history: "setHistory" };
 const EXP_KEYS = ["ocr", "lause", "tableTr", "apertium", "pivotFin"];
 let settingsPage = "main";
 function showSettingsPage(page) {
   tapGuard();
   settingsPage = page;
-  if (page === "card") { renderTtsStore(); window.vpRender?.(); }
-  if (page === "langs") { renderExtraLangs(); applyExperimental(); }  // espanjan alakohta tarvitsee ladatun tietokannan
+  if (page === "card") { renderTtsStore(); window.vpRender?.(); window.vxRender?.(); }
+  if (page === "langs") { renderExtraLangs(); applyExperimental(); }
+  if (page === "backup") window.bkRender?.();  // espanjan alakohta tarvitsee ladatun tietokannan
   for (const el of document.querySelectorAll("#settings-view .set-page")) el.hidden = el.dataset.page !== page;
   $("settings-title").textContent = t(page === "main" ? "settings" : SETTINGS_PAGES[page]);
   $("settings-back").setAttribute("aria-label", t("back"));
@@ -9125,6 +9133,8 @@ function sentIdioms(toks) {
       const pl = (nx.ctx.tags || []).some((t) => /^Pl\+Loc$/.test(t)), def = String(nx.ctx.f[pl ? "Pl+Def" : "Sg+Def"] || "").split(" / ")[0];
       if (def && (nx.ctx.tags || []).some((t) => /^(Sg|Pl)\+Loc$/.test(t))) { set(tok, /^\p{Lu}/u.test(tok.clean || "") ? "Pass deg for" : "pass deg for"); set(nx, def); tok.unknown = false; }
     }
+    // buorggos = forbudt (kyltit: Borgguheapmi buorggos = Røyking forbudt; norjan sanastossa ei ollut sanaa; testi 10.12.)
+    if (w === "buorggos" && settings.lang === "nob") { set(tok, "forbudt"); tok.unknown = false; return; }
     // leat + buohcci = sairas (ei potilas)
     if (w === "buohcci" && i > 0 && /^(lean|leat|lea|ledjen|ledjet|lei)$/.test((toks[i - 1].clean || "").toLowerCase())) { set(tok, fi ? "sairas" : "syk"); tok.unknown = false; return; }
     // guhte/guđet + substantiivi = mikä/mitkä, hvilken/hvilke (Guđet fáhcat leat du? = Mitkä tumput ovat sinun?)
@@ -9490,6 +9500,12 @@ function sentIdioms(toks) {
   // dilli: omistuslauseessa ilman määritettä aika (Mus ii leat dilli = minulla ei ole aikaa, Lea go dus dilli? = onko sinulla
   // aikaa?), muuten tilanne, ei olotila (korpuksen esimerkit 2026-12-03; kumpikin on sanakirjan oma vastine)
   if (settings.lang === "fin" && settings.ocrFrom === "sme") toks.forEach((tok, i) => {
+    // áigi samoin: Jos mus livččii áigi = Jos minulla olisi aikaa (ennen "aika"; testi 10.12.)
+    if (tok.ctx?.lemma === "áigi" && (tok.clean || "").toLowerCase() === "áigi" && !tok.fixed && i > 0) {
+      const prev = toks[i - 1], pw = (prev?.clean || "").toLowerCase(), near = toks.slice(Math.max(0, i - 4), i);
+      if (near.some((t) => SME_LEAT.has(t.ctx?.lemma)) && near.some((t) => SME_LOC_PRON[(t.clean || "").toLowerCase()]) && (SME_LEAT.has(prev.ctx?.lemma) || SME_LOC_PRON[pw])) set(tok, "aikaa");
+      return;
+    }
     if (tok.ctx?.lemma !== "dilli" || tok.ctx.pos !== "N" || tok.fixed || tok.ruleLock && !(tok.opts || []).some((o) => /^olotil/.test(o))) return;
     const prev = toks[i - 1], pw = (prev?.clean || "").toLowerCase(), near = toks.slice(Math.max(0, i - 4), i);
     if ((tok.clean || "").toLowerCase() === "dilli" && near.some((t) => SME_LEAT.has(t.ctx?.lemma)) && near.some((t) => SME_LOC_PRON[(t.clean || "").toLowerCase()])
