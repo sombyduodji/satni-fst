@@ -106,9 +106,28 @@ function renderHome() {
     <div class="home-tiles">${homeActs.map((a, i) => `<button type="button" class="home-tile" data-home-act="${i}" style="grid-column: span ${spans[i]}"><span class="home-ic i-${a[1]}">${svg(a[1])}</span>${esc(a[2])}</button>`).join("")}</div>
     ${homeList(t("homeRecent"), rec.map((r) => [r.recent, r.mean || ""]), settings.history.length, "history")}
     ${homeList(t("favourites").replace(/^★\s*/, "★ "), favs, settings.favourites.length, "favourites")}
+    ${homePxCard()}
     <button type="button" class="home-auta" data-puu-open>${'<span class="home-ic i-help">' + svg("help") + "</span>"}<span><b>${esc(t("puuHelp"))}</b></span><span class="home-ar" aria-hidden="true">›</span></button>`;
   for (const b of box.querySelectorAll("[data-puu-open]")) b.onclick = () => openPuuttuvat();
   const nb = box.querySelector("[data-home-next]"); if (nb && nx) nb.onclick = (e) => { e.stopPropagation(); nx.go(); };
+}
+// Verkkosivu: loput sanamuodot (satni-px, 33 Mt) laitteelle pyynnöstä (käyttäjä 10.12.); ei sovelluksissa (mukana)
+let homePxBusy = null;
+function homePxCard() {
+  if (IS_ANDROID || IS_DESKTOP || typeof pxWebCached === "undefined" || pxWebCached || typeof caches === "undefined") return "";
+  const s = fmtBytes(PX_SIZE);
+  return `<div class="home-card home-px"><p class="home-lbl">${esc(t("pxCardT"))}</p><p class="muted small">${esc(t("pxCardD", s))}</p>
+    <p class="home-px-row"><button type="button" class="chip-btn primary" data-home-px${homePxBusy ? " disabled" : ""}>${esc(homePxBusy || t("pxCardBtn", s))}</button></p></div>`;
+}
+async function homePxRun(b) {
+  if (homePxBusy) return;
+  const set = (txt) => { homePxBusy = txt; const x = $("home-box")?.querySelector("[data-home-px]"); if (x) { x.textContent = txt; x.disabled = true; } };
+  set(t("pxCardProg", 0));
+  let ok = false;
+  try { ok = await pxWebDownload((p) => set(t("pxCardProg", p))); } catch (e) { ok = false; }
+  homePxBusy = null;
+  toast(t(ok ? "pxCardDone" : "pxCardFail"));
+  renderHome();
 }
 // Kortti: otsikko, Kaikki (N) › kun sanoja on enemmän kuin näkyy, ja enintään neljä sanaa merkityksineen
 function homeList(title, items, total, tab) {
@@ -125,6 +144,7 @@ function homeClick(e) {
   // Muotosiru (käyttäjä 08.12.): sanakortti taivutustaulukkoon ja muoto korostettuna; ei verkkoa (ääni olisi vaatinut
   // Divvunin puhepalvelun, joka ei aina ole saatavilla)
   const fm = e.target.closest("[data-home-form]"); if (fm) { e.stopPropagation(); homeOpenForm(fm.dataset.homeLemma, fm.dataset.homeForm); return; }
+  const px = e.target.closest("[data-home-px]"); if (px) { e.stopPropagation(); homePxRun(px); return; }
   const a = e.target.closest("[data-home-act]"); if (a) { homeActs[+a.dataset.homeAct]?.[3](); return; }
   const w = e.target.closest("[data-home-word]"); if (w) search(w.dataset.homeWord);
 }

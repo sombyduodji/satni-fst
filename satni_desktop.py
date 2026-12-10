@@ -249,6 +249,21 @@ class MainWindow(QMainWindow):
         super().closeEvent(event)
 
 
+def save_download(window, item):
+    """Sivun lataus (oma lista .satni-tiedostona, QR-koodi kuvana): tallennuspaikka kysytään, oletuksena Lataukset."""
+    from PySide6.QtCore import QStandardPaths
+    from PySide6.QtWidgets import QFileDialog
+    name = os.path.basename(item.downloadFileName() or "lista.satni")
+    start = os.path.join(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DownloadLocation) or os.path.expanduser("~"), name)
+    path, _ = QFileDialog.getSaveFileName(window, "", start)
+    if not path:
+        item.cancel()
+        return
+    item.setDownloadDirectory(os.path.dirname(path))
+    item.setDownloadFileName(os.path.basename(path))
+    item.accept()
+
+
 def main():
     # Oma osoitejärjestelmä rekisteröidään ennen QApplicationia; "secure" mahdollistaa
     # selaimen välimuistin (ääntämiset) ja fetchin kuten https-sivulla
@@ -283,6 +298,8 @@ def main():
     profile.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, False)
 
     window = MainWindow(profile)
+    # Omien listojen tiedostot (.satni) ja QR-kuvat (1.5.0): sivun lataus kysyy tallennuspaikan
+    profile.downloadRequested.connect(lambda item: save_download(window, item))
     window.show()
     if "--testaa" in sys.argv:
         start_self_test(app, window)

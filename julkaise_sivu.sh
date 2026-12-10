@@ -14,6 +14,7 @@ OUT="${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/pages"
 rm -rf "$OUT" && mkdir -p "$OUT/screenshots" || exit 1
 cp site/index.html site/older.html site/site.css site/site.js site/coffee.svg packaging/icon/satni-icon.svg "$OUT/" || exit 1
 cp docs/screenshots/*.png "$OUT/screenshots/" || exit 1
+python3 audio_manifest.py || exit 1  # äänien luettelo service workerin äänivälimuistille (vain uudet ja muuttuneet ladataan)
 cp -r web "$OUT/app" || exit 1
 # Selainversion Tietoa-ikkunaan julkaisun numero (RELEASE_VERSION)
 WEB_VERSION=$(cat RELEASE_VERSION)

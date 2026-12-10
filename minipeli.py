@@ -52,6 +52,23 @@ def first(text, k=2):
     return ", ".join(items)
 
 
+# Wiktionary-reitin epävarmat (monimerkityksiset) sanat: ei peliin (käyttäjä: vain varmat sanat)
+WIKT_BAD = {"olmmošlaš", "gullát", "nákca", "ráđđeaddi", "bálkestit", "čilgehus", "oaffar", "lohpádus", "dubmet"}
+
+
+def wikt_fi_nb():
+    path = os.path.join(SCRIPT_DIR, "web", "lauseet-en-dict.json")
+    d = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    pos_of = {"noun": "N", "verb": "V", "adj": "A", "adv": "Adv"}
+    idx = collections.defaultdict(set)
+    for k, v in d.items():
+        p = pos_of.get(k.split("|", 1)[1], "")
+        for f in v.get("fi") or []:
+            for n in v.get("nb") or []:
+                idx[(f.lower(), n.lower(), p)].add(k)
+    return {"d": d, "idx": idx}
+
+
 def english(db, data, lists):
     """Englanninkielinen käyttöliittymä (2026-11-21): saamen sana -> englanti. Sanastojen sanoille sanastojen englanti,
     muille sanakirjan englanti ja sen puuttuessa konekäännös, jos kaikki kolme reittiä ovat samaa mieltä (eng_mt.tsv,
@@ -79,12 +96,35 @@ def english(db, data, lists):
         # "to know" -> know; pitkä selitys ("bark at reindeer and drive them ...") ei kelpaa pelin vaihtoehdoksi
         items = [re.sub(r"^(to|a|an|the) ", "", x.strip()) for x in first(row[0].replace(";", ","), 2).split(",")]
         return ", ".join(x for x in items if x and len(x.split()) <= 3)
+    wikt = wikt_fi_nb()
+
+    def wikt_en(w):
+        # Englannin Wiktionaryn käännöstaulukot (ihmisten tekemiä, web/lauseet-en-dict.json): englannin sana, jonka
+        # suomen JA norjan käännös ovat molemmat pelisanan suomennos ja norjannos ja sanaluokka sama (käyttäjä 09.12.:
+        # englanti samanveroiseksi). Tasapelissä sana, jonka rivillä on itse saamen sana, sitten laajemmin käännetty.
+        if w[0] in WIKT_BAD:
+            return ""
+        poss = {p for (p,) in db.execute("SELECT pos FROM dictionary WHERE sme_lemma = ?", (w[0],))}
+        sc = collections.Counter()
+        for f in re.split(r"[,;]", w[1]):
+            for n in re.split(r"[,;]", w[2]):
+                f, n = f.strip().lower(), n.strip().lower()
+                if not f or not n or "(" in f or "(" in n:
+                    continue
+                for p in poss:
+                    for k in wikt["idx"].get((f, n, p), ()):
+                        sc[k] += 1
+        if not sc:
+            return ""
+        d = wikt["d"]
+        best = max(sc, key=lambda k: (sc[k], w[0] in (d[k].get("se") or []), sum(len(d[k].get(x) or []) for x in d[k])))
+        return best.split("|")[0]
     en, src = {}, collections.Counter()
     for w in data["words"]:
-        e = from_lists.get(w[0]) or dict_en(w[0], w[3]) or mt.get(w[0])
+        e = from_lists.get(w[0]) or dict_en(w[0], w[3]) or mt.get(w[0]) or wikt_en(w)
         if e:
             en[w[0]] = e
-            src["list" if w[0] in from_lists else "dict" if dict_en(w[0], w[3]) else "mt"] += 1
+            src["list" if w[0] in from_lists else "dict" if dict_en(w[0], w[3]) else "mt" if mt.get(w[0]) else "wikt"] += 1
     # Aiheet omina karttoinaan: sama saamen sana voi olla kahdessa listassa eri merkityksessä (mii = me / mikä)
     cats = {"ordinals": {o[0]: sanastot_en.en_ord(o[3]) for o in data["cats"]["ordinals"]},
             "animals": {it[0]: ANIMALS_EN[it[0]] for it in data["cats"]["animals"] if it[0] in ANIMALS_EN},
@@ -101,7 +141,7 @@ def english(db, data, lists):
                 cats[mode][it[0]] = it[3]
     data["enCats"] = cats
     print(f"Englanti: {len(en)} sanaa (sanoista {sum(src.values())} / {len(data['words'])}: sanastot {src['list']}, "
-          f"sanakirja {src['dict']}, konekäännös {src['mt']})")
+          f"sanakirja {src['dict']}, konekäännös {src['mt']}, Wiktionary fi+nb {src['wikt']})")
     return en
 
 
@@ -124,8 +164,10 @@ LIST_GAMES = {"daytime": "aika", "family": "suku", "weather": "saa", "pronouns":
               # Olla: leat ja kieltoverbi (leat.py, 2026-11-28)
               "tobe": "leat",
               # Omistusliitteet (omistus.py, 2026-11-30)
-              "possessive": "omistus"}
-LIST_GAME_SKIP = {"miessi", "čearpmat", "Buori iehčanasvuođabeaivvi!"}  # itsenäisyyspäivä vain suomeksi (07.12.)
+              "possessive": "omistus",
+              # Joulu (joulu.py, opettajan lista, käyttäjä 2026-12-09): yksi peli kolmesta listasta
+              "christmas": ("joulu", "jouluruoka", "joulukoriste")}
+LIST_GAME_SKIP = {"miessi", "čearpmat", "Buori iehčanasvuođabeaivvi!", "golle-", "silba-"}  # + joulun yhdyssanan alkuosat  # itsenäisyyspäivä vain suomeksi (07.12.)
 # Pienet pelit isompien osaksi (käyttäjä 05.12.): Porot Eläimiin, Tämä ja se Lähellä ja kaukana -peliin
 MERGE_INTO = {"animals": "porot", "nearfar": "tamajase"}
 # Sukulaissanat pelissä sanakirjan tarkalla merkityksellä (dict-sme-fin ja norjan käyttörajoitukset "om mors eldre

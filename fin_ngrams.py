@@ -15,6 +15,8 @@ Aja: python3 fin_ngrams.py $SATNI_CACHE/corpora/leipzig/fin_*/*-sentences.txt
 Norja samalla tavalla (nob_vocab, nob_bigram, nob_unigram; käännökset nob_translation, muodot nob_forms):
      python3 fin_ngrams.py --lang nob $SATNI_CACHE/corpora/leipzig/{nob,nor}_*/*-sentences.txt
      (nob_newscrawl_2019_1M, nor_wikipedia_2021_1M; sama Leipzigin CC BY -lisenssi)
+Englanti (09.12.): python3 fin_ngrams.py --lang eng $SATNI_CACHE/corpora/leipzig/eng_*/*-sentences.txt
+     (eng_news_2023_1M, eng_wikipedia_2016_1M; CC BY)
 Taulut satni.db:hen: fin_vocab(id, w), fin_bigram(a, b, n), fin_unigram(id, n) (sanan yleisyys: harvinainen ensimmäinen
 käännös, kuten "kans", väistyy yleiselle, kuten "myös").
 """
@@ -31,14 +33,16 @@ MIN_COUNT = 2
 # käännöksen valinta (alkuvaihe on suomea, alkioaste ei; 2026-11-18)
 WORD_MIN = 5
 WORD = re.compile(r"[\wåäöšžæø-]+")
-COLS = {"fin": "finnish_translation", "nob": "nob_translation"}
+COLS = {"fin": "finnish_translation", "nob": "nob_translation", "eng": "eng_translation"}
 
 
 def vocabulary(con, lang="fin"):
     vocab = set()
     for (t,) in con.execute(f"SELECT {COLS[lang]} FROM dictionary WHERE {COLS[lang]} != ''"):
         vocab.update(WORD.findall(t.lower()))
-    for (forms,) in con.execute(f"SELECT forms FROM {lang}_forms"):
+    # Englannilla ei ole muototaulua (eng_forms): sanasto käännöksistä; yleiset sanat tulevat unigrammeihin joka tapauksessa
+    has_forms = con.execute("SELECT 1 FROM sqlite_master WHERE name = ?", (f"{lang}_forms",)).fetchone()
+    for (forms,) in (con.execute(f"SELECT forms FROM {lang}_forms") if has_forms else []):
         for cell in forms.split(";"):
             if "=" in cell:
                 for f in cell.split("=", 1)[1].split("/"):

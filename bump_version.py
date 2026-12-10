@@ -43,11 +43,16 @@ def main():
         # Ei gittiä tai repoa (esim. lähdekoodi zip-pakettina): tunnistettava varaversio
         print(f"Varoitus: versiota ei saatu gitistä ({e}), käytetään numeroa 0", file=sys.stderr)
         date, number, modified = datetime.date.today().strftime("%Y%m%d"), 0, True
+    code_number = number
     if number > 99:
-        sys.exit(f"Päivällä {date} on yli 99 committia, versionCode ei riitä")
+        # DEV-koonti (build_apk.sh --debug): versionCode jää päivän 99:ään; adb install -r hyväksyy saman koodin.
+        # Julkaisukoonneissa sama koodi kahdesti olisi virhe (Play hylkää), joten ne pysähtyvät edelleen.
+        if not os.environ.get("SATNI_DEV_CODE_CAP"):
+            sys.exit(f"Päivällä {date} on yli 99 committia, versionCode ei riitä")
+        code_number = 99
 
     version = f"{release}.{date}.{number}" + ("+muokattu" if modified else "")
-    version_code = int(date) * 100 + number
+    version_code = int(date) * 100 + code_number
 
     with open(VERSION_FILE, "w", encoding="utf-8") as f:
         f.write("# Tämän tiedoston luo bump_version.py jokaisella buildilla. Älä muokkaa käsin.\n")

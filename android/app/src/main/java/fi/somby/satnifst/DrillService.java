@@ -38,7 +38,7 @@ import java.util.List;
 public final class DrillService extends Service {
     interface Listener { void onDrillEvent(String json); }
 
-    static final String ACTION_START = "start", ACTION_PAUSE = "pause", ACTION_PLAY = "play", ACTION_NEXT = "next",
+    static final String ACTION_START = "start", ACTION_PAUSE = "pause", ACTION_PLAY = "play", ACTION_NEXT = "next", ACTION_PREV = "prev",
             ACTION_STOP = "stop";
     private static final String CHANNEL = "harjoitus";
     private static final String TAG = "SatniHarjoitus";
@@ -53,6 +53,11 @@ public final class DrillService extends Service {
     private final List<Integer> order = new ArrayList<>();
     private int pos, round = 1, think = 3, gap = 1500, count;
     private boolean shuffle, paused;
+    // Tauko kohtaansa (käyttäjä 09.12.): ääni pysähtyy ja jatkuu samasta kohdasta, laskennan sekunti ja sanan jälkeinen
+    // tauko jatkuvat jäljellä olevasta ajasta. audioOn = ääni kesken; pending = ajastettu jatko (later).
+    private boolean audioOn;
+    private Runnable pending;
+    private long pendingAt, pendingLeft;
     private String phase = "ask";
     private int generation;           // vanhentuneet ajastimet ja soiton loput ohitetaan
     private String title = "Sátni FST", tPause = "Pause", tPlay = "Play", tNext = "Next", tStop = "Stop";
@@ -96,6 +101,7 @@ public final class DrillService extends Service {
             @Override public void onPlay() { handle(ACTION_PLAY); }
             @Override public void onPause() { handle(ACTION_PAUSE); }
             @Override public void onSkipToNext() { handle(ACTION_NEXT); }
+            @Override public void onSkipToPrevious() { handle(ACTION_PREV); }
             @Override public void onStop() { handle(ACTION_STOP); }
         });
         if (Build.VERSION.SDK_INT >= 26) {
@@ -154,8 +160,9 @@ public final class DrillService extends Service {
             tPlay = c.optString("play", tPlay);
             tNext = c.optString("next", tNext);
             tStop = c.optString("stop", tStop);
-            pos = 0;
-            round = 1;
+            // Asetusten muutos kesken harjoituksen (käyttäjä 08.12.): jatketaan samasta sanasta ja kierroksesta
+            pos = Math.max(0, Math.min(items.size() - 1, c.optInt("pos", 0)));
+            round = Math.max(1, c.optInt("round", 1));
             paused = false;
             generation++;
             return true;
@@ -170,7 +177,12 @@ public final class DrillService extends Service {
                 if (paused) return;
                 paused = true;
                 awake(false);  // tauolla laite saa nukkua (ennen hereillä jopa 4 h)
-                halt();
+                handler.removeCallbacksAndMessages(null);
+                if (audioOn && player != null) {
+                    try { player.pause(); } catch (IllegalStateException e) { audioOn = false; }
+                } else if (pending != null) {
+                    pendingLeft = Math.max(0, pendingAt - android.os.SystemClock.uptimeMillis());
+                }
                 emit("state", false);
                 refresh();
                 break;
@@ -180,13 +192,28 @@ public final class DrillService extends Service {
                 paused = false;
                 awake(true);
                 emit("state", false);
-                step();  // kesken jäänyt sana alusta
+                if (audioOn && player != null) {
+                    try { player.start(); } catch (IllegalStateException e) { audioOn = false; step(); }
+                } else if (pending != null) {
+                    later(pending, pendingLeft);
+                } else {
+                    step();  // ei kesken jäänyttä kohtaa: sana alusta
+                }
                 break;
             case ACTION_NEXT:
                 halt();
                 paused = false;
                 awake(true);
                 advance();
+                break;
+            case ACTION_PREV:
+                // Edellinen sana uudelleen (käyttäjä 08.12.: ehtii merkitä kerrattavaksi); kierroksen alussa sama sana alusta
+                halt();
+                paused = false;
+                awake(true);
+                if (pos % order.size() > 0) pos--;
+                emit("state", false);
+                step();
                 break;
             case ACTION_STOP:
                 stopDrill();
@@ -213,7 +240,7 @@ public final class DrillService extends Service {
     }
 
     private void tick(int gen) {
-        handler.postDelayed(() -> {
+        later(() -> {
             if (gen != generation || paused) return;
             count--;
             if (count > 0) {
@@ -224,10 +251,17 @@ public final class DrillService extends Service {
             phase = "show";
             emit("phase", false);
             refresh();
-            play(current()[1], gen, () -> handler.postDelayed(() -> {
+            play(current()[1], gen, () -> later(() -> {
                 if (gen == generation && !paused) advance();
             }, gap));
         }, 1000);
+    }
+
+    /** Ajastettu jatko, jonka jäljellä oleva aika muistetaan tauon ajaksi. */
+    private void later(Runnable r, long ms) {
+        pending = r;
+        pendingAt = android.os.SystemClock.uptimeMillis() + ms;
+        handler.postDelayed(() -> { if (pending == r) pending = null; r.run(); }, ms);
     }
 
     private void advance() {
@@ -249,7 +283,9 @@ public final class DrillService extends Service {
     /** Yksi ääni assets-kansiosta; done ajetaan soiton jälkeen (myös virheessä, ettei harjoitus jää jumiin). */
     private void play(String path, int gen, Runnable done) {
         releasePlayer();
-        Runnable finish = () -> { if (gen == generation && !paused) done.run(); };
+        pending = null;
+        audioOn = true;
+        Runnable finish = () -> { if (gen == generation && !paused) { audioOn = false; done.run(); } };
         try (AssetFileDescriptor fd = getAssets().openFd(path)) {
             MediaPlayer mp = new MediaPlayer();
             mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
@@ -282,6 +318,8 @@ public final class DrillService extends Service {
         generation++;
         handler.removeCallbacksAndMessages(null);
         releasePlayer();
+        audioOn = false;
+        pending = null;
     }
 
     private void stopDrill() {

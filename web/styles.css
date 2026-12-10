@@ -2656,6 +2656,24 @@ body.sidebar-open #help-btn, body:has(dialog[open]:not(#help-dlg)) #help-btn { p
   background: transparent; color: var(--accent); cursor: pointer; }
 .pp-say svg { width: 20px; height: 20px; }
 .pp-say:disabled { opacity: .5; }
+/* Kirjanmerkki tuloksissa: sana kerrattaviin (08.12.) */
+.peli-played li.rv { grid-template-columns: 22px minmax(0, auto) minmax(0, 1fr) 36px 36px; }
+/* Ilmoita virheestä -painike joka rivillä (09.12.): yksi sarake lisää */
+.peli-played li { grid-template-columns: 22px minmax(0, auto) minmax(0, 1fr) 36px 32px; }
+.peli-played li.rv { grid-template-columns: 22px minmax(0, auto) minmax(0, 1fr) 36px 36px 32px; }
+.pp-rep { width: 32px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 16px; cursor: pointer; }
+.pp-rep:hover, .pp-rep:focus-visible { color: var(--flag-red); }
+.peli-prev-link { font-size: 13px; color: var(--muted); padding: 0; }
+.peli-prev .peli-sheet-in h3 { margin: 0 0 8px; }
+.pp-rev { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 10px;
+  background: transparent; color: var(--muted); cursor: pointer; }
+.pp-rev svg { width: 20px; height: 20px; }
+.pp-rev[aria-pressed="true"] { color: var(--accent); }
+.pp-rev[aria-pressed="true"] svg path { fill: currentColor; }
+.peli-share { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.peli-share svg { width: 18px; height: 18px; }
+.pm3-revnote { margin: 4px 2px 0; }
+.pm3-set .hj-rsws .hj-awake { margin: 0; }
 
 /* Guldal (kuuntelupeli, 2026-11-26): kolme pelitapaa rinnakkain ja iso kuuntelupainike */
 .peli-style.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -3423,3 +3441,278 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .lause-switch[hidden] { display: none; }
 .lause-switch button { min-height: 36px; }
 .tv-note { color: var(--muted); font-size: .85em; font-style: italic; margin-top: 2px; }
+
+/* Kertaus (käyttäjä 08.12.): vapaaehtoinen arvio vastauksen jälkeen, erääntyneet aiheittain */
+.hj-rate { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+.hj-rate button { min-width: 120px; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.hj-rate .hj-again { color: color-mix(in srgb, var(--flag-red) 80%, var(--text)); }
+.hj-rate .hj-knew { color: color-mix(in srgb, var(--flag-green) 80%, var(--text)); }
+.hj-rate .hj-again[aria-pressed="true"] { background: color-mix(in srgb, var(--flag-red) 18%, var(--surface)); border-color: var(--flag-red); }
+.hj-rate .hj-knew[aria-pressed="true"] { background: color-mix(in srgb, var(--flag-green) 18%, var(--surface)); border-color: var(--flag-green); }
+.hj-rate button:active { transform: scale(.97); }
+.hj2-due { font-weight: 600; color: color-mix(in srgb, var(--flag-yellow) 55%, var(--text)); }
+.hj2-rev { margin-bottom: 8px; border-color: color-mix(in srgb, var(--flag-yellow) 55%, var(--border)); background: color-mix(in srgb, var(--flag-yellow) 12%, var(--surface)); }
+.hj2-wk { margin: -4px 0 10px; }
+.hj-saved-link { display: block; margin: 6px 0 10px; padding: 8px 2px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.hjs-gr h3 { margin: 16px 0 6px; font-size: 15px; }
+.hjs-gr h3 small { color: var(--muted); font-weight: 400; }
+.hjs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.hjs-row > span { min-width: 0; overflow-wrap: anywhere; }
+.hjs-row b { display: block; }
+.hjs-row span span { color: var(--muted); }
+.hjs-row small { color: color-mix(in srgb, var(--flag-red) 70%, var(--text)); white-space: nowrap; }
+.hjs-ft { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.hjs-ft p { margin: 0; font-weight: 600; }
+.hjs-ft div { display: flex; gap: 8px; }
+.hjs-danger { color: var(--flag-red); border-color: color-mix(in srgb, var(--flag-red) 45%, var(--border)); }
+.hj-rate { flex-wrap: wrap; }
+.hj-prev { flex-basis: 100%; margin: 0 0 2px; text-align: center; font-size: 13px; color: var(--muted); }
+.hj-rate { transition: opacity .15s ease; }
+.hj-rate.off { visibility: hidden; opacity: 0; }
+/* Kirjanmerkki (käyttäjä 08.12.): näkyvän sanan merkintä kerrattavaksi; ⏮ edelliseen sanaan */
+.hj-mark-old { flex: none; width: 40px; height: 40px; margin: -6px -6px -6px 2px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.hj-mark svg { width: 22px; height: 22px; }
+.hj-mark[aria-pressed="true"] { color: color-mix(in srgb, var(--flag-yellow) 75%, var(--text)); }
+.hj-mark[aria-pressed="true"] svg path { fill: currentColor; }
+.hj-mark:active { transform: scale(.92); }
+.hj-ctl:has([data-act="prev"]:not([hidden])) { gap: 16px; }
+.hj-marksw { margin-top: 4px; }
+/* ⚙ kesken harjoituksen ja leveä merkintäpainike (käyttäjä 08.12.) */
+.hj-rs { flex: none; width: 40px; height: 40px; margin: -6px -6px -6px 2px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.hj-rs svg { width: 22px; height: 22px; }
+.hj-markbtn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 14px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.hj-markbtn svg { width: 20px; height: 20px; flex: none; }
+.hj-markbtn[aria-pressed="true"] { background: color-mix(in srgb, var(--flag-yellow) 20%, var(--surface)); border-color: color-mix(in srgb, var(--flag-yellow) 70%, var(--border)); color: color-mix(in srgb, var(--flag-yellow) 35%, var(--text)); }
+.hj-markbtn[aria-pressed="true"] svg path { fill: currentColor; }
+.hj-markbtn:active { transform: scale(.98); }
+.hj-rsws { display: grid; gap: 6px; justify-items: start; }
+.hj-rsws .hj-awake { margin: 0; }
+.hj-runsheet .chip-btn { min-height: 42px; } .hj-runsheet .chip-btn[aria-pressed="true"] { background: var(--btn-blue); color: var(--on-flag); border-color: var(--btn-blue); }
+.hj-runsheet .hj-awake { color: var(--text); }
+
+/* --- Omat listat (omat.js, 1.5.0) --- */
+.ocr-bubble .b-addlist { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); color: var(--chip-text); }
+.ocr-bubble .b-addlist svg { width: 19px; height: 19px; }
+.addlist-btn { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0 4px; width: 34px; height: 34px; display: inline-grid; place-items: center; }
+.addlist-btn svg { width: 23px; height: 23px; }
+.addlist-btn:hover { color: var(--text); }
+.addlist-btn[hidden] { display: none; }
+.sanasto-actions .om-gear-btn, .sanasto-actions .om-share-btn { flex: none; width: 46px; display: grid; place-items: center; border-radius: 14px; cursor: pointer;
+  border: 1.5px solid color-mix(in srgb, var(--tc, var(--accent)) 45%, var(--border)); background: var(--surface); color: var(--tb, var(--accent)); padding: 0; }
+.sanasto-actions .om-gear-btn svg, .sanasto-actions .om-share-btn svg { width: 22px; height: 22px; }
+.sanasto-actions:has(.om-share-btn):not(:has(.hj-open)):not(:has(.sanasto-play)) { justify-content: flex-end; }
+.om-tile-new { border-style: dashed !important; }
+.om-tile-new .st-title { color: var(--muted); }
+.om-tile-new .st-ico svg { width: 22px; height: 22px; }
+.om-empty-act { margin: 0 0 12px; }
+.om-miss-line { color: var(--muted); }
+#sanasto-view.om-drop { outline: 3px dashed var(--accent); outline-offset: -6px; }
+.om-dlg { width: min(460px, calc(100vw - 32px)); }
+.om-dlg h2 { margin: 0 0 6px; font-size: 1.15rem; overflow-wrap: anywhere; }
+.om-sub { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.om-note { margin: 10px 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.om-warn { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--flag-yellow) 18%, var(--surface)); font-size: 14px; }
+.om-err { color: var(--flag-red); font-size: 13px; margin: 4px 0 0; }
+.om-lab { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 4px; }
+.om-lab input, .om-q, .om-link-in { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 9px 11px; font: inherit; font-size: 16px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.om-menu { display: flex; flex-direction: column; margin: 6px 0 12px; }
+.om-mi { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 6px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text);
+  font: inherit; text-align: left; cursor: pointer; border-radius: 0; }
+.om-mi:last-child { border-bottom: 0; }
+.om-mi:hover { background: var(--chip-hover); }
+.om-mi svg { width: 21px; height: 21px; flex: none; color: var(--muted); }
+.om-mi span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.om-mi small { color: var(--muted); font-size: 12.5px; }
+.om-mi.danger, .om-mi.danger svg { color: var(--flag-red); }
+.om-mi.on { opacity: .55; cursor: default; }
+.chip-btn.danger-btn { background: var(--flag-red); color: #fff; border-color: var(--flag-red); }
+.om-checks { max-height: min(55vh, 420px); overflow: auto; margin: 6px 0 12px; border: 1px solid var(--border); border-radius: 10px; }
+.om-check { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.om-check:last-child { border-bottom: 0; }
+.om-check input { width: 20px; height: 20px; flex: none; }
+.om-check span, .om-hit span, .om-recv-row span { color: var(--muted); font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+.om-hits { max-height: min(50vh, 380px); overflow: auto; margin: 8px 0 12px; }
+.om-hit { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: 100%; padding: 9px 8px; border: 0; border-bottom: 1px solid var(--border);
+  background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.om-hit em { font-style: normal; font-size: 12.5px; color: var(--accent); display: grid; place-items: center; }
+.om-hit em svg { width: 20px; height: 20px; }
+.om-hit.on { cursor: default; }
+.om-hit.on em { color: var(--muted); }
+.om-hit:not(.on):hover { background: var(--chip-hover); }
+.om-qr { display: flex; justify-content: center; margin: 6px 0 10px; cursor: zoom-in; }
+.om-qr svg { width: min(220px, 60vw); height: auto; border-radius: 8px; }
+.om-qr.big { cursor: default; }
+.om-qr.big svg { width: min(520px, calc(100vw - 80px), 70vh); }
+.om-link { margin: 0 0 8px; }
+.om-link-lab { font-size: 13px; color: var(--muted); }
+.om-link-in { font-size: 13px; font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
+.om-link-small { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; max-height: 6em; overflow: auto; }
+.om-share-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; margin: 4px 0; }
+.om-share-grid .om-mi { border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
+.om-share-grid .om-mi.big { border-color: var(--accent); }
+.om-recv-head { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; }
+.om-recv-head svg { width: 30px; height: 30px; color: var(--accent); flex: none; }
+.om-recv-head span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.om-recv-head small { color: var(--muted); }
+.om-recv-rows { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 14px; margin: 0 0 12px; overflow: hidden; background: var(--surface-alt); }
+.om-recv-row { display: flex; flex-direction: column; gap: 1px; padding: 8px 12px; border-bottom: 1px solid var(--border); min-width: 0; }
+.om-recv-row:nth-child(odd) { border-right: 1px solid var(--border); }
+.om-recv-row b { font-size: 17px; }
+.om-recv-row span { font-size: 13px; }
+.om-recv-miss b { color: var(--muted); }
+.om-recv-row b { overflow-wrap: anywhere; }
+.om-recv-more { grid-column: 1 / -1; padding: 8px 12px; color: var(--muted); font-size: 13px; text-align: center; }
+.om-miss { font-style: italic; }
+.om-set-card { padding: 4px 12px 12px; }
+.om-set-row { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.om-set-name { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.om-set-name small { color: var(--muted); }
+.om-set-row .icon-btn svg { width: 20px; height: 20px; }
+.om-set-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.sanasto-actions .om-gear-btn, .sanasto-actions .om-share-btn { min-height: 46px; }
+.sanasto-actions .om-add-btn { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 14px; font-weight: 700; }
+.sanasto-actions .om-add-btn svg { width: 20px; height: 20px; }
+/* Puuttuva sana (09.12.) */
+.missing-card { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 4px; padding: 12px 14px; border-radius: 14px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--border)); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.missing-card[hidden] { display: none; }
+.missing-card .mc-txt { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.missing-card small { color: var(--muted); }
+.missing-dlg { width: min(460px, calc(100vw - 32px)); }
+.missing-dlg h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.mw-sub { margin: 0 0 8px; color: var(--muted); font-size: 13.5px; }
+.mw-lab { display: block; font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+.mw-lab input, .mw-lab textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 9px 11px; font: inherit; font-size: 16px;
+  border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); resize: vertical; }
+.om-noaudio .link-btn { color: var(--accent); text-decoration: underline; font-size: inherit; padding: 0; }
+.om-na-row { cursor: default; }
+.om-na-row span { flex: 1; }
+.om-na-play { flex: none; width: 36px; height: 36px; display: grid; place-items: center; }
+.om-na-play svg { width: 18px; height: 18px; }
+.tr-say { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; vertical-align: middle; margin-left: 4px; color: var(--muted); }
+.tr-say svg { width: 17px; height: 17px; }
+.dev-voice-test { padding-top: 0; }
+.om-file-line { margin-top: 4px; } .om-file-line .link-btn { color: var(--accent); font-size: inherit; text-decoration: underline; padding: 0; }
+.om-add-row { display: flex; align-items: center; gap: 6px; margin: 12px auto 4px; }
+.om-add-row svg { width: 18px; height: 18px; }
+
+/* Lause: käännös käynnissä (käyttäjä 10.12.): pyörivä merkki, Peruuta; edellinen käännös himmeänä välimuistista */
+.lause-busy { display: flex; align-items: center; gap: 10px; margin: 8px 0; color: var(--muted); }
+.lause-busy[hidden] { display: none; }
+.lause-busy .chip-btn { margin-left: auto; }
+.lause-spin { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--accent); border-left-color: var(--accent); animation: speak-spin .8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .lause-spin { animation-duration: 2.4s; } }
+.lause-stale #lause-fi, .lause-stale #lause-smeui { opacity: .5; pointer-events: none; transition: opacity .15s; }
+/* Äänipaketit (aanipaketit.js, 10.12.) */
+.vp-packs { display: grid; gap: 10px; }
+.vp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.vp-txt { display: grid; gap: 2px; min-width: 0; flex: 1 1 140px; }
+.vp-acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.vp-sub { display: grid; gap: 2px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+.vp-tier { font: inherit; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.vp-prog:empty { display: none; }
+.vp-more > summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+.vp-more > summary::-webkit-details-marker { display: none; }
+.vp-more > summary::after { content: "›"; color: var(--muted); transition: transform .15s; }
+.vp-more[open] > summary::after { transform: rotate(90deg); }
+.vp-more #vp-manage { display: grid; gap: 10px; margin-bottom: 12px; }
+.vp-h4 { margin: 8px 0 4px; font-size: 14px; }
+/* Verkkosivu: Yritä uudelleen latausvirheessä ja Lataa loput sanamuodot (10.12.) */
+.load-retry { display: grid; gap: 6px; justify-items: start; margin-top: 12px; }
+.home-px { display: grid; gap: 6px; }
+.home-px .muted { margin: 0; }
+.home-px-row { margin: 2px 0 0; }
+/* Omat listat: äänten lataus kahdella palkilla ja listan äänirivi (10.12.) */
+.om-bar-row { display: grid; gap: 4px; margin: 10px 0; }
+.om-bar-h { display: flex; justify-content: space-between; font-size: 14px; }
+.om-bar-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.om-bar { height: 8px; margin-top: 0; }
+.om-bar > div { height: 100%; width: 0; background: var(--accent, #2563eb); border-radius: inherit; transition: width .2s; }
+.om-voice-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); font-size: 14px; }
+/* Sana ilman ääntä laitteella: pieni yliviivattu kaiutin sanan perässä */
+.sanasto-row.om-nv-sme .sw::after, .sanasto-row.om-nv-ui .sg-ui::after { content: ""; display: inline-block; width: .85em; height: .85em; margin-left: .3em; vertical-align: -.05em; background: var(--muted); opacity: .8;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z'/%3E%3Cpath d='M22 9l-6 6M16 9l6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4z'/%3E%3Cpath d='M22 9l-6 6M16 9l6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.om-vl-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.om-local { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin: 4px 0 8px; } .om-local input { margin-top: 3px; }
+.om-bar-done .om-bar > div { background: #16a34a; }
+.om-bar-done .om-bar-n { color: #16a34a; font-weight: 600; }
+.om-pre .om-bar { display: none; }
+/* Tasavahvat painikkeet (jaetun listan tuonti, 10.12.) */
+.dialog-actions.om-even { display: grid; grid-template-columns: 1fr 1fr; }
+.dialog-actions.om-even .chip-btn { justify-content: center; text-align: center; }
+.om-recv .om-exp { width: 100%; }
+/* Lataa lisää ääniä: tasot painikkeina (10.12.) */
+.vp-wrow { display: grid; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.vp-wrow:last-of-type { border-bottom: 0; }
+.vp-seg { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.vp-seg-b { font: inherit; font-size: 14px; padding: 9px 4px; border: 0; border-left: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.vp-seg-b:first-child { border-left: 0; }
+.vp-seg-b[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+.vp-done .vp-stat, .vp-ok { color: #16a34a; font-weight: 600; }
+/* Äänipaketit: lataamaton katkoviivalla, ladattu vihreä ✓ (10.12.) */
+.vp-prow { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); }
+.vp-prow.vp-notdl { border-style: dashed; }
+.vp-prow.vp-notdl b { color: var(--muted); }
+.vp-notdl .vp-stat { color: var(--muted); }
+.voice-row label:has(.voice-dl) { flex-direction: column; align-items: flex-start; gap: 0; padding: 5px 0; }
+.voice-dl { font-size: 12px; font-weight: 500; color: var(--accent); line-height: 1.2; }
+.settings-view .voice-row.voice-notdl { background: transparent; box-shadow: inset 0 0 0 1.5px var(--border); outline: 1.5px dashed var(--border); outline-offset: -1.5px; box-shadow: none; }
+.voice-name { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.vp-seg-b[data-pend] { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.vp-progbox { display: grid; gap: 4px; margin-top: 8px; }
+.vp-progtxt { font-variant-numeric: tabular-nums; }
+/* Kapea puhelin (Samsung Flip 360 px, puhelintesti 10.12.): "Máhtte" katkesi (Máht…), kun alle tuli latauskoko.
+   Pienempi vasen reuna, kaiutin ja väli, nimi hieman pienempänä */
+@media (max-width: 380px) {
+  .settings-view .voice-list { gap: 6px; }
+  .settings-view .voice-row { padding: 2px 2px 2px 8px; }
+  .settings-view .sample-btn { width: 30px; height: 30px; }
+  .settings-view .voice-row label { font-size: 15px; }
+}
+@media (max-width: 340px) {
+  .settings-view .voice-list { gap: 4px; }
+  .settings-view .voice-row { padding-left: 6px; }
+  .settings-view .sample-btn { width: 26px; height: 26px; }
+  .settings-view .voice-row label { font-size: 13.5px; }
+}
+/* Kapea puhelin, kun omalla listalla on sekä Harjoittele että Pelaa (+ ⚙ ja jako): kuvakkeet pois, ettei teksti
+   ylitä reunaa (Samsung Flip 360 px, puhelintesti 10.12.) */
+@media (max-width: 380px) {
+  .sanasto-actions:has(.hj-open):has(.sanasto-play) :is(.hj-open, .sanasto-play) { padding-left: 8px; padding-right: 8px; gap: 0; }
+  .sanasto-actions:has(.hj-open):has(.sanasto-play) :is(.hj-open, .sanasto-play) svg { display: none; }
+}
+/* Jaa linkki harjoitukseen ja peliin (käyttäjä 10.12.: opettajan suora linkki) */
+.hj2-share { display: inline-grid; place-items: center; min-width: 40px; min-height: 36px; padding: 0 8px; margin-left: auto; }
+.hj2-share svg { width: 18px; height: 18px; }
+.hj2 .sanasto-head .hj2-share + .hj2-q { margin-left: 6px; }
+.pgs-share { width: 100%; margin-top: 14px; }
+/* Joulupipo-logo (31.12., verkko): läpinäkyvä tausta, ei pyöristystä joka leikkaisi pipon */
+.brand-icon.logo-hattu, .menu-logo.logo-hattu, .about-logo.logo-hattu { border-radius: 0; }
+/* Jaa peli -opas (käyttäjä 10.12.): pelitapa -> muoto -> aihe -> linkki */
+.peli-share-btn { display: inline-grid; place-items: center; min-width: 40px; min-height: 36px; padding: 0 8px; flex-shrink: 0; }
+.peli-share-btn[hidden] { display: none; }
+.peli-share-btn svg { width: 18px; height: 18px; }
+.pgw-head small { display: block; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.pgw-head h3 { margin: 2px 0 12px; }
+.pgw-body { display: flex; flex-direction: column; gap: 8px; }
+.pgw-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font: inherit; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; }
+.pgw-opt b { font-size: 17px; }
+.pgw-opt small { color: var(--muted); }
+.pgw-opt.on { border-color: var(--accent); }
+.pgw-lang { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.pgw-chip { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; }
+.pgw-chip[aria-checked="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.pgw-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 52vh; overflow-y: auto; }
+.pgw-topic { display: flex; align-items: center; gap: 8px; text-align: left; font: inherit; font-weight: 600; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; min-width: 0; }
+.pgw-topic > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.pgw-topic .pt-ico, .pgw-sum .pt-ico { flex-shrink: 0; }
+.pgw-sum { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-alt); }
+.pgw-sum b { display: block; font-size: 18px; }
+.pgw-sum small { color: var(--muted); }
+.pgw-hint { margin: 4px 0; color: var(--muted); font-size: 14px; }
+.pgw-go { width: 100%; }
+.pgw-sum > div { text-align: left; min-width: 0; }
+.pgw .peli-actions { display: flex; gap: 8px; }
+.pgw .peli-actions > * { flex: 1; }

@@ -104,6 +104,7 @@ public class MainActivity extends Activity {
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBackOrFinish);
         }
         String shared = sharedText(getIntent());
+        pendingFile = fileText(getIntent());
         if (shared != null) {
             web.loadUrl(START_URL + "?text=" + Uri.encode(shared));
         } else if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
@@ -116,6 +117,11 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        String file = fileText(intent);
+        if (file != null) {
+            openListFile(file);
+            return;
+        }
         String shared = sharedText(intent);
         if (shared == null) {
             return;
@@ -125,8 +131,48 @@ public class MainActivity extends Activity {
                 + " : location.replace('index.html?text=' + encodeURIComponent(" + text + "))", null);
     }
 
-    /** Jaa-toiminnon (SEND) teksti, muuten null. */
+    /** Omien listojen tiedosto (.satni), joka avattiin tai jaettiin sovellukseen: sivu avaa sen, kun se on ladattu. */
+    private String pendingFile;
+    private static final int LIST_FILE_MAX = 400_000;
+
+    private void openListFile(String text) {
+        web.evaluateJavascript("window.omOpenFileText && omOpenFileText(" + JSONObject.quote(text) + ")", null);
+    }
+
+    /** Avattu (VIEW) tai jaettu (SEND, liite) tiedosto tekstinä, enintään LIST_FILE_MAX tavua; muuten null. */
+    private String fileText(Intent intent) {
+        if (intent == null) return null;
+        Uri u = null;
+        if (Intent.ACTION_VIEW.equals(intent.getAction())) {
+            u = intent.getData();
+            if (u == null || "http".equals(u.getScheme()) || "https".equals(u.getScheme())) return null;
+        } else if (Intent.ACTION_SEND.equals(intent.getAction()) && intent.getCharSequenceExtra(Intent.EXTRA_TEXT) == null) {
+            Object o = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+            if (o instanceof Uri) u = (Uri) o;
+        }
+        if (u == null) return null;
+        try (InputStream in = getContentResolver().openInputStream(u)) {
+            if (in == null) return null;
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+                if (out.size() > LIST_FILE_MAX) return null;
+            }
+            return out.toString("UTF-8");
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Jaa-toiminnon (SEND) teksti tai avattu listalinkki (VIEW https://…/satni-fst/app/#/lista/…), muuten null. */
     private static String sharedText(Intent intent) {
+        if (intent != null && Intent.ACTION_VIEW.equals(intent.getAction()) && intent.getData() != null
+                && "https".equals(intent.getData().getScheme())) {
+            String url = intent.getData().toString();
+            return url.length() > 4000 ? null : url;
+        }
         if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) {
             return null;
         }
@@ -331,6 +377,7 @@ public class MainActivity extends Activity {
         // Sovellus suljettiin (takaisin viimeisestä näkymästä): harjoitus loppuu
         if (isFinishing()) DrillService.control(this, DrillService.ACTION_STOP);
         ocr.close();
+        if (localTts != null) localTts.shutdown();
         web.destroy();
         super.onDestroy();
     }
@@ -379,6 +426,10 @@ public class MainActivity extends Activity {
         @Override
         public void onPageFinished(WebView view, String url) {
             showVersion(view);
+            if (pendingFile != null) {
+                openListFile(pendingFile);
+                pendingFile = null;
+            }
         }
 
         @Override
@@ -413,7 +464,39 @@ public class MainActivity extends Activity {
 
     /** Sivulle näkyvä silta (window.SatniApp): vain tekstin koko. Tallennetaan, jotta se on käytössä heti seuraavalla
      *  käynnistyksellä ennen sivun latautumista. */
+    /** Laitteen oma puhesynteesi (omien listojen sanat, joille ei ole valmista ääntä); avataan vasta tarvittaessa. */
+    private android.speech.tts.TextToSpeech localTts;
+    private volatile boolean localTtsReady;
+
     private class AppBridge {
+        /** Laitteen puhesynteesi valmiiksi (harjoituksen alussa), jotta ensimmäinen sana ehtii soida. */
+        @android.webkit.JavascriptInterface
+        public void sayPrepare() {
+            runOnUiThread(() -> {
+                if (localTts == null) {
+                    localTts = new android.speech.tts.TextToSpeech(MainActivity.this,
+                            st -> localTtsReady = st == android.speech.tts.TextToSpeech.SUCCESS);
+                }
+            });
+        }
+
+        /** Sana laitteen äänellä (fi, nb, en). false: puhesynteesiä tai kieltä ei ole, jolloin sivu näyttää vain tekstin. */
+        @android.webkit.JavascriptInterface
+        public boolean sayLocal(String lang, String text) {
+            if (!localTtsReady || text == null || text.isEmpty() || text.length() > 200) return false;
+            java.util.Locale loc = "nb".equals(lang) ? new java.util.Locale("nb", "NO")
+                    : "en".equals(lang) ? java.util.Locale.UK : new java.util.Locale("fi", "FI");
+            if (localTts.isLanguageAvailable(loc) < android.speech.tts.TextToSpeech.LANG_AVAILABLE) return false;
+            localTts.setLanguage(loc);
+            return localTts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "satni-say")
+                    == android.speech.tts.TextToSpeech.SUCCESS;
+        }
+
+        @android.webkit.JavascriptInterface
+        public void sayStop() {
+            if (localTts != null) localTts.stop();
+        }
+
         /** Versionumero sivulle heti latautuessa (web/boot.js), ennen ensimmäistä piirtoa. */
         @android.webkit.JavascriptInterface
         public String version() {
@@ -484,6 +567,38 @@ public class MainActivity extends Activity {
                 Intent send = new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 if (text != null && !text.isEmpty()) send.putExtra(Intent.EXTRA_TEXT, text);
+                send.setClipData(android.content.ClipData.newRawUri("", uri));
+                runOnUiThread(() -> startActivity(Intent.createChooser(send, null)));
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        /** Teksti (listan linkki tai sanalista) Androidin jakovalikkoon (omat listat, 1.5.0). */
+        @android.webkit.JavascriptInterface
+        public boolean shareText(String text) {
+            if (text == null || text.isEmpty() || text.length() > 20000) return false;
+            Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+            runOnUiThread(() -> startActivity(Intent.createChooser(send, null)));
+            return true;
+        }
+
+        /** Oma lista tiedostona (.satni, JSON) jakovalikkoon: välimuistiin ja FileProviderin kautta, lukulupa vain
+         *  vastaanottajalle. Nimestä pois polun merkit; enintään LIST_FILE_MAX tavua. */
+        @android.webkit.JavascriptInterface
+        public boolean shareFile(String name, String text) {
+            try {
+                if (text == null || text.isEmpty() || text.length() > LIST_FILE_MAX) return false;
+                String safe = name == null ? "" : name.replaceAll("[^\\p{L}\\p{N}._ -]", "").trim();
+                if (safe.isEmpty() || !safe.endsWith(".satni")) safe = "lista.satni";
+                java.io.File dir = new java.io.File(getCacheDir(), "share");
+                if (!dir.isDirectory() && !dir.mkdirs()) return false;
+                java.io.File f = new java.io.File(dir, safe);
+                try (java.io.FileOutputStream out = new java.io.FileOutputStream(f)) { out.write(text.getBytes("UTF-8")); }
+                Uri uri = androidx.core.content.FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
+                Intent send = new Intent(Intent.ACTION_SEND).setType("application/json").putExtra(Intent.EXTRA_STREAM, uri)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 send.setClipData(android.content.ClipData.newRawUri("", uri));
                 runOnUiThread(() -> startActivity(Intent.createChooser(send, null)));
                 return true;

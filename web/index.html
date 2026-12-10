@@ -6,7 +6,7 @@
        WebAssembly, puhepalvelu api-giellalt.uit.no. Sama sivu toimii GitHub Pagesissa, Android-sovelluksessa
        (appassets.androidplatform.net) ja työpöytäsovelluksessa (satni://app). Tyylit inline-sallittuina: näkymät
        asettavat värit style-attribuutteina (--tc, --tb). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://api-giellalt.uit.no; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob: https://sombyduodji.github.io; connect-src 'self' https://api-giellalt.uit.no https://sombyduodji.github.io; object-src 'none'; base-uri 'none'; form-action 'self'">
   <!-- Ei selaimen konekäännöstä (käyttäjä 2026-11-20): Chrome ja Firefox tarjosivat sivun kääntämistä, mikä muuttaisi
        myös saamen sanat ja taivutusmuodot. Käyttöliittymä on jo omalla kielellään (fi/nb). -->
   <meta name="google" content="notranslate">
@@ -174,11 +174,12 @@
           <button type="button" id="pair-lause" class="link-btn pair-lause" data-i18n="pairLause">Käännä Lauseessa ›</button>
         </div>
         <p id="px-offer" class="px-offer" hidden><button type="button" id="px-offer-btn" class="cl-chip" data-i18n="pxOffer"></button></p>
-        <p id="missing-line" class="report-line" hidden><a href="#" id="missing-btn" class="report-link"><span aria-hidden="true">⚑</span> <span data-i18n="reportMissing">Ilmoita puuttuvasta sanasta</span></a></p>
+        <div id="missing-line" class="missing-card" hidden><span class="mc-txt"><b data-i18n="missingCardTitle"></b><small data-i18n="missingCardSub"></small></span><button type="button" id="missing-btn" class="chip-btn primary" data-i18n="missingCardBtn"></button></div>
         <!-- Haku ei löytänyt sanaa: yhdyssanan osat ja koko sanan käännös (app.js: renderSearchParts) -->
         <div id="search-parts" class="search-parts" hidden></div>
         <p id="sme-def" class="sme-def" lang="se" hidden></p>
         <p id="apertium-line" class="translation" hidden></p>
+        <p id="pivot-nob-line" class="translation" hidden></p>
         <p id="pivot-fin-line" class="translation" hidden></p>
         <p id="eng-mt-line" class="translation" hidden></p>
         <!-- Johdettu suomennos (der_fin.py): váralašvuohta ≈ vaarallisuus, kun sanakirjassa ei ole suomennosta -->
@@ -412,6 +413,7 @@
       <button type="button" class="chip-btn" id="peli-back" data-i18n-aria="back" hidden>←</button>
       <h2 id="peli-title"></h2>
       <span id="peli-meta-head" class="peli-meta-head"></span>
+      <button type="button" class="chip-btn peli-share-btn" id="peli-share-btn" aria-haspopup="dialog" hidden></button>
       <button type="button" class="chip-btn peli-guide-btn" id="peli-guide-btn" aria-haspopup="dialog" hidden>?</button>
       <button type="button" class="chip-btn peli-rules-btn" id="peli-rules-btn" aria-expanded="false" hidden></button>
       <button type="button" class="chip-btn peli-mute" id="peli-mute" aria-pressed="false"></button>
@@ -441,6 +443,7 @@
         </div>
         <h3 class="set-h" data-i18n="setMore">Lisää</h3>
         <div class="set-card">
+<button type="button" class="set-nav" data-go="omat"><span class="set-ico" aria-hidden="true">🔖</span><span class="set-txt"><b data-i18n="setOmat"></b><small id="sum-omat"></small></span><span class="chev" aria-hidden="true">›</span></button>
 <button type="button" class="set-nav" data-go="history"><span class="set-ico" aria-hidden="true">🕘</span><span class="set-txt"><b data-i18n="setHistory"></b><small id="sum-history"></small></span><span class="chev" aria-hidden="true">›</span></button>
         </div>
         <div class="set-card">
@@ -497,15 +500,35 @@
         <div class="set-card set-pad">
           <div id="voice-list" class="voice-list" role="radiogroup" data-i18n-aria="voice"></div>
         </div>
-        <!-- Tallennetut ääntämiset: kokoraja ja tyhjennys (app.js: renderTtsStore) -->
-        <h3 class="set-h" data-i18n="ttsStoreHead">Tallennetut ääntämiset</h3>
-        <div class="set-card set-pad tts-store">
-          <p class="tts-store-info" id="tts-store-info"></p>
-          <div class="tts-sub" id="tts-limit-label" data-i18n="ttsLimit">Enimmäiskoko</div>
-          <div id="tts-limit-seg" class="seg-ctl" role="radiogroup" aria-labelledby="tts-limit-label"></div>
-          <p class="set-note" data-i18n="ttsStoreNote"></p>
-          <button type="button" class="chip-btn tts-clear" id="tts-clear" data-i18n="ttsClear">Tyhjennä tallennetut ääntämiset</button>
+        <!-- Laitteen oma ääni sanoille ilman sovelluksen äänitettä (käyttäjä 09.12.: kytkin, jos ääni on huono) -->
+        <div class="set-card">
+          <label class="switch-row"><span class="switch-text"><span data-i18n="devVoice">Laitteen ääni</span>
+            <span class="muted small" id="dev-voice-desc" data-i18n="devVoiceDesc"></span></span>
+            <input type="checkbox" class="switch" role="switch" id="dev-voice"></label>
+          <div class="set-pad dev-voice-test"><button type="button" class="chip-btn" id="dev-voice-test" data-i18n="devVoiceTest">Kokeile laitteen ääntä</button></div>
         </div>
+        <!-- Äänipaketit: Máhtte, Sunná ja sanaäänet (aanipaketit.js: vpRender; käyttäjä 10.12.) -->
+        <h3 class="set-h" id="vp-head">Äänipaketit</h3>
+        <div class="set-card set-pad">
+          <p class="set-note" id="vp-note"></p>
+          <div id="vp-packs" class="vp-packs"></div>
+        </div>
+        <!-- Ladatut äänet: koot ja poisto laajennettavassa osassa (käyttäjä 10.12.) -->
+        <details class="set-card vp-more">
+          <summary id="vp-manage-sum">Ladatut äänet</summary>
+          <div class="set-pad">
+            <div id="vp-manage"></div>
+            <!-- Tallennetut ääntämiset: kokoraja ja tyhjennys (app.js: renderTtsStore) -->
+            <h4 class="vp-h4" data-i18n="ttsStoreHead">Saamen sanojen ääntämiset</h4>
+            <div class="tts-store">
+              <p class="tts-store-info" id="tts-store-info"></p>
+              <div class="tts-sub" id="tts-limit-label" data-i18n="ttsLimit">Enimmäiskoko</div>
+              <div id="tts-limit-seg" class="seg-ctl" role="radiogroup" aria-labelledby="tts-limit-label"></div>
+              <p class="set-note" data-i18n="ttsStoreNote"></p>
+              <button type="button" class="chip-btn tts-clear" id="tts-clear" data-i18n="ttsClear">Tyhjennä tallennetut ääntämiset</button>
+            </div>
+          </div>
+        </details>
       </div>
       <div class="set-page" data-page="langs" hidden>
         <p class="set-intro" data-i18n="extraLangsHint"></p>
@@ -590,6 +613,9 @@
           </div>
         </div>
       </div>
+      <div class="set-page" data-page="omat" hidden>
+        <div class="set-card om-set-card" id="om-settings"></div>
+      </div>
       <div class="set-page" data-page="history" hidden>
         <div class="set-card">
           <button type="button" class="set-nav" id="clear-history"><span class="set-ico" aria-hidden="true">🗑️</span><span class="set-txt"><b data-i18n="clearHistory">Tyhjennä historia</b><small id="sum-clear"></small></span></button>
@@ -650,6 +676,7 @@
   <div id="lause-view" class="lause-view" hidden>
     <div class="lause-head">
       <h2 data-i18n="lauseTitle">Lausekääntäjä</h2>
+      <button type="button" class="chip-btn" id="lause-close" data-i18n="close">Sulje</button>
     </div>
     <!-- Suunta (2026-11-26): suomi -> saame (lauseet.js) tai saame -> käyttöliittymän kieli (app.js: lauseSmeBuild).
          Norjaksi ja englanniksi vain saame -> käyttöliittymän kieli, valitsin piilossa. -->
@@ -665,6 +692,10 @@
     </div>
     <!-- Pituusraja (käyttäjätesti 2026-11-30: 500 sanaa jäädytti näkymän 106 s): näkyy, kun raja on täynnä -->
     <p id="lause-limit" class="set-note" data-i18n="lauseLimit" hidden></p>
+    <!-- Hidas laite ja pitkä saamenkielinen teksti (yötesti 09.12.: 300 merkkiä jumitti 5–58 s): käännös napautuksella -->
+    <p id="lause-go-row" class="lause-switch" role="status" hidden><span data-i18n="lauseGoNote"></span> <button type="button" id="lause-go" class="chip-btn" data-i18n="lauseGo"></button></p>
+    <!-- Käännös käynnissä (käyttäjä 10.12.): näkymä aukeaa heti, pyörivä merkki ja Peruuta -->
+    <p id="lause-busy" class="lause-busy" role="status" hidden><span class="lause-spin" aria-hidden="true"></span><span data-i18n="lauseGoBusy">Käännetään…</span> <button type="button" id="lause-cancel" class="chip-btn" data-i18n="cancel">Peruuta</button></p>
     <!-- Kieliehdotus (käyttäjä 07.12.): teksti näyttää toiselta kieleltä kuin valittu suunta -> yksi napautus vaihtaa
          suunnan ja vie tekstin mukana (lauseet.js: lauseSwitchNote) -->
     <p id="lause-switch" class="lause-switch" role="status" hidden><span></span> <button type="button" class="chip-btn"></button></p>
@@ -779,6 +810,8 @@
   <script src="i18n.js"></script>
   <script src="app.js"></script>
   <script src="lauseet.js"></script>
+  <script src="lauseet-nb.js"></script>
+  <script src="lauseet-en.js"></script>
   <script src="sanastot.js"></script>
   <script src="harjoitus.js"></script>
   <script src="minipeli.js"></script>
@@ -789,5 +822,8 @@
   <script src="kielioppi-i18n.js"></script>
   <script src="kielioppi.js"></script>
   <script src="aloitus.js"></script>
+  <script src="qr.js"></script>
+  <script src="omat.js"></script>
+  <script src="aanipaketit.js"></script>
 </body>
 </html>

@@ -37,6 +37,41 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
+            <!-- Omat listat (1.5.0): jaettu .satni-tiedosto (JSON) Jaa -> Sátni FST -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+            <!-- .satni-tiedoston avaus tiedostoselaimesta tai viestin liitteestä -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.satni" />
+                <data android:pathPattern=".*\\..*\\.satni" />
+                <data android:pathPattern=".*\\..*\\..*\\.satni" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/json" />
+                <!-- Viestisovellukset (WhatsApp, sähköposti) antavat tuntemattomalle .satni-päätteelle tyypin octet-stream -->
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <!-- Listalinkit (https://sombyduodji.github.io/satni-fst/app/#/lista/…): Avaa sovelluksella. Ei autoVerify:
+                 ilman assetlinks.json-tiedostoa Android avaa linkin selaimessa, ellei käyttäjä salli sovellusta asetuksista. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="sombyduodji.github.io" android:pathPrefix="/satni-fst/app" />
+            </intent-filter>
         </activity>
         <service
             android:name=".DrillService"
@@ -82,6 +117,10 @@
         <package android:name="fi.somby.satnifst" />
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <!-- Laitteen puhesynteesi (Google, Samsung): omien listojen suomi, norja ja englanti ilman valmista ääntä -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
     </queries>
 </manifest>

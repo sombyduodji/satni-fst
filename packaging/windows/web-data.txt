@@ -9,5 +9,6 @@
 # 1.4.0-beta.4: dict-sme definitions removed; Fishing and hunting, Snow and ice, game data (re-attached to 1.4.0-beta.5 and 1.4.0-beta.6, same data).
 # 1.4.0-beta.7: new Greetings list (sanastot.json, minipeli.json).
 # 1.4.0: Verbs (109, Moving and resting), Verbs: present tense, combined games.
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.4.0/satni-fst-web-data-1.4.0.tar
-sha256=c59e242896033770094ee6b15240596fb63ebe191a18e74b153b9d3f01da26ab
+# 1.5.0-beta.1: own word lists, Practice in Norwegian and English, Lause data, new translations.
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.5.0-beta.1/satni-fst-web-data-1.5.0-beta.1.tar
+sha256=403171f40328378115aedf2b571e5117dd968810df6824ed8873e0edf9969171

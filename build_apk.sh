@@ -31,6 +31,8 @@ fi
 
 [ -f web/data/satni-web.db.gz ] || python3 export_web_data.py || exit 1
 python3 check_web_data.py || exit 1
+# --debug: yli 99 päivän commitissa versionCode jää päivän 99:ään (versionimessä oikea numero), ks. bump_version.py
+[ "$1" = "--debug" ] && export SATNI_DEV_CODE_CAP=1
 [ -n "$SKIP_VERSION_BUMP" ] || python3 bump_version.py || exit 1
 VERSION=$(python3 -c "import version; print(version.VERSION)") || exit 1
 VERSION_CODE=$(python3 -c "import version; print(version.VERSION_CODE)") || exit 1

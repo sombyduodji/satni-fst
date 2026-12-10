@@ -166,12 +166,13 @@ in the same way ([`fin_px.py`](fin_px.py)) and kept only when Voikko analyses th
 possessive suffix.
 Voikko is a build tool only. None of its data is distributed with the app.
 
-## Finnish and Norwegian word pairs — Leipzig Corpora Collection, CC BY
+## Finnish, Norwegian and English word pairs — Leipzig Corpora Collection, CC BY
 
 In the photo search's sentence view (experimental), the order of the Finnish translation options uses counts of Finnish word
 pairs (*ennen joulua* rather than *ennen jouluja*). The counts come from the Finnish text corpora of the
 [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/fin) (news 2020 and 2022, Wikipedia 2021,
-1 million sentences each) and its Norwegian corpora (bokmål newscrawl 2019, Norwegian Wikipedia 2021), Wortschatz Leipzig,
+1 million sentences each), its Norwegian corpora (bokmål newscrawl 2019, Norwegian Wikipedia 2021) and English corpora
+(news 2023, Wikipedia 2016; used for English compound translations), Wortschatz Leipzig,
 Universität Leipzig. Downloadable text corpora are licensed under
 [CC BY](https://wortschatz.uni-leipzig.de/en/usage) (checked 2026-11-18). Changes: [`fin_ngrams.py`](fin_ngrams.py) keeps
 only counts of word pairs that occur at least three times and whose words the app can produce as translations, and how
@@ -245,6 +246,12 @@ The voice menu's sample sentence (*Bures boahtin Sápmái*, one per voice) is in
 audio files ([`web/voices/`](web/voices/), made with [`hae_aaninaytteet.sh`](hae_aaninaytteet.sh) from the
 same service) so that it plays without a network connection. Divvun (UiT The Arctic University of Norway)
 has given permission (2026-10-30) to keep generated samples in the app.
+
+## English practice audio — Chatterbox
+
+The English listening-practice clips (`web/audio/w/*-en.ogg`) were synthesised offline with Resemble AI's
+[Chatterbox](https://github.com/resemble-ai/chatterbox) (MIT), its built-in default voice; each clip was checked with
+Whisper large-v3 before it was used. English verb forms are generated from the verb list's English meanings.
 
 ## Spoken word lists — Chatterbox Finnish and Divvun
 

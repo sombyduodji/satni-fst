@@ -116,13 +116,14 @@ Skolt Sámi inflection (photos, experimental): GiellaLT lang-sms
   translations come from dict-sms-mul, dict-fin-sms and dict-nob-sms
   (above). North Sámi mostly goes through Finnish and is approximate.
 
-Finnish and Norwegian word pairs (photo sentence view, experimental):
+Finnish, Norwegian and English word pairs (photo sentence view, compounds):
 Leipzig Corpora Collection, Finnish corpora (news 2020 and 2022, Wikipedia
-2021) and Norwegian corpora (bokmål newscrawl 2019, Wikipedia 2021),
+2021), Norwegian corpora (bokmål newscrawl 2019, Wikipedia 2021) and
+English corpora (news 2023, Wikipedia 2016),
 Wortschatz Leipzig, Universität Leipzig
   Licence: Creative Commons Attribution (CC BY), see
   https://wortschatz.uni-leipzig.de/en/usage (CC-BY-4.0.txt)
-  Source: https://wortschatz.uni-leipzig.de/en/download/fin and /nob
+  Source: https://wortschatz.uni-leipzig.de/en/download/fin, /nob and /eng
   Only counts are included: word pairs that occur at least three times
   and how often single words occur (at least five times); no sentences. Goldhahn, Eckart & Quasthoff (2012), LREC 2012.
 
@@ -135,6 +136,8 @@ others)
   kodissaan), checked with Voikko (build tool only, not distributed).
 
 English translations from Wiktionary (where GiellaLT has no English)
+  and the English → Northern Sámi / Norwegian Bokmål translation tables
+  of the experimental English sentence translator (lauseet-en-dict.json)
   © Wiktionary contributors, https://en.wiktionary.org
   Machine-readable extract from kaikki.org (wiktextract, Tatu Ylönen)
   Licence: Creative Commons Attribution-ShareAlike 4.0 International
@@ -546,3 +549,19 @@ Sámi Tesseract model synth_base (photo search, second reading)
   optical character recognition methods for Sámi texts from the National
   Library of Norway. Proceedings of the 25th Nordic Conference on
   Computational Linguistics (NoDaLiDa) 2025. https://arxiv.org/abs/2501.07300
+
+Google Play badge (game and Árvit share images)
+  icons/play/fi.png, no.png, en.png: the official "Get it on Google Play"
+  badges from https://play.google.com/intl/en_us/badges/ , used unchanged.
+  Google Play and the Google Play logo are trademarks of Google LLC.
+
+English practice audio (Practice in English)
+  Voice: Resemble AI Chatterbox (https://github.com/resemble-ai/chatterbox),
+  MIT licence, built-in default voice. Clips generated offline.
+
+Norwegian practice audio and verb forms (Harjoittele / Øv in Norwegian)
+  Voice: Piper no_NO-talesyntese-medium (rhasspy/piper-voices), voice model
+  MIT, training data Språkbanken NST talesyntese, CC0. Clips generated offline.
+  Verb forms: Norsk ordbank bokmål 2005 (version 15.09.2026), Språkbanken,
+  National Library of Norway, CC BY 4.0,
+  https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-110/

@@ -29,6 +29,10 @@ VAILLE = {35: "kahtakymmentäviittä", 40: "kahtakymmentä", 45: "varttia", 50: 
 # Minuutit 20-40 saamen tapaan puolesta tunnista (käyttäjä 2026-11-23: kuuntelussa "kahtakymmentä vaille viisi" vs.
 # "logi badjel beal vihtta" hämäsi). Luontevaa puhuttua suomea: kymmentä vaille puoli viisi = 4.20.
 PUOLI = {20: "kymmentä vaille", 25: "viittä vaille", 35: "viisi yli", 40: "kymmenen yli"}
+# Norja (08.12., norjankielinen harjoitus): sama puolen tunnin logiikka (ti på halv tre = 2.20); äänet nb-harj-koonnista (dn)
+NB = ["", "ett", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti", "elleve", "tolv"]
+NBM = {0: "{h}", 5: "fem over {h}", 10: "ti over {h}", 15: "kvart over {h}", 20: "ti på halv {n}", 25: "fem på halv {n}", 30: "halv {n}",
+       35: "fem over halv {n}", 40: "ti over halv {n}", 45: "kvart på {n}", 50: "ti på {n}", 55: "fem på {n}"}
 
 
 def texts():
@@ -50,7 +54,8 @@ def texts():
         assert not bad, (h, m, bad)
         s = sme[f"{h}.{m:02d}"]
         rows.append({"h": h, "m": m, "level": 0 if m == 0 else 1 if m == 30 else 2 if m in (15, 45) else 3,
-                     "sme": s, "smeFull": f"Diibmu lea {s}.", "fiShort": fi, "fi": f"Kello on {fi}."})
+                     "sme": s, "smeFull": f"Diibmu lea {s}.", "fiShort": fi, "fi": f"Kello on {fi}.",
+                     "nb": f"Klokka er {NBM[m].format(h=NB[h], n=NB[n])}."})
     return rows
 
 
@@ -93,6 +98,13 @@ def harri_file(text):
 
 if __name__ == "__main__":
     rows = texts()
+    try:  # norjan äänten kestot säilyvät (äänet tehdään erikseen)
+        old = {(r["h"], r["m"]): r for r in json.load(open(os.path.join(HERE, "kello.json")))["rows"]}
+        for r in rows:
+            o = old.get((r["h"], r["m"]), {})
+            if o.get("dn") and o.get("nb") == r["nb"]: r["dn"] = o["dn"]
+            if "d" not in r and "d" in o: r["d"] = o["d"]
+    except (OSError, ValueError, KeyError): pass
     if "--texts-only" not in sys.argv:
         audio(rows)
     json.dump({"source": "GiellaLT lang-sme transcriptor-clock-digit2text (GPL-3.0); suomi: kello.py; äänet Biret (Divvun) ja Harri (fi-tts)",

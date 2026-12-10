@@ -474,7 +474,7 @@ def main():
             search_rows.append((w, "engmt", fold(plain), None))
     fin_mt_rows = eng_mt_table(src, "fin")
     search_rows += [(w, "finmt", fold(fin), None) for w, fin, _ in fin_mt_rows]
-    nob_mt_rows = [r for r in eng_mt_table(src, "nob") if r[2] >= 3]
+    nob_mt_rows = eng_mt_table(src, "nob")  # kaikki tasot kuten suomessa; taso 2 näkyy vain kokeellisella kytkimellä (käyttäjä 09.12.)
     search_rows += [(w, "nobmt", fold(nob), None) for w, nob, _ in nob_mt_rows]
     spa_mt_rows = eng_mt_table(src, "spa")
     search_rows += [(w, "spamt", fold(spa), None) for w, spa, _ in spa_mt_rows]
@@ -566,13 +566,22 @@ def main():
     if os.path.exists(mh):
         dst.execute("CREATE TABLE form_of (word_id INTEGER PRIMARY KEY, base_id INTEGER, tags TEXT) WITHOUT ROWID")
         ids = {(l, s_): i for i, l, s_ in src.execute("SELECT id, sme_lemma, COALESCE(subtype, '') FROM dictionary WHERE pos = 'Pron' ORDER BY id DESC")}
-        have = {i for (i,) in src.execute("SELECT id FROM dictionary WHERE pos = 'Pron'")}
+        # Perussana haetaan sanasta (sanojen id:t vaihtuvat joka tuonnissa, ks. dictionary-ids-shift; sweep 09.12.:
+        # tallennetut id:t osuivat enää 60 sanaan 274:stä); tallennettu id ja alaluokka vain valitsevat samannimisistä
+        by_lemma = collections.defaultdict(list)
+        for i, l, s_ in src.execute("SELECT id, sme_lemma, COALESCE(subtype, '') FROM dictionary WHERE pos = 'Pron' ORDER BY id"):
+            by_lemma[l].append((i, s_))
         fo = []
         for line in open(mh, encoding="utf-8"):
             f = line.rstrip("\n").split("\t")
-            if line.startswith("#") or len(f) != 5 or (f[0], f[1]) not in ids or int(f[3]) not in have:
+            if line.startswith("#") or len(f) != 5 or (f[0], f[1]) not in ids or not by_lemma.get(f[2]):
                 continue
-            fo.append((ids[(f[0], f[1])], int(f[3]), f[4]))
+            cand = by_lemma[f[2]]
+            same = [i for i, s_ in cand if s_ == f[1]]
+            base = cand[0][0] if len(cand) == 1 else same[0] if len(same) == 1 else next((i for i, _ in cand if i == int(f[3])), None)
+            if base is None:
+                continue
+            fo.append((ids[(f[0], f[1])], base, f[4]))
         dst.executemany("INSERT OR IGNORE INTO form_of VALUES (?,?,?)", sorted(fo))
         print(f"Pronominien muotohakusanat: {len(fo)}")
     puu = os.path.join(SCRIPT_DIR, "puuttuvat.tsv")
@@ -668,7 +677,7 @@ def main():
     dst.executemany("INSERT INTO eng_mt VALUES (?,?,?)", eng_mt_rows)
     dst.executemany("INSERT INTO fin_mt VALUES (?,?,?)", fin_mt_rows)
     dst.executemany("INSERT INTO nob_mt VALUES (?,?,?)", nob_mt_rows)
-    print(f"Norjannosehdotukset (kokeellinen, 3+ reittiä): {len(nob_mt_rows)} sanaa" if nob_mt_rows else "nob_mt.tsv puuttuu")
+    print(f"Norjannosehdotukset (kokeellinen; 3+ reittiä aina, 2 kytkimellä): {len(nob_mt_rows)} sanaa" if nob_mt_rows else "nob_mt.tsv puuttuu")
     dst.executemany("INSERT INTO spa_mt VALUES (?,?,?)", spa_mt_rows)
     dst.executemany("INSERT INTO deu_mt VALUES (?,?,?)", deu_mt_rows)
     print(f"Konekäännetty saksa (kokeellinen): {len(deu_mt_rows)} sanaa" if deu_mt_rows else "deu_mt.tsv puuttuu")
