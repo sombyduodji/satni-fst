@@ -34,6 +34,9 @@ import java.util.Map;
  * Valokuvan tekstistä voi hakea sanoja (tekstintunnistus, ks. Ocr).
  */
 public class MainActivity extends Activity {
+    static final int REQUEST_FILE = 43;  // Ocr: 41, 42
+    private android.webkit.ValueCallback<Uri[]> fileCallback;
+
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + HOST + "/index.html";
 
@@ -87,6 +90,29 @@ public class MainActivity extends Activity {
         // Ei venytystä reunojen yli vierittäessä (sovellus ei ole verkkosivu)
         web.setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
         web.setWebViewClient(new Client());
+        // Sivun tiedostonvalinta (<input type=file>): Avaa tiedosto (.satni) ja Avaa linkki -ikkunan QR-koodin kuva.
+        // Ilman tätä WebView ei avannut mitään (puhelintesti 10.12.).
+        web.setWebChromeClient(new android.webkit.WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, android.webkit.ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = callback;
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                String[] types = params.getAcceptTypes();
+                boolean image = types != null && types.length > 0 && types[0] != null && types[0].startsWith("image/");
+                // .satni-tiedostoilla ei ole omaa MIME-tyyppiä: kaikki tiedostot näkyviin
+                intent.setType(image ? "image/*" : "*/*");
+                try {
+                    startActivityForResult(intent, REQUEST_FILE);
+                } catch (ActivityNotFoundException e) {
+                    fileCallback = null;
+                    callback.onReceiveValue(null);
+                    return false;
+                }
+                return true;
+            }
+        });
         // Vain sovelluksen omat sivut latautuvat WebViewiin (ulkoiset linkit avataan muissa sovelluksissa)
         ocr = new Ocr(this, web);
         // DEV: WebView DevTools puhelintesteihin (APK ei ole debuggable, joten ei automaattisesti); BETA ja julkaisu ilman
@@ -342,6 +368,15 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQUEST_FILE) {
+            android.webkit.ValueCallback<Uri[]> cb = fileCallback;
+            fileCallback = null;
+            if (cb != null) {
+                Uri uri = resultCode == Activity.RESULT_OK && data != null ? data.getData() : null;
+                cb.onReceiveValue(uri == null ? null : new Uri[] { uri });
+            }
+            return;
+        }
         if (!ocr.onResult(requestCode, resultCode, data)) {
             super.onActivityResult(requestCode, resultCode, data);
         }

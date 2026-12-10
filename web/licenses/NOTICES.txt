@@ -299,6 +299,10 @@ sql.js 1.10.3 (SQLite compiled to WebAssembly)
   Licence: MIT (vendor/LICENSE-sql.js.txt). SQLite itself is in the
   public domain.
   Source: https://github.com/sql-js/sql.js
+jsQR 1.4.0 (reads a QR code from a picture: Open link or QR code)
+  © Cosmo Wolfe and contributors. Licence: Apache License 2.0
+  (Apache-2.0.txt), unmodified (vendor/jsQR.js).
+  Source: https://github.com/cozmo/jsQR
 
 
 Desktop apps (Linux and Windows) only

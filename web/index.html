@@ -97,6 +97,7 @@
       </section>
       <nav class="menu-links menu-acts">
         <button id="settings-btn" class="menu-act pri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.8H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.8-1.2V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.8h.1a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.2 1.1z"/></svg><span data-i18n="settings">Asetukset</span></button>
+        <button id="openlink-btn" class="menu-act" data-i18n-title="openLinkMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><span data-i18n="openLinkMenu">Avaa linkki</span></button>
         <button id="support-btn" class="menu-act" data-i18n-title="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg><span data-i18n="support">Osallistu ja tue</span></button>
       </nav>
       <div class="menu-foot">
@@ -506,6 +507,12 @@
             <span class="muted small" id="dev-voice-desc" data-i18n="devVoiceDesc"></span></span>
             <input type="checkbox" class="switch" role="switch" id="dev-voice"></label>
           <div class="set-pad dev-voice-test"><button type="button" class="chip-btn" id="dev-voice-test" data-i18n="devVoiceTest">Kokeile laitteen ääntä</button></div>
+        </div>
+        <!-- Verkkosivu: loput sanamuodot (33 Mt) automaattisesti (käyttäjä 10.12.; aloitus.js) -->
+        <div class="set-card" id="px-auto-card" hidden>
+          <label class="switch-row"><span class="switch-text"><span data-i18n="pxAutoT">Lataa kaikki sanamuodot</span>
+            <span class="muted small" data-i18n="pxAutoD"></span></span>
+            <input type="checkbox" class="switch" role="switch" id="px-auto"></label>
         </div>
         <!-- Äänipaketit: Máhtte, Sunná ja sanaäänet (aanipaketit.js: vpRender; käyttäjä 10.12.) -->
         <h3 class="set-h" id="vp-head">Äänipaketit</h3>

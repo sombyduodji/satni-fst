@@ -112,22 +112,33 @@ function renderHome() {
   const nb = box.querySelector("[data-home-next]"); if (nb && nx) nb.onclick = (e) => { e.stopPropagation(); nx.go(); };
 }
 // Verkkosivu: loput sanamuodot (satni-px, 33 Mt) laitteelle pyynnöstä (käyttäjä 10.12.); ei sovelluksissa (mukana)
-let homePxBusy = null;
+let homePxBusy = null, homePxPct = 0;
 function homePxCard() {
   if (IS_ANDROID || IS_DESKTOP || typeof pxWebCached === "undefined" || pxWebCached || typeof caches === "undefined") return "";
   const s = fmtBytes(PX_SIZE);
-  return `<div class="home-card home-px"><p class="home-lbl">${esc(t("pxCardT"))}</p><p class="muted small">${esc(t("pxCardD", s))}</p>
-    <p class="home-px-row"><button type="button" class="chip-btn primary" data-home-px${homePxBusy ? " disabled" : ""}>${esc(homePxBusy || t("pxCardBtn", s))}</button></p></div>`;
+  // Latauksen aikana edistymispalkki (automaattinen lataus ensikäynnillä ja päivityksen jälkeen, käyttäjä 10.12.)
+  const row = homePxBusy
+    ? `<div class="progress home-px-bar"><div style="width:${homePxPct}%"></div></div><p class="muted small home-px-txt">${esc(homePxBusy)}</p>`
+    : `<p class="home-px-row"><button type="button" class="chip-btn primary" data-home-px>${esc(t("pxCardBtn", s))}</button></p>`;
+  return `<div class="home-card home-px"><p class="home-lbl">${esc(t("pxCardT"))}</p><p class="muted small">${esc(t("pxCardD", s))}</p>${row}</div>`;
 }
-async function homePxRun(b) {
+async function homePxRun(b, auto) {
   if (homePxBusy) return;
-  const set = (txt) => { homePxBusy = txt; const x = $("home-box")?.querySelector("[data-home-px]"); if (x) { x.textContent = txt; x.disabled = true; } };
-  set(t("pxCardProg", 0));
+  const set = (p) => {
+    homePxPct = p; homePxBusy = t("pxCardProg", p);
+    const card = $("home-box")?.querySelector(".home-px");
+    if (!card) return;
+    const bar = card.querySelector(".home-px-bar > div"), txt = card.querySelector(".home-px-txt");
+    if (bar && txt) { bar.style.width = p + "%"; txt.textContent = homePxBusy; } else renderHome();
+  };
+  set(0);
   let ok = false;
-  try { ok = await pxWebDownload((p) => set(t("pxCardProg", p))); } catch (e) { ok = false; }
-  homePxBusy = null;
-  toast(t(ok ? "pxCardDone" : "pxCardFail"));
-  renderHome();
+  try { ok = await pxWebDownload(set); } catch (e) { ok = false; }
+  homePxBusy = null; homePxPct = 0;
+  // Automaattisesta latauksesta ilmoitus vain onnistuessa; keskeytyessä kortti tarjoaa painiketta
+  if (ok || !auto) toast(t(ok ? "pxCardDone" : "pxCardFail"));
+  if (ok && typeof pxRefresh === "function") pxRefresh();
+  if ($("home-box")) renderHome();
 }
 // Kortti: otsikko, Kaikki (N) › kun sanoja on enemmän kuin näkyy, ja enintään neljä sanaa merkityksineen
 function homeList(title, items, total, tab) {
@@ -228,3 +239,15 @@ bindHome();
   document.body.classList && new MutationObserver(again).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("change", (e) => { if (e.target.closest?.("#settings-view, #sidebar")) again(); });
 }
+
+// Asetukset: Lataa kaikki sanamuodot -kytkin (vain verkkosivulla; sovelluksissa muodot ovat mukana)
+(() => {
+  const sw = document.getElementById("px-auto"), card = document.getElementById("px-auto-card");
+  if (!sw || !card || IS_ANDROID || IS_DESKTOP || typeof caches === "undefined") return;
+  card.hidden = false;
+  sw.checked = settings.pxAuto !== false;
+  sw.addEventListener("change", () => {
+    settings.pxAuto = sw.checked; saveSettings();
+    if (sw.checked && typeof pxWebCached !== "undefined" && !pxWebCached && !homePxBusy) homePxRun(null, false);
+  });
+})();

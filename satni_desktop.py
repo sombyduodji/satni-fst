@@ -234,7 +234,7 @@ class MainWindow(QMainWindow):
         # Ikkunan koko, paikka ja suurennus säilyvät (Linux: ~/.config/Satni FST/, Windows: rekisteri)
         self.settings = QSettings()
         if not self.restoreGeometry(self.settings.value("window/geometry", QByteArray())):
-            self.resize(1250, 860)
+            self.resize(1200, 860)  # kehys alkaa yli 1200 px:n (styles.css): ensimmäisellä avauksella ei reunoja
         self.view.load(START_URL)
 
     def on_loaded(self, ok):
@@ -254,6 +254,13 @@ def save_download(window, item):
     from PySide6.QtCore import QStandardPaths
     from PySide6.QtWidgets import QFileDialog
     name = os.path.basename(item.downloadFileName() or "lista.satni")
+    # Automaattitestit (SATNI_TEST_SAVE_DIR): tallennus kysymättä, koska näkymättömässä tilassa ikkunaan ei voi vastata
+    test_dir = os.environ.get("SATNI_TEST_SAVE_DIR")
+    if test_dir:
+        item.setDownloadDirectory(test_dir)
+        item.setDownloadFileName(name)
+        item.accept()
+        return
     start = os.path.join(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DownloadLocation) or os.path.expanduser("~"), name)
     path, _ = QFileDialog.getSaveFileName(window, "", start)
     if not path:

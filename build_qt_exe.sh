@@ -74,7 +74,8 @@ else
 fi
 
 # build.sh on jo kasvattanut versiota, jotta .exe ja AppImage saavat saman numeron
-[ -n "$SKIP_VERSION_BUMP" ] || python3 bump_version.py || exit 1
+# Työpöytäversiot eivät käytä Androidin versionCodea: yli 99 päivän commitia ei estä koontia (10.12.)
+[ -n "$SKIP_VERSION_BUMP" ] || SATNI_DEV_CODE_CAP=1 python3 bump_version.py || exit 1
 # --beta: testiversio GitHubin pre-releaseen (BETA_VERSION tai release.py beta), oma nimi ja profiili (satni_desktop.py)
 if [ "$1" = "--beta" ]; then
     BETA_VERSION="${BETA_VERSION:-$(python3 release.py beta)}" || exit 1

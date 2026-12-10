@@ -226,6 +226,8 @@ async function loadPeli() {
     try { const r = await fetch("data/kello.json"); if (r.ok) peli.clock = (await r.json()).rows; } catch (e) { /* ei kellopeliä */ }
     if (window.omSyncPeli) window.omSyncPeli();  // omat listat pelitiloiksi (omat.js)
   }
+  // Omien listojen aiheet (peliTopics): Sanastojen listat mukaan; peli toimii ilman niitäkin
+  if (typeof loadSanastot === "function") { try { await loadSanastot(); } catch (e) { /* ei sanastoja */ } }
   // Guldal: mukana tulevien äänten hakemisto (audio/s/index.json), jotta pelataan vain sanoilla, joilla on ääni
   if (typeof sayIndexReady === "function") { try { peliSay = await sayIndexReady(); } catch (e) { /* ei ääniä */ } }
   return peli;
@@ -259,6 +261,84 @@ function peliPoolAll(mode, sami = "sme") {
   // Oma lista (omat.js): 4. kenttä sanaluokka, jotta väärät vaihtoehdot voi hakea pelin koko sanastosta (peliQuestion)
   const own = String(mode).startsWith("oma-");
   return peliLangWords((set.cats[mode] || []).map((w, i) => [w[0], w[1], w[2], mode === "time" || own ? w[3] || mode : mode, i]), set, mode);
+}
+// Omien listojen aiheet (käyttäjä 10.12.): sanan väärät vaihtoehdot ensin samasta aiheesta (värit, ruoka, eläimet…),
+// jotta oikeaa ei voi päätellä aiheen perusteella. Aiheet: pelin aihepelit (cats), pelin sanojen Sanastot-ryhmä (s:<lista>)
+// ja Sanastojen listat (vain pohjoissaame). Muodot ja lausekkeet (leat, omistus, kellonajat) eivät ole aiheita.
+const PELI_TOPIC_SKIP = new Set(["c:time", "c:tobe", "c:possessive", "s:leat", "s:omistus", "s:kellonajat"]);
+// Tilanne- ja sekalistat (arki, kaupassa, pankissa…): sanat eri aiheista, joten niistä vasta todellisten aiheiden jälkeen
+const PELI_TOPIC_WEAK = new Set(["c:arki", "c:smallwords", "c:verbs", "c:greetings", "c:questions", "s:kaupassa", "s:pankissa",
+  "s:liikkeella", "s:verbit", "s:sidesanat", "s:aikasanat", "s:tervehdykset", "s:kysymykset"]);
+let peliTopicCache = null;
+function peliTopics(sami) {
+  const lang = sanastoLang(), n = Array.isArray(sanastot) ? sanastot.length : 0, key = `${sami}|${lang}|${n}`;
+  if (peliTopicCache?.key === key) return peliTopicCache;
+  const set = peliSet(sami), ui = peliUi(), byWord = new Map(), groups = new Map(), posOf = new Map();
+  for (const w of set.words || []) if (/^(N|V|A|Adv)$/.test(w[3] || "")) posOf.set(w[0], w[3]);
+  const add = (g, e) => {
+    if (PELI_TOPIC_SKIP.has(g) || !e[0] || !e[ui]) return;
+    let a = groups.get(g);
+    if (!a) groups.set(g, (a = []));
+    if (a.some((x) => x[0] === e[0])) return;
+    a.push(e);
+    let t = byWord.get(e[0]);
+    if (!t) byWord.set(e[0], (t = new Set()));
+    t.add(g);
+  };
+  for (const [cat, list] of Object.entries(set.cats || {})) {
+    if (cat.startsWith("oma-")) continue;
+    for (const w of peliLangWords(list, set, cat)) add("c:" + cat, [w[0], w[1], w[2], posOf.get(w[0]) || ""]);
+  }
+  for (const w of peliLangWords(set.words || [], set)) if (String(w[3]).startsWith("s:")) add(w[3], [w[0], w[1], w[2], ""]);
+  if (sami !== "smn" && n) for (const l of sanastot) for (const r of l.rows || []) for (const x of r.sme || []) {
+    if (!x || !x.w || !x.w[0]) continue;
+    const fi = x.fi || r.fi?.[0] || "", other = (lang === "en" ? x.en || r.en?.[0] : x.nb || r.nb?.[0]) || "";
+    add("s:" + l.id, [x.w[0], fi, other, posOf.get(x.w[0]) || ""]);
+  }
+  // Sanaluokka sanakirjasta niille aiheiden sanoille, joilla sitä ei pelin sanoissa ole (Sanastot, aihepelit): verbille ei
+  // tarjota substantiivia (testi 10.12.: syödä -> haarukka). Pohjoissaamen sanakirja; ilman tietokantaa ilman sanaluokkaa.
+  try {
+    const miss = [...new Set([...groups.values()].flat().filter((e) => !e[3]).map((e) => e[0]))];
+    const found = new Map();
+    for (let i = 0; sami !== "smn" && typeof all === "function" && i < miss.length; i += 400) {
+      const part = miss.slice(i, i + 400);
+      for (const r of all(`SELECT sme_lemma, pos FROM dictionary WHERE sme_lemma IN (${part.map(() => "?").join(",")}) AND pos IN ('N','V','A','Adv')`, part))
+        if (!found.has(r.sme_lemma)) found.set(r.sme_lemma, r.pos);
+    }
+    for (const list of groups.values()) for (const e of list) if (!e[3] && found.has(e[0])) e[3] = found.get(e[0]);
+  } catch (e) { /* ei tietokantaa: sanaluokat pelin sanoista */ }
+  return (peliTopicCache = { key, byWord, groups });
+}
+// Sanan aiheiden muut sanat: ensin aihe, jossa on eniten saman oman listan sanoja (lista kertoo, mitä aihetta tarkoitetaan:
+// leipä ruokalistalla on ruokaa, ei kaupan sanastoa), aiheen sisällä sekoitettuna; sanaluokka sama, kun se tiedetään molemmista
+function peliTopicWords(sami, item, listWords) {
+  const tp = peliTopics(sami), ui = peliUi(), inList = new Set(listWords || []);
+  const score = (g) => (tp.groups.get(g) || []).reduce((n, e) => n + (inList.has(e[0]) ? 1 : 0), 0);
+  const rank = (gs) => [...gs].map((g) => [g, PELI_TOPIC_WEAK.has(g) ? 0 : 1, score(g), Math.random()])
+    .sort((x, y) => y[1] - x[1] || y[2] - x[2] || x[3] - y[3]).map((x) => x[0]);
+  // Yksi sana -> vain yhden sanan vaihtoehdot (testi 10.12.: joulusanalle tarjottiin "Sávvat buriid juovllaid…" ja
+  // "lávlut juovlalávlagiid"); lauseke saa lausekkeita
+  const words = (x) => String(x || "").trim().split(/\s+/).length;
+  const single = words(item[0]) === 1 && words(item[ui]) === 1;
+  const pos = /^(N|V|A|Adv)$/.test(item[3] || "") ? item[3] : "";
+  const seen = new Set([item[0]]), out = [];
+  const take = (gs) => {
+    for (const g of gs) for (const e of shuffle([...(tp.groups.get(g) || [])])) {
+      if (seen.has(e[0]) || (pos && e[3] && e[3] !== pos) || /[!?]/.test(e[0] + e[ui])) continue;
+      if (single && (words(e[0]) > 1 || words(e[ui]) > 1)) continue;
+      seen.add(e[0]);
+      out.push(e);
+    }
+  };
+  take(rank(tp.byWord.get(item[0]) || []));
+  // Listan pääaihe (vähintään kaksi listan sanaa samassa aiheessa) myös sanalle, jolla ei ole omaa aihetta tai jonka
+  // aiheessa on vähän sanoja (testi 10.12.: násti joululistalla sai vaihtoehdoiksi gálvu ja oahpahus)
+  if (out.length < 6 && inList.size > 1) {
+    const all = new Set();
+    for (const w of inList) for (const g of tp.byWord.get(w) || []) all.add(g);
+    take(rank([...all].filter((g) => score(g) >= 2 && !PELI_TOPIC_WEAK.has(g))));
+  }
+  return out;
 }
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // Sanapakka: jokainen sana kerran ennen toistoa, uusi kierros uudessa järjestyksessä; edellisen kierroksen viimeinen
@@ -312,7 +392,9 @@ function peliQuestion(run) {
   if (String(run.mode).startsWith("oma-")) {
     const set = peliSet(sami), inList = new Set(pool.map((w) => w[0]));
     const dict = peliLangWords(set.words, set).filter((w) => w[3] === item[3] && !inList.has(w[0]) && w[ui]).map((w) => [w[0], w[1], w[2], w[3]]);
-    same = shuffle(same.slice(0, 1).concat(shuffle(dict).slice(0, 12)));
+    // Aihe ensin (käyttäjä 10.12.): kaksi samasta aiheesta, yksi omalta listalta, sitten lisää aiheesta ja lopuksi sanaluokasta
+    const topic = peliTopicWords(sami, item, pool.map((w) => w[0]));
+    same = topic.slice(0, 2).concat(same.slice(0, 1), topic.slice(2, 10), shuffle(dict).slice(0, 12));
   }
   const rest = shuffle(pool.filter((w) => w[3] !== item[3]));
   const opts = [item], seen = new Set([shown(item)]);

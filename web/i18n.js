@@ -230,6 +230,7 @@ const UI_TEXTS = {
     unpacking: "Puretaan…", mtTag: "kone", moreHits: (n) => `+${n} ${n === 1 ? "muu osuma" : "muuta osumaa"}`, tabGrade: "Aste", tabFamilyShort: "Perhe", tabRawShort: "Kaikki", loadRetrying: "Lataus pysähtyi, yritetään uudelleen…", loadStalled: "Sanakirjan avaaminen pysähtyi. Sulje sovellus kokonaan ja avaa se uudelleen.",
     loadFailed: (status) => `Sanakirjan lataus epäonnistui (${status})`,
     loadRetryBtn: "Yritä uudelleen", loadRetryNote: "Tarkistaa, onko uusi sanakirja saatavilla, ja lataa sen.",
+    pxAutoT: "Lataa kaikki sanamuodot", pxAutoD: "Omistusliitemuodot ja vertailuasteiden sijamuodot (33 Mt) ladataan taustalla sanakirjan jälkeen ja päivitysten jälkeen. Ei mobiiliverkossa.",
     pxCardT: "Lataa loput sanamuodot", pxCardD: (s) => `Omistusliitemuodot ja vertailuasteiden sijamuodot (${s}). Sen jälkeen ne löytyvät haulla myös ilman verkkoa.`,
     pxCardBtn: (s) => `Lataa (${s})`, pxCardProg: (p) => `Ladataan… ${p} %`, pxCardDone: "Kaikki sanamuodot ladattu", pxCardFail: "Lataus keskeytyi. Yritä uudelleen.",
     loadFailedLong: (msg) => `Sanakirjan lataus epäonnistui: ${msg}`,
@@ -361,7 +362,7 @@ const UI_TEXTS = {
     // Tietoa-ikkuna. Ääntämisen kuvaus on sovittu Divvunin kanssa (2026-10-29), älä muuta sisältöä.
     aboutWeb: (v) => (v ? `Versio ${v} (web)` : "Web-versio"), aboutDesktop: (v) => `Versio ${v} (työpöytä)`,
     aboutAndroid: (v) => `Versio ${v} (Android)`,
-    home: "Aloitussivulle", madeBy: "Tekijä:", sendFeedback: "Lähetä palautetta", feedbackIntro: "Virheet, puuttuvat sanat, käännöskorjaukset ja ideat ovat tervetulleita.", feedbackOpenMail: "Avaa sähköposti", feedbackGithub: "Tee ilmoitus GitHubissa", feedbackSubject: "Sátni FST -palaute", support: "Osallistu ja tue",
+    home: "Aloitussivulle", madeBy: "Tekijä:", openLinkMenu: "Avaa linkki", sendFeedback: "Lähetä palautetta", feedbackIntro: "Virheet, puuttuvat sanat, käännöskorjaukset ja ideat ovat tervetulleita.", feedbackOpenMail: "Avaa sähköposti", feedbackGithub: "Tee ilmoitus GitHubissa", feedbackSubject: "Sátni FST -palaute", support: "Osallistu ja tue",
     aboutBody: `<p class="about-tagline">Pohjoissaamen taivutin ja sanakirja, joka perustuu avoimeen lähdekoodiin.</p>
       <h3>Tekijä</h3>
       <p><strong>Juha Somby</strong><br>
@@ -612,6 +613,7 @@ const UI_TEXTS = {
     unpacking: "Pakker ut…", mtTag: "maskin", moreHits: (n) => `+${n} ${n === 1 ? "annet treff" : "andre treff"}`, tabGrade: "Stadium", tabFamilyShort: "Familie", tabRawShort: "Alle", loadRetrying: "Lastingen stoppet, prøver på nytt…", loadStalled: "Åpningen av ordboka stoppet. Lukk appen helt og åpne den igjen.",
     loadFailed: (status) => `Kunne ikke laste ordboken (${status})`,
     loadRetryBtn: "Prøv igjen", loadRetryNote: "Sjekker om en ny ordbok er tilgjengelig, og laster den ned.",
+    pxAutoT: "Last ned alle ordformer", pxAutoD: "Possessivformer og kasusformer av gradbøyde adjektiv (33 MB) lastes ned i bakgrunnen etter ordboka og etter oppdateringer. Ikke på mobilnett.",
     pxCardT: "Last ned resten av ordformene", pxCardD: (s) => `Possessivformer og kasusformer av gradbøyde adjektiv (${s}). Deretter finnes de i søket, også uten nett.`,
     pxCardBtn: (s) => `Last ned (${s})`, pxCardProg: (p) => `Laster ned… ${p} %`, pxCardDone: "Alle ordformer er lastet ned", pxCardFail: "Nedlastingen stoppet. Prøv igjen.",
     loadFailedLong: (msg) => `Kunne ikke laste ordboken: ${msg}`,
@@ -740,7 +742,7 @@ const UI_TEXTS = {
     // Oversettelse av den finske teksten som er avtalt med Divvun (2026-10-29)
     aboutWeb: (v) => (v ? `Versjon ${v} (nett)` : "Nettversjon"), aboutDesktop: (v) => `Versjon ${v} (skrivebord)`,
     aboutAndroid: (v) => `Versjon ${v} (Android)`,
-    home: "Til startsiden", madeBy: "Laget av", sendFeedback: "Send tilbakemelding", feedbackIntro: "Feil, manglende ord, rettelser av oversettelser og ideer er velkomne.", feedbackOpenMail: "Åpne e-post", feedbackGithub: "Meld fra på GitHub", feedbackSubject: "Tilbakemelding om Sátni FST", support: "Bidra og støtt",
+    home: "Til startsiden", madeBy: "Laget av", openLinkMenu: "Åpne lenke", sendFeedback: "Send tilbakemelding", feedbackIntro: "Feil, manglende ord, rettelser av oversettelser og ideer er velkomne.", feedbackOpenMail: "Åpne e-post", feedbackGithub: "Meld fra på GitHub", feedbackSubject: "Tilbakemelding om Sátni FST", support: "Bidra og støtt",
     aboutBody: `<p class="about-tagline">Nordsamisk bøyingsverktøy og ordbok basert på åpen kildekode.</p>
       <h3>Laget av</h3>
       <p><strong>Juha Somby</strong><br>
@@ -992,6 +994,7 @@ UI_TEXTS.en = {
   unpacking: "Unpacking…", mtTag: "machine", moreHits: (n) => `+${n} other ${n === 1 ? "result" : "results"}`, tabGrade: "Grade", tabFamilyShort: "Family", tabRawShort: "All", loadRetrying: "Loading stopped, trying again…", loadStalled: "Opening the dictionary stopped. Close the app completely and open it again.",
   loadFailed: (status) => `Loading the dictionary failed (${status})`,
   loadRetryBtn: "Try again", loadRetryNote: "Checks whether a new dictionary is available and downloads it.",
+  pxAutoT: "Download all word forms", pxAutoD: "Possessive forms and case forms of comparatives and superlatives (33 MB) download in the background after the dictionary and after updates. Not on mobile data.",
   pxCardT: "Download the remaining word forms", pxCardD: (s) => `Possessive forms and case forms of comparatives and superlatives (${s}). After that, search finds them offline too.`,
   pxCardBtn: (s) => `Download (${s})`, pxCardProg: (p) => `Downloading… ${p} %`, pxCardDone: "All word forms downloaded", pxCardFail: "The download stopped. Try again.",
   loadFailedLong: (msg) => `Loading the dictionary failed: ${msg}`,
@@ -1119,7 +1122,7 @@ UI_TEXTS.en = {
   // Tietoa-ikkuna. Ääntämisen kuvaus on sovittu Divvunin kanssa (2026-10-29), älä muuta sisältöä.
   aboutWeb: (v) => (v ? `Version ${v} (web)` : "Web version"), aboutDesktop: (v) => `Version ${v} (desktop)`,
   aboutAndroid: (v) => `Version ${v} (Android)`,
-  home: "To the start page", madeBy: "Made by:", sendFeedback: "Send feedback", feedbackIntro: "Errors, missing words, translation fixes and ideas are welcome.", feedbackOpenMail: "Open email", feedbackGithub: "Report on GitHub", feedbackSubject: "Sátni FST feedback", support: "Take part and support",
+  home: "To the start page", madeBy: "Made by:", openLinkMenu: "Open link", sendFeedback: "Send feedback", feedbackIntro: "Errors, missing words, translation fixes and ideas are welcome.", feedbackOpenMail: "Open email", feedbackGithub: "Report on GitHub", feedbackSubject: "Sátni FST feedback", support: "Take part and support",
   aboutBody: `<p class="about-tagline">A North Sámi inflector and dictionary based on open-source software.</p>
     <h3>Author</h3>
     <p><strong>Juha Somby</strong><br>

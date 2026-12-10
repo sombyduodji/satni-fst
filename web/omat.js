@@ -47,7 +47,7 @@ const OM_TEXTS = {
     recvTitle: "Jaettu lista", recvFound: (n, k) => `${n} ${n === 1 ? "sana" : "sanaa"} · ${k} löytyy sanakirjasta`, recvMore: (n) => `+ ${n} muuta`,
     saveTo: "Tallenna omiin listoihin", saveShort: "Tallenna", nameTaken: (s) => `Sinulla on jo lista tällä nimellä. Ehdotus: ${s}`, saved: "Tallennettu omiin listoihin",
     savedBody: "Harjoittele ja Pelaa toimivat heti. Äänet voi ladata laitteelle nyt tai myöhemmin listan ratasvalikosta.", openList: "Avaa lista",
-    badLink: "Linkkiä ei voitu lukea. Se voi olla katkennut viestissä.", badFile: "Tiedosto ei ole Sátni FST:n sanalista.",
+    badLink: "Linkkiä ei voitu lukea. Se voi olla katkennut viestissä.", badFile: "Tiedosto ei ole Sátni FST:n sanalista.", olTitle: "Avaa jaettu linkki", olIntro: "Liitä Sátni FST:n jakolinkki (lista, sanasto, harjoitus tai peli), valitse kuva QR-koodista tai avaa .satni-tiedosto.", olLabel: "Linkki", olOpen: "Avaa", olQr: "QR-koodin kuva", olFile: ".satni-tiedosto", olDrop: "Voit myös vetää kuvan tai tiedoston tähän.", olNoQr: "Kuvasta ei löytynyt QR-koodia. Kokeile tarkempaa kuvaa, jossa koodi näkyy kokonaan.", olNotSatni: "Tämä ei ole Sátni FST:n jakolinkki.", olEmpty: "Liitä ensin linkki.", olReading: "Luetaan QR-koodia…",
     sendSubject: (n) => `Lista pysyväksi: ${n}`, sendIntro: "Ehdotan tätä listaa Sátni FST:n pysyväksi sanastoksi.",
     linkList: "Jaa linkki", shareGame: "Jaa peli", shareHarj: "Jaa harjoitus", linkGame: "Jaa linkki tähän peliin", linkHarj: "Jaa linkki tähän harjoitukseen", harjNA: "Harjoitus toimii, kun sovelluksen kieli on suomi, norja tai englanti ja saame on pohjoissaame.", practice: "Harjoittele", play: "Pelaa", manage: "Omat listat", manageSub: (n) => (n ? `${n} ${n === 1 ? "lista" : "listaa"}` : "Ei listoja"),
     manageIntro: "Omat sanalistat näkyvät Sanastoissa, Harjoittelussa ja Peleissä.", openSanastot: "Avaa", dropHere: "Pudota .satni-tiedosto tähän",
@@ -89,7 +89,7 @@ const OM_TEXTS = {
     recvTitle: "Delt liste", recvFound: (n, k) => `${n} ord · ${k} finnes i ordboka`, recvMore: (n) => `+ ${n} til`,
     saveTo: "Lagre i egne lister", saveShort: "Lagre", nameTaken: (s) => `Du har allerede en liste med dette navnet. Forslag: ${s}`, saved: "Lagret i egne lister",
     savedBody: "Øv og Spill virker med en gang. Lyd kan lastes ned nå eller senere fra tannhjulmenyen.", openList: "Åpne listen",
-    badLink: "Lenken kunne ikke leses. Den kan ha blitt kuttet i meldingen.", badFile: "Filen er ikke en ordliste fra Sátni FST.",
+    badLink: "Lenken kunne ikke leses. Den kan ha blitt kuttet i meldingen.", badFile: "Filen er ikke en ordliste fra Sátni FST.", olTitle: "Åpne delt lenke", olIntro: "Lim inn en delingslenke fra Sátni FST (liste, ordliste, øvelse eller spill), velg et bilde av en QR-kode eller åpne en .satni-fil.", olLabel: "Lenke", olOpen: "Åpne", olQr: "Bilde av QR-kode", olFile: ".satni-fil", olDrop: "Du kan også dra et bilde eller en fil hit.", olNoQr: "Fant ingen QR-kode i bildet. Prøv et skarpere bilde der hele koden vises.", olNotSatni: "Dette er ikke en delingslenke fra Sátni FST.", olEmpty: "Lim inn en lenke først.", olReading: "Leser QR-koden…",
     sendSubject: (n) => `Liste som fast ordliste: ${n}`, sendIntro: "Jeg foreslår denne listen som fast ordliste i Sátni FST.",
     linkList: "Del lenke", shareGame: "Del spillet", shareHarj: "Del øvelsen", linkGame: "Del lenke til dette spillet", linkHarj: "Del lenke til denne øvelsen", harjNA: "Øvelsen fungerer når appens språk er finsk, norsk eller engelsk og samisk er nordsamisk.", practice: "Øv", play: "Spill", manage: "Egne lister", manageSub: (n) => (n ? `${n} ${n === 1 ? "liste" : "lister"}` : "Ingen lister"),
     manageIntro: "Egne ordlister vises i Ordlister, Øv og Spill.", openSanastot: "Åpne", dropHere: "Slipp en .satni-fil her",
@@ -131,7 +131,7 @@ const OM_TEXTS = {
     recvTitle: "Shared list", recvFound: (n, k) => `${n} ${n === 1 ? "word" : "words"} · ${k} found in the dictionary`, recvMore: (n) => `+ ${n} more`,
     saveTo: "Save to your lists", saveShort: "Save", nameTaken: (s) => `You already have a list with this name. Suggestion: ${s}`, saved: "Saved to your lists",
     savedBody: "Practice and Play work right away. Download audio now or later from the list's cogwheel menu.", openList: "Open list",
-    badLink: "The link couldn't be read. It may have been cut off in the message.", badFile: "This file isn't a Sátni FST word list.",
+    badLink: "The link couldn't be read. It may have been cut off in the message.", badFile: "This file isn't a Sátni FST word list.", olTitle: "Open a shared link", olIntro: "Paste a Sátni FST share link (list, word list, practice or game), pick a picture of a QR code or open a .satni file.", olLabel: "Link", olOpen: "Open", olQr: "QR code picture", olFile: ".satni file", olDrop: "You can also drag a picture or a file here.", olNoQr: "No QR code found in the picture. Try a sharper picture that shows the whole code.", olNotSatni: "This isn't a Sátni FST share link.", olEmpty: "Paste a link first.", olReading: "Reading the QR code…",
     sendSubject: (n) => `Permanent list suggestion: ${n}`, sendIntro: "I suggest this list as a permanent word list in Sátni FST.",
     linkList: "Share link", shareGame: "Share game", shareHarj: "Share practice", linkGame: "Share a link to this game", linkHarj: "Share a link to this practice", harjNA: "Practice works when the app language is Finnish, Norwegian or English and the Sámi language is North Sámi.", practice: "Practice", play: "Play", manage: "Your lists", manageSub: (n) => (n ? `${n} ${n === 1 ? "list" : "lists"}` : "No lists"),
     manageIntro: "Your word lists show in Word lists, Practice and Games.", openSanastot: "Open", dropHere: "Drop a .satni file here",
@@ -938,7 +938,35 @@ function omCfgDec(s) {
 }
 window.omCfgEnc = omCfgEnc;
 // Pelin ja harjoituksen jako (minipeli.js, harjoitus.js)
-window.omShareBuiltin = (kind, id, title, head) => omShare({ kind, id, title, head, raw: true });
+// Oma lista pelin tai harjoituksen linkissä (käyttäjä 10.12.: jaettu peli omalla listalla ei toiminut toisella laitteella,
+// koska linkissä oli vain listan tunniste). Listan sanat mukaan samana koodina kuin listan linkissä:
+// peli <tila>~...~L<koodi>, harjoitus { u: { oma-...: koodi } }
+async function omEmbedLists(kind, id) {
+  try {
+    if (kind === "peli") {
+      const [mode, ...opt] = String(id).split("~");
+      const o = mode.startsWith("oma-") ? omByUid(mode.slice(4)) : null;
+      return o && o.w.length ? [mode, ...opt.filter((x) => !x.startsWith("L")), "L" + await omEncode(o.n, o.w)].join("~") : id;
+    }
+    if (kind === "harjoittele" && String(id).startsWith("~")) {
+      const c = omCfgDec(id), u = {};
+      if (!c || !Array.isArray(c.l)) return id;
+      for (const l of c.l) { const o = String(l).startsWith("oma-") ? omByUid(l.slice(4)) : null; if (o && o.w.length) u[l] = await omEncode(o.n, o.w); }
+      return Object.keys(u).length ? omCfgEnc({ ...c, u }) : id;
+    }
+  } catch (e) { /* ilman listaa */ }
+  return id;
+}
+window.omShareBuiltin = async (kind, id, title, head) => omShare({ kind, id: await omEmbedLists(kind, id), title, head, raw: true });
+// Linkin oma lista tälle laitteelle: sama tunniste tai samat sanat jo tallessa -> se; muuten tallennusikkuna.
+// Palauttaa listan tunnisteen (oma-...) tai null (peruttu tai rikkinäinen koodi).
+async function omEnsureList(id, code) {
+  if (!String(id).startsWith("oma-") || omByUid(id.slice(4))) return id;
+  if (typeof code !== "string") return null;
+  let data;
+  try { data = await omDecode(code); } catch (e) { toast(omT("badLink")); return null; }
+  return new Promise((res) => omReceive(data, res, () => res(null)));
+}
 window.omT = omT;
 const omListHash = (code) => "#/lista/" + code;
 // Valmiin listan, harjoituksen tai pelin linkki (jäädytetty tunniste)
@@ -1063,9 +1091,12 @@ async function omSendSatni(uid) {
 }
 
 // --- Vastaanotto: linkki, tiedosto tai jaettu teksti -> esikatselu, nimi ja Tallenna omiin listoihin ---
-function omReceive(data) {
+function omReceive(data, after = null, onCancel = null) {
   const words = (data.w || []).filter((w) => w && w.l).slice(0, OM_MAX_WORDS);
-  if (!words.length) { toast(omT("badLink")); return; }
+  if (!words.length) { toast(omT("badLink")); if (onCancel) onCancel(); return; }
+  // Pelin tai harjoituksen linkki: samat sanat jo omana listana -> suoraan peliin (ei toista kopiota)
+  const same = after && omAll().find((o) => o.w.length === words.length && o.w.every((w, i) => w.l === words[i].l));
+  if (same) { after(omId(same)); return; }
   const fake = { w: words };
   const rows = omResolve(fake);
   const found = rows.filter((x) => x.ok).length, lang = omLang();
@@ -1081,6 +1112,8 @@ function omReceive(data) {
     `<label class="om-lab">${esc(omT("expire"))}${omExpSelect()}</label><p class="om-err" hidden></p>` +
     `<div class="dialog-actions om-even">${omBtn("cancel", omT("cancel"))}${omBtn("save", omT("saveShort"), "primary")}</div>`, "om-recv");
   const inp = d.querySelector(".om-name"), err = d.querySelector(".om-err");
+  let saved = false;
+  if (onCancel) d.addEventListener("close", () => { if (!saved) onCancel(); }, { once: true });
   inp.addEventListener("input", () => { err.hidden = true; });
   d.addEventListener("click", (e) => {
     const a = e.target.closest("[data-om-act]")?.dataset.omAct;
@@ -1091,9 +1124,12 @@ function omReceive(data) {
     const o = omCreate(name, rows.map((x) => ({ l: x.w.l, p: x.w.p, fi: x.fi || x.w.fi, nb: x.nb || x.w.nb, en: x.en || x.w.en })));
     const x = omExpFrom(d.querySelector(".om-exp").value);
     if (o && x) { o.x = x; omSave(); }
+    saved = !!o;
     d.close();
-    // Lista auki heti (käyttäjä 10.12.); äänet listan Tarkista äänet -painikkeesta
-    if (o) { toast(omT("saved")); omOpenList(omId(o)); }
+    if (!o) return;
+    toast(omT("saved"));
+    // Pelin tai harjoituksen linkki jatkaa peliin; muuten lista auki heti (käyttäjä 10.12.)
+    if (after) after(omId(o)); else omOpenList(omId(o));
   });
 }
 function omSaved(o) {
@@ -1164,13 +1200,30 @@ function omRoute(hash) {
       if (typeof closeAllViews === "function") closeAllViews();
       // Jaettu harjoitus asetuksineen (~...) tai pelkkä lista
       const cfg = id.startsWith("~") ? omCfgDec(id) : null;
+      // Linkin omat listat ensin tälle laitteelle (omEmbedLists); tallennetun listan tunniste korvaa lähettäjän
+      if (cfg && Array.isArray(cfg.l) && cfg.u && typeof cfg.u === "object") {
+        const l = [], s = {};
+        for (const x of cfg.l) {
+          const nid = String(x).startsWith("oma-") ? await omEnsureList(x, cfg.u[x]) : x;
+          if (!nid) continue;
+          l.push(nid);
+          if (cfg.s && cfg.s[x]) s[nid] = cfg.s[x];
+        }
+        if (!l.length) return;
+        cfg.l = l; if (cfg.s) cfg.s = s; delete cfg.u;
+      }
+      // Sanastot ladattuina ennen harjoitusta: uudella laitteella harjoituksen näkymä kaatui niitä odottamatta (testi 10.12.)
+      await loadSanastot().catch(() => {});
       if (typeof harjAvailable === "function" && harjAvailable()) { openSanastot(); if (cfg) openHarjShared(cfg); else openHarj(id); }
       else if (!cfg) omOpenList(id); else toast(omT("harjNA"));
     } else if (kind === "peli") {
       if (typeof closeAllViews === "function") closeAllViews();
       // pelitapa~asetukset: c = monivalinta, w = kirjoitus, l = kuuntelu, m = muistipeli (zN = parien määrä);
       // t = 60 s, d = sanelu; i = inarinsaame, s = pohjoissaame
-      const [mode, ...opt] = id.split("~");
+      const [mode0, ...opt0] = id.split("~");
+      const lp = opt0.find((x) => x.startsWith("L")), opt = opt0.filter((x) => !x.startsWith("L"));
+      const mode = mode0.startsWith("oma-") && lp ? await omEnsureList(mode0, lp.slice(1)) : mode0;
+      if (!mode) return;  // tallennus peruttu
       if (typeof peliOpenShared === "function") peliOpenShared(mode, opt);
       else { if (typeof peliApplyShared === "function") peliApplyShared(opt); peliOpenMode(mode); }
     }
@@ -1491,7 +1544,107 @@ if ("launchQueue" in window) {
   window.launchQueue.setConsumer(async (p) => { for (const h of p.files || []) { try { omReadFile(await h.getFile()); } catch (e) { /* ei tiedostoa */ } } });
 }
 
+// --- Avaa linkki (valikko): jakolinkin liittäminen, QR-koodin kuva tai .satni-tiedosto. Windowsin ja Linuxin
+// sovellus eivät saa linkkejä selaimesta eivätkä lue QR-koodia kameralla (käyttäjä 10.12.); toimii myös webissä ja Androidissa.
+let omJsQr = null;
+function omLoadJsQr() {
+  if (window.jsQR) return Promise.resolve(window.jsQR);
+  if (!omJsQr) omJsQr = new Promise((ok, fail) => {
+    const sc = document.createElement("script");
+    sc.src = "vendor/jsQR.js";
+    sc.onload = () => (window.jsQR ? ok(window.jsQR) : fail(new Error("jsQR")));
+    sc.onerror = () => { omJsQr = null; fail(new Error("jsQR")); };
+    document.head.appendChild(sc);
+  });
+  return omJsQr;
+}
+async function omQrFromImage(file) {
+  const jsQR = await omLoadJsQr();
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = url; });
+    // Suuri kuva pienennetään (nopeus, muisti); pieni koodi isossa valokuvassa: kokeillaan useampaa kokoa
+    for (const max of [1600, 900, 2600]) {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);  // läpinäkyvä PNG: tausta valkoiseksi
+      ctx.drawImage(img, 0, 0, w, h);
+      const r = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: "attemptBoth" });
+      if (r && r.data) return r.data;
+      if (k === 1) break;  // alkuperäinen koko jo kokeiltu
+    }
+    return null;
+  } finally { URL.revokeObjectURL(url); }
+}
+function omOpenLinkText(text) {
+  text = String(text || "").trim();
+  if (!/#\/(lista|sanasto|harjoittele|peli)\/[A-Za-z0-9._~%-]+/.test(text) && !/^\s*\{\s*"satni"\s*:\s*"lista"/.test(text)) return false;
+  return typeof openShared === "function" && openShared(text) !== false;
+}
+function omOpenLinkDialog() {
+  if (typeof closeDrawer === "function") closeDrawer();
+  const d = omDialog(`<h2>${esc(omT("olTitle"))}</h2><p class="muted small">${esc(omT("olIntro"))}</p>` +
+    `<label class="om-lab">${esc(omT("olLabel"))}<input type="text" class="om-name ol-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…"></label>` +
+    `<p class="om-err" hidden></p>` +
+    `<div class="ol-alt">${omBtn("qr", omT("olQr"))}${omBtn("file", omT("olFile"))}</div><p class="muted small ol-drop">${esc(omT("olDrop"))}</p>` +
+    `<div class="dialog-actions">${omBtn("cancel", omT("cancel"))}${omBtn("ok", omT("olOpen"), "primary")}</div>`, "ol-dlg");
+  const inp = d.querySelector(".ol-link"), err = d.querySelector(".om-err");
+  const fail = (k) => { err.textContent = omT(k); err.hidden = false; };
+  inp.addEventListener("input", () => { err.hidden = true; });
+  const go = (text) => {
+    if (!d.open) return;
+    if (!String(text || "").trim()) { fail("olEmpty"); inp.focus(); return; }
+    d.close();
+    if (!omOpenLinkText(text)) { omOpenLinkDialog(); const n = omLastDlg?.d; if (n) { n.querySelector(".ol-link").value = String(text).slice(0, 4000); n.querySelector(".om-err").textContent = omT("olNotSatni"); n.querySelector(".om-err").hidden = false; } }
+  };
+  const fromFile = async (f) => {
+    if (!f) return;
+    if (/^image\//.test(f.type) || /\.(png|jpe?g|gif|webp|bmp)$/i.test(f.name)) {
+      if (f.size > 25e6) { fail("olNoQr"); return; }
+      err.textContent = omT("olReading"); err.hidden = false;
+      let txt = null;
+      try { txt = await omQrFromImage(f); } catch (e) { txt = null; }
+      if (!txt) { fail("olNoQr"); return; }
+      inp.value = txt;
+      go(txt);
+    } else { d.close(); omReadFile(f); }
+  };
+  const pick = (accept) => {
+    const fi = document.createElement("input");
+    fi.type = "file"; fi.accept = accept;
+    fi.onchange = () => fromFile(fi.files && fi.files[0]);
+    fi.click();
+  };
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go(inp.value); } });
+  // Liitetty kuva (kuvakaappaus leikepöydältä): QR-koodi luetaan suoraan
+  d.addEventListener("paste", (e) => {
+    const it = [...(e.clipboardData?.items || [])].find((i) => i.kind === "file" && /^image\//.test(i.type));
+    if (it) { e.preventDefault(); fromFile(it.getAsFile()); }
+  });
+  d.addEventListener("dragover", (e) => { e.preventDefault(); d.classList.add("ol-over"); });
+  d.addEventListener("dragleave", () => d.classList.remove("ol-over"));
+  d.addEventListener("drop", (e) => {
+    e.preventDefault(); d.classList.remove("ol-over");
+    const f = e.dataTransfer?.files?.[0];
+    if (f) fromFile(f); else { const t = e.dataTransfer?.getData("text/plain"); if (t) { inp.value = t; go(t); } }
+  });
+  d.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-om-act]")?.dataset.omAct;
+    if (a === "cancel") d.close();
+    else if (a === "ok") go(inp.value);
+    else if (a === "qr") pick("image/*");
+    else if (a === "file") pick(".satni,application/json,text/plain");
+  });
+  // Kohdistus vain hiirellä käytettäessä: puhelimen näppäimistö peittäisi painikkeet
+  if (matchMedia("(pointer: fine)").matches) setTimeout(() => inp.focus(), 50);
+  return d;
+}
+window.omOpenLinkDialog = omOpenLinkDialog;
+
 function omInit() {
+  document.getElementById("openlink-btn")?.addEventListener("click", omOpenLinkDialog);
   omAll();
   omSync();
   omBindSanastot();

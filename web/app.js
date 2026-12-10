@@ -52,7 +52,7 @@ const state = { query: "", results: [], index: 0, word: null, paradigm: null, gr
 // --- Asetukset, historia ja suosikit (selaimen localStorage) ---
 
 const DEFAULT_SETTINGS = {
-  theme: "auto", voice: "Biret", uiLang: "fi", lang: "fin", showGrade: true, game: true, gameMute: false, gameSmn: false, history: [], favourites: [],
+  theme: "auto", pxAuto: true, voice: "Biret", uiLang: "fi", lang: "fin", showGrade: true, game: true, gameMute: false, gameSmn: false, history: [], favourites: [],
   // Muut kielet (asetus valikossa): niiden käännökset näkyvät sanakortissa pääkäännöksen lisäksi; oletuksena
   // ei yhtään. Hakuun ne eivät vaikuta.
   extraLangs: [],
@@ -1240,6 +1240,11 @@ function applyChannelDefaults() {
   return tag === "BETA";
 }
 function showChannelNotice() {
+  // Jaettu lista, harjoitus tai peli voi avautua samalla hetkellä (ensikäynnistys linkistä): BETA-ilmoitus odottaa,
+  // kunnes muut ikkunat on suljettu, eikä peitä vastaanottoa (käyttäjä 10.12.)
+  const other = [...document.querySelectorAll("dialog[open]")].find((d) => d.id !== "exp-dlg");
+  if (other) { other.addEventListener("close", () => setTimeout(showChannelNotice, 400), { once: true }); return; }
+  if ($("exp-dlg").open) return;
   $("exp-dlg-title").textContent = t("betaOnTitle");
   $("exp-dlg-body").innerHTML = t("betaOnBody");
   $("exp-cancel").hidden = true;
@@ -2130,6 +2135,11 @@ const MAX_QUERY = 100;
 // Hakukentän ×: näkyvissä, kun kentässä on tekstiä
 function syncSearchClear() { if ($("search-clear")) $("search-clear").hidden = !$("search").value; }
 function search(query, index = 0, pushHistory = true) {
+  // Hakukenttään liitetty jaettu linkki (lista, sanasto, harjoitus, peli) avataan: Windowsin ja Linuxin sovellus
+  // eivät saa linkkejä selaimesta, joten liittäminen on niiden tapa avata jaettu linkki (käyttäjä 10.12.)
+  if (/#\/(lista|sanasto|harjoittele|peli)\/[A-Za-z0-9._~%-]+/.test(String(query)) && db && openShared(query)) {
+    $("search").value = ""; syncSearchClear(); return;
+  }
   query = cleanQuery(String(query).slice(0, MAX_QUERY)).replace(/\s+/g, " ").trim();  // myös NBSP ja tuplavälit
   if (!query || !db) return;
   hideSuggestions();
@@ -5153,6 +5163,15 @@ function closeAllViews() {
   if (!$("ocr-view").hidden) { $("ocr-view").hidden = true; closed = true; }
   return closed;
 }
+// Kehyksen reunat kiinteille näkymille (styles.css, yli 1200 px): bodyn todellinen paikka, ettei vierityspalkin leveys siirrä
+// näkymiä palstasta sivuun
+function syncFrame() {
+  const r = document.body.getBoundingClientRect(), w = document.documentElement.clientWidth, st = document.documentElement.style;
+  const l = Math.max(0, Math.round(r.left)), rr = Math.max(0, Math.round(w - r.right));
+  st.setProperty("--frame-l", l + "px"); st.setProperty("--frame-r", rr + "px");
+}
+window.addEventListener("resize", syncFrame);
+if (typeof ResizeObserver === "function") new ResizeObserver(() => syncFrame()).observe(document.documentElement);  // vierityspalkki tulee tai lähtee
 function syncBottomNav() {
   const nav = $("bottom-nav");
   if (!nav) return;
@@ -5195,7 +5214,13 @@ function bindBottomNav() {
       if (alone) whenOverlayHistoryIdle(() => { $(openers.sanasto).click(); syncBottomNav(); });
       return;
     }
-    if (what !== "home" && what !== "more" && !$(NAV_VIEWS[what]).hidden) return;  // jo auki
+    // Jo auki (käyttäjä 10.12.: Sulje pois, alapalkki riittää): avoimen näkymän napautus palaa sen alkuun
+    // (pelistä pelivalikkoon, listasta Sanastojen aiheisiin) näkymän oman Takaisin-painikkeen kautta
+    if (what !== "home" && what !== "more" && !$(NAV_VIEWS[what]).hidden) {
+      const back = { peli: "peli-back", sanasto: "sanasto-back" }[what];
+      if (back && $(back) && !$(back).hidden) $(back).click();
+      return;
+    }
     const closed = closeAllViews();
     const drawer = closeDrawer();
     whenOverlayHistoryIdle(() => {
@@ -5204,6 +5229,16 @@ function bindBottomNav() {
       else $(openers[what]).click();
       syncBottomNav();
     });
+  });
+  // Esc sulkee päällimmäisen näkymän verkossa ja työpöydällä kuten selaimen Takaisin (Sulje-painikkeet poistettu 10.12.);
+  // ikkunat, valikko ja kentän Esc hoitavat omansa ensin
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented || !OVERLAY_HISTORY || document.querySelector("dialog[open]") || drawerOpen()) return;
+    const el = document.activeElement;
+    if (el && /^(INPUT|TEXTAREA)$/.test(el.tagName) && el.value) return;
+    if (!overlayViewOpen() || !(history.state && history.state.satniOverlay)) return;
+    e.preventDefault();
+    history.back();
   });
   const watch = new MutationObserver(syncBottomNav);
   for (const id of [...Object.values(NAV_VIEWS), "settings-view", "lause-btn", "ocr-btn", "peli-btn"]) watch.observe($(id), { attributes: true, attributeFilter: ["hidden"] });
@@ -5224,6 +5259,7 @@ function bindBottomNav() {
   document.addEventListener("focusout", () => setTimeout(checkKeyboard, 0));
   if (window.visualViewport) window.visualViewport.addEventListener("resize", checkKeyboard);
   checkKeyboard();
+  syncFrame();
   syncBottomNav();
 }
 
@@ -5231,6 +5267,7 @@ function bindBottomNav() {
 // Android-sovelluksessa WebViewin tekstin zoomaus (MainActivity: SatniApp.setTextZoom, "system" = laitteen fonttikoko),
 // muualla (selain, työpöytä) koko sivun CSS-zoom; "system" = 100 % (selaimen oma zoomaus toimii kuten ennenkin)
 function applyTextSize() {
+  setTimeout(syncFrame, 50);  // CSS-zoom siirtää palstaa
   setTimeout(refitSearchPlaceholder, 200);  // Androidin tekstin zoomaus vaihtuu natiivisti hetken päästä
   const v = settings.textSize || "system";
   if (window.SatniApp && window.SatniApp.setTextZoom) {
@@ -12153,8 +12190,9 @@ async function main() {
   renderSidebar();
   if (FIRST_RUN) showFirstRun();
   if (channelNotice) {  // BETA: kerran ilmoitus päälle kytketyistä; ensikäynnistyksellä kielen valinnan jälkeen
-    if ($("first-run").open) $("first-run").addEventListener("close", showChannelNotice, { once: true });
-    else setTimeout(showChannelNotice, 600);
+    // Viive: jaetun linkin ikkuna ehtii auki ensin, ja ilmoitus odottaa sen sulkemista
+    if ($("first-run").open) $("first-run").addEventListener("close", () => setTimeout(showChannelNotice, 1200), { once: true });
+    else setTimeout(showChannelNotice, 1200);
   }
 
   // Service worker vain verkkosivuna (PWA); työpöytä- ja Android-sovellus lukevat tiedostot omasta paketistaan
@@ -12204,7 +12242,16 @@ async function main() {
   if (typeof puuMigrate === "function") setTimeout(puuMigrate, 1000);
   // Omistusliitemuodot taustalla (Android natiivisti, työpöydällä sql.js); verkossa vasta tarvittaessa (pxRetry)
   if (IS_ANDROID || IS_DESKTOP) setTimeout(() => loadPx().then((d) => d && pxRefresh()), 1500);
-  else pxWebCheck().then(() => { if (typeof renderHome === "function" && !location.hash) renderHome(); });
+  else pxWebCheck().then(() => { if (typeof renderHome === "function" && !location.hash) renderHome(); pxAutoStart(); });
+}
+// Verkkosivu: loput sanamuodot (33 Mt) taustalla sanakirjan jälkeen (käyttäjä 10.12.), myös päivityksen jälkeen, kun
+// datavälimuisti vaihtui. Ei mobiiliverkossa eikä datansäästössä: silloin aloitussivun kortti tarjoaa latausta kuten ennen.
+// Asetuksissa kytkin (pxAuto).
+function pxAutoStart() {
+  if (IS_ANDROID || IS_DESKTOP || pxWebCached || !settings.pxAuto || typeof homePxRun !== "function") return;
+  const c = navigator.connection;
+  if (c && (c.saveData || c.type === "cellular")) return;
+  setTimeout(() => { if (!pxWebCached && settings.pxAuto) homePxRun(null, true); }, 1500);
 }
 // Px-tiedosto avautui: auki oleva haku tai sanakortti uudelleen, jos se voi nyt löytää tai näyttää enemmän
 function pxRefresh() {
