@@ -21,11 +21,14 @@
         android:label="${appLabel}"
         android:supportsRtl="false"
         android:theme="@style/AppTheme">
+        <!-- Pystyasento koko sovelluksessa (käyttäjä 11.12.: vaakatasossa kirjainrivin kanssa sisällölle jäi ~40 px).
+             Android 16+ voi ohittaa tämän suurilla näytöillä (taulutetut, avatut taittopuhelimet), mikä on hyvä. -->
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|fontScale|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -49,7 +52,6 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" />
-                <data android:scheme="file" />
                 <data android:host="*" />
                 <data android:mimeType="*/*" />
                 <data android:pathPattern=".*\\.satni" />

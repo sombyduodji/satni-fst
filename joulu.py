@@ -104,7 +104,7 @@ LISTS = [
      ("ávvumállásat", "N", "juhla-ateria", "festmåltid", "festive meal"),
      ("borrat ilá olu", "Phr", "syödä liikaa", "spise for mye", "eat too much")]),
  ]),
- ("joulukoriste", "tree", ("Kuusi ja lahjat", "Juletre og gaver", "Tree and presents"), [
+ ("joulukoriste", "tree", ("Kuusi ja lahjat", "Juletre og gaver", "Christmas tree and presents"), [
    ("Joulukuusi", "Juletreet", "The Christmas tree", [
      ("juovlaguossa", "N", "joulukuusi", "juletre", "Christmas tree"),
      ("juovlamuorra", "N", "joulupuu", "juletre (tre)", "Christmas tree (wood)"),

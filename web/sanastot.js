@@ -96,7 +96,7 @@ async function loadSanastot() {
     const d = await (await fetch("data/sanastot.json")).json();
     sanastot = d.lists;
     sanastoDur = d.audioDur || {};
-    if (window.omSync && localStorage.getItem("satni-omat")) window.omSync();  // omien listojen puuttuvat käännökset valmiista listoista
+    if (window.omSync && (localStorage.getItem("satni-omat") || settings.favourites?.length)) window.omSync();  // myös ★ Suosikit-lista  // omien listojen puuttuvat käännökset valmiista listoista
   }
   return sanastot;
 }
@@ -209,7 +209,7 @@ function renderSanastoGrid() {
   const words = all.reduce((n, l) => n + (l.kind === "clock" ? 0 : l.rows.length), 0);  // kellonajat eivät ole sanoja
   const tile = (l, color) => `<button type="button" class="sanasto-tile" data-list="${esc(l.id)}" style="--tc: var(--flag-${color}); --tb: var(--btn-${color})">` +
     `<span class="st-ico">${sanastoSvg(l.icon)}</span><span class="st-txt"><span class="st-title">${esc(l.title[lang])}</span>` +
-    `<span class="st-prev" lang="${sanastoSami() === "smn" ? "smn" : "se"}">${esc(sanastoPreview(l))}</span></span><span class="st-n">${l.rows.length}${sanastoHasAudio(l) ? SANASTO_AUDIO_MARK : ""}</span></button>`;
+    `<span class="st-prev" lang="${sanastoSami() === "smn" ? "smn" : "se"}">${esc(sanastoPreview(l))}</span></span><span class="st-n">${esc(t("sanastoTileN", l.rows.length))}${sanastoHasAudio(l) ? SANASTO_AUDIO_MARK : ""}</span></button>`;
   // Määrä otsikkorivillä; inarinsaamessa lisäksi selite (perusmuodot, ei ääntä)
   $("sanasto-pos").textContent = t("sanastoCount", all.length, words);
   $("sanasto-body").innerHTML = sanastoSamiSwitch() + (sanastoSami() === "smn" ? `<p class="sanasto-intro">${esc(t("sanastoIntroSmn", all.length, words))}</p>` : "") +

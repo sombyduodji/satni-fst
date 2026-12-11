@@ -124,7 +124,7 @@ const lauseNewWords = (v) => { const c = typeof OCR_SAMI_CACHE !== "undefined" ?
 // Edellinen käännös näkyy himmeänä välimuistista (localStorage), kunnes uusi on valmis.
 let lauseJob = 0, lauseJobTimer = null, lauseJobRaf = 0, lauseJobFallback = null;
 function lauseBusy(on) {
-  if ($("lause-busy")) $("lause-busy").hidden = !on;
+  if ($("lause-busy")) { $("lause-busy").hidden = !on; lauseProgress(0, 0); }
   $("lause-view").classList.toggle("lause-stale", !!on);
 }
 function lauseLater(fn, delay = 0) {
@@ -134,7 +134,10 @@ function lauseLater(fn, delay = 0) {
   lauseBusy(true);
   const run = () => {
     if (id !== lauseJob) return;
-    try { fn(); } finally { if (id === lauseJob) { lauseBusy(false); lauseCacheSave(); } }
+    let r = null;
+    const done = () => { if (id === lauseJob) { lauseBusy(false); lauseCacheSave(); } };
+    try { r = fn(id); } finally { if (!(r && typeof r.then === "function")) done(); }
+    if (r && typeof r.then === "function") r.then(done, done);
   };
   // Kaksi kehystä: merkki ehtii näkyä ennen kuin käännös varaa säikeen. Piilossa olevassa ikkunassa kehyksiä ei tule
   // (requestAnimationFrame pysähtyy), joten varalla ajastin
@@ -148,7 +151,7 @@ function lauseCancel(silent) {
   lauseJob++; clearTimeout(lauseJobTimer); clearTimeout(lauseJobFallback); cancelAnimationFrame(lauseJobRaf);
   lauseBusy(false);
   // Peruttu: välimuistista näytetty edellinen käännös jää himmeäksi (sen sirut eivät ole käännöksen sanoja), Käännä-painike
-  if (busy && $("lause-input").value.trim()) { $("lause-view").classList.add("lause-stale"); $("lause-go-row").querySelector("span").textContent = t("lauseCancelled"); $("lause-go-row").hidden = false; }
+  if (busy && $("lause-input").value.trim()) { $("lause-view").classList.add("lause-stale"); $("lause-go-row").querySelector("span").textContent = t("lauseCancelled"); $("lause-go-row").hidden = false; lause.goText = $("lause-input").value; }
 }
 // Edellinen valmis käännös (suunta, kieli, teksti ja näkymän HTML) näytetään heti avattaessa
 const lauseCacheKey = (dir, text) => `${dir}\u0000${settings.uiLang}\u0000${settings.lang}\u0000${text}`;
@@ -169,14 +172,58 @@ function lauseCacheShow(dir, text) {
   } else { $("lause-sme").textContent = c.s || ""; $("lause-chips").innerHTML = c.c || ""; $("lause-result").hidden = !!c.r; }
   return true;
 }
-function lauseSmeGo() {
+function lauseSmeGo(id) {
   const v = $("lause-input").value, t0 = performance.now();
+  lause.goText = null;
   $("lause-go-row").hidden = true;
-  renderLauseSme();
-  const ms = performance.now() - t0;
-  if (v.length > LAUSE_SLOW_LEN) lauseSmeSlow = ms > 1200;
-  try { localStorage.setItem(lauseKey("sme"), v); } catch (e) { /* yksityinen tila */ }
-  lauseSwitchNote();
+  const after = () => {
+    const ms = performance.now() - t0;
+    if (v.length > LAUSE_SLOW_LEN) lauseSmeSlow = ms > 1200;
+    try { localStorage.setItem(lauseKey("sme"), v); } catch (e) { /* yksityinen tila */ }
+    lauseSwitchNote();
+  };
+  const p = lauseSmeChunked(id);
+  if (p) return p.then(after);
+  after();
+}
+// Pitkä saamenkielinen teksti osissa (käyttäjä 11.12.: 2 000 merkkiä jumitti hitaan puhelimen 40–97 s eikä Peruuta
+// toiminut): sanat haetaan noin 8 sanan osissa, ja jokaisen osan välissä selain ehtii piirtää edistymisen ja käsitellä
+// Peruuta-napautuksen. Kyselyt jäävät yhteiseen muistiin (queryMemo), joten lopullinen koko tekstin käännös on lähes
+// välitön (771 merkkiä: 377 ms -> 11 ms) ja täsmälleen sama kuin kerralla käännetty.
+const LAUSE_CHUNK_WORDS = 8;
+function lauseSmeParts(text) {
+  const parts = [];
+  for (const s of text.split(/(?<=[.!?:;])\s+|\n+/)) {
+    const w = s.split(/\s+/).filter(Boolean);
+    for (let i = 0; i < w.length; i += LAUSE_CHUNK_WORDS) parts.push(w.slice(i, i + LAUSE_CHUNK_WORDS).join(" "));
+  }
+  return parts;
+}
+function lauseProgress(i, n) {
+  const el = $("lause-busy")?.querySelector("[data-i18n=lauseGoBusy]");
+  if (el) el.textContent = n > 1 ? t("lauseGoBusyN", Math.round((100 * i) / n)) : t("lauseGoBusy");
+}
+function lauseSmeChunked(id) {
+  const text = $("lause-input").value;
+  if (id == null || text.length <= LAUSE_SLOW_LEN || lauseNewWords(text) < 2 * LAUSE_CHUNK_WORDS) { renderLauseSme(); return null; }
+  const parts = lauseSmeParts(text), own = !queryMemo;
+  if (own) queryMemo = new Map();
+  let i = 0;
+  const end = () => { if (own) queryMemo = null; };
+  return new Promise((resolve) => {
+    const step = () => {
+      if (id !== lauseJob || $("lause-input").value !== text) { end(); resolve(); return; }  // peruttu tai teksti muuttui
+      const t0 = performance.now();
+      try {
+        do { lauseSmeBuild(parts[i++], {}); } while (i < parts.length && performance.now() - t0 < 60);
+      } catch (e) { i = parts.length; }  // virhe: lopullinen käännös näyttää, mitä löytyi
+      lauseProgress(i, parts.length);
+      if (i < parts.length) { setTimeout(step, 0); return; }
+      try { renderLauseSme(); } finally { end(); resolve(); }
+    };
+    lauseProgress(0, parts.length);
+    setTimeout(step, 0);
+  });
 }
 function renderLauseSme() {  // aina ajastettuna: laitteen nopeus opitaan jokaisesta käännöksestä
   const t0 = performance.now(), v = $("lause-input").value, n = lauseNewWords(v);
@@ -220,7 +267,7 @@ function lauseRender() {
   }
   if (!text.trim()) return renderLauseSme();
   lauseCacheShow("sme", text);
-  lauseLater(() => renderLauseSme());
+  lauseLater((id) => lauseSmeChunked(id));
 }
 
 // Välimuisti: lause luetaan uudelleen jokaisen näppäilyn jälkeen, ja haut ovat lähes koko ajan (2026-11-10 profiloitu:
@@ -1470,7 +1517,7 @@ function openLause() {
     }
     if (!text.trim()) { renderLauseSme(); return lauseFocus(input); }
     lauseCacheShow(dir, text);
-    lauseLater(() => renderLauseSme());
+    lauseLater((id) => lauseSmeChunked(id));
   } else if (lauseNbOwn() ? text === lause.nbText && lause.nbLast : text === lause.parsedText && lause.tokens.length) {
     renderLause();
   } else if (!text.trim()) {
@@ -1624,12 +1671,16 @@ function lauseSwitchNote() {
   b.textContent = t(g === "sme" ? "lauseSwitchSme" : "lauseSwitchFi");
   b.dataset.dir = g;
 }
-// Pituusraja 300 merkkiä (textarea maxlength; tallennettu tai siirretty teksti katkaistaan samaan)
-const LAUSE_MAX = 300;
+// Pituusraja (textarea maxlength; tallennettu tai siirretty teksti katkaistaan samaan): oletus 300 merkkiä (yötesti 09.12.:
+// hidas puhelin jumittui), asetuksista enintään 2 000 (käyttäjä 11.12.)
+const LAUSE_MAXES = [300, 500, 1000, 2000];
+const lauseMax = () => (LAUSE_MAXES.includes(settings.lauseMax) ? settings.lauseMax : 300);
+const lauseMaxText = (n) => n.toLocaleString(settings.uiLang === "en" ? "en-GB" : "fi-FI");
 function lauseLimitNote() {
-  const el = $("lause-input");
-  if (el.value.length > LAUSE_MAX) el.value = el.value.slice(0, LAUSE_MAX);
-  if ($("lause-limit")) $("lause-limit").hidden = el.value.length < LAUSE_MAX;
+  const el = $("lause-input"), max = lauseMax();
+  if (el.maxLength !== max) el.maxLength = max;
+  if (el.value.length > max) el.value = el.value.slice(0, max);
+  if ($("lause-limit")) { $("lause-limit").textContent = t("lauseLimit", lauseMaxText(max)); $("lause-limit").hidden = el.value.length < max; }
 }
 // Tekstikenttä kasvaa tekstin mukana (pitkä lause ei katkea), enintään 40 % näytön korkeudesta
 function lauseGrow() {
@@ -1843,7 +1894,10 @@ function bindLause() {
     // Muuttumaton teksti: ei käännöstä eikä latausmerkkiä
     const v0 = $("lause-input").value, dirty = lauseDir() === "sme" ? v0 !== lause.smeText : lauseNbOwn() ? v0 !== lause.nbText : v0 !== lause.parsedText;
     if (!dirty) { if ($("lause-busy") && !$("lause-busy").hidden) lauseCancel(true); return; }
-    lauseLater(() => {
+    // Käännä-painike odottaa tätä samaa tekstiä: painikkeen napautus vie kohdistuksen kentästä (change), eikä se saa
+    // piilottaa painiketta sormen alta (käyttäjä 11.12.: Käännä piti painaa monta kertaa)
+    if (!$("lause-go-row").hidden && lause.goText === v0) return;
+    lauseLater((id) => {
       // Tekstikentän change-tapahtuma (kentästä poistuttaessa) ilman muutosta ei saa lukea lausetta uudelleen:
       // muuten sanan napautus heti kirjoittamisen jälkeen avaa valikon, jonka uudelleenpiirto heti sulkee
       if (lauseDir() === "sme") {
@@ -1852,9 +1906,8 @@ function bindLause() {
         // Hidas laite: pitkä teksti käännetään vasta napautuksella, ettei kirjoitus jumitu
         // Nopeus vielä tuntematon (esim. pitkä teksti liitetty heti): kokeillaan 8 ensimmäisellä sanalla
         if (v.length > LAUSE_SLOW_LEN && !lauseSmeRate) { const probe = (v.match(/\S+/g) || []).slice(0, 1).join(" "), n0 = Math.max(1, lauseNewWords(probe)), t0 = performance.now(); try { lauseSmeBuild(probe, {}); } catch (e) { /* tuntematon */ } lauseSmeRate = (performance.now() - t0) / n0 * 1.5; }
-        if (v.length > LAUSE_SLOW_LEN && (lauseSmeSlow || lauseNewWords(v) * lauseSmeRate > 1500)) { $("lause-go-row").querySelector("span").textContent = t("lauseGoNote"); $("lause-go-row").hidden = false; try { localStorage.setItem(lauseKey("sme"), v); } catch (e) { /* yksityinen tila */ } return; }
-        lauseSmeGo();
-        return;
+        if (v.length > LAUSE_SLOW_LEN && (lauseSmeSlow || lauseNewWords(v) * lauseSmeRate > 1500)) { $("lause-go-row").querySelector("span").textContent = t("lauseGoNote"); $("lause-go-row").hidden = false; lause.goText = v; try { localStorage.setItem(lauseKey("sme"), v); } catch (e) { /* yksityinen tila */ } return; }
+        return lauseSmeGo(id);
       }
       if ($("lause-input").value === lause.parsedText) return;
       if (!lauseNbOwn()) lause.tokens = lauseParseRestoring($("lause-input").value);
@@ -1868,8 +1921,8 @@ function bindLause() {
   // × tyhjentää lauseen, sanojen valinnat ja tallennetun lauseen; kenttä saa kohdistuksen (näppäimistö auki)
   $("lause-go").onclick = () => {  // Käännä: pitkä teksti tai peruttu käännös; latausmerkki näkyy ennen raskasta käännöstä
     clearTimeout(timer);
-    lauseLater(() => {
-      if (lauseDir() === "sme") { lauseSmeGo(); return; }
+    lauseLater((id) => {
+      if (lauseDir() === "sme") return lauseSmeGo(id);
       if (!lauseNbOwn()) lause.tokens = lauseParseRestoring($("lause-input").value);
       renderLause(); lauseSave(); lauseSwitchNote();
     });

@@ -46,10 +46,20 @@ def launch_command():
     return [sys.executable, os.path.abspath(sys.argv[0])]
 
 
+def desktop_exec(cmd):
+    """Exec=-rivi Desktop Entry -määrityksen mukaan (tietoturvakatsaus 11.12.): lainausmerkkien sisällä " ` $ \\
+    kenoviivalla, % kahdennettuna, sitten merkkijonoarvon kenoviivat kahdennettuina."""
+    def q(c):
+        c = c.replace("\\", "\\\\").replace('"', '\\"').replace("`", "\\`").replace("$", "\\$")
+        return '"' + c.replace("%", "%%") + '"'
+    return (" ".join(q(c) for c in cmd) + " %f").replace("\\", "\\\\")
+
+
 def _clean_env():
     """Järjestelmän ohjelmille ympäristö ilman AppImagen kirjastopolkuja."""
     env = dict(os.environ)
-    for k in ("LD_LIBRARY_PATH", "QT_PLUGIN_PATH", "PYTHONHOME", "PYTHONPATH"):
+    for k in ("LD_LIBRARY_PATH", "QT_PLUGIN_PATH", "PYTHONHOME", "PYTHONPATH",
+              "QTWEBENGINE_DISABLE_SANDBOX", "QTWEBENGINE_CHROMIUM_FLAGS", "QT_QUICK_BACKEND"):
         env.pop(k, None)
     return env
 
@@ -110,7 +120,7 @@ def _register_linux(desktop_name, icon_path, channel):
         if icon_path and os.path.isfile(icon_path):
             with open(icon_path, "rb") as src, open(os.path.join(icons, icon_name + ".png"), "wb") as dst:
                 dst.write(src.read())
-        exec_line = " ".join('"' + c.replace('"', '\\"') + '"' for c in launch_command()) + " %f"
+        exec_line = desktop_exec(launch_command())
         title = "Sátni FST" + (f" {channel}" if channel else "")
         with open(os.path.join(apps, desktop_name + ".desktop"), "w", encoding="utf-8") as f:
             f.write("[Desktop Entry]\nType=Application\n"

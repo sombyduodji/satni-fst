@@ -32,7 +32,7 @@ const BK_TEXTS = {
     exportB: "Tallenna varmuuskopio", exportD: "Tiedosto .satnibackup", shareB: "Jaa varmuuskopio", shareD: "Lähetä esim. sähköpostiin tai pilvipalveluun",
     importB: "Palauta varmuuskopio", importD: "Avaa .satnibackup-tiedosto", regB: "Avaa tiedostot Sátni FST:llä", regD: "Sátni FST:n tiedostot (.satni, .satnibackup, .satnivoices) aukeavat tällä ohjelmalla",
     regOk: "Tiedostotyypit rekisteröity. Tiedostot aukeavat nyt kaksoisnapsautuksella.", regFail: "Rekisteröinti ei onnistunut.",
-    note: "Ladatut äänet eivät ole varmuuskopiossa: ne siirretään omana tiedostonaan (Asetukset → Sanakortti → Äänet tiedostoon) tai ladataan uudelleen. Tiedostossa ei ole salasanoja eikä muita henkilötietoja kuin omat valintasi.",
+    note: "Ladatut äänet eivät ole varmuuskopiossa: ne siirretään omana tiedostonaan (Asetukset → Äänet ja lataukset → Äänet tiedostoon) tai ladataan uudelleen. Tiedostossa ei ole salasanoja eikä muita henkilötietoja kuin omat valintasi.",
     saved: "Varmuuskopio tallennettu", bad: "Tiedosto ei ole Sátni FST:n varmuuskopio tai se on vioittunut.", big: "Tiedosto on liian suuri.",
     askTitle: "Palauta varmuuskopio", from: (d, v) => `Tehty ${d}${v ? ` · versio ${v}` : ""}`,
     lists: (n) => (n === 1 ? "1 oma lista" : `${n} omaa listaa`), favs: (n) => (n === 1 ? "1 suosikki" : `${n} suosikkia`), hist: (n) => (n === 1 ? "1 haku historiassa" : `${n} hakua historiassa`), srs: (n) => (n === 1 ? "1 kerrattava sana" : `${n} kerrattavaa sanaa`), tops: (n) => `ennätykset ${n} pelistä`,
@@ -54,7 +54,7 @@ const BK_TEXTS = {
     exportB: "Lagre sikkerhetskopi", exportD: "Fil .satnibackup", shareB: "Del sikkerhetskopi", shareD: "Send f.eks. til e-post eller en skytjeneste",
     importB: "Gjenopprett sikkerhetskopi", importD: "Åpne en .satnibackup-fil", regB: "Åpne filer med Sátni FST", regD: "Sátni FST-filer (.satni, .satnibackup, .satnivoices) åpnes med dette programmet",
     regOk: "Filtypene er registrert. Filene åpnes nå med dobbeltklikk.", regFail: "Registreringen mislyktes.",
-    note: "Nedlastede lyder er ikke med i sikkerhetskopien: de flyttes som en egen fil (Innstillinger → Ordkort → Lyder i fil) eller lastes ned på nytt. Filen inneholder ingen passord eller andre personopplysninger enn dine egne valg.",
+    note: "Nedlastede lyder er ikke med i sikkerhetskopien: de flyttes som en egen fil (Innstillinger → Lyd og nedlastinger → Lyder i fil) eller lastes ned på nytt. Filen inneholder ingen passord eller andre personopplysninger enn dine egne valg.",
     saved: "Sikkerhetskopien er lagret", bad: "Filen er ikke en sikkerhetskopi fra Sátni FST, eller den er skadet.", big: "Filen er for stor.",
     askTitle: "Gjenopprett sikkerhetskopi", from: (d, v) => `Laget ${d}${v ? ` · versjon ${v}` : ""}`,
     lists: (n) => (n === 1 ? "1 egen liste" : `${n} egne lister`), favs: (n) => (n === 1 ? "1 favoritt" : `${n} favoritter`), hist: (n) => `${n} søk i historikken`, srs: (n) => `${n} ord til repetisjon`, tops: (n) => `rekorder i ${n} spill`,
@@ -76,7 +76,7 @@ const BK_TEXTS = {
     exportB: "Save backup", exportD: ".satnibackup file", shareB: "Share backup", shareD: "Send it to e-mail or cloud storage, for example",
     importB: "Restore backup", importD: "Open a .satnibackup file", regB: "Open files with Sátni FST", regD: "Sátni FST files (.satni, .satnibackup, .satnivoices) open in this program",
     regOk: "File types registered. The files now open with a double-click.", regFail: "Registration failed.",
-    note: "Downloaded voices aren't in the backup: move them as a file of their own (Settings → Word card → Voices in a file) or download them again. The file holds no passwords and no personal data other than your own choices.",
+    note: "Downloaded voices aren't in the backup: move them as a file of their own (Settings → Sounds and downloads → Voices in a file) or download them again. The file holds no passwords and no personal data other than your own choices.",
     saved: "Backup saved", bad: "This file isn't a Sátni FST backup, or it is damaged.", big: "The file is too large.",
     askTitle: "Restore backup", from: (d, v) => `Made ${d}${v ? ` · version ${v}` : ""}`,
     lists: (n) => (n === 1 ? "1 own list" : `${n} own lists`), favs: (n) => (n === 1 ? "1 favourite" : `${n} favourites`), hist: (n) => (n === 1 ? "1 search in history" : `${n} searches in history`), srs: (n) => (n === 1 ? "1 word to review" : `${n} words to review`), tops: (n) => (n === 1 ? "records in 1 game" : `records in ${n} games`),
@@ -313,7 +313,9 @@ function bkRender() {
     (canShare ? nav("share", "📤", bkT("shareB"), bkT("shareD")) : "") +
     nav("import", "📂", bkT("importB"), bkT("importD")) +
     (IS_DESKTOP ? nav("register", "🔗", bkT("regB"), bkT("regD")) : "") +
-    `</div><p class="set-note">${esc(bkT("note"))}</p>`;
+    `</div><p class="set-note">${esc(bkT("note"))}</p>` +
+    // Äänet eivät kuulu varmuuskopioon: linkki Äänet ja lataukset -sivulle (QoL 11.12.)
+    `<div class="set-card"><button type="button" class="set-nav" data-go="sound"><span class="set-ico" aria-hidden="true">🔊</span><span class="set-txt"><b>${esc(t("setSound"))}</b><small>${esc(t("soundLinkD"))}</small></span><span class="chev" aria-hidden="true">›</span></button></div>`;
 }
 
 window.bkRender = bkRender;
@@ -465,6 +467,8 @@ function vxMergeState(st) {
   for (const [v, x] of Object.entries(bkJson(st[VP_VKEY], {}))) if (VP_PACKS.includes(v) && bkObj(x)) ver[v] = { ...x, ...(bkObj(ver[v]) ? ver[v] : {}) };
   try { localStorage.setItem(VP_KEY, JSON.stringify(packs)); localStorage.setItem(VP_WKEY, JSON.stringify(tiers)); localStorage.setItem(VP_VKEY, JSON.stringify(ver)); } catch (e) { /* täynnä */ }
 }
+const vxIsAudio = (b) => b.length === 4 && (String.fromCharCode(...b) === "OggS" || String.fromCharCode(...b) === "RIFF" ||
+  String.fromCharCode(...b) === "fLaC" || String.fromCharCode(b[0], b[1], b[2]) === "ID3" || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0));
 async function vxRestoreBlob(blob) {
   const h = await vxHeader(blob).catch(() => null);
   if (!h) { toast(bkT("vxBad"), 6000); return; }
@@ -489,7 +493,11 @@ async function vxRestoreBlob(blob) {
         if (x.c === "satni-tts" && IS_DESKTOP) { i++; continue; }
         const c = open[x.c] || (open[x.c] = await caches.open(x.c));
         const url = x.c === "satni-tts" ? new URL(x.u, location.href).href : x.u;
-        await c.put(url, new Response(blob.slice(x.off, x.off + x.n), { headers: { "Content-Type": x.t } }));
+        // Vain oikeaa ääntä (tietoturvakatsaus 11.12.: tiedoston sisältö menee selaimen äänidekooderille): enintään 10 Mt,
+        // alussa Ogg-, WAV-, MP3- tai FLAC-tunniste; muut kohdat ohitetaan
+        const part = blob.slice(x.off, x.off + x.n);
+        if (!(x.n > 0 && x.n <= 10e6 && vxIsAudio(new Uint8Array(await part.slice(0, 4).arrayBuffer())))) { i++; continue; }
+        await c.put(url, new Response(part, { headers: { "Content-Type": /^audio\/[a-z0-9.+-]+$/.test(x.t) ? x.t : "application/octet-stream" } }));
         if (++i % 50 === 0 || i === h.list.length) { bar.style.width = `${Math.round(100 * i / h.list.length)}%`; txt.textContent = bkT("vxRestoring", i, h.list.length); }
       }
       vxMergeState(h.state);

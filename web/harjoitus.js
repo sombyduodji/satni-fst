@@ -17,7 +17,7 @@ let harjAll = null;            // harjoitus.json kokonaan (pelien kerrattavat k�
 // Oma kieli harjoituksessa (käyttäjä 08.12.: norja samanveroiseksi): suomi tai norja; norjaksi vain rivit, joilla on
 // norjankielinen teksti ja ääni (nb, dn), ja listat, joissa niitä on. Rivin alkuperäinen numero k pitää äänitiedostot oikeina.
 const harjOwn = () => (sanastoLang() === "nb" ? "nb" : sanastoLang() === "en" ? "en" : "fi");
-// Oman kielen kentät rivillä: teksti ja äänen kesto (englanti 09.12.: Piper LJSpeech, julkista aineistoa; audio/w/<lista>-<k>-en.ogg)
+// Oman kielen kentät rivillä: teksti ja äänen kesto (englanti: Chatterbox, Resemble AI, MIT, 09.12. alkaen Piper LJSpeechin tilalle; audio/w/<lista>-<k>-en.ogg)
 const HARJ_OWN_KEYS = { nb: ["nb", "dn"], en: ["en", "de"] };
 function harjView() {
   const own = harjOwn();
@@ -218,7 +218,11 @@ function openHarj(listId) {
     // Listasta avattuna esivalintana se lista (luvut: perusluvut); yleisnäkymästä viimeksi käytetyt
     const lists = listId ? [harjIndex.lists.some((l) => l.id === listId) ? listId : o.lists[0]] : o.lists;
     const known = lists.filter((id) => harjIndex.lists.some((l) => l.id === id));
-    if (harjV2()) harjRenderV2({ ...o, lists: listId ? known : [] }, listId ? null : harjLast());
+    // Ensimmäisellä kerralla (ei tallennettuja valintoja) aloitusaiheet valmiiksi valittuina, jotta Aloita toimii heti (QoL 11.12.)
+    let first = false;
+    try { first = !localStorage.getItem(HARJ_STORE); } catch (e) { /* yksityinen tila */ }
+    const pre = listId ? known : first ? HARJ_DEFAULT.lists.filter((id) => harjIndex.lists.some((l) => l.id === id)) : [];
+    if (harjV2()) harjRenderV2({ ...o, lists: pre }, listId ? null : harjLast());
     else harjRenderSetup({ ...o, lists: known });
   }, () => toast(t("loadFailed", "harjoitus.json"))).catch((e) => { console.error(e); toast(t("harjBroken")); });
 }
@@ -339,7 +343,7 @@ function harjRenderV2(o, last) {
     const nums = l.rows.some((r) => r.num != null) ? `<p class="hj2-pl">${esc(t("harjNumLabel"))}</p><div class="hj2-seg" role="group" aria-label="${esc(t("harjNumLabel"))}">${t("harjNums").map((x, i) => opt("num", i, x, id)).join("")}</div><p class="hj2-pl">${esc(t("harjTopicLabel"))}</p>` : "";
     return b.length > 1 ? `<div class="hj2-pt" data-pt="${id}" hidden><button type="button" class="hj2-ph" data-act="pt" data-v="${esc(id)}" aria-expanded="false" aria-controls="hj2-pb-${id}"><span>${esc(t("harjParts", harjTitle(id)))}</span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="hj2-ps"></p><div class="hj2-pb" id="hj2-pb-${id}">${nums}<div class="hj2-rows">${b.join("")}</div>${id === "kello" ? `<p class="hj-cltip" hidden>${esc(t("harjClockTip"))}</p>` : ""}</div></div>` : ""; };
   const due = Object.fromEntries(ids.map((id) => [id, harjDueCount(by[id])])), dueAll = Object.values(due).reduce((a, b) => a + b, 0);
-  const tp = (id) => `<button type="button" class="hj2-tp" data-g="list" data-v="${esc(id)}" aria-pressed="false"><span>${esc(harjTitle(id))}<small>${by[id].rows.length}${due[id] ? ` · <b class="hj2-due">${esc(t("harjDue", due[id]))}</b>` : ""}</small></span><i aria-hidden="true">${HJ_CHECK}</i></button>${parts(id)}`;
+  const tp = (id) => `<button type="button" class="hj2-tp" data-g="list" data-v="${esc(id)}" aria-pressed="false"><span>${esc(harjTitle(id))}<small>${esc(t("harjWords", by[id].rows.length))}${due[id] ? ` · <b class="hj2-due">${esc(t("harjDue", due[id]))}</b>` : ""}</small></span><i aria-hidden="true">${HJ_CHECK}</i></button>${parts(id)}`;
   const set = (g, label, xs) => `<div class="hj2-fr"><h4 id="hj2-${g}">${esc(label)}</h4><div role="group" aria-labelledby="hj2-${g}">${xs.map(([v, x]) => opt(g, v, x)).join("")}</div></div>`;
   const n = last && harjCount(last), lt = last && last.lists.map(harjTitle);
   el.innerHTML = `<div class="hj2" role="dialog" aria-modal="true" aria-labelledby="hj-title"><div class="sanasto-head"><h2 id="hj-title">${esc(t("harjHead"))}</h2>${typeof omShareBuiltin === "function" ? `<button type="button" class="chip-btn hj2-share" data-act="share" aria-label="${esc(omT("linkHarj"))}" title="${esc(omT("linkHarj"))}">${HJ_SHARE}</button>` : ""}<button type="button" class="chip-btn hj2-q" data-act="help" aria-expanded="false" aria-controls="hj2-help" aria-label="${esc(t("harjHelpBtn"))}" title="${esc(t("harjHelpBtn"))}">?</button><button type="button" class="chip-btn hj2-gear" data-act="set" aria-haspopup="dialog" aria-label="${esc(t("harjSetTitle"))}" title="${esc(t("harjSetTitle"))}">${HJ_GEAR}</button><button type="button" class="chip-btn" data-act="close">${esc(t("close"))}</button></div><div class="stripe"><span></span><span></span><span></span><span></span></div>` +
@@ -661,6 +665,13 @@ function harjRenderRun() {
   set(".hj-round", r.round > 1 ? t("harjRound", r.round) : "").hidden = r.round < 2;
   set(".hj-pos", `${i + 1} / ${n}`);
   card.querySelector(".hj-prog span").style.width = `${Math.round(((i + (shown ? 1 : 0.5)) / n) * 1000) / 10}%`;
+  // Kierros täynnä (käyttäjä 11.12.): edistymispalkki välähtää täytenä, ei muuta; vain kun näyttö on päällä
+  const pg = card.querySelector(".hj-prog");
+  if (pg._round != null && r.round > pg._round && document.visibilityState === "visible") {
+    pg.classList.remove("hj-done"); void pg.offsetWidth; pg.classList.add("hj-done");
+    clearTimeout(pg._t); pg._t = setTimeout(() => pg.classList.remove("hj-done"), 1600);
+  }
+  pg._round = r.round;
   // Kumpi kieli kuuluu nyt: kysymys ja vastaus; aaltoviivat liikkuvat soiton ajan
   const sayLang = shown ? a.lang : q.lang;
   const say = card.querySelector(".hj-say");

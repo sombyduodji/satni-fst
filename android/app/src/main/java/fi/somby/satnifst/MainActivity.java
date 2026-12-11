@@ -130,9 +130,10 @@ public class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBackOrFinish);
         }
+        cleanOldCache();
         String shared = sharedText(getIntent());
-        pendingVoices = voicesFile(getIntent());
-        pendingFile = pendingVoices ? null : fileText(getIntent());
+        boolean voices = voicesFile(getIntent());
+        pendingFile = voices ? null : fileText(getIntent());
         if (shared != null) {
             web.loadUrl(START_URL + "?text=" + Uri.encode(shared));
         } else if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
@@ -145,10 +146,7 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if (voicesFile(intent)) {
-            web.evaluateJavascript("window.vxOpenNative && vxOpenNative()", null);
-            return;
-        }
+        if (voicesFile(intent)) return;  // kopioidaan taustalla, sivu avaa sen kun kopio on valmis
         String file = fileText(intent);
         if (file != null) {
             openListFile(file);
@@ -178,33 +176,78 @@ public class MainActivity extends Activity {
     /** Sovellukseen avattu äänitiedosto: kopio välimuistissa, sivu hakee sen osoitteesta satni-opened-voices. */
     private boolean pendingVoices;
 
+    /** Sivu ladattu (onPageFinished): taustalla kopioitu äänitiedosto avataan heti, muuten latauksen jälkeen. */
+    private volatile boolean pageReady;
+
+    /** Vanhat väliaikaiset tiedostot pois (tietoturvakatsaus 11.12.: kameran kuva, jaettu lista, varmuuskopio ja
+     *  avattu äänitiedosto jäivät välimuistiin): kansiot share, ocr ja open, yli 10 min vanhat (meneillään oleva jako säilyy). */
+    private void cleanOldCache() {
+        final java.io.File cache = getCacheDir();
+        new Thread(() -> {
+            long old = System.currentTimeMillis() - 10 * 60 * 1000L;
+            for (String d : new String[] {"share", "ocr", "open"}) {
+                java.io.File[] fs = new java.io.File(cache, d).listFiles();
+                if (fs == null) continue;
+                for (java.io.File f : fs) if (f.isFile() && f.lastModified() < old) //noinspection ResultOfMethodCallIgnored
+                    f.delete();
+            }
+        }, "cache-clean").start();
+    }
+
+    /** Vain toisen sovelluksen content-osoite (tietoturvakatsaus 11.12.): ei file:-osoitteita eikä tämän sovelluksen
+     *  omia tarjoajia, joiden kautta toinen sovellus saisi Sátnin avaamaan omia yksityisiä tiedostojaan. */
+    private boolean foreignUri(Uri u) {
+        if (u == null || !"content".equals(u.getScheme())) return false;
+        String a = u.getAuthority();
+        return a != null && !a.startsWith(getPackageName() + ".") && !a.equals(getPackageName());
+    }
+
     private java.io.File openedVoices() { return new java.io.File(new java.io.File(getCacheDir(), "open"), "opened.satnivoices"); }
 
-    /** Avattu (VIEW) tai jaettu (SEND) äänitiedosto: tunnistetaan alusta, kopioidaan välimuistiin. */
+    /** Avattu (VIEW) tai jaettu (SEND) äänitiedosto: tunnistetaan alusta (nopea, käyttöliittymäsäikeessä); kopio
+     *  välimuistiin taustasäikeessä (tietoturvakatsaus 11.12.: 2 Gt:n kopio jumitti sovelluksen), sitten sivu avaa sen. */
     private boolean voicesFile(Intent intent) {
         if (intent == null) return false;
         Uri u = null;
         if (Intent.ACTION_VIEW.equals(intent.getAction())) u = intent.getData();
         else if (Intent.ACTION_SEND.equals(intent.getAction())) { Object o = intent.getParcelableExtra(Intent.EXTRA_STREAM); if (o instanceof Uri) u = (Uri) o; }
-        if (u == null || !("content".equals(u.getScheme()) || "file".equals(u.getScheme()))) return false;
+        if (!foreignUri(u)) return false;
+        byte[] head = new byte[VOICES_MAGIC.length];
         try (InputStream in = getContentResolver().openInputStream(u)) {
             if (in == null) return false;
-            byte[] head = new byte[VOICES_MAGIC.length];
             int got = 0, n;
             while (got < head.length && (n = in.read(head, got, head.length - got)) > 0) got += n;
             if (got < head.length || !java.util.Arrays.equals(head, VOICES_MAGIC)) return false;
-            java.io.File f = openedVoices();
-            if (!f.getParentFile().isDirectory() && !f.getParentFile().mkdirs()) return false;
-            long total = head.length;
-            try (java.io.OutputStream out = new java.io.BufferedOutputStream(new java.io.FileOutputStream(f))) {
-                out.write(head);
-                byte[] buf = new byte[1 << 16];
-                while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); total += n; if (total > VOICES_MAX) return false; }
-            }
-            return true;
         } catch (Exception e) {
             return false;
         }
+        final Uri src = u;
+        new Thread(() -> {
+            boolean ok = false;
+            java.io.File f = openedVoices();
+            try (InputStream in = getContentResolver().openInputStream(src)) {
+                if (in != null && (f.getParentFile().isDirectory() || f.getParentFile().mkdirs())) {
+                    long total = 0;
+                    int n;
+                    try (java.io.OutputStream out = new java.io.BufferedOutputStream(new java.io.FileOutputStream(f))) {
+                        byte[] buf = new byte[1 << 16];
+                        ok = true;
+                        while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); total += n; if (total > VOICES_MAX) { ok = false; break; } }
+                    }
+                }
+            } catch (Exception e) {
+                ok = false;
+            }
+            if (!ok) { //noinspection ResultOfMethodCallIgnored
+                f.delete(); }
+            final boolean done = ok;
+            runOnUiThread(() -> {
+                if (!done) return;
+                if (pageReady) web.evaluateJavascript("window.vxOpenNative && vxOpenNative()", null);
+                else pendingVoices = true;
+            });
+        }, "voices-copy").start();
+        return true;
     }
 
     private void openListFile(String text) {
@@ -217,17 +260,24 @@ public class MainActivity extends Activity {
         Uri u = null;
         if (Intent.ACTION_VIEW.equals(intent.getAction())) {
             u = intent.getData();
-            if (u == null || "http".equals(u.getScheme()) || "https".equals(u.getScheme())) return null;
+            if (!foreignUri(u)) return null;
         } else if (Intent.ACTION_SEND.equals(intent.getAction()) && intent.getCharSequenceExtra(Intent.EXTRA_TEXT) == null) {
             Object o = intent.getParcelableExtra(Intent.EXTRA_STREAM);
             if (o instanceof Uri) u = (Uri) o;
         }
-        if (u == null) return null;
+        if (!foreignUri(u)) return null;
         try (InputStream in = getContentResolver().openInputStream(u)) {
             if (in == null) return null;
             java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             int n;
+            // Avaa sovelluksella (octet-stream, 11.12.): tunnistus alusta, ennen kuin koko tiedosto luetaan. Sátni FST:n
+            // tiedosto (.satni, .satnibackup) on JSON, jonka alussa on "satni"; muu tiedosto -> "" (sivu kertoo sen)
+            int got = 0;
+            while (got < 256 && (n = in.read(buf, got, 256 - got)) > 0) got += n;
+            String head = new String(buf, 0, got, "UTF-8").replace("\uFEFF", "").trim();
+            if (!head.startsWith("{") || !head.contains("\"satni\"")) return "";
+            out.write(buf, 0, got);
             while ((n = in.read(buf)) > 0) {
                 out.write(buf, 0, n);
                 if (out.size() > LIST_FILE_MAX) return null;
@@ -243,16 +293,17 @@ public class MainActivity extends Activity {
         if (intent != null && Intent.ACTION_VIEW.equals(intent.getAction()) && intent.getData() != null
                 && "https".equals(intent.getData().getScheme())) {
             String url = intent.getData().toString();
-            return url.length() > 4000 ? null : url;
+            return url.length() > 16000 ? null : url;
         }
         if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) {
             return null;
         }
         CharSequence text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
         if (text == null || text.toString().trim().isEmpty()) return null;
-        // Raja jo täällä (sivu käyttää enintään 4 000 merkkiä): megatavujen teksti toisesta sovelluksesta ei jumita sivua
+        // Raja jo täällä: megatavujen teksti toisesta sovelluksesta ei jumita sivua. 16 000 (tietoturvakatsaus 11.12.:
+        // 4 000 katkaisi 500 sanan listalinkin; sivu rajaa tavallisen tekstin itse 4 000 merkkiin)
         String s = text.toString();
-        return s.length() > 4000 ? s.substring(0, 4000) : s;
+        return s.length() > 16000 ? s.substring(0, 16000) : s;
     }
 
     private WindowInsets lastInsets;
@@ -544,6 +595,7 @@ public class MainActivity extends Activity {
 
         @Override
         public void onPageFinished(WebView view, String url) {
+            pageReady = true;
             showVersion(view);
             if (pendingFile != null) {
                 openListFile(pendingFile);
@@ -653,8 +705,8 @@ public class MainActivity extends Activity {
          *  alle. Lukitus kun pelinäkymä avautuu, vapautus kun se sulkeutuu (web/minipeli.js tarkkailee näkymää). */
         @android.webkit.JavascriptInterface
         public void lockPortrait(boolean on) {
-            runOnUiThread(() -> setRequestedOrientation(on ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-                    : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED));
+            // Koko sovellus on nyt pystyssä (AndroidManifest, käyttäjä 11.12.): vapautus palaa pystyasentoon
+            runOnUiThread(() -> setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT));
         }
 
         /** Natiivi soitin vain Android 10+:lla: MediaPlayer soittaa Ogg Opus -tiedostoja vasta siitä alkaen. Vanhemmilla

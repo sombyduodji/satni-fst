@@ -113,7 +113,15 @@ let NBL_RANK = (a, b) => ((b.freq || 0) - (a.freq || 0)) || (a.nr - b.nr);
 // ville-päälauseen virkkeessä preteriti tehdään konditionaaliksi (ennen "Jus mus lei áigi, háliidedjen mun boahtit").
 let NBL_COND = false, NBL_DEPTH = 0;
 const NBL_COND_LEAT = { ledjen: "livččen", ledjet: "livččet", lei: "livččii", leimme: "livččiime", leiddet: "livččiide", leigga: "livččiiga", leimmet: "livččiimet", ledje: "livčče" };
-function nblIsCond(text) { return /(?<!\p{L})(hvis|dersom|if)(?!\p{L})/iu.test(text) && /(?<!\p{L})(ville|would)(?!\p{L})|\p{L}'d(?!\p{L})/iu.test(text); }
+function nblIsCond(text) { return /(?<!\p{L})(hvis|dersom|if)(?!\p{L})/iu.test(text) && (/(?<!\p{L})(ville|would)(?!\p{L})|\p{L}'d(?!\p{L})/iu.test(text) || /, *(?:(?:i|you|he|she|we|they|xx\S+) )?(?:hadde|had)(?!\p{L})/iu.test(text)); }
+// Mennyt konditionaali (yötesti 11.12.): ville (jeg) kommet / ville ha kommet = hadde jeg kommet = de mun livččen boahtán
+// (ennen "de háliidivččen mun boahtán"). Partisiippi: -et, -t, -dd (kommet, kjøpt, gjort, sett, bodd), ei infinitiivi.
+const NBL_PRF_PRC = /^(?:\p{L}+(?:et|t|dd)|vært|hatt|gått|sett|blitt)$/iu;
+function nblPastCond(text) {
+  // vain päälauseen alussa ehtolauseen jälkeen (Hvis …, ville jeg kommet); sivulauseen ville jää (at jeg ville klart det)
+  return String(text).replace(/(, *)([Vv])ille( (?:jeg|du|han|hun|vi|dere|de|man|det))?( ikke)?(?: ha)? (\p{L}+)(?!\p{L})/gu,
+    (m, c, v, p, neg, w) => NBL_PRF_PRC.test(w) && !/^(det|godt|litt|mye|ut|vondt|rett)$/i.test(w) ? `${c}hadde${p || ""}${neg || ""} ${w}` : m);
+}
 function nblForm(id, tag) {
   // konditionaalin -š-/-čč- muoto ennen murteellista -l-muotoa (boađášin, ei boađálin)
   if (NBL_COND && /^(Ind\+Prt\+|Cond\+)/.test(tag)) { const c = loadWord(id).paradigm.get(tag.replace("Ind+Prt+", "Cond+Prs+")); if (c && c.length) return c.find((f) => { const k = f.lastIndexOf("š"); return k >= 0 && c.includes(f.slice(0, k) + "l" + f.slice(k + 1)); }) || c[0]; }
@@ -496,7 +504,7 @@ const NBL_LEARNED = {"slike": "dakkár", "venn": "ustit", "gjør": "dahkat", "gj
 // Sanavalinta naapurisanan mukaan (sama menetelmä): "sana|<edellinen" tai "sana|>seuraava" -> saamen sana
 // Preposition sija saamen substantiivin mukaan (sama menetelmä): "på|beavdi" -> "Gen alde", "i|gávpot" -> "Loc"
 let NBL_PREP_NOUN = {"på|sámegiella": "Ill", "på|davvisámegiella": "Ill", "på|dárogiella": "Ill", "på|suomagiella": "Ill", "på|eaŋgalsgiella": "Ill", "i|doarjja": "Ess"};
-let NBL_CTX = {"tid|<har": "dilli", "tid|<ikke": "dilli", "tid|<hadde": "dilli", "tid|<du": "dilli", "rett|>ved": "njuolga", "rett|>i": "njuolga", "rett|>på": "njuolga", "rett|>inn": "njuolga", "rett|>ut": "njuolga", "rett|>fram": "njuolga", "rett|>frem": "njuolga", "rett|>bak": "njuolga", "folk|<mange": "olmmoš", "folk|<alle": "olmmoš", "folk|<noen": "olmmoš", "ferdig|<er": "gárvvis", "ferdig|<var": "gárvvis", "ferdig|<du": "gárvvis", "ferdig|<dere": "gárvvis", "ferdig|<han": "gárvvis", "ferdig|<hun": "gárvvis", "ferdige|<er": "gárvvis", "reiste|>du": "mannat", "reiste|>jeg": "mannat", "reiste|>vi": "mannat", "reiste|>han": "mannat", "reiste|>hun": "mannat", "reiste|>de": "mannat", "best|<liker": "eanemusat", "best|<du": "eanemusat", "vannet|<ved": "jávri", "vannet|<på": "jávri", "vannet|<over": "jávri", "vannet|<langs": "jávri", "rett|>til": "vuoigatvuohta", "rett|>på": "vuoigatvuohta", "rett|<har": "riekta", "rett|<ha": "riekta", "rett|<hadde": "riekta", "reiste|>fra": "mannat", "reiste|>til": "mannat", "reiste|>hjem": "mannat", "reiste|>tilbake": "mannat", "reiste|>": "mannat", "reiste|>i": "mannat", "medlem|>i": "miellahttu", "bidra|>med": "dagahit", "grunn|<til": "vuođđu", "marine|>næringer": "mariidna", "vold|>i": "veahkaváldi", "svensk|<på": "ruoŧa", "omhandler|<som": "sáhka", "grunn|>for": "vuođđu", "særlig|<er": "erenoamáš", "land|>og": "eana", "kulturtiltak|>": "kulturdoaibmabidju", "møter|>": "čoahkkinastit", "sikrer|<som": "sihkkarastit", "vare|>på": "áimmahuššat", "foreslår|>regjeringen": "árvalit", "ønsker|<jeg": "sávvat", "synes|>det": "orrut", "synes|>å": "orrut", "syntes|>det": "orrut", "syntes|>å": "orrut"};
+let NBL_CTX = {"tid|<har": "áigi", "tid|<ikke": "áigi", "tid|<hadde": "áigi", "tid|<du": "áigi", "rett|>ved": "njuolga", "rett|>i": "njuolga", "rett|>på": "njuolga", "rett|>inn": "njuolga", "rett|>ut": "njuolga", "rett|>fram": "njuolga", "rett|>frem": "njuolga", "rett|>bak": "njuolga", "folk|<mange": "olmmoš", "folk|<alle": "olmmoš", "folk|<noen": "olmmoš", "ferdig|<er": "gárvvis", "ferdig|<var": "gárvvis", "ferdig|<du": "gárvvis", "ferdig|<dere": "gárvvis", "ferdig|<han": "gárvvis", "ferdig|<hun": "gárvvis", "ferdige|<er": "gárvvis", "reiste|>du": "mannat", "reiste|>jeg": "mannat", "reiste|>vi": "mannat", "reiste|>han": "mannat", "reiste|>hun": "mannat", "reiste|>de": "mannat", "best|<liker": "eanemusat", "best|<du": "eanemusat", "vannet|<ved": "jávri", "vannet|<på": "jávri", "vannet|<over": "jávri", "vannet|<langs": "jávri", "rett|>til": "vuoigatvuohta", "rett|>på": "vuoigatvuohta", "rett|<har": "riekta", "rett|<ha": "riekta", "rett|<hadde": "riekta", "reiste|>fra": "mannat", "reiste|>til": "mannat", "reiste|>hjem": "mannat", "reiste|>tilbake": "mannat", "reiste|>": "mannat", "reiste|>i": "mannat", "medlem|>i": "miellahttu", "bidra|>med": "dagahit", "grunn|<til": "vuođđu", "marine|>næringer": "mariidna", "vold|>i": "veahkaváldi", "svensk|<på": "ruoŧa", "omhandler|<som": "sáhka", "grunn|>for": "vuođđu", "særlig|<er": "erenoamáš", "land|>og": "eana", "kulturtiltak|>": "kulturdoaibmabidju", "møter|>": "čoahkkinastit", "sikrer|<som": "sihkkarastit", "vare|>på": "áimmahuššat", "foreslår|>regjeringen": "árvalit", "ønsker|<jeg": "sávvat", "synes|>det": "orrut", "synes|>å": "orrut", "syntes|>det": "orrut", "syntes|>å": "orrut"};
 // Käyttäjän valitsema saamen sana norjan sanalle (sanan siru, renderLauseNb): { norjan sana: sanan id }
 let NBL_CHOICE = {};
 function nblPick(t, want) {
@@ -1146,11 +1154,14 @@ function lauseNbTranslate0(text, choice = {}) {
 function lauseNbTranslate1(text, choice) {
   if (NBL_DEPTH++ === 0) NBL_COND = nblIsCond(String(text || ""));
   try {
-    let r = lauseNbTranslate1x(text, choice);
+    let r = lauseNbTranslate1x(NBL_COND && NBL_SRC !== "eng" ? nblPastCond(text) : text, choice);
     if (NBL_DEPTH === 1 && NBL_COND && r) {
       r = String(r).replace(/(?<!\p{L})(\p{L}+)(?!\p{L})/gu, (w) => { const c = NBL_COND_LEAT[w.toLowerCase()]; return c ? (/^\p{Lu}/u.test(w) ? c.charAt(0).toUpperCase() + c.slice(1) : c) : w; });
       // ehtolauseen jälkeen päälause alkaa de-sanalla (Jus ..., de mun boađášin)
       r = r.replace(/^((?:Jus|jus) [^,]+), (?!de )/u, "$1, de ");
+      // de livččen mun boahtán = de mun livččen boahtán (subjekti ennen apuverbiä kuten de mun boađášin)
+      r = r.replace(/, de (livč\p{L}+) (mun|don|son|mii|dii|sii|moai|doai|soai) /u, ", de $2 $1 ");
+      r = r.replace(/, de (in|it|ii|eat|ehpet|eai|ean|eahppi|eaba) (livč\p{L}+) (mun|don|son|mii|dii|sii|moai|doai|soai) /u, ", de $3 $1 $2 ");
     }
     return r;
   } finally { if (--NBL_DEPTH === 0) NBL_COND = false; }

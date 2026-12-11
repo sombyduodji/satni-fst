@@ -15,9 +15,10 @@ if (typeof SANASTO_ICON !== "undefined") SANASTO_ICON.omat = OM_ICON;
 
 const OM_TEXTS = {
   fi: {
-    group: "Omat listat", newList: "Uusi lista", copyOwn: "Kopioi omaksi listaksi", copiedOwn: (n, k) => `Oma lista ${n} (${k} sanaa) luotu: muokkaa sitä rattaasta.`, newListHint: "Kokoa omat sanasi listaksi: harjoittele, pelaa ja jaa.", createList: "Luo lista", haveFile: "Sait listan tiedostona?", openFile: "Avaa tiedosto", words: (n) => `${n} ${n === 1 ? "sana" : "sanaa"}`,
-    emptyList: "Lista on tyhjä. Lisää sanoja ratasvalikosta tai sanakortin Lisää listaan -painikkeella.",
+    group: "Omat listat", fewGame: (n, m) => `Liian vähän sanoja (${n}), vähintään ${m}`, newList: "Uusi lista", copyOwn: "Kopioi omaksi listaksi", copiedOwn: (n, k) => `Oma lista ${n} (${k} ${k === 1 ? "sana" : "sanaa"}) luotu: muokkaa sitä rattaasta.`, newListHint: "Kokoa omat sanasi listaksi: harjoittele, pelaa ja jaa.", createList: "Luo lista", haveFile: "Sait listan tiedostona?", openFile: "Avaa tiedosto", words: (n) => `${n} ${n === 1 ? "sana" : "sanaa"}`,
+    emptyList: "Lista on tyhjä. Lisää sanoja yllä olevalla + Lisää sanoja -painikkeella tai sanakortin kirjanmerkkipainikkeella (Lisää listaan). Kokeile hakea esim. beana.",
     gear: "Listan asetukset", addWords: "Lisää sanoja", removeWords: "Poista sanoja", rename: "Nimeä uudelleen",
+    gWords: "Sanat", gShare: "Jakaminen", gAudio: "Äänet", gList: "Lista", addWordsSub: "Hae ja valitse sanat", removeWordsSub: "Valitse poistettavat sanat", shareSub: "Linkki, tiedosto tai teksti", sendSub: "Lähetä lista sovelluksen tekijälle", audioSub: "Äänet laitteelle, toimii ilman verkkoa",
     audio: "Lataa äänet", share: "Jaa", send: "Ehdota pysyväksi listaksi", del: "Poista lista",
     delQ: (n) => `Poistetaanko lista ”${n}”?`, delBody: "Listaa ei voi palauttaa. Sanakirjan sanat eivät poistu.", delYes: "Poista", cancel: "Peruuta",
     close: "Sulje", save: "Tallenna", name: "Listan nimi", nameHint: "Esimerkiksi Joulusanat luokalle", nameEmpty: "Anna listalle nimi",
@@ -27,9 +28,9 @@ const OM_TEXTS = {
     full: `Listassa voi olla enintään ${OM_MAX_WORDS} sanaa.`, tooMany: `Omia listoja voi olla enintään ${OM_MAX_LISTS}.`,
     missing: "ei tässä versiossa", missingN: (n) => `${n} ${n === 1 ? "sana puuttuu" : "sanaa puuttuu"} tämän version sanakirjasta`,
     barSme: (v) => `Saame (${v})`, barUi: "Suomi", loadingBoth: "Ladataan…", loadedAll: "Ladattu! Listan äänet ovat laitteella, myös ilman verkkoa.", allThere: "✓ Listan äänet ovat jo laitteella, myös ilman verkkoa.", uiNone: (n) => `${n} sanalle ei vielä ole suomenkielistä ääntä.`,
-    toLoad: (n, kb) => `${n} ääntä ladattavissa (noin ${kb} kt).`, later: "Myöhemmin", checkUi: "Tarkista äänet", missN: (n) => `${n} puuttuu`, allHere: "kaikki laitteella", dlN: (n) => `${n} ladattavissa`, dlMissing: (n) => `Lataa puuttuvat (${n})`, naN: (n) => `${n} ei saatavilla`, uiLocal: "Käytä laitteen ääntä, älä lataa suomen ääniä", uiLocalN: (n) => `${n} laitteen äänellä`, askN: (n) => `Pyydä äänitteet puuttuville sanoille (${n})`, voiceMiss: (n) => `${n} ääntä puuttuu laitteelta`, voiceAll: "Kaikki äänet laitteella ✓",
-    audioTitle: "Äänet laitteelle", audioBody: (b, n) => `${b} sanaa on jo sovelluksessa. ${n} sanan ääni haetaan Divvunin puhepalvelusta ja tallennetaan laitteelle, jolloin lista toimii myös ilman verkkoa.`,
-    listAudio: "Lataa listan äänet", audioVoice: (v) => `Lataa: ${v}`, audioAll: "Lataa kaikki äänet", audioDone: (n) => `Valmis: ${n} ääntä laitteella`, audioProg: (i, n) => `Ladataan ${i} / ${n}…`,
+    toLoad: (n, kb) => `${n} ${n === 1 ? "ääni" : "ääntä"} ladattavissa (noin ${kb} kt).`, later: "Myöhemmin", checkUi: "Tarkista äänet", missN: (n) => `${n} puuttuu`, allHere: "kaikki laitteella", dlN: (n) => `${n} ladattavissa`, dlMissing: (n) => `Lataa puuttuvat (${n})`, naN: (n) => `${n} ei saatavilla`, uiLocal: "Käytä laitteen ääntä, älä lataa suomen ääniä", uiLocalN: (n) => `${n} laitteen äänellä`, askN: (n) => `Pyydä äänitteet puuttuville sanoille (${n})`, voiceMiss: (n) => `${n} ${n === 1 ? "ääni" : "ääntä"} puuttuu laitteelta`, voiceAll: "Kaikki äänet laitteella ✓",
+    audioTitle: "Äänet laitteelle", audioBody: (b, n) => `${b} ${b === 1 ? "sana" : "sanaa"} on jo sovelluksessa. ${n} sanan ääni haetaan Divvunin puhepalvelusta ja tallennetaan laitteelle, jolloin lista toimii myös ilman verkkoa.`,
+    listAudio: "Lataa listan äänet", audioVoice: (v) => `Lataa: ${v}`, audioAll: "Lataa kaikki äänet", audioDone: (n) => `Valmis: ${n} ${n === 1 ? "ääni" : "ääntä"} laitteella`, audioProg: (i, n) => `Ladataan ${i} / ${n}…`,
     audioFail: (n) => `${n} ääntä ei saatu (ei verkkoa, tai äänipalvelu oli kiireinen). Yritä hetken päästä uudelleen.`, audioNone: "Kaikki saamenkieliset äänet ovat jo sovelluksessa.", audioSize: (kb) => `noin ${kb} kt`,
     wordsAvail: (n, kb) => `Lisäksi ${n} sanan suomenkielinen ääni on ladattavissa (noin ${kb} kt).`, wordsBtn: "Lataa suomen äänet", wordsChecking: "Tarkistetaan ladattavia ääniä…",
     wordsDone: (n) => `Valmis: ${n} sanaääntä laitteella`, wordsOffline: "Ladattavia ääniä ei voitu tarkistaa (ei verkkoa?).",
@@ -46,20 +47,22 @@ const OM_TEXTS = {
     expBody: "Lista poistuu laitteelta valittuna päivänä. Valinta on vapaaehtoinen; sen voi muuttaa tai perua listan rattaasta.", expNone: "Ei poistopäivää",
     recvTitle: "Jaettu lista", recvFound: (n, k) => `${n} ${n === 1 ? "sana" : "sanaa"} · ${k} löytyy sanakirjasta`, recvMore: (n) => `+ ${n} muuta`,
     saveTo: "Tallenna omiin listoihin", saveShort: "Tallenna", nameTaken: (s) => `Sinulla on jo lista tällä nimellä. Ehdotus: ${s}`, saved: "Tallennettu omiin listoihin",
-    savedBody: "Harjoittele ja Pelaa toimivat heti. Äänet voi ladata laitteelle nyt tai myöhemmin listan ratasvalikosta.", openList: "Avaa lista",
-    badLink: "Linkkiä ei voitu lukea. Se voi olla katkennut viestissä.", badFile: "Tiedosto ei ole Sátni FST:n sanalista.", olTitle: "Avaa jaettu linkki", olIntro: "Liitä Sátni FST:n jakolinkki (lista, sanasto, harjoitus tai peli), valitse kuva QR-koodista tai avaa .satni-tiedosto.", olLabel: "Linkki", olOpen: "Avaa", olQr: "QR-koodin kuva", olFile: ".satni-tiedosto", olDrop: "Voit myös vetää kuvan tai tiedoston tähän.", olNoQr: "Kuvasta ei löytynyt QR-koodia. Kokeile tarkempaa kuvaa, jossa koodi näkyy kokonaan.", olNotSatni: "Tämä ei ole Sátni FST:n jakolinkki.", olEmpty: "Liitä ensin linkki.", olReading: "Luetaan QR-koodia…",
+    alreadyHave: "Lista on jo omissa listoissasi.",
+    savedBody: "Harjoittele ja Pelaa toimivat heti. Äänet voi ladata laitteelle nyt tai myöhemmin listan asetuksista (⚙).", openList: "Avaa lista",
+    badLink: "Linkkiä ei voitu lukea. Se voi olla katkennut viestissä.", badFile: "Tiedosto ei ole Sátni FST:n sanalista.", notSatniFile: "Tämä ei ole Sátni FST:n tiedosto (.satni, .satnibackup tai .satnivoices).", olTitle: "Avaa jaettu linkki", olIntro: "Liitä Sátni FST:n jakolinkki (lista, sanasto, harjoitus tai peli), valitse kuva QR-koodista tai avaa .satni-tiedosto.", olLabel: "Linkki", olOpen: "Avaa", olQr: "QR-koodin kuva", olFile: ".satni-tiedosto", olDrop: "Voit myös vetää kuvan tai tiedoston tähän.", olNoQr: "Kuvasta ei löytynyt QR-koodia. Kokeile tarkempaa kuvaa, jossa koodi näkyy kokonaan.", olNotSatni: "Tämä ei ole Sátni FST:n jakolinkki.", olEmpty: "Liitä ensin linkki.", olReading: "Luetaan QR-koodia…",
     sendSubject: (n) => `Lista pysyväksi: ${n}`, sendIntro: "Ehdotan tätä listaa Sátni FST:n pysyväksi sanastoksi.",
     linkList: "Jaa linkki", shareGame: "Jaa peli", shareHarj: "Jaa harjoitus", linkGame: "Jaa linkki tähän peliin", linkHarj: "Jaa linkki tähän harjoitukseen", harjNA: "Harjoitus toimii, kun sovelluksen kieli on suomi, norja tai englanti ja saame on pohjoissaame.", practice: "Harjoittele", play: "Pelaa", manage: "Omat listat", manageSub: (n) => (n ? `${n} ${n === 1 ? "lista" : "listaa"}` : "Ei listoja"),
     manageIntro: "Omat sanalistat näkyvät Sanastoissa, Harjoittelussa ja Peleissä.", openSanastot: "Avaa", dropHere: "Pudota .satni-tiedosto tähän",
     gameTooFew: (n) => `Peliin tarvitaan vähintään ${OM_GAME_MIN} sanaa (nyt ${n}).`,
     noAudioN: (n) => `${n} ${n === 1 ? "sanalla" : "sanalla"} ei ole valmista suomenkielistä äänitettä. Harjoittelussa ${n === 1 ? "se luetaan" : "ne luetaan"} laitteen äänellä tai ${n === 1 ? "näytetään" : "näytetään"} tekstinä.`,
-    noAudioItem: (n) => `Sanat ilman äänitettä (${n})`, noAudioItemSub: "kokeile laitteen ääntä, pyydä äänitteet puuttuville sanoille", noAudioTitle: "Sanat ilman äänitettä", noAudioDevice: "Näille sanoille ei ole vielä sovelluksen omaa suomenkielistä äänitettä. Harjoittelussa ne luetaan laitteesi omalla äänellä. Kokeile, miltä se kuulostaa: ▶.", noAudioText: "Näille sanoille ei ole vielä sovelluksen omaa suomenkielistä äänitettä, eikä tässä laitteessa ole käyttökelpoista suomen ääntä. Harjoittelussa ne näytetään vain tekstinä.", tryVoice: "Kuuntele laitteen äänellä", tryVoiceTr: "Kuuntele", noVoice: "Laitteessa ei ole tämän kielen ääntä.", askAudio: "Pyydä äänitteet puuttuville sanoille", noAudioShort: (n) => `${n} ${n === 1 ? "sana" : "sanaa"} ilman suomenkielistä äänitettä. Äänitteet tulevat sovelluksen myöhempään päivitykseen, eivät heti.`, askAudioSubject: (n) => `Äänitepyyntö: ${n}`,
+    noAudioItem: (n) => `Sanat ilman äänitettä (${n})`, noAudioItemSub: "Kokeile laitteen ääntä, pyydä äänitteet puuttuville sanoille", noAudioTitle: "Sanat ilman äänitettä", noAudioDevice: "Näille sanoille ei ole vielä sovelluksen omaa suomenkielistä äänitettä. Harjoittelussa ne luetaan laitteesi omalla äänellä. Kokeile, miltä se kuulostaa: ▶.", noAudioText: "Näille sanoille ei ole vielä sovelluksen omaa suomenkielistä äänitettä, eikä tässä laitteessa ole käyttökelpoista suomen ääntä. Harjoittelussa ne näytetään vain tekstinä.", tryVoice: "Kuuntele laitteen äänellä", tryVoiceTr: "Kuuntele", noVoice: "Laitteessa ei ole tämän kielen ääntä.", askAudio: "Pyydä äänitteet puuttuville sanoille", noAudioShort: (n) => `${n} ${n === 1 ? "sana" : "sanaa"} ilman suomenkielistä äänitettä. Äänitteet tulevat sovelluksen myöhempään päivitykseen, eivät heti.`, askAudioSubject: (n) => `Äänitepyyntö: ${n}`,
     askAudioIntro: "Näiltä sanoilta puuttuu suomenkielinen äänite. Voisitteko lisätä ne Sátni FST:n seuraavaan versioon?",
   },
   nb: {
-    group: "Egne lister", newList: "Ny liste", copyOwn: "Kopier som egen liste", copiedOwn: (n, k) => `Egen liste ${n} (${k} ord) laget: rediger den med tannhjulet.`, newListHint: "Samle dine egne ord i en liste: øv, spill og del.", createList: "Lag liste", haveFile: "Fikk du en liste som fil?", openFile: "Åpne fil", words: (n) => `${n} ord`,
-    emptyList: "Listen er tom. Legg til ord fra tannhjulmenyen eller med Legg til i liste på ordkortet.",
+    group: "Egne lister", fewGame: (n, m) => `For få ord (${n}), minst ${m}`, newList: "Ny liste", copyOwn: "Kopier som egen liste", copiedOwn: (n, k) => `Egen liste ${n} (${k} ord) laget: rediger den med tannhjulet.`, newListHint: "Samle dine egne ord i en liste: øv, spill og del.", createList: "Lag liste", haveFile: "Fikk du en liste som fil?", openFile: "Åpne fil", words: (n) => `${n} ord`,
+    emptyList: "Listen er tom. Legg til ord med + Legg til ord-knappen over eller med bokmerkeknappen på ordkortet (Legg til i liste). Prøv å søke på for eksempel beana.",
     gear: "Listeinnstillinger", addWords: "Legg til ord", removeWords: "Fjern ord", rename: "Gi nytt navn",
+    gWords: "Ord", gShare: "Deling", gAudio: "Lyd", gList: "Liste", addWordsSub: "Søk og velg ord", removeWordsSub: "Velg ord som skal fjernes", shareSub: "Lenke, fil eller tekst", sendSub: "Send listen til appens utvikler", audioSub: "Lyd på enheten, virker uten nett",
     audio: "Last ned lyd", share: "Del", send: "Foreslå som fast liste", del: "Slett listen",
     delQ: (n) => `Slette listen «${n}»?`, delBody: "Listen kan ikke gjenopprettes. Ordene i ordboka slettes ikke.", delYes: "Slett", cancel: "Avbryt",
     close: "Lukk", save: "Lagre", name: "Navn på listen", nameHint: "For eksempel Juleord for klassen", nameEmpty: "Gi listen et navn",
@@ -69,7 +72,7 @@ const OM_TEXTS = {
     full: `En liste kan ha høyst ${OM_MAX_WORDS} ord.`, tooMany: `Du kan ha høyst ${OM_MAX_LISTS} egne lister.`,
     missing: "ikke i denne versjonen", missingN: (n) => `${n} ord mangler i ordboka i denne versjonen`,
     barSme: (v) => `Samisk (${v})`, barUi: "Norsk", loadingBoth: "Laster ned…", loadedAll: "Lastet ned! Lydene i listen er på enheten, også uten nett.", allThere: "✓ Lydene i listen er allerede på enheten, også uten nett.", uiNone: (n) => `${n} ord har ennå ingen norsk lyd.`,
-    toLoad: (n, kb) => `${n} lyder kan lastes ned (omtrent ${kb} kB).`, later: "Senere", checkUi: "Se etter lyder", missN: (n) => `${n} mangler`, allHere: "alle på enheten", dlN: (n) => `${n} kan lastes ned`, dlMissing: (n) => `Last ned manglende (${n})`, naN: (n) => `${n} ikke tilgjengelig`, uiLocal: "Bruk enhetens stemme, ikke last ned norske lyder", uiLocalN: (n) => `${n} med enhetens stemme`, askN: (n) => `Be om lydopptak av ord som mangler lyd (${n})`, voiceMiss: (n) => `${n} lyder mangler på enheten`, voiceAll: "Alle lyder er på enheten ✓",
+    toLoad: (n, kb) => `${n} ${n === 1 ? "lyd" : "lyder"} kan lastes ned (omtrent ${kb} kB).`, later: "Senere", checkUi: "Se etter lyder", missN: (n) => `${n} mangler`, allHere: "alle på enheten", dlN: (n) => `${n} kan lastes ned`, dlMissing: (n) => `Last ned manglende (${n})`, naN: (n) => `${n} ikke tilgjengelig`, uiLocal: "Bruk enhetens stemme, ikke last ned norske lyder", uiLocalN: (n) => `${n} med enhetens stemme`, askN: (n) => `Be om lydopptak av ord som mangler lyd (${n})`, voiceMiss: (n) => `${n} ${n === 1 ? "lyd" : "lyder"} mangler på enheten`, voiceAll: "Alle lyder er på enheten ✓",
     audioTitle: "Lyd på enheten", audioBody: (b, n) => `${b} ord har allerede lyd i appen. Lyden for ${n} ord hentes fra Divvuns taletjeneste og lagres på enheten, så listen virker også uten nett.`,
     listAudio: "Last ned lydene i listen", audioVoice: (v) => `Last ned: ${v}`, audioAll: "Last ned alle stemmer", audioDone: (n) => `Ferdig: ${n} lydfiler på enheten`, audioProg: (i, n) => `Laster ned ${i} / ${n} …`,
     audioFail: (n) => `${n} lydfiler kunne ikke hentes (uten nett, eller lydtjenesten var opptatt). Prøv igjen om litt.`, audioNone: "All samisk lyd finnes allerede i appen.", audioSize: (kb) => `omtrent ${kb} kB`,
@@ -88,20 +91,22 @@ const OM_TEXTS = {
     expBody: "Listen slettes fra enheten på valgt dato. Valget er frivillig; du kan endre eller fjerne det fra listens tannhjul.", expNone: "Ingen slettedato",
     recvTitle: "Delt liste", recvFound: (n, k) => `${n} ord · ${k} finnes i ordboka`, recvMore: (n) => `+ ${n} til`,
     saveTo: "Lagre i egne lister", saveShort: "Lagre", nameTaken: (s) => `Du har allerede en liste med dette navnet. Forslag: ${s}`, saved: "Lagret i egne lister",
-    savedBody: "Øv og Spill virker med en gang. Lyd kan lastes ned nå eller senere fra tannhjulmenyen.", openList: "Åpne listen",
-    badLink: "Lenken kunne ikke leses. Den kan ha blitt kuttet i meldingen.", badFile: "Filen er ikke en ordliste fra Sátni FST.", olTitle: "Åpne delt lenke", olIntro: "Lim inn en delingslenke fra Sátni FST (liste, ordliste, øvelse eller spill), velg et bilde av en QR-kode eller åpne en .satni-fil.", olLabel: "Lenke", olOpen: "Åpne", olQr: "Bilde av QR-kode", olFile: ".satni-fil", olDrop: "Du kan også dra et bilde eller en fil hit.", olNoQr: "Fant ingen QR-kode i bildet. Prøv et skarpere bilde der hele koden vises.", olNotSatni: "Dette er ikke en delingslenke fra Sátni FST.", olEmpty: "Lim inn en lenke først.", olReading: "Leser QR-koden…",
+    alreadyHave: "Listen finnes allerede blant dine lister.",
+    savedBody: "Øv og Spill virker med en gang. Lyd kan lastes ned nå eller senere fra listeinnstillingene (⚙).", openList: "Åpne listen",
+    badLink: "Lenken kunne ikke leses. Den kan ha blitt kuttet i meldingen.", badFile: "Filen er ikke en ordliste fra Sátni FST.", notSatniFile: "Dette er ikke en Sátni FST-fil (.satni, .satnibackup eller .satnivoices).", olTitle: "Åpne delt lenke", olIntro: "Lim inn en delingslenke fra Sátni FST (liste, ordliste, øvelse eller spill), velg et bilde av en QR-kode eller åpne en .satni-fil.", olLabel: "Lenke", olOpen: "Åpne", olQr: "Bilde av QR-kode", olFile: ".satni-fil", olDrop: "Du kan også dra et bilde eller en fil hit.", olNoQr: "Fant ingen QR-kode i bildet. Prøv et skarpere bilde der hele koden vises.", olNotSatni: "Dette er ikke en delingslenke fra Sátni FST.", olEmpty: "Lim inn en lenke først.", olReading: "Leser QR-koden…",
     sendSubject: (n) => `Liste som fast ordliste: ${n}`, sendIntro: "Jeg foreslår denne listen som fast ordliste i Sátni FST.",
     linkList: "Del lenke", shareGame: "Del spillet", shareHarj: "Del øvelsen", linkGame: "Del lenke til dette spillet", linkHarj: "Del lenke til denne øvelsen", harjNA: "Øvelsen fungerer når appens språk er finsk, norsk eller engelsk og samisk er nordsamisk.", practice: "Øv", play: "Spill", manage: "Egne lister", manageSub: (n) => (n ? `${n} ${n === 1 ? "liste" : "lister"}` : "Ingen lister"),
     manageIntro: "Egne ordlister vises i Ordlister, Øv og Spill.", openSanastot: "Åpne", dropHere: "Slipp en .satni-fil her",
     gameTooFew: (n) => `Spillet trenger minst ${OM_GAME_MIN} ord (nå ${n}).`,
     noAudioN: (n) => `${n} ord har ikke ferdig norsk innspilling. I øvingen leses ${n === 1 ? "det" : "de"} med enhetens stemme eller vises som tekst.`,
-    noAudioItem: (n) => `Ord uten innspilling (${n})`, noAudioItemSub: "prøv enhetens stemme, be om lydopptak av ord som mangler lyd", noAudioTitle: "Ord uten innspilling", noAudioDevice: "Disse ordene har ennå ikke appens egen norske innspilling. I øvingen leses de med enhetens egen stemme. Prøv hvordan den høres ut: ▶.", noAudioText: "Disse ordene har ennå ikke appens egen norske innspilling, og denne enheten har ingen brukbar norsk stemme. I øvingen vises de bare som tekst.", tryVoice: "Lytt med enhetens stemme", tryVoiceTr: "Lytt", noVoice: "Enheten har ingen stemme for dette språket.", askAudio: "Be om lydopptak av ord som mangler lyd", noAudioShort: (n) => `${n} ord uten norsk innspilling. Innspillingene kommer i en senere oppdatering av appen, ikke med en gang.`, askAudioSubject: (n) => `Ønske om innspillinger: ${n}`,
+    noAudioItem: (n) => `Ord uten innspilling (${n})`, noAudioItemSub: "Prøv enhetens stemme, be om lydopptak av ord som mangler lyd", noAudioTitle: "Ord uten innspilling", noAudioDevice: "Disse ordene har ennå ikke appens egen norske innspilling. I øvingen leses de med enhetens egen stemme. Prøv hvordan den høres ut: ▶.", noAudioText: "Disse ordene har ennå ikke appens egen norske innspilling, og denne enheten har ingen brukbar norsk stemme. I øvingen vises de bare som tekst.", tryVoice: "Lytt med enhetens stemme", tryVoiceTr: "Lytt", noVoice: "Enheten har ingen stemme for dette språket.", askAudio: "Be om lydopptak av ord som mangler lyd", noAudioShort: (n) => `${n} ord uten norsk innspilling. Innspillingene kommer i en senere oppdatering av appen, ikke med en gang.`, askAudioSubject: (n) => `Ønske om innspillinger: ${n}`,
     askAudioIntro: "Disse ordene mangler norsk innspilling. Kan dere legge dem til i neste versjon av Sátni FST?",
   },
   en: {
-    group: "Your lists", newList: "New list", copyOwn: "Copy as your own list", copiedOwn: (n, k) => `Your list ${n} (${k} words) created: edit it with the gear.`, newListHint: "Collect your own words in a list: practise, play and share.", createList: "Create list", haveFile: "Got a list as a file?", openFile: "Open file", words: (n) => `${n} ${n === 1 ? "word" : "words"}`,
-    emptyList: "This list is empty. Add words from the cogwheel menu or with Add to list on a word card.",
+    group: "Your lists", fewGame: (n, m) => `Not enough words (${n}), minimum ${m}`, newList: "New list", copyOwn: "Copy as your own list", copiedOwn: (n, k) => `Your list ${n} (${k} ${k === 1 ? "word" : "words"}) created: edit it with the gear.`, newListHint: "Collect your own words in a list: practise, play and share.", createList: "Create list", haveFile: "Got a list as a file?", openFile: "Open file", words: (n) => `${n} ${n === 1 ? "word" : "words"}`,
+    emptyList: "The list is empty. Add words with the + Add words button above or with the bookmark button on the word card (Add to list). Try searching for beana, for example.",
     gear: "List settings", addWords: "Add words", removeWords: "Remove words", rename: "Rename",
+    gWords: "Words", gShare: "Sharing", gAudio: "Audio", gList: "List", addWordsSub: "Search and pick words", removeWordsSub: "Pick words to remove", shareSub: "Link, file or text", sendSub: "Send the list to the app\u2019s developer", audioSub: "Audio on the device, works offline",
     audio: "Download audio", share: "Share", send: "Suggest as a permanent list", del: "Delete list",
     delQ: (n) => `Delete the list “${n}”?`, delBody: "The list can't be restored. Words in the dictionary aren't deleted.", delYes: "Delete", cancel: "Cancel",
     close: "Close", save: "Save", name: "List name", nameHint: "For example Christmas words for class", nameEmpty: "Enter a name for the list",
@@ -111,8 +116,8 @@ const OM_TEXTS = {
     full: `A list can have up to ${OM_MAX_WORDS} words.`, tooMany: `You can have up to ${OM_MAX_LISTS} lists.`,
     missing: "not in this version", missingN: (n) => `${n} ${n === 1 ? "word is" : "words are"} missing from this version's dictionary`,
     barSme: (v) => `Sámi (${v})`, barUi: "English", loadingBoth: "Downloading…", loadedAll: "Downloaded! The list's audio is on this device, offline too.", allThere: "✓ The list's audio is already on this device, offline too.", uiNone: (n) => (n === 1 ? "1 word doesn't have English audio yet." : `${n} words don't have English audio yet.`),
-    toLoad: (n, kb) => `${n} clips to download (about ${kb} kB).`, later: "Later", checkUi: "Check audio", missN: (n) => `${n} missing`, allHere: "all on this device", dlN: (n) => `${n} available`, dlMissing: (n) => `Download missing (${n})`, naN: (n) => `${n} not available`, uiLocal: "Use the device voice, don't download English audio", uiLocalN: (n) => `${n} with the device voice`, askN: (n) => `Request audio for words without it (${n})`, voiceMiss: (n) => `${n} clips missing on this device`, voiceAll: "All audio on this device ✓",
-    audioTitle: "Audio on this device", audioBody: (b, n) => `${b} words already have audio in the app. Audio for ${n} words comes from Divvun's speech service and is saved on this device, so the list also works offline.`,
+    toLoad: (n, kb) => `${n} ${n === 1 ? "clip" : "clips"} to download (about ${kb} kB).`, later: "Later", checkUi: "Check audio", missN: (n) => `${n} missing`, allHere: "all on this device", dlN: (n) => `${n} available`, dlMissing: (n) => `Download missing (${n})`, naN: (n) => `${n} not available`, uiLocal: "Use the device voice, don't download English audio", uiLocalN: (n) => `${n} with the device voice`, askN: (n) => `Request audio for words without it (${n})`, voiceMiss: (n) => `${n} ${n === 1 ? "clip" : "clips"} missing on this device`, voiceAll: "All audio on this device ✓",
+    audioTitle: "Audio on this device", audioBody: (b, n) => `${b} ${b === 1 ? "word already has" : "words already have"} audio in the app. Audio for ${n} ${n === 1 ? "word" : "words"} comes from Divvun's speech service and is saved on this device, so the list also works offline.`,
     listAudio: "Download the list's audio", audioVoice: (v) => `Download: ${v}`, audioAll: "Download all voices", audioDone: (n) => `Done: ${n} audio files on this device`, audioProg: (i, n) => `Downloading ${i} / ${n}…`,
     audioFail: (n) => `${n} audio files couldn't be downloaded (offline, or the audio service was busy). Try again in a moment.`, audioNone: "All Sámi audio is already in the app.", audioSize: (kb) => `about ${kb} kB`,
     wordsAvail: (n, kb) => `English audio for ${n} more words can be downloaded (about ${kb} kB).`, wordsBtn: "Download English audio", wordsChecking: "Checking for downloadable audio…",
@@ -130,14 +135,15 @@ const OM_TEXTS = {
     expBody: "The list is deleted from the device on the chosen date. This is optional; you can change or remove it from the list's gear menu.", expNone: "No delete date",
     recvTitle: "Shared list", recvFound: (n, k) => `${n} ${n === 1 ? "word" : "words"} · ${k} found in the dictionary`, recvMore: (n) => `+ ${n} more`,
     saveTo: "Save to your lists", saveShort: "Save", nameTaken: (s) => `You already have a list with this name. Suggestion: ${s}`, saved: "Saved to your lists",
+    alreadyHave: "You already have this list.",
     savedBody: "Practice and Play work right away. Download audio now or later from the list's cogwheel menu.", openList: "Open list",
-    badLink: "The link couldn't be read. It may have been cut off in the message.", badFile: "This file isn't a Sátni FST word list.", olTitle: "Open a shared link", olIntro: "Paste a Sátni FST share link (list, word list, practice or game), pick a picture of a QR code or open a .satni file.", olLabel: "Link", olOpen: "Open", olQr: "QR code picture", olFile: ".satni file", olDrop: "You can also drag a picture or a file here.", olNoQr: "No QR code found in the picture. Try a sharper picture that shows the whole code.", olNotSatni: "This isn't a Sátni FST share link.", olEmpty: "Paste a link first.", olReading: "Reading the QR code…",
+    badLink: "The link couldn't be read. It may have been cut off in the message.", badFile: "This file isn't a Sátni FST word list.", notSatniFile: "This is not a Sátni FST file (.satni, .satnibackup or .satnivoices).", olTitle: "Open a shared link", olIntro: "Paste a Sátni FST share link (list, word list, practice or game), pick a picture of a QR code or open a .satni file.", olLabel: "Link", olOpen: "Open", olQr: "QR code picture", olFile: ".satni file", olDrop: "You can also drag a picture or a file here.", olNoQr: "No QR code found in the picture. Try a sharper picture that shows the whole code.", olNotSatni: "This isn't a Sátni FST share link.", olEmpty: "Paste a link first.", olReading: "Reading the QR code…",
     sendSubject: (n) => `Permanent list suggestion: ${n}`, sendIntro: "I suggest this list as a permanent word list in Sátni FST.",
     linkList: "Share link", shareGame: "Share game", shareHarj: "Share practice", linkGame: "Share a link to this game", linkHarj: "Share a link to this practice", harjNA: "Practice works when the app language is Finnish, Norwegian or English and the Sámi language is North Sámi.", practice: "Practice", play: "Play", manage: "Your lists", manageSub: (n) => (n ? `${n} ${n === 1 ? "list" : "lists"}` : "No lists"),
     manageIntro: "Your word lists show in Word lists, Practice and Games.", openSanastot: "Open", dropHere: "Drop a .satni file here",
     gameTooFew: (n) => `The game needs at least ${OM_GAME_MIN} words (now ${n}).`,
     noAudioN: (n) => `${n} ${n === 1 ? "word has" : "words have"} no English recording yet. In Practice the device voice reads ${n === 1 ? "it" : "them"}, or ${n === 1 ? "it's" : "they're"} shown as text.`,
-    noAudioItem: (n) => `Words without a recording (${n})`, noAudioItemSub: "try the device voice, request audio for words without it", noAudioTitle: "Words without a recording", noAudioDevice: "These words don't have the app's own English recording yet. In Practice your device's own voice reads them. Try how it sounds: ▶.", noAudioText: "These words don't have the app's own English recording yet, and this device has no usable English voice. In Practice they're shown as text only.", tryVoice: "Listen with the device voice", tryVoiceTr: "Listen", noVoice: "The device has no voice for this language.", askAudio: "Request audio for words without it", noAudioShort: (n) => `${n} ${n === 1 ? "word" : "words"} without an English recording. Recordings come in a later app update, not right away.`, askAudioSubject: (n) => `Recording request: ${n}`,
+    noAudioItem: (n) => `Words without a recording (${n})`, noAudioItemSub: "Try the device voice, request audio for words without it", noAudioTitle: "Words without a recording", noAudioDevice: "These words don't have the app's own English recording yet. In Practice your device's own voice reads them. Try how it sounds: ▶.", noAudioText: "These words don't have the app's own English recording yet, and this device has no usable English voice. In Practice they're shown as text only.", tryVoice: "Listen with the device voice", tryVoiceTr: "Listen", noVoice: "The device has no voice for this language.", askAudio: "Request audio for words without it", noAudioShort: (n) => `${n} ${n === 1 ? "word" : "words"} without an English recording. Recordings come in a later app update, not right away.`, askAudioSubject: (n) => `Recording request: ${n}`,
     askAudioIntro: "These words have no English recording. Could you add them to the next version of Sátni FST?",
   },
 };
@@ -189,10 +195,11 @@ function omExpDialog(uid) {
   });
 }
 function omSave() {
-  try { localStorage.setItem(OM_KEY, JSON.stringify(omat)); } catch (e) { if (typeof toast === "function") toast(String(e && e.message || e)); }
+  try { localStorage.setItem(OM_KEY, JSON.stringify(omat)); window.askPersist?.(); } catch (e) { if (window.storageFull) window.storageFull(e); }
   omSync();
 }
 const omId = (o) => "oma-" + o.u;
+const OM_FAV = "oma-suosikit";  // suosikit automaattisena listana (ei muokattava, ei jaettava)
 const omByUid = (u) => omAll().find((o) => o.u === u);
 const omById = (id) => (typeof id === "string" && id.startsWith("oma-") ? omByUid(id.slice(4)) : null);
 const omNewUid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -293,6 +300,19 @@ function omSanastot() {
     }));
     return { id: omId(o), icon: "omat", title: { fi: o.n, nb: o.n, en: o.n }, rows, own: true, uid: o.u };
   });
+  // Suosikit omana listana (QoL 11.12., käyttäjä: harjoiteltavaksi ja pelattavaksi): automaattinen, vain luettava;
+  // ★ sanakortissa lisää ja poistaa
+  const favs = (typeof settings !== "undefined" && Array.isArray(settings.favourites)) ? settings.favourites : [];
+  if (favs.length && typeof db !== "undefined" && db) {
+    const rows = [];
+    for (const l of favs.slice(0, 500)) {
+      const r = omLookup({ l, p: "" });
+      if (!r) continue;
+      const fi = omTr(r.f), nb = omTr(r.n), en = omTr(r.e);
+      rows.push({ fi: [fi], nb: [nb], en: [en], sme: [{ w: [r.sme_lemma], id: r.id, fi, nb, en, p: r.pos }] });
+    }
+    if (rows.length) omCache.unshift({ id: OM_FAV, icon: "omat", title: { fi: "★ Suosikit", nb: "★ Favoritter", en: "★ Favourites" }, rows, own: true, uid: null, fav: true });
+  }
   return omCache;
 }
 window.omSanastot = omSanastot;
@@ -314,7 +334,7 @@ function omSync() {
   omSyncHarj();
   // Avoin näkymä ajan tasalle
   if (typeof sanastoAuki !== "undefined" && $("sanasto-view") && !$("sanasto-view").hidden) {
-    if (sanastoAuki && sanastoAuki.startsWith("oma-")) { if (omById(sanastoAuki)) renderSanasto(sanastoAuki); else { sanastoAuki = null; renderSanastoGrid(); } }
+    if (sanastoAuki && sanastoAuki.startsWith("oma-")) { if (omById(sanastoAuki) || (sanastoAuki === OM_FAV && lists.some((l) => l.id === OM_FAV))) renderSanasto(sanastoAuki); else { sanastoAuki = null; renderSanastoGrid(); } }
     else if (!sanastoAuki) renderSanastoGrid();
   }
   omRenderSettings();
@@ -323,6 +343,13 @@ function omSync() {
 // Pelin ja harjoituksen sanat: vain ensimmäinen merkitys (kynttilä, ei "kynttilä, vahakynttilä"), jolloin myös valmiit
 // harjoitusäänet löytyvät useammin
 const om1 = (s) => String(s || "").split(", ")[0];
+// Pelin englanti kuten pelin omissa sanoissa (testi 10.12.: "to come" ja "sleep" sekaisin, "ptarmigan (Lagopus lagopus)"
+// erottui vaihtoehdoista): to-infinitiivin merkki ja tieteellinen nimi pois
+const omEn1 = (s) => om1(s).replace(/\s*\((?:[A-Z][a-z]+ [a-z]+(?: [a-z]+)?|[A-Z][a-z]+ sp\.?)\)/g, "").replace(/^to (?=\S)/, "").trim();
+// Pelivalikkoon harmaina listat, joissa on sanoja mutta alle OM_GAME_MIN (käyttäjä 11.12.: Suosikit ei näkynyt eikä kerrottu miksi)
+window.omFewGame = () => (typeof omSanastot === "function" ? omSanastot() : []).map((l) => ({ l, n: omGameWords(l).length }))
+  .filter((x) => x.n > 0 && x.n < OM_GAME_MIN)
+  .map(({ l, n }) => ({ id: l.id, title: l.title[omLang()] || l.title.fi, text: omT("fewGame", n, OM_GAME_MIN) }));
 const omGameWords = (l) => l.rows.filter((r) => r.sme[0].w[0] && r.fi[0] && (r.nb[0] || r.en[0]));
 function omSyncPeli() {
   if (typeof PELI_MODES === "undefined") return;
@@ -337,7 +364,7 @@ function omSyncPeli() {
   }
   for (const l of lists) {
     const n = omGameWords(l).length;
-    for (const lang of ["fi", "nb", "en"]) if (PELI_TEXTS[lang]) PELI_TEXTS[lang].modes[l.id] = [l.title.fi, OM_TEXTS[lang].words(n)];
+    for (const lang of ["fi", "nb", "en"]) if (PELI_TEXTS[lang]) PELI_TEXTS[lang].modes[l.id] = [l.title[lang] || l.title.fi, OM_TEXTS[lang].words(n)];
     if (typeof PELI_MODE_SANASTO_ICON !== "undefined") PELI_MODE_SANASTO_ICON[l.id] = "omat";
     if (typeof PELI_LIST !== "undefined") PELI_LIST[l.id] = l.id;
   }
@@ -346,8 +373,8 @@ function omSyncPeli() {
     for (const k of Object.keys(peli.cats)) if (k.startsWith("oma-")) { delete peli.cats[k]; delete peli.enCats[k]; }
     for (const l of lists) {
       const ws = omGameWords(l);
-      peli.cats[l.id] = ws.map((r) => [r.sme[0].w[0], om1(r.fi[0]), om1(r.nb[0] || r.en[0]), r.sme[0].p || "N"]);  // 4.: sanaluokka (väärät vaihtoehdot)
-      peli.enCats[l.id] = Object.fromEntries(ws.filter((r) => r.en[0]).map((r) => [r.sme[0].w[0], om1(r.en[0])]));
+      peli.cats[l.id] = ws.map((r) => [r.sme[0].w[0], om1(r.fi[0]), (r.nb[0] ? om1(r.nb[0]) : omEn1(r.en[0])), r.sme[0].p || "N"]);  // 4.: sanaluokka (väärät vaihtoehdot)
+      peli.enCats[l.id] = Object.fromEntries(ws.filter((r) => r.en[0]).map((r) => [r.sme[0].w[0], omEn1(r.en[0])]));
     }
   }
 }
@@ -574,14 +601,19 @@ function omNewList(after) {
 function omGear(uid) {
   const o = omByUid(uid);
   if (!o) return;
-  const d = omDialog(`<h2>${esc(o.n)}</h2><p class="om-sub">${esc(omT("words", o.w.length))}</p><div class="om-menu">` +
-    omMenuItem("add", OM_I.plus, omT("addWords")) + (o.w.length ? omMenuItem("remove", OM_I.minus, omT("removeWords")) : "") +
-    omMenuItem("rename", OM_I.edit, omT("rename")) + (o.w.length ? omMenuItem("audio", OM_I.down, omT("audio")) : "") +
-    (o.w.length ? omMenuItem("share", OM_I.share, omT("share")) : "") + (o.w.length ? omMenuItem("send", OM_I.mail, omT("send")) : "") +
-    // Äänitepyyntö vain listan hallinnassa (käyttäjä 09.12.), kun joltain sanalta puuttuu valmis äänite käyttöliittymän kielellä
-    (omNoAudio(omId(o))?.length ? `<button type="button" class="om-mi" data-om-act="noaudio">${OM_I.speak}<span>${esc(omT("noAudioItem", omNoAudio(omId(o)).length))}<small>${esc(omT("noAudioItemSub"))}</small></span></button>` : "") +
-    omMenuItem("exp", OM_I.clock, omT("expItem") + "…", "", o.x ? omT("expOn", omExpDate(o.x)) : omT("expNone")) +
-    omMenuItem("del", OM_I.trash, omT("del") + "…", "danger") + `</div><div class="dialog-actions">${omBtn("close", omT("close"))}</div>`, "om-sheet");
+  // Ryhmitelty valikko (QoL 11.12., käyttäjä: rattaan valikko paremmaksi): Sanat, Jakaminen, Äänet, Lista; poisto erikseen
+  const n = o.w.length, miss = omNoAudio(omId(o))?.length || 0;
+  const sec = (h, items) => items.filter(Boolean).length ? `<p class="om-sec">${esc(h)}</p><div class="om-menu">${items.filter(Boolean).join("")}</div>` : "";
+  const d = omDialog(`<h2>${esc(o.n)}</h2><p class="om-sub">${esc(omT("words", n))}</p>` +
+    sec(omT("gWords"), [omMenuItem("add", OM_I.plus, omT("addWords"), "", omT("addWordsSub")), n ? omMenuItem("remove", OM_I.minus, omT("removeWords"), "", omT("removeWordsSub")) : ""]) +
+    sec(omT("gShare"), [n ? omMenuItem("share", OM_I.share, omT("share"), "", omT("shareSub")) : "", n ? omMenuItem("send", OM_I.mail, omT("send"), "", omT("sendSub")) : ""]) +
+    sec(omT("gAudio"), [n ? omMenuItem("audio", OM_I.down, omT("audio"), "", omT("audioSub")) : "",
+      // Äänitepyyntö vain listan hallinnassa (käyttäjä 09.12.), kun joltain sanalta puuttuu valmis äänite käyttöliittymän kielellä
+      miss ? `<button type="button" class="om-mi" data-om-act="noaudio">${OM_I.speak}<span>${esc(omT("noAudioItem", miss))}<small>${esc(omT("noAudioItemSub"))}</small></span></button>` : ""]) +
+    sec(omT("gList"), [omMenuItem("rename", OM_I.edit, omT("rename"), "", o.n),
+      omMenuItem("exp", OM_I.clock, omT("expItem") + "…", "", o.x ? omT("expOn", omExpDate(o.x)) : omT("expNone"))]) +
+    `<div class="om-menu om-menu-danger">${omMenuItem("del", OM_I.trash, omT("del") + "…", "danger")}</div>` +
+    `<div class="dialog-actions">${omBtn("close", omT("close"))}</div>`, "om-sheet");
   d.addEventListener("click", (e) => {
     const a = e.target.closest("[data-om-act]")?.dataset.omAct;
     if (!a) return;
@@ -677,8 +709,18 @@ function omSearch(q) {
     const exact = all(`${sel} WHERE sme_lemma = ? COLLATE NOCASE LIMIT 5`, [q]);
     const pre = all(`${sel} WHERE sme_lemma LIKE ? ORDER BY length(sme_lemma), freq DESC LIMIT 12`, [q + "%"]);
     const tr = all(`${sel} WHERE (',' || replace(${col}, ', ', ',') || ',') LIKE ? ORDER BY freq DESC LIMIT 12`, ["%," + q + ",%"]);
+    // Ilman saamen näppäimistöä kirjoitettu sana (puhelintesti 11.12.: cahppat ei löytänyt čáhppatia): kuten päähaussa,
+    // saamen kirjainten vaihtoehdot (app.js: letterVariants), paloina vanhan SQLiten muuttujarajan vuoksi
+    const fx = [];
+    if (!exact.length && typeof letterVariants === "function") {
+      const vs = letterVariants(q.toLowerCase()).slice(0, 1024);
+      for (let i = 0; i < vs.length && fx.length < 10; i += 200) {
+        const ch = vs.slice(i, i + 200);
+        fx.push(...all(`${sel} WHERE sme_lemma IN (${ch.map(() => "?").join(",")}) ORDER BY freq DESC LIMIT 10`, ch));
+      }
+    }
     const seen = new Set();
-    return [...exact, ...tr, ...pre].filter((r) => { const k = r.sme_lemma + "|" + r.pos; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 20);
+    return [...exact, ...fx, ...tr, ...pre].filter((r) => { const k = r.sme_lemma + "|" + r.pos; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 20);
   } catch (e) { return []; }
 }
 function omAddWords(uid) {
@@ -1132,6 +1174,9 @@ function omReceive(data, after = null, onCancel = null) {
   // Pelin tai harjoituksen linkki: samat sanat jo omana listana -> suoraan peliin (ei toista kopiota)
   const same = after && omAll().find((o) => o.w.length === words.length && o.w.every((w, i) => w.l === words[i].l));
   if (same) { after(omId(same)); return; }
+  // Saman listan linkki toiseen kertaan (QoL2 11.12.: syntyi kaksoiskappale "Lista 2"): sama nimi ja samat sanat -> avataan olemassa oleva
+  const dup = !after && omAll().find((o) => o.n === omClean(data.n) && o.w.length === words.length && o.w.every((w, i) => w.l === words[i].l));
+  if (dup) { toast(omT("alreadyHave")); omOpenList(omId(dup)); return; }
   const fake = { w: words };
   const rows = omResolve(fake);
   const found = rows.filter((x) => x.ok).length, lang = omLang();
@@ -1193,6 +1238,7 @@ function omParseFile(text) {
   return { n: omClean(j.n).slice(0, OM_NAME_MAX), w: j.w.filter((w) => w && typeof w.l === "string").map((w) => ({ l: omClean(w.l), p: omClean(w.p), fi: omClean(w.fi), nb: omClean(w.nb), en: omClean(w.en) })) };
 }
 function omOpenFileText(text) {
+  if (text === "") { toast(omT("notSatniFile")); return false; }  // Android: muu tiedosto Avaa sovelluksella -valikosta
   if (window.bkIsBackup?.(text)) { omWhenReady(() => window.bkOpenText(String(text))); return true; }  // .satnibackup (varmuuskopio.js)
   const d = omParseFile(String(text || "").slice(0, 400000));
   if (!d) { toast(omT("badFile")); return false; }
@@ -1277,8 +1323,9 @@ window.omGridExtra = () => `<button type="button" class="sanasto-tile om-tile-ne
   (omAll().length ? "" : `<span class="st-prev">${esc(omT("newListHint"))}</span>`) + `</span></button>`;
 // Listan yläreunan painikkeet: omalle listalle ratas ja jako, valmiille listalle linkin jako
 // Ei-tyhjän oman listan loppuun: + Lisää sanoja (aiemmin vain rattaan valikossa)
-window.omAddRow = () => `<button type="button" class="chip-btn om-add-row" data-om-act="add">${OM_I.plus}<span>${esc(omT("addWords"))}</span></button>`;
+window.omAddRow = () => typeof sanastoAuki !== "undefined" && sanastoAuki === OM_FAV ? "" : `<button type="button" class="chip-btn om-add-row" data-om-act="add">${OM_I.plus}<span>${esc(omT("addWords"))}</span></button>`;
 window.omListActions = (listId) => {
+  if (listId === OM_FAV) return "";  // suosikit: ★ sanakortissa, ei ratasta eikä jakoa
   const o = omById(listId);
   // Tyhjä lista: Lisää sanoja -painike samalle riville rattaan kanssa
   if (o && !o.w.length) return `<button type="button" class="chip-btn primary om-add-btn" data-om-act="add">${OM_I.plus}<span>${esc(omT("addWords"))}</span></button>` +
@@ -1616,8 +1663,20 @@ async function omQrFromImage(file) {
     return null;
   } finally { URL.revokeObjectURL(url); }
 }
+// Jakolinkin osoite (turvatesti 10.12. #11): vain sovelluksen omat osoitteet tai pelkkä #/…-osa; muut isännät ja
+// skeemat (javascript:, data:, file:) hylätään, vaikka linkin sisältö on itsenäinen eikä niistä haeta mitään
+function omOwnLinkHost(text) {
+  const m = String(text).match(/(\S*?)#\/(?:lista|sanasto|harjoittele|peli|sana)\//);
+  if (!m || !m[1]) return true;
+  let u; try { u = new URL(m[1]); } catch (e) { return false; }
+  if (!/^https?:$/.test(u.protocol)) return false;
+  const own = new Set([location.host, "sombyduodji.github.io"]);
+  try { if (typeof omDevUrl === "function" && omDevUrl()) own.add(new URL(omDevUrl()).host); } catch (e) { /* ei DEV-osoitetta */ }
+  return own.has(u.host) || /(^|\.)somby\.fi$/.test(u.hostname);
+}
 function omOpenLinkText(text) {
   text = String(text || "").trim();
+  if (!omOwnLinkHost(text)) return false;
   // Sanakortin jakolinkki (#/sana/beana; turvatesti 10.12.: Avaa linkki hylkäsi sen): sana avataan tämän sovelluksen haussa
   const sw = text.match(/#\/sana\/([^?#\s]{1,300})/);
   if (sw && !/#\/(lista|sanasto|harjoittele|peli)\//.test(text)) {

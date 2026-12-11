@@ -192,6 +192,10 @@ def open_external(url):
     if getattr(sys, "frozen", False) and sys.platform.startswith("linux"):
         # Paketoidussa versiossa selaimen ei pidä nähdä ohjelman omia kirjastoja
         env = dict(os.environ)
+        # Hiekkalaatikon ja piirron asetukset vain tälle ohjelmalle: Qt-pohjainen selain (Falkon, qutebrowser) ei saa
+        # periä niitä (tietoturvakatsaus 11.12.)
+        for k in ("QTWEBENGINE_DISABLE_SANDBOX", "QTWEBENGINE_CHROMIUM_FLAGS", "QT_QUICK_BACKEND"):
+            env.pop(k, None)
         if "LD_LIBRARY_PATH_ORIG" in env:
             env["LD_LIBRARY_PATH"] = env["LD_LIBRARY_PATH_ORIG"]
         else:
@@ -402,6 +406,8 @@ def main():
         got()
     server.newConnection.connect(on_client)
     if "--testaa" not in sys.argv:
+        # Vain saman käyttäjän ohjelmat voivat lähettää tiedoston avattavaksi (tietoturvakatsaus 11.12.)
+        server.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)
         server.listen(server_name)
     # Omien listojen tiedostot (.satni) ja QR-kuvat (1.5.0): sivun lataus kysyy tallennuspaikan
     profile.downloadRequested.connect(lambda item: save_download(window, item))

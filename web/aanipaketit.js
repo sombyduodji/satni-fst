@@ -16,7 +16,7 @@ const VP_TEXTS = {
   fi: {
     head: "Äänipaketit", note: "Ladataan GitHubista laitteelle. Päivitys hakee vain uudet äänet.",
     packDesc: "Sanastojen sanat ja lauseet", dl: (s) => `Lataa (${s})`, upd: (n, s) => `Päivitä: ${n} uutta (${s})`, ok: "Ladattu",
-    words: "Lataa lisää ääniä", wordsDesc: "Merkitysten ääntämiset omiin listoihin ja sanakortteihin, yleisimmät sanat ensin. Valitse määrä.", tierB: ["1 000", "3 000", "10 000", "Kaikki"], notYet: "Ei ladattu", doneTier: (t, n) => `${t} ladattu · ${n} ääntä`, recheck: "Tarkista päivitykset", nNew: (n) => `${n} uutta`, nFixed: (n) => `${n} korjattua`, updB: "Päivitä",
+    words: "Lataa lisää ääniä", wordsDesc: "Merkitysten ääntämiset omiin listoihin ja sanakortteihin, yleisimmät sanat ensin. Valitse määrä.", tierB: ["1 000", "3 000", "10 000", "Kaikki"], notYet: "Ei ladattu", doneTier: (t, n) => `${t} ladattu · ${n} ${n === 1 ? "ääni" : "ääntä"}`, recheck: "Tarkista päivitykset", nNew: (n) => `${n} uutta`, nFixed: (n) => `${n} korjattua`, updB: "Päivitä",
     lang: { fi: "Suomi (Harri)", nb: "Norja", en: "Englanti" }, tier: ["Ei", "Top 1 000", "Top 3 000", "Top 10 000", "Kaikki"],
     have: (n) => `${n} ladattu`, checking: "Tarkistetaan…", offline: "Ei verkkoyhteyttä", wdl: (n, s) => `Lataa ${n} (${s})`,
     wupd: (n, s) => `Päivitä: ${n} uutta (${s})`, upToDate: "Ajan tasalla", check: "Tarkista uudet äänet",
@@ -31,7 +31,7 @@ const VP_TEXTS = {
   nb: {
     head: "Lydpakker", note: "Lastes ned fra GitHub til enheten. Oppdatering henter bare nye lyder.",
     packDesc: "Ord og setninger i ordlistene", dl: (s) => `Last ned (${s})`, upd: (n, s) => `Oppdater: ${n} nye (${s})`, ok: "Lastet ned",
-    words: "Last ned flere lyder", wordsDesc: "Uttale av betydningene til egne lister og ordkort, de vanligste ordene først. Velg antall.", tierB: ["1 000", "3 000", "10 000", "Alle"], notYet: "Ikke lastet ned", doneTier: (t, n) => `${t} lastet ned · ${n} lyder`, recheck: "Se etter oppdateringer", nNew: (n) => `${n} nye`, nFixed: (n) => `${n} rettet`, updB: "Oppdater",
+    words: "Last ned flere lyder", wordsDesc: "Uttale av betydningene til egne lister og ordkort, de vanligste ordene først. Velg antall.", tierB: ["1 000", "3 000", "10 000", "Alle"], notYet: "Ikke lastet ned", doneTier: (t, n) => `${t} lastet ned · ${n} ${n === 1 ? "lyd" : "lyder"}`, recheck: "Se etter oppdateringer", nNew: (n) => `${n} nye`, nFixed: (n) => `${n} rettet`, updB: "Oppdater",
     lang: { fi: "Finsk (Harri)", nb: "Norsk", en: "Engelsk" }, tier: ["Ingen", "Topp 1 000", "Topp 3 000", "Topp 10 000", "Alle"],
     have: (n) => `${n} lastet ned`, checking: "Sjekker…", offline: "Ingen nettilkobling", wdl: (n, s) => `Last ned ${n} (${s})`,
     wupd: (n, s) => `Oppdater: ${n} nye (${s})`, upToDate: "Oppdatert", check: "Se etter nye lyder",
@@ -46,7 +46,7 @@ const VP_TEXTS = {
   en: {
     head: "Voice packs", note: "Downloaded from GitHub to this device. Updates fetch only new clips.",
     packDesc: "Words and phrases of the word lists", dl: (s) => `Download (${s})`, upd: (n, s) => `Update: ${n} new (${s})`, ok: "Downloaded",
-    words: "Download more audio", wordsDesc: "Spoken meanings for your own lists and word cards, most common words first. Choose how many.", tierB: ["1,000", "3,000", "10,000", "All"], notYet: "Not downloaded", doneTier: (t, n) => `${t} downloaded · ${n} clips`, recheck: "Check for updates", nNew: (n) => `${n} new`, nFixed: (n) => `${n} fixed`, updB: "Update",
+    words: "Download more audio", wordsDesc: "Spoken meanings for your own lists and word cards, most common words first. Choose how many.", tierB: ["1,000", "3,000", "10,000", "All"], notYet: "Not downloaded", doneTier: (t, n) => `${t} downloaded · ${n} ${n === 1 ? "clip" : "clips"}`, recheck: "Check for updates", nNew: (n) => `${n} new`, nFixed: (n) => `${n} fixed`, updB: "Update",
     lang: { fi: "Finnish (Harri)", nb: "Norwegian", en: "English" }, tier: ["None", "Top 1,000", "Top 3,000", "Top 10,000", "All"],
     have: (n) => `${n} downloaded`, checking: "Checking…", offline: "No connection", wdl: (n, s) => `Download ${n} (${s})`,
     wupd: (n, s) => `Update: ${n} new (${s})`, upToDate: "Up to date", check: "Check for new clips",
@@ -408,9 +408,13 @@ async function vpWordsRun(l) {
   const tier = ws[l] || 0, have = await vpWordsHave();
   const need = vpWordsWanted(idx, l, tier, have[l]);
   if (need.length && typeof omWordsDownload === "function") {
-    const ac = new AbortController();
+    const ac = new AbortController(); vpWAc[l] = ac;
     const row = document.querySelector(`.vp-wrow[data-l="${l}"]`);
     row?.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+    // Peruuta myös sanaäänille (testi 10.12.: vain Máhtella ja Sunnálla oli Peruuta)
+    const acts = row?.querySelector(".vp-acts");
+    if (acts) acts.innerHTML = vpBtn("wstop:" + l, vpT("cancel"));
+    else row?.querySelector(".vp-row")?.insertAdjacentHTML("beforeend", `<div class="vp-acts">${vpBtn("wstop:" + l, vpT("cancel"))}</div>`);
     if (row && !row.querySelector(".om-bar")) row.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
     await omWordsDownload(need, l, ac.signal, (a, b) => {
       vpBusy = vpT("loading", a, b);
@@ -418,9 +422,11 @@ async function vpWordsRun(l) {
       const bar = row?.querySelector(".om-bar > div"); if (bar) bar.style.width = `${Math.round(100 * a / b)}%`;
     });
   }
-  vpBusy = null; vpWChecked[l] = true;
+  const stopped = vpWAc[l]?.signal.aborted; delete vpWAc[l];
+  vpBusy = null; vpWChecked[l] = !stopped;
   vpRender();
 }
+const vpWAc = {};
 
 document.addEventListener("click", async (e) => {
   const b = e.target.closest?.("#vp-packs [data-vp], #vp-manage [data-vp]");
@@ -433,6 +439,11 @@ document.addEventListener("click", async (e) => {
     if (navigator.onLine === false) { if (typeof toast === "function") toast(vpT("offline")); return; }
     const job = vpStart(v), r = await job.p;
     if (!job.ac.signal.aborted && typeof toast === "function") toast(r.done ? vpT("done", VP_NAME[v]) : vpT("failed"));
+    return;
+  }
+  if (act.startsWith("wstop:")) {
+    const l = act.slice(6); vpWAc[l]?.abort(); b.disabled = true;
+    const st = b.closest(".vp-wrow")?.querySelector(".vp-stat"); if (st) st.textContent = vpT("stopping");
     return;
   }
   if (act.startsWith("stop:")) {

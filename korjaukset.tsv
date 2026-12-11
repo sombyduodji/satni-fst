@@ -1061,3 +1061,6 @@ sámegielfálaldat	N	saamenkielentarjonta
 čáihni	N	tikka | pisama
 # 2026-12-03: huudahdus maid (GiellaLT interjections.lexc maid, ma-maid, maid-á; julev majt; Sammallahti: maid? mitä?, ma-maid? häh?)
 maid	Interj	mitä?, häh?	what?, huh?	hva?, hæ?
+
+# Englannin järjestys (käyttäjä 11.12.: girji näytti etusivulla ja sanakortissa ensin "spot of another colour"): samat merkitykset, kirja ja kirje ensin kuten suomessa ja norjassa
+girji	N		book, letter, ornamental pattern, spot of another colour (on an animal)

@@ -10,7 +10,15 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="satni-beta.somby.fi" />
-                <!-- Sisäiset testisivut (kotiverkko): nimet test-hosts.properties-tiedostosta (build.gradle), ei koodissa -->
+            </intent-filter>
+            <!-- Sisäiset testisivut (kotiverkko): nimet test-hosts.properties-tiedostosta (build.gradle), ei koodissa. Oma
+                 suodatin ilman autoVerifyä: Android 11:ssä ja vanhemmissa yksi vahvistamaton isäntä kumosi koko suodattimen
+                 (satni-beta-linkit eivät avautuneet; yötesti 11.12.). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
                 <data android:host="${devHost}" />
                 <data android:host="${devBetaHost}" />
             </intent-filter>
