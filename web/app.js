@@ -798,6 +798,11 @@ function meaningsByLanguage(meanings) {
   return groups.sort(([a], [b]) => (b === settings.lang) - (a === settings.lang));
 }
 
+// Ehdotuslistan lyhyt sanaluokka: lokalisoitu, ei Giellan tunnistetta (Adv, Po; UI-katselmus 10.12.)
+function posShort(pos, subtype) {
+  const l = wordClassLabel(pos, subtype);
+  return l && l !== pos ? l.toLowerCase() : pos || "";
+}
 function wordClassLabel(pos, subtype) {
   let label = t("pos")[(pos || "").toUpperCase()] || pos;
   if (subtype) label += " · " + (t("subtype")[subtype] || subtype);
@@ -2752,7 +2757,6 @@ function selectResult(i, pushHistory = true) {
 
   const w = data.word;
   $("lemma").textContent = shownLemma(w);
-  fitLemma();
   $("lemma").dataset.copy = shownLemma(w);
   $("lemma").title = t("copyWord");
   $("pos-badge").hidden = false;
@@ -2762,6 +2766,8 @@ function selectResult(i, pushHistory = true) {
   $("fav-btn").hidden = false;
   $("speak-btn").hidden = false;
   $("report-btn").hidden = false;
+  // Mitoitus vasta, kun kuvakkeet näkyvät (UI-katselmus 10.12.: tyhjän haun jälkeen pitkä sana katkesi keskeltä)
+  fitLemma();
   $("missing-line").hidden = true;
   $("word-links").hidden = false;
   $("gt-link").href = SANIT_URL.replace("{lang}", settings.lang === "nob" ? "nob" : "fin")
@@ -2988,7 +2994,12 @@ function cmpFinOf(id) {
   const c = hasTable("cmp_fin") && all("SELECT fin, parts FROM cmp_fin WHERE word_id = ?", [id])[0];
   if (c) return c;
   // Paikannimi osista (name_fin.py): Ohcejohnjálbmi ≈ Utsjoensuu (Ohcejohka + njálbmi)
-  return (hasTable("name_fin") && all("SELECT fin, parts FROM name_fin WHERE word_id = ?", [id])[0]) || null;
+  const n = hasTable("name_fin") && all("SELECT fin, parts FROM name_fin WHERE word_id = ?", [id])[0];
+  if (n) return n;
+  // Tarkistamaton ehdotus osista (yhdyssanat/cmp_auto.py, 10.12.): osien suomennokset opittu sanakirjan yhdyssanoista ja
+  // yhdistelmä löytyy suomen korpuksista; merkitään tarkistamattomaksi
+  const a = hasTable("cmp_auto") && all("SELECT fin, parts FROM cmp_auto WHERE word_id = ?", [id])[0];
+  return a ? { ...a, auto: true } : null;
 }
 function derBasesOf(lemma) {
   if (!hasTable("der_base")) return [];
@@ -3013,7 +3024,7 @@ function renderDerFin(w, trans) {
   const c = cmpFinOf(w.id);
   if (!c || (mtShown && mtShown === c.fin)) return;
   const links = c.parts.split("+").map((p) => p.trim()).map((p) => `<a href="#/sana/${encodeURIComponent(p)}">${esc(p)}</a>`).join(" + ");
-  line.innerHTML = `≈ ${esc(c.fin)} <span class="muted small">(${esc(t("cmpFinNote"))}: ${links})</span>`;
+  line.innerHTML = `≈ ${esc(c.fin)} <span class="muted small">(${esc(t(c.auto ? "cmpAutoNote" : "cmpFinNote"))}: ${links})</span>`;
   line.hidden = false;
 }
 
@@ -3662,6 +3673,7 @@ async function pxWebCheck() {
   return pxWebCached;
 }
 // Lataus välimuistiin (sw.js tallentaa vastauksen datavälimuistiin); runko luetaan loppuun avaamatta tietokantaa
+let swFailed = false;  // service workerin rekisteröinti epäonnistui (ks. main)
 async function pxWebDownload(prog) {
   // Ensikäynnillä service worker ei vielä ohjaa sivua, eikä lataus menisi välimuistiin: odotetaan sitä hetki
   if (!navigator.serviceWorker?.controller) await new Promise((ok) => { navigator.serviceWorker?.addEventListener("controllerchange", ok, { once: true }); setTimeout(ok, 5000); });
@@ -5100,10 +5112,10 @@ function updateSuggestions(withForms = true) {
   list.innerHTML = suggestions.map((s, i) => (i === firstPlain ? plainHead : "") + (s.recent ?
     `<li role="option" data-i="${i}" class="sugg-recent"><span class="sugg-recent-ico" aria-hidden="true">${s.fav ? "★" : RECENT_ICO}</span><b>${esc(s.recent)}</b><span class="trans">${esc(s.mean)}</span></li>` : s.dym ?
     `<li role="option" data-i="${i}" class="sugg-dym"><b>${esc(s.dym.lemma)}</b>` +
-    `${s.dym.word === s.dym.lemma ? "" : `<i class="sugg-form">${esc(s.dym.word)}</i>`}<span class="pos">${esc(s.dym.pos || "")}</span>` +
+    `${s.dym.word === s.dym.lemma ? "" : `<i class="sugg-form">${esc(s.dym.word)}</i>`}<span class="pos">${esc(s.dym.pos ? posShort(s.dym.pos) : "")}</span>` +
     `<span class="trans">${esc(s.dym.trans || "")}${s.dym.lang ? ` · ${esc(t("langName")[s.dym.lang])}` : ""}</span></li>` :
     `<li role="option" data-i="${i}"><b>${esc(s.sme_lemma)}</b>${s.smeForm ? `<i class="sugg-form">${esc(s.smeForm)}</i>` : ""}` +
-    `<span class="pos">${esc(s.pos)}</span><span class="trans">${s.form ? esc(s.formNote) : resultTransHtml(s, 2)}</span></li>`)).join("") +
+    `<span class="pos">${esc(posShort(s.pos, s.subtype))}</span><span class="trans">${s.form ? esc(s.formNote) : resultTransHtml(s, 2)}</span></li>`)).join("") +
     (pending ? `<li class="sugg-loading" role="status"><span class="sugg-ring"></span>${esc(t("searchingForms"))}</li>` : "");
   list.hidden = false;
 }
@@ -6161,18 +6173,19 @@ function ocrCorrector() {
   };
   const local = new Map();
   const correctCached = (word) => {
-    if (!ocrCorrectCache.has(word)) {
+    const key = (ocrVisualOn ? "" : "\u0001") + word;
+    if (!ocrCorrectCache.has(key)) {
       if (ocrCorrectCache.size > 20000) ocrCorrectCache.clear();
-      ocrCorrectCache.set(word, correct(word));
+      ocrCorrectCache.set(key, correct(word));
     }
-    const res = ocrCorrectCache.get(word);
+    const res = ocrCorrectCache.get(key);
     local.set(word, res);
     return res;
   };
   let fuzzy = null;
   return {
     correct: (word) => correctCached(word).word || null,
-    compound: (word) => { const c = (local.get(word) || ocrCorrectCache.get(word))?.cmp; return c ? c : null; },
+    compound: (word) => { const c = (local.get(word) || ocrCorrectCache.get((ocrVisualOn ? "" : "\u0001") + word))?.cmp; return c ? c : null; },
     free: () => { fuzzy?.free(); },
   };
 }
@@ -6189,6 +6202,11 @@ const FUZZY_ALTS = { a: "á", c: "č", d: "đ", n: "ŋ", s: "š", t: "ŧ", z: "�
 // Hinta testikuvien lukuvirheistä (muistiinpanot/kuvatunnistus-testipenkki-2026-11-18.md: 121 kallistettua ja sumennettua kuvaa
 // ML Kitin läpi): đ -> d ja ŋ -> n yleisiä, á, č ja š luetaan lähes aina oikein
 const FUZZY_COST = { a: 1.2, c: 0.9, d: 0.4, n: 0.5, s: 0.9, t: 0.9, z: 0.9, å: 0.3, ä: 0.5 };
+// Samannäköiset kirjaimet (Språkbankenin synteettiset saamen tekstirivit, CC BY 3.0, Tesseract; 10.12.): luettu -> oikea.
+// Kalliimpia kuin tarkkeet, ja vain vähintään 6 kirjaimen sanoissa, jotta lyhyet sanat eivät vaihdu toisiksi sanoiksi.
+let ocrVisualOn = true;  // pois kirjoitetussa lauseessa (lauseSmeBuild): kirjoitusvirheet eivät ole kuvan lukuvirheitä
+const FUZZY_VISUAL = { v: [["u", 0.9]], u: [["v", 1.1]], š: [["ž", 0.9]], ž: [["š", 0.9]], f: [["k", 1.1]],
+  e: [["c", 1.2]], c: [["e", 1.2]], ï: [["i", 0.3]], î: [["i", 0.4]] };
 function ocrFuzzySearch() {
   const tables = [["paradigms", "surface"], ["dictionary", "sme_lemma"], ["sme_passive", "surface"], ["sme_extra", "surface"], ["sme_cmp", "stem"]];
   const pre = [], exact = [];
@@ -6256,6 +6274,7 @@ function ocrFuzzySearch() {
       const ch = w[i];
       push(cost, seg + ch);
       if (FUZZY_ALTS[ch]) push(cost + FUZZY_COST[ch], seg + FUZZY_ALTS[ch]);
+      if (ocrVisualOn && w.length >= 6 && FUZZY_VISUAL[ch]) for (const [d, c] of FUZZY_VISUAL[ch]) push(cost + c, seg + d);
       // w = vv (govva -> govwa, árvvoštallat -> árvwoštallat): saamessa ei ole w:tä
       if (ch === "w") { push(cost + 0.4, seg + "vv"); push(cost + 0.6, seg + "v"); }
       // Kaksoiskirjain: luettu yksi, oikeassa kaksi (sámid -> sámiid)
@@ -7402,8 +7421,8 @@ function lauseSmeBuild(text, choice) {
   }
   const r = { words, width: x + 20, height: 200, image: "" };
   const fake = { r, words: [], sentChoice: choice, status: "" };
-  const keep = { ocr, from: settings.ocrFrom, to: settings.ocrTo, fixed: ocrFixedCompoundsBy };
-  ocr = fake; settings.ocrFrom = "sme"; settings.ocrTo = ""; ocrFixedCompoundsBy = {};
+  const keep = { ocr, from: settings.ocrFrom, to: settings.ocrTo, fixed: ocrFixedCompoundsBy, vis: ocrVisualOn };
+  ocr = fake; settings.ocrFrom = "sme"; settings.ocrTo = ""; ocrFixedCompoundsBy = {}; ocrVisualOn = false;
   try {
     const matched = ocrMatches(r, "sme").filter((m) => !words.some((w) => w.roman && w.cx === m.cx && w.cy === m.cy)), at = new Set(matched.map((w) => `${w.cx},${w.cy}`));
     const unknown = words.filter((w) => !at.has(`${w.cx},${w.cy}`) && /\p{L}{2}/u.test(w.clean)).map((w) => {
@@ -7415,7 +7434,7 @@ function lauseSmeBuild(text, choice) {
     // Lyhenteen piste kuuluu lyhenteeseen, ei lopeta virkettä (omd. luossa = e.g. salmon, ei "e.g. The salmon")
     for (const tk of toks) { const a = String(tk.clean || "").toLowerCase(); if (tk.punct === "." && SME_ABBR[a]) { tk.abbr = a; tk.punct = ""; tk.unknown = false; } }
     return { ctx: { ocr: fake, fixed: ocrFixedCompoundsBy }, toks };
-  } finally { ocr = keep.ocr; settings.ocrFrom = keep.from; settings.ocrTo = keep.to; ocrFixedCompoundsBy = keep.fixed; }
+  } finally { ocr = keep.ocr; settings.ocrFrom = keep.from; settings.ocrTo = keep.to; ocrFixedCompoundsBy = keep.fixed; ocrVisualOn = keep.vis; }
 }
 // Lausenäkymän osat (sirut, käännös, alapaneeli) takaisin kuvan lausenäkymään (Lause-välilehti lainaa ne)
 function sentHome() {
@@ -7557,6 +7576,32 @@ function sentVerbPass(rows) {
     }
   }
 }
+// Alkaa tehdä -johdos (Der/goahti: borragođii = alkoi syödä, geavahišgoahtit = alkaa käyttää; UD-puupankki 10.12.:
+// sanakirjan muodoissa ei ole näitä, ja sana jakautui vääriksi osiksi borra + gođii "gođđit"). Pääte taipuu kuten
+// boahtit (gođii ~ bođii); kantaverbi = vartalo + t (borra-t, čálli-t, hukse-t) tai -iš -> -it (geavahiš -> geavahit).
+// Käännös: álgit samassa muodossa + kantaverbin perusmuoto (alkoi syödä, begynte å spise, began to eat).
+const hasPlainForm = (w) => !!all(`SELECT 1 FROM paradigms WHERE surface = ? UNION ALL SELECT 1 FROM dictionary WHERE sme_lemma = ? LIMIT 1`, [w, w]).length;
+const SENT_INCH = new Map();
+function sentInchoative(word) {
+  const lw = String(word || "").toLowerCase();
+  if (SENT_INCH.has(lw)) return SENT_INCH.get(lw);
+  let res = null;
+  const m = lw.match(/^(\p{L}{3,}?)(go(?:aht|đ|ht)\p{L}*)$/u);
+  if (m && hasTable("paradigms")) {
+    const tags = all(`SELECT t.tag FROM paradigms p JOIN tags t ON t.id = p.tag_id JOIN dictionary d ON d.id = p.word_id
+      WHERE d.sme_lemma = 'boahtit' AND d.pos = 'V' AND p.surface = ?`, ["b" + m[2].slice(1)]).map((r) => r.tag).filter((t) => !/Px|Der/.test(t));
+    const stem = m[1], bases = [stem + "t", ...(/iš$/.test(stem) ? [stem.slice(0, -2) + "it"] : [])];
+    const col = LANGUAGES[settings.lang]?.col;
+    const base = tags.length && col ? all(`SELECT * FROM dictionary WHERE pos = 'V' AND sme_lemma IN (${bases.map(() => "?").join(",")}) AND ${col} <> '' ORDER BY freq DESC`, bases)[0] : null;
+    const alg = base ? all(`SELECT p.surface, t.tag FROM paradigms p JOIN tags t ON t.id = p.tag_id JOIN dictionary d ON d.id = p.word_id
+      WHERE d.sme_lemma = 'álgit' AND d.pos = 'V' AND t.tag IN (${tags.map(() => "?").join(",")})`, tags) : [];
+    const pick = tags.map((tg) => alg.find((a) => a.tag === tg)).find(Boolean);
+    if (base && pick) res = { base, alg: pick.surface };
+  }
+  if (SENT_INCH.size > 5000) SENT_INCH.clear();
+  SENT_INCH.set(lw, res);
+  return res;
+}
 function sentTokens(raw) { return finSentenceMode(() => sentTokensInner(raw)); }
 function sentTokensInner(raw) {
   // Kahdesta palasta yhdistetty sana (tavuviiva, väli) vain kerran: molemmilla paloilla on sama yhdistetty clean
@@ -7613,6 +7658,16 @@ function sentTokensInner(raw) {
       tok.name = !!tok.num;
       tok.unknown = !tok.name;
       tok.capKeep = (cap || allCaps) && !hy;
+    } else if (settings.ocrFrom === "sme" && settings.lang === ocrTo() && !hasPlainForm(w.word) && sentInchoative(w.word)) {
+      const inch = sentInchoative(w.word);
+      const ag = ocrGloss(inch.alg, "", (rs) => rs.find((x) => x.sme_lemma === "álgit" && x.pos === "V"));
+      const vf = (ag.id && sentVerbForms(ag, inch.alg, prevP, prevLemma, negFar)) || splitList(ag.form || ag.trans || "");
+      const inf = splitList(inch.base[LANGUAGES[settings.lang].col])[0].replace(/^to /, "").replace(/\s*\([^)]*\)/g, "").trim();
+      const join = settings.lang === "nob" ? " å " : settings.lang === "eng" ? " to " : " ";
+      tok.opts = [...new Set(vf.map((f) => f + join + inf))];
+      tok.lemma = inch.base.sme_lemma; tok.inchAlg = inch.alg;
+      tok.ctx = { pos: "V", lemma: inch.base.sme_lemma };
+      if (!tok.opts.length) { tok.unknown = true; tok.capKeep = cap || allCaps; }
     } else if (w.unknown) { tok.unknown = true; tok.capKeep = cap || allCaps; }
     else {
       // Persoonapronomini lauseen alussa (Don leat = Sinä olet, ei nimi Don)
@@ -11338,7 +11393,8 @@ function kiitosHint() {
 async function showLicenses() {
   let files = LICENSE_FILES;
   // Vain työpöytäversio (versionumero eikä Android): muualla tiedostoa ei ole, ja haku näkyi 404-virheenä (1.1.0-testi)
-  if (window.SATNI_VERSION && window.SATNI_PLATFORM !== "android") try {
+  // Verkon DEV/BETA asettaa myös SATNI_VERSION:n, joten tunnistus protokollasta (UI-katselmus 10.12.)
+  if (window.SATNI_VERSION && window.SATNI_PLATFORM !== "android" && location.protocol === "satni:") try {
     const r = await fetch("licenses/desktop/files.txt");
     // Ilman verkkoa vanha service worker voi palauttaa index.html:n puuttuvan tiedoston tilalle
     if (r.ok && !(r.headers.get("content-type") || "").includes("text/html")) files = files.concat((await r.text()).split("\n").map((f) => f.trim()).filter(Boolean).map((f) => "desktop/" + f));
@@ -12239,7 +12295,13 @@ async function main() {
 
   // Service worker vain verkkosivuna (PWA); työpöytä- ja Android-sovellus lukevat tiedostot omasta paketistaan
   if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !IS_ANDROID) {
-    navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service worker:", e));
+    navigator.serviceWorker.register("sw.js").catch((e) => {
+      console.warn("Service worker:", e);
+      // Ei offline-tallennusta (yksityinen ikkuna, estetty selain): loput sanamuodot -kortti pois, koska lataus ei
+      // voisi onnistua (käyttäjä 10.12.)
+      swFailed = true;
+      if ($("home-box") && typeof renderHome === "function" && !location.hash) renderHome();
+    });
   }
 
   pendingShared = new URLSearchParams(location.search).get("text");
@@ -12290,7 +12352,7 @@ async function main() {
 // datavälimuisti vaihtui. Ei mobiiliverkossa eikä datansäästössä: silloin aloitussivun kortti tarjoaa latausta kuten ennen.
 // Asetuksissa kytkin (pxAuto).
 function pxAutoStart() {
-  if (IS_ANDROID || IS_DESKTOP || pxWebCached || !settings.pxAuto || typeof homePxRun !== "function") return;
+  if (IS_ANDROID || IS_DESKTOP || pxWebCached || swFailed || !navigator.serviceWorker || !settings.pxAuto || typeof homePxRun !== "function") return;
   const c = navigator.connection;
   if (c && (c.saveData || c.type === "cellular")) return;
   setTimeout(() => { if (!pxWebCached && settings.pxAuto) homePxRun(null, true); }, 1500);

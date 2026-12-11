@@ -10,9 +10,9 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="satni-beta.somby.fi" />
-                <!-- Sisäiset testisivut (LXC, kotiverkko): DEV jakaa satni-dev-linkit (omat.js: omBaseUrl) -->
-                <data android:host="satni-dev.local.cloudfree.space" />
-                <data android:host="satni-beta.local.cloudfree.space" />
+                <!-- Sisäiset testisivut (kotiverkko): nimet test-hosts.properties-tiedostosta (build.gradle), ei koodissa -->
+                <data android:host="${devHost}" />
+                <data android:host="${devBetaHost}" />
             </intent-filter>
         </activity>
     </application>

@@ -401,6 +401,11 @@ def main():
                              PRIMARY KEY (child_id, kind, parent_id, nr)) WITHOUT ROWID;
         -- Yhdyssanojen tarkistetut suomennokset sanoille ilman suomennosta (cmp_fin.py, cmp_fin_hyvaksytyt.tsv)
         CREATE TABLE cmp_fin (word_id INTEGER PRIMARY KEY, fin TEXT, parts TEXT) WITHOUT ROWID;
+        -- Tarkistamattomat yhdyssanaehdotukset osista (yhdyssanat/cmp_auto.py, cmp_auto.tsv; 2026-12-10): ≈ osista, tarkistamaton
+        CREATE TABLE cmp_auto (word_id INTEGER PRIMARY KEY, fin TEXT, parts TEXT) WITHOUT ROWID;
+        -- Saamen verbi + objekti korpuksesta (verbiobjekti.py, GiellaLT corpus-sme jäsennetty; 2026-12-10): lausekääntäjä
+        -- valitsee verbin objektin mukaan (sulkea ovi = giddet uksa)
+        CREATE TABLE verb_obj (v TEXT, o TEXT, n INTEGER, PRIMARY KEY (v, o)) WITHOUT ROWID;
         -- Paikannimien suomennokset osista (name_fin.py, 2026-11-29): Ohcejohnjálbmi ≈ Utsjoensuu (Ohcejohka + njálbmi);
         -- prefix = nimen genetiivi, last = loppuosa perusmuodossa (sovellus taivuttaa), likimääräinen
         CREATE TABLE name_fin (word_id INTEGER PRIMARY KEY, fin TEXT, prefix TEXT, last TEXT, parts TEXT) WITHOUT ROWID;
@@ -462,6 +467,8 @@ def main():
     search_rows += [(w, "fin", fold(f), -1) for w, f, _, _ in der_fin_rows]
     cmp_fin_rows = cmp_fin.rows(src)
     search_rows += [(w, "fin", fold(f), -1) for w, f, _ in cmp_fin_rows]
+    cmp_auto_rows = cmp_fin.auto_rows(src, {w for w, _, _ in cmp_fin_rows} | {w for w, *_ in der_fin_rows})
+    search_rows += [(w, "fin", fold(f), -1) for w, f, _ in cmp_auto_rows]
     name_fin_rows = name_fin.rows(src)
     search_rows += [(w, "fin", fold(f), -1) for w, f, _, _, _ in name_fin_rows]
     # Konekäännetty englanti (eng_mt.tsv) hakuun omalla kielikoodillaan engmt: app.js käyttää sitä vain
@@ -597,11 +604,19 @@ def main():
         print(f"Puuttuvat käännökset: {len(rows)} sanaa")
         hp = os.path.join(SCRIPT_DIR, "puuttuvat_vihjeet.tsv")
         if os.path.exists(hp):
-            hints = []
+            hints = {}
             for line in open(hp, encoding="utf-8"):
                 f = line.rstrip("\n").split("\t")
                 if not line.startswith("#") and len(f) == 4 and (f[0], f[1]) in ids:
-                    hints.append((ids[(f[0], f[1])], f[2], f[3]))
+                    hints.setdefault((ids[(f[0], f[1])], f[2]), f[3])
+            # Yhdyssanaehdotus osista ensimmäiseksi (kalibrointi 10.12.: 47/50 oikein äidinkielisen puhujan vastauksissa;
+            # konekäännösvihjeet 74 %); enintään kolme ehdokasta kuten ennenkin
+            missing_ids = {r[0] for r in rows}
+            for w, fin_s, _ in cmp_auto_rows:
+                if w in missing_ids:
+                    old = [x.strip() for x in hints.get((w, "fin"), "").split("|") if x.strip()]
+                    hints[(w, "fin")] = " | ".join([fin_s] + [x for x in old if x != fin_s][:2])
+            hints = [(w, lang, c) for (w, lang), c in hints.items()]
             dst.executemany("INSERT OR IGNORE INTO missing_hint VALUES (?,?,?)", sorted(hints))
             print(f"Puuttuvien ehdotukset: {len(hints)}")
         mp = os.path.join(SCRIPT_DIR, "puuttuvat_sukukielet.tsv")
@@ -702,6 +717,14 @@ def main():
     print(f"Sanaperhe: {sum(1 for r in family_rows if r[1] == 'der')} johdosta, "
           f"{len({r[0] for r in family_rows if r[1] == 'cmp'})} yhdyssanaa")
     dst.executemany("INSERT INTO cmp_fin VALUES (?,?,?)", cmp_fin_rows)
+    dst.executemany("INSERT INTO cmp_auto VALUES (?,?,?)", cmp_auto_rows)
+    vo = os.path.join(SCRIPT_DIR, "verbiobjekti.tsv")
+    if os.path.exists(vo):
+        vo_rows = [(f[0], f[1], int(f[2])) for f in (line.rstrip("\n").split("\t") for line in open(vo, encoding="utf-8") if not line.startswith("#"))
+                   if len(f) == 3 and int(f[2]) >= 3]
+        dst.executemany("INSERT OR IGNORE INTO verb_obj VALUES (?,?,?)", vo_rows)
+        print(f"Verbi + objekti: {len(vo_rows)}")
+    print(f"Yhdyssanojen ehdotukset osista (tarkistamattomat): {len(cmp_auto_rows)}")
     dst.executemany("INSERT INTO name_fin VALUES (?,?,?,?,?)", name_fin_rows)
     print(f"  name_fin: {len(name_fin_rows)} paikannimen suomennosta osista (Utsjoensuu, Tenonlaakso)")
     print(f"Yhdyssanojen tarkistetut suomennokset: {len(cmp_fin_rows)}")

@@ -127,6 +127,18 @@ Wortschatz Leipzig, Universität Leipzig
   Only counts are included: word pairs that occur at least three times
   and how often single words occur (at least five times); no sentences. Goldhahn, Eckart & Quasthoff (2012), LREC 2012.
 
+Compound suggestions (unchecked, cmp_auto.tsv): Finnish word counts from
+Kansalliskirjaston lehtikokoelman suomenkieliset n-grammit 1820-2000 (FNC1),
+National Library of Finland / Kielipankki
+  Licence: Creative Commons Attribution (CC BY) (CC-BY-4.0.txt)
+  Source: http://urn.fi/urn:nbn:fi:lb-2014073038
+  Only counts (1950s-2000s) are used to keep suggestions whose Finnish
+  compound occurs in texts; no text is included.
+
+Verb + object pairs (Lause, verbiobjekti.tsv): counts from the parsed free
+texts of GiellaLT corpus-sme (https://github.com/giellalt/corpus-sme);
+only counts, no text.
+
 Finnish inflection: GiellaLT lang-fin, based on the Omorfi lexicon
 (Tommi A. Pirinen, Inari Listenmaa, Ryan Johnson, Francis M. Tyers and
 others)
@@ -569,3 +581,12 @@ Norwegian practice audio and verb forms (Harjoittele / Øv in Norwegian)
   Verb forms: Norsk ordbank bokmål 2005 (version 15.09.2026), Språkbanken,
   National Library of Norway, CC BY 4.0,
   https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-110/
+
+Downloadable word audio and voice packs (not part of the app; downloaded on
+request from https://sombyduodji.github.io/satni-audio/)
+  Finnish, Norwegian and English word clips: Sátni FST word audio, CC BY 4.0
+  (CC-BY-4.0.txt). Voices: Chatterbox Finnish (Finnish-NLP, MIT; voice after
+  Harri Tapani Ylilammi's LibriVox reading, public domain), Piper
+  no_NO-talesyntese-medium (MIT, data CC0), Chatterbox (Resemble AI, MIT).
+  Máhtte and Sunná: Divvun's and Giellatekno's speech synthesis (UiT The
+  Arctic University of Norway), used with their permission.

@@ -114,7 +114,8 @@ function renderHome() {
 // Verkkosivu: loput sanamuodot (satni-px, 33 Mt) laitteelle pyynnöstä (käyttäjä 10.12.); ei sovelluksissa (mukana)
 let homePxBusy = null, homePxPct = 0;
 function homePxCard() {
-  if (IS_ANDROID || IS_DESKTOP || typeof pxWebCached === "undefined" || pxWebCached || typeof caches === "undefined") return "";
+  if (IS_ANDROID || IS_DESKTOP || typeof pxWebCached === "undefined" || pxWebCached || typeof caches === "undefined"
+    || !navigator.serviceWorker || (typeof swFailed !== "undefined" && swFailed)) return "";  // lataus vaatii service workerin
   const s = fmtBytes(PX_SIZE);
   // Latauksen aikana edistymispalkki (automaattinen lataus ensikäynnillä ja päivityksen jälkeen, käyttäjä 10.12.)
   const row = homePxBusy
@@ -136,7 +137,10 @@ async function homePxRun(b, auto) {
   try { ok = await pxWebDownload(set); } catch (e) { ok = false; }
   homePxBusy = null; homePxPct = 0;
   // Automaattisesta latauksesta ilmoitus vain onnistuessa; keskeytyessä kortti tarjoaa painiketta
-  if (ok || !auto) toast(t(ok ? "pxCardDone" : "pxCardFail"));
+  // Ensikäynnistyksen kielivalinnan aikana ilmoitus vasta valinnan jälkeen ja valitulla kielellä (UI-katselmus 10.12.)
+  const fr = $("first-run");
+  const say = () => toast(t(ok ? "pxCardDone" : "pxCardFail"));
+  if (ok || !auto) { if (fr?.open) fr.addEventListener("close", say, { once: true }); else say(); }
   if (ok && typeof pxRefresh === "function") pxRefresh();
   if ($("home-box")) renderHome();
 }

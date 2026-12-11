@@ -606,8 +606,11 @@ function harjStart(o, keepDeck = null) {
       window.SatniApp.drillStart(JSON.stringify({ items, think: o.think, gap: o.gap || HARJ_GAP, shuffle: harjOrd(o) === 1, pos: o.startPos || 0, round: o.startRound || 1,
         title: t("harjNotifTitle"), pause: t("harjPause"), play: t("harjResume"), next: t("harjNext"), stop: t("stop") }));
       return;
-    } catch (e) { console.warn("drillStart", e && e.message); harjRun.web = true; $("harj").querySelector(".hj-card .hj-note")?.remove(); }
+    } catch (e) { console.warn("drillStart", e && e.message); }
   }
+  // Sivun soitin (omat listat, ladattu äänipaketti tai natiivin käynnistys epäonnistui): ohjaimet sivun soittimelle,
+  // muuten Seuraava/Tauko/Lopeta menisivät natiiville soittimelle, jota ei käynnistetty (yötesti 10.12.)
+  if (harjNative()) { harjRun.web = true; $("harj").querySelector(".hj-card .hj-note")?.remove(); }
   harjStep();
 }
 
@@ -818,7 +821,7 @@ function harjStep() {
     const tick = () => {
       if (harjRun !== r || r.paused) return;
       r.count--;
-      if (r.count > 0) { $("harj").querySelector(".hj-count").textContent = r.count; harjLater(r, tick, 1000); return; }
+      if (r.count > 0) { const c = $("harj")?.querySelector(".hj-count"); if (c) c.textContent = r.count; harjLater(r, tick, 1000); return; }
       r.phase = "show";
       harjRenderRun();
       harjPlay(a.src, a.dur, () => harjLater(r, () => harjAdvance(), r.opts.gap || HARJ_GAP));
@@ -996,15 +999,31 @@ function harjSetAwake(on) {
   }
 }
 const harjAwakeSupported = () => !!(window.SatniApp?.keepScreenOn || navigator.wakeLock);
+// Käynnissä olevan harjoituksen lopetus (■, Esc, Androidin takaisin) palaa aiheiden valintaan eikä Kotiin
+// (UI-katselmus 10.12.); valinnasta takaisin sulkee näkymän kuten ennen
+function harjStopToPicker() {
+  const el = $("harj");
+  if (!el || el.hidden || !harjRun) return false;
+  harjSetAwake(false);
+  harjHalt();
+  if (harjRunNative()) window.SatniApp.drillControl("stop");
+  harjRun = null;
+  openHarj(null);
+  return true;
+}
+function harjStopRun() {
+  if (!harjRun) return;
+  harjHalt();
+  if (harjRunNative()) window.SatniApp.drillControl("stop");
+  harjRun = null;
+}
 function closeHarj() {
   const el = $("harj");
-  if (!el || el.hidden) return false;
+  // Piilossa oleva näkymä: ajo pysähtyy silti (yötesti 11.12., käyttäjä 11.12.: ääni ei saa jatkua ilman näkymää);
+  // false, koska mitään näkyvää ei suljettu (kutsujat jatkavat seuraavaan sulkijaan)
+  if (!el || el.hidden) { if (harjRun) { harjSetAwake(false); harjStopRun(); } return false; }
   harjSetAwake(false);
-  if (harjRun) {
-    harjHalt();
-    if (harjRunNative()) window.SatniApp.drillControl("stop");
-    harjRun = null;
-  }
+  harjStopRun();
   el.hidden = true;
   el.innerHTML = "";
   delete el.dataset.mode; delete el.dataset.v2;
@@ -1047,7 +1066,7 @@ function bindHarj() {
     if (el.querySelector(".hj-runsheet")) return harjRunSheetClick(e);
     const b = e.target.closest("button[data-act]");
     if (!b) return;
-    if (b.dataset.act === "stop") closeHarj();
+    if (b.dataset.act === "stop") harjStopToPicker() || closeHarj();
     else if (b.dataset.act === "pause") harjPause(!harjRun.paused);
     else if (b.dataset.act === "next") harjNext();
     else if (b.dataset.act === "report") harjReport();
@@ -1071,9 +1090,9 @@ function bindHarj() {
   // Takaisin-ele, Esc ja verkkoversion Takaisin: ensin harjoitus kiinni
   overlayLayerFns.push(() => (!el.hidden ? 1 : 0) + (el.querySelector(".hj2-sheet:not([hidden])") ? 1 : 0) + (el.dataset.mode === "saved" ? 1 : 0) + (el.querySelector(".hj-runsheet") ? 1 : 0));
   const closeOcrBase = window.closeOcr;
-  window.closeOcr = () => harjRunSheetDone() || harjSheet(false) || harjSavedBack() || closeHarj() || (closeOcrBase ? closeOcrBase() : false);
+  window.closeOcr = () => harjRunSheetDone() || harjSheet(false) || harjSavedBack() || harjStopToPicker() || closeHarj() || (closeOcrBase ? closeOcrBase() : false);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !el.hidden && (harjRunSheetDone() || harjSheet(false) || harjSavedBack() || closeHarj())) { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (e.key === "Escape" && !el.hidden && (harjRunSheetDone() || harjSheet(false) || harjSavedBack() || harjStopToPicker() || closeHarj())) { e.preventDefault(); e.stopImmediatePropagation(); }
     if (e.key === " " && harjRun && !el.hidden && !el.querySelector(".hj-runsheet") && !e.target.closest("input,textarea")) { e.preventDefault(); harjPause(!harjRun.paused); }
   }, true);
   window.addEventListener("popstate", () => { if (!el.hidden) closeHarj(); });

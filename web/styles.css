@@ -3621,7 +3621,7 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .om-na-play svg { width: 18px; height: 18px; }
 .tr-say { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; vertical-align: middle; margin-left: 4px; color: var(--muted); }
 .tr-say svg { width: 17px; height: 17px; }
-.dev-voice-test { padding-top: 0; }
+.dev-voice-test { padding: 0 14px 12px; }  /* ei kiinni kortin reunassa (UI-katselmus 10.12.) */
 .om-file-line { margin-top: 4px; } .om-file-line .link-btn { color: var(--accent); font-size: inherit; text-decoration: underline; padding: 0; }
 .om-add-row { display: flex; align-items: center; gap: 6px; margin: 12px auto 4px; }
 .om-add-row svg { width: 18px; height: 18px; }
@@ -3759,3 +3759,17 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .bk-sum { margin: 6px 0 10px; padding-left: 1.2em; line-height: 1.5; }
 .bk-warn { color: var(--warn, #b45309); font-size: 14px; }
 #bk-settings .set-intro { margin-top: 4px; }
+
+/* UI-katselmus 10.12. */
+/* Kapealla näytöllä taulukon vaihtoehtoiset muodot rivittyvät " / "-kohdasta, eikä taulukko leviä ruutua leveämmäksi */
+@media (max-width: 520px) {
+  table.paradigm td, table.paradigm.grouped .form, table.paradigm.grouped .form-tr, table.paradigm.grouped .pron, table.paradigm .form { white-space: normal; }
+  table.paradigm .form { overflow-wrap: break-word; }
+}
+/* Tyhjän haun vihje leipätekstin kokoisena, ei otsikkokokoisena */
+.word .trans-box.plain .translation { font-size: 15.5px; line-height: 1.45; color: var(--muted); overflow-wrap: break-word; }
+/* Sanaperhe-pilleri vasemmalle tasattuna myös rivittyessään */
+.fam-pill { text-align: left; }
+/* Viimeksi haetut: pitkä sana lyhennetään …-merkillä eikä katkea keskeltä */
+.home-mini .home-rc { min-width: 0; }
+.home-mini .home-rc b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }

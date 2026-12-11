@@ -707,8 +707,36 @@ function lauseParse(text) {
       [prevNoun?.choice?.human ? "gii" : "mii"])[0];
     if (rel) { t.candidates = [rel, ...t.candidates.filter((c) => c.id !== rel.id)]; t.choice = rel; }
   });
+  lauseVerbObject(tokens);
   lauseUsage(tokens);
   return tokens;
+}
+// Verbin ja objektin valinta yhdessä (2026-12-10): kun suomen verbillä tai sen objektilla on monta saamen vastinetta,
+// valitaan pari, joka esiintyy korpuksessa (GiellaLT corpus-sme, jäsennetty; taulu verb_obj) selvästi useammin kuin
+// nykyinen: tehdä päätös = dahkat mearrádusa (ei nannejupmi). Vain sanakirjan pääsuomennokset (at 0) ja selvä ero
+// (vähintään 5 esiintymää ja kolminkertainen); käsin kirjoitetut käyttösäännöt (lauseUsage) ajetaan tämän jälkeen.
+function lauseVerbObject(tokens) {
+  if (!hasTable("verb_obj") || window.NO_VERB_OBJ) return;
+  const isBreak = (x) => !x || (x.punct && /[,.;:!?]/.test(x.punct));
+  const objCase = (x) => /(^|\+)(Par|Gen|Acc|Nom)$/.test(x?.pick?.cell || "");
+  const main = (t, pos) => (t.candidates || []).filter((c) => c.pos === pos && (c.at === 0 || c.id === t.choice.id)).slice(0, 4);
+  const count = (v, o) => all("SELECT n FROM verb_obj WHERE v = ? AND o = ?", [v, o])[0]?.n || 0;
+  tokens.forEach((t, i) => {
+    if (t.pick?.pos !== "V" || t.choice?.pos !== "V") return;
+    let a = i; while (a > 0 && !isBreak(tokens[a - 1])) a--;
+    let b = i; while (b < tokens.length - 1 && !isBreak(tokens[b + 1])) b++;
+    // Objekti: substantiivi verbin jälkeen (partitiivi, genetiivi, nominatiivi) tai ennen sitä partitiivissa/genetiivissä;
+    // lähin ensin, vain yksi
+    const obj = tokens.slice(a, b + 1).map((x, k) => [x, a + k]).filter(([x, k]) => x !== t && x.choice?.pos === "N" && objCase(x)
+      && (k > i || /(Par|Gen)$/.test(x.pick.cell))).sort((p, q) => Math.abs(p[1] - i) - Math.abs(q[1] - i))[0]?.[0];
+    if (!obj) return;
+    const vs = main(t, "V"), ns = main(obj, "N");
+    if (vs.length < 2 && ns.length < 2) return;
+    const cur = count(t.choice.sme_lemma, obj.choice.sme_lemma);
+    let best = null;
+    for (const v of vs) for (const n of ns) { const c = count(v.sme_lemma, n.sme_lemma); if (!best || c > best.c) best = { v, n, c }; }
+    if (best && best.c >= 20 && best.c >= 5 * (cur + 1)) { t.choice = best.v; obj.choice = best.n; }
+  });
 }
 
 // Sanojen käyttö lauseessa: vastine ja rektio, kun ympäristö on yksiselitteinen (käyttäjä 2026-12-02). Näyttö: sanakirjan
@@ -848,6 +876,10 @@ function lauseUsage(tokens) {
     // Yksittäiset sanat, joiden yleisin vastine on lauseessa väärä
     const USE = { kirje: ["reive", "N"], vaimo: ["eamit", "N"] }[base];
     if (USE && t.pick.pos === "N") lauseUse(t, ...USE);
+    // Yötesti 11.12. (käyttäjä 11.12.): ommella = goarrut (duddjot = tehdä käsitöitä), kuluttaa rahaa / aikaa = golahit
+    // (loaktit = kuluttaa rikki). uni = niehku jää: unta tarkoittavaa sanaa ei ole sanakirjassa (vain varmat sanat)
+    if (t.pick.pos === "V" && base === "ommella") lauseUse(t, "goarrut", "V");
+    if (t.pick.pos === "V" && base === "kuluttaa" && after.some((x) => /^(raha|aika)$/.test(x.pick?.base || ""))) lauseUse(t, "golahit", "V");
     // Nominatiivin näköinen objekti (minun pitää ostaa auto = oastit biilla, pese kädet = basa gieđaid, ostan kengät =
     // oasttán gápmagiid): infinitiivin, käskyn tai 1. ja 2. persoonan verbin jälkeen nominatiivi ei voi olla subjekti
     if (["N", "A"].includes(t.pick.pos) && /^(Sg|Pl)\+Nom$/.test(cellOf(t)) && !t.fix) {

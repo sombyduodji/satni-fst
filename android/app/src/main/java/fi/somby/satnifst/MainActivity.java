@@ -632,6 +632,10 @@ public class MainActivity extends Activity {
             if (localTts != null) localTts.stop();
         }
 
+        /** DEV-sovelluksen jakolinkkien osoite (sisäinen testipalvelin, build.gradle: test-hosts.properties); muissa "". */
+        @android.webkit.JavascriptInterface
+        public String devUrl() { return BuildConfig.DEV_URL; }
+
         /** Versionumero sivulle heti latautuessa (web/boot.js), ennen ensimmäistä piirtoa. */
         @android.webkit.JavascriptInterface
         public String version() {

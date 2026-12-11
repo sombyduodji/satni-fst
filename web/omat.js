@@ -946,13 +946,19 @@ async function omDecode(code) {
 // Jaettava osoite: julkaistu verkkosovellus; DEV- ja BETA-palvelimella oma osoite (testattavissa ennen julkaisua)
 // BETA- ja DEV-sovellukset (Android, työpöytä) jakavat julkisen BETA-verkon osoitteen: vakaassa verkkoversiossa ei vielä
 // ole kaikkia jaettavia harjoituksia (käyttäjä 10.12.: opettajat testaavat satni-beta.somby.fi:ssä)
-const OM_BETA_URL = "https://satni-beta.somby.fi/"; const OM_DEV_URL = "https://satni-dev.local.cloudfree.space/";
+// Sisäisen DEV-palvelimen nimi ei ole koodissa (yötesti 11.12.): DEV-sovellus kertoo sen itse (SatniApp.devUrl,
+// koonnin aikainen asetus), muuten DEV jakaa julkisen BETA-verkon osoitteen.
+const OM_BETA_URL = "https://satni-beta.somby.fi/";
+function omDevUrl() {
+  try { const u = window.SatniApp && SatniApp.devUrl && SatniApp.devUrl(); if (u && /^https:\/\/[a-z0-9.-]+\/$/.test(u)) return u; } catch (e) {}
+  return OM_BETA_URL;
+}
 function omBaseUrl() {
   if (location.protocol === "https:" && !IS_ANDROID && /satni-(dev|beta)\./.test(location.hostname)) return location.origin + location.pathname;
-  // Sovellukset (Android, työpöytä): DEV jakaa sisäisen DEV-verkon osoitteen (käyttäjä 10.12., vain kotiverkon testeihin),
+  // Sovellukset (Android, työpöytä): DEV jakaa sisäisen DEV-verkon osoitteen, jos koonti sen antoi (vain kotiverkon testeihin),
   // BETA julkisen beta-sivun
   const ch = typeof channelTag === "function" ? channelTag(window.SATNI_VERSION) : "";
-  if (ch === "DEV") return OM_DEV_URL;
+  if (ch === "DEV") return omDevUrl();
   if (ch === "BETA") return OM_BETA_URL;
   return PUBLIC_APP_URL;
 }

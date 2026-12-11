@@ -172,6 +172,8 @@ public final class DrillService extends Service {
     }
 
     private void handle(String cmd) {
+        // Ei sanoja (configure epäonnistui tai mediapainike ennen aloitusta): NEXT/PREV/PLAY jakaisivat nollalla (yötesti 11.12.)
+        if (cmd == null || (order.isEmpty() && !ACTION_STOP.equals(cmd) && !ACTION_PAUSE.equals(cmd))) return;
         switch (cmd) {
             case ACTION_PAUSE:
                 if (paused) return;

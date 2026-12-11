@@ -97,7 +97,7 @@ const UI_TEXTS = {
       Näitä sanoja voi myös hakea suomeksi sanakirjan omien käännösten jälkeen.</p>
       <p>Muille sanoille näytetään kuten ennenkin ehdotus inarinsaamen kautta tai suomennos, joka muilla sanoilla on
       samalle norjan sanalle (pistokokeissa noin neljä viidestä oikein). Ehdotuksia ei ole tarkistettu.</p>`,
-    pivotFinNote: { smn: "inarinsaamen kautta, tarkistamaton", nob: "norjan kautta, tarkistamaton", eng: "englannin kautta, tarkistamaton", fin: "suomen kautta, tarkistamaton" }, expPivotNob: "Norjannosehdotukset", expPivotNobDesc: "Norjannos englannin tai suomen kautta sanoille, joilla ei ole norjaa sanakirjassa (Wiktionaryn käännöstaulukot, noin 5 000 sanaa, voivat olla vääriä).", derFinNote: "johdettu", cmpFinNote: "osista", cmpPartsMeaning: "osien merkitykset",
+    pivotFinNote: { smn: "inarinsaamen kautta, tarkistamaton", nob: "norjan kautta, tarkistamaton", eng: "englannin kautta, tarkistamaton", fin: "suomen kautta, tarkistamaton" }, expPivotNob: "Norjannosehdotukset", expPivotNobDesc: "Norjannos englannin tai suomen kautta sanoille, joilla ei ole norjaa sanakirjassa (Wiktionaryn käännöstaulukot, noin 5 000 sanaa, voivat olla vääriä).", derFinNote: "johdettu", cmpFinNote: "osista", cmpAutoNote: "osista, tarkistamaton", cmpPartsMeaning: "osien merkitykset",
     expEngMt: "Englannin konekäännökset", expEngMtDesc: "Sanoille, joilla ei ole englantia sanakirjoissa: kolmen reitin ehdotukset näkyvät aina, tämä lisää kahden reitin ehdotukset.",
     expEngMtInfo: `<p>Sanakirjoissa englanninkielinen käännös on vain noin 10 000 pohjoissaamen sanalla. Noin 17 000 sanalle
       tämä näyttää konekäännöksenä tehdyn englannin sanan. Jokainen sana käännettiin kolmea reittiä: saamesta, sanan
@@ -484,7 +484,7 @@ const UI_TEXTS = {
       var rundt 75–80 % riktige når to veier var enige, og 85–98 % når tre eller flere var det.</p>
       <p>Forslag fra tre eller flere kilder vises alltid. Denne bryteren legger til forslag fra to kilder og forslag via
       enaresamisk eller via andre ords finske oversettelse av samme norske ord. Forslagene er ikke kontrollert.</p>`,
-    pivotFinNote: { smn: "via enaresamisk, ikke kontrollert", nob: "via norsk, ikke kontrollert", eng: "via engelsk, ikke kontrollert", fin: "via finsk, ikke kontrollert" }, expPivotNob: "Norske forslag", expPivotNobDesc: "Norsk via engelsk eller finsk for ord som ikke har norsk i ordbøkene (Wiktionarys oversettelsestabeller, rundt 5 000 ord, kan være feil).", derFinNote: "avledet", cmpFinNote: "av delene", cmpPartsMeaning: "delenes betydning",
+    pivotFinNote: { smn: "via enaresamisk, ikke kontrollert", nob: "via norsk, ikke kontrollert", eng: "via engelsk, ikke kontrollert", fin: "via finsk, ikke kontrollert" }, expPivotNob: "Norske forslag", expPivotNobDesc: "Norsk via engelsk eller finsk for ord som ikke har norsk i ordbøkene (Wiktionarys oversettelsestabeller, rundt 5 000 ord, kan være feil).", derFinNote: "avledet", cmpFinNote: "av delene", cmpAutoNote: "av delene, ikke kontrollert", cmpPartsMeaning: "delenes betydning",
     expEngMt: "Engelske maskinoversettelser", expEngMtDesc: "For ord uten engelsk i ordbøkene: forslag fra tre veier vises alltid, dette legger til forslag der to veier er enige.",
     expEngMtInfo: `<p>Bare rundt 10 000 nordsamiske ord har engelsk oversettelse i ordbøkene. For rundt 17 000 flere ord
       viser dette et engelsk ord laget med maskinoversettelse. Hvert ord ble oversatt på tre veier: fra samisk, fra ordets
@@ -873,7 +873,7 @@ UI_TEXTS.en = {
     85–90 % when two agreed. They are still machine translations: check important words. These words can also be
     found by searching in English, after the dictionary's own translations.</p>`,
   engMtNote: (level) => `machine translation, ${Math.max(2, level || 2)} sources agree`,
-  pivotFinNote: { smn: "via Inari Sámi, unchecked", nob: "via Norwegian, unchecked", eng: "via English, unchecked", fin: "via Finnish, unchecked" }, expPivotNob: "Norwegian suggestions", expPivotNobDesc: "Norwegian via English or Finnish for words with no Norwegian in the dictionaries (Wiktionary translation tables, about 5,000 words, may be wrong).", derFinNote: "derived", cmpFinNote: "from its parts", cmpPartsMeaning: "meanings of the parts",
+  pivotFinNote: { smn: "via Inari Sámi, unchecked", nob: "via Norwegian, unchecked", eng: "via English, unchecked", fin: "via Finnish, unchecked" }, expPivotNob: "Norwegian suggestions", expPivotNobDesc: "Norwegian via English or Finnish for words with no Norwegian in the dictionaries (Wiktionary translation tables, about 5,000 words, may be wrong).", derFinNote: "derived", cmpFinNote: "from its parts", cmpAutoNote: "from its parts, unchecked", cmpPartsMeaning: "meanings of the parts",
   expEngMtShort: "+ machine translations", expEngMtSub: "About 17,000 more words, when at least 2 sources agree",
   expSpaMtShort: "+ machine translations", expSpaMtSub: "About 6,300 more words, when at least 3 sources agree",
   expSpaMt: "Spanish machine translations", expSpaMtDesc: "For words without Spanish in the dictionary, when at least three sources agree.",

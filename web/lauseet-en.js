@@ -525,6 +525,8 @@ for (const [p, e] of [["muinna", "am I"], ["munnje", "am I"], ["duinna", "are yo
 const SEN_MODAL = { máhttit: ["can", "could"], sáhttit: ["can", "could"], fertet: ["must", "had to"], galgat: ["should", "should"], berret: ["should", "should"], áigut: ["will", "would"] };
 const SEN_CACHE = new Map();
 function senTags(tok) {
+  // Alkaa tehdä -johdos (borragođii): aikamuoto ja persoona álgit-verbin samasta muodosta (app.js sentInchoative)
+  if (tok.inchAlg) tok = { ...tok, word: tok.inchAlg, clean: tok.inchAlg, lemma: "álgit" };
   const surf = String(tok.word || tok.clean || "").toLowerCase().replace(/(go|ge|son|han)$/, (m) => m);
   const key = `${tok.lemma || ""}\u0000${surf}`;
   if (SEN_CACHE.has(key)) return SEN_CACHE.get(key);
@@ -723,7 +725,7 @@ function smeEngRealize1(toks, words) {
     if (s === "gal") { out[i][0] = ""; continue; }
     if (s === "de" && i === 0) { out[i][0] = "then"; continue; }
     if (nxt >= 0 && isQ && String(toks[nxt].clean || "").toLowerCase() === "go") inf.clit = "go";
-    if ((/^\[/.test(String(out[i][0] || "")) || String(out[i][0] || "").split(" ").length > 3) && t.lemma) { const rg = senRevGloss(t.lemma); if (rg) out[i][0] = rg; }
+    if ((/^\[/.test(String(out[i][0] || "")) || String(out[i][0] || "").split(" ").length > 3) && t.lemma && !t.inchAlg) { const rg = senRevGloss(t.lemma); if (rg) out[i][0] = rg; }
     // Yhdyssanan osa hakasulkeissa (Hotel [bargit]): osan perusmuoto taivutustaulukoista, sitten sama Wiktionary-reitti (09.12.)
     if (/\S \[[\p{L}-]+\]|\[[\p{L}-]+\] \S/u.test(String(out[i][0] || ""))) out[i][0] = String(out[i][0]).replace(/\[([\p{L}-]+)\]/gu, (m, w) => senSurfaceGloss(w) || m);
     out[i][0] = String(out[i][0] || "").replace(/^(?:a |the )?(?:north )?s[aá]a?mi language$/i, "Sámi").replace(/^(\p{Lu}\p{Ll}+) language$/u, "$1");  // Norwegian language = Norwegian
