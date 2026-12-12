@@ -467,6 +467,13 @@ def add_fin_forms(cursor):
     # Erisnimet (Anár = Inari, Roavvenjárga = Rovaniemi): isolla alkavat yksisanaiset suomennokset, jotta taivutettu
     # nimi tunnistetaan (Inariin -> Anárii); translation_words ottaa vain pienellä alkavat
     words = sorted(set(words) | proper_names(cursor))
+    # Johdetut -vuohta-suomennokset (der_fin.py: ehtalašvuohta ≈ eettisyys) taipuvat lauseessa (ehtalašvuođas =
+    # eettisyydestä, käyttäjän lause 12.12.); Voikko on jo hyväksynyt ne
+    try:
+        import der_fin
+        words = sorted(set(words) | {(c, "N") for _, f, _, _ in der_fin.rows(cursor.connection)[1] for c in f.split(", ")})
+    except Exception as e:
+        print(f"  johdetut suomennokset ohitettiin: {e}")
     analyses = lookup(ANALYSER, sorted({w for w, _ in words}))
     # Varareitit sanoille, joita lang-fin ei taivuta sellaisenaan (2026-11-27). Muodot hyväksytään vain, jos Voikko
     # analysoi ne juuri tämän sanan oikeaksi sijaksi ja luvuksi (strict_voikko):

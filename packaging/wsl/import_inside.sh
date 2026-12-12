@@ -13,6 +13,9 @@ if ! cmp -s "$WIN/inputs.sha256" "$WORK/inputs.sha256" 2>/dev/null; then
     cp "$WIN/inputs.sha256" "$WORK/inputs.sha256"
 fi
 cd "$WORK"
+# buildpaths.py:n polut (12.12.): tuo_wsl.sh lähettää välimuistin analysaattorit ja SIKORin tänne
+mkdir -p "$WORK/ext"
+printf 'SATNI_CACHE=%s\nSATNI_SOURCES=%s\nSATNI_EXT=%s\n' "$WORK/cache" "$WORK/sources" "$WORK/ext" > "$WORK/local-paths.env"
 command -v hfst-lookup >/dev/null || { echo "hfst-lookup puuttuu WSL:stä"; exit 1; }
 SATNI_WORKERS="${SATNI_WORKERS:-12}" python3 import_full_dict.py
 sqlite3 satni.db "PRAGMA integrity_check;" | grep -qx ok

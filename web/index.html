@@ -6,7 +6,7 @@
        WebAssembly, puhepalvelu api-giellalt.uit.no. Sama sivu toimii GitHub Pagesissa, Android-sovelluksessa
        (appassets.androidplatform.net) ja työpöytäsovelluksessa (satni://app). Tyylit inline-sallittuina: näkymät
        asettavat värit style-attribuutteina (--tc, --tb). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob: https://sombyduodji.github.io/satni-audio/; connect-src 'self' https://api-giellalt.uit.no https://sombyduodji.github.io/satni-audio/; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob: https://sombyduodji.github.io/satni-audio/; connect-src 'self' https://api-giellalt.uit.no https://sombyduodji.github.io/satni-audio/ https://satni-beta.somby.fi/satni-channel.js; object-src 'none'; base-uri 'none'; form-action 'self'">
   <!-- Ei selaimen konekäännöstä (käyttäjä 2026-11-20): Chrome ja Firefox tarjosivat sivun kääntämistä, mikä muuttaisi
        myös saamen sanat ja taivutusmuodot. Käyttöliittymä on jo omalla kielellään (fi/nb). -->
   <meta name="google" content="notranslate">
@@ -458,6 +458,15 @@
         </div>
         <div class="set-card">
           <button type="button" class="set-nav" id="settings-about"><span class="set-ico" aria-hidden="true">ℹ️</span><span class="set-txt"><b data-i18n="setAbout"></b><small id="sum-about"></small></span><span class="chev" aria-hidden="true">›</span></button>
+        </div>
+        <!-- Vain BETA-sovelluksessa (APK, exe, AppImage): uuden BETAn tarkistus, oletuksena pois (aloitus.js; käyttäjä 12.12.) -->
+        <div id="beta-set" hidden>
+          <h3 class="set-h">BETA</h3>
+          <div class="set-card"><div class="toggle-list">
+            <label class="switch-row"><span class="switch-text"><span class="set-title"><span data-i18n="betaUpdTitle">Tarkista uusi BETA</span></span>
+              <span class="muted small" data-i18n="betaUpdDesc"></span></span>
+              <input type="checkbox" class="switch" role="switch" id="beta-upd-toggle"></label>
+          </div></div>
         </div>
       </div>
       <div class="set-page" data-page="look" hidden>

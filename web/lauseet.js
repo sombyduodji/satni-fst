@@ -949,8 +949,11 @@ function lauseUsage(tokens) {
     const USE = { kirje: ["reive", "N"], vaimo: ["eamit", "N"] }[base];
     if (USE && t.pick.pos === "N") lauseUse(t, ...USE);
     // Yötesti 11.12. (käyttäjä 11.12.): ommella = goarrut (duddjot = tehdä käsitöitä), kuluttaa rahaa / aikaa = golahit
-    // (loaktit = kuluttaa rikki). uni = niehku jää: unta tarkoittavaa sanaa ei ole sanakirjassa (vain varmat sanat)
+    // (loaktit = kuluttaa rikki). uni = nagir (sanakirja: nagir = uni, søvn, sleep), paitsi nähdä unta = niehku (12.12.)
     if (t.pick.pos === "V" && base === "ommella") lauseUse(t, "goarrut", "V");
+    // Monikko (unien tulkinta) ja unessa = niehku (unelmat); unten mailla = nagir
+    if (t.pick.pos === "N" && base === "uni" && ![...before, ...after].some((x) => x.pick?.base === "nähdä")
+      && !(/^Pl\+/.test(cellOf(t)) && !(cellOf(t) === "Pl+Gen" && t.word === "unten")) && cellOf(t) !== "Sg+Ine") lauseUse(t, "nagir", "N");
     if (t.pick.pos === "V" && base === "kuluttaa" && after.some((x) => /^(raha|aika)$/.test(x.pick?.base || ""))) lauseUse(t, "golahit", "V");
     // Nominatiivin näköinen objekti (minun pitää ostaa auto = oastit biilla, pese kädet = basa gieđaid, ostan kengät =
     // oasttán gápmagiid): infinitiivin, käskyn tai 1. ja 2. persoonan verbin jälkeen nominatiivi ei voi olla subjekti

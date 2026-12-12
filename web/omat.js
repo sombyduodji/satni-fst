@@ -473,14 +473,16 @@ async function omWordsDownload(texts, lang, signal, prog) {
   const c = await omCaches();
   let ok = 0, fail = 0, i = 0, list = texts;
   const failed = [];
+  // Ladatut avaimet kerran (ennen: ignoreSearch-poisto jokaiselle leikkeelle kävi koko välimuistin läpi, käyttäjä 12.12.)
+  const km = new Map((await c.keys()).map((r) => [r.url.split("?")[0], r.url]));
   const work = async () => {
     while (i < list.length && !signal.aborted) {
-      const t = list[i++], u = omWUrl(omRemoteAudio[lang][t]);
+      const t = list[i++], u = omWUrl(omRemoteAudio[lang][t]), b0 = u.split("?")[0], old = km.get(b0);
       try {
-        if (!(await c.match(u))) {
+        if (old !== u) {
           const r = await fetch(u, { signal }); if (!r.ok) throw new Error(r.status);
-          await c.delete(u.split("?")[0], { ignoreSearch: true });  // vanha versio pois
-          await c.put(u, r);
+          if (old) await c.delete(old);  // vanha versio pois
+          await c.put(u, r); km.set(b0, u);
         }
         ok++;
       } catch (e) { if (list === texts) failed.push(t); else fail++; }
@@ -1482,6 +1484,8 @@ setTimeout(() => { try { omAudioMaps(); } catch (e) { /* myöhemmin */ } }, 4000
   const tb = document.getElementById("dev-voice-test");
   if (tb) {
     tb.disabled = off;
+    // Ei käytettävää ääntä: painike piiloon (ei harmaana tekstin "ei ääntä" alla; UI-katselmus 10.12.)
+    const wrap = tb.closest(".dev-voice-test"); if (wrap) wrap.hidden = off;
     tb.addEventListener("click", () => {
       const lang = omLang(), L = OM_VOICE_SAMPLES[lang] || OM_VOICE_SAMPLES.fi;
       omSayTest(lang, L[Math.floor(Math.random() * L.length)], true);

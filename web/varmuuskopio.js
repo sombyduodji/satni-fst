@@ -347,8 +347,8 @@ setTimeout(bkRender, 0);
 // GitHubissa) ja satni-tts (tallennetut ääntämiset, suhteellinen tts-cache/… tai tts-meta/…; ei työpöydällä, jossa ne
 // ovat ohjelman omassa kansiossa). Tila: ladatut paketit, sanaäänten tasot ja versiot.
 const VX_MAGIC = "SATNIVOICES\n", VX_FORMAT = 1;
-const VX_HEAD_MAX = 40_000_000, VX_ENTRIES_MAX = 400_000, VX_STATE = [VP_KEY, VP_WKEY, VP_VKEY];
-const vxCaches = () => [...VP_PACKS.map((v) => "satni-voice-" + v), "satni-words", ...(IS_DESKTOP ? [] : ["satni-tts"])];
+const VX_HEAD_MAX = 40_000_000, VX_ENTRIES_MAX = 400_000, VX_STATE = [VP_KEY, VP_WKEY, VP_VKEY, SW_KEY];
+const vxCaches = () => [...VP_PACKS.map((v) => "satni-voice-" + v), "satni-words", SW_CACHE, ...(IS_DESKTOP ? [] : ["satni-tts"])];
 const vxIsName = (n) => /\.satnivoices$/i.test(String(n || ""));
 const vxFmt = (b) => vpFmt(b);
 
@@ -435,7 +435,7 @@ async function vxHeader(blob) {
   if (!hl || hl > VX_HEAD_MAX || 16 + hl > blob.size) return null;
   const h = bkJson(new TextDecoder().decode(await blob.slice(16, 16 + hl).arrayBuffer()), null);
   if (!bkObj(h) || h.satni !== "voices" || !Array.isArray(h.entries) || h.entries.length > VX_ENTRIES_MAX) return null;
-  const allowed = new Set([...VP_PACKS.map((v) => "satni-voice-" + v), "satni-words", "satni-tts"]);
+  const allowed = new Set([...VP_PACKS.map((v) => "satni-voice-" + v), "satni-words", SW_CACHE, "satni-tts"]);
   let off = 16 + hl;
   const list = [];
   for (const e of h.entries) {
@@ -463,6 +463,9 @@ function vxMergeState(st) {
   for (const [v, x] of Object.entries(bkJson(st[VP_KEY], {}))) if (VP_PACKS.includes(v) && x) packs[v] = 1;
   const tiers = { ...cur(VP_WKEY, {}) };
   for (const [l, t] of Object.entries(bkJson(st[VP_WKEY], {}))) if (vpWLangs.includes(l) && VP_TIERS.includes(+t)) tiers[l] = Math.max(+tiers[l] || 0, +t);
+  const sw = { ...cur(SW_KEY, {}) };  // saamen sanojen tasot: suurempi voittaa
+  for (const [v, t] of Object.entries(bkJson(st[SW_KEY], {}))) if (SW_VOICES.includes(v) && VP_TIERS.includes(+t)) sw[v] = Math.max(+sw[v] || 0, +t);
+  try { localStorage.setItem(SW_KEY, JSON.stringify(sw)); } catch (e) { /* täynnä */ }
   const ver = cur(VP_VKEY, {});
   for (const [v, x] of Object.entries(bkJson(st[VP_VKEY], {}))) if (VP_PACKS.includes(v) && bkObj(x)) ver[v] = { ...x, ...(bkObj(ver[v]) ? ver[v] : {}) };
   try { localStorage.setItem(VP_KEY, JSON.stringify(packs)); localStorage.setItem(VP_WKEY, JSON.stringify(tiers)); localStorage.setItem(VP_VKEY, JSON.stringify(ver)); } catch (e) { /* täynnä */ }
@@ -486,7 +489,7 @@ async function vxRestoreBlob(blob) {
     running = true;
     d.querySelector(".dialog-actions").hidden = true; d.querySelector(".vx-prog").hidden = false;
     const bar = d.querySelector(".om-bar > div"), txt = d.querySelector(".vx-progtxt");
-    const open = {};
+    const open = {}, noVer = {}, keyMap = {};
     let i = 0;
     try {
       for (const x of h.list) {
@@ -497,10 +500,21 @@ async function vxRestoreBlob(blob) {
         // alussa Ogg-, WAV-, MP3- tai FLAC-tunniste; muut kohdat ohitetaan
         const part = blob.slice(x.off, x.off + x.n);
         if (!(x.n > 0 && x.n <= 10e6 && vxIsAudio(new Uint8Array(await part.slice(0, 4).arrayBuffer())))) { i++; continue; }
+        // Sama leike toisena versiona pois (käyttäjä 12.12.: muuten vanha ja uusi jäävät rinnakkain, ja Tarkista päivitykset
+        // ei tiedä kumpi soi); paketin leike ilman versiota (vanha tiedosto) tarkistetaan seuraavalla kerralla MD5:llä
+        if (x.c !== "satni-tts") {
+          // Avaimet kerran välimuistia kohden (ignoreSearch-poisto kävisi koko välimuistin läpi jokaiselle leikkeelle)
+          const km = keyMap[x.c] || (keyMap[x.c] = new Map((await c.keys()).map((r) => [r.url.split("?")[0], r.url])));
+          const b0 = url.split("?")[0], old = km.get(b0);
+          if (old && old !== url) await c.delete(old);
+          km.set(b0, url);
+        }
+        if (x.c.startsWith("satni-voice-") && !/\?v=[0-9a-f]{6}$/.test(url)) { const m = url.match(/\/([^/?]+)\.ogg/); if (m) (noVer[x.c.slice(12)] ||= []).push(m[1]); }
         await c.put(url, new Response(part, { headers: { "Content-Type": /^audio\/[a-z0-9.+-]+$/.test(x.t) ? x.t : "application/octet-stream" } }));
         if (++i % 50 === 0 || i === h.list.length) { bar.style.width = `${Math.round(100 * i / h.list.length)}%`; txt.textContent = bkT("vxRestoring", i, h.list.length); }
       }
       vxMergeState(h.state);
+      if (Object.keys(noVer).length) { const ver = bkJson(bkGet(VP_VKEY), {}); for (const [v, fs] of Object.entries(noVer)) if (ver[v]) for (const f of fs) delete ver[v][f]; try { localStorage.setItem(VP_VKEY, JSON.stringify(ver)); } catch (e) { /* täynnä */ } }
       sessionStorage.setItem(BK_DONE, "voices");
       location.reload();
     } catch (err) {
@@ -537,6 +551,10 @@ async function vxSummary() {
   try {
     const have = await vpWordsHave();
     for (const l of vpWLangs) if (have[l].n) { parts.push(bkT("vxWords", bkT("vxLangs")[l], "")); bytes += have[l].bytes; }
+  } catch (e) { /* ei välimuistia */ }
+  try {
+    const sh = await swHave();
+    for (const v of SW_VOICES) if (sh[v].size) { parts.push(vpT("smeOf", SW_NAME[v])); bytes += sh[v].size * SW_CLIP; }
   } catch (e) { /* ei välimuistia */ }
   if (!IS_DESKTOP && typeof ttsStoreStats === "function") {
     try { const t = await ttsStoreStats(); if (t && t.n) { parts.push(bkT("vxTts", t.n)); bytes += t.bytes; } } catch (e) { /* ei */ }

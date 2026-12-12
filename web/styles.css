@@ -3641,11 +3641,9 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 @media (prefers-reduced-motion: reduce) { .lause-spin { animation-duration: 2.4s; } }
 .lause-stale #lause-fi, .lause-stale #lause-smeui { opacity: .5; pointer-events: none; transition: opacity .15s; }
 /* Äänipaketit (aanipaketit.js, 10.12.) */
-.vp-packs { display: grid; gap: 10px; }
 .vp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .vp-txt { display: grid; gap: 2px; min-width: 0; flex: 1 1 140px; }
 .vp-acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.vp-sub { display: grid; gap: 2px; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
 .vp-tier { font: inherit; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 .vp-prog:empty { display: none; }
 .vp-more > summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
@@ -3683,23 +3681,13 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .dialog-actions.om-even .chip-btn { justify-content: center; text-align: center; }
 .om-recv .om-exp { width: 100%; }
 /* Lataa lisää ääniä: tasot painikkeina (10.12.) */
-.vp-wrow { display: grid; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.vp-wrow:last-of-type { border-bottom: 0; }
-.vp-seg { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.vp-seg-b { font: inherit; font-size: 14px; padding: 9px 4px; border: 0; border-left: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
-.vp-seg-b:first-child { border-left: 0; }
-.vp-seg-b[aria-pressed="true"] { background: var(--accent-bg); color: #fff; font-weight: 600; }
 .vp-done .vp-stat, .vp-ok { color: #16a34a; font-weight: 600; }
 /* Äänipaketit: lataamaton katkoviivalla, ladattu vihreä ✓ (10.12.) */
-.vp-prow { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); }
-.vp-prow.vp-notdl { border-style: dashed; }
-.vp-prow.vp-notdl b { color: var(--muted); }
 .vp-notdl .vp-stat { color: var(--muted); }
 .voice-row label:has(.voice-dl) { flex-direction: column; align-items: flex-start; gap: 0; padding: 5px 0; }
 .voice-dl { font-size: 12px; font-weight: 500; color: var(--accent); line-height: 1.2; }
 .settings-view .voice-row.voice-notdl { background: transparent; box-shadow: inset 0 0 0 1.5px var(--border); outline: 1.5px dashed var(--border); outline-offset: -1.5px; box-shadow: none; }
 .voice-name { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.vp-seg-b[data-pend] { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
 .vp-progbox { display: grid; gap: 4px; margin-top: 8px; }
 .vp-progtxt { font-variant-numeric: tabular-nums; }
 /* Kapea puhelin (Samsung Flip 360 px, puhelintesti 10.12.): "Máhtte" katkesi (Máht…), kun alle tuli latauskoko.
@@ -3858,3 +3846,48 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
 .table-wrap + .cl-box { margin-top: 12px; }
 /* Lausekääntäjän nopeustesti (käyttäjä 11.12.) */
 .lause-bench { margin: 8px 0 2px; }
+
+/* BETA-sovellus: uusi BETA saatavilla (aloitus.js betaUpdCard, käyttäjä 12.12.) */
+.home-upd { text-decoration: none; border-color: var(--btn-blue); grid-column: 1 / -1; }
+.home-ic.i-upd { color: var(--btn-blue); background: var(--section); background: color-mix(in srgb, var(--btn-blue) 15%, transparent); }
+/* Taulukko jatkuu oikealle: häivytys reunaan (UI-katselmus 10.12.: ml.-sarake katkesi ilman vihjettä) */
+.table-wrap.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+/* Äänet ja lataukset, ilme 12.12. (käyttäjä: "more professional"): yhtenäiset rivit ilman katkoviivalaatikoita,
+   rivin alussa tunnus (äänen alkukirjain / kielen lyhenne), tila himmeänä, yksi tiivis toimintopainike (koko erikseen),
+   määrävalitsin tiiviinä pillerinä tekstin linjassa */
+.vp-packs { display: grid; gap: 0; }
+.vp-item { display: grid; gap: 10px; padding: 12px 0; }
+.vp-item + .vp-item { border-top: 1px solid var(--border); }
+.vp-item .vp-row { flex-wrap: nowrap; align-items: center; gap: 12px; }
+.vp-item .vp-txt { flex: 1 1 auto; }
+.vp-item .vp-txt b { font-size: 15px; font-weight: 600; color: var(--text); }
+.vp-item .vp-stat { color: var(--muted); font-variant-numeric: tabular-nums; }
+.vp-done .vp-stat { color: var(--gd); font-weight: 600; }
+.vp-badge { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--chip); color: var(--muted);
+  font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+.vp-done .vp-badge { background: var(--gd-bg); color: var(--gd); }
+.vp-item .vp-acts { flex: none; }
+.vp-btn.chip-btn { min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; gap: 6px; white-space: nowrap;
+  background: transparent; color: var(--text); border: 1px solid var(--border); display: inline-flex; align-items: center; }
+.vp-btn.chip-btn:hover { background: var(--chip); }
+.vp-btn-dl.chip-btn { background: var(--speak-bg); color: var(--speak); border-color: transparent; }
+.vp-btn-dl.chip-btn:hover { background: var(--speak-hover); }
+.vp-ico { width: 16px; height: 16px; flex: none; }
+.vp-size { font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
+.vp-size::before { content: "·"; margin-right: 6px; }
+.vp-ok { color: var(--gd); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.vp-sub { display: grid; gap: 4px; margin: 6px 0 2px; padding-top: 16px; border-top: 1px solid var(--border); }
+.vp-sub b { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.vp-sub + .vp-item { border-top: 0; }
+.vp-seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin-left: 48px; padding: 3px; gap: 3px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); }
+.vp-seg-b { font: inherit; font-size: 13px; padding: 6px 4px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-variant-numeric: tabular-nums; }
+.vp-seg-b:hover { color: var(--text); }
+.vp-seg-b[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 0 0 1px var(--border); }
+.vp-seg-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.vp-item .vp-progbox { margin: 0 0 0 48px; }
+/* Kapea näyttö: painike siirtyy tarvittaessa riville alle, oikeaan reunaan */
+@media (max-width: 420px) {
+  .vp-item .vp-row { flex-wrap: wrap; row-gap: 8px; }
+  .vp-item .vp-txt { flex: 1 1 110px; }
+  .vp-item .vp-acts { margin-left: auto; }
+}
