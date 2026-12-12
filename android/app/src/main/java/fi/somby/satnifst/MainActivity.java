@@ -87,6 +87,10 @@ public class MainActivity extends Activity {
         // Tekstin koko (Asetukset → Kieli ja ulkoasu, app.js: applyTextSize): tallennettu valinta heti, ennen sivun
         // latautumista, ettei teksti hyppää; -1 = laitteen fonttikoko (Asetukset → Näyttö → Fonttikoko)
         applyTextZoom(getPreferences(MODE_PRIVATE).getInt(PREF_TEXT_ZOOM, -1));
+        // WebView:n oletusminimi 8 px rajataan ennen tekstin zoomausta: 200 %:lla alapalkin sovitettu 7,2 px nousi 16 px:iin
+        // ja "Sanastot" katkesi (outo testi 11.12.); sovitus (app.js fitNavLabels) pitää näkyvän koon itse vähintään 8 px:ssä
+        settings.setMinimumLogicalFontSize(6);
+        settings.setMinimumFontSize(6);
 
         // Ei venytystä reunojen yli vierittäessä (sovellus ei ole verkkosivu)
         web.setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
@@ -455,6 +459,8 @@ public class MainActivity extends Activity {
     public void onConfigurationChanged(android.content.res.Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         applyTextZoom(getPreferences(MODE_PRIVATE).getInt(PREF_TEXT_ZOOM, -1));
+        // Alapalkin tekstit sovitetaan uuteen kokoon (outo testi 11.12.: 200 %:lla "Sanas…", kunnes sovellus käynnistettiin uudelleen)
+        web.evaluateJavascript("window.satniTextZoomChanged && satniTextZoomChanged()", null);
     }
 
     @Override

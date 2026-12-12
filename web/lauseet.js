@@ -126,12 +126,32 @@ let lauseJob = 0, lauseJobTimer = null, lauseJobRaf = 0, lauseJobFallback = null
 function lauseBusy(on) {
   if ($("lause-busy")) { $("lause-busy").hidden = !on; lauseProgress(0, 0); }
   $("lause-view").classList.toggle("lause-stale", !!on);
+  clearInterval(lauseDog); lauseDog = 0;
+  if (on) lauseDog = setInterval(lauseWatch, 3000);
+}
+// Vahtikoira (yötesti 12.12.: 2 000 merkin käännös jäi kolmesti 15 %:iin Peruuta -> Käännä -kohdan jälkeen, ja seuraavat
+// käännökset jäivät tyhjiksi; syy auki): jos edistyminen ei muutu 15 sekuntiin näytön ollessa näkyvissä, käännös
+// keskeytetään, yhteinen kyselymuisti nollataan ja näytetään Käännä-painike uutta yritystä varten. Piilossa oloaikaa
+// ei lasketa (selain voi pysäyttää ajastimet taustalla).
+const LAUSE_STALL_MS = 15000;
+let lauseDog = 0, lauseTick = 0;
+document.addEventListener("visibilitychange", () => { if (!document.hidden) lauseTick = performance.now(); });
+function lauseWatch() {
+  const b = $("lause-busy");
+  if (!b || b.hidden) { clearInterval(lauseDog); lauseDog = 0; return; }
+  if (document.hidden) { lauseTick = performance.now(); return; }
+  if (performance.now() - lauseTick < LAUSE_STALL_MS) return;
+  lauseCancel(true);
+  if (lauseMemo && queryMemo === lauseMemo) queryMemo = null;
+  lauseMemo = null; lause.smeText = null;
+  if ($("lause-input").value.trim()) { $("lause-go-row").querySelector("span").textContent = t("lauseStalled"); $("lause-go-row").hidden = false; lause.goText = $("lause-input").value; }
 }
 function lauseLater(fn, delay = 0) {
   const id = ++lauseJob;
   clearTimeout(lauseJobTimer); clearTimeout(lauseJobFallback); cancelAnimationFrame(lauseJobRaf);
   $("lause-go-row").hidden = true;
   lauseBusy(true);
+  lauseTick = performance.now();
   const run = () => {
     if (id !== lauseJob) return;
     let r = null;
@@ -191,6 +211,7 @@ function lauseSmeGo(id) {
 // Peruuta-napautuksen. Kyselyt jäävät yhteiseen muistiin (queryMemo), joten lopullinen koko tekstin käännös on lähes
 // välitön (771 merkkiä: 377 ms -> 11 ms) ja täsmälleen sama kuin kerralla käännetty.
 const LAUSE_CHUNK_WORDS = 8;
+let lauseMemo = null, lauseMemoJob = 0;
 function lauseSmeParts(text) {
   const parts = [];
   for (const s of text.split(/(?<=[.!?:;])\s+|\n+/)) {
@@ -200,16 +221,20 @@ function lauseSmeParts(text) {
   return parts;
 }
 function lauseProgress(i, n) {
+  lauseTick = performance.now();
   const el = $("lause-busy")?.querySelector("[data-i18n=lauseGoBusy]");
   if (el) el.textContent = n > 1 ? t("lauseGoBusyN", Math.round((100 * i) / n)) : t("lauseGoBusy");
 }
 function lauseSmeChunked(id) {
   const text = $("lause-input").value;
   if (id == null || text.length <= LAUSE_SLOW_LEN || lauseNewWords(text) < 2 * LAUSE_CHUNK_WORDS) { renderLauseSme(); return null; }
-  const parts = lauseSmeParts(text), own = !queryMemo;
-  if (own) queryMemo = new Map();
+  // Kyselymuisti: peruttu osittainen käännös jättää muistinsa seuraavalle (Peruuta -> Käännä jatkaa siitä), ja muistin
+  // tyhjentää vain viimeisin sen omistava käännös (ennen peruttu käännös tyhjensi uuden käännöksen muistin kesken)
+  const parts = lauseSmeParts(text), own = !queryMemo || queryMemo === lauseMemo;
+  if (!queryMemo) queryMemo = new Map();
+  if (own) { lauseMemo = queryMemo; lauseMemoJob = id; }
   let i = 0;
-  const end = () => { if (own) queryMemo = null; };
+  const end = () => { if (own && lauseMemoJob === id) { if (queryMemo === lauseMemo) queryMemo = null; lauseMemo = null; } };
   return new Promise((resolve) => {
     const step = () => {
       if (id !== lauseJob || $("lause-input").value !== text) { end(); resolve(); return; }  // peruttu tai teksti muuttui

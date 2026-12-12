@@ -243,7 +243,7 @@ function applyStaticTexts() {
   // ja sen voi vaihtaa valikosta ja asetuksista)
   const langButtons = Object.entries(UI_LANGUAGES).map(([code, l]) =>
     `<button role="radio" aria-checked="${code === settings.uiLang}" data-lang="${code}"` +
-    `${code === settings.uiLang ? ' class="active"' : ""}>${FLAGS[code]}<span>${esc(l.name)}</span></button>`).join("");
+    `${code === settings.uiLang ? ' class="active"' : ""}>${flagSvg(code)}<span>${esc(l.name)}</span></button>`).join("");
   $("drawer-lang").innerHTML = langButtons;
   renderVoiceList();
 }
@@ -276,7 +276,7 @@ function renderVoiceList() {
 // Ensimmäinen käynnistys: valitaan suomi tai norja (ääni on oletus Biret, vaihdettavissa valikosta)
 function showFirstRun() {
   $("first-run-lang").innerHTML = Object.entries(UI_LANGUAGES).map(([code, l]) =>
-    `<button data-lang="${code}">${FLAGS[code]}<span>${esc(l.name)}</span></button>`).join("");
+    `<button data-lang="${code}">${flagSvg(code)}<span>${esc(l.name)}</span></button>`).join("");
   $("first-run-lang").onclick = (e) => {
     const b = e.target.closest("[data-lang]");
     if (!b) return;
@@ -765,7 +765,9 @@ const fold = (s) => (s || "").toLowerCase().replace(/æ/g, "ä").replace(/ø/g, 
 // kaarevat heittomerkit (’ ‘ ʼ) tavalliseksi ':ksi (saamen taivutusmuodot, bággogask'oapmi) ja sanan sisäinen
 // ajatusviiva yhdysmerkiksi (TV–fálaldat). Päivätesti 2026-11-14.
 const cleanQuery = (s) => (s || "").normalize("NFC").replace(/[\u0000-\u0008\u000E-\u001F\u007F\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "")
-  .replace(/[\u2018\u2019\u02BC]/g, "'").replace(/(?<=\p{L})[\u2010\u2011\u2013\u2014](?=\p{L})/gu, "-");
+  .replace(/[\u2018\u2019\u02BC]/g, "'").replace(/(?<=\p{L})[\u2010\u2011\u2013\u2014](?=\p{L})/gu, "-")
+  // täysleveät merkit (Aasian näppäimistöt: ｇｕｏｌｌｉ) tavallisiksi; vain tämä lohko, ei koko NFKC:tä (outo testi 11.12.)
+  .replace(/[\uFF01-\uFF5E]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\u3000/g, " ");
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const nordic = (s) => s.replace(/ä/g, "æ").replace(/ö/g, "ø");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -5469,7 +5471,9 @@ function fitNavLabels() {
     if (!w || sw <= w - 3) continue;
     const fs = parseFloat(getComputedStyle(s).fontSize) || 11;
     const tz = textZoomFactor();
-    s.style.fontSize = Math.max(8 / tz, Math.floor(fs / tz * (w - 3) / sw * 10) / 10) + "px";
+    // Pienin näkyvä koko 8 px, suurella fonttikoolla 8 × min(tz, 1,75) (outo testi 11.12.: 200 %:lla 8 px -> 16 px ei
+    // riittänyt "Sanastot"-sanalle, 14 px riittää ja on yhä normaalia suurempi)
+    s.style.fontSize = Math.max(8 * Math.min(tz, 1.75) / tz, Math.floor(fs / tz * (w - 3) / sw * 10) / 10) + "px";
   }
   // Pelien otsikko (QoL 11.12.: 130 %:lla "Gam"): ahtaassa otsikkorivissä kielen lyhenne pois ⚙-painikkeesta
   const ph = $("peli-view")?.querySelector(".sanasto-head"), pt = $("peli-title");
@@ -5480,6 +5484,11 @@ function fitNavLabels() {
 }
 if (document.fonts?.ready) document.fonts.ready.then(() => fitNavLabels());  // fontin latauksen jälkeen leveydet muuttuvat
 document.fonts?.addEventListener?.("loadingdone", () => fitNavLabels());
+// Järjestelmän fonttikoko vaihdetaan Androidin asetuksissa sovelluksen ollessa taustalla: palatessa textZoom-kerroin
+// luetaan uudelleen ja tekstit sovitetaan (outo testi 11.12.: 1,3:lla "Harjoi…", kunnes sovellus käynnistettiin uudelleen)
+function textZoomChanged() { textZoomF = 0; setTimeout(fitNavLabels, 150); setTimeout(fitNavLabels, 700); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) textZoomChanged(); });
+window.satniTextZoomChanged = textZoomChanged;  // Android: MainActivity.onConfigurationChanged (WebView ei saa visibilitychangea)
 function bindBottomNav() {
   const nav = $("bottom-nav");
   if (!nav) return;

@@ -12,6 +12,6 @@
 # 1.5.0-beta.1: own word lists, Practice in Norwegian and English, Lause data, new translations.
 # 1.5.0-beta.2: same data as 1.5.0-beta.1 (re-attached to 1.5.0-beta.2, 1.5.0-beta.3 and 1.5.0-beta.4).
 # 1.5.0-beta.5: 96 native-speaker translations, compound suggestions, Lause verb + object.
-# 1.5.0-beta.6: Spanish register labels (vulgar/offensive), girji = book first.
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.5.0-beta.6/satni-fst-web-data-1.5.0-beta.6.tar
+# 1.5.0-beta.6: Spanish register labels (vulgar/offensive), girji = book first (re-attached to 1.5.0-beta.7, same data).
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.5.0-beta.7/satni-fst-web-data-1.5.0-beta.7.tar
 sha256=a700104fa69d480f420d9663696f91756fe87d756eb62229045e72eb48547459
