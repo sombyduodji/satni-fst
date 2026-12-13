@@ -1267,7 +1267,7 @@ function omReadFile(f) {
 // avasi tuonnin suomeksi kielivalinnan päälle; nyt ensin kieli, sitten tuonti valitulla kielellä)
 const omWhenReady = (fn) => { if (typeof db !== "undefined" && db && !document.getElementById("first-run")?.open) fn(); else setTimeout(() => omWhenReady(fn), 300); };
 function omRoute(hash) {
-  const m = String(hash || "").match(/^#\/(lista|sanasto|harjoittele|peli)\/([^/?#\s]+)/);
+  const m = String(hash || "").match(/^#\/(lista|sanasto|harjoittele|peli|siirto)\/([^/?#\s]+)/);
   if (!m) return false;
   const kind = m[1];
   let id;
@@ -1276,7 +1276,10 @@ function omRoute(hash) {
   // Osoite pois, ettei uudelleenlataus avaa samaa uudelleen
   if (location.hash.startsWith("#/" + kind + "/")) history.replaceState(null, "", location.pathname + location.search);
   omWhenReady(async () => {
-    if (kind === "lista") {
+    if (kind === "siirto") {
+      // Tietojen siirto vanhasta osoitteesta (varmuuskopio.js: bkMove, käyttäjä 13.12.)
+      try { await window.bkReceive(id); } catch (e) { toast(omT("badLink")); }
+    } else if (kind === "lista") {
       try { omReceive(await omDecode(id)); } catch (e) { toast(omT("badLink")); }
     } else if (kind === "sanasto") {
       await loadSanastot().catch(() => {});
@@ -1674,7 +1677,7 @@ function omOwnLinkHost(text) {
   if (!m || !m[1]) return true;
   let u; try { u = new URL(m[1]); } catch (e) { return false; }
   if (!/^https?:$/.test(u.protocol)) return false;
-  const own = new Set([location.host, "sombyduodji.github.io"]);
+  const own = new Set([location.host, "sombyduodji.github.io", "satni.somby.fi"]);
   try { if (typeof omDevUrl === "function" && omDevUrl()) own.add(new URL(omDevUrl()).host); } catch (e) { /* ei DEV-osoitetta */ }
   return own.has(u.host) || /(^|\.)somby\.fi$/.test(u.hostname);
 }

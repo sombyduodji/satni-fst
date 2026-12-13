@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 from urllib.parse import parse_qs
 
 from PySide6.QtCore import QBuffer, QByteArray, QObject, QSettings, QUrl, Signal
@@ -249,6 +250,10 @@ class MainWindow(QMainWindow):
         self.page = AppPage(profile, self.view)
         self.view.setPage(self.page)
         self.view.loadFinished.connect(self.on_loaded)
+        # Renderöijä kuoli (muisti loppui tai kaatui): ikkuna jäisi tyhjäksi, joten sivu ladataan uudelleen
+        # (sama korjaus kuin Androidissa, testi 12.12.); toistuvissa kaatumisissa ei silmukkaa
+        self.render_gone = []
+        self.page.renderProcessTerminated.connect(self.on_render_gone)
         # Versionumero sivulle jo ennen sen skriptejä, ettei tekstejä tarvitse piirtää uudelleen latauksen jälkeen:
         # uudelleenpiirto pyyhki sivulle lisätyn sisällön (Android, yötesti 04.12.; sama polku täällä)
         early = QWebEngineScript()
@@ -292,6 +297,18 @@ class MainWindow(QMainWindow):
             self.showNormal()
         self.raise_()
         self.activateWindow()
+
+    def on_render_gone(self, status, code):
+        from PySide6.QtCore import QTimer
+        from PySide6.QtWebEngineCore import QWebEnginePage
+        if status == QWebEnginePage.RenderProcessTerminationStatus.NormalTerminationStatus:
+            return
+        now = time.monotonic()
+        self.render_gone = [t for t in self.render_gone if now - t < 60] + [now]
+        print(f"Renderöijä päättyi ({status}, {code}); ladataan uudelleen", file=sys.stderr)
+        if len(self.render_gone) <= 3:
+            self.loaded = False
+            QTimer.singleShot(200, lambda: self.view.load(START_URL))
 
     def on_loaded(self, ok):
         self.loaded = bool(ok)

@@ -46,6 +46,8 @@ const BK_TEXTS = {
     vxBad: "Tiedosto ei ole Sátni FST:n äänitiedosto tai se on vioittunut.", vxTitle: "Palauta äänet", vxFrom: (d, n, sz) => `Tehty ${d} · ${n} äänitettä · ${sz}`,
     vxGo: "Palauta", vxRestoring: (a, b) => `Palautetaan… ${a} / ${b}`, vxDone: "Äänet palautettu",
     vxWords: (l, n) => `sanaäänet ${l}${n ? ` (${n})` : ""}`, vxLangs: { fi: "suomi", nb: "norja", en: "englanti" }, vxTts: (n) => (n === 1 ? "1 tallennettu ääntäminen" : `${n} tallennettua ääntämistä`),
+    moveT: "Sátni FST on muuttanut: satni.somby.fi", moveD: "Siirry uuteen osoitteeseen. Suosikit, historia, omat listat ja muut tiedot tulevat mukana.",
+    moveBig: "Tiedot ovat liian suuret linkkiin. Tallenna varmuuskopio ja avaa se uudessa osoitteessa (Asetukset → Varmuuskopio).",
     done: "Varmuuskopio palautettu", newer: "Varmuuskopio on tehty uudemmalla versiolla. Kaikki valinnat eivät ehkä toimi tässä versiossa.",
   },
   nb: {
@@ -68,6 +70,8 @@ const BK_TEXTS = {
     vxBad: "Filen er ikke en lydfil fra Sátni FST, eller den er skadet.", vxTitle: "Gjenopprett lyder", vxFrom: (d, n, sz) => `Laget ${d} · ${n} opptak · ${sz}`,
     vxGo: "Gjenopprett", vxRestoring: (a, b) => `Gjenoppretter … ${a} / ${b}`, vxDone: "Lydene er gjenopprettet",
     vxWords: (l, n) => `ordlyder ${l}${n ? ` (${n})` : ""}`, vxLangs: { fi: "finsk", nb: "norsk", en: "engelsk" }, vxTts: (n) => (n === 1 ? "1 lagret uttale" : `${n} lagrede uttaler`),
+    moveT: "Sátni FST har flyttet: satni.somby.fi", moveD: "Gå til den nye adressen. Favoritter, historikk, egne lister og andre data blir med.",
+    moveBig: "Dataene er for store for en lenke. Lagre en sikkerhetskopi og åpne den på den nye adressen (Innstillinger → Sikkerhetskopi).",
     done: "Sikkerhetskopien er gjenopprettet", newer: "Sikkerhetskopien er laget med en nyere versjon. Ikke alle valg fungerer kanskje i denne versjonen.",
   },
   en: {
@@ -90,10 +94,39 @@ const BK_TEXTS = {
     vxBad: "This file isn't a Sátni FST voice file, or it is damaged.", vxTitle: "Restore voices", vxFrom: (d, n, sz) => `Made ${d} · ${n} recordings · ${sz}`,
     vxGo: "Restore", vxRestoring: (a, b) => `Restoring… ${a} / ${b}`, vxDone: "Voices restored",
     vxWords: (l, n) => `word sounds ${l}${n ? ` (${n})` : ""}`, vxLangs: { fi: "Finnish", nb: "Norwegian", en: "English" }, vxTts: (n) => (n === 1 ? "1 saved pronunciation" : `${n} saved pronunciations`),
+    moveT: "Sátni FST has moved: satni.somby.fi", moveD: "Go to the new address. Your favourites, history, own lists and other data come along.",
+    moveBig: "Your data is too large for a link. Save a backup and open it at the new address (Settings → Backup).",
     done: "Backup restored", newer: "This backup was made with a newer version. Some choices may not work in this version.",
   },
 };
 const bkT = (k, ...a) => { const L = BK_TEXTS[typeof sanastoLang === "function" ? sanastoLang() : "fi"] || BK_TEXTS.fi; const v = L[k] ?? BK_TEXTS.fi[k]; return typeof v === "function" ? v(...a) : v; };
+
+// --- Uusi osoite (käyttäjä 13.12.): satni.somby.fi ---
+// Vanhassa osoitteessa (sombyduodji.github.io/satni-fst/) aloitussivulla kortti, joka vie tämän selaimen tiedot (sama
+// sisältö kuin varmuuskopiossa, pakattuna) linkin osassa #/siirto/… uuteen osoitteeseen. Osoitteen #-osa ei lähde
+// palvelimelle. Uudessa osoitteessa avautuu tavallinen varmuuskopion tuonti (Yhdistä / Korvaa).
+const BK_NEW_APP = "https://satni.somby.fi/app/", BK_MOVE_MAX = 1_500_000;
+const bkOldSite = () => location.hostname === "sombyduodji.github.io" && location.pathname.startsWith("/satni-fst/");
+window.bkOldSite = bkOldSite;
+async function bkMove() {
+  let url = BK_NEW_APP;
+  if (typeof CompressionStream === "function") {
+    try {
+      const code = "1." + omB64(await omPipe(new TextEncoder().encode(bkBuild()), new CompressionStream("deflate-raw")));
+      if (code.length > BK_MOVE_MAX) { toast(bkT("moveBig"), 9000); bkExport(); return; }
+      url += "#/siirto/" + code;
+    } catch (e) { /* uuteen osoitteeseen ilman tietoja */ }
+  }
+  location.href = url;
+}
+window.bkMove = bkMove;
+async function bkReceive(code) {
+  const m = String(code).match(/^1\.([A-Za-z0-9_-]+)$/);
+  if (!m || m[1].length > BK_MOVE_MAX || typeof DecompressionStream !== "function") throw new Error("format");
+  const text = new TextDecoder("utf-8", { fatal: true }).decode(await omInflate(omUnB64(m[1]), BK_MAX));
+  if (!bkOpenText(text)) throw new Error("bad");
+}
+window.bkReceive = bkReceive;
 
 const bkGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const bkJson = (s, d) => { try { const v = JSON.parse(s); return v ?? d; } catch (e) { return d; } };

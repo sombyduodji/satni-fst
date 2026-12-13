@@ -63,3 +63,20 @@ GIT_AUTHOR_NAME="Juha Somby" GIT_AUTHOR_EMAIL=satni@somby.fi GIT_COMMITTER_NAME=
 GIT_SSH_COMMAND="$SSH" git push -q --force "$URL" gh-pages:gh-pages || exit 1
 rm -rf "$OUT/.git"
 echo "Julkaistu: https://sombyduodji.github.io/satni-fst/"
+
+# Uusi osoite 1.5.0:sta (käyttäjä 13.12.2026): sama sivu repoon sombyduodji/satni, jonka Pages palvelee osoitteessa
+# https://satni.somby.fi (CNAME). Vanha osoite jää toimimaan, ja sovellus ja kotisivu näyttävät siellä siirtokortin.
+# NEW_SITE=0 ohittaa (esim. jos uutta repoa ei vielä ole).
+if [ "${NEW_SITE:-1}" = "1" ]; then
+    # Oma checkout (kuten satni-beta): HTTPS gh-tunnuksella, koska satni-fst:n SSH-avain on vain sen repon
+    # deploy key; .git/hooks/pre-push -> github_guard.py (allow-satni.txt). Yksi commit korvaa edellisen.
+    NEW_REPO=${SATNI_NEW_SITE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/satni}
+    [ -d "$NEW_REPO/.git" ] && [ -L "$NEW_REPO/.git/hooks/pre-push" ] || { echo "Uuden sivun checkoutia tai GitHub-tarkistusta ei ole ($NEW_REPO)"; exit 1; }
+    (cd "$NEW_REPO" && git ls-files -z | xargs -0 -r rm -f -- && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf -- {} +) || exit 1
+    cp -r "$OUT/." "$NEW_REPO/" && echo satni.somby.fi > "$NEW_REPO/CNAME" || exit 1
+    cd "$NEW_REPO" && git checkout -q --orphan uusi && git add -A || exit 1
+    GIT_AUTHOR_NAME="Juha Somby" GIT_AUTHOR_EMAIL=satni@somby.fi GIT_COMMITTER_NAME="Juha Somby" GIT_COMMITTER_EMAIL=satni@somby.fi \
+        git commit -q -m "Sátni FST" && git branch -M uusi main || exit 1
+    git push -q -f github main || exit 1
+    echo "Julkaistu: https://satni.somby.fi/"
+fi

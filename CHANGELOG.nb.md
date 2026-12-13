@@ -3,6 +3,24 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.5.0 — 2026-12-13
+
+Egne ordlister, delbare øvelser og spill, sikkerhetskopi, nedlastbar uttale og en ny adresse: **https://satni.somby.fi**.
+
+- **Ny adresse for nettappen og hjemmesiden: [satni.somby.fi](https://satni.somby.fi).** Den gamle adressen virker fortsatt og viser et kort som tar deg til den nye, med favoritter, historikk, egne lister og andre data.
+- **Egne ordlister** i Ordlister: legg til ord fra ordboka, øv på dem i Øving og spill med dem i alle spill. Del en liste som lenke, QR-kode eller `.satni`-fil; mottakeren lagrer den med ett trykk. Ferdige lister kan kopieres til egne. Favoritter er en automatisk liste (★).
+- **Del en øvelse eller et spill** (for lærere): delingsknappen i Øving og i spillmenyen lager en lenke eller QR-kode med valgte temaer og innstillinger.
+- **Øving også på norsk og engelsk:** 3 190 kort med norsk lyd (også 144 klokkeslett) og 3 039 med engelsk lyd.
+- **Sikkerhetskopi:** *Innstillinger → Sikkerhetskopi* lagrer innstillinger, egne lister, favoritter, historikk, øvingsfremgang og spillrekorder i én `.satnibackup`-fil som kan gjenopprettes på hvilken som helst enhet. Nedlastede stemmer kan lagres for seg i en `.satnivoices`-fil.
+- **Lyd og nedlastinger** (*Innstillinger*): Máhtte og Sunná er nedlastbare stemmepakker (Biret er innebygd); uttale av samiske ord med alle tre stemmene (*Topp 5 000* eller *Topp 10 000*), og finsk, norsk og engelsk ordlyd for egne lister. Nedlastet uttale spilles fra enheten, også uten nett. *Se etter oppdateringer* sjekker bare når du trykker på den.
+- **Lause (setningsoversettelse):** hundrevis av forbedringer, særlig norsk og engelsk begge veier. Lange tekster oversettes setning for setning med fremdrift og en *Avbryt* som virker; tekstgrensen (300 tegn som standard) kan økes til 2 000. Formål etter bevegelsesverb: *Mii mannat ihttin vuovdái murjet* = Vi går til skogen i morgen for å plukke bær.
+- **Søk:** *Mente du*-forslag ved skrivefeil (*cahcci* → *čáhci*); søk virker uten ä/ö/æ/ø/å; engelsk og norsk ser bort fra artikkel og infinitivsmerke; uttrykk fra ordlistene blir funnet (*hvordan går det* = *Mo manná?*); et *Mangler et ord?*-skjema.
+- **Ordbok:** 96 nye finske oversettelser fra morsmålsbrukere, 659 nye *-vuohta*-ord, 2 941 forslag til sammensatte ord (merket *ikke kontrollert*), merking av vulgære eller støtende spanske oversettelser, og pronomenformer lenker igjen til riktig grunnord.
+- **Ordkort:** *Del ord*; ordlisteoversettelsen kan lyttes til; oversettelser til andre samiske språk merkes med språket sitt.
+- **Samme utseende overalt:** bunnlinjen (Hjem, Ordlister, Øving, Spill, Lause, Mer) på telefon, nettbrett og datamaskin; Tilbake og Esc lukker visninger. Større trykkflater og bedre kontrast.
+- **Enaresamiske** spill og ordlister er helt merket som enaresamisk på alle grensesnittspråk.
+- **Rettelser:** appen starter selv med skadde innstillinger eller blokkerte nettstedsdata; Android lukkes ikke lenger når nettvisningen krasjer; mange rettelser for smale skjermer og stor tekst.
+
 ## 1.4.0 — 2026-12-08
 
 Nye ordlister og spill, ny startside og Øving i bunnlinjen.

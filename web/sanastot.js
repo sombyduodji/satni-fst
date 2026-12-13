@@ -1067,7 +1067,7 @@ function sanastoOpenPop(w) {
       gloss = [base ? `← ${base}` : "", tr].filter(Boolean).join(" · ");
     }
   }
-  pop.innerHTML = `<span class="b-word">${esc(w.dataset.say)}${gloss ? `<small class="b-gloss">${esc(gloss)}</small>` : ""}</span>`
+  pop.innerHTML = `<span class="b-word" lang="${sanastoSami() === "smn" && w.closest("#sanasto-view") ? "smn" : "se"}">${esc(w.dataset.say)}${gloss ? `<small class="b-gloss">${esc(gloss)}</small>` : ""}</span>`
     + (sanastoSami() === "smn" ? "" : `<button class="b-speak" aria-label="${esc(t("listenTo", w.dataset.say))}">${SPEAK_ICON}</button>`)
     + `<button class="b-copy" aria-label="${esc(t("copy"))}">${COPY_ICON}</button>`
     + (w.dataset.id ? `<button class="b-open" aria-label="${esc(t("sanastoCard"))}">${OPEN_ICON}</button>` : "") + (window.omPopButton ? window.omPopButton(w) : "") + FORM_POP_REPORT();

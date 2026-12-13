@@ -132,7 +132,7 @@ function peliMenuV3({ T, sami, modes, bests, row, rules }) {
   const arv = p2WordTile(sami);
   // Neljä pelitapaa: Vállje, Čále, Guldal, Muitte
   const cur = mem ? "memory" : peliListenOn(sami) ? "listen" : peliWrite ? "write" : "choose";
-  const art = { choose: '<span class="ps-grid4"><i></i><i class="on"></i><i></i><i></i></span>', write: '<span class="ps-field" lang="se">čá</span>', listen: `<span class="ps-ear">${PELI_SOUND_ON}</span>`, memory: PS_MEM_ART };
+  const art = { choose: '<span class="ps-grid4"><i></i><i class="on"></i><i></i><i></i></span>', write: sami === "smn" ? '<span class="ps-field" lang="smn">čä</span>' : '<span class="ps-field" lang="se">čá</span>', listen: `<span class="ps-ear">${PELI_SOUND_ON}</span>`, memory: PS_MEM_ART };
   const opt = (id, sme, ui) => `<button type="button" role="radio" class="ps-opt pm3-opt" data-style="${id}" aria-checked="${id === cur}"><span class="ps-art" aria-hidden="true">${art[id]}</span><span class="ps-txt"><b lang="${sami === "smn" ? "smn" : "se"}">${sme}</b><small>${esc(ui)}</small></span></button>`;
   const styles = `<div class="pm3-style" role="radiogroup" aria-label="${esc(T.style)}">${opt("choose", L.choose, T.choose)}${opt("write", L.write, T.write)}${L.listen ? opt("listen", L.listen, T.listen) : ""}${opt("memory", P.memory, P.memorySub)}</div>`;
   const rulesHtml = "";
@@ -400,7 +400,7 @@ function p2PairsWin() {
   const isNew = !prev || g.moves < prev.m || (g.moves === prev.m && ms < prev.t);
   if (isNew) { best[bk] = { m: g.moves, t: ms }; peliStore.set("satni-p2-pairs", best); }
   peliStore.set("satni-peli-games", (peliStore.get("satni-peli-games", 0) || 0) + 1);
-  const pairs = [...new Set(g.cards.map((c) => c.k))].map((k) => { const s = g.cards.find((c) => c.k === k && c.s), m = g.cards.find((c) => c.k === k && !c.s); return `<li><b lang="se">${esc(s.t)}</b><span>${esc(m.t)}</span></li>`; }).join("");
+  const pairs = [...new Set(g.cards.map((c) => c.k))].map((k) => { const s = g.cards.find((c) => c.k === k && c.s), m = g.cards.find((c) => c.k === k && !c.s); return `<li><b lang="${g.sami === "smn" ? "smn" : "se"}">${esc(s.t)}</b><span>${esc(m.t)}</span></li>`; }).join("");
   const box = document.createElement("div");
   box.className = "p2-win";
   box.innerHTML = `<h3>${esc(T.pairsDone)}</h3><p class="p2-res">${esc(T.pairsResult(g.moves, p2Time(ms)))}${isNew ? ` · <b>${esc(T.newBest)}</b>` : prev ? ` · ${esc(T.bestMoves(prev.m))}` : ""}</p>` +
@@ -477,7 +477,7 @@ function arvRender() {
     `<p class="arv-msg" aria-live="polite">${esc(p2?.msg || "")}</p>${usedHtml}</div>` +
     (st.done ? end : `<form class="pw-form arv-form" autocomplete="off"><input class="pw-in arv-in" type="text" lang="${arvSami === "smn" ? "smn" : "se"}" maxlength="5" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="${esc(T.guessLabel)}">` +
       `<button type="submit" class="peli-primary pw-check">${esc(T.guess)}</button></form>` +
-      (keysOn ? `<div class="pw-letters arv-keys" role="group" style="--keys:${keys.length}">${keys.map((k) => `<button type="button" class="pw-key arv-key${kst[k] ? " " + kst[k] : ""}" data-arvkey="${k}" lang="se">${k}</button>`).join("")}</div>` : "")) + `</div>`;
+      (keysOn ? `<div class="pw-letters arv-keys" role="group" style="--keys:${keys.length}">${keys.map((k) => `<button type="button" class="pw-key arv-key${kst[k] ? " " + kst[k] : ""}" data-arvkey="${k}" lang="${arvSami === "smn" ? "smn" : "se"}">${k}</button>`).join("")}</div>` : "")) + `</div>`;
   // Laskurit ruudukon vieressä; jos tila ei riitä (kapea puhelin, iso teksti), rivinä ruudukon yllä
   const meta = $("peli-body").querySelector(".arv-stage .peli-meta"), row1 = $("peli-body").querySelector(".arv-row");
   if (meta && row1 && meta.getBoundingClientRect().right > row1.getBoundingClientRect().left - 4) meta.classList.add("arv-top");
@@ -493,7 +493,7 @@ function arvEndHtml(st) {
   return `<div class="p2-win arv-end"><h3>${esc(st.won ? T.wWon(st.guesses.length) : T.wLost)}</h3>` +
     // Jaa vain voitetusta pelistä (käyttäjä 07.12.)
     (st.won ? `<button type="button" class="peli-primary arv-share" data-p2act="share">↗ ${esc(T.share)}</button>` : "") +
-    `<p class="arv-word"><b lang="${arvSami === "smn" ? "smn" : "se"}">${esc(w.w)}</b> · ${esc(mean)}</p>` +
+    `<p class="arv-word"><b lang="${arvSami === "smn" ? "smn" : "se"}">${esc(w.w)}</b> · ${w[lang] || lang === "fi" ? esc(mean) : `<span lang="fi">${esc(w.fi)}</span> ${esc(T.wInFinnish)}`}</p>` +
     `<div class="peli-actions">${audio ? `<button type="button" class="peli-secondary" data-p2act="listen">🔊 ${esc(T.wListen)}</button>` : ""}${arvSami === "sme" ? `<button type="button" class="peli-secondary" data-p2act="card">${esc(T.wOpen)}</button>` : ""}</div>` +
     `<p class="p2-res">${esc(T.wStats(st.played, st.wins, st.streak, st.bestStreak))}</p><p class="p2-res">${esc(T.wTomorrow)}</p></div>`;
 }
@@ -522,7 +522,7 @@ function arvSubmit() {
 // paras ja voitot sekä sovelluksen osoite. Ei nimeä eikä muuta henkilötietoa. Android: SatniApp.shareImage (jakovalikko);
 // selain: Web Share -tiedosto, muuten tulos tekstinä leikepöydälle.
 const ARV_COL = { g: "#3b8a2a", y: "#c98410", x: "#6b6a66" };
-const ARV_URL = "sombyduodji.github.io";  // kotisivu (sovellus ja lataukset); ennen /app/, joka oli 404 (loppukatselmus 07.12.)
+const ARV_URL = "satni.somby.fi";  // uusi osoite 1.5.0:sta (käyttäjä 13.12.)  // kotisivu (sovellus ja lataukset); ennen /app/, joka oli 404 (loppukatselmus 07.12.)
 function arvShareText(st) {
   const word = arvWord().w, d = new Date(), date = d.toLocaleDateString(sanastoLang() === "nb" ? "nb" : sanastoLang() === "en" ? "en-GB" : "fi", { day: "numeric", month: "numeric", year: "numeric" });
   const grid = st.guesses.map((g) => arvScore(g, word).map((c) => ({ g: "🟩", y: "🟨", x: "⬛" })[c]).join("")).join("\n");

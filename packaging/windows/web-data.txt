@@ -14,5 +14,6 @@
 # 1.5.0-beta.5: 96 native-speaker translations, compound suggestions, Lause verb + object.
 # 1.5.0-beta.6: Spanish register labels (vulgar/offensive), girji = book first (re-attached to 1.5.0-beta.7, same data).
 # 1.5.0-beta.8: 659 -vuohta derivations (Finnish via der_fin), podcast removed, Norwegian forms fixed, Lause data, plural-only names.
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.5.0-beta.8/satni-fst-web-data-1.5.0-beta.8.tar
-sha256=44d30b92988d9486bfaf1d4cce747370388a15ddfd191c5ed32e3abcdce80a61
+# 1.5.0: five Norwegian place-name meanings fixed (korjaukset.tsv), word ids unchanged from 1.5.0-beta.8.
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.5.0/satni-fst-web-data-1.5.0.tar
+sha256=74fc4db7d17cfabfcd4a3d5f1d5c0a12a02a526388d308903c5240dfd021d342

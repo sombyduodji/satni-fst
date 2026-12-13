@@ -212,14 +212,19 @@ function lauseSmeGo(id) {
 // välitön (771 merkkiä: 377 ms -> 11 ms) ja täsmälleen sama kuin kerralla käännetty.
 const LAUSE_CHUNK_WORDS = 8;
 let lauseMemo = null, lauseMemoJob = 0;
-function lauseSmeParts(text) {
-  const parts = [];
-  for (const s of text.split(/(?<=[.!?:;])\s+|\n+/)) {
-    const w = s.split(/\s+/).filter(Boolean);
-    for (let i = 0; i < w.length; i += LAUSE_CHUNK_WORDS) parts.push(w.slice(i, i + LAUSE_CHUNK_WORDS).join(" "));
+// Virkkeet pitkän tekstin käännökseen: raja vain, kun seuraava sana alkaa isolla eikä piste kuulu järjestyslukuun (24. beaivi)
+// tai lyhenteeseen; 260 tekstin vertailu (13.12.): yhdistetty tulos sama kuin yhdellä kertaa käännettynä
+function lauseSmeSentences(text) {
+  const w = text.split(/\s+/).filter(Boolean), out = []; let cur = [];
+  for (let i = 0; i < w.length; i++) {
+    cur.push(w[i]);
+    const nx = w[i + 1];
+    if (nx && /[.!?]$/.test(w[i]) && !/^\d+\.$/.test(w[i]) && !(typeof SME_ABBR !== "undefined" && SME_ABBR[w[i].replace(/[.!?]+$/, "").toLowerCase()]) && /^\p{Lu}/u.test(nx)) { out.push(cur.join(" ")); cur = []; }
   }
-  return parts;
+  if (cur.length) out.push(cur.join(" "));
+  return out;
 }
+const LAUSE_STEP_LEN = 600;  // tätä pidempi teksti aina paloina, vaikka sanat olisivat muistissa (yötesti 13.12.: 12 s jäätyminen, Peruuta ei toiminut)
 function lauseProgress(i, n) {
   lauseTick = performance.now();
   const el = $("lause-busy")?.querySelector("[data-i18n=lauseGoBusy]");
@@ -227,10 +232,12 @@ function lauseProgress(i, n) {
 }
 function lauseSmeChunked(id) {
   const text = $("lause-input").value;
-  if (id == null || text.length <= LAUSE_SLOW_LEN || lauseNewWords(text) < 2 * LAUSE_CHUNK_WORDS) { renderLauseSme(); return null; }
+  if (id == null || text.length <= LAUSE_SLOW_LEN || (text.length < LAUSE_STEP_LEN && lauseNewWords(text) < 2 * LAUSE_CHUNK_WORDS)) { renderLauseSme(); return null; }
   // Kyselymuisti: peruttu osittainen käännös jättää muistinsa seuraavalle (Peruuta -> Käännä jatkaa siitä), ja muistin
   // tyhjentää vain viimeisin sen omistava käännös (ennen peruttu käännös tyhjensi uuden käännöksen muistin kesken)
-  const parts = lauseSmeParts(text), own = !queryMemo || queryMemo === lauseMemo;
+  if (text !== lause.smeText) { lause.smeText = text; lause.smeChoice = {}; }
+  const parts = lauseSmeSentences(text), own = !queryMemo || queryMemo === lauseMemo, caps = !/\p{Ll}/u.test(text), built = [];
+  let x = 20;
   if (!queryMemo) queryMemo = new Map();
   if (own) { lauseMemo = queryMemo; lauseMemoJob = id; }
   let i = 0;
@@ -240,11 +247,11 @@ function lauseSmeChunked(id) {
       if (id !== lauseJob || $("lause-input").value !== text) { end(); resolve(); return; }  // peruttu tai teksti muuttui
       const t0 = performance.now();
       try {
-        do { lauseSmeBuild(parts[i++], {}); } while (i < parts.length && performance.now() - t0 < 60);
-      } catch (e) { i = parts.length; }  // virhe: lopullinen käännös näyttää, mitä löytyi
+        do { const r = lauseSmeBuild(parts[i++], lause.smeChoice, x, caps); built.push(r); x = r.x; } while (i < parts.length && performance.now() - t0 < 60);
+      } catch (e) { i = parts.length; built.length = 0; }  // virhe: lopullinen käännös yhtenä palana, kuten ennen
       lauseProgress(i, parts.length);
       if (i < parts.length) { setTimeout(step, 0); return; }
-      try { renderLauseSme(); } finally { end(); resolve(); }
+      try { renderLauseSmeNow(built.length === parts.length ? lauseSmeMerge(built, lause.smeChoice) : null); } finally { end(); resolve(); }
     };
     lauseProgress(0, parts.length);
     setTimeout(step, 0);
@@ -255,7 +262,7 @@ function renderLauseSme() {  // aina ajastettuna: laitteen nopeus opitaan jokais
   renderLauseSmeNow();
   if (n >= 3) lauseSmeRate = Math.max(lauseSmeRate, (performance.now() - t0) / n);
 }
-function renderLauseSmeNow() {
+function renderLauseSmeNow(pre = null) {
   lauseLimitNote();
   const text = $("lause-input").value;
   $("lause-clear").hidden = !text;
@@ -267,7 +274,7 @@ function renderLauseSmeNow() {
   }
   if (text !== lause.smeText) { lause.smeText = text; lause.smeChoice = {}; }
   if (!text.trim()) { if (sent?.lause) sent = null; $("sent-body").innerHTML = ""; $("sent-sheet").hidden = true; return; }
-  const { ctx, toks } = lauseSmeBuild(text, lause.smeChoice);
+  const { ctx, toks } = pre || lauseSmeBuild(text, lause.smeChoice);
   sent = { toks, sheet: null, rIndex: 0, lause: ctx };
   lause.smeKey = lauseCacheKey("sme", text);
   renderSentView();

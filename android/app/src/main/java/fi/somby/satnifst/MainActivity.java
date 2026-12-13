@@ -56,6 +56,10 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private Ocr ocr;
+    /** WebViewin renderöijä kuoli (onRenderProcessGone): vanhaa WebViewiä ei tallenneta eikä tuhota uudelleen. */
+    private boolean webGone;
+    /** Renderöijän kuolemien ajat (prosessin elinajan): toistuvissa kaatumisissa ei uudelleenluontisilmukkaa (yötesti 13.12.). */
+    private static final java.util.ArrayDeque<Long> renderGone = new java.util.ArrayDeque<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -466,7 +470,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        web.saveState(outState);
+        if (!webGone) web.saveState(outState);
     }
 
     @Override
@@ -554,7 +558,7 @@ public class MainActivity extends Activity {
         if (isFinishing()) DrillService.control(this, DrillService.ACTION_STOP);
         ocr.close();
         if (localTts != null) localTts.shutdown();
-        web.destroy();
+        if (!webGone) web.destroy();
         super.onDestroy();
     }
 
@@ -574,6 +578,28 @@ public class MainActivity extends Activity {
     }
 
     private class Client extends WebViewClient {
+        /**
+         * Renderöijä kuoli (Android lopetti sen muistin vähyyden vuoksi tai se kaatui). Ilman tätä Android sulki koko
+         * sovelluksen ("kill (OOM or update) wasn't handled by all associated webviews, killing application";
+         * emulaattoritesti 12.12.). Kuollut WebView poistetaan ja Activity luodaan uudelleen: sivu latautuu alusta,
+         * asetukset, listat ja historia ovat tallessa (localStorage).
+         */
+        @Override
+        public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+            if (view == web && !webGone) {
+                webGone = true;
+                if (view.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) view.getParent()).removeView(view);
+                view.destroy();
+                // Kuten työpöytäversiossa: enintään 3 uudelleenluontia minuutissa, sitten Activity suljetaan (muuten
+                // jatkuvasti kaatuva renderöijä loisi Activityn uudelleen sekunnin välein loputtomasti)
+                long now = android.os.SystemClock.elapsedRealtime();
+                while (!renderGone.isEmpty() && now - renderGone.peekFirst() > 60_000) renderGone.pollFirst();
+                renderGone.addLast(now);
+                if (renderGone.size() <= 3) recreate(); else finish();
+            }
+            return true;
+        }
+
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri url = request.getUrl();

@@ -99,7 +99,7 @@ Set-Location C:\satni-build
 tar -xf satni-src.tar -C src
 if (-not (Test-Path venv\Scripts\python.exe)) { & "C:\Program Files\Python312\python.exe" -m venv venv }
 cmd /c "venv\Scripts\python.exe -m pip install --quiet --upgrade pip > pip.log 2>&1"
-cmd /c "venv\Scripts\python.exe -m pip install --quiet pyinstaller==6.22.3 PySide6==6.9.3 certifi==2024.8.30 >> pip.log 2>&1"
+cmd /c "venv\Scripts\python.exe -m pip install --quiet pyinstaller==6.22.3 PySide6==6.9.3 certifi==2026.11.20 >> pip.log 2>&1"
 if ($LASTEXITCODE -ne 0) { Get-Content pip.log -Tail 20; exit 1 }
 Set-Location src
 cmd /c "..\venv\Scripts\pyinstaller.exe --clean --noconfirm --windowed --onedir -n satni-fst --icon C:\satni-build\src\sami_icon.ico --add-data C:\satni-build\src\web;web --collect-data certifi --workpath C:\satni-build\work --distpath C:\satni-build\dist --specpath C:\satni-build\work satni_desktop.py > C:\satni-build\pyinstaller.log 2>&1"

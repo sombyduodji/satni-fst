@@ -3,6 +3,24 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.5.0 — 2026-12-13
+
+Omat sanalistat, jaettavat harjoitukset ja pelit, varmuuskopio, ladattavat ääntämiset ja uusi osoite: **https://satni.somby.fi**.
+
+- **Uusi osoite verkkosovellukselle ja kotisivulle: [satni.somby.fi](https://satni.somby.fi).** Vanha osoite toimii yhä ja näyttää kortin, joka vie uuteen osoitteeseen ja siirtää suosikit, historian, omat listat ja muut tiedot mukana.
+- **Omat sanalistat** Sanastoissa: lisää sanoja sanakirjasta, harjoittele niitä Harjoituksessa ja pelaa niillä kaikissa peleissä. Jaa lista linkkinä, QR-koodina tai `.satni`-tiedostona; vastaanottaja tallentaa sen yhdellä napautuksella. Valmiin listan voi kopioida omaksi. Suosikit ovat automaattinen lista (★).
+- **Jaa harjoitus tai peli** (opettajille): Harjoituksen ja pelivalikon jakonappi tekee valituista aiheista ja asetuksista linkin tai QR-koodin.
+- **Harjoitus myös norjaksi ja englanniksi:** 3 190 korttia norjankielisellä äänellä (myös 144 kellonaikaa) ja 3 039 englanninkielisellä.
+- **Varmuuskopio:** *Asetukset → Varmuuskopio* tallentaa asetukset, omat listat, suosikit, historian, harjoittelun edistymisen ja pelien ennätykset yhteen `.satnibackup`-tiedostoon, jonka voi palauttaa millä tahansa laitteella. Ladatut äänet voi tallentaa erikseen `.satnivoices`-tiedostoon.
+- **Äänet ja lataukset** (*Asetukset*): Máhtte ja Sunná ovat ladattavia äänipaketteja (Biret on sovelluksessa valmiina); saamen sanojen ääntämiset kaikilla kolmella äänellä (*Top 5 000* tai *Top 10 000*) sekä suomen-, norjan- ja englanninkieliset sanaäänet omille listoille. Ladattu ääntäminen soi laitteelta, myös ilman verkkoa. *Tarkista päivitykset* tarkistaa vain, kun napautat sitä.
+- **Lause (lauseiden käännös):** satoja parannuksia, ennen kaikkea norja ja englanti molempiin suuntiin. Pitkät tekstit käännetään virke kerrallaan, edistyminen näkyy ja *Peruuta* toimii; tekstin enimmäispituuden (oletus 300 merkkiä) voi nostaa 2 000:een. Tarkoitus liikeverbin jälkeen: *Mii mannat ihttin vuovdái murjet* = Menemme huomenna metsään poimimaan marjoja.
+- **Haku:** *Tarkoititko*-ehdotukset kirjoitusvirheisiin (*cahcci* → *čáhci*); haku toimii ilman ä-, ö-, æ-, ø- ja å-kirjaimia; englannin ja norjan haussa artikkeli ja infinitiivin merkki ohitetaan; sanastojen ilmaukset löytyvät (*mitä kuuluu* = *Mo manná?*); *Puuttuuko sana?* -lomake.
+- **Sanakirja:** 96 uutta äidinkielisten puhujien suomennosta, 659 uutta *-vuohta*-sanaa, 2 941 yhdyssanaehdotusta (merkitty *tarkistamaton*), espanjan karkeiden ja loukkaavien käännösten merkinnät, ja pronominien muodot linkittyvät taas oikeaan perussanaan.
+- **Sanakortti:** *Jaa sana*; sanaston käännöksen voi kuunnella; muiden saamen kielten käännökset merkitään kielellään.
+- **Sama näkymä kaikkialla:** alapalkki (Aloitus, Sanastot, Harjoitus, Pelit, Lause, Lisää) puhelimissa, tableteissa ja tietokoneella; Takaisin ja Esc sulkevat näkymät. Suuremmat napautusalueet ja parempi kontrasti.
+- **Inarinsaamen** pelit ja sanastot merkitään kokonaan inarinsaameksi kaikilla käyttöliittymän kielillä.
+- **Korjauksia:** sovellus käynnistyy, vaikka asetukset olisivat vioittuneet tai selain estäisi sivuston tiedot; Android ei enää sulkeudu, kun verkkonäkymä kaatuu; paljon korjauksia kapeille näytöille ja suurelle tekstille.
+
 ## 1.4.0 — 2026-12-08
 
 Uusia sanastoja ja pelejä, uusi aloitussivu ja Harjoitus alapalkkiin.

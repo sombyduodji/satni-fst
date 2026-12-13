@@ -170,7 +170,8 @@ async function harjLoad() {
 // käyttäjille ei turhaa latausta). Uusi versio tyhjentää välimuistin, joten tämä ajetaan aina harjoitusta avattaessa.
 async function harjCacheOwn() {
   const own = harjOwn();
-  if (own === "fi" || !harjAll || typeof caches === "undefined") return;
+  // Inaritilassa harjoitusta ei ole: ei ladata norjan tai englannin ääniä turhaan (testi 13.12.)
+  if (own === "fi" || !harjAll || typeof caches === "undefined" || !harjAvailable()) return;
   try {
     const c = await caches.open("satni-audio");  // äänivälimuisti (sw.js: syncAudio poistaa muuttuneet päivityksessä)
     for (const l of harjAll.lists) if (!l.own) for (const r of l.rows) if (r[own]) { const f = `audio/w/${l.id}-${r.k}-${own}.ogg`; if (!(await c.match(f))) await c.add(f).catch(() => {}); }

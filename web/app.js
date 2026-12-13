@@ -495,7 +495,9 @@ function renderExtraLangs() {
 // Lomake valmistelee sähköpostin osoitteeseen satni@somby.fi käyttäjän omaan sovellukseen (mailto; Android-sovellus
 // avaa oletussovelluksen, MainActivity.shouldOverrideUrlLoading). Mitään ei lähetetä automaattisesti.
 const REPORT_ADDRESS = "satni@somby.fi";
-const PUBLIC_APP_URL = "https://sombyduodji.github.io/satni-fst/app/";
+// Uusi osoite 1.5.0:sta (käyttäjä 13.12.): satni.somby.fi. Vanha sombyduodji.github.io/satni-fst/app/ toimii yhä ja
+// tarjoaa tietojen siirron (varmuuskopio.js: bkMove); vanhat jaetut linkit avautuvat siellä.
+const PUBLIC_APP_URL = "https://satni.somby.fi/app/";
 
 // Sanakortissa näkyvät kielet ja niiden käännökset: pääkieli, Muut kielet ja koltansaame
 function reportLanguages() {
@@ -786,10 +788,15 @@ function registerTag(lang, term) {
   return registerTags.get(`${lang}|${term.replace(/\s*\([^)]*\)/g, "").trim()}`) || null;
 }
 // Pilkuilla erotettu käännöslista HTML:ksi merkintöineen; pilkut sulkeiden sisällä eivät erota (naida (kerran, joskus))
+// Käännösten kielimerkintä (kielitesti 12.12.: inarin, luulajan, eteläsaamen ja koltan sanat olivat ilman lang-merkintää,
+// joten ruudunlukija luki ne suomeksi tai norjaksi); saamen sanoille myös translate="no" kuten pohjoissaamelle
+const TR_LANG_TAG = { fin: "fi", nob: "nb", eng: "en", spa: "es", deu: "de", smn: "smn", smj: "smj", sma: "sma", sms: "sms" };
+const trLangSpan = (lang, html) => (TR_LANG_TAG[lang]
+  ? `<span lang="${TR_LANG_TAG[lang]}"${["smn", "smj", "sma", "sms"].includes(lang) ? ' translate="no"' : ""}>${html}</span>` : html);
 function labelledList(text, lang) {
   return String(text || "").split(/,\s*(?![^()]*\))/).map((item) => {
     const tag = registerTag(lang, item);
-    return esc(item) + (tag ? ` <span class="reg-label reg-${tag}" title="${esc(t("registerNote"))}">${esc(t("register")[tag])}</span>` : "");
+    return trLangSpan(lang, esc(item)) + (tag ? ` <span class="reg-label reg-${tag}" title="${esc(t("registerNote"))}">${esc(t("register")[tag])}</span>` : "");
   }).join(", ");
 }
 
@@ -3305,23 +3312,23 @@ function renderExtraTranslations(w, groups) {
       try { r = all("SELECT eng FROM wikt_eng WHERE word_id = ?", [w.id])[0]; } catch (e) { /* vanha tietokanta */ }
       if (r) return row("eng", labelledList(splitList(r.eng).slice(0, compact ? 1 : 3).join(", "), "eng") + tag(t("wiktEngNote")));
       const mt = engMtOf(w.id);
-      if (mt) return row("eng", esc(first(mt.eng)) + tag(t("engMtNote", mt.level)));
+      if (mt) return row("eng", trLangSpan("eng", esc(first(mt.eng))) + tag(t("engMtNote", mt.level)));
     }
     if (!text && lang === "spa") {
       const mt = spaMtOf(w.id);
-      if (mt) return row("spa", esc(first(mt.spa)) + tag(t("engMtNote", mt.level)));
+      if (mt) return row("spa", trLangSpan("spa", esc(first(mt.spa))) + tag(t("engMtNote", mt.level)));
     }
     // Suomi ja norja lisäkielinä (käyttäjä 2026-11-30): myös niiden ehdotukset (3+ lähdettä aina, suomen 2 kytkimellä)
     if (!text && (lang === "fin" || lang === "nob")) {
       const mt0 = mtOf(w.id, lang), mt = mt0 && mt0.level >= 3 ? mt0 : null;  // kytkin näkyy vain suomeksi: lisäkielenä vain 3+
-      if (mt) return row(lang, esc(first(mtText(mt))) + tag(t("engMtNote", mt.level)));
+      if (mt) return row(lang, trLangSpan(lang, esc(first(mtText(mt)))) + tag(t("engMtNote", mt.level)));
     }
     return text && row(lang, labelledList(text, lang));
   }).filter(Boolean);
   const deu = deuMtOf(w.id);
-  if (deu) lines.push(row("deu", esc(first(deu.deu)) + tag(t("engMtNote", deu.level))));
+  if (deu) lines.push(row("deu", trLangSpan("deu", esc(first(deu.deu))) + tag(t("engMtNote", deu.level))));
   const sms = skoltFor(w);
-  if (sms) lines.push(row("sms", esc(first(sms.text)) + (sms.via && !compact ? ` <span class="muted small">(${esc(t("smsVia"))})</span>` : "") +
+  if (sms) lines.push(row("sms", trLangSpan("sms", esc(first(sms.text))) + (sms.via && !compact ? ` <span class="muted small">(${esc(t("smsVia"))})</span>` : "") +
     ` <span class="unchecked-badge">${esc(compact ? "?" : t("smsUnchecked"))}</span>`));
   $("extra-translations").hidden = !lines.length;
   $("extra-translations").classList.toggle("compact", compact);
@@ -7707,10 +7714,12 @@ function sentCtx(fn) {
   try { return fn(); } finally { ocr = keep.ocr; settings.ocrFrom = keep.from; settings.ocrTo = keep.to; ocrFixedCompoundsBy = keep.fixed; }
 }
 // Kirjoitettu lause "kuvan sanoiksi" (yksi rivi, ei leveyttä: kirjoitettuja sanoja ei yhdistetä toisiinsa)
-function lauseSmeBuild(text, choice) {
-  const words = []; let x = 20;
+// x0/caps: pitkän tekstin virkkeittäinen käännös (lauseSmeSteps) jatkaa sanojen sijainteja edellisestä virkkeestä, joten
+// yhdistetty tulos on sama kuin yhdellä kertaa käännettynä (valinnat ja näkymä käyttävät sijainteja)
+function lauseSmeBuild(text, choice, x0 = 20, caps0 = null) {
+  const words = []; let x = x0;
   // Roomalainen numero (gov. 1.5 (II), oassi III): ei sanaksi (II = kieltoverbi ii); ei, jos koko teksti on isoilla
-  const caps = !/\p{Ll}/u.test(text);
+  const caps = caps0 ?? !/\p{Ll}/u.test(text);
   for (const t of text.split(/\s+/).filter(Boolean)) {
     const clean = t.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "");
     words.push({ t, clean, cx: x, cy: 100, w: 0, h: 40, a: 0, roman: !caps && /^[IVXLC]{2,}$/.test(clean) });
@@ -7730,7 +7739,7 @@ function lauseSmeBuild(text, choice) {
     const toks = words.length ? sentTokens(words) : [];
     // Lyhenteen piste kuuluu lyhenteeseen, ei lopeta virkettä (omd. luossa = e.g. salmon, ei "e.g. The salmon")
     for (const tk of toks) { const a = String(tk.clean || "").toLowerCase(); if (tk.punct === "." && SME_ABBR[a]) { tk.abbr = a; tk.punct = ""; tk.unknown = false; } }
-    return { ctx: { ocr: fake, fixed: ocrFixedCompoundsBy }, toks };
+    return { ctx: { ocr: fake, fixed: ocrFixedCompoundsBy }, toks, x };
   } finally { ocr = keep.ocr; settings.ocrFrom = keep.from; settings.ocrTo = keep.to; ocrFixedCompoundsBy = keep.fixed; ocrVisualOn = keep.vis; }
 }
 // Lausenäkymän osat (sirut, käännös, alapaneeli) takaisin kuvan lausenäkymään (Lause-välilehti lainaa ne)
@@ -7898,6 +7907,13 @@ function sentInchoative(word) {
   if (SENT_INCH.size > 5000) SENT_INCH.clear();
   SENT_INCH.set(lw, res);
   return res;
+}
+// Virkkeittäin käännettyjen osien yhdistys yhdeksi tulokseksi (käyttäjä 13.12.: pitkä teksti paloina, jotta Peruuta toimii)
+function lauseSmeMerge(parts, choice) {
+  const words = parts.flatMap((p) => p.ctx.ocr.r.words), x = parts.length ? parts[parts.length - 1].x : 20;
+  const r = { words, width: x + 20, height: 200, image: "" };
+  const fake = { r, words: parts.flatMap((p) => p.ctx.ocr.words), sentChoice: choice, status: "" };
+  return { ctx: { ocr: fake, fixed: Object.assign({}, ...parts.map((p) => p.ctx.fixed)) }, toks: parts.flatMap((p) => p.toks), x };
 }
 function sentTokens(raw) { return finSentenceMode(() => sentTokensInner(raw)); }
 function sentTokensInner(raw) {
@@ -9895,8 +9911,11 @@ function sentIdioms(toks) {
     if (!to || tok.fixed || tok.mweTail || tok.ctx.pos !== "V" || i < 1) return;
     const c = tok.opts?.[tok.choice || 0] || "";
     if (to.get(c) !== "Inf") return;
+    // Välissä enintään kolme adverbia tai paikan sijamuotoista nominia (Mii mannat ihttin vuovdái murjet = menemme huomenna
+    // metsään poimimaan marjoja; käyttäjä 13.12., yötesti)
     let k = i - 1;
-    if (toks[k]?.ctx?.pos === "Adv" && !stop(toks[k]) && k > 0) k--;
+    const between = (t) => t && !stop(t) && (t.ctx?.pos === "Adv" || ((t.ctx?.pos === "N" || t.ctx?.pos === "Prop") && /(^|\+)(Ill|Loc)(\+|$)/.test(String(t.ctx?.tags || ""))));
+    for (let n = 0; n < 3 && k > 0 && between(toks[k]); n++) k--;
     const v = toks[k];
     if (!v || stop(v) || !MOTION.has(v.ctx?.lemma) || v.ctx?.tagOf?.get(v.opts?.[v.choice || 0] || "") === "Inf") return;
     if (settings.lang === "fin") {
@@ -12631,7 +12650,13 @@ function bindEvents() {
     '.lc-sme, .lc-base, .cv-sme, .wl-w, #lause-pop b, #suggestions li > b, .sugg-form, #examples button:not(.random), .st-prev, [lang="se"], [lang="smn"]';
   const markSami = (root) => {
     for (const el of [...(root.matches(SAMI_SEL) ? [root] : []), ...root.querySelectorAll(SAMI_SEL)]) {
-      if (el.getAttribute("translate") !== "no") { el.setAttribute("translate", "no"); if (!el.lang) el.lang = "se"; }
+      // Sanastojen inarinsaamen tila: sanat inariksi, ei pohjoissaameksi (kielitesti 12.12.: vielgâd ym. olivat lang="se")
+      if (el.getAttribute("translate") !== "no") {
+        el.setAttribute("translate", "no");
+        // Inarin sisältö (Muitten kortit ym., kielitesti 12.12.): elementti, jonka sisällä tai ympärillä on jo lang="smn", on inaria
+        if (!el.lang) el.lang = (el.querySelector('[lang="smn"]') || el.parentElement?.closest('[lang="smn"]')) ||
+          (el.closest("#sanasto-view") && typeof sanastoSami === "function" && sanastoSami() === "smn") ? "smn" : "se";
+      }
     }
   };
   markSami(document.body);

@@ -435,6 +435,9 @@ async function vpRender() {
   if (!box.children.length) box.innerHTML = `<p class="muted small">${vpEsc(vpT("checking"))}</p>`;
   document.getElementById("vp-head").textContent = vpT("head");
   document.getElementById("vp-note").textContent = vpT("note");
+  // Otsikko heti käyttöliittymän kielellä (rutiinitesti 12.12.: Motorolassa norjaksi näkyi hetken "Ladatut äänet", kunnes koko laskettiin)
+  const sum0 = document.getElementById("vp-manage-sum");
+  if (sum0 && !sum0.textContent.startsWith(vpT("manage"))) sum0.textContent = vpT("manage");
   if (typeof sayIndexReady === "function") await sayIndexReady();
   const rows = [];
   for (const v of VP_PACKS) {
@@ -469,7 +472,7 @@ async function vpRender() {
       } else if (need) {
         stat = `✓ ${vpT("doneTier", tn, have[l].n)}`;
         act = chk ? `<span class="small vp-ok">✓ ${vpEsc(vpT("upToDate"))}</span>` : vpBtn("recheck:" + l, vpT("recheck"));
-      } else act = vpDl("words:" + l, vpT("load"));
+      } else act = have[l].n ? vpBtn("recheck:" + l, vpT("recheck")) : vpDl("words:" + l, vpT("load"));  // ladattu: Tarkista päivitykset (käyttäjä 13.12.)
     } else if (have[l].n) stat = vpT("have", have[l].n);
     rows.push(`<div data-l="${l}" class="vp-wrow vp-item${tier && stat.startsWith("✓") ? " vp-done" : ""}"><div class="vp-row">${vpBadge(l === "nb" ? "NO" : l.toUpperCase())}<div class="vp-txt"><b>${vpEsc(vpT("lang")[l])}</b><span class="muted small vp-stat">${vpEsc(stat)}</span></div>${act ? `<div class="vp-acts">${act}</div>` : ""}</div>${seg}</div>`);
   }
@@ -477,6 +480,8 @@ async function vpRender() {
   rows.push(`<p class="om-prog vp-prog" aria-live="polite">${vpBusy ? vpEsc(vpBusy) : ""}</p>`);
   if (seq !== vpRenderSeq) return;
   box.innerHTML = rows.join("");
+  // Äänet tiedostoon -kortti ajan tasalle (puhelintesti 12.12.: latauksen jälkeen siinä luki yhä "Ei ladattuja ääniä")
+  if (typeof window.vxRender === "function") window.vxRender();
   // Ladatut äänet: koko ja poisto
   if (!man) return;
   const items = [];
@@ -725,8 +730,14 @@ const swEnc = new TextEncoder();
 window.swBlob = async (voice, text) => {
   const st = swState();
   if (!Object.keys(st).length || typeof caches === "undefined") return null;
-  const f = vpMd5(swEnc.encode(String(text || "").trim())).slice(0, 10), have = await swHave();
-  const order = [voice, ...(navigator.onLine === false ? SW_VOICES.filter((x) => x !== voice) : [])];
+  const key = String(text || "").trim(), f = vpMd5(swEnc.encode(key)).slice(0, 10), have = await swHave();
+  if (!swRemote) { try { const r = await (await swCacheOpen()).match(SW_IDX_URL); if (r) swRemote = swClean(await r.json()); } catch (e) { /* ei luetteloa */ } }
+  // Äänelle tarkoituksella puuttuva sana (12.12.: ru Máhttella ja Sunnálla, Olav Máhttella: Divvunin ääni on hiljainen):
+  // sana on toisen äänen luettelossa sijalla, jonka tämä ääni on jo käynyt läpi -> toinen ladattu ääni myös verkossa,
+  // muuten verkosta tulisi sama hiljainen ääni
+  const up = swMeta[voice]?.upto, omitted = SW_VOICES.includes(voice) && up != null && swRemote?.[voice] && !swRemote[voice][key]
+    && SW_VOICES.some((o) => o !== voice && swRemote[o]?.[key] && swRemote[o][key][2] <= up);
+  const order = [voice, ...(navigator.onLine === false || omitted ? SW_VOICES.filter((x) => x !== voice) : [])];
   for (const v of order) {
     const u = have[v]?.get(f);
     if (!u) continue;
@@ -756,7 +767,7 @@ async function swRows() {
       } else if (need) {
         stat = swTierDone(v, tier) ? `✓ ${vpT("doneTier", vpT("smeTier")[ti] || "", n)}` : vpT("smePartial", n, vpT("smeTier")[ti] || "");
         act = swChecked[v] ? `<span class="small vp-ok">✓ ${vpEsc(vpT("upToDate"))}</span>` : vpBtn("swcheck:" + v, vpT("recheck"));
-      } else act = vpDl("swrun:" + v, vpT("load"));
+      } else act = n ? vpBtn("swcheck:" + v, vpT("recheck")) : vpDl("swrun:" + v, vpT("load"));  // ladattu: Tarkista päivitykset, ei Lataa (käyttäjä 13.12.)
     }
     out.push(`<div data-sw="${v}" class="vp-wrow vp-item${tier && stat.startsWith("✓") ? " vp-done" : ""}"><div class="vp-row">${vpBadge(SW_NAME[v][0])}<div class="vp-txt"><b>${vpEsc(SW_NAME[v])}</b><span class="muted small vp-stat">${vpEsc(stat)}</span></div>${act ? `<div class="vp-acts">${act}</div>` : ""}</div>${seg}</div>`);
   }
@@ -817,6 +828,8 @@ async function swStartCheck() {
   const n = Object.entries(st).reduce((a, [v, t]) => a + swWanted(v, t, have[v]).length, 0);
   if (n && typeof toast === "function") toast(vpT("smeNew", n));
 }
-setTimeout(() => { swStartCheck().catch(() => {}); }, 8000);
+// Ei automaattista tarkistusta käynnistyksessä (käyttäjä 13.12.: tarkistus vain Tarkista päivitykset -napista; 12.12. pyydetty
+// käynnistyksen tarkistus poistettu). Funktio jää, jos tarkistus halutaan takaisin.
+void swStartCheck;
 window.swCaches = () => [SW_CACHE];
 window.SW_KEY = SW_KEY;

@@ -144,6 +144,8 @@ const PELI_SAMI = {
 const peliSamiEnabled = () => !!settings.gameSmn && !!(peli && peli.smn);
 const peliMenuSami = () => (peliSamiEnabled() && peliStore.get("satni-peli-sami", "sme") === "smn" ? "smn" : "sme");
 const peliSamiOf = (run) => (run && run.sami === "smn" ? "smn" : "sme");
+// Pelin saamen sanojen kielimerkintä: inari "smn", pohjoissaame "se" (kielitesti 12.12.: inarin vaihtoehdot ja syöte olivat lang="se")
+const peliSL = (run = peliRun) => (peliSamiOf(run) === "smn" ? "smn" : "se");
 const peliSet = (sami) => (sami === "smn" ? peli.smn : peli);
 // Käyttöliittymän kielen sarake pelin sanoissa: [saame, suomi, norja, ...]; englanniksi norjan paikalle englanti
 // (minipeli.json: en = saamen sana -> englanti), ja sana ilman englantia jää pois
@@ -511,7 +513,7 @@ const PELI_STYLE_ICON = {
 function peliStyleSwitch() {
   const T = pt();
   // Pieni esikatselu: neljä vaihtoehtoa (yksi oikein) tai kirjoituskenttä vilkkuvalla kursorilla
-  const art = { choose: '<span class="ps-grid4"><i></i><i class="on"></i><i></i><i></i></span>', write: '<span class="ps-field" lang="se">čá</span>',
+  const art = { choose: '<span class="ps-grid4"><i></i><i class="on"></i><i></i><i></i></span>', write: (typeof peliMenuSami === "function" && peliMenuSami() === "smn") ? '<span class="ps-field" lang="smn">čä</span>' : '<span class="ps-field" lang="se">čá</span>',
     listen: `<span class="ps-ear">${PELI_SOUND_ON}</span>` };
   const cur = peliListenOn() ? "listen" : peliWrite ? "write" : "choose";
   const b = (id, sme, ui) => `<button type="button" role="radio" class="ps-opt" data-style="${id}" aria-checked="${id === cur}">` +
@@ -673,10 +675,12 @@ function peliPlayedHtml(run, T) {
   const cls = (e) => (!e.ok ? "no" : e.miss ? "retry" : "ok");
   const rv = peliRevElig(run) ? " rv" : "";
   const rows = log.map((e) => `<li class="${cls(e)}${rv}"><span class="pp-mark" aria-label="${e.ok ? "✓" : "✗"}${e.miss ? ` (${e.miss})` : ""}">${e.ok ? PELI_OK : PELI_NO}</span>` +
-    (clock ? `<span class="pp-w" lang="${lang}">${esc(e.w)}</span>`
+    // Inarin sana ei avaa pohjoissaamen sanakorttia (kuten Sanastoissa ja Árvitissa; kielitesti 12.12.: juávkku avasi joavku-kortin)
+    (clock || lang === "smn" ? `<span class="pp-w" lang="${lang}">${esc(e.w)}</span>`
       : `<button type="button" class="pp-w link-btn" data-act="card" data-w="${esc(e.w)}" lang="${lang}" title="${esc(T.openCard)}">${esc(e.w)}</button>`) +
     `<span class="pp-t">${esc(e.t)}</span>` + peliRevBtn(run, e) +
-    `<button type="button" class="pp-say" data-act="say" data-w="${esc(e.w)}" aria-label="${esc(T.listenTo)}: ${esc(e.w)}">${PELI_SOUND_ON}</button>` +
+    // Inarinsaamelle ei ääntä: Divvunin puhepalvelu lukisi inarin sanan pohjoissaameksi (kielitesti 12.12.)
+    (lang === "smn" ? '<span aria-hidden="true"></span>' : `<button type="button" class="pp-say" data-act="say" data-w="${esc(e.w)}" aria-label="${esc(T.listenTo)}: ${esc(e.w)}">${PELI_SOUND_ON}</button>`) +
     // Ilmoita virheestä myös jo pelatusta sanasta (käyttäjä 09.12.: virhe huomataan usein vasta seuraavan sanan aikana)
     `<button type="button" class="pp-rep" data-act="rep" data-w="${esc(e.w)}" data-t="${esc(e.t)}" aria-label="${esc(T.report)}: ${esc(e.w)}" title="${esc(T.report)}">⚑</button></li>`).join("");
   return `<details class="peli-played"${log.length <= 12 ? " open" : ""}><summary>${esc(T.played)} (${log.length})</summary><ul>${rows}</ul></details>`;
@@ -825,10 +829,10 @@ function renderPeliQuestion() {
     (q.clock ? peliClockStage(q, T) : q.kg ? peliKgStage(q, T)
       : q.hear ? `<p class="peli-q">${esc(T.askListen)}</p><button type="button" class="peli-hear" data-act="hear" aria-label="${esc(T.replay)}" title="${esc(T.replay)}">${PELI_SOUND_ON}</button>`
       : `<p class="peli-q">${esc(q.toSme ? `${T.askUi(T.inLang[peliSamiOf(run)])}?` : T.askSme)}</p>` +
-        `<p class="peli-word"${q.toSme ? "" : ' lang="se"'}>${esc(peliHy(q.prompt))}</p>`) + `</div>` +
+        `<p class="peli-word"${q.toSme ? "" : ` lang="${peliSL(run)}"`}>${esc(peliHy(q.prompt))}</p>`) + `</div>` +
     `<div class="peli-opts${q.clock && q.listen ? " clocks" : ""}">${q.opts.map((o, i) => `<button type="button" class="peli-opt" data-o="${esc(o)}">` +
       `<span class="po-key">${"ABCD"[i]}</span>` + (q.clock && q.listen ? `<span class="po-clock">${kelloSvg(peli.clock[+o].h, peli.clock[+o].m)}</span>`
-        : `<span class="po-txt${peliLongClass(o)}"${q.toSme ? ' lang="se"' : ""}>${esc(peliHy(o))}</span>`) +
+        : `<span class="po-txt${peliLongClass(o)}"${q.toSme ? ` lang="${peliSL(run)}"` : ""}>${esc(peliHy(o))}</span>`) +
       `<span class="po-mark"></span></button>`).join("")}</div>` + (q.kg ? `<p class="kg-retry"${(q.wrong || []).length ? "" : " hidden"}>${esc(T.kgRetry)}</p>` : "") + `</div>` +
     `<p class="peli-report">${peliPrevLink(run, T)}<a href="#" class="report-link peli-report-link"><span aria-hidden="true">⚑</span> ${esc(T.report)}</a></p>`;
   peliMetaToHead();
@@ -899,7 +903,7 @@ function peliSplash(q) {
   const el = document.createElement("div");
   el.className = "peli-splash" + (q.kg ? " kg" : "");
   if (q.kg) { el.dataset.act = "kg-next"; el.dataset.t = performance.now(); } else el.setAttribute("aria-hidden", "true");
-  el.innerHTML = `<div class="ps-in"><span class="ps-thumb">👍</span><b lang="se">${esc(q.sme)}</b><span>${esc(ui)}</span>${q.kg ? peliKgRule(q) : ""}</div>`;
+  el.innerHTML = `<div class="ps-in"><span class="ps-thumb">👍</span><b lang="${peliSL()}">${esc(q.sme)}</b><span>${esc(ui)}</span>${q.kg ? peliKgRule(q) : ""}</div>`;
   document.querySelector(".peli-play")?.appendChild(el);
 }
 
@@ -919,7 +923,7 @@ function peliMark(btn, ok) {
     }
     const item = peliPoolAll(peliRun.mode, peliSamiOf(peliRun)).find((w) => (q.toSme ? w[0] : w[ui]) === o);
     const gloss = item ? (q.toSme ? item[ui] : item[0]) : "";
-    if (gloss) btn.querySelector(".po-txt").insertAdjacentHTML("beforeend", `<span class="po-gloss" lang="${q.toSme ? document.documentElement.lang || "fi" : "se"}">= ${esc(gloss)}</span>`);
+    if (gloss) btn.querySelector(".po-txt").insertAdjacentHTML("beforeend", `<span class="po-gloss" lang="${q.toSme ? document.documentElement.lang || "fi" : peliSamiOf(peliRun) === "smn" ? "smn" : "se"}">= ${esc(gloss)}</span>`);
   }
 }
 
@@ -958,7 +962,7 @@ function renderPeliOver(chosen, timeUp = false) {
   sheet.innerHTML = `<div class="peli-sheet-in" role="dialog" aria-label="${esc(T.over)}">` +
     `<div class="peli-ring"><b>${score}</b><span>${esc((write ? T.points : T.score)(score).replace(/^\d+\s*/, ""))}</span></div>` +
     `<h3>${esc(timeUp ? T.timeUp : T.over)}${isNew ? ` <span class="peli-new">${PELI_CUP}${esc(T.newBest)}</span>` : ""}</h3>` +
-    (timeUp ? "" : `<p class="peli-correct">${esc(write ? T.youWrote : T.youAnswered)} <s${q.toSme ? ' lang="se"' : ""}>${esc(peliClockText(q, chosen))}</s> · ${esc(T.correctWas)} <b${q.toSme ? ' lang="se"' : ""}>${esc(peliClockText(q, q.answer))}</b></p>`) +
+    (timeUp ? "" : `<p class="peli-correct">${esc(write ? T.youWrote : T.youAnswered)} <s${q.toSme ? ` lang="${peliSL(run)}"` : ""}>${esc(peliClockText(q, chosen))}</s> · ${esc(T.correctWas)} <b${q.toSme ? ` lang="${peliSL(run)}"` : ""}>${esc(peliClockText(q, q.answer))}</b></p>`) +
     // Minuutit 20-40 saameksi puolesta tunnista: vihje, jos virhe osui sellaiseen aikaan (käyttäjä 2026-11-23)
     (!timeUp && q.kg && peliKgWhy(q, chosen) ? `<p class="peli-cltip"><b lang="se">${esc(chosen)}</b> ${peliKgWhy(q, chosen)}</p>` : "") +
     (!timeUp && q.kg ? `<p class="peli-cltip"><b lang="se">${esc(q.answer)}</b> = ${esc(peliKgLabel(q).cell)}${peliKgLabel(q).qw ? ` · <span lang="se">${esc(peliKgLabel(q).qw)}</span>` : ""}</p>` + peliKgRule(q).replace(/<p class="kg-auto">.*?<\/p>/, "") : "") +
@@ -1197,7 +1201,7 @@ function peliHintHtml(q) {
   }
   const word = q.sme;
   const cells = [...word].map((c, i) => c === " " ? '<span class="gap"></span>' : `<span>${q.hints >= 2 && i === 0 ? esc(c) : "&nbsp;"}</span>`).join("");
-  return `<div class="pw-pattern" lang="se" aria-label="${esc(T.letters(word.replace(/ /g, "").length))}">${cells}</div>` +
+  return `<div class="pw-pattern" lang="${peliSL()}" aria-label="${esc(T.letters(word.replace(/ /g, "").length))}">${cells}</div>` +
     `<p class="pw-len">${esc(T.letters(word.replace(/ /g, "").length))}</p>`;
 }
 
@@ -1223,7 +1227,7 @@ function renderPeliWrite() {
   // Saamen kirjaimet ja näppäimistöohje ?-painikkeen takana (käyttäjä 06.12., malli B); auki/kiinni muistetaan
   const help = peliStore.get("satni-peli-help", false);
   const helpPanel = `<div class="pw-help" id="pw-help"${help ? "" : " hidden"}>` +
-    `<div class="pw-letters" role="group" aria-label="${esc(T.keys)}" style="--keys:${PELI_SAMI[peliSamiOf(run)].keys.length}">${PELI_SAMI[peliSamiOf(run)].keys.map((k) => `<button type="button" class="pw-key" data-key="${k}" lang="se">${k}</button>`).join("")}</div>` +
+    `<div class="pw-letters" role="group" aria-label="${esc(T.keys)}" style="--keys:${PELI_SAMI[peliSamiOf(run)].keys.length}">${PELI_SAMI[peliSamiOf(run)].keys.map((k) => `<button type="button" class="pw-key" data-key="${k}" lang="${peliSL(run)}">${k}</button>`).join("")}</div>` +
     `<p class="pw-tip"><span>⌨️</span><span>${esc(T.kbdTip)} <a href="${/Android/i.test(navigator.userAgent)
       ? "https://divvun.no/en/keyboards/installation_android.html" : "https://divvun.no/en/keyboards/mobileindex.html"}" target="_blank" rel="noopener">${esc(T.kbdLink)} ↗</a></span></p></div>`;
   const qm = `<button type="button" class="pw-qm" data-act="pw-help" aria-expanded="${help}" aria-controls="pw-help" aria-label="${esc(T.keys)}" title="${esc(T.keys)}">?</button>`;
@@ -1235,7 +1239,7 @@ function renderPeliWrite() {
       : q.dict ? `<p class="peli-q">${esc(T.askDict)}</p><button type="button" class="peli-hear" data-act="hear" aria-label="${esc(T.replay)}" title="${esc(T.replay)}">${PELI_SOUND_ON}</button>`
       : `<p class="peli-q">${esc(T.askWrite(T.inLang[peliSamiOf(run)]))}</p><p class="peli-word">${esc(peliHy(q.prompt))}</p>`) +
     `<div class="pw-hint" aria-live="polite">${peliHintHtml(q)}</div><div class="pw-ft"><div class="pw-tools">${peliHintButton(q)}</div>${qm}</div></div>` +
-    `<form class="pw-form" autocomplete="off"><input class="pw-in" type="text" lang="se" autocomplete="off" autocapitalize="none" autocorrect="off" ` +
+    `<form class="pw-form" autocomplete="off"><input class="pw-in" type="text" lang="${peliSL(run)}" autocomplete="off" autocapitalize="none" autocorrect="off" ` +
     `spellcheck="false" enterkeyhint="go" aria-label="${esc(T.inputLabel)}"><button type="submit" class="peli-primary pw-check">${esc(T.check)}</button></form>` +
     helpPanel + `</div>` +
     `<p class="peli-report">${peliPrevLink(run, T)}<a href="#" class="report-link peli-report-link"><span aria-hidden="true">⚑</span> ${esc(T.report)}</a></p>`;
@@ -1312,10 +1316,10 @@ function peliSubmit() {
   el.className = "peli-splash" + (soft ? " almost" : "") + (q.kg ? " kg" : "");
   if (q.kg) { el.dataset.act = "kg-next"; el.dataset.t = performance.now(); } else el.setAttribute("aria-hidden", "true");
   // Lähellä: kirjoitettu sana (tarkkeet korjattuina) ja tähän paremmin sopiva sana
-  const better = r.related ? `<span class="ps-better">${esc(pt().better)} <b lang="se">${esc(q.sme)}</b></span>` : "";
+  const better = r.related ? `<span class="ps-better">${esc(pt().better)} <b lang="${peliSL()}">${esc(q.sme)}</b></span>` : "";
   el.innerHTML = `<div class="ps-in"><span class="ps-thumb">${soft ? "👌" : "👍"}</span>` +
     (soft ? `<span class="ps-almost">${esc(r.related ? pt().nearly : pt().almost)}</span>` : "") +
-    `<b lang="se">${r.almost ? peliDiffHtml(r.word, r.typed) : esc(r.word)}</b>${better}<span class="ps-pts">+${pts}</span><span>${esc(ui)}</span>${q.kg ? peliKgRule(q) : ""}</div>`;
+    `<b lang="${peliSL()}">${r.almost ? peliDiffHtml(r.word, r.typed) : esc(r.word)}</b>${better}<span class="ps-pts">+${pts}</span><span>${esc(ui)}</span>${q.kg ? peliKgRule(q) : ""}</div>`;
   document.querySelector(".peli-play")?.appendChild(el);
   peliNext(q, q.kg ? 5000 : r.related ? 3000 : r.almost ? 2400 : 1200);
 }

@@ -142,7 +142,7 @@ const UI_TEXTS = {
     skoltDlgBody: `<p>Koltansaamen sanat tulevat GiellaLT:n suomi–koltansaame- ja norja–koltansaame-sanakirjoista.
       Pohjoissaamen ja koltansaamen välillä ei ole sanakirjaa, joten yhteys kulkee suomen (tai norjan) kautta.</p>
       <p>Päällä ollessa:</p><ul><li>sanakortti näyttää koltansaamen sanan, myös saameksi haetuille sanoille (sanan
-      suomennoksen kautta)</li><li>voit hakea koltansaamen sanalla: põrtt → talo → dállu</li></ul>
+      suomennoksen kautta)</li><li>voit hakea koltansaamen sanalla: <span lang="sms">põrtt</span> → <span lang="fi">talo</span> → <span lang="se">dállu</span></li></ul>
       <p>Koltansaamen puhuja ei ole vielä tarkistanut sanoja, ja suomen kautta kulkeva yhteys on likimääräinen: noin
       joka kolmas voi olla väärä. Siksi ominaisuus on kokeellinen (BETA).</p>`,
     skoltViaLabel: "Näytä koltansaame myös pohjoissaamen sanakortissa",
@@ -531,7 +531,7 @@ const UI_TEXTS = {
     skoltDlgBody: `<p>De skoltesamiske ordene kommer fra GiellaLTs finsk–skoltesamisk og norsk–skoltesamisk ordbøker.
       Det finnes ingen ordbok mellom nordsamisk og skoltesamisk, så forbindelsen går via finsk (eller norsk).</p>
       <p>Når det er slått på:</p><ul><li>ordkortet viser det skoltesamiske ordet, også for ord du har søkt på
-      samisk (via den finske oversettelsen)</li><li>du kan søke med et skoltesamisk ord: põrtt → talo → dállu</li></ul>
+      samisk (via den finske oversettelsen)</li><li>du kan søke med et skoltesamisk ord: <span lang="sms">põrtt</span> → <span lang="fi">talo</span> → <span lang="se">dállu</span></li></ul>
       <p>En skoltesamisk språkbruker har ikke kontrollert ordene ennå, og forbindelsen via finsk er omtrentlig: rundt
       ett av tre kan være feil. Derfor er funksjonen eksperimentell (BETA).</p>`,
     skoltViaLabel: "Vis skoltesamisk også på nordsamiske ordkort",
@@ -915,7 +915,7 @@ UI_TEXTS.en = {
   skoltDlgBody: `<p>The Skolt Sámi words come from GiellaLT's Finnish–Skolt Sámi and Norwegian–Skolt Sámi dictionaries.
     There is no dictionary between North Sámi and Skolt Sámi, so the link goes via Finnish (or Norwegian).</p>
     <p>When it is on:</p><ul><li>the word card shows the Skolt Sámi word, also for words you searched in Sámi (via
-    the Finnish translation)</li><li>you can search with a Skolt Sámi word: põrtt → talo → dállu</li></ul>
+    the Finnish translation)</li><li>you can search with a Skolt Sámi word: <span lang="sms">põrtt</span> → <span lang="fi">talo</span> → <span lang="se">dállu</span></li></ul>
     <p>A Skolt Sámi speaker has not yet checked the words, and the link via Finnish is approximate: about one in three
     may be wrong. That's why the feature is experimental (BETA).</p>`,
   skoltViaLabel: "Also show Skolt Sámi on North Sámi word cards",
@@ -1034,7 +1034,7 @@ UI_TEXTS.en = {
   mailCopyAddr: "Copy address", mailAddrCopied: "Address copied",
   pairBadge: "word pair · BETA", pairNote: "BETA: built from the words, not from the dictionary. Searching one word at a time is most reliable; check the words' own cards.", pairWords: "The words", pairAlts: "Other meanings", pairSwap: (n) => `change (${n} meanings) ›`,
   pairFix: (x, q) => `Did you mean <b lang="se">${x}</b>? The translation is made from this form (searched: <span lang="se">${q}</span>).`, pairOne: (b) => `Also as one word: ${b}`, pairLause: "Translate in Lause ›",
-  expPair: "Word pairs in search", expPairDesc: "A search of two or three words builds a translation from the words when the dictionary has none (mu namma = minun nimeni).",
+  expPair: "Word pairs in search", expPairDesc: "A search of two or three words builds a translation from the words when the dictionary has none (mu namma = my name).",
   expPairInfo: `<p>When you search for two or three words (<i>mu namma</i>, <i>stuorra viessu</i>) and the dictionary does not have them together, the app builds a translation from the words, the way Lause does. Each word is shown as a chip that opens its own card.</p><p>The translation is machine-made and marked with ≈. If a form looks wrong (<i>mun namma</i>), the app suggests the right one (<i>mu namma</i>) only when it is sure.</p>`,
   noMailTitle: "No email app found", noMailBody: "No email app was found on this phone. You can copy the message and send it another way to satni@somby.fi.", noMailCopy: "Copy message", noMailCopied: "Message copied", noMailTo: "To", noMailSubject: "Subject",
   tabTable: "Inflection", tabRaw: "All forms",

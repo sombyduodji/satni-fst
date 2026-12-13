@@ -82,6 +82,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="sombyduodji.github.io" android:pathPrefix="/satni-fst/app" />
             </intent-filter>
+            <!-- Uusi osoite 1.5.0:sta (käyttäjä 13.12.): https://satni.somby.fi/app/#/… -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="satni.somby.fi" android:pathPrefix="/app" />
+            </intent-filter>
         </activity>
         <service
             android:name=".DrillService"
