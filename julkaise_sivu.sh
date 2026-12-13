@@ -14,6 +14,7 @@ OUT="${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/pages"
 rm -rf "$OUT" && mkdir -p "$OUT/screenshots" || exit 1
 cp site/index.html site/older.html site/privacy.html site/site.css site/site.js site/coffee.svg packaging/icon/satni-icon.svg "$OUT/" || exit 1
 cp docs/screenshots/*.png "$OUT/screenshots/" || exit 1
+python3 audio_manifest.py || exit 1  # äänien luettelo service workerin äänivälimuistille (vain uudet ja muuttuneet ladataan)
 cp -r web "$OUT/app" || exit 1
 # Selainversion Tietoa-ikkunaan julkaisun numero (RELEASE_VERSION)
 WEB_VERSION=$(cat RELEASE_VERSION)
@@ -62,3 +63,18 @@ GIT_AUTHOR_NAME="Juha Somby" GIT_AUTHOR_EMAIL=satni@somby.fi GIT_COMMITTER_NAME=
 GIT_SSH_COMMAND="$SSH" git push -q --force "$URL" gh-pages:gh-pages || exit 1
 rm -rf "$OUT/.git"
 echo "Julkaistu: https://sombyduodji.github.io/satni-fst/"
+
+# Uusi osoite 1.5.0:sta (käyttäjä 13.12.2026): sama sivu repoon sombyduodji/satni, jonka Pages palvelee osoitteessa
+# https://satni.somby.fi (CNAME). Vanha osoite jää toimimaan, ja sovellus ja kotisivu näyttävät siellä siirtokortin.
+# NEW_SITE=0 ohittaa (esim. jos uutta repoa ei vielä ole).
+if [ "${NEW_SITE:-1}" = "1" ]; then
+    NEW_URL=$(printf '%s' "$URL" | sed 's|/satni-fst\(\.git\)\{0,1\}$|/satni.git|')
+    [ "$NEW_URL" != "$URL" ] || { echo "Uuden repon osoitetta ei saatu ($URL)"; exit 1; }
+    echo satni.somby.fi > "$OUT/CNAME"
+    cd "$OUT" && git init -q -b main && git add -A || exit 1
+    GIT_AUTHOR_NAME="Juha Somby" GIT_AUTHOR_EMAIL=satni@somby.fi GIT_COMMITTER_NAME="Juha Somby" GIT_COMMITTER_EMAIL=satni@somby.fi \
+        git commit -q -m "Sátni FST" || exit 1
+    GIT_SSH_COMMAND="$SSH" git push -q --force "$NEW_URL" main:main || exit 1
+    rm -rf "$OUT/.git" "$OUT/CNAME"
+    echo "Julkaistu: https://satni.somby.fi/"
+fi

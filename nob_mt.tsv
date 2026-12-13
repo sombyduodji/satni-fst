@@ -31,12 +31,14 @@ buddhista	N	buddhist	2	fin+sme
 buohcuvuohta	N	sykdom	3	eng+fin+sme
 buresbirgejeaddji	A	velferd	2	fin+sme
 burrodat	N	godhet	2	fin+sme
+bálkáheapmi	N	lønn	2	fin+sme
 dakkáraš	Pron	slik	2	fin+sme
 daláš	A	daværende	2	fin+sme
 daningo	CC	fordi	2	fin+sme
 daningo	CS	fordi	3	fin+sma+sme
 dasgo	CC	fordi	3	eng+fin+sme
 dasgo	CS	fordi	2	fin+sme
+dasságo	CS	til	2	fin+sme
 dassážiigo	CC	inntil	2	fin+sme
 dassážiigo	CS	inntil	2	fin+sme
 davveoarji	N	nordvest	2	fin+sme
@@ -50,6 +52,7 @@ duohta	N	sannhet	2	fin+sme
 duohtadit	V	berøre	2	fin+sme
 dáhkideapmi	N	forsikring	2	fin+sme
 dáistaleapmi	N	kamp	2	fin+sme
+dálkkádatpolitihkalaš	A	klimapolitisk	2	fin+sme
 dálveguohtoneana	N	vinterbeite	2	fin+sme
 dárkojeaddji	N	observatør	2	fin+sme
 dássit	A	jevn	3	eng+fin+sme
@@ -57,6 +60,7 @@ e-mail	N	e-post	2	sma+sme
 eahketskuvla	N	kveldsskole	2	fin+sme
 eahpenjuolggaduslaš	A	uregelmessig	2	fin+sme
 eahpečielggasvuohta	N	uklarhet	2	fin+sme
+eaiggáduššan	N	eierskap	2	fin+sme
 eanadoallominister	N	landbruksminister	2	fin+sme
 eastit	V	hindre	2	fin+sme
 ekonomalaččat	Adv	økonomisk	2	fin+sme
@@ -67,6 +71,8 @@ fierbmesiidu	N	nettside	2	fin+sme
 fuolastuhttit	V	bekymre seg	2	fin+sme
 fásta	Adv	fast	3	fin+sme+smj
 galledeaddji	N	besøkende	2	fin+sme
+gaskal	Po	mellom	2	fin+sme
+gaskkal	Pr	mellom	2	fin+sma
 gearddi	Adv	gang	2	fin+sme
 geassut	V	trekke	3	fin+sme+smj
 geometralaš	A	geometrisk	2	fin+sme
@@ -94,17 +100,23 @@ homoseksuála	A	homoseksuell	3	eng+fin+sme
 hupman	N	tale	2	fin+sme
 hálddahanguovlu	N	forvaltningsområde	2	fin+sme
 hálddahuseiseváldi	N	forvaltningsmyndighet	2	fin+sme
+hálddahusriekti	N	forvaltningsrett	2	fin+sme
 hálešteapmi	N	samtale	2	fin+sme
 hámman	N	havn	2	fin+sme
 hárve	A	sjelden	2	fin+sme
 hárvvis	A	sjelden	2	fin+sme
+iehčanas	A	uavhengig	2	fin+sme
 iešalddes	Adv	i seg selv	2	fin+sme
 iešalddis	Adv	i seg selv	2	fin+sme
+iešheanalaččat	Adv	uavhengig	2	fin+sme
 iđit	V	morgen	2	fin+sme
 jahkegirji	N	årbok	2	fin+sme
 jearahallanskovvi	N	spørreskjema	2	fin+sme
+jearahalli	N	intervjuer	2	fin+sme
 jietnavuoigadahtton	A	stemmeberettiget	2	fin+sme
+johtileappot	Adv	raskere	2	fin+sme
 jorgaleapmi	N	oversettelse	2	fin+sme
+jođáneappot	Adv	raskere	2	fin+sme
 juo	Interj	allerede	2	fin+sme
 juohkáseapmi	N	fordeling	2	fin+sme
 juos	CS	hvis	3	fin+sma+sme
@@ -113,22 +125,30 @@ jápminlohku	N	dødelighet	2	fin+sme
 katolalaš	N	katolsk	2	fin+sme
 kognitiivvalaš	A	kognitiv	2	fin+sme
 kollektiiva	A	kollektiv	2	fin+sme
+komparatiiva	A	komparativ	2	fin+sme
 konfeluhtta	N	konvolutt	2	fin+sme
 koordináhtta	N	koordinat	2	fin+sme
 kritiseret	V	kritisere	2	fin+sme
 kulturjoavku	N	kulturgruppe	2	fin+sme
+kulturministeriija	N	kulturdepartementet	2	fin+sme
 kultursuodjalus	N	kulturvern	2	sma+sme
 kánske	Adv	kanskje	2	fin+sme
 lagabus	Adv	nærmere	2	fin+sme
+lagamustá	Adv	nærmeste	2	fin+sme
 lahttuvuohta	N	medlemskap	2	fin+sme
 lasidit	V	legge til	2	fin+sme
 lassiruhtadeapmi	N	tilleggsfinansiering	2	fin+sme
 leairaskuvla	N	leirskole	2	fin+sme
 lihkadeapmi	N	bevegelse	2	fin+sme
+liikka	Adv	lik	2	fin+sme
 loahppaoassi	N	siste del	2	fin+sme
 lohkoráidu	N	tallrekke	2	fin+sme
 lokála	A	lokal	2	fin+sme
+lullelis	Adv	sør	2	fin+sme
+lullelis	Po	sør	2	fin+sme
+lullisámegiel	A	sørsamisk	3	fin+sme+smj
 luoikan	N	utlån	2	fin+sme
+luonddutiipa	N	naturtype	2	fin+sme
 luossaguolli	N	laks	2	fin+sme
 luovus	N	løs	2	fin+sme
 lágalaččat	Adv	lovlig	2	fin+sme
@@ -139,9 +159,13 @@ maorigiella	N	maori	2	fin+sme
 materiálalaš	A	materiell	2	fin+sme
 maŋemusat	Adv	sist	2	fin+sme
 maŋábealde	Po	bak	2	fin+sme
+maŋŋelis	Adv	senere	2	fin+sme
+maŋŋelis	Po	senere	2	fin+sme
 meaddel	Adv	over	2	fin+sme
+mealgadii	Adv	nesten	2	fin+sme
 mearridanfápmu	N	beslutningsmyndighet	2	fin+sme
 mearritkeahtes	A	ubestemt	2	fin+sme
+metodalaš	A	metodisk	2	fin+sme
 miehtemielalaš	A	positiv	2	fin+sme
 miehtá	Po	langsetter	2	fin+sma
 molssaektosaš	A	alternativ	2	fin+sme
@@ -149,12 +173,15 @@ muitaleapmi	N	fortelling	2	fin+sme
 musihkkabargobádji	N	musikkverksted	2	fin+sme
 musihkkadáhpáhus	N	musikkbegivenhet	2	fin+sme
 márkanastin	N	markedsføring	2	fin+sme
+márkanfievrrideapmi	N	markedsføring	2	fin+sme
 máŋga	Num	mange	3	fin+sma+sme+smj
 máŋggahápmásašvuohta	N	mangfold	2	fin+sme
 nala	Adv	på	2	fin+sme
 nalde	Adv	på	2	fin+sme
+namat	A	navn	2	fin+sme
 nationálateáhter	N	nasjonalteater	2	fin+sme
 navdin	N	antakelse	2	fin+sme
+neahttavuđot	A	nettbasert	2	fin+sme
 negatiivvalaččat	Adv	negativt	2	fin+sme
 njuolggus	N	rett	3	eng+fin+sme
 nomen	N	nomen	2	fin+sme
@@ -189,12 +216,14 @@ rabas	Adv	åpen	3	eng+fin+sma+sme
 rekruteren	N	rekruttering	2	fin+sme
 riikkalaš	A	nasjonal	2	fin+sme
 roahkasmahttit	V	oppmuntre	2	fin+sme
+ruoktosiidu	N	hjemmeside	2	fin+sme
 ruoŧŧa	N	svensk	2	fin+sme
 ráddjehus	N	begrensning	2	fin+sme
 rádjerasttideaddji	A	grenseoverskridende	2	fin+sme
 ráfálaččat	Adv	fredelig	2	fin+sme
 ráhkadeaddji	N	produsent	2	fin+sme
 ráhkadeapmi	N	produksjon	2	fin+sme
+rájes	Adv	siden	2	fin+sme
 ráđđehusprográmma	N	regjeringsprogram	2	fin+sme
 seailluheapmi	N	bevaring	2	fin+sme
 sekšuvdna	N	seksjon	2	sma+sme
@@ -204,10 +233,13 @@ sierraoahpahus	N	spesialundervisning	2	fin+sme
 sihke	Adv	både	3	fin+sma+sme
 sihkkelastin	N	sykling	2	fin+sme
 siskkáldasat	Adv	internt	2	fin+sme
+sorjankeahttá	Adv	uavhengig	2	fin+sme
+sorjjakeahttá	Adv	uavhengig	2	fin+sme
 stimuleret	V	stimulere	2	fin+sme
 stoahkan	N	lek	2	fin+sme
 stádalaš	A	statlig	2	fin+sme
 stáhtaborgárvuohta	N	statsborgerskap	2	fin+sme
+suopma	N	finsk	3	eng+fin+sme
 synagoga	N	synagoge	2	fin+sme
 tibehtalaš	A	tibetansk	2	fin+sme
 uhcimus	Adv	minst	2	fin+sme
@@ -216,11 +248,13 @@ uhcimustá	Adv	minst	2	fin+sme
 uhcit	Adv	mindre	2	fin+sme
 uhkádus	N	trussel	2	fin+sme
 unnitlohkogiella	N	minoritetsspråk	2	fin+sme
-unnánit	V	forminskes	2	fin+sma
+unnánit	V	mindre, forminskes	2	fin+sme
 urdna	N	urne	2	fin+sme
 vahkkodiibmu	N	uketime	2	fin+sme
 veardádallan	N	sammenligning	2	fin+sme
 vehádat	N	minoritet	2	fin+sme
+viežžan	N	nedlasting	2	fin+sme
+viidáset	Adv	videre	2	fin+sme
 vuoigatvuođaoamasteaddji	N	rettighetshaver	2	fin+sme
 vuoiggalaččat	Adv	rettferdig	2	fin+sme
 vuolggaheaddji	N	avsender	2	fin+sme
@@ -231,6 +265,7 @@ válgga	N	valg	2	sma+sme
 válljejeaddji	N	velger	2	fin+sme
 várreságajođiheaddji	N	nestleder	2	fin+sme
 áibba	Adv	helt	2	fin+sme
+áin	Adv	ennå, fremdeles	2	fin+sma
 álbmogiidgaskasaš	A	internasjonal	2	fin+sme
 álbmogiidgaskasaš	N	internasjonal	2	fin+sme
 álkidit	V	forenkle	2	sma+sme
@@ -239,6 +274,7 @@ várreságajođiheaddji	N	nestleder	2	fin+sme
 árabut	Adv	tidligere	2	fin+sme
 árbevirolaččat	Adv	tradisjonelt	2	fin+sme
 ávkkástallan	N	utnyttelse	2	fin+sme
+áššáigulavaš	A	relevant	2	fin+sme
 áššáskuhtton	N	siktet	2	fin+sme
 čadni	A	bindende	2	fin+sme
 čielggasmahttit	V	tydeliggjøre	2	fin+sme

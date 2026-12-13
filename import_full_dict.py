@@ -43,6 +43,7 @@ import spa_data
 import wiktionary_eng
 import rinnakkais_sanat
 import omat_sanat
+import vuohta_sanat
 import auta_vastaukset
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -157,6 +158,7 @@ ACRONYM_TAGS = {"Sg+Nom", "Sg+Gen", "Sg+Acc"}
 # lang-fin) ei tunne vanhaa sanaa, molemmat tuntevat korjatun, ja korjaus on yhden kirjaimen päässä (tai valittu
 # käsin, kun Voikon ehdotus oli väärä: kaivosyitys -> kaivosyritys); käyty käsin läpi, harvinaiset ja murresanat säilyvät
 FINNISH_TYPOS = {
+ "viimeistää": "viimeistään",  # maŋimustá, maŋimuštá (dict-sme-fin; käyttäjän lause 12.12., Voikko hylkää)
  "arkelologi": "arkeologi", "arkkitehtooninen": "arkkitehtoninen", "aurinkopaneli": "aurinkopaneeli",
  "ekspisiittisesti": "eksplisiittisesti", "fäärsaarelainen": "färsaarelainen", "haastellinen": "haasteellinen",
  "harmooninen": "harmoninen", "ideolooginen": "ideologinen", "irroittautua": "irrottautua", "kaivosyitys": "kaivosyritys",
@@ -634,6 +636,8 @@ def parse_xml_dictionaries():
     rinnakkais_sanat.add(entries, by_lemma, new_meaning)
     # Käyttäjän vahvistamat sanat (omat_sanat.py, 2026-11-28)
     omat_sanat.add(entries, by_lemma, new_meaning)
+    # Korpuksen -vuohta-johdokset (vuohta_sanat.py, käyttäjä 12.12.); suomennos der_fin.py:llä pohjasanasta
+    vuohta_sanat.add(entries, by_lemma, new_meaning)
     fill_sami_translations(entries, by_lemma)
     fill_spanish(entries, by_lemma)
     resolve_bracket_lemmas(entries, by_lemma)
@@ -1376,11 +1380,12 @@ def main():
     kartverket_names.apply(cursor)
     nob_forms.add_nob_forms(cursor)
     auta_vastaukset.apply(cursor)  # Auta käännöksissä -vastaukset (2026-12-05), ennen suomen muotoja
+    # Termikorjaukset ennen suomen muotoja: muuten fin_forms taivuttaa lapinpuvun eikä saamenpukua (12.12. tarkistus)
+    termikorjaukset.apply(cursor)  # Lapp -> Sámi (käyttäjätesti 2026-11-30)
     fin_forms.add_fin_forms(cursor)
     sme_passive.apply(cursor)
     sme_extra.apply(cursor)
     sme_variant.apply(cursor)
-    termikorjaukset.apply(cursor)  # Lapp -> Sámi (käyttäjätesti 2026-11-30)
     sme_dominant.apply(cursor)
 
     dedupe.apply(cursor)  # toistuvat käännökset, merkitykset, esimerkit ja käänteishakemiston rivit (kieliajo 2026-11-28)

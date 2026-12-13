@@ -236,7 +236,8 @@ import keho as _keho
 import tunteet as _tunteet
 for _k, _h in list(_kasvit.HINTS.items()) + list(_koti.HINTS.items()):
     HINTS[_k] = _h[2]
-for _l in _arki.LISTS + _kasvit.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS:
+import joulu as _joulu  # Joulu (opettajan lista, 2026-12-09)
+for _l in _arki.LISTS + _kasvit.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS:
     _w = lambda l: [w for sec in l[3] for w in sec[3]]
     TITLES[_l[0]] = _l[2][2]
     SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]
@@ -260,3 +261,5 @@ for _l in _omistus.LISTS:
     SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]
     ROWS[_l[0]] = {w[0]: [w[4]] for w in _omistus.words(_l)}
     HINTS[_l[0]] = _omistus.HINTS[_l[0]][2]
+# Joulu (joulu.py): alueelliset muodot
+NOTES["joulu"] = {k: v["dial"] for k, v in _joulu.EXTRA.items() if v.get("dial")}

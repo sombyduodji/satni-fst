@@ -35,12 +35,34 @@ if ! ssh $SSH_OPTS "$WIN_USER@$IP" "exit" 2>/dev/null; then
 fi
 
 # Tuonnin lähteet (ei versionhistoriaa eikä sovelluksen omia tiedostoja). Lähetetään vain, jos ne ovat muuttuneet.
+# 12.12.: myös kaikki .tsv-tiedostot (omat_sanat, kirjoitusasut, termikorjaukset …), lahteet/ (symbolinen linkki: tar -h),
+# sekä buildpaths.py:n polut (local-paths.env): analysaattorit ja px.tsv rakennusvälimuistista (SATNI_CACHE) ja
+# SIKORin koko korpus lähdekansiosta (SATNI_SOURCES). WSL:ssä import_inside.sh kirjoittaa omat polkunsa.
 INPUTS="$CACHE/wsl-inputs.tar.gz"
-find dict-* -path '*/.git' -prune -o -type f -path '*/src/*' -print > "$CACHE/wsl-inputs.list"
-ls *.py korjaukset.tsv src/fst/*.hfst giella-fin/*.hfstol ordbank-nob/lemma.txt ordbank-nob/fullformsliste.txt \
+BP=$(python3 - <<'PY'
+import buildpaths as b
+print(b.CACHE); print(b.FST); print(b.sources("sikor", "SIKOR_sme_20151010.zip"))
+PY
+) || exit 1
+BP_CACHE=$(echo "$BP" | sed -n 1p); BP_FST=$(echo "$BP" | sed -n 2p); BP_SIKOR=$(echo "$BP" | sed -n 3p)
+STAGE="$CACHE/wsl-stage"
+rm -rf "$STAGE" && mkdir -p "$STAGE/cache/fst/lang-sme/src/fst" "$STAGE/cache/px-check" "$STAGE/sources/sikor" || exit 1
+for f in analyser-gt-norm.hfstol analyser-gt-desc.hfstol generator-gt-norm.hfstol generator-gt-desc.hfstol; do
+    [ -f "$BP_FST/$f" ] && ln -s "$BP_FST/$f" "$STAGE/cache/fst/lang-sme/src/fst/$f"
+done
+[ -f "$BP_CACHE/px-check/px.tsv" ] && ln -s "$BP_CACHE/px-check/px.tsv" "$STAGE/cache/px-check/px.tsv"
+# nob_forms.py: norjan rinnakkaistekstit homografien valintaan (bord = bordet, ei borden; puuttui 12.12.)
+mkdir -p "$STAGE/cache/align" && [ -f "$BP_CACHE/align/nob.trg.txt" ] && ln -s "$BP_CACHE/align/nob.trg.txt" "$STAGE/cache/align/nob.trg.txt"
+[ -f "$BP_CACHE/sikor_counts.pkl" ] && ln -s "$BP_CACHE/sikor_counts.pkl" "$STAGE/cache/sikor_counts.pkl"
+[ -f "$BP_SIKOR" ] && ln -s "$BP_SIKOR" "$STAGE/sources/sikor/SIKOR_sme_20151010.zip"
+find -L dict-* -path '*/.git' -prune -o -type f -path '*/src/*' -print > "$CACHE/wsl-inputs.list"
+ls *.py *.tsv src/fst/*.hfst giella-fin/*.hfstol ordbank-nob/lemma.txt ordbank-nob/fullformsliste.txt \
     lang-sme/src/fst/morphology/affixes/*.lexc lang-sme/src/fst/morphology/stems/*.lexc \
     dict-sme-spa/inc/A_V_Saami_Spanish.xlsx dict-spa-sme/inc/newest_orig/A_Z_Spanish_Saami.xlsx wiktionary/*.json.gz >> "$CACHE/wsl-inputs.list" || exit 1
-tar -czf "$INPUTS" -T "$CACHE/wsl-inputs.list" || exit 1
+find lahteet/ -type f >> "$CACHE/wsl-inputs.list" 2>/dev/null || find -L lahteet -type f >> "$CACHE/wsl-inputs.list"
+grep -v '^local-paths' "$CACHE/wsl-inputs.list" > "$CACHE/wsl-inputs.list2" && mv "$CACHE/wsl-inputs.list2" "$CACHE/wsl-inputs.list"
+sort -u "$CACHE/wsl-inputs.list" -o "$CACHE/wsl-inputs.list"
+tar -czhf "$INPUTS" --hard-dereference -T "$CACHE/wsl-inputs.list" -C "$STAGE" cache sources || exit 1
 sha256sum "$INPUTS" | cut -d' ' -f1 > "$CACHE/wsl-inputs.sha256"
 ssh $SSH_OPTS "$WIN_USER@$IP" "New-Item -ItemType Directory -Force C:\satni-wsl, C:\tools\busy | Out-Null; Set-Content C:\tools\busy\satni-fst 'satni-fst: satni.db import in WSL'" || exit 1
 if ! ssh $SSH_OPTS "$WIN_USER@$IP" "Get-Content C:\satni-wsl\inputs.sha256 -ErrorAction SilentlyContinue" | grep -qF "$(cat "$CACHE/wsl-inputs.sha256")"; then
@@ -55,24 +77,24 @@ START=$(date +%s)
 ssh $SSH_OPTS "$WIN_USER@$IP" "Remove-Item C:\satni-wsl\satni.db.uusi -ErrorAction SilentlyContinue; \$env:WSL_UTF8=1; wsl -d $DISTRO -u root -- env SATNI_WORKERS=${SATNI_WSL_WORKERS:-12} sh /mnt/c/satni-wsl/import_inside.sh"
 STATUS=$?
 if [ $STATUS -eq 0 ]; then
-    scp -q $SSH_OPTS "$WIN_USER@$IP:C:/satni-wsl/satni.db.uusi" satni.db.uusi || STATUS=1
+    scp -q $SSH_OPTS "$WIN_USER@$IP:C:/satni-wsl/satni.db.uusi" satni.db.wsl || STATUS=1
 fi
 ssh $SSH_OPTS "$WIN_USER@$IP" "Remove-Item C:\tools\busy\satni-fst -ErrorAction SilentlyContinue" 2>/dev/null
-if [ $STATUS -ne 0 ] || [ "$(sqlite3 satni.db.uusi 'PRAGMA integrity_check;' 2>/dev/null)" != "ok" ]; then
+if [ $STATUS -ne 0 ] || [ "$(sqlite3 satni.db.wsl 'PRAGMA integrity_check;' 2>/dev/null)" != "ok" ]; then
     log "FAILED: satni-fst import in WSL after $(( $(date +%s) - START )) s"
     exit 1
 fi
-chmod 644 satni.db.uusi
+chmod 644 satni.db.wsl
 # Taulukkoja ei saa kadota: kaatunut hfst-lookup-erä jätti 2026-11-06 sanoilta 15 800 taulukkoa pois
 if [ -f satni.db ] && [ -z "$SATNI_SALLI_VAJAA" ]; then
     OLD=$(sqlite3 satni.db 'SELECT COUNT(DISTINCT word_id) FROM paradigms')
-    NEW=$(sqlite3 satni.db.uusi 'SELECT COUNT(DISTINCT word_id) FROM paradigms')
+    NEW=$(sqlite3 satni.db.wsl 'SELECT COUNT(DISTINCT word_id) FROM paradigms')
     if [ "$NEW" -lt $((OLD * 99 / 100)) ]; then
         log "FAILED: satni-fst import in WSL: words with inflection tables fell from $OLD to $NEW, kept old satni.db"
-        echo "Uusi tietokanta jäi tiedostoon satni.db.uusi (hyväksy silti: SATNI_SALLI_VAJAA=1)"
+        echo "Uusi tietokanta jäi tiedostoon satni.db.wsl (hyväksy silti: SATNI_SALLI_VAJAA=1)"
         exit 1
     fi
 fi
 [ -f satni.db ] && cp -p satni.db "$CACHE/satni.db.edellinen"
-mv satni.db.uusi satni.db
+mv satni.db.wsl satni.db
 log "DONE: satni-fst import in WSL, $(( $(date +%s) - START )) s, $(sqlite3 satni.db 'SELECT COUNT(*) FROM dictionary') words"

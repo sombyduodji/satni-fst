@@ -401,6 +401,11 @@ def main():
                              PRIMARY KEY (child_id, kind, parent_id, nr)) WITHOUT ROWID;
         -- Yhdyssanojen tarkistetut suomennokset sanoille ilman suomennosta (cmp_fin.py, cmp_fin_hyvaksytyt.tsv)
         CREATE TABLE cmp_fin (word_id INTEGER PRIMARY KEY, fin TEXT, parts TEXT) WITHOUT ROWID;
+        -- Tarkistamattomat yhdyssanaehdotukset osista (yhdyssanat/cmp_auto.py, cmp_auto.tsv; 2026-12-10): ≈ osista, tarkistamaton
+        CREATE TABLE cmp_auto (word_id INTEGER PRIMARY KEY, fin TEXT, parts TEXT) WITHOUT ROWID;
+        -- Saamen verbi + objekti korpuksesta (verbiobjekti.py, GiellaLT corpus-sme jäsennetty; 2026-12-10): lausekääntäjä
+        -- valitsee verbin objektin mukaan (sulkea ovi = giddet uksa)
+        CREATE TABLE verb_obj (v TEXT, o TEXT, n INTEGER, PRIMARY KEY (v, o)) WITHOUT ROWID;
         -- Paikannimien suomennokset osista (name_fin.py, 2026-11-29): Ohcejohnjálbmi ≈ Utsjoensuu (Ohcejohka + njálbmi);
         -- prefix = nimen genetiivi, last = loppuosa perusmuodossa (sovellus taivuttaa), likimääräinen
         CREATE TABLE name_fin (word_id INTEGER PRIMARY KEY, fin TEXT, prefix TEXT, last TEXT, parts TEXT) WITHOUT ROWID;
@@ -462,6 +467,8 @@ def main():
     search_rows += [(w, "fin", fold(f), -1) for w, f, _, _ in der_fin_rows]
     cmp_fin_rows = cmp_fin.rows(src)
     search_rows += [(w, "fin", fold(f), -1) for w, f, _ in cmp_fin_rows]
+    cmp_auto_rows = cmp_fin.auto_rows(src, {w for w, _, _ in cmp_fin_rows} | {w for w, *_ in der_fin_rows})
+    search_rows += [(w, "fin", fold(f), -1) for w, f, _ in cmp_auto_rows]
     name_fin_rows = name_fin.rows(src)
     search_rows += [(w, "fin", fold(f), -1) for w, f, _, _, _ in name_fin_rows]
     # Konekäännetty englanti (eng_mt.tsv) hakuun omalla kielikoodillaan engmt: app.js käyttää sitä vain
@@ -474,7 +481,7 @@ def main():
             search_rows.append((w, "engmt", fold(plain), None))
     fin_mt_rows = eng_mt_table(src, "fin")
     search_rows += [(w, "finmt", fold(fin), None) for w, fin, _ in fin_mt_rows]
-    nob_mt_rows = [r for r in eng_mt_table(src, "nob") if r[2] >= 3]
+    nob_mt_rows = eng_mt_table(src, "nob")  # kaikki tasot kuten suomessa; taso 2 näkyy vain kokeellisella kytkimellä (käyttäjä 09.12.)
     search_rows += [(w, "nobmt", fold(nob), None) for w, nob, _ in nob_mt_rows]
     spa_mt_rows = eng_mt_table(src, "spa")
     search_rows += [(w, "spamt", fold(spa), None) for w, spa, _ in spa_mt_rows]
@@ -566,13 +573,22 @@ def main():
     if os.path.exists(mh):
         dst.execute("CREATE TABLE form_of (word_id INTEGER PRIMARY KEY, base_id INTEGER, tags TEXT) WITHOUT ROWID")
         ids = {(l, s_): i for i, l, s_ in src.execute("SELECT id, sme_lemma, COALESCE(subtype, '') FROM dictionary WHERE pos = 'Pron' ORDER BY id DESC")}
-        have = {i for (i,) in src.execute("SELECT id FROM dictionary WHERE pos = 'Pron'")}
+        # Perussana haetaan sanasta (sanojen id:t vaihtuvat joka tuonnissa, ks. dictionary-ids-shift; sweep 09.12.:
+        # tallennetut id:t osuivat enää 60 sanaan 274:stä); tallennettu id ja alaluokka vain valitsevat samannimisistä
+        by_lemma = collections.defaultdict(list)
+        for i, l, s_ in src.execute("SELECT id, sme_lemma, COALESCE(subtype, '') FROM dictionary WHERE pos = 'Pron' ORDER BY id"):
+            by_lemma[l].append((i, s_))
         fo = []
         for line in open(mh, encoding="utf-8"):
             f = line.rstrip("\n").split("\t")
-            if line.startswith("#") or len(f) != 5 or (f[0], f[1]) not in ids or int(f[3]) not in have:
+            if line.startswith("#") or len(f) != 5 or (f[0], f[1]) not in ids or not by_lemma.get(f[2]):
                 continue
-            fo.append((ids[(f[0], f[1])], int(f[3]), f[4]))
+            cand = by_lemma[f[2]]
+            same = [i for i, s_ in cand if s_ == f[1]]
+            base = cand[0][0] if len(cand) == 1 else same[0] if len(same) == 1 else next((i for i, _ in cand if i == int(f[3])), None)
+            if base is None:
+                continue
+            fo.append((ids[(f[0], f[1])], base, f[4]))
         dst.executemany("INSERT OR IGNORE INTO form_of VALUES (?,?,?)", sorted(fo))
         print(f"Pronominien muotohakusanat: {len(fo)}")
     puu = os.path.join(SCRIPT_DIR, "puuttuvat.tsv")
@@ -588,11 +604,19 @@ def main():
         print(f"Puuttuvat käännökset: {len(rows)} sanaa")
         hp = os.path.join(SCRIPT_DIR, "puuttuvat_vihjeet.tsv")
         if os.path.exists(hp):
-            hints = []
+            hints = {}
             for line in open(hp, encoding="utf-8"):
                 f = line.rstrip("\n").split("\t")
                 if not line.startswith("#") and len(f) == 4 and (f[0], f[1]) in ids:
-                    hints.append((ids[(f[0], f[1])], f[2], f[3]))
+                    hints.setdefault((ids[(f[0], f[1])], f[2]), f[3])
+            # Yhdyssanaehdotus osista ensimmäiseksi (kalibrointi 10.12.: 47/50 oikein äidinkielisen puhujan vastauksissa;
+            # konekäännösvihjeet 74 %); enintään kolme ehdokasta kuten ennenkin
+            missing_ids = {r[0] for r in rows}
+            for w, fin_s, _ in cmp_auto_rows:
+                if w in missing_ids:
+                    old = [x.strip() for x in hints.get((w, "fin"), "").split("|") if x.strip()]
+                    hints[(w, "fin")] = " | ".join([fin_s] + [x for x in old if x != fin_s][:2])
+            hints = [(w, lang, c) for (w, lang), c in hints.items()]
             dst.executemany("INSERT OR IGNORE INTO missing_hint VALUES (?,?,?)", sorted(hints))
             print(f"Puuttuvien ehdotukset: {len(hints)}")
         mp = os.path.join(SCRIPT_DIR, "puuttuvat_sukukielet.tsv")
@@ -668,7 +692,7 @@ def main():
     dst.executemany("INSERT INTO eng_mt VALUES (?,?,?)", eng_mt_rows)
     dst.executemany("INSERT INTO fin_mt VALUES (?,?,?)", fin_mt_rows)
     dst.executemany("INSERT INTO nob_mt VALUES (?,?,?)", nob_mt_rows)
-    print(f"Norjannosehdotukset (kokeellinen, 3+ reittiä): {len(nob_mt_rows)} sanaa" if nob_mt_rows else "nob_mt.tsv puuttuu")
+    print(f"Norjannosehdotukset (kokeellinen; 3+ reittiä aina, 2 kytkimellä): {len(nob_mt_rows)} sanaa" if nob_mt_rows else "nob_mt.tsv puuttuu")
     dst.executemany("INSERT INTO spa_mt VALUES (?,?,?)", spa_mt_rows)
     dst.executemany("INSERT INTO deu_mt VALUES (?,?,?)", deu_mt_rows)
     print(f"Konekäännetty saksa (kokeellinen): {len(deu_mt_rows)} sanaa" if deu_mt_rows else "deu_mt.tsv puuttuu")
@@ -693,6 +717,14 @@ def main():
     print(f"Sanaperhe: {sum(1 for r in family_rows if r[1] == 'der')} johdosta, "
           f"{len({r[0] for r in family_rows if r[1] == 'cmp'})} yhdyssanaa")
     dst.executemany("INSERT INTO cmp_fin VALUES (?,?,?)", cmp_fin_rows)
+    dst.executemany("INSERT INTO cmp_auto VALUES (?,?,?)", cmp_auto_rows)
+    vo = os.path.join(SCRIPT_DIR, "verbiobjekti.tsv")
+    if os.path.exists(vo):
+        vo_rows = [(f[0], f[1], int(f[2])) for f in (line.rstrip("\n").split("\t") for line in open(vo, encoding="utf-8") if not line.startswith("#"))
+                   if len(f) == 3 and int(f[2]) >= 3]
+        dst.executemany("INSERT OR IGNORE INTO verb_obj VALUES (?,?,?)", vo_rows)
+        print(f"Verbi + objekti: {len(vo_rows)}")
+    print(f"Yhdyssanojen ehdotukset osista (tarkistamattomat): {len(cmp_auto_rows)}")
     dst.executemany("INSERT INTO name_fin VALUES (?,?,?,?,?)", name_fin_rows)
     print(f"  name_fin: {len(name_fin_rows)} paikannimen suomennosta osista (Utsjoensuu, Tenonlaakso)")
     print(f"Yhdyssanojen tarkistetut suomennokset: {len(cmp_fin_rows)}")

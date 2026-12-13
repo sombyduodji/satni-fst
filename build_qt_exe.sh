@@ -74,7 +74,8 @@ else
 fi
 
 # build.sh on jo kasvattanut versiota, jotta .exe ja AppImage saavat saman numeron
-[ -n "$SKIP_VERSION_BUMP" ] || python3 bump_version.py || exit 1
+# Työpöytäversiot eivät käytä Androidin versionCodea: yli 99 päivän commitia ei estä koontia (10.12.)
+[ -n "$SKIP_VERSION_BUMP" ] || SATNI_DEV_CODE_CAP=1 python3 bump_version.py || exit 1
 # --beta: testiversio GitHubin pre-releaseen (BETA_VERSION tai release.py beta), oma nimi ja profiili (satni_desktop.py)
 if [ "$1" = "--beta" ]; then
     BETA_VERSION="${BETA_VERSION:-$(python3 release.py beta)}" || exit 1
@@ -86,7 +87,7 @@ python3 check_web_data.py || exit 1
 
 # Lähdekoodi Windows-koneelle (vain sovelluksen tarvitsemat tiedostot)
 SRC_TAR="${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/satni-src.tar"
-tar -cf "$SRC_TAR" satni_desktop.py tts.py version.py sami_icon.ico web || exit 1
+tar -cf "$SRC_TAR" satni_desktop.py desktop_files.py tts.py version.py sami_icon.ico web || exit 1
 ssh $SSH_OPTS "$WIN_USER@$IP" "Remove-Item -Recurse -Force C:\satni-build\src -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force C:\satni-build\src | Out-Null" || exit 1
 scp -q $SSH_OPTS "$SRC_TAR" "$WIN_USER@$IP":C:/satni-build/satni-src.tar || exit 1
 
@@ -98,7 +99,7 @@ Set-Location C:\satni-build
 tar -xf satni-src.tar -C src
 if (-not (Test-Path venv\Scripts\python.exe)) { & "C:\Program Files\Python312\python.exe" -m venv venv }
 cmd /c "venv\Scripts\python.exe -m pip install --quiet --upgrade pip > pip.log 2>&1"
-cmd /c "venv\Scripts\python.exe -m pip install --quiet pyinstaller==6.22.3 PySide6==6.9.3 certifi==2024.8.30 >> pip.log 2>&1"
+cmd /c "venv\Scripts\python.exe -m pip install --quiet pyinstaller==6.22.3 PySide6==6.9.3 certifi==2026.11.20 >> pip.log 2>&1"
 if ($LASTEXITCODE -ne 0) { Get-Content pip.log -Tail 20; exit 1 }
 Set-Location src
 cmd /c "..\venv\Scripts\pyinstaller.exe --clean --noconfirm --windowed --onedir -n satni-fst --icon C:\satni-build\src\sami_icon.ico --add-data C:\satni-build\src\web;web --collect-data certifi --workpath C:\satni-build\work --distpath C:\satni-build\dist --specpath C:\satni-build\work satni_desktop.py > C:\satni-build\pyinstaller.log 2>&1"

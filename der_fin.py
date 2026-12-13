@@ -63,6 +63,9 @@ def _derive(fin, suffix):
     if suffix == "vuota":
         if w.endswith("inen"):
             out.append(w[:-4] + ("isuus" if h == "u" else "isyys"))
+        # -kas/-käs: arvokas -> arvokkuus, tärkeä ei (12.12.; Voikko tarkistaa)
+        if w.endswith(("kas", "käs")):
+            out.append(w[:-3] + ("kkuus" if h == "u" else "kkyys"))
         if w.endswith(("ton", "tön")):
             out.append(w[:-3] + ("ttomuus" if h == "u" else "ttömyys"))
         if re.search(r"(aa|ää|ea|eä|ia|iä)$", w):

@@ -52,9 +52,8 @@ web/data/
 # GiellaLT lang-fin -mallit (nightly), haetaan samalla skriptillä
 /giella-fin/
 
-# Paikalliset asetukset ja työkalut (Windows-virtuaalikone, Claude Code)
+# Paikalliset asetukset (Windows-käännös)
 build_qt_exe.local
-.claude/
 
 # Androidin julkaisuavain ja salasana (oletuksena ~/.config/satni-fst-signing, ei repossa)
 *.jks
@@ -68,8 +67,6 @@ keystore.properties
 # docs/:iin kuuluvat vain README:n ja kotisivun kuvakaappaukset.
 /docs/*
 !/docs/screenshots/
-CLAUDE.md
-CLAUDE.local.md
 
 # Koneen omat polut (buildpaths.py, julkaise_sivu.sh): ei repoon
 /local-paths.env

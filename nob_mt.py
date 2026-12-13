@@ -3,7 +3,8 @@
 
 Reitit norjaan (toisistaan riippumattomat):
   sme  saamen sana -> norja: smi-mt (TartuNLP Smugri NLLB 1.3B, CC BY 4.0; pohjamalli NLLB-200 CC BY-NC 4.0)
-  fin  sanakirjan suomennos -> norja: GiellaLT dict-fin-nob ja dict-nob-fin (CC BY 4.0); Lexin ruotsi–suomi
+  fin  sanakirjan suomennos -> norja: Helsinki-NLP opus-mt-fi-no (Apache-2.0; käyttäjä 09.12., kuten fin_mt.py:n
+       opus-mt-no-fi), GiellaLT dict-fin-nob ja dict-nob-fin (CC BY 4.0); Lexin ruotsi–suomi
        (CC BY 4.0) käänteisenä ja ruotsi -> norja (dict-swe-nob, dict-nob-swe); sanakirjan muiden sanojen norjannos
        samalle suomennokselle
   eng  sanakirjan englanti -> norja: Wiktionaryn norjan sanojen englanninkieliset selitteet käänteisinä (CC BY-SA 4.0)
@@ -102,6 +103,9 @@ def load_sources(db):
     return fin_nob, sma_nob, smj_nob, fin_swe, swe_nob, eng_nob, fin_other
 
 
+OPUS = {}  # sanakirjan suomennos -> norja, opus-mt-fi-no ($SATNI_CACHE/nobcal/mt_opus_nob.json, mt_opus_nob.py)
+
+
 def routes_for(w, src, smi):
     fin_nob, sma_nob, smj_nob, fin_swe, swe_nob, eng_nob, fin_other = src
     fis, ens = items(w["fin"]), items(w["eng"])
@@ -109,6 +113,8 @@ def routes_for(w, src, smi):
     fin = set()
     for f in fis[:3]:
         fin |= fin_nob.get(f, set())
+        if OPUS.get(f) and len(OPUS[f].split()) <= 3:
+            fin.add(OPUS[f].strip(" .!?").lower())
         fin |= {n for sv in fin_swe.get(f, ()) for n in swe_nob.get(sv, ())}
         top = fin_other.get(f)
         if top:
@@ -151,6 +157,9 @@ def main():
         except Exception:
             pass
     src = load_sources(db)
+    op = os.path.join(CAL, "mt_opus_nob.json")
+    if os.path.exists(op) and "--no-opus" not in sys.argv:
+        OPUS.update(json.load(open(op, encoding="utf-8")))
     words = []
     for i, l, p, fi, nb, en, sma, smj, sub in db.execute("""SELECT id, sme_lemma, pos, COALESCE(finnish_translation,''),
             COALESCE(nob_translation,''), COALESCE(eng_translation,''), COALESCE(sma_translation,''), COALESCE(smj_translation,''),

@@ -22,7 +22,8 @@ CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/qt-appimage"
 mkdir -p "$CACHE_DIR" || exit 1
 
 # build.sh on jo kasvattanut versiota, jotta .exe ja AppImage saavat saman numeron
-[ -n "$SKIP_VERSION_BUMP" ] || python3 bump_version.py || exit 1
+# Työpöytäversiot eivät käytä Androidin versionCodea: yli 99 päivän commitia ei estä koontia (10.12.)
+[ -n "$SKIP_VERSION_BUMP" ] || SATNI_DEV_CODE_CAP=1 python3 bump_version.py || exit 1
 if [ "$1" = "--dev" ]; then
     # version.py luodaan joka buildilla uudelleen (bump_version.py), joten DEV-merkintä ei jää seuraavaan buildiin
     DEV_VERSION="$(python3 release.py dev)" || exit 1

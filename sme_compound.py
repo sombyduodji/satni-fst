@@ -40,6 +40,14 @@ def _wide(b):
     m = re.match(r"^(.*[^aáeiou])([iu])([^aáeiou]+)$", b)
     if m:
         out.update(m.group(1) + v + m.group(3) for v in "eoa")
+    # Vain monikossa oleva sana (juovllat = joulu, juovla-; käyttäjän lause 12.12.): t pois ja kaksoiskonsonantti
+    # heikkoon asteeseen (juovllat -> juovlla -> juovla); analysaattori hyväksyy vain oikeat
+    if b.endswith("t") and len(b) >= 5 and b[-2] in VOWELS:
+        s1 = b[:-1]
+        out.update(_candidates(s1))
+        weak = re.sub(r"([^aáeiou])\1(?=[aáeiou]$)", r"\1", s1)
+        if weak != s1:
+            out.update(_candidates(weak))
     if b.endswith("vdna"):
         out.add(b[:-4] + "n")
     m = re.match(r"^(.*?)([aáeiou])\2?dna$", b)
@@ -54,8 +62,8 @@ def analysed_rows(src):
     if not ana_path:
         return {}
     gen = collections.defaultdict(set)
-    words = src.execute("SELECT id, lower(sme_lemma), pos, COALESCE(freq, 0) FROM dictionary WHERE pos IN ('N', 'A')").fetchall()
-    for wid, lemma, pos, freq in words:
+    words = src.execute("SELECT id, lower(sme_lemma), pos, COALESCE(freq, 0), COALESCE(subtype, '') FROM dictionary WHERE pos IN ('N', 'A')").fetchall()
+    for wid, lemma, pos, freq, _sub in words:
         if not lemma or not lemma.isalpha():
             continue
         bases = {lemma}
@@ -80,13 +88,16 @@ def analysed_rows(src):
     # Alkumuoto, joka on itse substantiivin tai adjektiivin perusmuoto (sreaŋga = rautalanka), haetaan sanakirjasta
     # sellaisenaan: ei toisen sanan alkumuodoksi (sreaŋga ei adjektiivin muoto)
     # Saman kirjoitusasun sana (loahppa = loppu, mearra = meri) pidetään: analysaattori valitsee yhdysmuodon merkityksen
+    # Pelkkä erisnimi (Juovla = Juladalen) ei estä vain monikossa olevan yleisnimen yhdysmuotoa (juovla- = juovllat;
+    # käyttäjän lause 12.12.). Muut erisnimet estävät edelleen (Lasse, Ole, Lisa eivät ole lassi-, olli-, lissa-)
     lemmas = {w[1] for w in words}
+    prop_only = lemmas - {w[1] for w in words if w[4] != "Prop"}
     for c, cands in gen.items():
         analyses = ana.get(c + "báiki", [])
         # Tasapelissä sana itse ensin, sitten aakkosjärjestys: joukon järjestys vaihteli ajoittain (12.–17 riviä viennissä, 2026-12-02)
         for lemma, pos, freq in sorted(cands, key=lambda x: (-x[2], x[0] != c, x[0], x[1])):
             if any(a.startswith(f"{lemma}+{pos}+") and "+Cmp" in a and "#báiki" in a for a in analyses):
-                if c in lemmas and lemma != c:
+                if c in lemmas and lemma != c and not (c in prop_only and lemma.endswith("t")):
                     break
                 best[c] = (freq, lemma)
                 break

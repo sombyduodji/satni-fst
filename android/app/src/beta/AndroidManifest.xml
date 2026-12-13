@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Beta-verkon linkit (käyttäjä 10.12.): https://satni-beta.somby.fi/#/peli/…, #/harjoittele/…, #/lista/… avautuvat
+     DEV- ja BETA-sovelluksessa. autoVerify: satni-beta.somby.fi/.well-known/assetlinks.json (julkaisuavaimen
+     SHA-256, paketit fi.somby.satnifst.beta ja .dev). Vakaa sovellus ei ota beta-linkkejä. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name=".MainActivity">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="satni-beta.somby.fi" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

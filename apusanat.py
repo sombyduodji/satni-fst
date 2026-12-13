@@ -157,7 +157,7 @@ LISTS = [
               ("Leat go goassege leamaš doppe?", "Oletko koskaan ollut siellä?", "Har du noen gang vært der?", "Have you ever been there?", {"fi": O, "nb": N}))])]},
 
     {"id": "sidesanat", "icon": "link", "group": "perus",
-     "title": ("Sidesanat ja pikkusanat", "Bindeord og småord", "Linking and little words"),
+     "title": ("Sidesanat ja pikkusanat", "Bindeord og småord", "Conjunctions and small words"),
      "hint": None,
      "sections": [
          (("Ja, mutta, tai", "Og, men, eller", "And, but, or"), [

@@ -1,6 +1,7 @@
 // Kotisivun tekstit kolmella kielellä ja uusimman julkaisun lataukset GitHubin rajapinnasta.
 const TEXTS = {
   fi: {
+    moved: "Sátni FST on muuttanut osoitteeseen satni.somby.fi →",
     tagline: "Pohjoissaamen sanakirja ja taivutin",
     title: "Pohjoissaamen sanakirja, joka taivuttaa jokaisen sanan",
     lead: "Noin 80 000 sanaa käännöksineen ja täydet taivutustaulukot. Toimii ilman verkkoyhteyttä tietokoneella, puhelimessa ja selaimessa.",
@@ -85,6 +86,7 @@ const TEXTS = {
     supportText: "Sátni FST on ilmainen ja pysyy ilmaisena. Jos siitä on sinulle hyötyä, voit tarjota tekijälle kahvit.",
   },
   nb: {
+    moved: "Sátni FST har flyttet til satni.somby.fi →",
     tagline: "Nordsamisk ordbok og bøyingsverktøy",
     title: "Nordsamisk ordbok som bøyer hvert ord",
     lead: "Om lag 80 000 ord med oversettelser og fullstendige bøyingstabeller. Virker uten nett på datamaskin, mobil og i nettleseren.",
@@ -169,6 +171,7 @@ const TEXTS = {
     supportText: "Sátni FST er gratis og forblir gratis. Har du nytte av den, kan du spandere en kaffe på utvikleren.",
   },
   en: {
+    moved: "Sátni FST has moved to satni.somby.fi →",
     tagline: "North Sámi dictionary and inflection",
     title: "A North Sámi dictionary that inflects every word",
     lead: "About 80 000 words with translations and full inflection tables. Works offline on your computer, your phone and in the browser.",
@@ -260,6 +263,9 @@ const TITLES = {
 };
 
 let release = null;  // null = haetaan, false = haku epäonnistui
+
+// Vanha osoite: ilmoitus uudesta osoitteesta (käyttäjä 13.12.)
+if (location.hostname === "sombyduodji.github.io" && document.getElementById("moved")) document.getElementById("moved").hidden = false;
 
 function setLang(lang) {
   if (!TEXTS[lang]) lang = "fi";

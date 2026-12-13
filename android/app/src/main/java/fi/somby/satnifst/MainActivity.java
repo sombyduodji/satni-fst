@@ -34,6 +34,10 @@ import java.util.Map;
  * Valokuvan tekstistä voi hakea sanoja (tekstintunnistus, ks. Ocr).
  */
 public class MainActivity extends Activity {
+    static final int REQUEST_FILE = 43;  // Ocr: 41, 42
+    static final int REQUEST_SAVE = 44;  // varmuuskopion tallennus
+    private android.webkit.ValueCallback<Uri[]> fileCallback;
+
     private static final String HOST = "appassets.androidplatform.net";
     private static final String START_URL = "https://" + HOST + "/index.html";
 
@@ -52,6 +56,10 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private Ocr ocr;
+    /** WebViewin renderöijä kuoli (onRenderProcessGone): vanhaa WebViewiä ei tallenneta eikä tuhota uudelleen. */
+    private boolean webGone;
+    /** Renderöijän kuolemien ajat (prosessin elinajan): toistuvissa kaatumisissa ei uudelleenluontisilmukkaa (yötesti 13.12.). */
+    private static final java.util.ArrayDeque<Long> renderGone = new java.util.ArrayDeque<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,10 +91,37 @@ public class MainActivity extends Activity {
         // Tekstin koko (Asetukset → Kieli ja ulkoasu, app.js: applyTextSize): tallennettu valinta heti, ennen sivun
         // latautumista, ettei teksti hyppää; -1 = laitteen fonttikoko (Asetukset → Näyttö → Fonttikoko)
         applyTextZoom(getPreferences(MODE_PRIVATE).getInt(PREF_TEXT_ZOOM, -1));
+        // WebView:n oletusminimi 8 px rajataan ennen tekstin zoomausta: 200 %:lla alapalkin sovitettu 7,2 px nousi 16 px:iin
+        // ja "Sanastot" katkesi (outo testi 11.12.); sovitus (app.js fitNavLabels) pitää näkyvän koon itse vähintään 8 px:ssä
+        settings.setMinimumLogicalFontSize(6);
+        settings.setMinimumFontSize(6);
 
         // Ei venytystä reunojen yli vierittäessä (sovellus ei ole verkkosivu)
         web.setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
         web.setWebViewClient(new Client());
+        // Sivun tiedostonvalinta (<input type=file>): Avaa tiedosto (.satni) ja Avaa linkki -ikkunan QR-koodin kuva.
+        // Ilman tätä WebView ei avannut mitään (puhelintesti 10.12.).
+        web.setWebChromeClient(new android.webkit.WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, android.webkit.ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = callback;
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                String[] types = params.getAcceptTypes();
+                boolean image = types != null && types.length > 0 && types[0] != null && types[0].startsWith("image/");
+                // .satni-tiedostoilla ei ole omaa MIME-tyyppiä: kaikki tiedostot näkyviin
+                intent.setType(image ? "image/*" : "*/*");
+                try {
+                    startActivityForResult(intent, REQUEST_FILE);
+                } catch (ActivityNotFoundException e) {
+                    fileCallback = null;
+                    callback.onReceiveValue(null);
+                    return false;
+                }
+                return true;
+            }
+        });
         // Vain sovelluksen omat sivut latautuvat WebViewiin (ulkoiset linkit avataan muissa sovelluksissa)
         ocr = new Ocr(this, web);
         // DEV: WebView DevTools puhelintesteihin (APK ei ole debuggable, joten ei automaattisesti); BETA ja julkaisu ilman
@@ -103,7 +138,10 @@ public class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBackOrFinish);
         }
+        cleanOldCache();
         String shared = sharedText(getIntent());
+        boolean voices = voicesFile(getIntent());
+        pendingFile = voices ? null : fileText(getIntent());
         if (shared != null) {
             web.loadUrl(START_URL + "?text=" + Uri.encode(shared));
         } else if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
@@ -116,6 +154,12 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        if (voicesFile(intent)) return;  // kopioidaan taustalla, sivu avaa sen kun kopio on valmis
+        String file = fileText(intent);
+        if (file != null) {
+            openListFile(file);
+            return;
+        }
         String shared = sharedText(intent);
         if (shared == null) {
             return;
@@ -125,16 +169,149 @@ public class MainActivity extends Activity {
                 + " : location.replace('index.html?text=' + encodeURIComponent(" + text + "))", null);
     }
 
-    /** Jaa-toiminnon (SEND) teksti, muuten null. */
+    /** Omien listojen tiedosto (.satni), joka avattiin tai jaettiin sovellukseen: sivu avaa sen, kun se on ladattu. */
+    private String pendingFile;
+    // Omat listat ovat enintään 400 kt (sivu tarkistaa); varmuuskopio (.satnibackup, 10.12.) enintään 5 Mt
+    private static final int LIST_FILE_MAX = 5_000_000;
+    /** Varmuuskopion tallennus (saveFile): teksti odottaa, kunnes käyttäjä valitsee paikan. */
+    private String pendingSave;
+    /** Äänitiedosto (.satnivoices) tallennettavaksi tai jaettavaksi: sivu kirjoittaa sen paloina (binBegin/binChunk/binEnd). */
+    private java.io.File binFile, pendingSaveFile;
+    private java.io.OutputStream binOut;
+    private long binSize;
+    private static final long VOICES_MAX = 2_000_000_000L;
+    private static final byte[] VOICES_MAGIC = "SATNIVOICES\n".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+    /** Sovellukseen avattu äänitiedosto: kopio välimuistissa, sivu hakee sen osoitteesta satni-opened-voices. */
+    private boolean pendingVoices;
+
+    /** Sivu ladattu (onPageFinished): taustalla kopioitu äänitiedosto avataan heti, muuten latauksen jälkeen. */
+    private volatile boolean pageReady;
+
+    /** Vanhat väliaikaiset tiedostot pois (tietoturvakatsaus 11.12.: kameran kuva, jaettu lista, varmuuskopio ja
+     *  avattu äänitiedosto jäivät välimuistiin): kansiot share, ocr ja open, yli 10 min vanhat (meneillään oleva jako säilyy). */
+    private void cleanOldCache() {
+        final java.io.File cache = getCacheDir();
+        new Thread(() -> {
+            long old = System.currentTimeMillis() - 10 * 60 * 1000L;
+            for (String d : new String[] {"share", "ocr", "open"}) {
+                java.io.File[] fs = new java.io.File(cache, d).listFiles();
+                if (fs == null) continue;
+                for (java.io.File f : fs) if (f.isFile() && f.lastModified() < old) //noinspection ResultOfMethodCallIgnored
+                    f.delete();
+            }
+        }, "cache-clean").start();
+    }
+
+    /** Vain toisen sovelluksen content-osoite (tietoturvakatsaus 11.12.): ei file:-osoitteita eikä tämän sovelluksen
+     *  omia tarjoajia, joiden kautta toinen sovellus saisi Sátnin avaamaan omia yksityisiä tiedostojaan. */
+    private boolean foreignUri(Uri u) {
+        if (u == null || !"content".equals(u.getScheme())) return false;
+        String a = u.getAuthority();
+        return a != null && !a.startsWith(getPackageName() + ".") && !a.equals(getPackageName());
+    }
+
+    private java.io.File openedVoices() { return new java.io.File(new java.io.File(getCacheDir(), "open"), "opened.satnivoices"); }
+
+    /** Avattu (VIEW) tai jaettu (SEND) äänitiedosto: tunnistetaan alusta (nopea, käyttöliittymäsäikeessä); kopio
+     *  välimuistiin taustasäikeessä (tietoturvakatsaus 11.12.: 2 Gt:n kopio jumitti sovelluksen), sitten sivu avaa sen. */
+    private boolean voicesFile(Intent intent) {
+        if (intent == null) return false;
+        Uri u = null;
+        if (Intent.ACTION_VIEW.equals(intent.getAction())) u = intent.getData();
+        else if (Intent.ACTION_SEND.equals(intent.getAction())) { Object o = intent.getParcelableExtra(Intent.EXTRA_STREAM); if (o instanceof Uri) u = (Uri) o; }
+        if (!foreignUri(u)) return false;
+        byte[] head = new byte[VOICES_MAGIC.length];
+        try (InputStream in = getContentResolver().openInputStream(u)) {
+            if (in == null) return false;
+            int got = 0, n;
+            while (got < head.length && (n = in.read(head, got, head.length - got)) > 0) got += n;
+            if (got < head.length || !java.util.Arrays.equals(head, VOICES_MAGIC)) return false;
+        } catch (Exception e) {
+            return false;
+        }
+        final Uri src = u;
+        new Thread(() -> {
+            boolean ok = false;
+            java.io.File f = openedVoices();
+            try (InputStream in = getContentResolver().openInputStream(src)) {
+                if (in != null && (f.getParentFile().isDirectory() || f.getParentFile().mkdirs())) {
+                    long total = 0;
+                    int n;
+                    try (java.io.OutputStream out = new java.io.BufferedOutputStream(new java.io.FileOutputStream(f))) {
+                        byte[] buf = new byte[1 << 16];
+                        ok = true;
+                        while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); total += n; if (total > VOICES_MAX) { ok = false; break; } }
+                    }
+                }
+            } catch (Exception e) {
+                ok = false;
+            }
+            if (!ok) { //noinspection ResultOfMethodCallIgnored
+                f.delete(); }
+            final boolean done = ok;
+            runOnUiThread(() -> {
+                if (!done) return;
+                if (pageReady) web.evaluateJavascript("window.vxOpenNative && vxOpenNative()", null);
+                else pendingVoices = true;
+            });
+        }, "voices-copy").start();
+        return true;
+    }
+
+    private void openListFile(String text) {
+        web.evaluateJavascript("window.omOpenFileText && omOpenFileText(" + JSONObject.quote(text) + ")", null);
+    }
+
+    /** Avattu (VIEW) tai jaettu (SEND, liite) tiedosto tekstinä, enintään LIST_FILE_MAX tavua; muuten null. */
+    private String fileText(Intent intent) {
+        if (intent == null) return null;
+        Uri u = null;
+        if (Intent.ACTION_VIEW.equals(intent.getAction())) {
+            u = intent.getData();
+            if (!foreignUri(u)) return null;
+        } else if (Intent.ACTION_SEND.equals(intent.getAction()) && intent.getCharSequenceExtra(Intent.EXTRA_TEXT) == null) {
+            Object o = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+            if (o instanceof Uri) u = (Uri) o;
+        }
+        if (!foreignUri(u)) return null;
+        try (InputStream in = getContentResolver().openInputStream(u)) {
+            if (in == null) return null;
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            // Avaa sovelluksella (octet-stream, 11.12.): tunnistus alusta, ennen kuin koko tiedosto luetaan. Sátni FST:n
+            // tiedosto (.satni, .satnibackup) on JSON, jonka alussa on "satni"; muu tiedosto -> "" (sivu kertoo sen)
+            int got = 0;
+            while (got < 256 && (n = in.read(buf, got, 256 - got)) > 0) got += n;
+            String head = new String(buf, 0, got, "UTF-8").replace("\uFEFF", "").trim();
+            if (!head.startsWith("{") || !head.contains("\"satni\"")) return "";
+            out.write(buf, 0, got);
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+                if (out.size() > LIST_FILE_MAX) return null;
+            }
+            return out.toString("UTF-8");
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Jaa-toiminnon (SEND) teksti tai avattu listalinkki (VIEW https://…/satni-fst/app/#/lista/…), muuten null. */
     private static String sharedText(Intent intent) {
+        if (intent != null && Intent.ACTION_VIEW.equals(intent.getAction()) && intent.getData() != null
+                && "https".equals(intent.getData().getScheme())) {
+            String url = intent.getData().toString();
+            return url.length() > 16000 ? null : url;
+        }
         if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) {
             return null;
         }
         CharSequence text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
         if (text == null || text.toString().trim().isEmpty()) return null;
-        // Raja jo täällä (sivu käyttää enintään 4 000 merkkiä): megatavujen teksti toisesta sovelluksesta ei jumita sivua
+        // Raja jo täällä: megatavujen teksti toisesta sovelluksesta ei jumita sivua. 16 000 (tietoturvakatsaus 11.12.:
+        // 4 000 katkaisi 500 sanan listalinkin; sivu rajaa tavallisen tekstin itse 4 000 merkkiin)
         String s = text.toString();
-        return s.length() > 4000 ? s.substring(0, 4000) : s;
+        return s.length() > 16000 ? s.substring(0, 16000) : s;
     }
 
     private WindowInsets lastInsets;
@@ -286,16 +463,65 @@ public class MainActivity extends Activity {
     public void onConfigurationChanged(android.content.res.Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         applyTextZoom(getPreferences(MODE_PRIVATE).getInt(PREF_TEXT_ZOOM, -1));
+        // Alapalkin tekstit sovitetaan uuteen kokoon (outo testi 11.12.: 200 %:lla "Sanas…", kunnes sovellus käynnistettiin uudelleen)
+        web.evaluateJavascript("window.satniTextZoomChanged && satniTextZoomChanged()", null);
     }
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        web.saveState(outState);
+        if (!webGone) web.saveState(outState);
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQUEST_SAVE && pendingSaveFile != null) {
+            java.io.File src = pendingSaveFile;
+            pendingSaveFile = null;
+            Uri uri = resultCode == Activity.RESULT_OK && data != null ? data.getData() : null;
+            boolean ok = false;
+            if (uri != null) {
+                try (InputStream in = new java.io.FileInputStream(src); java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    if (out != null) {
+                        byte[] buf = new byte[1 << 16];
+                        int n;
+                        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                        ok = true;
+                    }
+                } catch (Exception e) {
+                    ok = false;
+                }
+            }
+            //noinspection ResultOfMethodCallIgnored
+            src.delete();
+            final boolean done = ok;
+            web.evaluateJavascript("window.vxSaved && vxSaved(" + done + ")", null);
+            return;
+        }
+        if (requestCode == REQUEST_SAVE) {
+            String text = pendingSave;
+            pendingSave = null;
+            Uri uri = resultCode == Activity.RESULT_OK && data != null ? data.getData() : null;
+            boolean ok = false;
+            if (uri != null && text != null) {
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                    if (out != null) { out.write(text.getBytes("UTF-8")); ok = true; }
+                } catch (Exception e) {
+                    ok = false;
+                }
+            }
+            web.evaluateJavascript("window.bkSaved && bkSaved(" + ok + ")", null);
+            return;
+        }
+        if (requestCode == REQUEST_FILE) {
+            android.webkit.ValueCallback<Uri[]> cb = fileCallback;
+            fileCallback = null;
+            if (cb != null) {
+                Uri uri = resultCode == Activity.RESULT_OK && data != null ? data.getData() : null;
+                cb.onReceiveValue(uri == null ? null : new Uri[] { uri });
+            }
+            return;
+        }
         if (!ocr.onResult(requestCode, resultCode, data)) {
             super.onActivityResult(requestCode, resultCode, data);
         }
@@ -305,7 +531,7 @@ public class MainActivity extends Activity {
      *  kuvaan; sitten edellinen haku (#/sana/...) tai aloitussivu;
      *  vasta sen jälkeen sovellus suljetaan. */
     private void goBackOrFinish() {
-        web.evaluateJavascript("(window.closeOpenDialog && closeOpenDialog()) || (window.closeFormPop && closeFormPop()) || (window.closeOcr && closeOcr())"
+        web.evaluateJavascript("(window.closeOpenDialog && closeOpenDialog()) || (window.closeFormPop && closeFormPop()) || (window.closeSuggestions && closeSuggestions()) || (window.closeOcr && closeOcr())"
                 + " || (window.backToOcr && backToOcr())"
                 + " || (window.closeDrawer ? closeDrawer() : false)", result -> {
             if ("true".equals(result)) {
@@ -331,7 +557,8 @@ public class MainActivity extends Activity {
         // Sovellus suljettiin (takaisin viimeisestä näkymästä): harjoitus loppuu
         if (isFinishing()) DrillService.control(this, DrillService.ACTION_STOP);
         ocr.close();
-        web.destroy();
+        if (localTts != null) localTts.shutdown();
+        if (!webGone) web.destroy();
         super.onDestroy();
     }
 
@@ -351,6 +578,28 @@ public class MainActivity extends Activity {
     }
 
     private class Client extends WebViewClient {
+        /**
+         * Renderöijä kuoli (Android lopetti sen muistin vähyyden vuoksi tai se kaatui). Ilman tätä Android sulki koko
+         * sovelluksen ("kill (OOM or update) wasn't handled by all associated webviews, killing application";
+         * emulaattoritesti 12.12.). Kuollut WebView poistetaan ja Activity luodaan uudelleen: sivu latautuu alusta,
+         * asetukset, listat ja historia ovat tallessa (localStorage).
+         */
+        @Override
+        public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+            if (view == web && !webGone) {
+                webGone = true;
+                if (view.getParent() instanceof android.view.ViewGroup) ((android.view.ViewGroup) view.getParent()).removeView(view);
+                view.destroy();
+                // Kuten työpöytäversiossa: enintään 3 uudelleenluontia minuutissa, sitten Activity suljetaan (muuten
+                // jatkuvasti kaatuva renderöijä loisi Activityn uudelleen sekunnin välein loputtomasti)
+                long now = android.os.SystemClock.elapsedRealtime();
+                while (!renderGone.isEmpty() && now - renderGone.peekFirst() > 60_000) renderGone.pollFirst();
+                renderGone.addLast(now);
+                if (renderGone.size() <= 3) recreate(); else finish();
+            }
+            return true;
+        }
+
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri url = request.getUrl();
@@ -378,7 +627,16 @@ public class MainActivity extends Activity {
 
         @Override
         public void onPageFinished(WebView view, String url) {
+            pageReady = true;
             showVersion(view);
+            if (pendingFile != null) {
+                openListFile(pendingFile);
+                pendingFile = null;
+            }
+            if (pendingVoices) {
+                pendingVoices = false;
+                view.evaluateJavascript("window.vxOpenNative && vxOpenNative()", null);
+            }
         }
 
         @Override
@@ -388,6 +646,18 @@ public class MainActivity extends Activity {
                 return null;  // Ääntäminen: api-giellalt.uit.no verkosta
             }
             String path = url.getPath() == null || url.getPath().equals("/") ? "index.html" : url.getPath().substring(1);
+            // Avattu äänitiedosto (voicesFile) sivulle; vain tämän sovelluksen sivu voi pyytää tätä osoitetta
+            if (path.equals("satni-opened-voices")) {
+                Map<String, String> h = new HashMap<>();
+                h.put("Cache-Control", "no-store");
+                java.io.File f = openedVoices();
+                try {
+                    h.put("Content-Length", String.valueOf(f.length()));
+                    return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, new java.io.FileInputStream(f));
+                } catch (IOException e) {
+                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h, null);
+                }
+            }
             String ext = path.contains(".") ? path.substring(path.lastIndexOf('.') + 1) : "";
             String mime = MIME_TYPES.containsKey(ext) ? MIME_TYPES.get(ext) : "application/octet-stream";
             Map<String, String> headers = new HashMap<>();
@@ -413,7 +683,43 @@ public class MainActivity extends Activity {
 
     /** Sivulle näkyvä silta (window.SatniApp): vain tekstin koko. Tallennetaan, jotta se on käytössä heti seuraavalla
      *  käynnistyksellä ennen sivun latautumista. */
+    /** Laitteen oma puhesynteesi (omien listojen sanat, joille ei ole valmista ääntä); avataan vasta tarvittaessa. */
+    private android.speech.tts.TextToSpeech localTts;
+    private volatile boolean localTtsReady;
+
     private class AppBridge {
+        /** Laitteen puhesynteesi valmiiksi (harjoituksen alussa), jotta ensimmäinen sana ehtii soida. */
+        @android.webkit.JavascriptInterface
+        public void sayPrepare() {
+            runOnUiThread(() -> {
+                if (localTts == null) {
+                    localTts = new android.speech.tts.TextToSpeech(MainActivity.this,
+                            st -> localTtsReady = st == android.speech.tts.TextToSpeech.SUCCESS);
+                }
+            });
+        }
+
+        /** Sana laitteen äänellä (fi, nb, en). false: puhesynteesiä tai kieltä ei ole, jolloin sivu näyttää vain tekstin. */
+        @android.webkit.JavascriptInterface
+        public boolean sayLocal(String lang, String text) {
+            if (!localTtsReady || text == null || text.isEmpty() || text.length() > 200) return false;
+            java.util.Locale loc = "nb".equals(lang) ? new java.util.Locale("nb", "NO")
+                    : "en".equals(lang) ? java.util.Locale.UK : new java.util.Locale("fi", "FI");
+            if (localTts.isLanguageAvailable(loc) < android.speech.tts.TextToSpeech.LANG_AVAILABLE) return false;
+            localTts.setLanguage(loc);
+            return localTts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "satni-say")
+                    == android.speech.tts.TextToSpeech.SUCCESS;
+        }
+
+        @android.webkit.JavascriptInterface
+        public void sayStop() {
+            if (localTts != null) localTts.stop();
+        }
+
+        /** DEV-sovelluksen jakolinkkien osoite (sisäinen testipalvelin, build.gradle: test-hosts.properties); muissa "". */
+        @android.webkit.JavascriptInterface
+        public String devUrl() { return BuildConfig.DEV_URL; }
+
         /** Versionumero sivulle heti latautuessa (web/boot.js), ennen ensimmäistä piirtoa. */
         @android.webkit.JavascriptInterface
         public String version() {
@@ -431,8 +737,8 @@ public class MainActivity extends Activity {
          *  alle. Lukitus kun pelinäkymä avautuu, vapautus kun se sulkeutuu (web/minipeli.js tarkkailee näkymää). */
         @android.webkit.JavascriptInterface
         public void lockPortrait(boolean on) {
-            runOnUiThread(() -> setRequestedOrientation(on ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-                    : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED));
+            // Koko sovellus on nyt pystyssä (AndroidManifest, käyttäjä 11.12.): vapautus palaa pystyasentoon
+            runOnUiThread(() -> setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT));
         }
 
         /** Natiivi soitin vain Android 10+:lla: MediaPlayer soittaa Ogg Opus -tiedostoja vasta siitä alkaen. Vanhemmilla
@@ -484,6 +790,129 @@ public class MainActivity extends Activity {
                 Intent send = new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 if (text != null && !text.isEmpty()) send.putExtra(Intent.EXTRA_TEXT, text);
+                send.setClipData(android.content.ClipData.newRawUri("", uri));
+                runOnUiThread(() -> startActivity(Intent.createChooser(send, null)));
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        /** Teksti (listan linkki tai sanalista) Androidin jakovalikkoon (omat listat, 1.5.0). */
+        @android.webkit.JavascriptInterface
+        public boolean shareText(String text) {
+            if (text == null || text.isEmpty() || text.length() > 20000) return false;
+            Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+            runOnUiThread(() -> startActivity(Intent.createChooser(send, null)));
+            return true;
+        }
+
+        /** Äänitiedosto (.satnivoices) paloina: binBegin, binChunk (base64, 1 Mt), binEnd(jaa?, keskeytä?). */
+        @android.webkit.JavascriptInterface
+        public boolean binBegin(String name) {
+            try {
+                if (binOut != null) { try { binOut.close(); } catch (IOException e) { /* jo suljettu */ } binOut = null; }
+                String safe = name == null ? "" : name.replaceAll("[^\\p{L}\\p{N}._ -]", "").trim();
+                if (!safe.endsWith(".satnivoices")) safe = "satni-fst.satnivoices";
+                java.io.File dir = new java.io.File(getCacheDir(), "share");
+                if (!dir.isDirectory() && !dir.mkdirs()) return false;
+                java.io.File[] old = dir.listFiles((d, n) -> n.endsWith(".satnivoices"));
+                if (old != null) for (java.io.File f : old) //noinspection ResultOfMethodCallIgnored
+                    f.delete();
+                binFile = new java.io.File(dir, safe);
+                binOut = new java.io.BufferedOutputStream(new java.io.FileOutputStream(binFile), 1 << 16);
+                binSize = 0;
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @android.webkit.JavascriptInterface
+        public boolean binChunk(String b64) {
+            if (binOut == null || b64 == null) return false;
+            try {
+                byte[] b = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                binSize += b.length;
+                if (binSize > VOICES_MAX) return false;
+                binOut.write(b);
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @android.webkit.JavascriptInterface
+        public boolean binEnd(boolean share, boolean abort) {
+            try {
+                if (binOut == null || binFile == null) return false;
+                binOut.close();
+                binOut = null;
+                java.io.File f = binFile;
+                binFile = null;
+                if (abort) { //noinspection ResultOfMethodCallIgnored
+                    f.delete(); return false; }
+                if (share) {
+                    Uri uri = androidx.core.content.FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
+                    Intent send = new Intent(Intent.ACTION_SEND).setType("application/octet-stream").putExtra(Intent.EXTRA_STREAM, uri)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    send.setClipData(android.content.ClipData.newRawUri("", uri));
+                    runOnUiThread(() -> startActivity(Intent.createChooser(send, null)));
+                    return true;
+                }
+                runOnUiThread(() -> {
+                    pendingSaveFile = f;
+                    Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                            .setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE, f.getName());
+                    try {
+                        startActivityForResult(intent, REQUEST_SAVE);
+                    } catch (ActivityNotFoundException e) {
+                        pendingSaveFile = null;
+                        web.evaluateJavascript("window.vxSaved && vxSaved(false)", null);
+                    }
+                });
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        /** Varmuuskopio (.satnibackup) käyttäjän valitsemaan paikkaan (järjestelmän tallennusikkuna); valmis -> bkSaved. */
+        @android.webkit.JavascriptInterface
+        public boolean saveFile(String name, String text) {
+            if (text == null || text.isEmpty() || text.length() > LIST_FILE_MAX) return false;
+            String safe = name == null ? "" : name.replaceAll("[^\\p{L}\\p{N}._ -]", "").trim();
+            if (!safe.endsWith(".satnibackup")) safe = "satni-fst.satnibackup";
+            final String fileName = safe;
+            runOnUiThread(() -> {
+                pendingSave = text;
+                Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE, fileName);
+                try {
+                    startActivityForResult(intent, REQUEST_SAVE);
+                } catch (ActivityNotFoundException e) {
+                    pendingSave = null;
+                    web.evaluateJavascript("window.bkSaved && bkSaved(false)", null);
+                }
+            });
+            return true;
+        }
+
+        /** Oma lista tiedostona (.satni, JSON) jakovalikkoon: välimuistiin ja FileProviderin kautta, lukulupa vain
+         *  vastaanottajalle. Nimestä pois polun merkit; enintään LIST_FILE_MAX tavua. */
+        @android.webkit.JavascriptInterface
+        public boolean shareFile(String name, String text) {
+            try {
+                if (text == null || text.isEmpty() || text.length() > LIST_FILE_MAX) return false;
+                String safe = name == null ? "" : name.replaceAll("[^\\p{L}\\p{N}._ -]", "").trim();
+                if (safe.isEmpty() || !(safe.endsWith(".satni") || safe.endsWith(".satnibackup"))) safe = "lista.satni";
+                java.io.File dir = new java.io.File(getCacheDir(), "share");
+                if (!dir.isDirectory() && !dir.mkdirs()) return false;
+                java.io.File f = new java.io.File(dir, safe);
+                try (java.io.FileOutputStream out = new java.io.FileOutputStream(f)) { out.write(text.getBytes("UTF-8")); }
+                Uri uri = androidx.core.content.FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
+                Intent send = new Intent(Intent.ACTION_SEND).setType("application/json").putExtra(Intent.EXTRA_STREAM, uri)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 send.setClipData(android.content.ClipData.newRawUri("", uri));
                 runOnUiThread(() -> startActivity(Intent.createChooser(send, null)));
                 return true;

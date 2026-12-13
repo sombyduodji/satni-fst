@@ -99,16 +99,50 @@ function renderHome() {
   // Tasaiset rivit (käyttäjä 04.12.): enintään kolme riviin, rivit yhtä täysiä, jokainen rivi koko leveydeltä (6 saraketta)
   const n = homeActs.length, rows = Math.ceil(n / 3), spans = [];
   for (let r = 0, left = n; r < rows; r++) { const k = Math.ceil(left / (rows - r)); for (let j = 0; j < k; j++) spans.push(6 / k); left -= k; }
-  box.innerHTML = `${nd ? `<div class="home-nd" role="note"><svg class="nd-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="13" height="24" fill="#d11231"/><rect x="13" width="3" height="24" fill="#007c40"/><rect x="16" width="3" height="24" fill="#ffc61e"/><rect x="19" width="17" height="24" fill="#005bbb"/><path d="M14.500 5.500a6.500 6.500 0 0 0 0 13" fill="none" stroke="#005bbb" stroke-width="2.200"/><path d="M14.500 5.500a6.500 6.500 0 0 1 0 13" fill="none" stroke="#d11231" stroke-width="2.200"/></svg><div><b lang="se">Sámi álbmotbeaivi</b><small>${esc(t("homeNd"))}</small></div></div>` : ""}${w ? `<div class="home-card home-wod" role="button" tabindex="0" data-home-word="${esc(w.sme_lemma)}"><div class="home-lh"><p class="home-lbl">${esc(t("homeWod"))}</p><span class="home-open">${esc(t("homeOpenCard"))} ›</span></div>
+  box.innerHTML = `${homeMoveCard()}${betaUpdCard()}${nd ? `<div class="home-nd" role="note"><svg class="nd-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="13" height="24" fill="#d11231"/><rect x="13" width="3" height="24" fill="#007c40"/><rect x="16" width="3" height="24" fill="#ffc61e"/><rect x="19" width="17" height="24" fill="#005bbb"/><path d="M14.500 5.500a6.500 6.500 0 0 0 0 13" fill="none" stroke="#005bbb" stroke-width="2.200"/><path d="M14.500 5.500a6.500 6.500 0 0 1 0 13" fill="none" stroke="#d11231" stroke-width="2.200"/></svg><div><b lang="se">Sámi álbmotbeaivi</b><small>${esc(t("homeNd"))}</small></div></div>` : ""}${w ? `<div class="home-card home-wod" role="button" tabindex="0" data-home-word="${esc(w.sme_lemma)}"><div class="home-lh"><p class="home-lbl">${esc(t("homeWod"))}</p><span class="home-open">${esc(t("homeOpenCard"))} ›</span></div>
       <div class="home-wod-row"><div><b lang="se">${esc(w.sme_lemma)}</b><em>${esc(translationOf(w, 1))}${w.pos ? ` · ${esc(wordClassLabel(w.pos, w.subtype).toLowerCase())}` : ""}</em></div>
       <button type="button" class="speak-btn home-spk" data-home-say="${esc(w.sme_lemma)}" title="${esc(t("listen"))}" aria-label="${esc(t("listen"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7"/><path d="M18.500 5.500a9 9 0 0 1 0 13"/></svg></button></div>${forms.length ? `<div class="home-forms">${forms.map(([s, l]) => `<button type="button" class="home-form" data-home-form="${esc(s)}" data-home-lemma="${esc(w.sme_lemma)}"><b lang="se">${esc(s)}</b><small>${esc(l)}</small></button>`).join("")}</div>` : ""}</div>` : ""}
     ${nx ? `<button type="button" class="home-card home-next" data-home-next><span class="home-ic i-${nx.ic}">${svg(nx.ic)}</span><span class="home-nx"><small>${esc(nx.lbl)}</small><b>${esc(nx.name)}</b>${nx.sub ? `<small>${esc(nx.sub)}</small>` : ""}</span>${nx.play ? `<span class="home-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg></span>` : `<span class="home-ar" aria-hidden="true">›</span>`}</button>` : ""}
     <div class="home-tiles">${homeActs.map((a, i) => `<button type="button" class="home-tile" data-home-act="${i}" style="grid-column: span ${spans[i]}"><span class="home-ic i-${a[1]}">${svg(a[1])}</span>${esc(a[2])}</button>`).join("")}</div>
     ${homeList(t("homeRecent"), rec.map((r) => [r.recent, r.mean || ""]), settings.history.length, "history")}
     ${homeList(t("favourites").replace(/^★\s*/, "★ "), favs, settings.favourites.length, "favourites")}
+    ${homePxCard()}
     <button type="button" class="home-auta" data-puu-open>${'<span class="home-ic i-help">' + svg("help") + "</span>"}<span><b>${esc(t("puuHelp"))}</b></span><span class="home-ar" aria-hidden="true">›</span></button>`;
   for (const b of box.querySelectorAll("[data-puu-open]")) b.onclick = () => openPuuttuvat();
   const nb = box.querySelector("[data-home-next]"); if (nb && nx) nb.onclick = (e) => { e.stopPropagation(); nx.go(); };
+}
+// Verkkosivu: loput sanamuodot (satni-px, 33 Mt) laitteelle pyynnöstä (käyttäjä 10.12.); ei sovelluksissa (mukana)
+let homePxBusy = null, homePxPct = 0;
+function homePxCard() {
+  if (IS_ANDROID || IS_DESKTOP || typeof pxWebCached === "undefined" || pxWebCached || typeof caches === "undefined"
+    || !navigator.serviceWorker || (typeof swFailed !== "undefined" && swFailed)) return "";  // lataus vaatii service workerin
+  const s = fmtBytes(PX_SIZE);
+  // Latauksen aikana edistymispalkki (automaattinen lataus ensikäynnillä ja päivityksen jälkeen, käyttäjä 10.12.)
+  const row = homePxBusy
+    ? `<div class="progress home-px-bar"><div style="width:${homePxPct}%"></div></div><p class="muted small home-px-txt">${esc(homePxBusy)}</p>`
+    : `<p class="home-px-row"><button type="button" class="chip-btn primary" data-home-px>${esc(t("pxCardBtn", s))}</button></p>`;
+  return `<div class="home-card home-px"><p class="home-lbl">${esc(t("pxCardT"))}</p><p class="muted small">${esc(t("pxCardD", s))}</p>${row}</div>`;
+}
+async function homePxRun(b, auto) {
+  if (homePxBusy) return;
+  const set = (p) => {
+    homePxPct = p; homePxBusy = t("pxCardProg", p);
+    const card = $("home-box")?.querySelector(".home-px");
+    if (!card) return;
+    const bar = card.querySelector(".home-px-bar > div"), txt = card.querySelector(".home-px-txt");
+    if (bar && txt) { bar.style.width = p + "%"; txt.textContent = homePxBusy; } else renderHome();
+  };
+  set(0);
+  let ok = false;
+  try { ok = await pxWebDownload(set); } catch (e) { ok = false; }
+  homePxBusy = null; homePxPct = 0;
+  // Automaattisesta latauksesta ilmoitus vain onnistuessa; keskeytyessä kortti tarjoaa painiketta
+  // Ensikäynnistyksen kielivalinnan aikana ilmoitus vasta valinnan jälkeen ja valitulla kielellä (UI-katselmus 10.12.)
+  const fr = $("first-run");
+  const say = () => toast(t(ok ? "pxCardDone" : "pxCardFail"));
+  if (ok || !auto) { if (fr?.open) fr.addEventListener("close", say, { once: true }); else say(); }
+  if (ok && typeof pxRefresh === "function") pxRefresh();
+  if ($("home-box")) renderHome();
 }
 // Kortti: otsikko, Kaikki (N) › kun sanoja on enemmän kuin näkyy, ja enintään neljä sanaa merkityksineen
 function homeList(title, items, total, tab) {
@@ -125,6 +159,8 @@ function homeClick(e) {
   // Muotosiru (käyttäjä 08.12.): sanakortti taivutustaulukkoon ja muoto korostettuna; ei verkkoa (ääni olisi vaatinut
   // Divvunin puhepalvelun, joka ei aina ole saatavilla)
   const fm = e.target.closest("[data-home-form]"); if (fm) { e.stopPropagation(); homeOpenForm(fm.dataset.homeLemma, fm.dataset.homeForm); return; }
+  const mv = e.target.closest("[data-home-move]"); if (mv) { e.stopPropagation(); window.bkMove?.(); return; }
+  const px = e.target.closest("[data-home-px]"); if (px) { e.stopPropagation(); homePxRun(px); return; }
   const a = e.target.closest("[data-home-act]"); if (a) { homeActs[+a.dataset.homeAct]?.[3](); return; }
   const w = e.target.closest("[data-home-word]"); if (w) search(w.dataset.homeWord);
 }
@@ -155,7 +191,8 @@ function bindHome() {
   const c = $("guide-close"); if (c) c.onclick = () => $("guide-dlg").close();
 }
 bindHome();
-{ const base = window.setUiLanguage; window.setUiLanguage = (code) => { base(code); if (!$("welcome").hidden) renderHome(); }; }
+// Myös piilossa: muuten sanakortilta tai asetuksista palatessa laatat jäivät edelliselle kielelle (testi 10.12., työpöytä)
+{ const base = window.setUiLanguage; window.setUiLanguage = (code) => { base(code); if ($("home-box")) renderHome(); }; }
 // Lisää-valikon historiasta tai suosikeista avattu sana näkymän (Peli, Sanastot, Lause, Kielioppi, Kuva …) päältä:
 // Takaisin palauttaa näkymän sellaisena kuin se jäi (käyttäjä 04.12.: palasi aloitussivulle). Sama tapa kuin pelin tuloksissa.
 {
@@ -208,3 +245,90 @@ bindHome();
   document.body.classList && new MutationObserver(again).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("change", (e) => { if (e.target.closest?.("#settings-view, #sidebar")) again(); });
 }
+
+// Asetukset: Lataa kaikki sanamuodot -kytkin (vain verkkosivulla; sovelluksissa muodot ovat mukana)
+(() => {
+  const sw = document.getElementById("px-auto"), card = document.getElementById("px-auto-card");
+  if (!sw || !card || IS_ANDROID || IS_DESKTOP || typeof caches === "undefined") return;
+  card.hidden = false;
+  sw.checked = settings.pxAuto !== false;
+  sw.addEventListener("change", () => {
+    settings.pxAuto = sw.checked; saveSettings();
+    if (sw.checked && typeof pxWebCached !== "undefined" && !pxWebCached && !homePxBusy) homePxRun(null, false);
+  });
+})();
+
+
+// --- BETA-sovellus: uusi BETA saatavilla (käyttäjä 12.12.) ---
+// Vain BETA-sovelluksissa (APK, exe, AppImage; verkon BETA päivittyy itse) ja vain, jos Asetuksissa on kytketty päälle
+// (oletuksena pois). Tarkistus aina kun sovellus avataan: satni-beta.somby.fi/satni-channel.js kertoo julkaistun BETAn
+// version. Uudempi näkyy aloitussivun ylimpänä korttina; napautus avaa GitHubin latauslinkin järjestelmän selaimessa.
+const BETA_UPD_URL = "https://satni-beta.somby.fi/satni-channel.js";
+const betaNative = () => (window.SATNI_PLATFORM === "android" || location.protocol === "satni:") &&
+  typeof channelTag === "function" && channelTag(window.SATNI_VERSION) === "BETA";
+// "1.5.0-beta.7" -> [1, 5, 0, 7]; vakaa versio on saman numeron BETAja uudempi
+const betaVer = (v) => { const m = /^(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/.exec(String(v || "").trim()); return m ? [+m[1], +m[2], +m[3], m[4] == null ? Infinity : +m[4]] : null; };
+const betaNewer = (a, b) => { const x = betaVer(a), y = betaVer(b); if (!x || !y) return false; for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+function betaAsset(v) {
+  const base = `https://github.com/sombyduodji/satni-fst/releases/download/v${v}/`;
+  if (window.SATNI_PLATFORM === "android") return base + `satni-fst-beta-${v}.apk`;
+  if (/Windows/i.test(navigator.userAgent)) return base + `satni-fst-windows-beta-${v}.zip`;
+  return base + `Satni_FST-BETA-${v}-x86_64.AppImage`;
+}
+let betaUpd = null, betaUpdSeq = 0;
+// Vanha osoite: siirtokortti uuteen (varmuuskopio.js: bkMove, käyttäjä 13.12.)
+function homeMoveCard() {
+  if (!window.bkOldSite?.() || typeof bkT !== "function") return "";
+  return `<button type="button" class="home-auta home-upd" data-home-move><span class="home-ic i-upd">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}</span><span><b>${esc(bkT("moveT"))}</b><small>${esc(bkT("moveD"))}</small></span><span class="home-ar" aria-hidden="true">›</span></button>`;
+}
+function betaUpdCard() {
+  if (!betaUpd || !settings.betaUpd || !betaNative()) return "";
+  return `<a class="home-auta home-upd" href="${esc(betaUpd.url)}" target="_blank" rel="noopener"><span class="home-ic i-upd">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>'}</span><span><b>${esc(t("betaUpdNew", betaUpd.v))}</b><small>${esc(t("betaUpdGet"))}</small></span><span class="home-ar" aria-hidden="true">›</span></a>`;
+}
+async function betaUpdCheck() {
+  const box = $("beta-set"); if (box) box.hidden = !betaNative();
+  const seq = ++betaUpdSeq;
+  if (!betaNative() || !settings.betaUpd) { betaUpd = null; if ($("home-box")) renderHome(); return; }
+  if (navigator.onLine === false) return;
+  try {
+    const r = await fetch(BETA_UPD_URL, { cache: "no-cache" });
+    if (!r.ok) return;
+    const m = /SATNI_VERSION\s*=\s*"([^"]{1,40})"/.exec((await r.text()).slice(0, 2000));
+    if (seq !== betaUpdSeq || !m) return;
+    const v = m[1].trim();
+    betaUpd = betaVer(v) && betaNewer(v, window.SATNI_VERSION) ? { v, url: betaAsset(v) } : null;
+  } catch (e) { return; /* ei verkkoa: ei korttia */ }
+  if ($("home-box")) renderHome();
+}
+window.betaUpdCheck = betaUpdCheck;
+// Kertaopas (käyttäjä 12.12.): BETA-sovelluksessa kerran ikkuna, joka kertoo tarkistuksesta ja miten sen saa päälle.
+// Ei, jos tarkistus on jo päällä. Odottaa, kunnes muut ikkunat (tervetuloa, ohjekierros, äänipaketit) on suljettu.
+const BETA_GUIDE_KEY = "satni-beta-upd-guide";
+function betaGuide(tries = 0) {
+  if (!betaNative() || settings.betaUpd) return;
+  try { if (localStorage.getItem(BETA_GUIDE_KEY)) return; } catch (e) { return; }
+  if (!db || document.querySelector("dialog[open]") || document.querySelector(".tour, .help-tour:not([hidden])")) {
+    if (tries < 40) setTimeout(() => betaGuide(tries + 1), 3000);
+    return;
+  }
+  try { localStorage.setItem(BETA_GUIDE_KEY, "1"); } catch (e) { /* yksityinen tila */ }
+  const d = document.createElement("dialog");
+  d.className = "exp-dlg om-dlg beta-guide";
+  d.innerHTML = `<h2>${esc(t("betaGuideT"))}</h2>${t("betaGuideB").map((x) => `<p>${esc(x)}</p>`).join("")}` +
+    `<div class="dialog-actions"><button type="button" class="chip-btn" data-bg="no">${esc(t("betaGuideNo"))}</button><button type="button" class="chip-btn primary" data-bg="on">${esc(t("betaGuideOn"))}</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener("close", () => setTimeout(() => d.remove(), 0));
+  d.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-bg]")?.dataset.bg;
+    if (!a) return;
+    d.close();
+    if (a !== "on") return;
+    settings.betaUpd = true; saveSettings();
+    if ($("beta-upd-toggle")) $("beta-upd-toggle").checked = true;
+    if (typeof toast === "function") toast(t("betaGuideDone"));
+    betaUpdCheck();
+  });
+  d.showModal();
+}
+setTimeout(() => betaGuide(), 5000);
+setTimeout(() => { betaUpdCheck(); }, 1500);

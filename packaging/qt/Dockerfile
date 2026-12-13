@@ -19,4 +19,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # PySide6 6.10+ vaatii uudemman glibc:n kuin Debian 11:ssä on; 6.9.3 on viimeisin yhteensopiva
-RUN pip install --no-cache-dir "pyinstaller==6.22.3" "PySide6==6.9.3" "certifi==2024.8.30"
+RUN pip install --no-cache-dir "pyinstaller==6.22.3" "PySide6==6.9.3" "certifi==2026.11.20"
