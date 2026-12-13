@@ -82,6 +82,7 @@ h3 { font-size: 17px; margin: 0 0 6px; }
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
 }
 .card:hover { border-color: var(--accent); }
+.cards.cards2 { grid-template-columns: 1fr 1fr; }
 .card strong { font-size: 18px; color: var(--accent); }
 .card .size { font-size: 13px; color: var(--muted); }
 
@@ -137,3 +138,6 @@ footer { text-align: center; padding: 28px 16px 40px; color: var(--muted); font-
 .moved { margin: 0; padding: 10px 16px; text-align: center; background: #1f6feb; }
 .moved a { color: #fff; font-weight: 600; text-decoration: none; }
 .moved a:hover { text-decoration: underline; }
+
+/* Ohjeet: kaksi korttia rinnakkain, ei viimeistä koko leveydeltä */
+@media (max-width: 860px) { .cards.cards2 > .card:last-child { grid-column: auto; } }

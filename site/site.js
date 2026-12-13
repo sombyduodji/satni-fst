@@ -65,6 +65,7 @@ const TEXTS = {
     f6h: "Suomeksi, norjaksi tai englanniksi", f6: "Käyttöliittymä suomeksi, norjaksi tai englanniksi, vaalea ja tumma teema, historia ja suosikit.",
     phonesH: "Puhelimessa",
     p1: "Sanakortti", p2: "Taivutustaulukko", p3: "Norjaksi, tumma teema", p4: "Merkitykset",
+    guidesH: "Ohjeet", guidesP: "Tulostettavat ohjeet PDF-tiedostoina.", qsH: "Pikaopas", qsD: "2 sivua: tärkeimmät toiminnot, omat listat ja jakaminen. Sopii tulostettavaksi esim. oppitunnille.", manH: "Käyttöohje", manD: "7 sivua kuvien kanssa: haku, sanastot, harjoitus, pelit, omat listat, asetukset ja varmuuskopio.", guidesOther: "Kaikki kielet:",
     downloadH: "Lataa",
     releaseLoading: "Haetaan uusinta versiota…",
     release: (v, d) => `Uusin versio ${v} (${d}). Ilmainen ja avoin, ei virallista tukea.`,
@@ -151,6 +152,7 @@ const TEXTS = {
     f6h: "På norsk, finsk eller engelsk", f6: "Brukergrensesnitt på norsk, finsk eller engelsk, lyst og mørkt tema, historikk og favoritter.",
     phonesH: "På mobilen",
     p1: "Ordkort", p2: "Bøyingstabell", p3: "Norsk, mørkt tema", p4: "Betydninger",
+    guidesH: "Veiledninger", guidesP: "Utskriftsvennlige veiledninger som PDF-filer.", qsH: "Hurtigguide", qsD: "2 sider: de viktigste funksjonene, egne lister og deling. Passer til utskrift, f.eks. i undervisningen.", manH: "Brukerveiledning", manD: "7 sider med bilder: søk, ordlister, øving, spill, egne lister, innstillinger og sikkerhetskopi.", guidesOther: "Alle språk:",
     downloadH: "Last ned",
     releaseLoading: "Henter nyeste versjon…",
     release: (v, d) => `Nyeste versjon ${v} (${d}). Gratis og åpen, uten offisiell støtte.`,
@@ -237,6 +239,7 @@ const TEXTS = {
     f6h: "Finnish, Norwegian or English", f6: "User interface in Finnish, Norwegian or English, light and dark theme, history and favourites.",
     phonesH: "On your phone",
     p1: "Word card", p2: "Inflection table", p3: "Norwegian, dark theme", p4: "Meanings",
+    guidesH: "Guides", guidesP: "Printable guides as PDF files.", qsH: "Quick start", qsD: "2 pages: the main features, your own lists and sharing. Good for printing, e.g. for a lesson.", manH: "User guide", manD: "7 pages with pictures: search, word lists, practice, games, your lists, settings and backup.", guidesOther: "All languages:",
     downloadH: "Download",
     releaseLoading: "Looking up the latest version…",
     release: (v, d) => `Latest version ${v} (${d}). Free and open source, no official support.`,
@@ -285,6 +288,11 @@ function setLang(lang) {
   const log = document.getElementById("changelog-link");
   if (log) log.href = `https://github.com/sombyduodji/satni-fst/blob/main/CHANGELOG${lang === "en" ? "" : "." + lang}.md`;
   // Norjankielisellä sivulla norjankieliset kuvat
+  // Ohjeet (PDF) sivun kielellä
+  const g = { fi: ["pikaopas", "kayttoohje"], nb: ["hurtigguide", "brukerveiledning"], en: ["quick-start", "user-guide"] }[lang];
+  const gq = document.getElementById("guide-qs"), gm = document.getElementById("guide-man");
+  if (gq) gq.href = `opas/satni-fst-${g[0]}-1.5.0.pdf`;
+  if (gm) gm.href = `opas/satni-fst-${g[1]}-1.5.0.pdf`;
   const hero = document.querySelector(".hero-shot");
   if (hero) hero.querySelector("source").srcset = `screenshots/desktop-dark-${lang === "nb" ? "nb" : "fi"}.png`;
   if (hero) hero.querySelector("img").src = `screenshots/desktop-light-${lang === "nb" ? "nb" : "fi"}.png`;
