@@ -132,3 +132,8 @@ footer { text-align: center; padding: 28px 16px 40px; color: var(--muted); font-
 }
 .older-link { margin-top: 20px; font-weight: 600; }
 .new-note { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--border, #e2e8f0); font-size: 14px; opacity: .8; }
+
+/* Vanha osoite: ilmoitus uudesta (käyttäjä 13.12.) */
+.moved { margin: 0; padding: 10px 16px; text-align: center; background: #1f6feb; }
+.moved a { color: #fff; font-weight: 600; text-decoration: none; }
+.moved a:hover { text-decoration: underline; }

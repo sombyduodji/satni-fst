@@ -3,6 +3,24 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.5.0 — 2026-12-13
+
+Your own word lists, shareable practice and games, a backup file, downloadable pronunciations, and a new address: **https://satni.somby.fi**.
+
+- **New address for the web app and home page: [satni.somby.fi](https://satni.somby.fi).** The old address still works and shows a card that takes you to the new one, bringing your favourites, history, own lists and other data along.
+- **Your own word lists** in Word lists: add words from the dictionary, practise them in Practice and play them in every game. Share a list as a link, a QR code or a `.satni` file; the receiver saves it with one tap. Built-in lists can be copied into your own. Favourites are an automatic list (★).
+- **Share a practice or a game** (for teachers): the share button in Practice and in the game menu puts the chosen topics and settings into a link or QR code.
+- **Practice in Norwegian and English** too: 3,190 cards with Norwegian audio (including 144 clock times) and 3,039 with English audio.
+- **Backup:** *Settings → Backup* saves your settings, own lists, favourites, history, practice progress and game records in one `.satnibackup` file, to restore on any device. Downloaded voices can be saved separately as a `.satnivoices` file.
+- **Sound and downloads** (*Settings*): Máhtte and Sunná are downloadable voice packs (Biret stays built in); Sámi word pronunciations in all three voices (*Top 5,000* or *Top 10,000*), and Finnish, Norwegian and English word audio for your own lists. Pronunciations play from the device when downloaded, also offline. *Check for updates* checks only when you tap it.
+- **Lause (sentence translation):** hundreds of improvements, above all Norwegian and English in both directions. Long texts are translated sentence by sentence with progress and a working *Cancel*; the text limit (300 characters by default) can be raised to 2,000. Purpose after a verb of motion: *Mii mannat ihttin vuovdái murjet* = Menemme huomenna metsään poimimaan marjoja.
+- **Search:** *Did you mean* for typing errors (*cahcci* → *čáhci*); searches work without ä/ö/æ/ø/å; English and Norwegian ignore a leading article or infinitive marker; expressions from the word lists are found (*how are you* = *Mo manná?*); a *Missing a word?* form.
+- **Dictionary:** 96 new Finnish translations from native speakers, 659 new *-vuohta* words, 2,941 compound suggestions (marked *unchecked*), labels for vulgar or offensive Spanish translations, and pronoun forms linked to the right base word again.
+- **Word card:** *Share word*; the word-list translation can be listened to; translations in other Sámi languages are marked with their language.
+- **Same layout everywhere:** the bottom bar (Home, Word lists, Practice, Games, Lause, More) on phones, tablets and desktops; Back and Esc close views. Larger tap targets and better contrast.
+- **Inari Sámi** games and word lists are fully marked as Inari Sámi in every interface language.
+- **Fixes:** the app starts with damaged settings or blocked site data; Android no longer closes when the web view crashes; many fixes for narrow screens and large text.
+
 ## 1.4.0 — 2026-12-08
 
 New word lists and games, a new start page and Practice in the bottom bar.

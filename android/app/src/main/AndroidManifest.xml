@@ -21,11 +21,14 @@
         android:label="${appLabel}"
         android:supportsRtl="false"
         android:theme="@style/AppTheme">
+        <!-- Pystyasento koko sovelluksessa (käyttäjä 11.12.: vaakatasossa kirjainrivin kanssa sisällölle jäi ~40 px).
+             Android 16+ voi ohittaa tämän suurilla näytöillä (taulutetut, avatut taittopuhelimet), mikä on hyvä. -->
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|fontScale|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -36,6 +39,55 @@
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- Omat listat (1.5.0): jaettu .satni-tiedosto (JSON) Jaa -> Sátni FST -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+            <!-- .satni-tiedoston avaus tiedostoselaimesta tai viestin liitteestä -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.satni" />
+                <data android:pathPattern=".*\\..*\\.satni" />
+                <data android:pathPattern=".*\\..*\\..*\\.satni" />
+                <!-- Varmuuskopio (.satnibackup, 10.12.) -->
+                <data android:pathPattern=".*\\.satnibackup" />
+                <data android:pathPattern=".*\\..*\\.satnibackup" />
+                <data android:pathPattern=".*\\..*\\..*\\.satnibackup" />
+                <!-- Äänet (.satnivoices, 10.12.) -->
+                <data android:pathPattern=".*\\.satnivoices" />
+                <data android:pathPattern=".*\\..*\\.satnivoices" />
+                <data android:pathPattern=".*\\..*\\..*\\.satnivoices" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/json" />
+                <!-- Viestisovellukset (WhatsApp, sähköposti) antavat tuntemattomalle .satni-päätteelle tyypin octet-stream -->
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <!-- Listalinkit (https://sombyduodji.github.io/satni-fst/app/#/lista/…): Avaa sovelluksella. Ei autoVerify:
+                 ilman assetlinks.json-tiedostoa Android avaa linkin selaimessa, ellei käyttäjä salli sovellusta asetuksista. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="sombyduodji.github.io" android:pathPrefix="/satni-fst/app" />
+            </intent-filter>
+            <!-- Uusi osoite 1.5.0:sta (käyttäjä 13.12.): https://satni.somby.fi/app/#/… -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="satni.somby.fi" android:pathPrefix="/app" />
             </intent-filter>
         </activity>
         <service
@@ -82,6 +134,10 @@
         <package android:name="fi.somby.satnifst" />
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <!-- Laitteen puhesynteesi (Google, Samsung): omien listojen suomi, norja ja englanti ilman valmista ääntä -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
     </queries>
 </manifest>

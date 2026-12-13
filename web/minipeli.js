@@ -12,14 +12,14 @@ let peliShownAt = 0;    // kysymyksen piirtohetki: heti sen jälkeen tulleet nap
 
 const PELI_TEXTS = {
   fi: {
-    statStreak: "paras putki", statModes: "peliä pelattu", statGames: "pelattua peliä", record: "ennätys", rulesBtn: "Säännöt",
+    statStreak: "paras putki", statModes: "eri peliä kokeiltu", statGames: "pelikertaa yhteensä", record: "ennätys", rulesBtn: "Säännöt",
     unfinished: (n, w) => `kesken, ${w ? `${n} p` : `${n} oikein`}`, restart: "Aloita kesken jäänyt peli alusta",
-    title: "Minipeli", pick: "Valitse peli", best: "Paras", none: "–", score: (n) => `${n} oikein`,
+    title: "Pelit", pick: "Valitse peli", best: "Paras", none: "–", score: (n) => `${n} oikein`,
     lead: "Valitse oikea käännös neljästä. Yksi väärä vastaus päättää pelin.",
     kgAsk: "Mikä muoto?", kgAskWrite: "Kirjoita muoto", kgRetry: "Elämä meni, sama sana jatkuu – yritä uudelleen", kgAuto: "Seuraava kysymys tulee itsestään", kgHints: ["Vihje: ensimmäinen vaihe", "Vihje: seuraava vaihe", "Vihje: koko muoto"], kgForm: "Muoto:", kgYouWrote: (w) => `Kirjoitit ${w}`,
-    modes: { verbs: ["Verbit", "109 sanaa"], body: ["Keho, vaatteet ja tunteet", "48 sanaa"], arki: ["Arki", "40 sanaa"], koti: ["Koti", "61 sanaa"], ruoka: ["Ruoka", "54 sanaa"], kgN: ["Taivutus: substantiivit", "Sijamuodot yksikössä ja monikossa"], kgV: ["Taivutus: verbit", "Preesens, preteriti ja kielto"], beginner: ["Aloittelija", "Yleisimmät sanat"], advanced: ["Edistynyt", "Kaikki sanat"],
+    modes: { christmas: ["Joulu", "99 sanaa"], verbs: ["Verbit", "109 sanaa"], body: ["Keho, vaatteet ja tunteet", "48 sanaa"], arki: ["Arki", "40 sanaa"], koti: ["Koti", "61 sanaa"], ruoka: ["Ruoka", "54 sanaa"], kgN: ["Taivutus: substantiivit", "Sijamuodot yksikössä ja monikossa"], kgV: ["Taivutus: verbit", "Preesens, preteriti ja kielto"], beginner: ["Aloittelija", "Yleisimmät sanat"], advanced: ["Edistynyt", "Kaikki sanat"],
       ordinals: ["Järjestysluvut", "1.–100."], time: ["Viikonpäivät, vuodenajat ja kuukaudet", "Biret sanoo oikean vastauksen"],
-      colours: ["Värit", "9 väriä"], questions: ["Kysymyssanat", "Biret sanoo oikean vastauksen"], animals: ["Eläimet", "31 eläintä"], berries: ["Marjat, hedelmät ja kasvikset", "33 sanaa"], nearfar: ["Osoittavat sanat", "dát, diet, duot, dot, dákkár …"],
+      colours: ["Värit", "9 väriä"], questions: ["Kysymyssanat", "Biret sanoo oikean vastauksen"], animals: ["Eläimet", "31 eläintä"], berries: ["Marjat, hedelmät ja kasvikset", "33 sanaa"], nearfar: ["Lähellä ja kaukana", "15 sanaa"],
       daytime: ["Vuorokausi", "25 sanaa"], beforeafter: ["Ennen ja jälkeen", "12 sanaa"], family: ["Perhe ja suku", "18 sanaa"], pronouns: ["Pronominit", "9 sanaa"], possessive: ["Omistusliitteet: eadnán", "33 sanaa"], tobe: ["Olla: leat", "18 sanaa"], greetings: ["Tervehdykset", "39 sanaa"],  weather: ["Sää ja lumi", "18 sanaa"], herethere: ["Täällä ja tuolla", "17 sanaa"],  smallwords: ["Sidesanat ja pikkusanat", "38 sanaa"],  plants: ["Puut ja kasvit", "27 sanaa"], fishing: ["Kalastus ja metsästys", "42 sanaa"],
       clock: ["Kellonajat", "Tasan ja puoli, sitten vartit ja viiden minuutin välein"] },
     clockListen: "Kuuntele ja valitse kello", clockAsk: "Paljonko kello on?", clockAgain: "Kuuntele uudelleen", clockText: "Näytä teksti", seeList: "Katso sanasto",
@@ -30,10 +30,10 @@ const PELI_TEXTS = {
     askSme: "Mitä tämä on suomeksi?", askUi: (l) => `Mikä on ${l}`, inLang: { sme: "saameksi", smn: "inarinsaameksi" }, over: "Peli päättyi", correctWas: "Oikea vastaus:",
     again: "Pelaa uudelleen", menu: "Valitse toinen peli", home: "Etusivulle", top: "Parhaat tulokset",
     newBest: "Uusi ennätys!", youAnswered: "Vastasit:", resumeQ: "Jatketaanko keskeneräistä peliä?", resume: "Jatka", fresh: "Uusi peli",
-    report: "Ilmoita virheestä", streak: "Putki", mute: "Mykistä pelin äänet", unmute: "Pelin äänet päälle",
+    report: "Ilmoita virheestä", prevWords: "Edelliset sanat", streak: "Putki", mute: "Mykistä pelin äänet", unmute: "Pelin äänet päälle",
     style: "Pelitapa", choose: "valitse", write: "kirjoita", listen: "kuuntele", askListen: "Mitä sana tarkoittaa?", askDict: "Kirjoita kuulemasi sana saameksi", timeUp: "Aika loppui!", timeLeft: "Aikaa jäljellä (s)", timedRule: "60 sekuntia: väärä vastaus −3 s, viisi oikein peräkkäin +2 s", replay: "Kuuntele uudelleen", noAudio: "Ääni ei toiminut. Kuuntele uudelleen tai valitse arvaamalla.", points: (n) => `${n} ${n === 1 ? "piste" : "pistettä"}`,
     leadWrite: "Kirjoita sana saameksi. Vihje maksaa pisteen, samoin puuttuvat tarkkeet ja vain osin sopiva sana. Väärä sana päättää pelin.",
-    askWrite: (l) => `Kirjoita ${l}`, allWords: (n) => `Kaikki ${n} sanaa`, count: (n) => `${n} sanaa`, times: (n) => `${n} aikaa`, samiLang: "Kieli", experimental: "kokeellinen", check: "Tarkista", inputLabel: "Vastauksesi saameksi", almost: "Melkein!", nearly: "Lähellä!", better: "Tähän sopii paremmin:",
+    askWrite: (l) => `Kirjoita ${l}`, allWords: (n) => `Kaikki ${n} ${n === 1 ? "sana" : "sanaa"}`, count: (n) => `${n} ${n === 1 ? "sana" : "sanaa"}`, times: (n) => `${n} aikaa`, samiLang: "Kieli", experimental: "kokeellinen", check: "Tarkista", inputLabel: "Vastauksesi saameksi", almost: "Melkein!", nearly: "Lähellä!", better: "Tähän sopii paremmin:",
     youWrote: "Kirjoitit:", letters: (n) => `${n} kirjainta`,
     hints: ["Vihje: kirjainten määrä", "Vihje: ensimmäinen kirjain", "Vihje: Biret sanoo sanan"], listenAgain: "Kuuntele uudelleen",
     keys: "Saamen kirjaimet", hideKeys: "Piilota saamen kirjaimet", showKeys: "Näytä saamen kirjaimet",
@@ -41,14 +41,14 @@ const PELI_TEXTS = {
     kbdLink: "Näin lisäät sen", close: "Sulje",
   },
   nb: {
-    statStreak: "beste rekke", statModes: "spill prøvd", statGames: "spill spilt", record: "rekord", rulesBtn: "Regler",
+    statStreak: "beste rekke", statModes: "ulike spill prøvd", statGames: "spill totalt", record: "rekord", rulesBtn: "Regler",
     unfinished: (n, w) => `uferdig, ${w ? `${n} p` : `${n} riktige`}`, restart: "Start det uferdige spillet på nytt",
-    title: "Minispill", pick: "Velg spill", best: "Best", none: "–", score: (n) => `${n} riktige`,
+    title: "Spill", pick: "Velg spill", best: "Best", none: "–", score: (n) => `${n} riktige`,
     lead: "Velg riktig oversettelse av fire. Ett feil svar avslutter spillet.",
     kgAsk: "Hvilken form?", kgAskWrite: "Skriv formen", kgRetry: "Et liv gikk tapt, samme ord fortsetter – prøv igjen", kgAuto: "Neste spørsmål kommer av seg selv", kgHints: ["Hint: første steg", "Hint: neste steg", "Hint: hele formen"], kgForm: "Form:", kgYouWrote: (w) => `Du skrev ${w}`,
-    modes: { verbs: ["Verb", "109 ord"], body: ["Kropp, klær og følelser", "48 ord"], arki: ["Hverdag", "40 ord"], koti: ["Hjemme", "61 ord"], ruoka: ["Mat", "54 ord"], kgN: ["Bøying: substantiv", "Kasus i entall og flertall"], kgV: ["Bøying: verb", "Presens, preteritum og nektelse"], beginner: ["Nybegynner", "De vanligste ordene"], advanced: ["Viderekommen", "Alle ordene"],
+    modes: { christmas: ["Jul", "99 ord"], verbs: ["Verb", "109 ord"], body: ["Kropp, klær og følelser", "48 ord"], arki: ["Hverdag", "40 ord"], koti: ["Hjemme", "61 ord"], ruoka: ["Mat", "54 ord"], kgN: ["Bøying: substantiv", "Kasus i entall og flertall"], kgV: ["Bøying: verb", "Presens, preteritum og nektelse"], beginner: ["Nybegynner", "De vanligste ordene"], advanced: ["Viderekommen", "Alle ordene"],
       ordinals: ["Ordenstall", "1.–100."], time: ["Ukedager, årstider og måneder", "Biret sier riktig svar"],
-      colours: ["Farger", "9 farger"], questions: ["Spørreord", "Biret sier riktig svar"], animals: ["Dyr", "31 dyr"], berries: ["Bær, frukt og grønnsaker", "33 ord"], nearfar: ["Påpekende ord", "dát, diet, duot, dot, dákkár …"],
+      colours: ["Farger", "9 farger"], questions: ["Spørreord", "Biret sier riktig svar"], animals: ["Dyr", "31 dyr"], berries: ["Bær, frukt og grønnsaker", "33 ord"], nearfar: ["Nær og fjern", "15 ord"],
       daytime: ["Døgnet", "25 ord"], beforeafter: ["Før og etter", "12 ord"], family: ["Familie og slekt", "18 ord"], pronouns: ["Pronomen", "9 ord"], possessive: ["Eiendomssuffiks: eadnán", "33 ord"], tobe: ["Å være: leat", "18 ord"], greetings: ["Hilsener", "39 ord"],  weather: ["Vær og snø", "18 ord"], herethere: ["Her og der", "17 ord"],  smallwords: ["Bindeord og småord", "38 ord"],  plants: ["Trær og planter", "27 ord"], fishing: ["Fiske og jakt", "42 ord"],
       clock: ["Klokkeslett", "Hel og halv, så kvarter og hvert femte minutt"] },
     clockListen: "Lytt og velg klokka", clockAsk: "Hva er klokka?", clockAgain: "Lytt igjen", clockText: "Vis teksten", seeList: "Se ordlisten",
@@ -59,7 +59,7 @@ const PELI_TEXTS = {
     askSme: "Hva er dette på norsk?", askUi: (l) => `Hva heter det på ${l}`, inLang: { sme: "samisk", smn: "enaresamisk" }, over: "Spillet er over", correctWas: "Riktig svar:",
     again: "Spill igjen", menu: "Velg et annet spill", home: "Til forsiden", top: "Beste resultater",
     newBest: "Ny rekord!", youAnswered: "Du svarte:", resumeQ: "Vil du fortsette spillet du ikke ble ferdig med?", resume: "Fortsett", fresh: "Nytt spill",
-    report: "Meld fra om feil", streak: "Rekke", mute: "Slå av lyden i spillet", unmute: "Slå på lyden i spillet",
+    report: "Meld fra om feil", prevWords: "Forrige ord", streak: "Rekke", mute: "Slå av lyden i spillet", unmute: "Slå på lyden i spillet",
     style: "Spillmåte", choose: "velg", write: "skriv", listen: "lytt", askListen: "Hva betyr ordet?", askDict: "Skriv ordet du hører på samisk", timeUp: "Tiden er ute!", timeLeft: "Tid igjen (s)", timedRule: "60 sekunder: feil svar −3 s, fem riktige på rad +2 s", replay: "Lytt igjen", noAudio: "Lyden virket ikke. Lytt igjen eller gjett.", points: (n) => `${n} poeng`,
     leadWrite: "Skriv ordet på samisk. Et hint koster ett poeng, det samme gjør manglende diakritiske tegn og et ord som bare passer delvis. Feil ord avslutter spillet.",
     askWrite: (l) => `Skriv på ${l}`, allWords: (n) => `Alle ${n} ord`, count: (n) => `${n} ord`, times: (n) => `${n} tider`, samiLang: "Språk", experimental: "eksperimentell", check: "Sjekk", inputLabel: "Svaret ditt på samisk", almost: "Nesten!", nearly: "Nesten riktig!", better: "Her passer bedre:",
@@ -70,16 +70,16 @@ const PELI_TEXTS = {
     kbdLink: "Slik legger du det til", close: "Lukk",
   },
   en: {
-    statStreak: "best streak", statModes: "games tried", statGames: "games played", record: "record", rulesBtn: "Rules",
+    statStreak: "best streak", statModes: "different games tried", statGames: "games played in total", record: "record", rulesBtn: "Rules",
     unfinished: (n, w) => `unfinished, ${w ? `${n} p` : `${n} right`}`, restart: "Start the unfinished game again",
-    title: "Mini game", pick: "Choose a game", best: "Best", none: "–", score: (n) => `${n} right`,
+    title: "Games", pick: "Choose a game", best: "Best", none: "–", score: (n) => `${n} right`,
     lead: "Choose the right translation of four. One wrong answer ends the game.",
     kgAsk: "Which form?", kgAskWrite: "Write the form", kgRetry: "You lost a life, the same word continues – try again", kgAuto: "The next question comes by itself", kgHints: ["Hint: first step", "Hint: next step", "Hint: the whole form"], kgForm: "Form:", kgYouWrote: (w) => `You wrote ${w}`,
-    modes: { verbs: ["Verbs", "109 words"], body: ["Body, clothes and feelings", "48 words"], arki: ["Everyday", "40 words"], koti: ["Home", "61 words"], ruoka: ["Food", "54 words"], kgN: ["Inflection: nouns", "Cases in singular and plural"], kgV: ["Inflection: verbs", "Present, past and negation"], beginner: ["Beginner", "The most common words"], advanced: ["Advanced", "All words"],
+    modes: { christmas: ["Christmas", "99 words"], verbs: ["Verbs", "109 words"], body: ["Body, clothes and feelings", "48 words"], arki: ["Everyday", "40 words"], koti: ["Home", "61 words"], ruoka: ["Food", "54 words"], kgN: ["Inflection: nouns", "Cases in singular and plural"], kgV: ["Inflection: verbs", "Present, past and negation"], beginner: ["Beginner", "The most common words"], advanced: ["Advanced", "All words"],
       ordinals: ["Ordinal numbers", "1st–100th"], time: ["Days, seasons and months", "Biret says the right answer"],
-      colours: ["Colours", "9 colours"], questions: ["Question words", "Biret says the right answer"], animals: ["Animals", "31 animals"], berries: ["Berries, fruit and vegetables", "33 words"], nearfar: ["Demonstratives", "dát, diet, duot, dot, dákkár …"],
-      daytime: ["Times of day", "25 words"], beforeafter: ["Before and after", "12 words"], family: ["Family and relatives", "18 words"], pronouns: ["Pronouns", "9 words"], possessive: ["Possessive suffixes: eadnán", "33 words"], tobe: ["To be: leat", "18 words"], greetings: ["Greetings", "39 words"],  weather: ["Weather and snow", "18 words"], herethere: ["Here and there", "17 words"],  smallwords: ["Linking and little words", "38 words"],  plants: ["Trees and plants", "27 words"], fishing: ["Fishing and hunting", "42 words"],
-      clock: ["Clock times", "O'clock and half, then quarters and every five minutes"] },
+      colours: ["Colours", "9 colours"], questions: ["Question words", "Biret says the right answer"], animals: ["Animals", "31 animals"], berries: ["Berries, fruit and vegetables", "33 words"], nearfar: ["Near and far", "15 words"],
+      daytime: ["Times of day", "25 words"], beforeafter: ["Before and after", "12 words"], family: ["Family and relatives", "18 words"], pronouns: ["Pronouns", "9 words"], possessive: ["Possessive suffixes: eadnán", "33 words"], tobe: ["To be: leat", "18 words"], greetings: ["Greetings", "39 words"],  weather: ["Weather and snow", "18 words"], herethere: ["Here and there", "17 words"],  smallwords: ["Conjunctions and small words", "38 words"],  plants: ["Trees and plants", "27 words"], fishing: ["Fishing and hunting", "42 words"],
+      clock: ["Clock times", "Full and half hours, then quarter hours and every five minutes"] },
     clockListen: "Listen and pick the clock", clockAsk: "What time is it?", clockAgain: "Listen again", clockText: "Show text", seeList: "See the word list",
     groups: { words: "Words", cats: "Topics" }, groupSub: { words: "Dictionary words on two levels", cats: "Short topic games" },
     lives3: "3 lives", lives1: "One try", livesLabel: "Lives", livesRule: "the third wrong answer ends the game", livesLeft: (n) => `${n} ${n === 1 ? "life" : "lives"} left`, played: "Words in this game", openCard: "Open the word card", listenTo: "Listen",
@@ -88,10 +88,10 @@ const PELI_TEXTS = {
     askSme: "What is this in English?", askUi: (l) => `What is it ${l}`, inLang: { sme: "in Sámi", smn: "in Inari Sámi" }, over: "Game over", correctWas: "Right answer:",
     again: "Play again", menu: "Choose another game", home: "To the start page", top: "Best results",
     newBest: "New record!", youAnswered: "You answered:", resumeQ: "Continue the unfinished game?", resume: "Continue", fresh: "New game",
-    report: "Report an error", streak: "Streak", mute: "Mute the game sounds", unmute: "Turn the game sounds on",
+    report: "Report an error", prevWords: "Previous words", streak: "Streak", mute: "Mute the game sounds", unmute: "Turn the game sounds on",
     style: "How to play", choose: "choose", write: "write", listen: "listen", askListen: "What does the word mean?", askDict: "Write the word you hear in Sámi", timeUp: "Time's up!", timeLeft: "Time left (s)", timedRule: "60 seconds: a wrong answer costs 3 s, five right in a row add 2 s", replay: "Listen again", noAudio: "The sound didn't play. Listen again or guess.", points: (n) => `${n} ${n === 1 ? "point" : "points"}`,
     leadWrite: "Write the word in Sámi. A hint costs a point, and so do missing diacritics and a word that only partly fits. A wrong word ends the game.",
-    askWrite: (l) => `Write it ${l}`, allWords: (n) => `All ${n} words`, count: (n) => `${n} words`, times: (n) => `${n} times`, samiLang: "Language", experimental: "experimental", check: "Check", inputLabel: "Your answer in Sámi", almost: "Almost!", nearly: "Close!", better: "A better fit here:",
+    askWrite: (l) => `Write it ${l}`, allWords: (n) => `All ${n} ${n === 1 ? "word" : "words"}`, count: (n) => `${n} ${n === 1 ? "word" : "words"}`, times: (n) => `${n} ${n === 1 ? "time" : "times"}`, samiLang: "Language", experimental: "experimental", check: "Check", inputLabel: "Your answer in Sámi", almost: "Almost!", nearly: "Close!", better: "A better fit here:",
     youWrote: "You wrote:", letters: (n) => `${n} letters`,
     hints: ["Hint: number of letters", "Hint: first letter", "Hint: Biret says the word"], listenAgain: "Listen again",
     keys: "Sámi letters", hideKeys: "Hide Sámi letters", showKeys: "Show Sámi letters",
@@ -126,6 +126,7 @@ const PELI_MODES = [
   // Ruoka ja Koti (1.4.0): yksi peli koko ryhmästä (käyttäjä 05.12.: 7–9 sanan pelit olivat liian helppoja)
   { id: "ruoka", group: "cats", color: "yellow" },
   { id: "koti", group: "cats", color: "red" },
+  { id: "christmas", group: "cats", color: "green" },
   // Verbit, Keho ja vaatteet, Tunteet (1.4.0)
   { id: "verbs", group: "cats", color: "yellow" },
   { id: "body", group: "cats", color: "red" },
@@ -143,6 +144,8 @@ const PELI_SAMI = {
 const peliSamiEnabled = () => !!settings.gameSmn && !!(peli && peli.smn);
 const peliMenuSami = () => (peliSamiEnabled() && peliStore.get("satni-peli-sami", "sme") === "smn" ? "smn" : "sme");
 const peliSamiOf = (run) => (run && run.sami === "smn" ? "smn" : "sme");
+// Pelin saamen sanojen kielimerkintä: inari "smn", pohjoissaame "se" (kielitesti 12.12.: inarin vaihtoehdot ja syöte olivat lang="se")
+const peliSL = (run = peliRun) => (peliSamiOf(run) === "smn" ? "smn" : "se");
 const peliSet = (sami) => (sami === "smn" ? peli.smn : peli);
 // Käyttöliittymän kielen sarake pelin sanoissa: [saame, suomi, norja, ...]; englanniksi norjan paikalle englanti
 // (minipeli.json: en = saamen sana -> englanti), ja sana ilman englantia jää pois
@@ -157,10 +160,19 @@ const peliIsClock = (mode) => PELI_CLOCK.includes(mode);
 // Guldal: ei Aloittelija- eikä Edistynyt-pelejä (käyttäjä 05.12.): tuhansista sanoista vain osalla on äänite, joten peli
 // kattaisi vain osan sanoista; aihepelien sanoilla on äänet
 const peliIsKg = (mode) => mode === "kgN" || mode === "kgV";
+// 09.12.: Aloittelija ja Edistynyt Guldaliin, kun vähintään 90 % niiden sanoista on äänite (Divvunin äänet kaikille
+// 767 puuttuneelle haettu 09.12.; ennen 50 % / 29 %). Laskettu kerran äänen mukaan.
+const peliShareCache = new Map();
+function peliAudioShare(mode, sami) {
+  const k = `${mode}|${sami}|${peliVoiceName()}|${sanastoLang()}`;
+  if (!peliSay) return 0;  // ääni-indeksi ei vielä ladattu: ei välimuistiin
+  if (!peliShareCache.has(k)) { const all = peliPoolAll(mode, sami).length; peliShareCache.set(k, all ? peliPool(mode, sami, true).length / all : 0); }
+  return peliShareCache.get(k);
+}
 // Kellonajat ei Čálessa (käyttäjä 05.12.: monisanaiset ajat liian työläitä kirjoittaa); Vállje (luku) ja Guldal (kuuntelu)
 // Taivutus: vain pohjoissaame, ei Guldalia (muodoilla ei ole äänitteitä), ja vain kun Kieliopin BETA-kytkin on päällä
 // Sanelu kuten Guldal (vain äänitetyt sanat); Taivutus ei 60 sekunnin haasteessa (vastauksen sääntö näkyy 5 s)
-const peliModesFor = (sami) => PELI_MODES.filter((m) => m.group === "kg" ? sami === "sme" && !peliAudioOnly(sami) && !peliTimed && !!window.kgPeli?.ok() : (peliAudioOnly(sami) && !peliIsClock(m.id) ? m.group !== "words" && peliPool(m.id, sami, true).length >= 4 : true) &&
+const peliModesFor = (sami) => PELI_MODES.filter((m) => m.group === "kg" ? sami === "sme" && !peliAudioOnly(sami) && !peliTimed && !!window.kgPeli?.ok() : (peliAudioOnly(sami) && !peliIsClock(m.id) ? (m.group !== "words" || peliAudioShare(m.id, sami) >= 0.9) && peliPool(m.id, sami, true).length >= 4 : true) &&
   (m.group === "words" || (peliIsClock(m.id) ? sami === "sme" && !!(peli && peli.clock) && !peliWrite : (peliSet(sami).cats[m.id] || []).length)));
 
 // Pelitilojen kuvakkeet (sanastojen kuvakkeiden tyyliin): taimi, vuori, luvut, kalenteri, paletti, tassu
@@ -173,7 +185,7 @@ const PELI_MODE_ICON = {
   berries: '<circle cx="8.3" cy="15.2" r="3.6"/><circle cx="15.7" cy="15.2" r="3.6"/><circle cx="12" cy="9.2" r="3.6"/><path d="M12 5.6c.3-1.6 1.4-2.6 3.2-2.9"/>',
   animals: '<circle cx="7.5" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="16.5" cy="9" r="1.8"/><path d="M12 11.5c-3 0-5.5 3.5-5.5 5.6 0 1.6 1.3 2.4 2.7 2.4 1.1 0 1.8-.6 2.8-.6s1.7.6 2.8.6c1.4 0 2.7-.8 2.7-2.4 0-2.1-2.5-5.6-5.5-5.6z"/>',
 };
-const PELI_MODE_SANASTO_ICON = { ruoka: "bread", koti: "house", verbs: "run", body: "hand", ordinals: "numbers", time: "month", colours: "palette", questions: "question", nearfar: "pointer",
+const PELI_MODE_SANASTO_ICON = { christmas: "star", ruoka: "bread", koti: "house", verbs: "run", body: "hand", ordinals: "numbers", time: "month", colours: "palette", questions: "question", nearfar: "pointer",
   daytime: "clock", beforeafter: "hourglass", family: "family", pronouns: "person", possessive: "family", tobe: "person", greetings: "greet", weather: "snow", herethere: "place", smallwords: "link", arki: "bag", plants: "tree", fishing: "fish" };
 const peliModeIcon = (id) => PELI_MODE_ICON[id]
   ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PELI_MODE_ICON[id]}</svg>`
@@ -214,7 +226,10 @@ async function loadPeli() {
     peli = await (await fetch("data/minipeli.json")).json();
     // Kellonajat (kello.py): ilman tiedostoa kellopelit vain puuttuvat valikosta
     try { const r = await fetch("data/kello.json"); if (r.ok) peli.clock = (await r.json()).rows; } catch (e) { /* ei kellopeliä */ }
+    if (window.omSyncPeli) window.omSyncPeli();  // omat listat pelitiloiksi (omat.js)
   }
+  // Omien listojen aiheet (peliTopics): Sanastojen listat mukaan; peli toimii ilman niitäkin
+  if (typeof loadSanastot === "function") { try { await loadSanastot(); } catch (e) { /* ei sanastoja */ } }
   // Guldal: mukana tulevien äänten hakemisto (audio/s/index.json), jotta pelataan vain sanoilla, joilla on ääni
   if (typeof sayIndexReady === "function") { try { peliSay = await sayIndexReady(); } catch (e) { /* ei ääniä */ } }
   return peli;
@@ -222,7 +237,7 @@ async function loadPeli() {
 
 let peliSay = null;
 // Guldal-tavan sanat: valitulla äänellä (Biret, Máhtte, Sunná) sovelluksen mukana tuleva äänite
-const peliVoiceName = () => (typeof VOICES !== "undefined" && VOICES[settings.voice]) || "biret";
+const peliVoiceName = () => (window.vpVoice ? window.vpVoice() : (typeof VOICES !== "undefined" && VOICES[settings.voice]) || "biret");
 const peliHasAudio = (sme) => !!(peliSay && peliSay[peliVoiceName()] && peliSay[peliVoiceName()][sme] != null);
 const peliVariantMap = {};
 const peliVariants = (sami = "sme") => peliVariantMap[sami] ||
@@ -245,7 +260,87 @@ function peliPoolAll(mode, sami = "sme") {
   }
   // Aika-aiheessa 5. kenttä = järjestysnumero Biretin palauteäänelle (audio/peli/aika-<i>-ok|no.ogg)
   // Indeksi ennen englannin suodatusta: Biretin äänitteet ovat alkuperäisen listan järjestyksessä
-  return peliLangWords((set.cats[mode] || []).map((w, i) => [w[0], w[1], w[2], mode === "time" ? w[3] : mode, i]), set, mode);
+  // Oma lista (omat.js): 4. kenttä sanaluokka, jotta väärät vaihtoehdot voi hakea pelin koko sanastosta (peliQuestion)
+  const own = String(mode).startsWith("oma-");
+  return peliLangWords((set.cats[mode] || []).map((w, i) => [w[0], w[1], w[2], mode === "time" || own ? w[3] || mode : mode, i]), set, mode);
+}
+// Omien listojen aiheet (käyttäjä 10.12.): sanan väärät vaihtoehdot ensin samasta aiheesta (värit, ruoka, eläimet…),
+// jotta oikeaa ei voi päätellä aiheen perusteella. Aiheet: pelin aihepelit (cats), pelin sanojen Sanastot-ryhmä (s:<lista>)
+// ja Sanastojen listat (vain pohjoissaame). Muodot ja lausekkeet (leat, omistus, kellonajat) eivät ole aiheita.
+const PELI_TOPIC_SKIP = new Set(["c:time", "c:tobe", "c:possessive", "s:leat", "s:omistus", "s:kellonajat"]);
+// Tilanne- ja sekalistat (arki, kaupassa, pankissa…): sanat eri aiheista, joten niistä vasta todellisten aiheiden jälkeen
+const PELI_TOPIC_WEAK = new Set(["c:arki", "c:smallwords", "c:verbs", "c:greetings", "c:questions", "s:kaupassa", "s:pankissa",
+  "s:liikkeella", "s:verbit", "s:sidesanat", "s:aikasanat", "s:tervehdykset", "s:kysymykset"]);
+let peliTopicCache = null;
+function peliTopics(sami) {
+  const lang = sanastoLang(), n = Array.isArray(sanastot) ? sanastot.length : 0, key = `${sami}|${lang}|${n}`;
+  if (peliTopicCache?.key === key) return peliTopicCache;
+  const set = peliSet(sami), ui = peliUi(), byWord = new Map(), groups = new Map(), posOf = new Map();
+  for (const w of set.words || []) if (/^(N|V|A|Adv)$/.test(w[3] || "")) posOf.set(w[0], w[3]);
+  const add = (g, e) => {
+    if (PELI_TOPIC_SKIP.has(g) || !e[0] || !e[ui]) return;
+    let a = groups.get(g);
+    if (!a) groups.set(g, (a = []));
+    if (a.some((x) => x[0] === e[0])) return;
+    a.push(e);
+    let t = byWord.get(e[0]);
+    if (!t) byWord.set(e[0], (t = new Set()));
+    t.add(g);
+  };
+  for (const [cat, list] of Object.entries(set.cats || {})) {
+    if (cat.startsWith("oma-")) continue;
+    for (const w of peliLangWords(list, set, cat)) add("c:" + cat, [w[0], w[1], w[2], posOf.get(w[0]) || ""]);
+  }
+  for (const w of peliLangWords(set.words || [], set)) if (String(w[3]).startsWith("s:")) add(w[3], [w[0], w[1], w[2], ""]);
+  if (sami !== "smn" && n) for (const l of sanastot) for (const r of l.rows || []) for (const x of r.sme || []) {
+    if (!x || !x.w || !x.w[0]) continue;
+    const fi = x.fi || r.fi?.[0] || "", other = (lang === "en" ? x.en || r.en?.[0] : x.nb || r.nb?.[0]) || "";
+    add("s:" + l.id, [x.w[0], fi, other, posOf.get(x.w[0]) || ""]);
+  }
+  // Sanaluokka sanakirjasta niille aiheiden sanoille, joilla sitä ei pelin sanoissa ole (Sanastot, aihepelit): verbille ei
+  // tarjota substantiivia (testi 10.12.: syödä -> haarukka). Pohjoissaamen sanakirja; ilman tietokantaa ilman sanaluokkaa.
+  try {
+    const miss = [...new Set([...groups.values()].flat().filter((e) => !e[3]).map((e) => e[0]))];
+    const found = new Map();
+    for (let i = 0; sami !== "smn" && typeof all === "function" && i < miss.length; i += 400) {
+      const part = miss.slice(i, i + 400);
+      for (const r of all(`SELECT sme_lemma, pos FROM dictionary WHERE sme_lemma IN (${part.map(() => "?").join(",")}) AND pos IN ('N','V','A','Adv')`, part))
+        if (!found.has(r.sme_lemma)) found.set(r.sme_lemma, r.pos);
+    }
+    for (const list of groups.values()) for (const e of list) if (!e[3] && found.has(e[0])) e[3] = found.get(e[0]);
+  } catch (e) { /* ei tietokantaa: sanaluokat pelin sanoista */ }
+  return (peliTopicCache = { key, byWord, groups });
+}
+// Sanan aiheiden muut sanat: ensin aihe, jossa on eniten saman oman listan sanoja (lista kertoo, mitä aihetta tarkoitetaan:
+// leipä ruokalistalla on ruokaa, ei kaupan sanastoa), aiheen sisällä sekoitettuna; sanaluokka sama, kun se tiedetään molemmista
+function peliTopicWords(sami, item, listWords) {
+  const tp = peliTopics(sami), ui = peliUi(), inList = new Set(listWords || []);
+  const score = (g) => (tp.groups.get(g) || []).reduce((n, e) => n + (inList.has(e[0]) ? 1 : 0), 0);
+  const rank = (gs) => [...gs].map((g) => [g, PELI_TOPIC_WEAK.has(g) ? 0 : 1, score(g), Math.random()])
+    .sort((x, y) => y[1] - x[1] || y[2] - x[2] || x[3] - y[3]).map((x) => x[0]);
+  // Yksi sana -> vain yhden sanan vaihtoehdot (testi 10.12.: joulusanalle tarjottiin "Sávvat buriid juovllaid…" ja
+  // "lávlut juovlalávlagiid"); lauseke saa lausekkeita
+  const words = (x) => String(x || "").trim().split(/\s+/).length;
+  const single = words(item[0]) === 1 && words(item[ui]) === 1;
+  const pos = /^(N|V|A|Adv)$/.test(item[3] || "") ? item[3] : "";
+  const seen = new Set([item[0]]), out = [];
+  const take = (gs) => {
+    for (const g of gs) for (const e of shuffle([...(tp.groups.get(g) || [])])) {
+      if (seen.has(e[0]) || (pos && e[3] && e[3] !== pos) || /[!?]/.test(e[0] + e[ui])) continue;
+      if (single && (words(e[0]) > 1 || words(e[ui]) > 1)) continue;
+      seen.add(e[0]);
+      out.push(e);
+    }
+  };
+  take(rank(tp.byWord.get(item[0]) || []));
+  // Listan pääaihe (vähintään kaksi listan sanaa samassa aiheessa) myös sanalle, jolla ei ole omaa aihetta tai jonka
+  // aiheessa on vähän sanoja (testi 10.12.: násti joululistalla sai vaihtoehdoiksi gálvu ja oahpahus)
+  if (out.length < 6 && inList.size > 1) {
+    const all = new Set();
+    for (const w of inList) for (const g of tp.byWord.get(w) || []) all.add(g);
+    take(rank([...all].filter((g) => score(g) >= 2 && !PELI_TOPIC_WEAK.has(g))));
+  }
+  return out;
 }
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // Sanapakka: jokainen sana kerran ennen toistoa, uusi kierros uudessa järjestyksessä; edellisen kierroksen viimeinen
@@ -293,7 +388,16 @@ function peliQuestion(run) {
   // yhteinen käännös oikean kanssa (ajatella: jurddašit ja smiehttat "miettiä, ajatella" olisivat molemmat oikein)
   const terms = (w) => w[ui].split(",").map((x) => x.trim());
   const itemTerms = terms(item);
-  const same = shuffle(pool.filter((w) => w[3] === item[3] && w[0] !== item[0]));
+  let same = shuffle(pool.filter((w) => w[3] === item[3] && w[0] !== item[0]));
+  // Oma lista (käyttäjä 09.12.): väärät vaihtoehdot myös pelin sanakirjasanoista samasta sanaluokasta, ettei pieni lista
+  // toista samoja vaihtoehtoja (muuten oikean voi päätellä poissulkemalla)
+  if (String(run.mode).startsWith("oma-")) {
+    const set = peliSet(sami), inList = new Set(pool.map((w) => w[0]));
+    const dict = peliLangWords(set.words, set).filter((w) => w[3] === item[3] && !inList.has(w[0]) && w[ui]).map((w) => [w[0], w[1], w[2], w[3]]);
+    // Aihe ensin (käyttäjä 10.12.): kaksi samasta aiheesta, yksi omalta listalta, sitten lisää aiheesta ja lopuksi sanaluokasta
+    const topic = peliTopicWords(sami, item, pool.map((w) => w[0]));
+    same = topic.slice(0, 2).concat(same.slice(0, 1), topic.slice(2, 10), shuffle(dict).slice(0, 12));
+  }
   const rest = shuffle(pool.filter((w) => w[3] !== item[3]));
   const opts = [item], seen = new Set([shown(item)]);
   for (const w of same.concat(rest)) {
@@ -371,7 +475,9 @@ function peliHead(title, back) {
   $("peli-view").classList.toggle("ingame", !!back);
   requestAnimationFrame(peliTitleFit);
   $("peli-back").hidden = !back;
-  $("peli-rules-btn").hidden = back;  // säännöt vain valikossa
+  $("peli-rules-btn").hidden = back && typeof window.pm3SetToggle !== "function";  // ⚙ myös pelissä (äänet, kertaus)
+  // Jaa peli -opas valikossa (käyttäjä 10.12.); ei pelin aikana (silloin ⚙:ssa Jaa linkki tähän peliin)
+  if ($("peli-share-btn")) { const sb = $("peli-share-btn"), ok = !back && typeof window.pgwOpen === "function" && typeof omShareBuiltin === "function"; sb.hidden = !ok; if (ok) { sb.innerHTML = PGW_SHARE; sb.setAttribute("aria-label", pgwT().btn); sb.title = pgwT().btn; } }
   // Pelitapojen ohje (?) vain uudessa valikossa (käyttäjä 07.12.)
   if ($("peli-guide-btn")) { $("peli-guide-btn").hidden = back || typeof window.pm3Guide !== "function"; $("peli-guide-btn").setAttribute("aria-label", window.p2t ? p2t().gTitle : "?"); }
   // Uusi valikko: ⚙ ja valitun saamen kielen lyhenne avaavat peliasetukset (kieli, elämät, tulokset, säännöt)
@@ -380,11 +486,13 @@ function peliHead(title, back) {
     rb.classList.add("pm3-gear");
     rb.setAttribute("aria-label", P.settingsBtn);
     rb.setAttribute("aria-haspopup", "dialog");
-    rb.innerHTML = (peli && peliSamiEnabled() ? `<span class="pm3-chip" lang="${peliMenuSami() === "smn" ? "smn" : "se"}">${esc(P.langShort[peliMenuSami()])}</span>` : "") + PELI_GEAR;
+    rb.innerHTML = (!back && peli && peliSamiEnabled() ? `<span class="pm3-chip">${esc(P.langShort[peliMenuSami()])}</span>` : "") + PELI_GEAR;
   } else $("peli-rules-btn").textContent = "ⓘ " + pt().rulesBtn;
   if (!back) $("peli-meta-head").replaceChildren();  // valikossa ei pisteitä otsikossa
   // Äänipainike vain, kun pelissä on ääntä: inarinsaamessa Biret ei puhu (pelissä pelin kieli, valikossa valittu kieli)
-  $("peli-mute").hidden = !PELI_SAMI[back && peliRun ? peliSamiOf(peliRun) : peliMenuSami()].voice;
+  // Äänipainike ⚙-asetuksissa (käyttäjä 08.12.); vanhassa valikossa otsikkorivillä
+  $("peli-mute").hidden = typeof window.pm3SetToggle === "function" || !PELI_SAMI[back && peliRun ? peliSamiOf(peliRun) : peliMenuSami()].voice;
+  if (typeof fitNavLabels === "function") requestAnimationFrame(fitNavLabels);  // ahdas otsikko (QoL 11.12.)
 }
 
 // Pelitapa: Vállje (valitse neljästä) tai Čále (kirjoita). Nimet saameksi, alla käyttöliittymän kielellä.
@@ -405,7 +513,7 @@ const PELI_STYLE_ICON = {
 function peliStyleSwitch() {
   const T = pt();
   // Pieni esikatselu: neljä vaihtoehtoa (yksi oikein) tai kirjoituskenttä vilkkuvalla kursorilla
-  const art = { choose: '<span class="ps-grid4"><i></i><i class="on"></i><i></i><i></i></span>', write: '<span class="ps-field" lang="se">čá</span>',
+  const art = { choose: '<span class="ps-grid4"><i></i><i class="on"></i><i></i><i></i></span>', write: (typeof peliMenuSami === "function" && peliMenuSami() === "smn") ? '<span class="ps-field" lang="smn">čä</span>' : '<span class="ps-field" lang="se">čá</span>',
     listen: `<span class="ps-ear">${PELI_SOUND_ON}</span>` };
   const cur = peliListenOn() ? "listen" : peliWrite ? "write" : "choose";
   const b = (id, sme, ui) => `<button type="button" role="radio" class="ps-opt" data-style="${id}" aria-checked="${id === cur}">` +
@@ -435,7 +543,14 @@ function peliModeSub(id, sami) {
   const T = pt();
   // Sanamäärä aina datasta (ennen kiinteä "Kaikki 1 089 sanaa", vaikka sanoja oli 1 079; testi 2026-11-21)
   if (id === "advanced") return T.allWords(peliPool(id, sami, peliAudioOnly(sami)).length);
-  if (sami === "sme" || id === "beginner") return T.modes[id][1];
+  // Pohjoissaamessa kiinteä teksti, mutta siinä oleva sanamäärä pelin todellisesta sanastosta (QoL 11.12.: "9 sanaa",
+  // vaikka pelissä oli 45; "18 sanaa" / 34); "1.–100." ja muut ilman lukua alussa ennallaan
+  if (sami === "sme" || id === "beginner") {
+    const sub = T.modes[id][1];
+    if (id === "beginner" || !/^\d+ /.test(sub)) return sub;
+    let n = 0; try { n = peliPool(id, sami, peliAudioOnly(sami)).length; } catch (e) { /* ei vielä ladattu */ }
+    return n ? sub.replace(/^\d+/, String(n)) : sub;
+  }
   const n = peliPool(id, sami, peliAudioOnly(sami)).length;
   return id === "advanced" ? T.allWords(n) : T.count(n);
 }
@@ -516,6 +631,41 @@ const peliLongClass = (o) => { const n = Math.max(...o.split(/\s/).map((x) => x.
 const PELI_HEART = PI('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>');
 // Tulossivun lista: pelin sanat (viimeisin ensin), ✓ ensimmäisellä yrityksellä, ✗ virheen jälkeen tai pelin
 // päättänyt sana; sana avaa sanakortin, 🔊 soittaa sanan (sanastojen äänet sovelluksen mukana)
+// Edelliset sanat pelin aikana (käyttäjä 09.12.): viimeiset 10 vastattua sanaa käännöksineen, ääni ja Ilmoita virheestä;
+// peli (ja 60 s ajastin) odottaa, kun lista on auki
+const PELI_PREV_N = 10;
+const peliPrevLink = (run, T) => ((run?.log || []).length ? `<button type="button" class="link-btn peli-prev-link" data-act="prevlist">↶ ${esc(T.prevWords)}</button> · ` : "");
+function peliPrevOpen() {
+  const run = peliRun, T = pt();
+  if (!run || !(run.log || []).length || $("peli-body").querySelector(".peli-prev")) return;
+  peliTimerStop();
+  const sheet = document.createElement("div");
+  sheet.className = "peli-sheet peli-prev";
+  const html = peliPlayedHtml({ ...run, log: (run.log || []).slice(-PELI_PREV_N) }, T).replace(/<details class="peli-played"[^>]*>/, '<details class="peli-played" open>');
+  sheet.innerHTML = `<div class="peli-sheet-in" role="dialog" aria-label="${esc(T.prevWords)}"><h3>${esc(T.prevWords)}</h3>${html}` +
+    `<div class="peli-actions"><button type="button" class="peli-primary" data-act="prevclose">${esc(T.back || t("close"))}</button></div></div>`;
+  $("peli-body").appendChild(sheet);
+  sheet.querySelector(".peli-primary").focus({ preventScroll: true });
+}
+function peliPrevClose() {
+  const x = $("peli-body")?.querySelector(".peli-prev");
+  if (!x) return false;
+  x.remove();
+  peliTimerStart();
+  return true;
+}
+window.peliPrevClose = peliPrevClose;
+function peliReportPlayed(w, tr) {
+  const dlg = $("report-dlg");
+  peliLast = { ...(peliLast || {}), mode: peliRun?.mode || peliLast?.mode, sami: peliRun ? peliSamiOf(peliRun) : peliLast?.sami || "sme", q: { sme: w } };
+  dlg.classList.remove("ctx-mode");
+  dlg.classList.add("list-mode", "game-mode");
+  $("report-about").textContent = `${pt().title}: ${pt().modes[peliLast.mode]?.[0] || ""} · ${w} = ${tr}`;
+  $("report-word").value = w;
+  $("report-text").value = "";
+  dlg.querySelector('input[value="trans"]').checked = true;
+  dlg.showModal();
+}
 function peliPlayedHtml(run, T) {
   const log = (run.log || []).slice().reverse();
   if (!log.length) return "";
@@ -523,13 +673,104 @@ function peliPlayedHtml(run, T) {
   const clock = PELI_CLOCK.includes(run.mode);
   // ✓ vihreä: ensimmäisellä yrityksellä; ✓ oranssi: oikein virheen jälkeen; ✗: peli päättyi tähän sanaan
   const cls = (e) => (!e.ok ? "no" : e.miss ? "retry" : "ok");
-  const rows = log.map((e) => `<li class="${cls(e)}"><span class="pp-mark" aria-label="${e.ok ? "✓" : "✗"}${e.miss ? ` (${e.miss})` : ""}">${e.ok ? PELI_OK : PELI_NO}</span>` +
-    (clock ? `<span class="pp-w" lang="${lang}">${esc(e.w)}</span>`
+  const rv = peliRevElig(run) ? " rv" : "";
+  const rows = log.map((e) => `<li class="${cls(e)}${rv}"><span class="pp-mark" aria-label="${e.ok ? "✓" : "✗"}${e.miss ? ` (${e.miss})` : ""}">${e.ok ? PELI_OK : PELI_NO}</span>` +
+    // Inarin sana ei avaa pohjoissaamen sanakorttia (kuten Sanastoissa ja Árvitissa; kielitesti 12.12.: juávkku avasi joavku-kortin)
+    (clock || lang === "smn" ? `<span class="pp-w" lang="${lang}">${esc(e.w)}</span>`
       : `<button type="button" class="pp-w link-btn" data-act="card" data-w="${esc(e.w)}" lang="${lang}" title="${esc(T.openCard)}">${esc(e.w)}</button>`) +
-    `<span class="pp-t">${esc(e.t)}</span>` +
-    `<button type="button" class="pp-say" data-act="say" data-w="${esc(e.w)}" aria-label="${esc(T.listenTo)}: ${esc(e.w)}">${PELI_SOUND_ON}</button></li>`).join("");
+    `<span class="pp-t">${esc(e.t)}</span>` + peliRevBtn(run, e) +
+    // Inarinsaamelle ei ääntä: Divvunin puhepalvelu lukisi inarin sanan pohjoissaameksi (kielitesti 12.12.)
+    (lang === "smn" ? '<span aria-hidden="true"></span>' : `<button type="button" class="pp-say" data-act="say" data-w="${esc(e.w)}" aria-label="${esc(T.listenTo)}: ${esc(e.w)}">${PELI_SOUND_ON}</button>`) +
+    // Ilmoita virheestä myös jo pelatusta sanasta (käyttäjä 09.12.: virhe huomataan usein vasta seuraavan sanan aikana)
+    `<button type="button" class="pp-rep" data-act="rep" data-w="${esc(e.w)}" data-t="${esc(e.t)}" aria-label="${esc(T.report)}: ${esc(e.w)}" title="${esc(T.report)}">⚑</button></li>`).join("");
   return `<details class="peli-played"${log.length <= 12 ? " open" : ""}><summary>${esc(T.played)} (${log.length})</summary><ul>${rows}</ul></details>`;
 }
+// Kirjanmerkki tulosten sanalle: lisää kerrattaviin tai poista (vain sanat, joilla on harjoituskortti)
+const peliRevElig = (run) => typeof harjReviewHas === "function" && !PELI_CLOCK.includes(run.mode) && peliSamiOf(run) === "sme" && !!harjAll;
+const PELI_BOOK = PI('<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>');
+function peliRevBtn(run, e) {
+  if (!peliRevElig(run)) return "";
+  const on = harjReviewHas(e.w, PELI_LIST[run.mode]);
+  if (on === null) return '<span aria-hidden="true"></span>';
+  const l = on ? t("harjMarked") : t("harjMark");
+  return `<button type="button" class="pp-rev" data-act="rev" data-w="${esc(e.w)}" data-list="${PELI_LIST[run.mode] || ""}" aria-pressed="${on}" aria-label="${esc(l)}: ${esc(e.w)}" title="${esc(l)}">${PELI_BOOK}</button>`;
+}
+function peliRevToggle(b) {
+  const on = b.getAttribute("aria-pressed") !== "true";
+  if (!harjReviewSet(b.dataset.w, b.dataset.list, on)) return;
+  const l = on ? t("harjMarked") : t("harjMark");
+  b.setAttribute("aria-pressed", String(on)); b.title = l; b.setAttribute("aria-label", `${l}: ${b.dataset.w}`);
+}
+// Jaa tulos (käyttäjä 08.12.): kuva ja teksti kuten Árvitissa; peli, pelitapa, kieli, pisteet, oikein/väärin-nauha
+// ja päivä, ei sanoja (ei paljasta vastauksia samaa listaa pelaavalle)
+let peliOverInfo = null;
+const PELI_SHARE = PI('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>');
+function peliShareInfo() {
+  const o = peliOverInfo; if (!o) return null;
+  const T = pt(), P = p2t(), run = o.run, sami = peliSamiOf(run), L = PELI_SAMI[sami];
+  const log = run.log || [], right = log.filter((e) => e.ok && !e.miss).length;
+  const style = run.dict ? P.vDict : run.listen ? L.listen : run.write ? L.write : L.choose;
+  return { game: T.modes[run.mode][0], style: style + (run.timed ? " · 60 s" : ""), lang: L.name, score: o.score,
+    unit: (run.write ? T.points : T.score)(o.score).replace(/^\d+\s*/, ""), isNew: o.isNew, best: o.best,
+    marks: log.map((e) => (!e.ok ? "x" : e.miss ? "y" : "g")), right, n: log.length, date: o.date };
+}
+function peliShareText(i) {
+  const T = pt(), P = p2t();
+  const strip = i.marks.slice(0, 30).map((c) => ({ g: "🟩", y: "🟧", x: "🟥" })[c]).join("");
+  return `Sátni FST · ${i.game}\n${i.style} · ${i.lang}\n${i.score} ${i.unit}${i.isNew ? ` (${T.newBest})` : ""}\n${strip}\n${i.right}/${i.n} ${P.shRight}\n${ARV_URL}`;
+}
+function peliShareCanvas(i, badge = null) {
+  const T = pt(), P = p2t(), W = 1080, H = 1440, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const x = c.getContext("2d"), font = getComputedStyle(document.body).fontFamily || "sans-serif";
+  const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+  const fit = (s, max, size, weight) => { for (let f = size; f >= 20; f -= 2) { x.font = `${weight} ${f}px ${font}`; if (x.measureText(s).width <= max) break; } };
+  const g = x.createLinearGradient(0, 0, W * 0.6, H); g.addColorStop(0, "#173024"); g.addColorStop(1, "#0f1a22");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.textAlign = "center"; x.textBaseline = "middle";
+  ["#d11231", "#007c40", "#ffc61e", "#005bbb"].forEach((col, k) => { x.fillStyle = col; rr(W / 2 - 2 * 92 + k * 92 + 6, 90, 80, 80, 16); x.fill(); });
+  x.fillStyle = "#e8edf5"; fit(i.game, W - 160, 76, 800); x.fillText(i.game, W / 2, 250);
+  x.fillStyle = "#9fb3c8"; fit(`${i.style} · ${i.lang}`, W - 160, 40, 500); x.fillText(`${i.style} · ${i.lang}`, W / 2, 330);
+  x.fillStyle = "#e8edf5"; x.font = `800 200px ${font}`; x.fillText(String(i.score), W / 2, 500);
+  x.fillStyle = i.isNew ? "#ffc61e" : "#9fb3c8"; x.font = `600 40px ${font}`; x.fillText(i.isNew ? `${i.unit} · ${T.newBest}` : i.unit, W / 2, 630);
+  // oikein/väärin-nauha: enintään 30 ruutua, 10 riviä kohden (tilaa Google Play -merkille)
+  const cols = { g: "#3b8a2a", y: "#c98410", x: "#a32d2d" }, m = i.marks.slice(0, 30), cs = 64, gap = 12, per = 10;
+  const rows = Math.ceil(m.length / per), gy = 720;
+  m.forEach((k, n) => { const r = Math.floor(n / per), inRow = Math.min(per, m.length - r * per), gx = W / 2 - (inRow * cs + (inRow - 1) * gap) / 2;
+    x.fillStyle = cols[k]; rr(gx + (n % per) * (cs + gap), gy + r * (cs + gap), cs, cs, 12); x.fill(); });
+  const yS = gy + Math.max(1, rows) * (cs + gap) + 50, box = 250, bg = 30, bx = W / 2 - (3 * box + 2 * bg) / 2;
+  const loc = sanastoLang() === "nb" ? "nb" : sanastoLang() === "en" ? "en-GB" : "fi";
+  [[`${i.right}/${i.n}`, P.shRight], [String(i.best), T.record], [i.date.toLocaleDateString(loc, { day: "numeric", month: "numeric" }), P.shDay]].forEach(([v, l], k) => {
+    x.fillStyle = "rgba(15,21,32,.85)"; rr(bx + k * (box + bg), yS, box, 150, 24); x.fill();
+    x.fillStyle = "#e8edf5"; x.font = `800 56px ${font}`; x.fillText(v, bx + k * (box + bg) + box / 2, yS + 58);
+    x.fillStyle = "#9fb3c8"; fit(l, box - 24, 32, 500); x.fillText(l, bx + k * (box + bg) + box / 2, yS + 114); });
+  drawPlayBadge(x, W, Math.max(yS + 176, 1150), 300, badge);
+  x.fillStyle = "#2d3748"; x.fillRect(120, H - 118, W - 240, 2);
+  x.fillStyle = "#9fb3c8"; x.font = `500 36px ${font}`; x.fillText(`Sátni FST · ${ARV_URL}`, W / 2, H - 64);
+  return c;
+}
+async function peliShare(btn) {
+  const i = peliShareInfo(), P = p2t();
+  if (!i) return;
+  if (btn) { if (btn.dataset.busy) return; btn.dataset.busy = "1"; setTimeout(() => delete btn.dataset.busy, 1500); }
+  const text = peliShareText(i), c = peliShareCanvas(i, await playBadge());
+  try {
+    if (window.SatniApp?.shareImage) {
+      const url = c.toDataURL("image/png");
+      if (url.startsWith("data:image/png;base64,") && window.SatniApp.shareImage(url.slice(22), text)) return;
+      throw new Error("native");
+    }
+    const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+    const file = blob && new File([blob], "satni-peli.png", { type: "image/png" });
+    if (file && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
+    await navigator.clipboard.writeText(text);
+    toast(P.copied);
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+    try { await navigator.clipboard.writeText(text); toast(P.copied); } catch (e2) { toast(P.shareFail); }
+  }
+}
+window.peliShareCanvas = peliShareCanvas; window.peliShareText = peliShareText; window.peliShareInfo = peliShareInfo;
 function peliHearts(run) {
   if (!run || (run.maxLives || 1) < 2) return "";
   const T = pt();
@@ -548,7 +789,17 @@ function peliLog(run, q, ok) {
   if (q.kg) { (run.log ||= []).push({ w: q.answer, t: `${q.lemma} · ${q.cell}`, ok, miss: q.misses || 0 }); return; }
   const item = q.clock ? null : peliPool(run.mode, peliSamiOf(run)).find((w) => w[0] === q.sme);
   (run.log ||= []).push({ w: q.sme, t: q.clock ? `${q.clock[0]}.${String(q.clock[1]).padStart(2, "0")}` : item ? item[peliUi()] : "", ok, miss: q.misses || 0 });
+  // Väärin mennyt sana kerrattaviin (kytkin ⚙-asetuksissa, oletuksena päällä; käyttäjä 08.12.)
+  if (!ok) peliReviewAdd(run, q);
 }
+// Jokainen väärä vastaus (myös kolmen elämän pelissä ja 60 s haasteessa, joissa sama sana jatkuu) vie sanan kerrattaviin
+function peliReviewAdd(run, q) {
+  if (!run || !q || q.kg || q.clock || q.revAdded || peliSamiOf(run) !== "sme" || !peliReviewOn() || typeof harjReviewSet !== "function") return;
+  q.revAdded = true;
+  const add = () => harjReviewSet(q.sme, PELI_LIST[run.mode], true, true);
+  if (harjAll) add(); else harjLoadIndex().then(add);
+}
+const peliReviewOn = () => peliStore.get("satni-peli-review", true) !== false;
 // Kieli vaihtui kesken kysymyksen (yötesti 06.12.): käännökset (kysymys tai vaihtoehdot) tehtiin edellisellä kielellä, joten
 // kysymys tehdään uudelleen samasta sanasta ja samaan suuntaan uuden kielen käännöksillä. Ei vastauksen näkyessä
 // (peliNext odottaa samaa kysymystä); jos sanalla ei ole käännöstä uudella kielellä (englanti), tulee uusi sana.
@@ -578,12 +829,12 @@ function renderPeliQuestion() {
     (q.clock ? peliClockStage(q, T) : q.kg ? peliKgStage(q, T)
       : q.hear ? `<p class="peli-q">${esc(T.askListen)}</p><button type="button" class="peli-hear" data-act="hear" aria-label="${esc(T.replay)}" title="${esc(T.replay)}">${PELI_SOUND_ON}</button>`
       : `<p class="peli-q">${esc(q.toSme ? `${T.askUi(T.inLang[peliSamiOf(run)])}?` : T.askSme)}</p>` +
-        `<p class="peli-word"${q.toSme ? "" : ' lang="se"'}>${esc(peliHy(q.prompt))}</p>`) + `</div>` +
+        `<p class="peli-word"${q.toSme ? "" : ` lang="${peliSL(run)}"`}>${esc(peliHy(q.prompt))}</p>`) + `</div>` +
     `<div class="peli-opts${q.clock && q.listen ? " clocks" : ""}">${q.opts.map((o, i) => `<button type="button" class="peli-opt" data-o="${esc(o)}">` +
       `<span class="po-key">${"ABCD"[i]}</span>` + (q.clock && q.listen ? `<span class="po-clock">${kelloSvg(peli.clock[+o].h, peli.clock[+o].m)}</span>`
-        : `<span class="po-txt${peliLongClass(o)}"${q.toSme ? ' lang="se"' : ""}>${esc(peliHy(o))}</span>`) +
+        : `<span class="po-txt${peliLongClass(o)}"${q.toSme ? ` lang="${peliSL(run)}"` : ""}>${esc(peliHy(o))}</span>`) +
       `<span class="po-mark"></span></button>`).join("")}</div>` + (q.kg ? `<p class="kg-retry"${(q.wrong || []).length ? "" : " hidden"}>${esc(T.kgRetry)}</p>` : "") + `</div>` +
-    `<p class="peli-report"><a href="#" class="report-link peli-report-link"><span aria-hidden="true">⚑</span> ${esc(T.report)}</a></p>`;
+    `<p class="peli-report">${peliPrevLink(run, T)}<a href="#" class="report-link peli-report-link"><span aria-hidden="true">⚑</span> ${esc(T.report)}</a></p>`;
   peliMetaToHead();
   // Jo väärin valitut vaihtoehdot (elämä menetetty, sama sana jatkuu) pysyvät himmennettyinä myös jatkettaessa
   for (const b of document.querySelectorAll(".peli-opt")) if ((q.wrong || []).includes(b.dataset.o)) { b.disabled = true; peliMark(b, false); }
@@ -652,7 +903,7 @@ function peliSplash(q) {
   const el = document.createElement("div");
   el.className = "peli-splash" + (q.kg ? " kg" : "");
   if (q.kg) { el.dataset.act = "kg-next"; el.dataset.t = performance.now(); } else el.setAttribute("aria-hidden", "true");
-  el.innerHTML = `<div class="ps-in"><span class="ps-thumb">👍</span><b lang="se">${esc(q.sme)}</b><span>${esc(ui)}</span>${q.kg ? peliKgRule(q) : ""}</div>`;
+  el.innerHTML = `<div class="ps-in"><span class="ps-thumb">👍</span><b lang="${peliSL()}">${esc(q.sme)}</b><span>${esc(ui)}</span>${q.kg ? peliKgRule(q) : ""}</div>`;
   document.querySelector(".peli-play")?.appendChild(el);
 }
 
@@ -672,7 +923,7 @@ function peliMark(btn, ok) {
     }
     const item = peliPoolAll(peliRun.mode, peliSamiOf(peliRun)).find((w) => (q.toSme ? w[0] : w[ui]) === o);
     const gloss = item ? (q.toSme ? item[ui] : item[0]) : "";
-    if (gloss) btn.querySelector(".po-txt").insertAdjacentHTML("beforeend", `<span class="po-gloss" lang="${q.toSme ? document.documentElement.lang || "fi" : "se"}">= ${esc(gloss)}</span>`);
+    if (gloss) btn.querySelector(".po-txt").insertAdjacentHTML("beforeend", `<span class="po-gloss" lang="${q.toSme ? document.documentElement.lang || "fi" : peliSamiOf(peliRun) === "smn" ? "smn" : "se"}">= ${esc(gloss)}</span>`);
   }
 }
 
@@ -690,7 +941,7 @@ function renderPeliOver(chosen, timeUp = false) {
   // 0 pistettä ei ole tulos (käyttäjätesti 2026-11-30: nollapeli nousi kultakorokkeelle)
   const top = score > 0 ? peliAddTop(run.mode, score, styleKey, peliSamiOf(run), peliRunLives(run))
     : peliTop(run.mode, styleKey, peliSamiOf(run), peliRunLives(run));
-  if (!timeUp) peliLog(run, q, false);
+  if (!timeUp || (q && q.misses)) peliLog(run, q, false);  // aika loppui sanaan, jossa oli jo virhe: sekin tuloksiin
   if ((run.maxLives || 1) > 1) { run.lives = 0; peliUpdateHearts(); }
   const isNew = score > 0 && score > prevBest;
   // Vastaukset näkyvissä: valittu väärä punaisella, oikea vihreällä
@@ -700,6 +951,7 @@ function renderPeliOver(chosen, timeUp = false) {
     else if (b.dataset.o === chosen) peliMark(b, false);
   }
   const mode = run.mode;
+  peliOverInfo = { run, score, isNew, timeUp, best: Math.max(score, prevBest), date: new Date() };  // Jaa tulos (peliShare)
   peliRun = null;
   peliStore.set("satni-peli-run", null);
   const sheet = document.createElement("div");
@@ -710,7 +962,7 @@ function renderPeliOver(chosen, timeUp = false) {
   sheet.innerHTML = `<div class="peli-sheet-in" role="dialog" aria-label="${esc(T.over)}">` +
     `<div class="peli-ring"><b>${score}</b><span>${esc((write ? T.points : T.score)(score).replace(/^\d+\s*/, ""))}</span></div>` +
     `<h3>${esc(timeUp ? T.timeUp : T.over)}${isNew ? ` <span class="peli-new">${PELI_CUP}${esc(T.newBest)}</span>` : ""}</h3>` +
-    (timeUp ? "" : `<p class="peli-correct">${esc(write ? T.youWrote : T.youAnswered)} <s${q.toSme ? ' lang="se"' : ""}>${esc(peliClockText(q, chosen))}</s> · ${esc(T.correctWas)} <b${q.toSme ? ' lang="se"' : ""}>${esc(peliClockText(q, q.answer))}</b></p>`) +
+    (timeUp ? "" : `<p class="peli-correct">${esc(write ? T.youWrote : T.youAnswered)} <s${q.toSme ? ` lang="${peliSL(run)}"` : ""}>${esc(peliClockText(q, chosen))}</s> · ${esc(T.correctWas)} <b${q.toSme ? ` lang="${peliSL(run)}"` : ""}>${esc(peliClockText(q, q.answer))}</b></p>`) +
     // Minuutit 20-40 saameksi puolesta tunnista: vihje, jos virhe osui sellaiseen aikaan (käyttäjä 2026-11-23)
     (!timeUp && q.kg && peliKgWhy(q, chosen) ? `<p class="peli-cltip"><b lang="se">${esc(chosen)}</b> ${peliKgWhy(q, chosen)}</p>` : "") +
     (!timeUp && q.kg ? `<p class="peli-cltip"><b lang="se">${esc(q.answer)}</b> = ${esc(peliKgLabel(q).cell)}${peliKgLabel(q).qw ? ` · <span lang="se">${esc(peliKgLabel(q).qw)}</span>` : ""}</p>` + peliKgRule(q).replace(/<p class="kg-auto">.*?<\/p>/, "") : "") +
@@ -718,7 +970,8 @@ function renderPeliOver(chosen, timeUp = false) {
     `<div class="peli-tops"><h4>${esc(T.top)}</h4>${peliPodium(top, isNew)}</div>` +
     `<div class="peli-actions"><button type="button" class="peli-primary" data-act="again" data-mode="${mode}">${esc(T.again)}</button>` +
     `<div class="peli-row"><button type="button" class="peli-secondary" data-act="menu">${esc(T.menu)}</button>` +
-    `<button type="button" class="peli-secondary" data-act="home">${esc(T.home)}</button></div></div>` +
+    (score > 0 ? `<button type="button" class="peli-secondary peli-share" data-act="share">${PELI_SHARE}${esc(p2t().share)}</button>`
+      : `<button type="button" class="peli-secondary" data-act="home">${esc(T.home)}</button>`) + `</div></div>` +
     (PELI_LIST[mode] ? `<p class="peli-list-link"><button type="button" class="link-btn" data-act="open-list" data-list="${PELI_LIST[mode]}">📖 ${esc(T.seeList)}</button></p>` : "") +
     peliPlayedHtml(run, T) +
     `<p class="peli-report"><a href="#" class="report-link peli-report-link"><span aria-hidden="true">⚑</span> ${esc(T.report)}</a></p></div>`;
@@ -736,6 +989,7 @@ const peliPausedKey = (r) => `${r.mode}|${r.write ? 1 : 0}|${r.listen ? 1 : 0}|$
 const peliMenuKey = (mode, sami = peliMenuSami()) => peliPausedKey({ mode, write: peliWrite, listen: peliListenOn(sami), dict: peliDictOn(sami), timed: peliTimed, sami, maxLives: peliTimed ? 1 : peliLives() });
 const peliPaused = () => peliStore.get("satni-peli-paused", {}) || {};
 function peliStart(mode) {
+  if (typeof harjLoadIndex === "function") harjLoadIndex();  // kerrattavien merkintä tuloksissa (harjoitus.json)
   // Tuntematon peli (yhdistetty tai poistettu, esim. vanha "travel"/"shop" 05.12.): valikko, ei kaatumista
   if (!PELI_MODES.some((m) => m.id === mode)) { renderPeliMenu(); return; }
   peliStopAudio();
@@ -765,6 +1019,7 @@ const PELI_VOICE = { time: "aika", questions: "kysy", clock: "kello" };
 let peliAudio = null;
 function peliStopAudio() {
   if (!peliAudio) return;
+  peliAudio.vpStop?.();
   peliAudio.pause();
   peliAudio.removeAttribute("src");
   peliAudio.load();
@@ -785,7 +1040,7 @@ function peliWordAudio(q) {
   if (!q || q.kg || q.voice != null || q.hear || q.clock || settings.gameMute || !canOpus || !peliRun || peliSamiOf(peliRun) !== "sme" || !peliHasAudio(q.sme)) return;
   if (PELI_MODES.find((m) => m.id === peliRun.mode)?.group === "words") return;
   peliStopAudio();
-  peliAudio = new Audio(`audio/s/${peliVoiceName()}/${peliSay[peliVoiceName()][q.sme]}.ogg`);
+  peliAudio = window.sayAudio(peliVoiceName(), q.sme);  // ladattu Máhtte/Sunná välimuistista (aanipaketit.js)
   peliAudio.play().catch(() => {});
 }
 
@@ -793,6 +1048,7 @@ function peliWordAudio(q) {
 // Biretin palautelause kertoisi oikean vastauksen.
 function peliLoseLife() {
   const run = peliRun;
+  peliReviewAdd(run, run?.q);
   // 60 sekunnin haaste: väärä vastaus vie 3 s, sama sana jatkuu
   if (run && run.timed) { run.left = Math.max(0, run.left - PELI_PENALTY); run.combo = 0; run.q.misses = (run.q.misses || 0) + 1; peliTimerFlash("−3 s", false); peliTimerShow(); return true; }
   if (!run || (run.lives || 1) <= 1) return false;
@@ -945,7 +1201,7 @@ function peliHintHtml(q) {
   }
   const word = q.sme;
   const cells = [...word].map((c, i) => c === " " ? '<span class="gap"></span>' : `<span>${q.hints >= 2 && i === 0 ? esc(c) : "&nbsp;"}</span>`).join("");
-  return `<div class="pw-pattern" lang="se" aria-label="${esc(T.letters(word.replace(/ /g, "").length))}">${cells}</div>` +
+  return `<div class="pw-pattern" lang="${peliSL()}" aria-label="${esc(T.letters(word.replace(/ /g, "").length))}">${cells}</div>` +
     `<p class="pw-len">${esc(T.letters(word.replace(/ /g, "").length))}</p>`;
 }
 
@@ -971,7 +1227,7 @@ function renderPeliWrite() {
   // Saamen kirjaimet ja näppäimistöohje ?-painikkeen takana (käyttäjä 06.12., malli B); auki/kiinni muistetaan
   const help = peliStore.get("satni-peli-help", false);
   const helpPanel = `<div class="pw-help" id="pw-help"${help ? "" : " hidden"}>` +
-    `<div class="pw-letters" role="group" aria-label="${esc(T.keys)}" style="--keys:${PELI_SAMI[peliSamiOf(run)].keys.length}">${PELI_SAMI[peliSamiOf(run)].keys.map((k) => `<button type="button" class="pw-key" data-key="${k}" lang="se">${k}</button>`).join("")}</div>` +
+    `<div class="pw-letters" role="group" aria-label="${esc(T.keys)}" style="--keys:${PELI_SAMI[peliSamiOf(run)].keys.length}">${PELI_SAMI[peliSamiOf(run)].keys.map((k) => `<button type="button" class="pw-key" data-key="${k}" lang="${peliSL(run)}">${k}</button>`).join("")}</div>` +
     `<p class="pw-tip"><span>⌨️</span><span>${esc(T.kbdTip)} <a href="${/Android/i.test(navigator.userAgent)
       ? "https://divvun.no/en/keyboards/installation_android.html" : "https://divvun.no/en/keyboards/mobileindex.html"}" target="_blank" rel="noopener">${esc(T.kbdLink)} ↗</a></span></p></div>`;
   const qm = `<button type="button" class="pw-qm" data-act="pw-help" aria-expanded="${help}" aria-controls="pw-help" aria-label="${esc(T.keys)}" title="${esc(T.keys)}">?</button>`;
@@ -983,10 +1239,10 @@ function renderPeliWrite() {
       : q.dict ? `<p class="peli-q">${esc(T.askDict)}</p><button type="button" class="peli-hear" data-act="hear" aria-label="${esc(T.replay)}" title="${esc(T.replay)}">${PELI_SOUND_ON}</button>`
       : `<p class="peli-q">${esc(T.askWrite(T.inLang[peliSamiOf(run)]))}</p><p class="peli-word">${esc(peliHy(q.prompt))}</p>`) +
     `<div class="pw-hint" aria-live="polite">${peliHintHtml(q)}</div><div class="pw-ft"><div class="pw-tools">${peliHintButton(q)}</div>${qm}</div></div>` +
-    `<form class="pw-form" autocomplete="off"><input class="pw-in" type="text" lang="se" autocomplete="off" autocapitalize="none" autocorrect="off" ` +
+    `<form class="pw-form" autocomplete="off"><input class="pw-in" type="text" lang="${peliSL(run)}" autocomplete="off" autocapitalize="none" autocorrect="off" ` +
     `spellcheck="false" enterkeyhint="go" aria-label="${esc(T.inputLabel)}"><button type="submit" class="peli-primary pw-check">${esc(T.check)}</button></form>` +
     helpPanel + `</div>` +
-    `<p class="peli-report"><a href="#" class="report-link peli-report-link"><span aria-hidden="true">⚑</span> ${esc(T.report)}</a></p>`;
+    `<p class="peli-report">${peliPrevLink(run, T)}<a href="#" class="report-link peli-report-link"><span aria-hidden="true">⚑</span> ${esc(T.report)}</a></p>`;
   const inp = document.querySelector(".pw-in");
   inp.addEventListener("input", (e) => {
     // Saamen kirjain omalta näppäimistöltä: kirjainriviä ei enää tarvita (ellei käyttäjä ole valinnut toisin)
@@ -1060,10 +1316,10 @@ function peliSubmit() {
   el.className = "peli-splash" + (soft ? " almost" : "") + (q.kg ? " kg" : "");
   if (q.kg) { el.dataset.act = "kg-next"; el.dataset.t = performance.now(); } else el.setAttribute("aria-hidden", "true");
   // Lähellä: kirjoitettu sana (tarkkeet korjattuina) ja tähän paremmin sopiva sana
-  const better = r.related ? `<span class="ps-better">${esc(pt().better)} <b lang="se">${esc(q.sme)}</b></span>` : "";
+  const better = r.related ? `<span class="ps-better">${esc(pt().better)} <b lang="${peliSL()}">${esc(q.sme)}</b></span>` : "";
   el.innerHTML = `<div class="ps-in"><span class="ps-thumb">${soft ? "👌" : "👍"}</span>` +
     (soft ? `<span class="ps-almost">${esc(r.related ? pt().nearly : pt().almost)}</span>` : "") +
-    `<b lang="se">${r.almost ? peliDiffHtml(r.word, r.typed) : esc(r.word)}</b>${better}<span class="ps-pts">+${pts}</span><span>${esc(ui)}</span>${q.kg ? peliKgRule(q) : ""}</div>`;
+    `<b lang="${peliSL()}">${r.almost ? peliDiffHtml(r.word, r.typed) : esc(r.word)}</b>${better}<span class="ps-pts">+${pts}</span><span>${esc(ui)}</span>${q.kg ? peliKgRule(q) : ""}</div>`;
   document.querySelector(".peli-play")?.appendChild(el);
   peliNext(q, q.kg ? 5000 : r.related ? 3000 : r.almost ? 2400 : 1200);
 }
@@ -1117,13 +1373,21 @@ function openPeli() {
   peliFromList = false;
   $("peli-view").hidden = false;
   overlayOpened();  // verkkoversion Takaisin sulkee pelin (app.js)
+  peliStartMenu();
+}
+function peliStartMenu() {
   loadPeli().then(() => {
     if (!peliRun) peliRun = peliStore.get("satni-peli-run", null);
     // Inarinsaamen keskeneräinen peli vain, jos inarinsaame on yhä käytössä asetuksissa
     // Kesken jäänyt peli näkyy valikon yläosassa Jatka-painikkeella (ei enää omana kysymysnäkymänään)
     if (!(peliRun && peliRun.q && PELI_MODES.some((m) => m.id === peliRun.mode) && (peliSamiOf(peliRun) === "sme" || peliSamiEnabled()))) peliRun = null;
     renderPeliMenu();
-  }).catch(() => { $("peli-body").textContent = t("loadFailed", "minipeli.json"); });
+  }).catch((e) => {
+    // Oikea virhe talteen ja Yritä uudelleen (QoL2 11.12.: valikon piirtovirhekin näkyi sanakirjan latausvirheenä)
+    console.error("openPeli", e);
+    $("peli-body").innerHTML = `<p class="peli-err">${esc(t("gamesLoadFailed"))}</p><button type="button" class="chip-btn primary peli-retry">${esc(t("loadRetryBtn"))}</button>`;
+    $("peli-body").querySelector(".peli-retry").onclick = () => { $("peli-body").textContent = ""; peliStartMenu(); };
+  });
 }
 // Peli pystyasennossa (käyttäjä 2026-11-23): lukitus näkymän avautuessa ja vapautus sulkeutuessa, kulki se mitä
 // reittiä tahansa (Sulje, Takaisin, Koti, toinen näkymä). Android: SatniApp.lockPortrait; asennettu verkkosovellus:
@@ -1142,6 +1406,32 @@ let peliFromList = false;
 const peliSheetOpen = () => !!$("peli-body").querySelector(".peli-sheet");
 // Kerros pelin sisällä: käynnissä oleva peli tai tulosruutu (Takaisin vie pelivalikkoon); ei Pelaa-reitillä
 const peliInnerLayer = () => !$("peli-view").hidden && !peliFromList && ((peliRun && !$("peli-back").hidden) || peliSheetOpen() || !!window.peli2On?.());
+// Jaetun pelilinkin asetukset (#/peli/<tila>~w|l|c~i|s): pelityyli ja saamen kieli ennen pelin avausta
+function peliApplyShared(opt) {
+  const mem = opt.includes("m");
+  if (mem || opt.includes("w") || opt.includes("l") || opt.includes("c")) {
+    peliWrite = !mem && opt.includes("w"); peliListen = !mem && !peliWrite && opt.includes("l");
+    peliStore.set("satni-peli-write", peliWrite); peliStore.set("satni-peli-listen", peliListen); peliStore.set("satni-peli-memory", mem);
+    peliTimed = !mem && opt.includes("t"); peliStore.set("satni-peli-timed", peliTimed);
+    if (peliWrite) { peliDict = opt.includes("d"); peliStore.set("satni-peli-dict", peliDict); }
+    const z = opt.find((x) => /^z\d+$/.test(x));
+    if (mem && z && typeof P2_SIZES !== "undefined" && P2_SIZES.includes(+z.slice(1))) peliStore.set("satni-p2-size", +z.slice(1));
+  }
+  if (opt.includes("i") && peliSamiEnabled()) peliStore.set("satni-peli-sami", "smn");
+  else if (opt.includes("s")) peliStore.set("satni-peli-sami", "sme");
+}
+window.peliApplyShared = peliApplyShared;
+// Jaettu peli auki suoraan (muistipeli tai sanapeli); tuntematon tai tälle valinnalle sopimaton aihe avaa valikon
+function peliOpenShared(mode, opt) {
+  peliApplyShared(opt);
+  openPeli();
+  peliFromList = true;
+  loadPeli().then(() => {
+    if (opt.includes("m") && typeof p2PairsStart === "function") { if (typeof p2PairModes === "function" && p2PairModes().some((m) => m.id === mode)) p2PairsStart(mode); return; }
+    if (peliModesFor(peliMenuSami()).some((m) => m.id === mode)) peliStart(mode);
+  }).catch(() => {});
+}
+window.peliOpenShared = peliOpenShared;
 function peliOpenMode(mode) {
   openPeli();
   peliFromList = true;
@@ -1149,15 +1439,18 @@ function peliOpenMode(mode) {
 }
 // Pelitilan sanasto (tulossivun linkki): pelitila -> Sanastojen lista
 const PELI_LIST = { colours: "varit", questions: "kysymykset", time: "viikonpaivat", ordinals: "luvut", animals: "elaimet", berries: "marjat", nearfar: "lahellajakaukana",
-  clock: "kellonajat",  ruoka: "maito", koti: "talo", verbs: "verbit", body: "keho", daytime: "aika", beforeafter: "aikasanat", family: "suku", pronouns: "pronominit", possessive: "omistus", tobe: "leat", greetings: "tervehdykset", weather: "saa", herethere: "taallajatuolla", smallwords: "sidesanat", arki: "kaupassa", plants: "kasvit", fishing: "kalastus" };
+  clock: "kellonajat",  ruoka: "maito", koti: "talo", christmas: "joulu", verbs: "verbit", body: "keho", daytime: "aika", beforeafter: "aikasanat", family: "suku", pronouns: "pronominit", possessive: "omistus", tobe: "leat", greetings: "tervehdykset", weather: "saa", herethere: "taallajatuolla", smallwords: "sidesanat", arki: "kaupassa", plants: "kasvit", fishing: "kalastus" };
 function hidePeli() { window.pm3SetReset?.(); peliStopAudio(); if (typeof p2Stop === "function") p2Stop(); const was = !$("peli-view").hidden; $("peli-view").hidden = true; if (was) overlayClosed(); }
 // Takaisin-ele: ensin pelistä tai tulosruudusta valikkoon (peli jää jatkettavaksi), sitten näkymä kiinni;
 // Sanastojen Pelaa-reitillä suoraan listaan
 function closePeli() {
   if ($("peli-view").hidden) return false;
   if (window.arvHelpClose?.()) return true;  // Árvádus-ohje ensin kiinni
+  if (window.peliGameSetClose?.()) return true;  // pelin ⚙-arkki ensin kiinni
   if (window.pm3SetClose?.()) return true;  // peliasetukset ensin kiinni
   if (window.pm3GuideClose?.()) return true;  // pelitapojen ohje ensin kiinni
+  if (window.pgwClose?.()) return true;  // Jaa peli -opas ensin kiinni
+  if (peliPrevClose()) return true;  // edelliset sanat ensin kiinni, peli jatkuu
   if (peliInnerLayer()) { renderPeliMenu(); return true; }
   hidePeli();
   return true;
@@ -1308,7 +1601,12 @@ function bindPeli() {
       e.target.closest("[data-act]").remove();
     }
     else if (act === "hear") peliHear(peliRun?.q);
+    else if (act === "rev") peliRevToggle(e.target.closest("[data-act]"));
+    else if (act === "share") peliShare(e.target.closest("[data-act]"));
     else if (act === "say") peliSayWord(e.target.closest("[data-act]").dataset.w, e.target.closest("[data-act]"));
+    else if (act === "prevlist") peliPrevOpen();
+    else if (act === "prevclose") peliPrevClose();
+    else if (act === "rep") { const b = e.target.closest("[data-act]"); peliReportPlayed(b.dataset.w, b.dataset.t || ""); }
     else if (act === "card") {
       // Tulosten sanasta sanakortille; Takaisin palaa tuloksiin (käyttäjätesti 2026-11-30: palasi aloitussivulle)
       const w = e.target.closest("[data-act]").dataset.w; hidePeli();
@@ -1346,6 +1644,14 @@ function bindPeli() {
     if (d) { d.close(); return true; }
     return closePeli() || (closeOcrBase ? closeOcrBase() : false);
   };
+  // Esc askel kerrallaan kuten Sanastoissa (UI-testi 10.12.): jakovelho kiinni, pelistä valikkoon, vasta valikosta pois
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]") || $("peli-view").hidden) return;
+    const back = $("peli-back");
+    if ((typeof pgwClose === "function" && pgwClose()) || (back && !back.hidden && back.offsetParent && (back.click(), true))) {
+      e.preventDefault(); e.stopImmediatePropagation();
+    }
+  }, true);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]") && closePeli()) e.preventDefault();
   });

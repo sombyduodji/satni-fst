@@ -68,10 +68,19 @@ def translate_all(words):
     texts = {"sme": sorted({w["lemma"] for w in words}),
              "fin": sorted({x for w in words for x in items(w["fin"])}),
              "nob": sorted({x for w in words for x in items(w["nob"])})}
-    with open(os.path.join(CACHE, "in_sme_all.txt"), "w") as f:
+    # --uudet (2026-12-09): vain välimuistista puuttuvat tekstit (uudet sanat ja sanoille myöhemmin tulleet merkitykset)
+    new = "--uudet" in sys.argv
+    tag = "new" if new else "all"
+    if new:
+        smi0, opus0 = load_mt()
+        texts = {"sme": [x for x in texts["sme"] if x not in smi0], "fin": [x for x in texts["fin"] if x not in opus0["fin"]],
+                 "nob": [x for x in texts["nob"] if x not in opus0["nob"]]}
+        print(f"käännettävää: saame {len(texts['sme'])}, suomi {len(texts['fin'])}, norja {len(texts['nob'])}")
+    with open(os.path.join(CACHE, f"in_sme_{tag}.txt"), "w") as f:
         f.write("\n".join(texts["sme"]) + "\n")
-    subprocess.run(["smi-mt", "-s", "sme", "-t", "eng", "--json", "-f", os.path.join(CACHE, "in_sme_all.txt")],
-                   stdout=open(os.path.join(CACHE, "smi_sme_all.json"), "w"), check=True)
+    if texts["sme"]:
+        subprocess.run(["smi-mt", "-s", "sme", "-t", "eng", "--json", "-f", os.path.join(CACHE, f"in_sme_{tag}.txt")],
+                       stdout=open(os.path.join(CACHE, f"smi_sme_{tag}.json"), "w"), check=True)
     import torch  # noqa: E402  (smi-mt:n venv tai muu, jossa transformers)
     from transformers import MarianMTModel, MarianTokenizer
     out = {}
@@ -84,7 +93,7 @@ def translate_all(words):
             with torch.no_grad():
                 res += tok.batch_decode(m.generate(**enc, num_beams=4, max_new_tokens=32), skip_special_tokens=True)
         out[lang] = dict(zip(texts[lang], res))
-    json.dump(out, open(os.path.join(CACHE, "opus_all.json"), "w"), ensure_ascii=False)
+    json.dump(out, open(os.path.join(CACHE, f"opus_{tag}.json"), "w"), ensure_ascii=False)
 
 
 def load_mt():
@@ -94,10 +103,13 @@ def load_mt():
         p = os.path.join(CACHE, name)
         if os.path.exists(p):
             smi.update(json.load(open(p)).get("sme", {}))
-    p = os.path.join(CACHE, "smi_sme_all.json")
-    if os.path.exists(p):
-        smi.update({r["src"]: r["out"] for r in json.load(open(p))} if p.endswith(".json") else {})
-    for name in ("mt_opus.json", "full_mt_opus.json", "opus_all.json"):
+    for name in ("smi_sme_all.json", "smi_sme_new.json"):
+        p = os.path.join(CACHE, name)
+        if os.path.exists(p) and os.path.getsize(p):
+            txt = open(p, encoding="utf-8").read().strip()
+            recs = json.loads(txt) if txt.startswith("[") else [json.loads(x) for x in txt.split("\n") if x.strip()]  # smi-mt --json: rivi per käännös
+            smi.update({r["src"]: r.get("out", r.get("tgt", "")) for r in recs})
+    for name in ("mt_opus.json", "full_mt_opus.json", "opus_all.json", "opus_new.json"):
         p = os.path.join(CACHE, name)
         if os.path.exists(p):
             for k, v in json.load(open(p)).items():
@@ -154,6 +166,13 @@ def main():
         translate_all(words)
     smi, opus = load_mt()
     D = load_dicts()
+    CMP = {}
+    cmp_file = os.path.join(SCRIPT_DIR, "eng_cmp.tsv")
+    if os.path.exists(cmp_file):
+        for line in open(cmp_file, encoding="utf-8"):
+            f = line.rstrip("\n").split("\t")
+            if not line.startswith("#") and len(f) >= 3:
+                CMP[f[0]] = f[2]
     SYN, CASED = D["syn"], D["cased"]
 
     def norm(s):
@@ -191,6 +210,8 @@ def main():
                           dlook("fi_apertium", items(w["fin"]))],
         "nob": lambda w: [cands([opus["nob"].get(x, "") for x in items(w["nob"])], True),
                           dlook("nb_kaikki", items(w["nob"]))],
+        # 4. yhdyssanan osat (eng_cmp.py, 2026-12-09): osien sanakirjaenglanti + Leipzigin englanti; vain yksi ääni
+        "cmp": lambda w: [cands([CMP.get(w["lemma"], "")], False)],
     }
     rows, levels = [], collections.Counter()
     for w in words:
@@ -214,7 +235,7 @@ def main():
                 big = [f for f in forms[k] if f[:1].isupper()]
                 return big[0] if big else k[:1].upper() + k[1:]
             return CASED.get(k, k)
-        level = 3 if top == 3 else 2
+        level = 3 if top >= 3 else 2
         levels[level] += 1
         rows.append((w["lemma"], w["pos"], ", ".join(shown(k) for k in best), level,
                      "+".join(sorted(support[best[0]]))))

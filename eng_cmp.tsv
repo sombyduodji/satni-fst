@@ -1,0 +1,3412 @@
+# eng_cmp.py: englannin yhdyssanareitti (osien sanakirjaenglanti + Leipzigin englanti). Sarakkeet: saame, sanaluokka, englanti, pisteet, osat
+adreassaregisttar	N	address counter	1.1	adreassa+registtar
+agoartabargu	N	contract work	1.79	agoarta+bargu
+agoartafálaldat	N	contract offer	0.99	agoarta+fálaldat
+ahkedássi	N	age level	1.61	ahki+dássi
+ahkeerohus	N	age difference	3.04	ahki+erohus
+ahkejoavku	N	time band	0.3	ahki+joavku
+ahkemearri	N	time count	0.19	ahki+mearri
+ahkemolsun	N	time change	1.4	ahki+molsun
+ahtanuššanfápmu	N	growing power	2.42	ahtanuššan+fápmu
+ahtanuššanguovlu	N	growing region	1.51	ahtanuššan+guovlu
+akseantamearka	N	stress mark	0.7	akseanta+mearka
+aktiviteahttadássi	N	activity level	2.2	aktiviteahtta+dássi
+aktivitehtadássi	N	activity level	2.2	aktivitehta+dássi
+akšuvdnaplána	N	action plan	4.93	akšuvdna+plána
+albmabidju	N	actual act	1.21	albma+bidju
+albmaolmmoš	N	real person	3.58	albma+olmmoš
+albmáidlistu	N	companion book	2.0	almmái+listu
+alddasgeahči	N	legend	7.77	alddas+geahči
+alitbossu	N	blue whale	3.61	alit+bossu
+alitdohpi	N	blue label	1.1	alit+dohpi
+alitmuorji	N	blueberry	4.5	alit+muorji
+alitnásti	N	bluestar	3.3	alit+násti
+alitrássi	N	bluegrass	5.49	alit+rássi
+alkoholajuhkamuš	N	alcoholic drink	1.2	alkohola+juhkamuš
+allabassi	N	high holy	1.1	allat+bassi
+alladeaddu	N	high pressure	4.66	allat+deaddu
+alladeatta	N	high pressure	4.66	allat+deatta
+allagealdda	N	high load	1.95	allat+gealdda
+allameassu	N	high mass	2.48	allat+meassu
+allaolmmoš	N	high human	1.8	allat+olmmoš
+allaskuvla	N	high school	8.03	allat+skuvla
+allavearru	N	high tax	2.2	allat+vearru
+allodaterohus	N	height difference	2.56	allodat+erohus
+almennetriekti	N	common law	4.75	almennet+riekti
+almmiriika	N	sky country	1.1	albmi+riika
+almmolašláhka	N	public law	4.32	almmolaš+láhka
+almmuhusdávval	N	noticeboard	1.81	almmuhus+dávval
+almmáiolmmoš	N	fellow human	1.44	almmái+olmmoš
+almmáirolla	N	man part	0.3	almmái+rolla
+amasgiella	N	foreign language	3.73	amas+giella
+ambulánsabálvalus	N	ambulance service	4.73	ambulánsa+bálvalus
+anteannastivli	N	antenna mast	1.61	anteanna+stivli
+areáladoarjja	N	area support	1.1	areála+doarjja
+areálarádji	N	area border	1.1	areála+rádji
+areálastivren	N	area command	1.8	areála+stivren
+arvedávgi	N	rainbow	6.78	arvi+dávgi
+arvemeahcci	N	rainforest	6.08	arvi+meahcci
+arvereaddju	N	raincoat	2.61	arvi+readdju
+arvevuovdi	N	rainforest	6.08	arvi+vuovdi
+arvečáhci	N	rainwater	5.3	arvi+čáhci
+asfáltabetoŋga	N	asphalt concrete	1.61	asfálta+betoŋga
+asfáltabetoŋŋa	N	asphalt concrete	1.21	asfálta+betoŋŋa
+astoáiggefálaldat	N	leisure offer	0.3	astoáigi+fálaldat
+astoáiggeopmodat	N	leisure capital	0.3	astoáigi+opmodat
+astoáigi	N	free time	3.97	astu+áigi
+asttuáiggefálaldat	N	leisure offer	0.3	asttuáigi+fálaldat
+asttuáigi	N	free time	3.97	astu+áigi
+atnubivttas	N	application number	-0.5	atnu+bivttas
+atnuopmodat	N	use capital	0.3	atnu+opmodat
+atomabomba	N	atomic bomb	3.63	atoma+bomba
+atomavearju	N	atomic weapon	0.3	atoma+vearju
+attabáŋku	N	databank	3.08	atta+báŋku
+attavuođđu	N	database	7.45	atta+vuođđu
+aviisaalmmái	N	newspaperman	2.95	aviisa+almmái
+aviisaartihkal	N	newspaper article	3.26	aviisa+artihkal
+aviisaolmmái	N	newspaperman	2.95	aviisa+olmmái
+aviisačálus	N	newspaper article	3.26	aviisa+čálus
+bachelordássi	N	bachelor degree	0.7	bachelor+dássi
+badjegeardi	N	period time	1.21	badji+geardi
+badjeoassi	N	period piece	1.68	badji+oassi
+badječáhci	N	period water	1.39	badji+čáhci
+bagadallanbálvalus	N	lead service	0.59	bagadallan+bálvalus
+bahtaráigi	N	butthole	2.61	bahta+ráigi
+bahádahku	N	evil act	0.7	bahá+dahku
+bahávuoigŋa	N	evil spirit	2.71	bahá+vuoigŋa
+bajildusbivttas	N	case number	1.23	bajildus+bivttas
+bajildusčáhci	N	upper lake	0.59	bajildus+čáhci
+bajánspábba	N	thunderball	3.2	baján+spábba
+bajásdoallandárbu	N	found necessary	1.15	bajásdoallan+dárbu
+bajásduvdinfápmu	N	lift force	1.15	bajásduvdin+fápmu
+bajásšaddanbiras	N	culture surrounding	1.39	bajásšaddan+biras
+balvadilli	N	cloud state	0.3	balva+dilli
+balvagovččas	N	cloud cover	3.63	balva+govččas
+bargamušjuohku	N	business section	0.81	bargamuš+juohku
+bargamušreive	N	business line	1.0	bargamuš+reive
+bargamušsuorgi	N	business industry	0.41	bargamuš+suorgi
+bargoaddioassi	N	masterpiece	5.62	bargoaddi+oassi
+bargoalmmái	N	workman	4.61	bargu+almmái
+bargobeaivi	N	workday	5.29	bargu+beaivi
+bargobierggas	N	work item	1.21	bargu+bierggas
+bargobihttá	N	workpiece	3.3	bargu+bihttá
+bargobádji	N	workshop	6.97	bargu+bádji
+bargobáiki	N	workplace	7.28	bargu+báiki
+bargodearvvašvuohta	N	work health	1.21	bargu+dearvvašvuohta
+bargodepartemeanta	N	work department	0.81	bargu+departemeanta
+bargodilli	N	work state	0.3	bargu+dilli
+bargodilálašvuohta	N	workday	5.29	bargu+dilálašvuohta
+bargodokumeanta	N	work act	0.59	bargu+dokumeanta
+bargoduopmostuollu	N	workbench	4.0	bargu+duopmostuollu
+bargoduovdda	N	work area	1.68	bargu+duovdda
+bargoeallin	N	work life	2.77	bargu+eallin
+bargofálaldat	N	job offer	2.06	bargu+fálaldat
+bargofápmu	N	workforce	7.36	bargu+fápmu
+bargogaskavuohta	N	work relationship	1.1	bargu+gaskavuohta
+bargogirji	N	workbook	3.08	bargu+girji
+bargogohččun	N	work order	2.3	bargu+gohččun
+bargoguovlu	N	work area	2.08	bargu+guovlu
+bargohárjánupmi	N	work experience	3.95	bargu+hárjánupmi
+bargokonfereansa	N	work conference	1.1	bargu+konfereansa
+bargokonferánsa	N	work conference	1.1	bargu+konferánsa
+bargolatnja	N	work room	1.1	bargu+latnja
+bargoleaira	N	work camp	0.3	bargu+leaira
+bargolávdegoddi	N	job board	0.7	bargu+lávdegoddi
+bargoministeriija	N	work department	0.81	bargu+ministeriija
+bargomálle	N	task design	-0.1	bargu+málle
+bargomárkan	N	job market	3.48	bargu+márkan
+bargonákca	N	workability	3.64	bargu+nákca
+bargoolmmái	N	workman	4.61	bargu+olmmái
+bargoortnet	N	work order	2.3	bargu+ortnet
+bargoplána	N	work plan	1.61	bargu+plána
+bargoraporta	N	work report	1.95	bargu+raporta
+bargoriekti	N	work right	2.48	bargu+riekti
+bargosadji	N	workplace	7.28	bargu+sadji
+bargosearvevuohta	N	work community	1.1	bargu+searvevuohta
+bargoservodat	N	work community	0.3	bargu+servodat
+bargosuodjalus	N	job protection	0.7	bargu+suodjalus
+bargovahkku	N	workweek	4.53	bargu+vahkku
+bargoveahka	N	work crew	0.59	bargu+veahka
+bargoveahkanjuolggadus	N	labour law	2.37	bargoveahka+njuolggadus
+bargovejolašvuohta	N	job opportunity	1.15	bargu+vejolašvuohta
+bargoviessu	N	workhouse	3.64	bargu+viessu
+bargoviidodat	N	work area	2.08	bargu+viidodat
+bargovisti	N	workhouse	3.64	bargu+visti
+bargovuorru	N	work go	0.99	bargu+vuorru
+bargovásihus	N	work experience	3.95	bargu+vásihus
+bargovásáhus	N	work experience	3.55	bargu+vásáhus
+bargoáigi	N	work time	2.2	bargu+áigi
+bargoálbmot	N	work people	1.79	bargu+álbmot
+bargoárja	N	work effort	1.39	bargu+árja
+barohkkamusihkka	N	baroque music	2.89	barohkka+musihkka
+bassanlatnja	N	washroom	2.84	bassan+latnja
+bassibáiki	N	sacred place	2.16	bassi+báiki
+bassiolmmoš	N	holy person	1.1	bassi+olmmoš
+bavssalohkan	N	lip reading	0.7	bavssa+lohkan
+beahcebáhcat	N	pine cone	1.79	beahci+báhcat
+beahcetgeahči	N	tail end	3.26	beahcet+geahči
+beahcevuovdi	N	pine forest	1.95	beahci+vuovdi
+beaivebargu	N	day job	3.1	beaivi+bargu
+beaivebealli	N	dayside	2.21	beaivi+bealli
+beaivebláđđi	N	sun newspaper	1.4	beaivi+bláđđi
+beaivebodda	N	day period	2.3	beaivi+bodda
+beaiveborran	N	day meal	0.7	beaivi+borran
+beaivegirji	N	daybook	2.79	beaivi+girji
+beaivejorggáldat	N	daybreak	4.03	beaivi+jorggáldat
+beaivelatnja	N	sunroom	2.8	beaivi+latnja
+beaiveluoitin	N	day count	1.21	beaivi+luoitin
+beaivemearri	N	day count	1.21	beaivi+mearri
+beaivenagir	N	daydream	3.43	beaivi+nagir
+beaiveruvsu	N	sun rose	1.8	beaivi+ruvsu
+beaivesuonjar	N	sunbeam	2.28	beaivi+suonjar
+beaivevuorru	N	sun go	0.75	beaivi+vuorru
+beaiveáigi	N	daytime	6.96	beaivi+áigi
+beaivečuovga	N	daylight	6.74	beaivi+čuovga
+beaivvebealli	N	dayside	2.21	beaivi+bealli
+beaivválašgiella	N	everyday language	2.24	beaivválaš+giella
+beaivvášbiegga	N	solar wind	4.47	beaivváš+biegga
+beaivvášdielku	N	sunspot	4.22	beaivváš+dielku
+beaivvášdiibmu	N	solar time	1.98	beaivváš+diibmu
+beaivvášenergiija	N	solar energy	4.3	beaivváš+energiija
+beaivvášlieđđi	N	sunflower	5.36	beaivváš+lieđđi
+beaivvášsevnnjodeapmi	N	solar eclipse	3.76	beaivváš+sevnnjodeapmi
+beaivvášsuonjar	N	sunbeam	2.68	beaivváš+suonjar
+beaivvášsuonjardeapmi	N	solar radiation	3.92	beaivváš+suonjardeapmi
+beaivváščuovga	N	sunlight	7.11	beaivváš+čuovga
+bealdodoallu	N	field operation	0.3	bealdu+doallu
+bealdoviidodat	N	field area	1.61	bealdu+viidodat
+beallegierdu	N	sideband	4.51	bealli+gierdu
+beallemassiepman	N	flaxseed	2.95	beallemas+siepman
+beallemátki	N	halfway	6.44	bealli+mátki
+beallenuohtta	N	sideline	5.46	bealli+nuohtta
+bealleoassi	N	side part	0.7	bealli+oassi
+bealleriekkis	N	sideband	3.71	bealli+riekkis
+beallestággu	N	sidebar	4.33	bealli+stággu
+bealleuvja	N	side down	1.55	bealli+uvja
+beallešuokŋa	N	halftone	2.6	bealli+šuokŋa
+bealljebávččas	N	ear pain	1.1	beallji+bávččas
+bealljemearka	N	earmark	3.08	beallji+mearka
+bealljeriekkis	N	earring	3.83	beallji+riekkis
+bealljevearka	N	ear pain	0.7	beallji+vearka
+beanaeaiggát	N	dog owner	3.09	beana+eaiggát
+beananálli	N	dog breed	2.08	beana+nálli
+beanarássa	N	dog breed	2.08	beana+rássa
+bearašdepartemeanta	N	home office	4.46	bearaš+departemeanta
+bearašdilli	N	home state	3.5	bearaš+dilli
+bearašduogáš	N	family background	3.47	bearaš+duogáš
+bearašdállu	N	family house	2.77	bearaš+dállu
+bearašeallin	N	family life	4.65	bearaš+eallin
+bearašfierpmádat	N	home network	1.84	bearaš+fierpmádat
+bearašfitnodat	N	family business	3.88	bearaš+fitnodat
+bearašjoavku	N	family band	1.1	bearaš+joavku
+bearašlahttu	N	family member	4.9	bearaš+lahttu
+bearašpárka	N	home park	2.54	bearaš+párka
+bearašviessu	N	family house	2.77	bearaš+viessu
+bearašvisti	N	family house	2.77	bearaš+visti
+bearaščoahkkaneapmi	N	family meeting	0.99	bearaš+čoahkkaneapmi
+bearjadateahket	N	friday evening	4.98	bearjadat+eahket
+bearjadatidja	N	friday night	6.4	bearjadat+idja
+bearjadatiđit	N	friday morning	5.3	bearjadat+iđit
+beassangeaidnu	N	access road	3.18	beassan+geaidnu
+beassankoarta	N	access card	1.1	beassan+koarta
+beassannjuolggadus	N	access rule	0.7	beassan+njuolggadus
+beassanáigi	N	access time	2.2	beassan+áigi
+beassebire	N	base area	0.99	beassi+bire
+beasselihtti	N	bagbin	2.21	beassi+lihtti
+beasselávka	N	base case	1.83	beassi+lávka
+beassášbeaivi	N	easter day	1.95	beassážat+beaivi
+beassášluopmu	N	easter holiday	2.08	beassážat+luopmu
+beassášlávvordat	N	easter saturday	1.61	beassážat+lávvordat
+beassášmanni	N	easter egg	4.16	beassážat+manni
+beassášmonni	N	easter egg	4.16	beassážat+monni
+beatnatbiebmu	N	dog food	2.94	beana+biebmu
+beatnateaiggát	N	dog owner	3.09	beana+eaiggát
+beatnatreahka	N	dog sled	1.15	beana+reahka
+beatnatviessu	N	doghouse	3.2	beana+viessu
+beatnatvisti	N	doghouse	3.2	beana+visti
+beavdegirji	N	table book	1.1	beavdi+girji
+beavdeliidni	N	tablecloth	3.3	beavdi+liidni
+bellodatdoarjja	N	party support	2.56	bellodat+doarjja
+bellodatlahttu	N	party member	3.0	bellodat+lahttu
+bellodatnamma	N	party name	1.1	bellodat+namma
+bellodatorganisašuvdna	N	party organization	2.64	bellodat+organisašuvdna
+bellodatčoahkkin	N	party meeting	2.2	bellodat+čoahkkin
+bensenstašuvdna	N	gas station	3.94	bensiidna+stašuvdna
+bensiidnastašuvdna	N	gas station	3.94	bensiidna+stašuvdna
+bensinstašuvdna	N	gas station	3.94	bensiidna+stašuvdna
+betoŋgaseaidni	N	concrete wall	2.08	betoŋga+seaidni
+betoŋŋaseaidni	N	concrete wall	1.68	betoŋŋa+seaidni
+bibliotehkabálvalus	N	library service	1.8	bibliotehka+bálvalus
+biebmodilli	N	food situation	1.39	biebmu+dilli
+biebmodutkan	N	food inspection	0.59	biebmu+dutkan
+biebmofierpmádat	N	food network	2.74	biebmu+fierpmádat
+biebmogeavaheapmi	N	food access	1.39	biebmu+geavaheapmi
+biebmoguolli	N	food fish	1.39	biebmu+guolli
+biebmogálvu	N	food good	1.1	biebmu+gálvu
+biebmohaddi	N	food price	2.94	biebmu+haddi
+biebmojoavku	N	foodbank	4.64	biebmu+joavku
+biebmokultuvra	N	food culture	2.94	biebmu+kultuvra
+biebmolihtti	N	food dish	0.7	biebmu+lihtti
+biebmominsttar	N	food plan	0.7	biebmu+minsttar
+biebmooadjebasvuohta	N	food safety	4.16	biebmu+oadjebasvuohta
+biebmoruhta	N	food money	1.61	biebmu+ruhta
+biebmosihkarvuohta	N	food safety	4.16	biebmu+sihkarvuohta
+biebmosuorgi	N	food industry	3.01	biebmu+suorgi
+biebmoáhpu	N	food assistance	2.24	biebmu+áhpu
+bieggafápmu	N	wind power	4.03	biegga+fápmu
+bieggamillo	N	windmill	4.83	biegga+millo
+bieggamillu	N	windmill	5.23	biegga+millu
+bieggaroassa	N	wind gust	0.3	biegga+roassa
+bieggaspálli	N	wind gust	0.3	biegga+spálli
+biergobullá	N	meatball	3.54	biergu+bullá
+biergobuvtta	N	meat product	1.61	biergu+buvtta
+biergobállu	N	meatball	3.54	biergu+bállu
+biergolimpu	N	meat loaf	3.07	biergu+limpu
+biergomárkan	N	meat market	1.68	biergu+márkan
+bietnagažaldat	N	particular issue	0.96	bietna+gažaldat
+bihpporminta	N	peppermint	4.4	bihppor+minta
+biibbalhistorjá	N	book history	0.7	biibbal+historjá
+biibbaljorgaleapmi	N	bible translation	1.5	biibbal+jorgaleapmi
+biibballohkan	N	book read	1.39	biibbal+lohkan
+biibbalmáhttu	N	book art	-0.1	biibbal+máhttu
+biibbalsearvi	N	bible society	2.48	biibbal+searvi
+biiladáhkádus	N	car insurance	2.77	biila+dáhkádus
+biilagoavdi	N	car body	1.79	biila+goavdi
+biilajohtalus	N	car traffic	2.89	biila+johtalus
+biilajohtolat	N	car traffic	2.89	biila+johtolat
+biilajurra	N	carroll	6.79	biila+jurra
+biilalihkohisvuohta	N	car accident	4.65	biila+lihkohisvuohta
+biilalihkuhisvuohta	N	car accident	4.65	biila+lihkuhisvuohta
+biilaláse	N	car window	2.37	biila+láse
+biilasáhttu	N	car ride	1.5	biila+sáhttu
+biilauksa	N	car door	2.3	biila+uksa
+biilavearru	N	car tax	1.95	biila+vearru
+biilavuodjin	N	car drive	1.61	biila+vuodjin
+biilačoavdda	N	car key	1.61	biila+čoavdda
+bileahttaautomáhta	N	ticket machine	0.3	bileahtta+automáhta
+bileahttavuovdin	N	ticket sale	1.61	bileahtta+vuovdin
+biraseana	N	surrounding land	2.83	biras+eana
+biraseanan	N	surrounding land	2.83	biras+eana
+biraseatnan	N	surrounding land	2.83	biras+eana
+birasguovlu	N	surrounding area	5.0	biras+guovlu
+birerádji	N	area border	1.1	bire+rádji
+bissoalmmái	N	gunman	5.88	bissu+almmái
+bisánanmearka	N	checkmark	3.2	bisáneapmi+mearka
+bivdinguovlu	N	fishing area	0.7	bivdin+guovlu
+bivdinvuohki	N	fishing method	-0.1	bivdin+vuohki
+bivdobeana	N	hunting dog	1.68	bivdu+beana
+bivdodeaddu	N	fishing pressure	0.59	bivdu+deaddu
+bivdofanas	N	fishing boat	3.34	bivdu+fanas
+bivdoguovlu	N	fishing area	0.7	bivdu+guovlu
+bivdovuohki	N	fishing method	-0.1	bivdu+vuohki
+bivgebealdu	N	cornfield	3.08	bivgi+bealdu
+bivgejáffu	N	cornmeal	2.94	bivgi+jáffu
+bivttasbáddi	N	number line	0.59	bivttas+báddi
+bivttasgávpi	N	cloth trade	0.3	bivttas+gávpi
+bleahkkabeanna	N	ink pen	1.1	bleahkka+beanna
+bleahkkapeanna	N	ink pen	1.1	bleahkka+peanna
+boahtináigi	N	arrival time	1.55	boahtin+áigi
+boahtteáiggevejolašvuohta	N	future possibility	1.1	boahtteáigi+vejolašvuohta
+boaldenmuorra	N	burning wood	0.99	boaldin+muorra
+boaldinmuorra	N	burning wood	0.99	boaldin+muorra
+boaldinolju	N	burning oil	2.08	boaldin+olju
+boalloráigi	N	keyhole	3.08	boallu+ráigi
+boaresbárdni	N	old boy	2.37	boaris+bárdni
+boaresdárru	N	old norwegian	1.61	boaris+dárru
+boaresgávpot	N	old town	5.44	boaris+gávpot
+boaresnieida	N	old girl	1.61	boaris+nieida
+boaresvierru	N	old address	1.1	boaris+vierru
+boarrásiiddállu	N	old house	3.04	boaris+dállu
+boarrásiidfuolla	N	old business	0.99	boaris+fuolla
+boarrásiidruhta	N	old money	1.1	boaris+ruhta
+boarrásiidruoktu	N	old home	2.2	boaris+ruoktu
+boastaboksa	N	mailbox	4.21	boasta+boksa
+boastabálvalus	N	mail service	2.2	boasta+bálvalus
+boastagoarta	N	postcard	5.39	boasta+goarta
+boastagántuvra	N	post office	5.9	boasta+kantuvra
+boastakantuvra	N	post office	5.9	boasta+kantuvra
+boastakontuvra	N	post office	5.9	boasta+kantuvra
+boastamearka	N	postmark	3.4	boasta+mearka
+boastačujuhus	N	post showing	0.7	boasta+čujuhus
+boasttuguovlu	N	base area	1.79	boasttu+guovlu
+boazoalmmái	N	groundsman	1.81	boazu+almmái
+boddolatnja	N	break room	1.8	boddu+latnja
+bodnerávdnji	N	base current	2.0	bodni+rávdnji
+bodnečáhci	N	bottom water	1.1	bodni+čáhci
+bohčinmašiidna	N	milking machine	0.3	bohčin+mašiidna
+bolesbiila	N	police car	4.26	boles+biila
+bolesbire	N	police area	1.39	boles+bire
+boleseiseváldi	N	police authorities	2.2	boles+eiseváldi
+bolesveahka	N	police power	1.79	boles+veahka
+bolesášši	N	police issue	0.59	boles+ášši
+bolsttarskoađas	N	air cover	2.24	bolsttar+skoađas
+bombasuodji	N	bomb shelter	2.2	bomba+suodji
+borasdávdadikšun	N	cancer care	2.42	borasdávda+dikšun
+borasdávdavárra	N	cancer care	3.22	borasdávda+várra
+borgárbellodat	N	national party	4.26	borgár+bellodat
+borgárbálká	N	national wage	0.3	borgár+bálká
+borgáriidbealli	N	national side	2.14	borgár+bealli
+borjjasfanas	N	sailboat	4.5	borjjas+fanas
+borjjasskiipa	N	sailboat	3.7	borjjas+skiipa
+borjjasvanca	N	sailboat	4.5	borjjas+vanca
+borramušbuvda	N	food shop	1.79	borramuš+buvda
+borramušdilli	N	food situation	1.39	borramuš+dilli
+borramušdárbbaš	N	food demand	1.95	borramuš+dárbbaš
+borramušguolli	N	food fish	1.39	borramuš+guolli
+borramušgálvoindustriija	N	food industry	3.01	borramušgálvu+industriija
+borramušgálvu	N	food good	1.1	borramuš+gálvu
+borramušgávpi	N	food store	2.2	borramuš+gávpi
+borramušrádju	N	food store	2.2	borramuš+rádju
+borranguolli	N	eating fish	1.61	borran+guolli
+bossubivdu	N	whale hunt	1.1	bossu+bivdu
+bovdenáigi	N	call time	2.3	bovden+áigi
+breavalonohallan	N	line change	-0.5	breava+lonohallan
+breavaviehkat	N	line run	0.41	breava+viehkat
+bronsaáigi	N	bronze age	4.57	bronsa+áigi
+budjeahttaevttohus	N	budget proposal	2.69	budjeahtta+evttohus
+budjeahttaproposišuvdna	N	budget proposal	2.29	budjeahtta+proposišuvdna
+budjeahttašiehtadus	N	budget agreement	1.1	budjeahtta+šiehtadus
+buhcciidduhtavašvuohta	N	patient satisfaction	1.68	buohcci+duhtavašvuohta
+buhcciidsihkarvuohta	N	patient safety	2.93	buohcci+sihkarvuohta
+buhtadusgáibádus	N	compensation claim	0.19	buhtadus+gáibádus
+buhtaduslávdegoddi	N	compensation board	0.3	buhtadus+lávdegoddi
+buhtadussubmi	N	benefit amount	0.81	buhtadus+submi
+bumbolullu	N	cotton wool	0.81	bumbol+ullu
+bummolliidni	N	cotton cloth	2.2	bummol+liidni
+bummolullu	N	cotton wool	1.61	bummol+ullu
+buohccebiilabálvalus	N	ambulance service	4.73	buohccebiila+bálvalus
+buohccedieđáhus	N	patient information	0.41	buohcci+dieđáhus
+buohccedikšun	N	patient care	3.05	buohcci+dikšun
+buohcceduhtavašvuohta	N	patient satisfaction	1.68	buohcci+duhtavašvuohta
+buohccesihkarvuohta	N	patient safety	2.93	buohcci+sihkarvuohta
+buohcceviessodikšu	N	hospital administration	0.81	buohcceviessu+dikšu
+buohccidikšun	N	patient care	3.05	buohcci+dikšun
+buollinalárbma	N	fire alarm	2.86	buollin+alárbma
+buollindiehtu	N	fire information	0.99	buollin+diehtu
+buollindoaimmahat	N	fire activity	1.5	buollin+doaimmahat
+buollindáhkádus	N	fire insurance	1.61	buollin+dáhkádus
+buollingearggusvuohta	N	outset	4.48	buollin+gearggusvuohta
+buollinhoavda	N	fire chief	3.62	buollin+hoavda
+buollinmuvra	N	firewall	5.22	buollin+muvra
+buollinnjuolggadus	N	outlaw	5.12	buollin+njuolggadus
+buollinseaidni	N	firewall	5.22	buollin+seaidni
+buollinstašuvdna	N	outpost	4.62	buollin+stašuvdna
+buollinsuodjalus	N	fire protection	3.91	buollin+suodjalus
+buollinuksa	N	outdoor	7.17	buollin+uksa
+buollinvahát	N	fire damage	2.54	buollin+vahát
+buollinveahka	N	firepower	5.94	buollin+veahka
+buollinváddu	N	fire damage	2.54	buollin+váddu
+buollánsuodjalus	N	fire protection	3.51	buollán+suodjalus
+buollánviidni	N	out alcohol	-0.1	buollán+viidni
+buolvabearaš	N	foot home	-0.1	buolva+bearaš
+burrogálbi	N	bull calf	1.79	burru+gálbi
+busságuolga	N	cat hair	1.39	bussá+guolga
+bustávvašládja	N	letter form	0.81	bustávva+šládja
+buvdasuolavuohta	N	shop theft	1.1	buvda+suolavuohta
+buvttadanatnu	N	making use	4.29	buvttadeapmi+atnu
+buvttadandienas	N	making credit	1.1	buvttadeapmi+dienas
+buvttadankurva	N	making body	1.68	buvttadeapmi+kurva
+buvttadanvuohki	N	making way	2.48	buvttadeapmi+vuohki
+buvttadusoassi	N	output bit	0.48	buvttadus+oassi
+buvttamárkan	N	product market	1.55	buvtta+márkan
+buvttanamma	N	product name	2.2	buvtta+namma
+bušeahttadilálašvuohta	N	budget day	1.1	bušeahtta+dilálašvuohta
+bušeahttadoarjja	N	budget support	1.1	bušeahtta+doarjja
+bušeahttaevttohus	N	budget proposal	2.69	bušeahtta+evttohus
+bušeahttajahki	N	budget year	1.39	bušeahtta+jahki
+bušeahttaproposišuvdna	N	budget proposal	2.29	bušeahtta+proposišuvdna
+bušeahttaárvalus	N	budget proposal	2.29	bušeahtta+árvalus
+báberbargu	N	paperwork	6.09	bábir+bargu
+báberdávval	N	paperboard	2.21	bábir+dávval
+báberfabrihkka	N	paper mill	2.24	bábir+fabrihkka
+bábermašiidna	N	paper machine	2.08	bábir+mašiidna
+báberruhta	N	paper money	3.61	bábir+ruhta
+báberrulla	N	paper roll	0.7	bábir+rulla
+báberseahkka	N	paper bag	2.37	bábir+seahkka
+báborbargu	N	paperwork	6.09	bábur+bargu
+bábordávval	N	paperboard	2.21	bábur+dávval
+báborruhta	N	paper money	3.61	bábur+ruhta
+báborseahkka	N	paper bag	2.37	bábur+seahkka
+báhtarangeaidnu	N	escape road	0.99	báhtareapmi+geaidnu
+báhtaranáigi	N	escape time	1.39	báhtareapmi+áigi
+báikegoddeálbmot	N	village people	2.08	báikegoddi+álbmot
+báikenamma	N	place name	2.64	báiki+namma
+báikkálašbellodat	N	local party	3.3	báikkálaš+bellodat
+báikkálašgántuvra	N	local office	2.89	báikkálaš+kantuvra
+báikkálaškantuvra	N	local office	2.89	báikkálaš+kantuvra
+báikkálaškontuvra	N	local office	2.89	báikkálaš+kantuvra
+báikkálašolmmoš	N	local person	1.1	báikkálaš+olmmoš
+báikkálašsearvi	N	local society	1.79	báikkálaš+searvi
+báikkálašsearvvuš	N	local society	1.39	báikkálaš+searvvuš
+báikkálašservodat	N	local community	5.05	báikkálaš+servodat
+báikkálašválga	N	local election	2.77	báikkálaš+válga
+báikkálašášši	N	local issue	0.3	báikkálaš+ášši
+báktedoaibmaindustriija	N	mining industry	3.69	báktedoaibma+industriija
+báktedáidda	N	rock art	2.69	bákti+dáidda
+báktelaiggahat	N	rock chip	-0.1	bákti+laiggahat
+báktenjuolas	N	rock band	4.79	bákti+njuolas
+bákteskoarru	N	rock band	4.79	bákti+skoarru
+báktesálti	N	rock salt	2.49	bákti+sálti
+báktevuođđu	N	rock bottom	3.26	bákti+vuođđu
+bálbmasotnabeaivi	N	palm sunday	3.47	bálbma+sotnabeaivi
+bálggesearru	N	path difference	1.95	bálggis+earru
+báljesoaivi	N	bald head	2.08	báljis+oaivi
+bálkábargu	N	wage job	0.3	bálká+bargu
+bálkábeaivi	N	payday	4.56	bálká+beaivi
+bálkádáhkádus	N	compensation insurance	0.99	bálká+dáhkádus
+bálkádássi	N	pay grade	1.68	bálká+dássi
+bálkágollu	N	compensation expense	0.6	bálká+gollu
+bálloskuvdu	N	ball cap	0.7	bállu+skuvdu
+bálvalandássi	N	service level	1.9	bálvaleapmi+dássi
+bálvalanovttadat	N	service department	1.68	bálvaleapmi+ovttadat
+bálvalanviessu	N	pool house	1.39	bálvaleapmi+viessu
+bálvalanviidodat	N	service area	3.26	bálvaleapmi+viidodat
+bálvalanáigi	N	service time	2.49	bálvaleapmi+áigi
+bálvalanámmát	N	service business	1.21	bálvaleapmi+ámmát
+bálvalusdoaibma	N	service job	-0.1	bálvalus+doaibma
+bálvalusdáhttu	N	service will	4.89	bálvalus+dáhttu
+bálvalusdássi	N	service level	1.9	bálvalus+dássi
+bálvalusgántuvra	N	service office	2.08	bálvalus+kantuvra
+bálvaluskantuvra	N	service office	2.08	bálvalus+kantuvra
+bálvaluskontuvra	N	service office	2.08	bálvalus+kantuvra
+bálvalusmáksu	N	service charge	1.76	bálvalus+máksu
+bálvalussuorgi	N	service industry	1.98	bálvalus+suorgi
+bánnogáhkku	N	pancake	4.26	bánno+gáhkku
+bárdneolmmái	N	boyfriend	5.9	bárdni+olmmái
+bárisjahki	N	best year	3.18	báris+jahki
+bárralohku	N	few number	0.7	bárra+lohku
+bárroguhkkodat	N	wavelength	7.22	bárru+guhkkodat
+bárteoadju	N	accident insurance	1.9	bárti+oadju
+báŋkasiidu	N	bankside	3.2	báŋka+siidu
+báŋkodovddaldat	N	bank account	4.38	báŋku+dovddaldat
+báŋkohoavda	N	bank chief	1.4	báŋku+hoavda
+báŋkokoarta	N	bank card	3.09	báŋku+koarta
+báŋkokontu	N	bank account	5.18	báŋku+kontu
+báŋkoloatna	N	bank loan	2.56	báŋku+loatna
+báŋkosuorgi	N	bank branch	3.09	báŋku+suorgi
+ceaikaulli	N	low flow	0.59	ceaikkas+ulli
+dahkanvuohki	N	making way	1.68	dahkan+vuohki
+davvebealli	N	north side	4.64	davvi+bealli
+davvebiegga	N	north wind	2.08	davvi+biegga
+davvenuorta	N	northeast	7.63	davvi+nuorta
+davveoarji	N	northwest	7.97	davvi+oarji
+davveoassi	N	northern part	4.29	davvi+oassi
+davveviesttar	N	northwest	7.97	davvi+viesttar
+davviguovlu	N	northern region	2.23	davvi+guovlu
+davvinuorta	N	northeast	7.63	davvi+nuorta
+davvioassi	N	northern part	4.29	davvi+oassi
+davviriika	N	north country	2.48	davvi+riika
+davvisápmi	N	north sami	1.39	davvi+sápmi
+deaddofápmu	N	weight power	1.1	deaddu+fápmu
+deaddomihttu	N	pressure gauge	1.9	deaddu+mihttu
+deaddočuokkis	N	pressure point	1.21	deaddu+čuokkis
+deaivvadanbáiki	N	meeting place	3.99	deaivvadeapmi+báiki
+deaivvadansadji	N	meeting place	3.99	deaivvadeapmi+sadji
+deaivvadančuokkis	N	meeting point	2.48	deaivvadeapmi+čuokkis
+dearbmaprojeakta	N	term project	1.61	dearbma+projeakta
+dearbmaprošeakta	N	term project	1.61	dearbma+prošeakta
+dearvvašvuođabálvalus	N	health service	3.84	dearvvašvuohta+bálvalus
+dearvvašvuođadiehtu	N	health information	2.63	dearvvašvuohta+diehtu
+dearvvašvuođadikšu	N	health administration	2.27	dearvvašvuohta+dikšu
+dearvvašvuođadilli	N	health condition	2.76	dearvvašvuohta+dilli
+dearvvašvuođadirektevra	N	health chief	-0.1	dearvvašvuohta+direktevra
+dearvvašvuođadutkan	N	health inspection	-0.1	dearvvašvuohta+dutkan
+dearvvašvuođaeiseváldi	N	health authorities	3.63	dearvvašvuohta+eiseváldi
+dearvvašvuođagáhtten	N	health protection	1.15	dearvvašvuohta+gáhtten
+dearvvašvuođainstitušuvdna	N	health authority	1.89	dearvvašvuohta+institušuvdna
+dearvvašvuođaláhka	N	health law	1.68	dearvvašvuohta+láhka
+dearvvašvuođameannu	N	health institution	0.59	dearvvašvuohta+meannu
+dearvvašvuođaplána	N	health plan	3.07	dearvvašvuohta+plána
+dearvvašvuođasuddjen	N	health protection	1.55	dearvvašvuohta+suddjen
+dearvvašvuođasuodjalus	N	health protection	1.55	dearvvašvuohta+suodjalus
+dearvvašvuođasuorgi	N	health industry	0.88	dearvvašvuohta+suorgi
+dearvvašvuođaveahkki	N	health assistance	0.81	dearvvašvuohta+veahkki
+dearvvašvuođaváddu	N	health damage	0.81	dearvvašvuohta+váddu
+dearvvašvuođaášši	N	health issue	2.1	dearvvašvuohta+ášši
+deattaáibmu	N	pressure air	1.55	deatta+áibmu
+departemeantadássi	N	office level	0.7	departemeanta+dássi
+departemeantalatnja	N	office door	0.75	departemeanta+latnja
+detálljadássi	N	retail level	0.99	detállja+dássi
+didnolohkka	N	flintlock	3.77	didnu+lohkka
+diehtobálvalus	N	information service	2.57	diehtu+bálvalus
+diehtobása	N	knowledge base	3.26	diehtu+bása
+diehtobáŋku	N	knowledge bank	1.1	diehtu+báŋku
+diehtodárbu	N	information necessary	1.2	diehtu+dárbu
+diehtolonuheapmi	N	knowledge exchange	1.8	diehtu+lonuheapmi
+diehtorávdnji	N	information flow	0.75	diehtu+rávdnji
+diehtoteknologiija	N	information technology	5.0	diehtu+teknologiija
+diehtovuođus	N	knowledge base	3.66	diehtu+vuođus
+diehtovuođđu	N	knowledge base	3.26	diehtu+vuođđu
+diehtoásahus	N	information set	0.88	diehtu+ásahus
+dievashaddi	N	full price	2.89	dievas+haddi
+dievasčoahkkin	N	full meeting	1.4	dievas+čoahkkin
+dievdoolmmoš	N	fellow human	1.84	dievdu+olmmoš
+dieđafikšuvdna	N	science fiction	6.73	dieđa+fikšuvdna
+dieđamusea	N	science museum	3.22	dieđa+musea
+diggeortnet	N	court order	4.41	diggi+ortnet
+diggeriekti	N	court justice	3.05	diggi+riekti
+diggestohpu	N	courthouse	5.98	diggi+stohpu
+diggeviessu	N	courthouse	6.38	diggi+viessu
+diggeášši	N	justice issue	-0.21	diggi+ášši
+dihtomearri	N	certain amount	5.05	dihto+mearri
+dihtorbargu	N	computer work	1.39	dihtor+bargu
+dihtorfitnodat	N	computer business	0.59	dihtor+fitnodat
+dihtorindustriija	N	computer industry	3.26	dihtor+industriija
+dihtorlatnja	N	computer room	1.61	dihtor+latnja
+dihtormáilbmi	N	computer world	2.08	dihtor+máilbmi
+dihtorspeallu	N	computer game	3.56	dihtor+speallu
+dihtorsuorgi	N	computer industry	2.46	dihtor+suorgi
+dihtorteknihkka	N	computer technology	3.1	dihtor+teknihkka
+dihtorteknologiija	N	computer technology	3.5	dihtor+teknologiija
+dihtoršearbma	N	computer screen	3.43	dihtor+šearbma
+diibmobealle	N	hour hand	0.81	diibmu+bealle
+diibmobealli	N	time half	0.59	diibmu+bealli
+diibmodárbu	N	time demand	-0.1	diibmu+dárbu
+diibmogaska	N	time gap	0.19	diibmu+gaska
+diibmogeavaheapmi	N	time access	0.81	diibmu+geavaheapmi
+diibmohaddi	N	time price	0.3	diibmu+haddi
+diibmoleaktu	N	hourglass	4.16	diibmu+leaktu
+diibmolohku	N	time number	0.3	diibmu+lohku
+diibmoláse	N	hourglass	4.56	diibmu+láse
+diibmolássa	N	hourglass	4.16	diibmu+lássa
+diibmomearri	N	time count	0.19	diibmu+mearri
+diibmoviissár	N	hour hand	1.61	diibmu+viissár
+diibmoáigi	N	clock time	1.9	diibmu+áigi
+diiladállu	N	brick building	2.74	diila+dállu
+diilageađgi	N	brick stone	1.39	diila+geađgi
+diilaseaidni	N	brick wall	3.43	diila+seaidni
+diilaviessu	N	brick house	2.3	diila+viessu
+dikšundoaibma	N	care job	-0.5	dikšun+doaibma
+dikšundoarjja	N	care support	0.99	dikšun+doarjja
+dikšundássi	N	administration degree	1.39	dikšun+dássi
+dikšungollu	N	care cost	0.3	dikšun+gollu
+dikšunplána	N	care plan	2.09	dikšun+plána
+dikšunruoktu	N	care home	4.28	dikšun+ruoktu
+dikšunsuorgi	N	care industry	0.96	dikšun+suorgi
+dikšunásahus	N	administration set	0.3	dikšun+ásahus
+dilledieđáhus	N	state information	0.48	dilli+dieđáhus
+dilleraporta	N	situation report	1.1	dilli+raporta
+disdateahket	N	tuesday evening	4.7	disdat+eahket
+disdatidja	N	tuesday night	5.8	disdat+idja
+disdatiđit	N	tuesday morning	5.28	disdat+iđit
+divatmáksu	N	charge charge	0.7	divat+máksu
+divišuvdnastivra	N	conference board	1.8	divišuvdna+stivra
+divodandoarjja	N	found support	2.2	divodeapmi+doarjja
+divodandárbu	N	found necessary	1.15	divodeapmi+dárbu
+divodanprográmma	N	found application	0.7	divodeapmi+prográmma
+divššohassihkarvuohta	N	patient safety	2.53	divššohas+sihkarvuohta
+doaibmaanalysa	N	job analysis	0.99	doaibma+analysa
+doaibmabidjoeaiggát	N	operation guardian	-0.5	doaibmabidju+eaiggát
+doaibmafálaldat	N	job offer	1.66	doaibma+fálaldat
+doaibmamálle	N	task design	0.7	doaibma+málle
+doaibmaortnet	N	task order	1.1	doaibma+ortnet
+doaibmaplána	N	task design	0.7	doaibma+plána
+doaibmaraporta	N	job report	0.3	doaibma+raporta
+doaibmastivra	N	job board	0.3	doaibma+stivra
+doaibmavejolašvuohta	N	job opportunity	0.75	doaibma+vejolašvuohta
+doaimmahatdikšu	N	business administration	3.06	doaimmahat+dikšu
+doaimmahathoavda	N	office chief	1.5	doaimmahat+hoavda
+doaimmahusalmmái	N	delivery man	1.68	doaimmahus+almmái
+doaimmahusolmmái	N	delivery man	1.68	doaimmahus+olmmái
+doapparbáiki	N	good place	4.61	doappar+báiki
+doapparfitnodat	N	good business	2.2	doappar+fitnodat
+doappargávpi	N	good trade	1.15	doappar+gávpi
+doapparhálddašeapmi	N	goods administration	0.3	doappar+hálddašeapmi
+doarjjabálvalus	N	support service	2.64	doarjja+bálvalus
+doarjjadássi	N	support level	2.64	doarjja+dássi
+doarjjaeiseváldi	N	support government	1.39	doarjja+eiseváldi
+doarjjafunkšuvdna	N	support use	0.7	doarjja+funkšuvdna
+doarjjageasus	N	support team	2.89	doarjja+geasus
+doarjjageavaheapmi	N	support access	1.1	doarjja+geavaheapmi
+doarjjageavahus	N	support access	1.1	doarjja+geavahus
+doarjjaguovlu	N	support area	1.79	doarjja+guovlu
+doarjjaolmmoš	N	support human	0.99	doarjja+olmmoš
+doarjjareive	N	support line	0.59	doarjja+reive
+doarjjastivra	N	support government	0.99	doarjja+stivra
+doavtterbálvalus	N	doctor service	0.7	doavttir+bálvalus
+doavttergráđđa	N	doctor degree	1.1	doavttir+gráđđa
+doavttirgráđđa	N	doctor degree	1.1	doavttir+gráđđa
+dohkáviessu	N	dollhouse	3.2	dohkká+viessu
+dollabuollin	N	fire burning	2.37	dolla+buollin
+dollabárti	N	fire accident	0.7	dolla+bárti
+dollarieban	N	firefox	4.64	dolla+rieban
+dollasadji	N	fireplace	5.61	dolla+sadji
+dollasággi	N	firestick	3.08	dolla+sággi
+dollavearju	N	firearm	6.81	dolla+vearju
+dollavovdna	N	firebox	1.81	dolla+vovdna
+dollavárri	N	fire danger	2.74	dolla+várri
+dološdárrolaš	N	old norse	3.91	dološ+dárrolaš
+dološdárru	N	old norwegian	1.21	dološ+dárru
+dološdáčča	N	old norse	3.91	dološ+dáčča
+dološdáža	N	old norse	4.31	dološ+dáža
+dološosku	N	old religion	1.55	dološ+osku
+dološruoŧagiella	N	old swedish	0.7	dološ+ruoŧagiella
+dološvierru	N	ancient custom	1.15	dološ+vierru
+dološáigi	N	old age	4.38	dološ+áigi
+dorskebivdu	N	cod fishing	0.7	dorski+bivdu
+dorvoboagán	N	safety belt	2.4	dorvu+boagán
+dorvosuorgi	N	protection branch	0.99	dorvu+suorgi
+dorvvolašvuođabargu	N	safety task	0.3	dorvvolašvuohta+bargu
+dorvvolašvuođaráđđi	N	safety advice	2.2	dorvvolašvuohta+ráđđi
+duhkoraddanlatnja	N	playroom	2.5	duhkoraddan+latnja
+duhkoraddanskibir	N	game boy	4.28	duhkoraddan+skibir
+duhkoraddanšillju	N	playing court	0.3	duhkoraddan+šillju
+duhkorasbiila	N	toy car	0.59	duhkoras+biila
+duhpátsuovva	N	tobacco smoke	3.3	duhpát+suovva
+duhátjahki	N	thousand year	1.39	duhát+jahki
+duiskkagiella	N	german language	3.91	duiska+giella
+duogášdiehtu	N	background knowledge	3.04	duogáš+diehtu
+duogášdokumeanta	N	origin act	-0.1	duogáš+dokumeanta
+duogášivdni	N	background color	2.49	duogáš+ivdni
+duogášmateriála	N	background material	2.4	duogáš+materiála
+duohtabálká	N	real wage	0.59	duohta+bálká
+duohtagovva	N	true picture	1.79	duohta+govva
+duohtasáhka	N	most speech	0.7	duohta+sáhka
+duohtavuohki	N	true way	1.79	duohta+vuohki
+duohtavuođakommišuvdna	N	truth commission	1.1	duohtavuohta+kommišuvdna
+duohtaášši	N	real thing	3.11	duohta+ášši
+duollosuodjaleapmi	N	frost protection	1.1	duollu+suodjaleapmi
+duopmársearvi	N	justice society	1.76	duopmár+searvi
+duorastateahket	N	thursday evening	4.54	duorastat+eahket
+duorastatidja	N	thursday night	5.93	duorastat+idja
+duorastatiđit	N	thursday morning	5.3	duorastat+iđit
+duottarguovlu	N	mountain area	1.68	duottar+guovlu
+duottarjávri	N	mountain lake	0.3	duottar+jávri
+duottarskuvla	N	mountain school	0.3	duottar+skuvla
+duottarstohpu	N	mountain house	0.19	duottar+stohpu
+duottarčielgi	N	fell back	3.07	duottar+čielgi
+duppallatnja	N	double door	1.28	duppal+latnja
+dutkandiehtu	N	analysis information	0.7	dutkan+diehtu
+dutkandieđáhus	N	analysis information	0.3	dutkan+dieđáhus
+dutkanraporta	N	inspection report	1.84	dutkan+raporta
+dutkanstašuvdna	N	inspection station	0.59	dutkan+stašuvdna
+duvddajuolgi	N	support base	2.67	duvdda+juolgi
+dáhkádusfitnodat	N	insurance business	1.84	dáhkádus+fitnodat
+dáhkádussearvi	N	insurance association	0.7	dáhkádus+searvi
+dáhtabáŋku	N	databank	3.08	dáhta+báŋku
+dáhtavuođđu	N	database	7.45	dáhta+vuođđu
+dáhttofápmu	N	willpower	4.22	dáhttu+fápmu
+dáiddaallaskuvla	N	art school	2.53	dáidda+allaskuvla
+dáiddabargu	N	artwork	7.28	dáidda+bargu
+dáiddadagus	N	artwork	6.88	dáidda+dagus
+dáiddadáhpáhus	N	art scene	2.57	dáidda+dáhpáhus
+dáiddagilvu	N	art competition	1.55	dáidda+gilvu
+dáiddahistorjá	N	art history	3.97	dáidda+historjá
+dáiddamusea	N	art museum	4.41	dáidda+musea
+dáiddaorganisašuvdna	N	art organization	1.1	dáidda+organisašuvdna
+dáiddaprošeakta	N	art project	3.87	dáidda+prošeakta
+dáiddasearvi	N	art society	1.61	dáidda+searvi
+dáiddaskuvla	N	art school	3.33	dáidda+skuvla
+dáiddačoakkáldat	N	art collection	3.83	dáidda+čoakkáldat
+dáiddačájáhus	N	art show	3.04	dáidda+čájáhus
+dákteboras	N	bone cancer	2.3	dákti+boras
+dákteluttohat	N	leg pain	0.59	dákti+luttohat
+dáktesearggahat	N	leg pain	0.99	dákti+searggahat
+dálkediehtu	N	weather information	2.0	dálki+diehtu
+dálkedieđáhus	N	weather information	1.6	dálki+dieđáhus
+dálkedilli	N	weather condition	0.99	dálki+dilli
+dálkeeinnostus	N	weather prediction	2.3	dálki+einnostus
+dálkenuppástus	N	weather change	1.1	dálki+nuppástus
+dálkkasdieđa	N	medicine science	1.79	dálkkas+dieđa
+dállodoallobargu	N	farm work	2.31	dállodoallu+bargu
+dállodoalloekonomiija	N	farmhouse	4.62	dállodoallu+ekonomiija
+dállodoallogávpi	N	farm shop	2.29	dállodoallu+gávpi
+dállonamma	N	house name	1.1	dállu+namma
+dállonummar	N	house number	2.2	dállu+nummar
+dállonummir	N	house number	2.2	dállu+nummir
+dállosearvi	N	building society	3.18	dállu+searvi
+dálualmmái	N	doorman	3.38	dállu+almmái
+dálueamit	N	housewife	5.11	dállu+eamit
+dáluisit	N	house master	0.99	dállu+isit
+dáluolmmái	N	doorman	3.38	dállu+olmmái
+dálvebiebmu	N	winter food	1.39	dálvi+biebmu
+dálveborramuš	N	winter food	1.39	dálvi+borramuš
+dálveeahket	N	winter even	0.59	dálvi+eahket
+dálvegeaidnu	N	winter road	1.39	dálvi+geaidnu
+dálveidja	N	winter night	2.08	dálvi+idja
+dálveiđit	N	winter morning	1.1	dálvi+iđit
+dálvejorggáldat	N	winter break	2.78	dálvi+jorggáldat
+dálveluopmu	N	winter holiday	1.61	dálvi+luopmu
+dálvemáđidja	N	winter road	1.39	dálvi+máđidja
+dálvesiivu	N	winter weather	4.16	dálvi+siivu
+dálvesoahti	N	winter war	2.89	dálvi+soahti
+dálvveáigi	N	wintertime	4.33	dálvi+áigi
+dálááiggehistorjá	N	today account	0.3	dálááigi+historjá
+dáláárvu	N	current account	2.79	dálá+árvu
+dánsamusihkka	N	dance music	4.67	dánsa+musihkka
+dánskkagiella	N	danish language	1.39	dánska+giella
+dárboanalysa	N	demand analysis	0.7	dárbu+analysa
+dárboiskkadeapmi	N	demand analysis	0.7	dárbu+iskkadeapmi
+dárborievdan	N	demand change	0.41	dárbu+rievdan
+dárkilisplána	N	careful design	1.84	dárkil+plána
+dárogiella	N	norwegian language	1.79	dárru+giella
+dássedeaddu	N	level pressure	1.68	dássi+deaddu
+dássemolsašupmi	N	level change	2.08	dássi+molsašupmi
+dássemolsun	N	level change	2.08	dássi+molsun
+dássádatčuokkis	N	balance point	1.39	dássádat+čuokkis
+dávgebáddi	N	bowline	3.49	dávgi+báddi
+eadneeana	N	motherland	4.61	eadni+eana
+eadneeanan	N	motherland	4.61	eadni+eana
+eadnemuore	N	mother grandmother	1.5	eadni+muore
+eahketbeaivi	N	evening sun	0.7	eahket+beaivi
+eahketbiebmu	N	even food	1.15	eahket+biebmu
+eahketborramuš	N	even food	1.15	eahket+borramuš
+eaiggátmearka	N	owner mark	1.1	eaiggát+mearka
+eaktodáhttu	N	condition will	2.48	eaktu+dáhttu
+ealgabivdu	N	elk hunting	0.3	ealga+bivdu
+ealliidriika	N	dear country	1.21	ealli+riika
+ealliidsuodjaleapmi	N	animal protection	1.95	ealli+suodjaleapmi
+eallinahki	N	lifetime	7.34	eallin+ahki
+eallinbargu	N	life work	2.08	eallin+bargu
+eallindilli	N	living situation	2.24	eallin+dilli
+eallindilálašvuohta	N	life event	1.39	eallin+dilálašvuohta
+eallindáhkádus	N	life insurance	4.87	eallin+dáhkádus
+eallindáhpáhus	N	life event	1.79	eallin+dáhpáhus
+eallineaktu	N	life term	1.68	eallin+eaktu
+eallinfápmu	N	life force	2.54	eallin+fápmu
+eallingeardi	N	lifetime	7.74	eallin+geardi
+eallingollu	N	lifetime cost	0.59	eallin+gollu
+eallinguoibmi	N	life partner	2.0	eallin+guoibmi
+eallinguovlu	N	living area	2.86	eallin+guovlu
+eallinmuitalus	N	life story	4.01	eallin+muitalus
+eallinreantu	N	life interest	1.1	eallin+reantu
+eallinvuoibmi	N	life force	2.94	eallin+vuoibmi
+eallinvuođđu	N	life foundation	0.81	eallin+vuođđu
+eallinvásáhus	N	life experience	2.69	eallin+vásáhus
+eallináigi	N	lifetime	8.14	eallin+áigi
+eallišládja	N	animal form	0.3	ealli+šládja
+ealáhusbealli	N	living side	0.59	ealáhus+bealli
+ealáhusdilli	N	living situation	2.24	ealáhus+dilli
+ealáhusdoarjja	N	living support	1.55	ealáhus+doarjja
+ealáhuseallin	N	living life	2.43	ealáhus+eallin
+ealáhusviidodat	N	living area	2.86	ealáhus+viidodat
+ealáhusášši	N	living thing	2.08	ealáhus+ášši
+eanaareála	N	land area	5.2	eana+areála
+eanabargu	N	groundwork	5.25	eana+bargu
+eanadatláhka	N	ground law	1.39	eanadat+láhka
+eanadoallu	N	ground operation	1.28	eana+doallu
+eanaeaiggát	N	landowner	5.43	eana+eaiggát
+eanageavaheapmi	N	land access	1.79	eana+geavaheapmi
+eanaguovlu	N	land area	5.2	eana+guovlu
+eanagáibádus	N	land claim	0.7	eana+gáibádus
+eanaháldejaš	N	landholder	2.15	eana+háldejaš
+eanajorbadas	N	ground ball	2.6	eana+jorbadas
+eanalinjá	N	landline	4.05	eana+linjá
+eanaláhka	N	ground law	0.99	eana+láhka
+eanaláigu	N	ground rent	1.21	eana+láigu
+eananareála	N	land area	5.2	eana+areála
+eanandoallu	N	ground operation	1.28	eana+doallu
+eananeaiggát	N	landowner	5.43	eana+eaiggát
+eanangeavaheapmi	N	land access	1.79	eana+geavaheapmi
+eananguovlu	N	land area	5.2	eana+guovlu
+eanangáibádus	N	land claim	0.7	eana+gáibádus
+eananháldejaš	N	landholder	2.15	eana+háldejaš
+eananiehtti	N	groundnut	2.1	eana+niehtti
+eananjorbadas	N	ground ball	2.6	eana+jorbadas
+eananlinjá	N	landline	4.05	eana+linjá
+eananláhka	N	ground law	0.99	eana+láhka
+eananoamasteapmi	N	land claim	0.3	eana+oamasteapmi
+eananriekti	N	ground right	0.99	eana+riekti
+eananspábba	N	ground ball	2.6	eana+spábba
+eananviiddus	N	land area	5.2	eana+viiddus
+eananviidodat	N	land area	5.2	eana+viidodat
+eananvuoigatvuohta	N	land claim	1.1	eana+vuoigatvuohta
+eananvuođđu	N	land base	1.55	eana+vuođđu
+eanančáhci	N	groundwater	5.79	eana+čáhci
+eananšládja	N	landform	2.76	eana+šládja
+eanaoamasteapmi	N	land claim	0.3	eana+oamasteapmi
+eanaoamastus	N	landownership	3.08	eana+oamastus
+eanariekti	N	ground right	0.99	eana+riekti
+eanasadji	N	land position	0.3	eana+sadji
+eanaspábba	N	ground ball	2.6	eana+spábba
+eanavearru	N	land tax	2.3	eana+vearru
+eanaviiddus	N	land area	5.2	eana+viiddus
+eanaviidodat	N	land area	5.2	eana+viidodat
+eanavuoigatvuohta	N	land claim	1.1	eana+vuoigatvuohta
+eanavuođđu	N	land base	1.55	eana+vuođđu
+eanačielgi	N	land back	1.28	eana+čielgi
+eanačáhci	N	groundwater	5.79	eana+čáhci
+eanašládja	N	landform	2.76	eana+šládja
+eanetlogugiella	N	majority language	2.08	eanetlohku+giella
+eanetlohkoprinsihppa	N	majority rule	2.43	eanetlohku+prinsihppa
+eanetlohkoráđđehus	N	majority government	1.97	eanetlohku+ráđđehus
+eanetlohkoservodat	N	majority community	0.3	eanetlohku+servodat
+eanetlohkostivra	N	majority government	1.97	eanetlohku+stivra
+eatnanareála	N	land area	5.2	eana+areála
+eatnanbodni	N	land base	1.55	eana+bodni
+eatnandoallu	N	ground operation	1.28	eana+doallu
+eatnaneaiggát	N	landowner	5.43	eana+eaiggát
+eatnangeaidnu	N	land road	0.7	eana+geaidnu
+eatnangeavaheapmi	N	land access	1.79	eana+geavaheapmi
+eatnanguovlu	N	land area	5.2	eana+guovlu
+eatnangáibádus	N	land claim	0.7	eana+gáibádus
+eatnanháldejaš	N	landholder	2.15	eana+háldejaš
+eatnanjorbadas	N	ground ball	2.6	eana+jorbadas
+eatnanlinjá	N	landline	4.05	eana+linjá
+eatnanláhka	N	ground law	0.99	eana+láhka
+eatnanoamasteapmi	N	land claim	0.3	eana+oamasteapmi
+eatnanspábba	N	ground ball	2.6	eana+spábba
+eatnanviiddus	N	land area	5.2	eana+viiddus
+eatnanviidodat	N	land area	5.2	eana+viidodat
+eatnanvuoigatvuohta	N	land claim	1.1	eana+vuoigatvuohta
+eatnančielgi	N	land back	1.28	eana+čielgi
+eatnančáhci	N	groundwater	5.79	eana+čáhci
+eatnanšaddu	N	land plant	1.79	eana+šaddu
+eatnigiella	N	mother language	1.61	eadni+giella
+eatnogáddi	N	riverbank	3.24	eatnu+gáddi
+eatnovanas	N	riverboat	3.89	eatnu+vanas
+eaŋgalsgiella	N	english language	5.61	eaŋgals+giella
+eaŋkalbuvttus	N	common work	0.3	eaŋkal+buvttus
+eaŋkallatnja	N	common room	2.9	eaŋkal+latnja
+eaŋkalmátki	N	common way	3.33	eaŋkal+mátki
+eaŋkalohcamuš	N	common application	2.37	eaŋkal+ohcamuš
+eaŋkalolmmoš	N	common person	0.7	eaŋkal+olmmoš
+eaŋkalsátni	N	common word	1.68	eaŋkal+sátni
+eaŋkalášši	N	common thing	1.55	eaŋkal+ášši
+eaŋkilbuvttus	N	common work	0.3	eaŋkil+buvttus
+eaŋkillatnja	N	common room	2.9	eaŋkil+latnja
+eaŋkilmátki	N	common way	3.33	eaŋkil+mátki
+eaŋkilohcamuš	N	common application	2.37	eaŋkil+ohcamuš
+eaŋkilolmmoš	N	common person	0.7	eaŋkil+olmmoš
+eaŋkilsátni	N	common word	1.68	eaŋkil+sátni
+eaŋkilášši	N	common thing	1.55	eaŋkil+ášši
+ebelsiidnasákta	N	orange juice	3.83	ebelsiidna+sákta
+eiseváldedássi	N	government level	2.0	eiseváldi+dássi
+ekonomiijabealli	N	house side	0.81	ekonomiija+bealli
+ekonomiijadikšu	N	house administration	0.88	ekonomiija+dikšu
+ekonomiijadikšun	N	house administration	1.68	ekonomiija+dikšun
+ekonomiijahoavda	N	house chief	1.1	ekonomiija+hoavda
+ekonomiijahálddašeapmi	N	house administration	1.68	ekonomiija+hálddašeapmi
+ekonomiijanjuolggadus	N	house rule	0.81	ekonomiija+njuolggadus
+ekonomiijaplána	N	house design	0.3	ekonomiija+plána
+ekonomiijastivrejupmi	N	house administration	1.68	ekonomiija+stivrejupmi
+ekonomiijastivren	N	house administration	1.68	ekonomiija+stivren
+ekspeartalávdegoddi	N	authority board	1.61	ekspearta+lávdegoddi
+eksámenbeaivi	N	test day	0.99	eksámen+beaivi
+eksámenboađus	N	test result	2.08	eksámen+boađus
+eksámenfága	N	test subject	1.68	eksámen+fága
+elliiddearvvašvuohta	N	animal health	2.78	ealli+dearvvašvuohta
+elliiddoallu	N	expensive operation	-0.5	ealli+doallu
+elliidriika	N	dear country	1.21	ealli+riika
+elliidsuodjaleapmi	N	animal protection	1.95	ealli+suodjaleapmi
+elliidsuodjalus	N	animal protection	1.95	ealli+suodjalus
+energiijabuvttadeapmi	N	energy making	1.79	energiija+buvttadeapmi
+energiijadepartemeanta	N	energy office	1.21	energiija+departemeanta
+energiijadárbu	N	energy demand	2.64	energiija+dárbu
+energiijafitnodat	N	energy business	1.6	energiija+fitnodat
+energiijafállu	N	energy supply	2.6	energiija+fállu
+energiijageavaheapmi	N	energy access	2.08	energiija+geavaheapmi
+energiijahuksen	N	energy building	1.1	energiija+huksen
+energiijajugus	N	energy drink	2.49	energiija+jugus
+energiijalávdegoddi	N	energy commission	2.97	energiija+lávdegoddi
+energiijaministtar	N	energy minister	3.56	energiija+ministtar
+energiijaseastin	N	energy saving	2.43	energiija+seastin
+energiijasuorgi	N	energy industry	2.6	energiija+suorgi
+energiijateknologiija	N	energy technology	2.83	energiija+teknologiija
+energiijaášši	N	energy matter	0.7	energiija+ášši
+energiijačoavddus	N	energy action	1.79	energiija+čoavddus
+erenoamášbuvtta	N	particular product	0.99	erenoamáš+buvtta
+erenoamášdoaibma	N	special task	2.08	erenoamáš+doaibma
+erenoamášdoarjja	N	special support	1.39	erenoamáš+doarjja
+erenoamášfága	N	particular subject	2.0	erenoamáš+fága
+erenoamášgursa	N	special course	1.39	erenoamáš+gursa
+erenoamáškursa	N	special course	1.39	erenoamáš+kursa
+erenoamášlatnja	N	special room	1.1	erenoamáš+latnja
+erenoamášossodat	N	special command	0.7	erenoamáš+ossodat
+erenoamášprográmma	N	particular application	2.2	erenoamáš+prográmma
+erenoamášskuvla	N	special school	2.48	erenoamáš+skuvla
+erenoamášsuorgi	N	special branch	2.2	erenoamáš+suorgi
+erenoamáščoavddus	N	special action	1.61	erenoamáš+čoavddus
+etniidfuolahus	N	mother found	1.95	eadni+fuolahus
+euroguovlu	N	euro area	2.83	euro+guovlu
+eŋgelasgiella	N	english language	5.61	eŋgelas+giella
+eŋgelasgirji	N	english book	1.1	eŋgelas+girji
+fanasjohtalus	N	boat traffic	1.61	fanas+johtalus
+fanasjohtolat	N	boat traffic	1.61	fanas+johtolat
+fanassáhttu	N	boat ride	1.91	fanas+sáhttu
+fanasvisti	N	boathouse	3.94	fanas+visti
+feargaolmmái	N	ferryman	2.79	fearga+olmmái
+feastaspeallu	N	party game	1.21	feasta+speallu
+fidnolihttu	N	enterprise association	-0.1	fidnu+lihttu
+fierbmebivdu	N	net fishing	0.7	fierbmi+bivdu
+fierbmespábba	N	netball	5.8	fierbmi+spábba
+fierpmádatbálvalus	N	network service	1.28	fierpmádat+bálvalus
+fierpmádatdoaibmabidju	N	network operation	0.19	fierpmádat+doaibmabidju
+fierpmádatduddjon	N	network making	0.7	fierpmádat+duddjon
+fierpmádatásahus	N	network set	-0.1	fierpmádat+ásahus
+fievrrádusgeaidnu	N	transport road	0.19	fievrrádus+geaidnu
+fievrrádusplána	N	transport plan	0.59	fievrrádus+plána
+fievrrádussuorgi	N	transport industry	0.6	fievrrádus+suorgi
+fiikonmuorra	N	fig tree	2.3	fiikon+muorra
+fiilanamma	N	filename	4.18	fiila+namma
+filbmabargu	N	film work	2.31	filbma+bargu
+filbmabuvttadeapmi	N	filmmaking	5.78	filbma+buvttadeapmi
+filbmainstituhtta	N	film institute	3.96	filbma+instituhtta
+filbmalihttu	N	picture association	-0.1	filbma+lihttu
+filbmanásti	N	movie star	4.2	filbma+násti
+filbmaprošeakta	N	film project	2.31	filbma+prošeakta
+filbmaskuvla	N	film school	2.97	filbma+skuvla
+filbmačájáhus	N	picture show	1.84	filbma+čájáhus
+fiskesivdni	N	yellow color	2.49	fiskat+ivdni
+fiskesnásti	N	yellow star	1.61	fiskat+násti
+fitnodatbargu	N	business work	0.59	fitnodat+bargu
+fitnodatboasta	N	business post	0.3	fitnodat+boasta
+fitnodatbáŋku	N	business bank	1.28	fitnodat+báŋku
+fitnodatdoallu	N	business operation	0.35	fitnodat+doallu
+fitnodatdoarjja	N	business support	1.5	fitnodat+doarjja
+fitnodatdássi	N	business degree	0.75	fitnodat+dássi
+fitnodateallin	N	business life	0.59	fitnodat+eallin
+fitnodatidea	N	business idea	0.81	fitnodat+idea
+fitnodatjurdda	N	business idea	0.81	fitnodat+jurdda
+fitnodatkultuvra	N	business culture	0.3	fitnodat+kultuvra
+fitnodatolmmoš	N	business person	0.59	fitnodat+olmmoš
+fitnodatolmmái	N	businessman	6.13	fitnodat+olmmái
+fitnodatorganiseren	N	business organization	0.75	fitnodat+organiseren
+fitnodatpoasta	N	business post	0.3	fitnodat+poasta
+fitnodatsearvi	N	business association	1.44	fitnodat+searvi
+fitnodatvearru	N	business tax	1.76	fitnodat+vearru
+fitnodatčoahkkin	N	business meeting	1.34	fitnodat+čoahkkin
+fotográfa	N	photograph	6.54	foto+gráfa
+fotosyntesa	N	photosynthesis	4.74	foto+syntesa
+friddjabeaivi	N	free day	1.79	friddja+beaivi
+friddjakoarta	N	free card	1.79	friddja+koarta
+friddjamearka	N	clear indication	1.66	friddja+mearka
+friddjaskuvla	N	free school	3.91	friddja+skuvla
+friddjaáiggefálaldat	N	leisure offer	0.3	friddjaáigi+fálaldat
+friddjaáigi	N	free time	4.37	friddja+áigi
+friddjačievččasteapmi	N	free kick	3.54	friddja+čievččasteapmi
+friijakoarta	N	free card	1.79	friija+koarta
+fránskkagiella	N	french language	4.16	fránska+giella
+fránskkaláibi	N	french bread	1.95	fránska+láibi
+funkšuvdnaprográmma	N	function application	1.21	funkšuvdna+prográmma
+fuollabálvalus	N	business service	-0.1	fuolla+bálvalus
+fuollafidnu	N	business enterprise	0.6	fuolla+fidnu
+fuollafitnodat	N	business business	-0.5	fuolla+fitnodat
+fuollahástalus	N	business challenge	0.3	fuolla+hástalus
+fuollaolmmoš	N	business person	0.59	fuolla+olmmoš
+fuollaplána	N	business plan	3.26	fuolla+plána
+fuollasuorgi	N	business industry	0.01	fuolla+suorgi
+fuollaváhnen	N	business major	-0.21	fuolla+váhnen
+fuođđobivdu	N	game hunting	0.99	fuođđu+bivdu
+fágaduovdda	N	subject area	2.16	fága+duovdda
+fágareive	N	subject line	2.03	fága+reive
+fáktabeana	N	watchdog	5.87	fákta+beana
+fáktáárka	N	fact sheet	2.71	fáktá+árka
+fálesbivdu	N	whale hunt	1.1	fális+bivdu
+fápmobuvttadus	N	power output	3.53	fápmu+buvttadus
+fápmodilli	N	power state	0.99	fápmu+dilli
+fápmodárbu	N	power demand	2.24	fápmu+dárbu
+fápmodássi	N	power level	3.5	fápmu+dássi
+fápmogaskavuohta	N	power relationship	1.1	fápmu+gaskavuohta
+fápmogeavaheapmi	N	force application	0.3	fápmu+geavaheapmi
+fápmoiskkadeapmi	N	power analysis	1.39	fápmu+iskkadeapmi
+fápmojođas	N	force command	0.81	fápmu+jođas
+fápmolinjá	N	power line	2.76	fápmu+linjá
+fápmooktavuohta	N	power association	0.3	fápmu+oktavuohta
+fápmosajádat	N	power capacity	2.16	fápmu+sajádat
+fápmosuorgi	N	power industry	2.03	fápmu+suorgi
+fápmoášši	N	power issue	0.3	fápmu+ášši
+galbmagráđđa	N	coldcut	4.1	galmmas+gráđđa
+galbmaguolli	N	cold fish	1.1	galmmas+guolli
+galbmaráđđa	N	coldcut	4.5	galmmas+ráđđa
+galjesoaivi	N	full head	1.68	gallji+oaivi
+galkanspábba	N	return ball	1.1	galkan+spábba
+gaskaijabeaivváš	N	midnight sun	2.3	gaskaidja+beaivváš
+gaskamearálašahki	N	meantime	6.0	gaskamearálaš+ahki
+gaskavahkkoeahket	N	wednesday evening	4.76	gaskavahkku+eahket
+gaskavahkkoidja	N	wednesday night	5.77	gaskavahkku+idja
+gaskavahkkoiđit	N	wednesday morning	5.26	gaskavahkku+iđit
+gassasuotna	N	deep vein	1.95	gassat+suotna
+gažaldatmearka	N	question mark	3.99	gažaldat+mearka
+geahpesboras	N	lung cancer	5.03	geahpis+boras
+geahpesdávda	N	lung disease	3.3	geahpis+dávda
+geahpesvihki	N	lung injury	0.99	geahpis+vihki
+geahččaladdanstašuvdna	N	experiment station	1.21	geahččaladdan+stašuvdna
+geahččalanbuvttadeapmi	N	try making	0.99	geahččaleapmi+buvttadeapmi
+geahččalanplána	N	test plan	0.99	geahččaleapmi+plána
+geaidnobargu	N	roadwork	3.08	geaidnu+bargu
+geaidnodoaimmahat	N	way business	0.7	geaidnu+doaimmahat
+geaidnofierpmádat	N	road network	4.05	geaidnu+fierpmádat
+geaidnoguorra	N	roadside	5.74	geaidnu+guorra
+geaidnohuksen	N	road building	2.49	geaidnu+huksen
+geaidnojohtalus	N	road traffic	4.54	geaidnu+johtalus
+geaidnojohtolat	N	road traffic	4.54	geaidnu+johtolat
+geaidnoplána	N	road design	0.3	geaidnu+plána
+geaidnoruossa	N	road club	-0.1	geaidnu+ruossa
+geaidnovuođđu	N	road base	0.3	geaidnu+vuođđu
+gealbodássi	N	skill level	3.38	gealbu+dássi
+gealbohuksen	N	skill building	0.7	gealbu+huksen
+geardedállu	N	storey building	1.68	geardi+dállu
+geardelohku	N	time number	0.7	geardi+lohku
+geassebadji	N	summer period	2.64	geassi+badji
+geassebargu	N	summer work	1.61	geassi+bargu
+geassebeaivi	N	summer day	3.04	geassi+beaivi
+geassebodda	N	summer period	2.64	geassi+bodda
+geassebáhkka	N	summer heat	3.61	geassi+báhkka
+geassebáiki	N	summer place	1.1	geassi+báiki
+geasseeahket	N	summer evening	1.79	geassi+eahket
+geasseeana	N	summerland	3.2	geassi+eana
+geasseeanan	N	summerland	3.2	geassi+eana
+geassegilvu	N	summer competition	0.7	geassi+gilvu
+geasseidja	N	summer night	2.48	geassi+idja
+geasseiđit	N	summer morning	1.61	geassi+iđit
+geassejahkodat	N	summer season	4.16	geassi+jahkodat
+geassejorggáldat	N	summer break	3.18	geassi+jorggáldat
+geasseleaira	N	summer camp	3.19	geassi+leaira
+geasseluopmu	N	summer holiday	3.33	geassi+luopmu
+geassemánnu	N	summer month	1.39	geassi+mánnu
+geasseorohat	N	summer residence	2.2	geassi+orohat
+geassesadji	N	summer place	1.1	geassi+sadji
+geassesiivu	N	summer weather	2.56	geassi+siivu
+geasseskuvla	N	summer school	2.64	geassi+skuvla
+geassestohpu	N	summer house	2.08	geassi+stohpu
+geasseviessu	N	summer house	2.48	geassi+viessu
+geasseáigi	N	summertime	5.26	geassi+áigi
+geasusdieđáhus	N	team information	0.3	geasus+dieđáhus
+geasusgáibádus	N	team call	1.1	geasus+gáibádus
+geavahanareála	N	application area	1.39	geavaheapmi+areála
+geavahanfápmu	N	application force	0.3	geavaheapmi+fápmu
+geavahanguovlu	N	application area	1.39	geavaheapmi+guovlu
+geavahanjoavku	N	access bank	1.9	geavaheapmi+joavku
+geavahanmálle	N	application design	0.99	geavaheapmi+málle
+geavahannummar	N	application number	0.7	geavaheapmi+nummar
+geavahannummir	N	application number	0.7	geavaheapmi+nummir
+geavahanplána	N	application design	0.99	geavaheapmi+plána
+geavahanviidodat	N	application area	1.39	geavaheapmi+viidodat
+geavahanvuohki	N	access method	0.99	geavaheapmi+vuohki
+geavahanvásihus	N	access time	1.8	geavaheapmi+vásihus
+geavaheaddjinamma	N	username	4.69	geavaheaddji+namma
+geavahusguovlu	N	application area	1.39	geavahus+guovlu
+geađgebázzi	N	stone monument	1.39	geađgi+bázzi
+geađgedállu	N	stonehouse	3.64	geađgi+dállu
+geađgejuolgi	N	stone base	0.3	geađgi+juolgi
+geađgeseaidni	N	stonewall	5.44	geađgi+seaidni
+geađgeáigi	N	stone age	3.64	geađgi+áigi
+generálageahččaleapmi	N	general test	0.3	generála+geahččaleapmi
+generálaplána	N	general plan	2.08	generála+plána
+generálačoahkkin	N	general assembly	5.8	generála+čoahkkin
+giddodateaiggát	N	property owner	3.83	giddodat+eaiggát
+giddodatvearru	N	property tax	5.01	giddodat+vearru
+gieddebargu	N	coursework	4.34	gieddi+bargu
+giehtabassan	N	hand wash	0.81	giehta+bassan
+giehtadávgi	N	handspring	1.99	giehta+dávgi
+giehtagirji	N	handbook	6.62	giehta+girji
+giehtagoazan	N	handbrake	3.2	giehta+goazan
+giehtalávka	N	handbag	4.45	giehta+lávka
+giehtalávži	N	armband	3.73	giehta+lávži
+giehtariekkis	N	armband	3.33	giehta+riekkis
+giehtasadji	N	hand position	1.28	giehta+sadji
+giehtasealgi	N	hand back	2.4	giehta+sealgi
+giehtaspábba	N	handball	5.52	giehta+spábba
+giehtaáidi	N	armbar	2.51	giehta+áidi
+giehtačála	N	handwriting	5.64	giehta+čála
+gieldakomitea	N	community committee	1.39	gielda+komitea
+gieldaláhka	N	community law	1.61	gielda+láhka
+gielddaidlihttu	N	community association	2.6	gielda+lihttu
+giellabeallji	N	language border	0.3	giella+beallji
+giellabearaš	N	language family	3.89	giella+bearaš
+gielladilli	N	language situation	1.1	giella+dilli
+gielladoarjja	N	language support	2.48	giella+doarjja
+gielladáidu	N	language ability	0.3	giella+dáidu
+gielladássi	N	language level	1.1	giella+dássi
+giellagažaldat	N	language issue	0.59	giella+gažaldat
+giellagealbu	N	language ability	1.1	giella+gealbu
+giellaguovlu	N	language area	2.4	giella+guovlu
+giellagursa	N	language course	2.08	giella+gursa
+giellagurse	N	language course	2.08	giella+gurse
+giellahehttehus	N	language barrier	2.94	giella+hehttehus
+giellahistorjá	N	language history	1.79	giella+historjá
+giellajuogus	N	language division	1.1	giella+juogus
+giellakursa	N	language course	2.08	giella+kursa
+giellaláhka	N	language law	1.39	giella+láhka
+giellamolssaeaktu	N	language change	2.0	giella+molssaeaktu
+giellamolsun	N	language change	2.4	giella+molsun
+giellamáhttu	N	language ability	1.1	giella+máhttu
+giellamálle	N	language design	2.0	giella+málle
+giellanjuolggadus	N	language law	1.39	giella+njuolggadus
+giellaoahppa	N	language study	1.21	giella+oahppa
+giellaoktavuohta	N	language association	0.81	giella+oktavuohta
+giellaovdagovva	N	language model	2.84	giella+ovdagovva
+giellaplána	N	language design	2.0	giella+plána
+giellaprošeakta	N	language project	1.61	giella+prošeakta
+giellariekti	N	language law	0.99	giella+riekti
+giellarievdan	N	language change	1.6	giella+rievdan
+giellarádji	N	language border	1.1	giella+rádji
+giellarádjá	N	language border	1.1	giella+rádjá
+giellaráđđi	N	language means	0.59	giella+ráđđi
+giellasearvvuš	N	language society	0.7	giella+searvvuš
+giellaservodat	N	language society	0.7	giella+servodat
+giellaváttisvuohta	N	language disorder	0.7	giella+váttisvuohta
+giellaášši	N	language issue	0.59	giella+ášši
+gierageardi	N	end time	1.15	giera+geardi
+gievkkanbeavdi	N	kitchen table	3.3	gievkkan+beavdi
+gievkkanuksa	N	kitchen door	1.1	gievkkan+uksa
+gieđafápmu	N	hand power	2.3	giehta+fápmu
+gilidoaibmagoddi	N	village committee	1.79	gilli+doaibmagoddi
+giligiella	N	home language	1.15	gilli+giella
+giliplána	N	home design	0.41	gilli+plána
+giliskuvla	N	homeschool	3.24	gilli+skuvla
+giliviessu	N	dwelling house	0.7	gilli+viessu
+gilišillju	N	home court	1.49	gilli+šillju
+gilliealáhus	N	home living	0.19	gilli+ealáhus
+gilligeaidnu	N	village road	0.7	gilli+geaidnu
+gilliluodda	N	home track	0.81	gilli+luodda
+gilográmma	N	kilogram	6.15	gilo+grámma
+gilomehter	N	kilometre	5.47	gilo+mehter
+gilvogálga	N	competition form	-0.1	gilvu+gálga
+gilvoláhka	N	competition law	2.08	gilvu+láhka
+gilvonjuolggadus	N	competition law	2.08	gilvu+njuolggadus
+gilvoolmmái	N	beeman	2.28	gilvu+olmmái
+gilvoriekti	N	competition law	1.68	gilvu+riekti
+ginttalčuovga	N	candlelight	4.87	ginttal+čuovga
+girakássa	N	gearbox	4.34	gira+kássa
+girdiskuvla	N	pilot school	1.21	girdi+skuvla
+girjerádjobálvalus	N	library service	1.8	girjerádju+bálvalus
+girjerádjokataloga	N	library book	1.68	girjerádju+kataloga
+girjerádjosuorgi	N	library branch	1.39	girjerádju+suorgi
+girkobassi	N	church holy	1.39	girku+bassi
+girkobeaivi	N	service day	0.99	girku+beaivi
+girkobiellu	N	church bell	1.61	girku+biellu
+girkobivttas	N	service number	1.1	girku+bivttas
+girkodepartemeanta	N	service office	1.68	girku+departemeanta
+girkoeallin	N	service life	3.45	girku+eallin
+girkoeana	N	church land	1.61	girku+eana
+girkoeanan	N	church land	1.61	girku+eana
+girkoeatnan	N	church land	1.61	girku+eana
+girkogirji	N	service book	1.21	girku+girji
+girkohistorjá	N	church history	3.5	girku+historjá
+girkolahttu	N	service member	1.97	girku+lahttu
+girkoláhka	N	church law	2.08	girku+láhka
+girkoministtar	N	church minister	1.61	girku+ministtar
+girkomusihkka	N	church music	3.04	girku+musihkka
+girkoráđđehus	N	church government	1.68	girku+ráđđehus
+girkoráđđi	N	service means	-0.1	girku+ráđđi
+girkoservodat	N	church community	0.99	girku+servodat
+girkostivra	N	church government	1.68	girku+stivra
+girkostáhtaráđđi	N	church minister	1.61	girku+stáhtaráđđi
+girkočoahkkin	N	church assembly	1.1	girku+čoahkkin
+givssidanášši	N	annoying thing	1.61	givssideapmi+ášši
+giđaáigi	N	springtime	5.01	giđđa+áigi
+giđđageassi	N	spring summer	3.81	giđđa+geassi
+giđđajorggáldat	N	spring break	3.31	giđđa+jorggáldat
+giđđalohkanbadji	N	spring term	0.99	giđđa+lohkanbadji
+giđđarulla	N	spring roll	0.7	giđđa+rulla
+glássagárbma	N	window frame	1.21	glássa+gárbma
+glássakárbma	N	windowsill	3.2	glássa+kárbma
+goahtoeanan	N	homeland	6.67	goahtu+eana
+goalmmátoassi	N	third part	3.22	goalmmát+oassi
+goanstajierbmi	N	artificial brain	-0.5	goansta+jierbmi
+goanstajuolgi	N	artificial leg	-0.1	goansta+juolgi
+goanstačalbmi	N	artificial eye	0.59	goansta+čalbmi
+goarkasruva	N	corkscrew	3.31	goarka+sruva
+goarrunmašiidna	N	sewing machine	3.1	goarrun+mašiidna
+goarrunnállu	N	knitting needle	1.1	goarrun+nállu
+goaskinčalbmi	N	eagle eye	1.39	goaskin+čalbmi
+gobmemuitalus	N	ghost story	3.14	gobmi+muitalus
+goddebivdu	N	deer hunting	0.6	goddi+bivdu
+goikedálki	N	dry weather	3.53	goikkis+dálki
+goikegosahat	N	dry cough	1.79	goikkis+gosahat
+gollebeibboš	N	goldfinch	3.49	golli+beibboš
+golleboallu	N	gold key	2.3	golli+boallu
+gollegeađgi	N	goldstone	2.79	golli+geađgi
+gollemiidna	N	gold mine	3.53	golli+miidna
+gollesuorpmas	N	gold ring	1.39	golli+suorpmas
+gollečalbmi	N	babyface	2.94	golli+čalbmi
+golloanalysa	N	cost analysis	1.39	gollu+analysa
+gollobeaktilvuohta	N	cost effectiveness	2.2	gollu+beaktilvuohta
+gollobuhtadus	N	cost benefit	1.68	gollu+buhtadus
+goluidbuhtadus	N	cost benefit	1.68	gollu+buhtadus
+gonagasfiskár	N	kingfisher	4.03	gonagas+fiskár
+gonagasreabbá	N	king crab	1.61	gonagas+reabbá
+gordnebealdu	N	cornfield	3.48	gordni+bealdu
+gordnesturrodat	N	grain size	2.31	gordni+sturrodat
+gorespábba	N	basketball	8.43	gore+spábba
+gosahatdálkkas	N	cough medicine	1.39	gosahat+dálkkas
+govastatdássi	N	character level	1.1	govastat+dássi
+govdalasta	N	broadleaf	3.77	govdat+lasta
+govdaoalli	N	broad street	3.07	govdat+oalli
+govvafiila	N	picture file	1.39	govva+fiila
+govvagirji	N	picture book	3.18	govva+girji
+govvarámma	N	picture frame	1.68	govva+rámma
+govvačájáhus	N	picture show	2.64	govva+čájáhus
+gođđinindustriija	N	weaving industry	1.1	gođđin+industriija
+guhkesboddu	N	long break	2.08	guhkki+boddu
+gulahallanfierpmádat	N	communication network	1.9	gulahallan+fierpmádat
+gulahallangaskaoapmi	N	communication tool	1.8	gulahallan+gaskaoapmi
+gulahallankanála	N	communication channel	2.16	gulahallan+kanála
+gulahallanlávdegoddi	N	communication commission	0.7	gulahallan+lávdegoddi
+gulahallanteknologiija	N	communication technology	2.71	gulahallan+teknologiija
+gulahallanváttisvuohta	N	communication disorder	0.7	gulahallan+váttisvuohta
+gullunearva	N	hearing nerve	1.1	gullu+nearva
+guohcahádja	N	bad smell	0.59	guohca+hádja
+guohtoneana	N	pastureland	3.0	guohtun+eana
+guohtoneanan	N	pastureland	3.0	guohtun+eana
+guohtoneatnan	N	pastureland	3.0	guohtun+eana
+guolbbanásti	N	screen star	1.8	guolbba+násti
+guoleliepma	N	fish stock	1.55	guolli+liepma
+guoleoaivi	N	fish head	1.1	guolli+oaivi
+guollebiebmu	N	fish food	1.39	guolli+biebmu
+guolleborramuš	N	fish food	1.39	guolli+borramuš
+guolleindustriija	N	fish industry	1.1	guolli+industriija
+guollejávri	N	fish lake	1.39	guolli+jávri
+guolleliepma	N	fish stock	1.55	guolli+liepma
+guollemáddodat	N	fishbase	2.21	guolli+máddodat
+guollemálli	N	fish soup	1.1	guolli+málli
+guollenálli	N	fish stock	1.15	guolli+nálli
+guolleroahkki	N	fishhook	2.1	guolli+roahkki
+guollesálaš	N	fish catch	0.81	guolli+sálaš
+guollečáhci	N	fish lake	0.59	guolli+čáhci
+guolástanbire	N	fishing area	1.1	guolásteapmi+bire
+guolástanfanas	N	fishing boat	3.74	guolásteapmi+fanas
+guolástanguovlu	N	fishing area	1.1	guolásteapmi+guovlu
+guolástansearvevuohta	N	fishing community	1.79	guolásteapmi+searvevuohta
+guolástansearvi	N	fish association	-0.1	guolásteapmi+searvi
+guolástusdepartemeanta	N	fish department	-0.1	guolástus+departemeanta
+guolástusfanas	N	fishing boat	3.74	guolástus+fanas
+guolástusgielda	N	fishing community	1.79	guolástus+gielda
+guolástusguovlu	N	fishing area	1.1	guolástus+guovlu
+guolástusoktavuohta	N	fish association	-0.1	guolástus+oktavuohta
+guolástusorganisašuvdna	N	fish association	0.3	guolástus+organisašuvdna
+guolástussearvi	N	fish association	0.3	guolástus+searvi
+guolástusservodat	N	fishing community	0.99	guolástus+servodat
+guolástussuorgi	N	fishing industry	3.29	guolástus+suorgi
+guosselatnja	N	guest room	1.95	guossi+latnja
+guosseviessu	N	guesthouse	3.71	guossi+viessu
+guottuidnuppástuhttin	N	attitude change	0.59	guoddu+nuppástuhttin
+guovddášbuohcceviessu	N	central hospital	2.0	guovddáš+buohcceviessu
+guovddášbáŋku	N	central bank	6.05	guovddáš+báŋku
+guovddášdoaimmahat	N	central business	3.53	guovddáš+doaimmahat
+guovddášeiseváldi	N	central government	4.94	guovddáš+eiseváldi
+guovddášguovlu	N	capital region	3.29	guovddáš+guovlu
+guovddášguppol	N	capital stock	2.46	guovddáš+guppol
+guovddášhálddahus	N	central administration	2.0	guovddáš+hálddahus
+guovddášhálddašeapmi	N	central administration	2.0	guovddáš+hálddašeapmi
+guovddášlihttu	N	central association	0.59	guovddáš+lihttu
+guovddášmuitu	N	central memory	1.21	guovddáš+muitu
+guovddášnoavki	N	central vacuum	0.99	guovddáš+noavki
+guovddášorganisašuvdna	N	central organization	0.7	guovddáš+organisašuvdna
+guovddášsadji	N	central location	3.15	guovddáš+sadji
+guovddášsearvi	N	central association	0.59	guovddáš+searvi
+guovddášskuvla	N	central school	2.0	guovddáš+skuvla
+guovddášstivra	N	central government	4.54	guovddáš+stivra
+guovddášsuorgi	N	central branch	0.7	guovddáš+suorgi
+guovddášáigi	N	central time	2.37	guovddáš+áigi
+guovddášášši	N	central issue	1.1	guovddáš+ášši
+guovddáščiehka	N	central angle	0.3	guovddáš+čiehka
+guovllubuohcceviessu	N	area hospital	3.18	guovlu+buohcceviessu
+guovlludoarjja	N	area support	1.1	guovlu+doarjja
+guovllugáhtten	N	region protection	0.3	guovlu+gáhtten
+guovllugántuvra	N	area office	1.39	guovlu+kantuvra
+guovllukantuvra	N	area office	1.39	guovlu+kantuvra
+guovllukontuvra	N	area office	1.39	guovlu+kantuvra
+guovlluneahtta	N	area network	2.84	guovlu+neahtta
+guovlluriekti	N	area law	0.7	guovlu+riekti
+guovlluskuvla	N	area school	2.77	guovlu+skuvla
+guovllustivra	N	region board	0.99	guovlu+stivra
+guovllusuodjaleapmi	N	region protection	0.7	guovlu+suodjaleapmi
+guovllusuodjalus	N	region protection	0.7	guovlu+suodjalus
+guovlodepartemeanta	N	area office	0.99	guovlu+departemeanta
+guovlofierpmádat	N	area network	3.24	guovlu+fierpmádat
+guovžžabiedju	N	bearden	4.69	guovža+biedju
+guovžžagoahti	N	bearden	3.89	guovža+goahti
+gursalatnja	N	classroom	6.48	gursa+latnja
+gursaplána	N	course design	1.21	gursa+plána
+gurseplána	N	course design	1.21	gurse+plána
+gurutbellodat	N	left party	3.04	gurut+bellodat
+gurutgiehta	N	left hand	5.56	gurut+giehta
+gurutravda	N	left edge	2.16	gurut+ravda
+gusabiellu	N	cowbell	3.2	gussa+biellu
+gusamielki	N	cow milk	1.95	gussa+mielki
+gusanáhkki	N	cowhide	2.15	gussa+náhkki
+gussabiellu	N	cowbell	3.2	gussa+biellu
+gussaeallu	N	cowherd	3.9	gussa+eallu
+guđahasruohtas	N	cube root	0.99	guđahas+ruohtas
+gáddeguorra	N	beachside	3.43	gáddi+guorra
+gáddeguovlu	N	beach area	2.6	gáddi+guovlu
+gáddelinjá	N	shoreline	5.4	gáddi+linjá
+gáddesneaida	N	beach bar	1.68	gáddi+sneaida
+gáhttenguovlu	N	protection area	0.99	gáhtten+guovlu
+gáhttenplána	N	protection plan	0.7	gáhtten+plána
+gáhttomuorra	N	cat tree	1.1	gáhttu+muorra
+gáibádusbreava	N	demand letter	0.19	gáibádus+breava
+gáiccamielki	N	goat milk	1.39	gáica+mielki
+gálkageađgi	N	limestone	6.59	gálka+geađgi
+gálvodoaimmahat	N	good business	2.6	gálvu+doaimmahat
+gálvogore	N	goodbody	2.21	gálvu+gore
+gálvogávpi	N	good trade	1.15	gálvu+gávpi
+gálvojearru	N	good question	1.97	gálvu+jearru
+gálvolinjá	N	good line	1.4	gálvu+linjá
+gálvolohkan	N	good read	2.08	gálvu+lohkan
+gálvomearka	N	good sign	3.29	gálvu+mearka
+gálvonummar	N	good number	3.26	gálvu+nummar
+gálvonummir	N	good number	3.26	gálvu+nummir
+gálvorádju	N	good stock	0.7	gálvu+rádju
+gálvostellet	N	good dog	1.39	gálvu+stellet
+gálvočájáhus	N	good show	2.48	gálvu+čájáhus
+gálvošládja	N	good form	2.63	gálvu+šládja
+gámabáddi	N	shoestring	2.84	gáma+báddi
+gámačeahppi	N	bootable	2.34	gáma+čeahppi
+gárggobodni	N	rock bottom	2.86	gárggu+bodni
+gássahaddi	N	gas price	2.56	gássa+haddi
+gássaindustriija	N	gas industry	4.2	gássa+industriija
+gávccádasnuohtta	N	eighth air	2.4	gávccádas+nuohtta
+gávnnadanbáiki	N	meeting place	3.99	gávnnadeapmi+báiki
+gávpeallaskuvla	N	trade school	0.48	gávpi+allaskuvla
+gávpedepartemeanta	N	trade office	-0.1	gávpi+departemeanta
+gávpegiella	N	trade language	0.3	gávpi+giella
+gávpeguoibmi	N	trade partner	2.02	gávpi+guoibmi
+gávpegámmir	N	storehouse	3.38	gávpi+gámmir
+gávpegámmár	N	storehouse	3.38	gávpi+gámmár
+gávpeministtar	N	trade minister	1.5	gávpi+ministtar
+gávpemálle	N	store design	0.99	gávpi+málle
+gávpeoktavuohta	N	trade association	1.62	gávpi+oktavuohta
+gávpeorganisašuvdna	N	trade organization	2.73	gávpi+organisašuvdna
+gávpeskuvla	N	trade school	1.28	gávpi+skuvla
+gávpesoahpamuš	N	trade agreement	2.93	gávpi+soahpamuš
+gávpetoarga	N	trade market	1.5	gávpi+toarga
+gávpevisti	N	storehouse	4.18	gávpi+visti
+gávpevuođđudusorgána	N	party member	2.2	gávpevuođđudus+orgána
+gávpečiegusvuohta	N	trade secret	1.8	gávpi+čiegusvuohta
+gávpešiehtadus	N	trade agreement	3.73	gávpi+šiehtadus
+gávpotdállu	N	townhouse	4.78	gávpot+dállu
+gávpotgielda	N	town community	1.1	gávpot+gielda
+gávpotguovlu	N	town area	2.2	gávpot+guovlu
+gávpotriekti	N	town right	1.61	gávpot+riekti
+gávpotstivra	N	town board	2.77	gávpot+stivra
+haddedoarjja	N	price support	1.1	haddi+doarjja
+haddedássi	N	price level	3.56	haddi+dássi
+haddeerohus	N	price difference	2.08	haddi+erohus
+haddegilvu	N	price competition	0.99	haddi+gilvu
+haddelistu	N	price book	1.1	haddi+listu
+haddelogahallan	N	price book	1.1	haddi+logahallan
+haddevuoládus	N	price discount	1.1	haddi+vuoládus
+headjabeaivi	N	wedding day	3.99	heajat+beaivi
+headjaguossi	N	wedding guest	1.79	heajat+guossi
+headjodilli	N	poor condition	2.94	headju+dilli
+heaggafákta	N	lifeguard	4.43	heagga+fákta
+heaggaoadju	N	life insurance	4.47	heagga+oadju
+heaibuidsearvi	N	wrestling association	0.59	heaibu+searvi
+heaibunlatnja	N	wrestling room	0.59	heaibun+latnja
+heaibunsearvi	N	wrestling association	0.59	heaibun+searvi
+heaibusearvi	N	wrestling association	0.59	heaibu+searvi
+heajosdálki	N	poor weather	2.94	headju+dálki
+heakkavárra	N	life care	1.39	heagga+várra
+hearttagoŋge	N	peaking	5.18	hearta+goŋge
+heastaalmmái	N	horseman	4.76	heasta+almmái
+heastafápmu	N	horsepower	5.74	heasta+fápmu
+heastaolmmái	N	horseman	4.76	heasta+olmmái
+heasttafápmu	N	horsepower	5.74	heasta+fápmu
+heasttagáma	N	horseshoe	5.23	heasta+gáma
+heasttaskuovva	N	horseshoe	5.23	heasta+skuovva
+hirbmafilbma	N	monster movie	0.99	hirbma+filbma
+hirsastohpu	N	log house	0.59	hirsa+stohpu
+hirsavisti	N	log house	0.99	hirsa+visti
+historjágirji	N	history book	3.04	historjá+girji
+historjásearvi	N	history society	2.2	historjá+searvi
+hivssetbábir	N	canid	1.7	hivsset+bábir
+hivssetlihtti	N	can dish	-0.1	hivsset+lihtti
+hoavvariekti	N	court justice	2.65	hoavva+riekti
+huksehusbargu	N	building work	2.69	huksehus+bargu
+huksenbargu	N	building work	3.09	huksen+bargu
+huksengeađgi	N	building stone	2.2	huksen+geađgi
+huksenlávva	N	building design	2.16	huksen+lávva
+huksenmálle	N	building design	2.16	huksen+málle
+huksenplána	N	building design	2.16	huksen+plána
+huksenprojeakta	N	building project	3.04	huksen+projeakta
+huksenprošeakta	N	building project	3.04	huksen+prošeakta
+huksenteknihkka	N	building technology	1.21	huksen+teknihkka
+huksenáigumuš	N	building design	2.56	huksen+áigumuš
+hupmangiella	N	speech language	1.15	hupman+giella
+hálddahusdepartemeanta	N	administration office	1.68	hálddahus+departemeanta
+hálddahusdássi	N	administration degree	1.39	hálddahus+dássi
+hálddahusgántuvra	N	administration office	2.08	hálddahus+kantuvra
+hálddahuskantuvra	N	administration office	2.08	hálddahus+kantuvra
+hálddahuskontuvra	N	administration office	2.08	hálddahus+kantuvra
+hálddahuslávdegoddi	N	administration board	1.79	hálddahus+lávdegoddi
+hálddahusovttadat	N	administration department	1.39	hálddahus+ovttadat
+hálddahusásahus	N	administration set	0.3	hálddahus+ásahus
+hálddašandássi	N	administration degree	1.39	hálddašeapmi+dássi
+hálddašanlávdegoddi	N	administration board	1.79	hálddašeapmi+lávdegoddi
+hálddašanovttadat	N	administration department	1.39	hálddašeapmi+ovttadat
+hálddašanstivra	N	administration board	1.79	hálddašeapmi+stivra
+hálddašanásahus	N	administration set	0.3	hálddašeapmi+ásahus
+hállangiella	N	speech language	1.95	hállan+giella
+hárjehallanprográmma	N	example application	0.41	hárjehallan+prográmma
+hárjehusbihttá	N	drill bit	0.3	hárjehus+bihttá
+hávdegeađgi	N	gravestone	4.58	hávdi+geađgi
+hávlabissu	N	shotgun	5.73	hávla+bissu
+hávvarjáffu	N	oatmeal	3.86	hávvar+jáffu
+hávvarmielki	N	oat milk	1.95	hávvar+mielki
+idjabargu	N	night work	1.61	idja+bargu
+idjabeavdi	N	nightstand	2.55	idja+beavdi
+idjabáidi	N	nightshirt	2.61	idja+báidi
+idjafákta	N	night watch	2.0	idja+fákta
+idjaklubba	N	nightclub	6.23	idja+klubba
+idjaskuolfi	N	night owl	1.15	idja+skuolfi
+iešsoardinfalleheapmi	N	suicide attack	1.4	iešsoardin+falleheapmi
+iešsoardingeahččaleapmi	N	suicide attempt	3.22	iešsoardin+geahččaleapmi
+ijabealli	N	nightside	2.21	idja+bealli
+indiviidadoarjja	N	one assist	1.69	indiviida+doarjja
+industriijalihttu	N	industry association	3.29	industriija+lihttu
+informašuvdnabálvalus	N	information service	2.97	informašuvdna+bálvalus
+informašuvdnaprošeakta	N	information project	1.1	informašuvdna+prošeakta
+informašuvdnaservodat	N	information society	2.37	informašuvdna+servodat
+informašuvdnateknologiija	N	information technology	5.4	informašuvdna+teknologiija
+internáhtamánná	N	internet child	1.39	internáhta+mánná
+ivdnebáddi	N	color line	1.5	ivdni+báddi
+iđitbeaivi	N	morning sun	1.39	iđit+beaivi
+iđitgáffe	N	morning coffee	2.48	iđit+gáffe
+jagiáigi	N	year time	1.39	jahki+áigi
+jahkebealle	N	year half	1.21	jahki+bealle
+jahkebealli	N	year half	1.61	jahki+bealli
+jahkebodda	N	year period	3.91	jahki+bodda
+jahkebušeahtta	N	year budget	1.39	jahki+bušeahtta
+jahkedieđáhus	N	year message	0.99	jahki+dieđáhus
+jahkegeahččaleapmi	N	year test	0.3	jahki+geahččaleapmi
+jahkegeardi	N	year time	0.99	jahki+geardi
+jahkegirji	N	yearbook	5.04	jahki+girji
+jahkelogahallan	N	yearbook	5.04	jahki+logahallan
+jahkelohku	N	year number	2.48	jahki+lohku
+jahkeluopmu	N	year holiday	2.56	jahki+luopmu
+jahkenjealjádas	N	year quarter	2.48	jahki+njealjádas
+jahkeplána	N	year plan	2.83	jahki+plána
+jahkečála	N	year writing	1.1	jahki+čála
+jeaggeguovlu	N	marsh area	1.1	jeaggi+guovlu
+jearaldatmearka	N	question mark	3.99	jearaldat+mearka
+jiekŋaboksa	N	ice can	2.03	jiekŋa+boksa
+jiekŋageardi	N	ice time	2.16	jiekŋa+geardi
+jiekŋagovččas	N	ice cover	2.43	jiekŋa+govččas
+jiekŋaoaggun	N	ice fishing	2.43	jiekŋa+oaggun
+jiekŋaspábba	N	ice bowl	0.7	jiekŋa+spábba
+jiekŋaáigi	N	ice age	4.15	jiekŋa+áigi
+jiekŋačáhci	N	ice water	2.83	jiekŋa+čáhci
+jiellatmánná	N	favourite child	1.1	jiellat+mánná
+jienastanboađus	N	ballot result	0.7	jienasteapmi+boađus
+jietnabárru	N	sound wave	2.83	jietna+bárru
+jietnadatoahppa	N	sound knowledge	1.79	jietnadat+oahppa
+jietnadeaddu	N	sound pressure	2.6	jietna+deaddu
+jietnadássi	N	sound level	1.95	jietna+dássi
+jietnafiila	N	sound file	1.1	jietna+fiila
+jietnageardi	N	sound clip	0.3	jietna+geardi
+jietnamearri	N	vote count	1.28	jietna+mearri
+jietnaskearru	N	soundboard	4.43	jietna+skearru
+joavkostivra	N	bank board	1.21	joavku+stivra
+joavkočoahkkádus	N	bank card	1.89	joavku+čoahkkádus
+jogabodni	N	river bottom	1.61	johka+bodni
+joganjálbmi	N	river mouth	2.08	johka+njálbmi
+johkadulvi	N	river flood	1.61	johka+dulvi
+johkafanas	N	riverboat	3.89	johka+fanas
+johkaguolásteapmi	N	river fish	0.3	johka+guolásteapmi
+johkagáddi	N	riverbank	3.24	johka+gáddi
+johkaleahki	N	river valley	4.54	johka+leahki
+johkavuođđu	N	river bottom	1.61	johka+vuođđu
+johtalusbálvalus	N	transport service	1.2	johtalus+bálvalus
+johtalusdepartemeanta	N	transport department	0.96	johtalus+departemeanta
+johtalusministtar	N	transport minister	3.15	johtalus+ministtar
+johtalusplána	N	transport plan	0.59	johtalus+plána
+johtalussuorgi	N	transport industry	0.6	johtalus+suorgi
+johtalusčuovga	N	traffic light	3.5	johtalus+čuovga
+johtinvuohki	N	passageway	3.34	johtin+vuohki
+johtolatbárti	N	traffic accident	2.6	johtolat+bárti
+johtolatdorvvolašvuohta	N	traffic safety	3.71	johtolat+dorvvolašvuohta
+johtolatdárbu	N	traffic demand	0.7	johtolat+dárbu
+johtolatgeaidnu	N	transport road	0.19	johtolat+geaidnu
+johtolatguovlu	N	transport area	0.3	johtolat+guovlu
+johtolatlihkuhisvuohta	N	traffic accident	3.0	johtolat+lihkuhisvuohta
+johtolatmearka	N	traffic sign	1.9	johtolat+mearka
+johtolatministtar	N	transport minister	3.15	johtolat+ministtar
+johtolatnjuolggadus	N	traffic law	1.95	johtolat+njuolggadus
+johtolatoktavuohta	N	transport association	0.7	johtolat+oktavuohta
+johtolatovttadat	N	transport department	1.76	johtolat+ovttadat
+johtolatplána	N	transport plan	0.59	johtolat+plána
+johtolatrávdnji	N	traffic flow	3.01	johtolat+rávdnji
+johtolatsihkarvuohta	N	traffic safety	3.71	johtolat+sihkarvuohta
+johtolatsuolu	N	traffic island	1.61	johtolat+suolu
+johtolatsuorgi	N	transport industry	0.6	johtolat+suorgi
+johtolatvahát	N	traffic accident	3.0	johtolat+vahát
+johtolatčuovga	N	traffic light	3.5	johtolat+čuovga
+jorgalanbargu	N	translation work	0.3	jorgaleapmi+bargu
+jorggáldatáigi	N	breakage	4.03	jorggáldat+áigi
+jođánisgeaidnu	N	quick way	1.95	jođán+geaidnu
+juhkančáhci	N	drinking water	5.64	juhkan+čáhci
+julggiidgeahči	N	legend	7.77	juolgi+geahči
+juogadanfierpmádat	N	distribution network	2.82	juogadeapmi+fierpmádat
+juolgebealli	N	leg side	1.5	juolgi+bealli
+juolgedikšun	N	foot care	0.3	juolgi+dikšun
+juolgegiella	N	base language	0.59	juolgi+giella
+juolgegárvu	N	base number	-0.5	juolgi+gárvu
+juolgeláhpi	N	foot hand	0.3	juolgi+láhpi
+juolgesadji	N	foot position	0.81	juolgi+sadji
+juolgespábba	N	football	9.53	juolgi+spábba
+juolgeváhttu	N	base number	-0.5	juolgi+váhttu
+juovlabassi	N	christmas holiday	1.91	juovllat+bassi
+juovlabeaivi	N	christmas day	5.61	juovllat+beaivi
+juovlaeahket	N	christmas eve	4.69	juovllat+eahket
+juovlaevangelium	N	christmas message	1.5	juovllat+evangelium
+juovlafeasta	N	christmas party	3.18	juovllat+feasta
+juovlagoarta	N	christmas card	3.09	juovllat+goarta
+juovlaidja	N	christmas night	2.4	juovllat+idja
+juovlaiđit	N	christmas morning	2.77	juovllat+iđit
+juovlakoarta	N	christmas card	3.09	juovllat+koarta
+juovlaluopmu	N	christmas holiday	2.71	juovllat+luopmu
+juovlalávlla	N	christmas song	2.4	juovllat+lávlla
+juovlamuorra	N	christmas tree	4.98	juovllat+muorra
+juovlanásti	N	christmas star	1.61	juovllat+násti
+juovlaruohtta	N	christmas eve	5.09	juovllat+ruohtta
+juovlasuohkku	N	christmas stocking	1.1	juovllat+suohkku
+juovlavahkku	N	christmas week	1.39	juovllat+vahkku
+juovlaávvudeapmi	N	christmas celebration	2.2	juovllat+ávvudeapmi
+juovlačuovga	N	christmas light	2.08	juovllat+čuovga
+justiisadepartemeanta	N	justice department	4.36	justiisa+departemeanta
+justiisaministtar	N	justice minister	3.59	justiisa+ministtar
+juvlastuollu	N	wheelchair	6.58	juvla+stuollu
+jándoráigi	N	daytime	6.96	jándor+áigi
+jápmindáhpáhus	N	death scene	2.03	jápmin+dáhpáhus
+jápmindávda	N	grave illness	0.01	jápmin+dávda
+jápminseaŋga	N	deathbed	5.26	jápmin+seaŋga
+jávrebodni	N	lake bottom	1.79	jávri+bodni
+jávregáddi	N	lakeshore	4.33	jávri+gáddi
+kantuvralatnja	N	office door	1.15	kantuvra+latnja
+kapasiteahttahuksen	N	capacity building	3.71	kapasiteahtta+huksen
+kapasitehtahuksen	N	capacity building	3.71	kapasitehta+huksen
+kapitálagollu	N	capital cost	2.3	kapitála+gollu
+karriearaguovddáš	N	channel capital	0.7	karrieara+guovddáš
+kilográmma	N	kilogram	6.15	kilo+grámma
+kilohaddi	N	key price	0.7	kilo+haddi
+kilomehter	N	kilometre	5.47	kilo+mehter
+kinofilbma	N	cinema film	0.99	kino+filbma
+klássagárbma	N	window frame	0.81	klássa+gárbma
+klássakárbma	N	windowsill	2.8	klássa+kárbma
+klássalatnja	N	glass door	1.68	klássa+latnja
+koanstajierbmi	N	artificial brain	-0.1	koansta+jierbmi
+kollektiivamátki	N	collective journey	1.39	kollektiiva+mátki
+kommunikašuvdnalinnjá	N	communication line	1.39	kommunikašuvdna+linnjá
+kommunikašuvdnateknologiija	N	communication technology	2.71	kommunikašuvdna+teknologiija
+konferánsabeavdi	N	conference table	1.79	konferánsa+beavdi
+konferánsalatnja	N	conference room	3.61	konferánsa+latnja
+konferánsaraporta	N	conference report	1.61	konferánsa+raporta
+kontáktaolmmoš	N	contact person	1.79	kontákta+olmmoš
+konvenšuvdnačálus	N	convention article	1.61	konvenšuvdna+čálus
+korespábba	N	basketball	8.43	kore+spábba
+koronavirus	N	coronavirus	6.51	korona+virus
+korrekturlohkan	N	proofreading	3.0	korrektuvra+lohkan
+kredihttadieđáhus	N	credit information	0.3	kredihtta+dieđáhus
+kredihttakoarta	N	credit card	5.73	kredihtta+koarta
+kulttorbiras	N	culture surrounding	1.79	kultuvra+biras
+kulttordepartemeanta	N	culture department	0.3	kultuvra+departemeanta
+kulttordáhpáhus	N	culture scene	0.59	kultuvra+dáhpáhus
+kulttorhistorjá	N	culture history	2.77	kultuvra+historjá
+kulttorlonohallan	N	culture change	1.15	kultuvra+lonohallan
+kulttorministtar	N	culture minister	2.64	kultuvra+ministtar
+kulttorsearvi	N	culture society	1.95	kultuvra+searvi
+kulttorsuorgi	N	culture industry	0.59	kultuvra+suorgi
+kulttorviessu	N	culture house	1.1	kultuvra+viessu
+kulttorvisti	N	culture house	1.1	kultuvra+visti
+kulttorálbmot	N	culture people	1.61	kultuvra+álbmot
+kulttorárbi	N	culture heritage	0.99	kultuvra+árbi
+kulturbiras	N	culture surrounding	1.79	kultuvra+biras
+kulturdepartemeanta	N	culture department	0.3	kultuvra+departemeanta
+kulturdáhpáhus	N	culture scene	0.59	kultuvra+dáhpáhus
+kultureahket	N	culture even	0.81	kultuvra+eahket
+kulturhistorjá	N	culture history	2.77	kultuvra+historjá
+kulturlonohallan	N	culture change	1.15	kultuvra+lonohallan
+kulturministeriija	N	culture department	0.3	kultuvra+ministeriija
+kulturministtar	N	culture minister	2.64	kultuvra+ministtar
+kultursearvi	N	culture society	1.95	kultuvra+searvi
+kultursuorgi	N	culture industry	0.59	kultuvra+suorgi
+kulturviessu	N	culture house	1.1	kultuvra+viessu
+kulturvisti	N	culture house	1.1	kultuvra+visti
+kulturálbmot	N	culture people	1.61	kultuvra+álbmot
+kulturárbi	N	culture heritage	0.99	kultuvra+árbi
+kursalatnja	N	classroom	6.48	kursa+latnja
+kursaplána	N	course design	1.21	kursa+plána
+kuvlačuokkis	N	ballpoint	4.53	kuvla+čuokkis
+kvalitehtabuvtta	N	quality product	2.08	kvalitehta+buvtta
+kvartálaraporta	N	quarter report	0.7	kvartála+raporta
+kánturhoavda	N	office chief	1.5	kantuvra+hoavda
+lahpestoarga	N	flea market	3.26	lahpis+toarga
+lassedahkamuš	N	extra charge	0.6	lassi+dahkamuš
+lassediehtu	N	extra information	1.51	lassi+diehtu
+lassedoarjja	N	extra support	2.29	lassi+doarjja
+lassegollu	N	extra cost	2.2	lassi+gollu
+lassemáksu	N	extra fee	1.15	lassi+máksu
+lasseoassi	N	extra bit	0.6	lassi+oassi
+lassidiehtu	N	extra information	1.51	lassi+diehtu
+lassidienas	N	extra credit	0.3	lassi+dienas
+lassidieđáhus	N	extra information	1.11	lassi+dieđáhus
+lassidoarjja	N	extra support	2.29	lassi+doarjja
+lassigollu	N	extra cost	2.2	lassi+gollu
+lassihástalus	N	extra challenge	0.59	lassi+hástalus
+lassinoađđi	N	extra burden	-0.1	lassi+noađđi
+lassiruhta	N	extra money	3.23	lassi+ruhta
+lassiteaksta	N	extra copy	-0.5	lassi+teaksta
+lassiveahkki	N	extra help	2.03	lassi+veahkki
+lassiáigi	N	extra time	4.1	lassi+áigi
+lassičuokkis	N	extra point	3.01	lassi+čuokkis
+lastamátta	N	leaf stem	1.1	lasta+mátta
+lavdnjegoahti	N	sodden	1.88	lavdnji+goahti
+leairaboagán	N	leather belt	1.95	leaira+boagán
+leaskanisu	N	widow lady	0.3	leaska+nisu
+leavgabeaivi	N	flag day	1.79	leavga+beaivi
+leavgaláhka	N	flag law	1.61	leavga+láhka
+leavganjuolggadus	N	flag law	1.61	leavga+njuolggadus
+leavgastággu	N	flagpole	3.31	leavga+stággu
+lieggabiebmu	N	hot food	2.43	liekkas+biebmu
+lieggariika	N	hot country	2.08	liekkas+riika
+lihkadandoaibma	N	action task	1.39	lihkadeapmi+doaibma
+lihttoráđđehus	N	association board	2.0	lihttu+ráđđehus
+liidnačielgi	N	line back	0.3	liidna+čielgi
+liikeboras	N	skin cancer	3.95	liiki+boras
+liikedávda	N	skin disease	1.95	liiki+dávda
+liikeivdni	N	skin color	3.69	liiki+ivdni
+liikeváddu	N	skin damage	1.9	liiki+váddu
+loahppabargu	N	finish work	1.5	loahppa+bargu
+loahppaboađus	N	end result	4.32	loahppa+boađus
+loahppabuvtta	N	end product	3.78	loahppa+buvtta
+loahppadoarjja	N	end support	1.95	loahppa+doarjja
+loahppaoassi	N	end part	1.1	loahppa+oassi
+loahppačuokkis	N	endpoint	5.5	loahppa+čuokkis
+loatnasátni	N	loanword	3.64	loatna+sátni
+logahallanbargu	N	book work	1.79	logahallan+bargu
+lohkandáhpi	N	reading habit	-0.1	lohkan+dáhpi
+lohkangeahččaleapmi	N	reading test	0.19	lohkan+geahččaleapmi
+lohkanlatnja	N	reading room	2.78	lohkan+latnja
+lohkanmuosáhus	N	reading experience	1.55	lohkan+muosáhus
+lohkanmáhttu	N	readability	4.89	lohkan+máhttu
+lohkanortnet	N	reading order	1.39	lohkan+ortnet
+lohkanvierru	N	read address	1.1	lohkan+vierru
+lohkanvásáhus	N	reading experience	1.15	lohkan+vásáhus
+lohkanáigi	N	read time	1.1	lohkan+áigi
+lohkkiidbreava	N	cover letter	2.24	lohkki+breava
+lohkkiidjoavku	N	cover band	2.08	lohkki+joavku
+lohkkiidreive	N	cover letter	2.64	lohkki+reive
+lohkkireive	N	cover letter	2.64	lohkki+reive
+lohkomearka	N	number sign	0.7	lohku+mearka
+lohkoráidu	N	number line	0.99	lohku+ráidu
+loktengoarta	N	cut card	1.1	lokten+goarta
+lokálakásus	N	local cause	0.7	lokála+kásus
+lonohallanortnet	N	change order	0.81	lonohallan+ortnet
+lonuhanortnet	N	change order	1.61	lonuheapmi+ortnet
+lossametálla	N	heavy metal	5.2	lossat+metálla
+lossodatfápmu	N	weight power	1.1	lossodat+fápmu
+lubmaruhta	N	pocket money	2.4	lubma+ruhta
+lullisápmi	N	south sami	1.39	lulli+sápmi
+lummaruhta	N	pocket money	2.4	lumma+ruhta
+luoddabargu	N	track work	1.61	luodda+bargu
+luoddaguorra	N	trackside	2.79	luodda+guorra
+luoddariekti	N	track right	1.39	luodda+riekti
+luoddateknihkka	N	track technology	0.99	luodda+teknihkka
+luomusvuođasoahti	N	spacewar	1.81	luomusvuohta+soahti
+luonddubiras	N	nature surrounding	1.1	luondu+biras
+luonddudieđa	N	nature science	1.1	luondu+dieđa
+luonddudilálašvuohta	N	environment day	1.39	luondu+dilálašvuohta
+luonddugáhtten	N	environment protection	1.76	luondu+gáhtten
+luonddumeahcci	N	environment forest	0.7	luondu+meahcci
+luonddusuodjaleapmi	N	environment protection	2.16	luondu+suodjaleapmi
+luonddusuodjalus	N	environment protection	2.16	luondu+suodjalus
+luopmojohtolat	N	holiday traffic	1.39	luopmu+johtolat
+luopmoáigi	N	vacation time	1.68	luopmu+áigi
+luossabivdu	N	salmon fishing	1.39	luossa+bivdu
+luossajohka	N	salmon river	2.2	luossa+johka
+lágamánneriekti	N	judge justice	1.28	lágamánni+riekti
+lágamánniriekti	N	judge justice	1.28	lágamánni+riekti
+lágideaddjigielda	N	host community	1.55	lágideaddji+gielda
+láhkaalmmái	N	lawman	3.64	láhka+almmái
+láhkabargu	N	law work	1.39	láhka+bargu
+láhkadiggi	N	law court	1.21	láhka+diggi
+láhkaduopmár	N	law judge	2.71	láhka+duopmár
+láhkalávdegoddi	N	law commission	1.8	láhka+lávdegoddi
+láhkaoahppa	N	law study	0.7	láhka+oahppa
+láhkaolmmái	N	lawman	3.64	láhka+olmmái
+láhkaortnet	N	law order	3.26	láhka+ortnet
+láhkarievdadus	N	law change	1.1	láhka+rievdadus
+láhkaásahus	N	law set	0.81	láhka+ásahus
+láhkačálus	N	law article	1.1	láhka+čálus
+láhttagiella	N	sign language	4.77	láhtta+giella
+láhttefiellu	N	floorboard	3.48	láhtti+fiellu
+láhttespábba	N	floorball	4.26	láhtti+spábba
+láhtteviidodat	N	floor area	3.0	láhtti+viidodat
+lámesolmmoš	N	disabled person	2.0	lámis+olmmoš
+lásefiber	N	glass fibre	1.21	láse+fiber
+lásegárbma	N	window frame	0.81	láse+gárbma
+lásekárbma	N	windowsill	2.8	láse+kárbma
+lássafiber	N	glass fibre	0.81	lássa+fiber
+láttegiella	N	finnish language	1.28	láddi+giella
+lávdegoddebargu	N	board work	1.1	lávdegoddi+bargu
+lávdegoddelatnja	N	boardroom	4.3	lávdegoddi+latnja
+lávdegoddemodealla	N	board design	0.7	lávdegoddi+modealla
+lávdegoddemálle	N	board design	0.7	lávdegoddi+málle
+lávdegoddečoahkkin	N	board meeting	3.73	lávdegoddi+čoahkkin
+lávdeneaktin	N	stage play	2.97	lávdi+neaktin
+lávdespeallu	N	stage play	2.97	lávdi+speallu
+lávgolatnja	N	bathroom	7.17	lávgu+latnja
+lávllagirji	N	songbook	4.33	lávlla+girji
+lávlungilvu	N	singing competition	1.84	lávlun+gilvu
+lávlunjietna	N	singing voice	2.29	lávlun+jietna
+lávvordateahket	N	saturday evening	5.02	lávvordat+eahket
+lávvordatidja	N	saturday night	6.43	lávvordat+idja
+lávvordatiđit	N	saturday morning	5.59	lávvordat+iđit
+majoritehtakultuvra	N	majority culture	1.1	majoritehta+kultuvra
+majoritehtaservodat	N	majority community	0.3	majoritehta+servodat
+mannanvahkku	N	last week	7.48	mannan+vahkku
+mannanáigi	N	last time	6.06	mannan+áigi
+mannefiskadas	N	egg yolk	2.83	manni+fiskadas
+mannevielgadas	N	egg white	2.2	manni+vielgadas
+meahcceareála	N	forest area	3.04	meahcci+areála
+meahccebivdu	N	wild hunt	0.81	meahcci+bivdu
+meahccebuollin	N	wildfire	6.06	meahcci+buollin
+meahccebálvalus	N	forest service	4.16	meahcci+bálvalus
+meahccedoalloministeriija	N	forestry department	1.15	meahccedoallu+ministeriija
+meahccedoalloministtar	N	forestry minister	1.1	meahccedoallu+ministtar
+meahcceeana	N	wildland	3.78	meahcci+eana
+meahcceeanan	N	wildland	3.78	meahcci+eana
+meahcceeatnan	N	wildland	3.78	meahcci+eana
+meahccefuođđu	N	wild game	1.5	meahcci+fuođđu
+meahccegeaidnu	N	forest road	1.55	meahcci+geaidnu
+meahcceguollebivdu	N	wild fish	1.2	meahcci+guollebivdu
+meahcceguovlu	N	forest area	3.04	meahcci+guovlu
+meahcceloddi	N	wild bird	1.28	meahcci+loddi
+meahcceláhka	N	forest law	1.39	meahcci+láhka
+meahcceopmodat	N	forest capital	1.5	meahcci+opmodat
+meahcceskuvla	N	forest school	2.08	meahcci+skuvla
+meahccesuodjaleapmi	N	forest protection	1.1	meahcci+suodjaleapmi
+meahcispire	N	wild animal	2.76	meahcci+spire
+mearabodni	N	sea bottom	2.3	mearra+bodni
+mearadássi	N	sea level	6.22	mearra+dássi
+mearkagiella	N	sign language	4.77	mearka+giella
+mearkalohku	N	mark number	1.1	mearka+lohku
+mearraalmmái	N	seaman	5.01	mearra+almmái
+mearraareála	N	sea area	2.71	mearra+areála
+mearrabiebmu	N	seafood	6.79	mearra+biebmu
+mearrabivdu	N	sea fishing	1.39	mearra+bivdu
+mearrabodni	N	sea bottom	2.3	mearra+bodni
+mearradápmot	N	sea trout	1.1	mearra+dápmot
+mearradássi	N	sea level	6.22	mearra+dássi
+mearraguolásteapmi	N	sea fishing	1.79	mearra+guolásteapmi
+mearraguovdi	N	sea dragon	1.1	mearra+guovdi
+mearraguovlu	N	sea area	2.71	mearra+guovlu
+mearragáddi	N	seashore	4.47	mearra+gáddi
+mearrajiekŋa	N	sea ice	4.42	mearra+jiekŋa
+mearrajohtolat	N	sea traffic	1.39	mearra+johtolat
+mearraloddi	N	seabird	4.26	mearra+loddi
+mearranásti	N	sea star	1.1	mearra+násti
+mearraolmmoš	N	sea creature	0.99	mearra+olmmoš
+mearraolmmái	N	seaman	5.01	mearra+olmmái
+mearrariddu	N	seacoast	3.94	mearra+riddu
+mearrarávdnji	N	ocean current	0.99	mearra+rávdnji
+mearrasálti	N	sea salt	3.26	mearra+sálti
+mearraviidodat	N	sea area	2.71	mearra+viidodat
+mearračáhci	N	seawater	5.79	mearra+čáhci
+mearreáiggevirgi	N	fixed position	0.59	mearreáigi+virgi
+mediadilálašvuohta	N	media day	3.0	media+dilálašvuohta
+mediageavaheapmi	N	media access	2.64	media+geavaheapmi
+mediahistorjá	N	media account	2.49	media+historjá
+mediastruktuvra	N	medium build	2.43	media+struktuvra
+mediasuorgi	N	media industry	2.03	media+suorgi
+mediaviessu	N	media house	1.39	media+viessu
+merkenvuohki	N	guideway	3.14	merken+vuohki
+messetriekkis	N	brass band	2.89	messet+riekkis
+metállabargu	N	metalwork	4.37	metálla+bargu
+metánagássa	N	methane gas	2.3	metána+gássa
+miehterávdnji	N	following current	1.61	miehti+rávdnji
+mielkebuvtta	N	milk product	1.1	mielki+buvtta
+mihcamarruohtta	N	midsummer night	2.24	mihcamárat+ruohtta
+miljonguolli	N	million fish	1.79	miljovdna+guolli
+miljovdnaguolli	N	million fish	1.79	miljovdna+guolli
+miššonbargu	N	mission work	1.95	miššovdna+bargu
+miššonguovlu	N	mission area	1.1	miššovdna+guovlu
+miššonhoavda	N	mission chief	0.81	miššovdna+hoavda
+miššonsearvi	N	mission society	1.1	miššovdna+searvi
+miššunguovlu	N	mission area	1.1	miššuvdna+guovlu
+miššuvdnabargu	N	mission work	1.95	miššuvdna+bargu
+moallaerohus	N	goal difference	2.5	moalla+erohus
+moallasárggis	N	target band	0.59	moalla+sárggis
+mobiilamárkan	N	mobile market	1.2	mobiila+márkan
+mobiilatelefovdna	N	mobile phone	4.41	mobiila+telefovdna
+mohtorboaldámuš	N	motor fuel	1.8	mohtor+boaldámuš
+mohtorfanas	N	motorboat	3.3	mohtor+fanas
+mohtorfievru	N	motor transport	0.59	mohtor+fievru
+mohtorgeaidnu	N	motorway	6.6	mohtor+geaidnu
+mohtorjohtolat	N	motor traffic	1.61	mohtor+johtolat
+mohtorolju	N	motor oil	2.3	mohtor+olju
+mohtorsihkkel	N	motorcycle	6.29	mohtor+sihkkel
+mohtorsyhkkel	N	motorcycle	6.69	mohtor+syhkkel
+mohtorsykkel	N	motorcycle	6.29	mohtor+sykkel
+mohtorvuoján	N	motor vehicle	4.68	mohtor+vuoján
+molsunláhka	N	exchange law	0.7	molsun+láhka
+molsunortnet	N	change order	1.61	molsun+ortnet
+monnefiskadas	N	egg yolk	2.83	monni+fiskadas
+monnesokta	N	egghead	2.76	monni+sokta
+monnevielgadas	N	egg white	2.2	monni+vielgadas
+muitosárdni	N	memory address	2.24	muitu+sárdni
+muohtabiedju	N	snowden	4.43	muohta+biedju
+muohtafiellu	N	snowboard	5.11	muohta+fiellu
+muohtagoahti	N	snowden	3.63	muohta+goahti
+muohtagáma	N	snowshoe	3.83	muohta+gáma
+muohtarihtu	N	snowstorm	4.91	muohta+rihtu
+muohtaspábba	N	snowball	5.3	muohta+spábba
+muoldagoahti	N	mud hut	0.7	muolda+goahti
+muorjemáihli	N	berry juice	0.7	muorji+máihli
+muorjesákta	N	berry juice	1.1	muorji+sákta
+muorrabargu	N	woodwork	4.31	muorra+bargu
+muorraboson	N	woodwind	3.38	muorra+boson
+muorradikšun	N	tree care	0.3	muorra+dikšun
+muorraeana	N	woodland	6.15	muorra+eana
+muorraguppol	N	woodstock	4.45	muorra+guppol
+muorramátta	N	tree root	1.55	muorra+mátta
+muorraoaivi	N	woodhead	2.21	muorra+oaivi
+muorraoama	N	wood stove	0.99	muorra+oama
+muorraoapman	N	wood stove	1.39	muorra+oapman
+muorraomman	N	wood stove	0.99	muorra+omman
+muorraruohtas	N	tree root	1.95	muorra+ruohtas
+muorrastobe	N	tree can	2.24	muorra+stobe
+muorraviessu	N	woodhouse	4.38	muorra+viessu
+muorravisti	N	woodhouse	4.38	muorra+visti
+musihkkabuvttadeapmi	N	music making	2.71	musihkka+buvttadeapmi
+musihkkadieđa	N	music science	1.1	musihkka+dieđa
+musihkkadáhpáhus	N	music scene	3.98	musihkka+dáhpáhus
+musihkkagilvu	N	music competition	1.39	musihkka+gilvu
+musihkkaguovddáš	N	music capital	1.61	musihkka+guovddáš
+musihkkajoavku	N	music band	1.39	musihkka+joavku
+musihkkalatnja	N	music room	1.95	musihkka+latnja
+musihkkaprošeakta	N	music project	2.08	musihkka+prošeakta
+musihkkaskuvla	N	music school	2.64	musihkka+skuvla
+musihkkateoriija	N	music theory	4.3	musihkka+teoriija
+musihkkavideo	N	music video	5.56	musihkka+video
+máhccanbeaivemearri	N	return date	1.28	máhccan+beaivemearri
+máhccanbileahtta	N	return ticket	0.3	máhccan+bileahtta
+máhttobuvttadeapmi	N	art making	0.59	máhttu+buvttadeapmi
+máhttodepartemeanta	N	art department	1.17	máhttu+departemeanta
+máhttodássi	N	ability level	1.61	máhttu+dássi
+máhttohuksen	N	art building	0.81	máhttu+huksen
+máhttoinstitušuvdna	N	art institute	1.74	máhttu+institušuvdna
+máilmmibáŋku	N	world bank	5.91	máilbmi+báŋku
+máilmmicup	N	world cup	7.33	máilbmi+cup
+máilmmicupa	N	world cup	7.33	máilbmi+cup
+máilmmiekonomiija	N	world economy	3.69	máilbmi+ekonomiija
+máilmmiguovddáš	N	world capital	1.1	máilbmi+guovddáš
+máilmmigávpi	N	world trade	4.43	máilbmi+gávpi
+máilmmihistorjá	N	world history	4.34	máilbmi+historjá
+máilmmikommišuvdna	N	land commission	1.21	máilbmi+kommišuvdna
+máilmmikonfereansa	N	world conference	2.48	máilbmi+konfereansa
+máilmmikonferánsa	N	world conference	2.48	máilbmi+konferánsa
+máilmmikongreassa	N	world conference	2.08	máilbmi+kongreassa
+máilmmikárta	N	world map	3.85	máilbmi+kárta
+máilmmiloahppa	N	world end	1.1	máilbmi+loahppa
+máilmmimárkan	N	world market	3.68	máilbmi+márkan
+máilmmioaidnu	N	world opinion	0.99	máilbmi+oaidnu
+máilmmioassi	N	world part	1.79	máilbmi+oassi
+máilmmisearvi	N	world association	1.21	máilbmi+searvi
+máilmmiservodat	N	world community	1.5	máilbmi+servodat
+máilmmisoahti	N	world war	7.99	máilbmi+soahti
+máinnasfuođđu	N	adventure game	3.37	máinnas+fuođđu
+máisajáffu	N	cornmeal	2.94	máisa+jáffu
+máksináigi	N	charge time	1.61	máksin+áigi
+máktaolmmái	N	power man	0.7	mákta+olmmái
+mánnodateahket	N	monday evening	4.47	mánnodat+eahket
+mánnodatidja	N	monday night	5.88	mánnodat+idja
+mánnodatiđit	N	monday morning	5.42	mánnodat+iđit
+mánnábearaš	N	baby home	0.3	mánná+bearaš
+mánnágoddi	N	child killer	2.3	mánná+goddi
+mánnájoavku	N	baby bank	0.59	mánná+joavku
+mánnávuođamuitu	N	childhood memory	1.1	mánnávuohta+muitu
+mánáidbeassan	N	child access	1.1	mánná+beassan
+mánáidbivttas	N	baby number	0.19	mánná+bivttas
+mánáidjoavku	N	baby bank	0.59	mánná+joavku
+mánáidmánná	N	baby baby	0.3	mánná+mánná
+mánáidruoktu	N	baby home	0.7	mánná+ruoktu
+mánáidsuodjalus	N	child protection	3.66	mánná+suodjalus
+márkanbáiki	N	marketplace	6.49	márkan+báiki
+márkandilli	N	market situation	1.21	márkan+dilli
+márkandilálašvuohta	N	market day	2.16	márkan+dilálašvuohta
+márkaneaktu	N	market condition	1.21	márkan+eaktu
+márkanekonomiija	N	market economy	3.85	márkan+ekonomiija
+márkanfápmu	N	market power	3.21	márkan+fápmu
+márkangealbu	N	marketability	3.24	márkan+gealbu
+márkanguorahallan	N	market clearing	1.4	márkan+guorahallan
+márkanhaddi	N	market price	3.9	márkan+haddi
+márkanhoavda	N	village chief	1.6	márkan+hoavda
+márkaniskkadeapmi	N	market analysis	2.31	márkan+iskkadeapmi
+márkanlávdegoddi	N	village board	2.71	márkan+lávdegoddi
+márkanvahkku	N	market week	0.7	márkan+vahkku
+márkanvuođđu	N	market bottom	0.7	márkan+vuođđu
+mássáturisma	N	mass tourism	1.8	mássá+turisma
+mátkedieđáhus	N	way information	0.19	mátki+dieđáhus
+mátkedoaimmahat	N	way business	0.3	mátki+doaimmahat
+mátkefitnodat	N	way business	-0.1	mátki+fitnodat
+mátkeolmmái	N	journeyman	4.04	mátki+olmmái
+mátkeruoktu	N	way home	4.23	mátki+ruoktu
+máttageahči	N	stem end	1.1	mátta+geahči
+mášengivvir	N	machine gun	4.99	mášen+givvir
+nagirdálkkas	N	sleep medicine	1.61	nagir+dálkkas
+nammabálvalus	N	name service	1.39	namma+bálvalus
+nammamoivi	N	name confusion	0.3	namma+moivi
+nammamolsun	N	name change	4.49	namma+molsun
+nammarievdadus	N	name change	4.49	namma+rievdadus
+nammavierru	N	name address	2.64	namma+vierru
+nationálabibliotehka	N	national library	4.22	nationála+bibliotehka
+nationálabušeahtta	N	national budget	3.85	nationála+bušeahtta
+nationálagalleriija	N	national gallery	3.92	nationála+galleriija
+nationálasosialisma	N	national socialism	3.66	nationála+sosialisma
+nationálastáda	N	national state	2.78	nationála+stáda
+nationálastáhta	N	national state	3.18	nationála+stáhta
+nationálačoahkkin	N	national assembly	6.26	nationála+čoahkkin
+našuvnnalašbeaivi	N	national day	3.89	našuvnnalaš+beaivi
+našuvnnalašbudjeahtta	N	national budget	3.85	našuvnnalaš+budjeahtta
+našuvnnalašstáda	N	national state	2.78	našuvnnalaš+stáda
+našuvnnalašstáhta	N	national state	3.18	našuvnnalaš+stáhta
+nearvafierbmi	N	nerve net	1.1	nearva+fierbmi
+neavrresdálki	N	bad weather	4.81	neavri+dálki
+negatiivalohku	N	negative number	2.64	negatiiva+lohku
+niehkobargu	N	dream job	2.64	niehku+bargu
+niehkomáilbmi	N	dreamland	3.37	niehku+máilbmi
+niehttevuodja	N	nut butter	0.3	niehtti+vuodja
+nieidamánná	N	girl child	1.95	nieida+mánná
+nieidačivga	N	girl child	1.95	nieida+čivga
+nierradákti	N	cheekbone	2.1	nierra+dákti
+niibeávju	N	knife edge	1.79	niibi+ávju
+niskebáddi	N	neckline	4.13	niski+báddi
+njealjehasgilomehter	N	square kilometre	1.91	njealjehas+gilomehter
+njealjehaskilomehter	N	square kilometre	1.91	njealjehas+kilomehter
+njealjehasmehter	N	square metre	2.46	njealjehas+mehter
+njealjehasruohtas	N	square root	3.7	njealjehas+ruohtas
+njealjádasfinála	N	quarterfinal	4.48	njealjádas+finála
+njealjátoassi	N	fourth part	2.08	njealját+oassi
+njiŋŋelasguovža	N	female bear	1.61	njiŋŋelas+guovža
+njunnejietnadat	N	headphone	3.83	njunni+jietnadat
+njunneliidni	N	headscarf	2.1	njunni+liidni
+njunnelohkki	N	headlock	2.83	njunni+lohkki
+njuolggadusbuvttadeapmi	N	lawmaking	3.94	njuolggadus+buvttadeapmi
+njuolggadusbuvttus	N	law work	0.99	njuolggadus+buvttus
+njuolggadusdahku	N	law act	1.39	njuolggadus+dahku
+njuolggadusnuppástus	N	rule change	3.31	njuolggadus+nuppástus
+njuolggadusrievdadus	N	rule change	3.31	njuolggadus+rievdadus
+njuolggadusčoakkáldat	N	law library	1.68	njuolggadus+čoakkáldat
+njuolggadusčálus	N	law article	1.1	njuolggadus+čálus
+njuollanjunni	N	arrowhead	4.52	njuolla+njunni
+njuoratgálbi	N	newborn calf	0.3	njuorat+gálbi
+njuoratmánná	N	newborn baby	2.13	njuorat+mánná
+njuorjobivdu	N	seal hunting	1.36	njuorju+bivdu
+njuoskalatnja	N	wet room	1.79	njuoskkas+latnja
+njuoskamielki	N	raw milk	1.8	njuoskkas+mielki
+njuoskaoažži	N	raw meat	1.28	njuoskkas+oažži
+njálbmebihttá	N	mouthpiece	5.82	njálbmi+bihttá
+njálbmeguovdnji	N	mouth cavity	0.7	njálbmi+guovdnji
+normáladeaddu	N	normal weight	2.2	normála+deaddu
+nummirráidu	N	number line	0.99	nummir+ráidu
+nuohttadáidda	N	line art	1.21	nuohtta+dáidda
+nuohttadássi	N	line level	0.7	nuohtta+dássi
+nuohttagaska	N	air gap	2.0	nuohtta+gaska
+nuohttajohtu	N	air going	0.7	nuohtta+johtu
+nuohttaárvu	N	airmass	3.08	nuohtta+árvu
+nuoraidplána	N	young plan	1.61	nuorra+plána
+nuoraidášši	N	young thing	1.39	nuorra+ášši
+nuortabiegga	N	east wind	1.61	nuorta+biegga
+nuortadavvi	N	east north	2.83	nuorta+davvi
+nuortaeana	N	eastland	3.56	nuorta+eana
+nuortaeanan	N	eastland	3.56	nuorta+eana
+nuortajoavku	N	east bank	3.55	nuorta+joavku
+nuortalulli	N	east south	2.94	nuorta+lulli
+nuortamearra	N	east sea	1.1	nuorta+mearra
+nuortarádji	N	eastbound	5.18	nuorta+rádji
+nuppástuhttinevttohus	N	change proposal	0.41	nuppástuhttin+evttohus
+nuppástuhttinortnet	N	change order	0.81	nuppástuhttin+ortnet
+nuppástuhttinplána	N	change plan	0.59	nuppástuhttin+plána
+náhkkeboagán	N	leather belt	1.95	náhkki+boagán
+náhkkelávži	N	leather belt	1.15	náhkki+lávži
+náittosguoibmi	N	marriage partner	1.55	náittus+guoibmi
+náittosláhka	N	marriage law	1.39	náittus+láhka
+oadjodoaimmahat	N	insurance business	2.24	oadju+doaimmahat
+oadjogántuvra	N	insurance office	1.1	oadju+kantuvra
+oadjokantuvra	N	insurance office	1.1	oadju+kantuvra
+oadjokontuvra	N	insurance office	1.1	oadju+kantuvra
+oadjoláhka	N	insurance law	1.79	oadju+láhka
+oadjoriekti	N	insurance law	1.39	oadju+riekti
+oadjoruhta	N	insurance money	1.95	oadju+ruhta
+oadjosearvi	N	insurance association	0.7	oadju+searvi
+oadjovuoigatvuohta	N	insurance claim	2.2	oadju+vuoigatvuohta
+oaggunsearvi	N	fish association	-0.1	oaggun+searvi
+oaggunstággu	N	fish bar	0.35	oaggun+stággu
+oaggunstávrá	N	fish bar	0.35	oaggun+stávrá
+oahpaheaddjeallaskuvla	N	academic college	1.21	oahpaheaddji+allaskuvla
+oahpaheaddjedállu	N	academic building	1.6	oahpaheaddji+dállu
+oahpaheaddjegealbu	N	academic ability	1.55	oahpaheaddji+gealbu
+oahpaheaddjesearvi	N	academic society	0.99	oahpaheaddji+searvi
+oahpaheaddjeskuvla	N	academic school	0.7	oahpaheaddji+skuvla
+oahpaheaddjeveahka	N	teacher workforce	0.99	oahpaheaddji+veahka
+oahpaheaddjevirgi	N	academic position	0.59	oahpaheaddji+virgi
+oahpaheaddjeámmát	N	academic business	0.7	oahpaheaddji+ámmát
+oahpaheddjiidsearvi	N	academic society	0.99	oahpaheaddji+searvi
+oahpahusplána	N	lesson plan	1.39	oahpahus+plána
+oahppamateriála	N	study material	0.7	oahppa+materiála
+oahppaplána	N	study design	0.99	oahppa+plána
+oahppibargu	N	student work	1.39	oahppi+bargu
+oahppodieđáhus	N	gospel message	-0.1	oahppu+dieđáhus
+oahppogirji	N	gospel book	0.3	oahppu+girji
+oahppokataloga	N	gospel book	-0.1	oahppu+kataloga
+oaivealmmái	N	headman	3.08	oaivi+almmái
+oaivehoavda	N	head chief	1.15	oaivi+hoavda
+oaiveoassi	N	headpiece	3.54	oaivi+oassi
+oaiveolmmái	N	headman	3.08	oaivi+olmmái
+oaiveráidu	N	headline	6.1	oaivi+ráidu
+oaivesuodjalus	N	head protection	1.61	oaivi+suodjalus
+oaivetelefovdna	N	headphone	4.63	oaivi+telefovdna
+oaiveulbmil	N	end goal	2.13	oaivi+ulbmil
+oaivevearka	N	headache	5.06	oaivi+vearka
+oaivevihki	N	head injury	3.71	oaivi+vihki
+oaivevárka	N	headache	5.06	oaivi+várka
+oalgeboagán	N	shoulder belt	1.79	oalgi+boagán
+oalgebuvttadus	N	shoulder issue	0.7	oalgi+buvttadus
+oalgedolgi	N	shoulder blade	1.55	oalgi+dolgi
+oalgelávka	N	shoulder bag	1.21	oalgi+lávka
+oamastanriekti	N	claim right	0.59	oamasteapmi+riekti
+oamastusoassi	N	own part	2.69	oamastus+oassi
+oamehasrohkki	N	late late	2.02	oamehas+rohkki
+oanehisfilbma	N	short film	3.73	oanehaš+filbma
+oarjebiegga	N	west wind	2.89	oarji+biegga
+oarjedavvi	N	west north	2.4	oarji+davvi
+oarjemáilbmi	N	westland	3.64	oarji+máilbmi
+oarjeriddu	N	west coast	6.09	oarji+riddu
+oarjeriika	N	west country	3.18	oarji+riika
+oasseeaiggát	N	part owner	2.77	oassi+eaiggát
+oassejoavku	N	piece band	0.7	oassi+joavku
+oassemáksámuš	N	part owing	0.59	oassi+máksámuš
+oasserájus	N	part left	0.59	oassi+rájus
+oasseáigi	N	part time	3.26	oassi+áigi
+oastinhaddi	N	purchase price	4.34	oastin+haddi
+oastinortnet	N	purchase order	2.48	oastin+ortnet
+oastinšiehtadus	N	purchase agreement	3.04	oastin+šiehtadus
+oasuskapitála	N	share capital	2.29	oasus+kapitála
+oasusmárkan	N	share market	0.41	oasus+márkan
+oasusoassi	N	share part	0.3	oasus+oassi
+oasusopmodat	N	share capital	1.49	oasus+opmodat
+oavdudahku	N	that act	2.89	oavdu+dahku
+oađđenseahkka	N	sleeping bag	2.24	oađđin+seahkka
+oađđenváttisvuohta	N	sleep disorder	1.21	oađđin+váttisvuohta
+oađđindálkkas	N	sleep medicine	1.61	oađđin+dálkkas
+oađđinseahkka	N	sleeping bag	2.24	oađđin+seahkka
+oađđinváttisvuohta	N	sleep disorder	1.21	oađđin+váttisvuohta
+obbalašoassi	N	common part	1.39	obbalaš+oassi
+obbaviidodat	N	closed area	0.3	oppas+viidodat
+obligašuvdnamárkan	N	bond market	3.34	obligašuvdna+márkan
+ohcamušlohku	N	application number	1.1	ohcamuš+lohku
+ohcanblankeahtta	N	application form	2.94	ohcan+blankeahtta
+ohcanbálggis	N	search path	0.7	ohcan+bálggis
+ohcanbálvalus	N	search service	0.3	ohcan+bálvalus
+ohcanfunkšuvdna	N	search function	1.68	ohcan+funkšuvdna
+ohcanlohku	N	application number	1.1	ohcan+lohku
+ohcanmohtor	N	search engine	4.15	ohcan+mohtor
+ohcanmuddu	N	application level	0.3	ohcan+muddu
+ohcanmálle	N	application design	1.39	ohcan+málle
+ohcanskovvi	N	application form	2.94	ohcan+skovvi
+ohcanáigi	N	search time	1.21	ohcan+áigi
+ohppiideahket	N	student even	0.3	oahppi+eahket
+ohppiidorganisašuvdna	N	student organization	2.71	oahppi+organisašuvdna
+oktagasaidválljen	N	one election	1.91	oktagas+válljen
+oktagasfága	N	one subject	2.16	oktagas+fága
+oktasašbargu	N	common work	1.1	oktasaš+bargu
+oktasašbuorri	N	common good	3.17	oktasaš+buorri
+oktasašbálvalus	N	common pool	1.61	oktasaš+bálvalus
+oktasašdoaibma	N	common task	1.79	oktasaš+doaibma
+oktasašeana	N	common ground	4.07	oktasaš+eana
+oktasašfága	N	common subject	1.95	oktasaš+fága
+oktasaškultuvra	N	common culture	2.2	oktasaš+kultuvra
+oktasašlatnja	N	common room	3.3	oktasaš+latnja
+oktasašnjuolggadus	N	common law	5.55	oktasaš+njuolggadus
+oktasašoassi	N	common part	1.79	oktasaš+oassi
+oktasašsoahpamuš	N	common agreement	0.3	oktasaš+soahpamuš
+oktasašáigodat	N	common era	3.18	oktasaš+áigodat
+oktasašášši	N	common thing	1.95	oktasaš+ášši
+oktasaššiehtadus	N	common agreement	1.1	oktasaš+šiehtadus
+oktavuođalávdegoddi	N	association board	1.6	oktavuohta+lávdegoddi
+oktavuođačoahkkin	N	association meeting	-0.21	oktavuohta+čoahkkin
+olbmoahki	N	personage	3.83	olmmoš+ahki
+olbmoborramuš	N	human food	2.08	olmmoš+borramuš
+olbmoheagga	N	human life	4.37	olmmoš+heagga
+olgešbealli	N	correct side	0.81	olgeš+bealli
+olgešbellodat	N	big party	2.3	olgeš+bellodat
+olgešboallu	N	big key	1.39	olgeš+boallu
+olgešbordi	N	big block	0.99	olgeš+bordi
+olgešgiehta	N	big hand	1.61	olgeš+giehta
+olgobargu	N	outside work	2.0	olgu+bargu
+olgobivttas	N	outside number	0.19	olgu+bivttas
+olgomáilbmi	N	outside world	4.59	olgu+máilbmi
+olgoravda	N	outside edge	2.38	olgu+ravda
+olgoseaidni	N	outside wall	1.9	olgu+seaidni
+olgoáibmoláhka	N	open law	0.7	olgoáibmu+láhka
+olgoáibmu	N	outside air	2.54	olgu+áibmu
+olgočuovga	N	outside light	0.7	olgu+čuovga
+oljofitnodat	N	oil business	1.15	olju+fitnodat
+oljohaddi	N	oil price	3.64	olju+haddi
+oljohommá	N	oil business	1.55	olju+hommá
+oljoindustriija	N	oil industry	4.03	olju+industriija
+oljolahcin	N	oil leak	1.39	olju+lahcin
+oljolámpá	N	oil lamp	2.08	olju+lámpá
+oljolávgu	N	oil bath	1.1	olju+lávgu
+oljoruhta	N	oil money	2.08	olju+ruhta
+ollesgovva	N	whole picture	1.95	ollis+govva
+olleslohku	N	whole number	3.56	ollis+lohku
+ollesmielki	N	whole milk	2.3	ollis+mielki
+ollesnuohtta	N	whole line	1.39	ollis+nuohtta
+ollesoassi	N	whole piece	0.99	ollis+oassi
+ollesolmmoš	N	whole person	2.56	ollis+olmmoš
+ollesčoakkán	N	whole assembly	1.1	ollis+čoakkán
+ollislašgollu	N	full cost	1.6	ollislaš+gollu
+ollislašgovva	N	full picture	2.42	ollislaš+govva
+olmmošdovdamuš	N	human knowledge	3.16	olmmoš+dovdamuš
+olmmošgaskavuohta	N	human relationship	0.99	olmmoš+gaskavuohta
+olmmošlohku	N	person number	2.08	olmmoš+lohku
+olmmošnákca	N	human ability	0.99	olmmoš+nákca
+olmmošoaidnu	N	human mind	3.53	olmmoš+oaidnu
+olmmošriekti	N	human right	3.31	olmmoš+riekti
+olmmošsihkarvuohta	N	human safety	0.99	olmmoš+sihkarvuohta
+olmmošsohka	N	human blood	2.53	olmmoš+sohka
+olmmošálgu	N	human origin	0.75	olmmoš+álgu
+olmmošárvu	N	person account	0.3	olmmoš+árvu
+olmmoščearda	N	human form	3.06	olmmoš+čearda
+ommanbohcci	N	stovepipe	2.55	omman+bohcci
+opmodathaddi	N	capital cost	0.7	opmodat+haddi
+opmodatvuođđu	N	capital base	0.59	opmodat+vuođđu
+oppalašeana	N	common ground	3.67	oppalaš+eana
+oppalašlávva	N	common pattern	2.37	oppalaš+lávva
+oppalašoassi	N	common part	1.39	oppalaš+oassi
+oppalašplána	N	common design	1.91	oppalaš+plána
+organisašunlávdegoddi	N	association board	2.0	organisašuvdna+lávdegoddi
+organisašuvdnalávdegoddi	N	association board	2.0	organisašuvdna+lávdegoddi
+organiserendoaibmabidju	N	order act	2.3	organiseren+doaibmabidju
+orruenergiija	N	fixed energy	1.39	orru+energiija
+orrunásti	N	fixed star	1.1	orru+násti
+ortnetlohku	N	order number	1.61	ortnet+lohku
+ovdageašolmmoš	N	foreperson	3.2	ovdageahči+olmmoš
+ovdaráksáboras	N	prostate cancer	4.45	ovdaráksá+boras
+ovddasmorašbálvalus	N	care service	2.03	ovddasmoraš+bálvalus
+ovsttageahči	N	east end	4.73	ovsta+geahči
+ovttaskasdáhpáhus	N	individual event	0.99	ovttaskas+dáhpáhus
+ovttaskasolmmoš	N	individual person	1.4	ovttaskas+olmmoš
+ovttaskasášši	N	individual thing	0.81	ovttaskas+ášši
+ođasbuvtta	N	new product	4.45	ođas+buvtta
+ođasdiehtu	N	new information	4.34	ođas+diehtu
+ođasdieđáhus	N	new information	3.94	ođas+dieđáhus
+ođasdirektevra	N	new chief	3.05	ođas+direktevra
+ođasdoaimmahat	N	new business	4.47	ođas+doaimmahat
+ođasfálaldat	N	new offer	1.91	ođas+fálaldat
+ođasgovva	N	new picture	1.95	ođas+govva
+ođasmedia	N	news media	4.05	ođas+media
+ođasášši	N	new thing	3.47	ođas+ášši
+ođđabeaivi	N	newsday	3.37	ođas+beaivi
+ođđadállu	N	new building	4.5	ođas+dállu
+ođđadárru	N	new norwegian	1.39	ođas+dárru
+ođđahuksen	N	new building	4.9	ođas+huksen
+ođđahutkan	N	new device	2.69	ođas+hutkan
+ođđahutkkus	N	new device	2.69	ođas+hutkkus
+ođđajahki	N	new year	7.07	ođas+jahki
+ođđakritihkka	N	new attack	2.71	ođas+kritihkka
+ođđasilba	N	new silver	1.39	ođas+silba
+ođđasátni	N	new word	2.83	ođas+sátni
+ođđavisti	N	new house	4.03	ođas+visti
+ođđaválga	N	new election	3.18	ođas+válga
+ođđaárvalus	N	new proposal	2.53	ođas+árvalus
+ođđaásaheapmi	N	new creation	2.2	ođas+ásaheapmi
+pasieantadikšun	N	patient care	2.65	pasieanta+dikšun
+pasieantadorvvolašvuohta	N	patient safety	2.53	pasieanta+dorvvolašvuohta
+pasieantasihkarvuohta	N	patient safety	2.53	pasieanta+sihkarvuohta
+persovdnanummir	N	person number	1.28	persovdna+nummir
+plastihkkagoarta	N	plastic card	1.1	plastihkka+goarta
+plastihkkakohppa	N	plastic cup	1.1	plastihkka+kohppa
+plánabargamuš	N	design business	0.99	plána+bargamuš
+plánabargu	N	design work	3.16	plána+bargu
+plánadokumeanta	N	plan act	2.14	plána+dokumeanta
+plánagaskoapmi	N	design means	0.99	plána+gaskoapmi
+plánagántuvra	N	design office	1.55	plána+kantuvra
+plánakantuvra	N	design office	1.55	plána+kantuvra
+plánakontuvra	N	design office	1.55	plána+kantuvra
+plánakárta	N	plan map	1.1	plána+kárta
+plánalávdegoddi	N	plan board	1.79	plána+lávdegoddi
+plánameannudeapmi	N	design consideration	-0.1	plána+meannudeapmi
+plánanjuolggadus	N	design rule	1.15	plána+njuolggadus
+plánaprošeakta	N	design project	0.7	plána+prošeakta
+plánarievdadus	N	design change	1.21	plána+rievdadus
+plánavuohki	N	design method	0.19	plána+vuohki
+plánaášši	N	design issue	-0.1	plána+ášši
+plánašládja	N	planform	1.81	plána+šládja
+plástaseahkka	N	plastic bag	3.21	plásta+seahkka
+poastaboksa	N	mailbox	4.21	poasta+boksa
+poastabálvalus	N	mail service	2.2	poasta+bálvalus
+poastabáŋku	N	postbank	2.61	poasta+báŋku
+poastadoaimmahat	N	post office	5.9	poasta+doaimmahat
+poastagoarta	N	postcard	5.39	poasta+goarta
+poastagántuvra	N	post office	5.9	poasta+kantuvra
+poastakantuvra	N	post office	5.9	poasta+kantuvra
+poastakoarta	N	postcard	5.39	poasta+koarta
+poastakontuvra	N	post office	5.9	poasta+kantuvra
+poastakássa	N	mailbox	3.81	poasta+kássa
+poastamearka	N	postmark	3.4	poasta+mearka
+poastamearkačoaggin	N	stamp collection	0.99	poastamearka+čoaggin
+poastaolmmái	N	postman	4.56	poasta+olmmái
+poastačujuheapmi	N	post showing	0.3	poasta+čujuheapmi
+poastačujuhus	N	post showing	0.7	poasta+čujuhus
+poláraguovlu	N	polar region	1.55	polára+guovlu
+polárajiekŋa	N	polar ice	2.71	polára+jiekŋa
+preassabovdehus	N	press call	1.1	preassa+bovdehus
+preassabálvalus	N	press service	3.13	preassa+bálvalus
+preassadieđáhus	N	press information	0.3	preassa+dieđáhus
+preassadilálašvuohta	N	press event	1.8	preassa+dilálašvuohta
+preassafriddjavuohta	N	press freedom	3.71	preassa+friddjavuohta
+preassagalledeapmi	N	press call	0.7	preassa+galledeapmi
+preassakonfereansa	N	press conference	6.48	preassa+konfereansa
+preassakonferánsa	N	press conference	6.48	preassa+konferánsa
+preassalatnja	N	press room	1.79	preassa+latnja
+preassaoktavuohta	N	press association	2.34	preassa+oktavuohta
+preassaossodat	N	press command	0.7	preassa+ossodat
+preassasearvi	N	press association	2.74	preassa+searvi
+preassačoahkkin	N	press assembly	1.1	preassa+čoahkkin
+priváhtabiila	N	private car	2.74	priváhta+biila
+priváhtaeallin	N	private life	4.28	priváhta+eallin
+priváhtaeana	N	private land	2.93	priváhta+eana
+priváhtageaidnu	N	private road	0.99	priváhta+geaidnu
+priváhtaolmmoš	N	private person	2.0	priváhta+olmmoš
+priváhtaskuvla	N	private school	4.08	priváhta+skuvla
+profešuvdnasearvevuohta	N	business community	4.54	profešuvdna+searvevuohta
+profešuvdnasuorgi	N	business industry	0.81	profešuvdna+suorgi
+profešuvdnavirgi	N	business office	1.15	profešuvdna+virgi
+prográmmadássi	N	application level	0.7	prográmma+dássi
+prográmmaguovlu	N	application area	1.39	prográmma+guovlu
+prográmmastivra	N	billboard	6.35	prográmma+stivra
+prográmmašládja	N	application form	1.74	prográmma+šládja
+projeaktaevttohus	N	project proposal	0.99	projeakta+evttohus
+proseantalohku	N	point number	0.99	proseanta+lohku
+proseantamearri	N	point count	0.88	proseanta+mearri
+prošeaktabargu	N	project work	2.4	prošeakta+bargu
+prošeaktadoarjja	N	project support	1.39	prošeakta+doarjja
+prošeaktagántuvra	N	project office	1.1	prošeakta+kantuvra
+prošeaktakantuvra	N	project office	1.1	prošeakta+kantuvra
+prošeaktakontuvra	N	project office	1.1	prošeakta+kantuvra
+prošeaktanamma	N	project name	1.39	prošeakta+namma
+prošeaktanummar	N	project number	1.1	prošeakta+nummar
+prošeaktanummir	N	project number	1.1	prošeakta+nummir
+prošeaktaplána	N	project plan	2.08	prošeakta+plána
+prošeaktaraporta	N	project report	1.95	prošeakta+raporta
+prošeaktavirgi	N	project office	0.3	prošeakta+virgi
+prošeaktaárvalus	N	project proposal	0.59	prošeakta+árvalus
+pálbmamuorra	N	palm tree	2.94	pálbma+muorra
+pálbmasotnabeaivi	N	palm sunday	3.47	pálbma+sotnabeaivi
+rabasáigi	N	uptime	2.5	rabas+áigi
+raddebávččas	N	chest pain	3.3	raddi+bávččas
+raddevuovda	N	chest cavity	1.95	raddi+vuovda
+rahpanbeaivi	N	opening day	4.76	rahpan+beaivi
+rahpandilálašvuohta	N	opening day	4.76	rahpan+dilálašvuohta
+rahpanfilbma	N	opening film	0.3	rahpan+filbma
+rahpansáhkavuorru	N	opening address	2.16	rahpan+sáhkavuorru
+rahpansárdni	N	opening speech	1.9	rahpan+sárdni
+rahpanáigi	N	opening time	1.55	rahpan+áigi
+ravdageađgi	N	brimstone	3.48	ravda+geađgi
+reaidaruhtageavaheapmi	N	ready access	1.8	reaidaruhta+geavaheapmi
+reaidaruhtamáksu	N	cash fee	1.1	reaidaruhta+máksu
+reaidaruhtarádju	N	cash reserves	1.97	reaidaruhta+rádju
+reaidokássa	N	toolbox	3.14	reaidu+kássa
+reantogollu	N	interest expense	2.73	reantu+gollu
+reantoolggosgollu	N	interest expense	2.73	reantu+olggosgollu
+refleksiivapronomen	N	reflexive pronoun	1.61	refleksiiva+pronomen
+regiovdnadepartemeanta	N	area office	0.99	regiovdna+departemeanta
+regiovdnagántuvra	N	area office	1.39	regiovdna+kantuvra
+regiovdnakantuvra	N	area office	1.39	regiovdna+kantuvra
+regiovdnakontuvra	N	area office	1.39	regiovdna+kantuvra
+regiovdnaráđđi	N	area means	0.99	regiovdna+ráđđi
+rehkenastinvuohki	N	calculation method	0.3	rehkenastin+vuohki
+rehketbihttá	N	check bit	0.3	rehket+bihttá
+rehketgirji	N	checkbook	3.0	rehket+girji
+rehketstuhkka	N	check bit	0.7	rehket+stuhkka
+reivelonohallan	N	line change	-0.5	reive+lonohallan
+relatiivacealkka	N	relative clause	1.95	relatiiva+cealkka
+relatiivapronomen	N	relative pronoun	2.3	relatiiva+pronomen
+relativiteahttateoriija	N	relativity theory	1.68	relativiteahtta+teoriija
+relativitehtateoriija	N	relativity theory	2.48	relativitehta+teoriija
+reálaekonomiija	N	real economy	2.3	reála+ekonomiija
+reálalohku	N	real number	4.7	reála+lohku
+riddoavádat	N	coast region	1.39	riddu+avádat
+riddobellodat	N	beach party	1.21	riddu+bellodat
+riddogielda	N	beach community	1.68	riddu+gielda
+riddoguovlu	N	beach area	2.6	riddu+guovlu
+riddogávpot	N	beach town	1.55	riddu+gávpot
+riddoservodat	N	beach community	0.88	riddu+servodat
+riegádanbeaidearvuohta	N	birthday greeting	1.1	riegádanbeaivi+dearvuohta
+riegádanbeaivi	N	birthday	8.3	riegádeapmi+beaivi
+riegádanbáiki	N	birthplace	5.91	riegádeapmi+báiki
+riegádandáhton	N	birthdate	4.0	riegádeapmi+dáhton
+riegádanjahki	N	birth year	3.18	riegádeapmi+jahki
+riekkesmátki	N	ringway	3.37	riekkis+mátki
+riektebargu	N	right job	1.21	riekti+bargu
+riektebealli	N	right side	5.05	riekti+bealli
+riektebálvalus	N	right service	0.7	riekti+bálvalus
+riektedahku	N	justice act	1.57	riekti+dahku
+riektedilli	N	right situation	1.79	riekti+dilli
+riektedoaimmahat	N	law office	1.9	riekti+doaimmahat
+riekteduopmár	N	law judge	2.31	riekti+duopmár
+riektedássi	N	law degree	2.84	riekti+dássi
+riektegaskaoapmi	N	right tool	0.7	riekti+gaskaoapmi
+riektegaskoapmi	N	law means	1.39	riekti+gaskoapmi
+riektegažaldat	N	right question	1.1	riekti+gažaldat
+riektegeavahus	N	right application	0.7	riekti+geavahus
+riektegáibádus	N	right call	2.64	riekti+gáibádus
+riektegántuvra	N	law office	1.9	riekti+kantuvra
+riektejoavku	N	right bank	2.93	riekti+joavku
+riektekantuvra	N	law office	1.9	riekti+kantuvra
+riektekommišuvdna	N	law commission	1.8	riekti+kommišuvdna
+riektekontuvra	N	law office	1.9	riekti+kantuvra
+riektelatnja	N	right door	0.59	riekti+latnja
+riekteoaidnu	N	right mind	2.54	riekti+oaidnu
+riekteoaivil	N	law meaning	0.3	riekti+oaivil
+riekteortnet	N	law order	2.86	riekti+ortnet
+riekteossodat	N	right arm	4.3	riekti+ossodat
+riekteovttadat	N	justice department	4.76	riekti+ovttadat
+riekteposišuvdna	N	right position	2.56	riekti+posišuvdna
+riekteservodat	N	law society	2.34	riekti+servodat
+riektevuođđu	N	right bottom	1.61	riekti+vuođđu
+riekteásahus	N	right set	1.15	riekti+ásahus
+riekteášši	N	right thing	5.44	riekti+ášši
+riektečoahkkin	N	right meeting	0.3	riekti+čoahkkin
+riektečoavddus	N	right action	2.3	riekti+čoavddus
+riepmobeaivi	N	celebration day	1.39	riemut+beaivi
+rievdadanevttohus	N	change proposal	0.41	rievdadeapmi+evttohus
+rievdadusevttohus	N	change proposal	1.21	rievdadus+evttohus
+rievdadusárvalus	N	change proposal	0.81	rievdadus+árvalus
+rievssatnálli	N	girl stock	-0.1	rievssat+nálli
+rihkusboles	N	crime police	1.1	rihkus+boles
+rihkusfilbma	N	crime film	1.39	rihkus+filbma
+riikkabeaivi	N	country day	1.61	riika+beaivi
+riikkabellodat	N	country party	3.71	riika+bellodat
+riikkadiggi	N	crown court	4.41	riika+diggi
+riikkadássi	N	country level	1.1	riika+dássi
+riikkaekonomiija	N	country house	3.38	riika+ekonomiija
+riikkageaidnu	N	country road	2.37	riika+geaidnu
+riikkajoavku	N	country band	1.1	riika+joavku
+riikkaoasselávdegoddi	N	region board	1.39	riikkaoassi+lávdegoddi
+riikkaraporta	N	country report	1.79	riika+raporta
+riikkariekti	N	country right	2.3	riika+riekti
+risenbuvru	N	rice porridge	0.81	risen+buvru
+riskabealli	N	strong side	0.75	riska+bealli
+riskadeaddu	N	strong emphasis	1.98	riska+deaddu
+riskadássi	N	risk level	1.68	riska+dássi
+riskajoavku	N	strong band	0.3	riska+joavku
+rohkaláibi	N	rye bread	1.39	rohka+láibi
+rohkarássi	N	ryegrass	2.61	rohka+rássi
+rollastoahkan	N	roleplay	2.84	rolla+stoahkan
+ruhtaboahtin	N	money coming	2.89	ruhta+boahtin
+ruhtadárbu	N	money demand	0.7	ruhta+dárbu
+ruhtajohtu	N	money going	2.31	ruhta+johtu
+ruhtalonuheapmi	N	money exchange	0.7	ruhta+lonuheapmi
+ruhtamárkan	N	money market	3.18	ruhta+márkan
+ruhtarádju	N	money stock	1.39	ruhta+rádju
+ruhtaseastin	N	money saving	2.08	ruhta+seastin
+ruhtaskriidna	N	money box	1.1	ruhta+skriidna
+ruksesgoddi	N	red deer	3.43	ruoksat+goddi
+ruksesivdni	N	red color	3.26	ruoksat+ivdni
+rukseslistu	N	red book	3.66	ruoksat+listu
+rukseslávki	N	red onion	2.4	ruoksat+lávki
+ruksesrieban	N	red fox	1.79	ruoksat+rieban
+ruksesruonáráđđehus	N	of government	6.24	ruksesruoná+ráđđehus
+ruksessoadji	N	redwing	2.61	ruoksat+soadji
+ruksessoadjá	N	redwing	2.61	ruoksat+soadjá
+ruksesviidni	N	red wine	3.81	ruoksat+viidni
+ruksesviinna	N	red wine	3.81	ruoksat+viinna
+rumašdilli	N	body condition	1.55	rumaš+dilli
+rumašgiella	N	body language	4.28	rumaš+giella
+rumašguoddu	N	bodyline	3.74	rumaš+guoddu
+rumašliekkasvuohta	N	body heat	2.03	rumaš+liekkasvuohta
+rumašoassi	N	body part	3.56	rumaš+oassi
+rumašvákšun	N	body check	0.99	rumaš+vákšun
+rumbosággi	N	drumstick	2.21	rumbu+sággi
+ruohtassátni	N	root word	2.94	ruohtas+sátni
+ruohttaeahket	N	night even	0.01	ruohtta+eahket
+ruonábihppor	N	green pepper	1.79	ruoná+bihppor
+ruossagirku	N	cross church	1.95	ruossa+girku
+ruossamearka	N	crossmark	3.56	ruossa+mearka
+ruossanjunni	N	crosshead	1.99	ruossa+njunni
+ruossaáidi	N	crossbar	4.92	ruossa+áidi
+ruovdemálbma	N	iron ore	4.28	ruovdi+málbma
+ruovdesisdoallu	N	iron content	1.8	ruovdi+sisdoallu
+ruovdespábba	N	iron bowl	0.7	ruovdi+spábba
+ruovdeáigi	N	iron age	3.97	ruovdi+áigi
+ruovttoluodda	N	home track	1.61	ruoktu+luodda
+ruovttubargu	N	homework	5.57	ruoktu+bargu
+ruovttubálvalus	N	home service	2.16	ruoktu+bálvalus
+ruovttudikšun	N	homecare	2.76	ruoktu+dikšun
+ruovttueana	N	homeland	7.07	ruoktu+eana
+ruovttueanan	N	homeland	7.07	ruoktu+eana
+ruovttueatnan	N	homeland	7.07	ruoktu+eana
+ruovttugielda	N	home community	2.08	ruoktu+gielda
+ruovttugiella	N	home language	1.95	ruoktu+giella
+ruovttugilli	N	home village	3.09	ruoktu+gilli
+ruovttuguovlu	N	home area	1.79	ruoktu+guovlu
+ruovttugávpot	N	hometown	6.87	ruoktu+gávpot
+ruovtturiika	N	home country	4.65	ruoktu+riika
+ruovttusadji	N	home position	0.59	ruoktu+sadji
+ruovttusiidu	N	home side	4.63	ruoktu+siidu
+ruovttuskuvla	N	homeschool	4.04	ruoktu+skuvla
+ruovttustivra	N	home board	1.39	ruoktu+stivra
+ruovttuveahkki	N	home help	1.1	ruoktu+veahkki
+ruovttuvuola	N	homebrew	3.34	ruoktu+vuola
+ruovttušillju	N	home court	2.29	ruoktu+šillju
+ruoššabealli	N	russian side	2.37	ruošša+bealli
+ruoššagiella	N	russian language	3.47	ruošša+giella
+ruoŧabealli	N	swedish side	0.3	ruoŧŧa+bealli
+ruoŧagiella	N	swedish language	1.9	ruoŧŧa+giella
+ruvdnaprinseassa	N	crown princess	1.91	ruvdna+prinseassa
+ruvkebire	N	pit area	1.39	ruvke+bire
+ruvkeplána	N	mine plan	1.95	ruvke+plána
+ruvsoolju	N	rose oil	1.1	ruvsu+olju
+ruvttobálvalus	N	line service	1.55	ruvtto+bálvalus
+ruškessealgi	N	brown back	1.1	ruškat+sealgi
+rádioaktiviteahtta	N	radioactivity	5.53	rádio+aktiviteahtta
+rádioaktivitehta	N	radioactivity	5.53	rádio+aktivitehta
+rádiofierpmádat	N	radio network	3.45	rádio+fierpmádat
+rádiokanála	N	radio channel	2.31	rádio+kanála
+rádiostašuvdna	N	radio station	5.55	rádio+stašuvdna
+rádjagažaldat	N	border issue	0.99	rádjá+gažaldat
+rádjagielda	N	border community	1.1	rádjá+gielda
+rádjaguovlu	N	border area	2.83	rádjá+guovlu
+rádjagávpi	N	border trade	0.99	rádjá+gávpi
+rádjasoahpamuš	N	border agreement	0.99	rádjá+soahpamuš
+rádjefákta	N	border guard	3.0	rádji+fákta
+rádjegielda	N	border community	1.1	rádji+gielda
+rádjegilli	N	border village	1.79	rádji+gilli
+rádjeguovlu	N	border area	2.83	rádji+guovlu
+rádjeregiovdna	N	border area	2.83	rádji+regiovdna
+rádjesoahpamuš	N	border agreement	0.99	rádji+soahpamuš
+rádjestašuvdna	N	border post	1.39	rádji+stašuvdna
+rádjesuodjalus	N	border protection	3.74	rádji+suodjalus
+rádjeáidi	N	border fence	2.4	rádji+áidi
+rádjeášši	N	border issue	0.99	rádji+ášši
+rádješiehtadus	N	border agreement	1.79	rádji+šiehtadus
+ráfisoahpamuš	N	peace agreement	3.43	ráfi+soahpamuš
+ráfišiehtadus	N	peace agreement	4.23	ráfi+šiehtadus
+ráhkisvuođadikta	N	love poem	1.61	ráhkisvuohta+dikta
+ráhkisvuođamoraš	N	love care	1.21	ráhkisvuohta+moraš
+ráidodállu	N	blockhouse	2.68	ráidu+dállu
+ráidodássi	N	block level	1.21	ráidu+dássi
+ráidovuodjin	N	line drive	2.03	ráidu+vuodjin
+ráktafanas	N	cargo boat	1.1	rákta+fanas
+rámburmielki	N	buy milk	0.3	rámbuvra+mielki
+rámmaplána	N	case design	1.8	rámma+plána
+ránesrieban	N	grey fox	2.2	ránis+rieban
+ránesčuonjá	N	grey goose	1.1	ránis+čuonjá
+rápmagaskoapmi	N	case means	1.79	rápma+gaskoapmi
+rápmalávka	N	case case	0.3	rápma+lávka
+rápmaplána	N	case design	1.8	rápma+plána
+rávdnjebiire	N	current area	1.61	rávdnji+biire
+rávdnjebire	N	current area	1.61	rávdnji+bire
+rávesolmmoš	N	adult human	1.6	rávis+olmmoš
+rávisolmmoš	N	adult human	1.6	rávis+olmmoš
+ráđđehusbargu	N	government work	1.97	ráđđehus+bargu
+ráđđehusbellodat	N	government party	1.28	ráđđehus+bellodat
+ráđđehusdássi	N	board level	1.95	ráđđehus+dássi
+ráđđehuslahttu	N	board member	4.77	ráđđehus+lahttu
+ráđđehussáttagoddi	N	government delegation	-0.1	ráđđehus+sáttagoddi
+ráđđehusvisti	N	government house	3.31	ráđđehus+visti
+ráđđehusčoahkkin	N	board meeting	3.73	ráđđehus+čoahkkin
+ráđđeviessu	N	means house	0.3	ráđđi+viessu
+ráđđevisti	N	means house	0.3	ráđđi+visti
+ráđđádallangáibádus	N	conference call	4.34	ráđđádallan+gáibádus
+ráđđádallančoahkkin	N	conference meeting	-0.1	ráđđádallan+čoahkkin
+sabetnjuiken	N	ski jump	2.3	sabet+njuiken
+sahádearri	N	saw blade	1.1	sahá+dearri
+seaidnebábir	N	wallpaper	5.3	seaidni+bábir
+seaidnebábur	N	wallpaper	5.3	seaidni+bábur
+seaidnediibmu	N	wall clock	1.8	seaidni+diibmu
+sealgeoalli	N	backstreet	3.03	sealgi+oalli
+sealgevihki	N	back injury	3.26	sealgi+vihki
+sealggebealli	N	backside	4.13	sealgi+bealli
+sealggeduohki	N	back behind	2.24	sealgi+duohki
+searvealmmái	N	beeman	2.28	searvi+almmái
+searvegoddelahttu	N	church member	0.59	searvegoddi+lahttu
+searvegoddelatnja	N	church door	-0.1	searvegoddi+latnja
+searvegoddeviessu	N	church door	0.3	searvegoddi+viessu
+searveolmmái	N	beeman	2.28	searvi+olmmái
+searveráđđehus	N	association board	2.0	searvi+ráđđehus
+searvevuođačoavddus	N	community action	3.09	searvevuohta+čoavddus
+seastinruhta	N	saving money	2.93	seastin+ruhta
+seastoruhta	N	saving money	2.93	seastu+ruhta
+seaŋgalatnja	N	bedroom	7.37	seaŋga+latnja
+servodatbargamuš	N	community business	0.19	servodat+bargamuš
+servodatbargu	N	community work	1.84	servodat+bargu
+servodatbálvalus	N	community service	3.57	servodat+bálvalus
+servodatdahkamuš	N	community business	0.19	servodat+dahkamuš
+servodatdiehtu	N	community information	-0.1	servodat+diehtu
+servodatdilálašvuohta	N	community event	2.06	servodat+dilálašvuohta
+servodatduovdda	N	community area	0.19	servodat+duovdda
+servodatdárbu	N	community need	0.3	servodat+dárbu
+servodatdássi	N	community level	1.91	servodat+dássi
+servodateallin	N	community life	2.03	servodat+eallin
+servodatfarmasiija	N	community pharmacy	0.3	servodat+farmasiija
+servodatguovlu	N	community area	0.59	servodat+guovlu
+servodathuksen	N	community building	2.53	servodat+huksen
+servodatinformašuvdna	N	community information	0.3	servodat+informašuvdna
+servodatinstitušuvdna	N	society institute	0.59	servodat+institušuvdna
+servodatlahttu	N	community member	1.8	servodat+lahttu
+servodatmedisiidna	N	community medicine	0.3	servodat+medisiidna
+servodatmáhttu	N	community art	0.35	servodat+máhttu
+servodatoadjebasvuohta	N	community safety	3.13	servodat+oadjebasvuohta
+servodatoassálastin	N	community engagement	2.43	servodat+oassálastin
+servodatoktavuohta	N	community association	1.4	servodat+oktavuohta
+servodatortnet	N	community order	3.21	servodat+ortnet
+servodatrievdan	N	community change	-0.5	servodat+rievdan
+servodatsihkarvuohta	N	community safety	3.13	servodat+sihkarvuohta
+servodatságastallan	N	community conversation	0.3	servodat+ságastallan
+servodatásahus	N	community set	-0.5	servodat+ásahus
+sevdnjeslatnja	N	dark room	3.18	seavdnjat+latnja
+sešuvdnaortnet	N	court order	4.81	sešuvdna+ortnet
+sierralohpeohcan	N	license application	0.99	sierralohpi+ohcan
+sierranasbargu	N	individual work	0.81	sierranas+bargu
+sierranasdáhpáhus	N	individual event	0.99	sierranas+dáhpáhus
+sihkarvuođabargu	N	safety task	0.3	sihkarvuohta+bargu
+sihkarvuođafierbmi	N	safety net	4.17	sihkarvuohta+fierbmi
+sihkarvuođagursa	N	safety course	1.95	sihkarvuohta+gursa
+sihkarvuođagurse	N	safety course	1.95	sihkarvuohta+gurse
+sihkarvuođakursa	N	safety course	1.95	sihkarvuohta+kursa
+sihkarvuođamunni	N	safety measure	1.68	sihkarvuohta+munni
+sihkkelgeaidnu	N	cycleway	2.4	sihkkel+geaidnu
+siiddaisit	N	bandmaster	2.39	siida+isit
+siidolinjá	N	sideline	5.46	siidu+linjá
+siidolohku	N	page number	1.5	siidu+lohku
+siidosárggis	N	sideband	4.11	siidu+sárggis
+siidováikkuhus	N	side effect	4.18	siidu+váikkuhus
+siidoášši	N	side issue	0.59	siidu+ášši
+siidočujuhus	N	side showing	0.99	siidu+čujuhus
+siivodilálašvuohta	N	weather event	2.49	siivu+dilálašvuohta
+silbabaste	N	silver spoon	1.95	silba+baste
+silbarieban	N	silver fox	2.3	silba+rieban
+silkemáhtu	N	silkworm	3.83	silki+máhtu
+silkestoffa	N	silkscreen	2.8	silki+stoffa
+silkeárpu	N	silk thread	1.95	silki+árpu
+silkečuvla	N	silk dress	0.99	silki+čuvla
+sisaoastinortnet	N	purchase order	2.48	sisaoastin+ortnet
+sisaoastinšiehtadus	N	purchase agreement	3.04	sisaoastin+šiehtadus
+sisdoalloanalysa	N	content analysis	1.55	sisdoallu+analysa
+sisdoallobuvttadeapmi	N	content making	0.99	sisdoallu+buvttadeapmi
+sitnugieddi	N	grass court	0.81	sitnu+gieddi
+skiipacuovkaneapmi	N	ship breaking	1.1	skiipa+cuovkaneapmi
+skiipajohtolat	N	ship traffic	1.95	skiipa+johtolat
+skoaltasápmi	N	skolt sami	0.3	skoalta+sápmi
+skuovvabáddi	N	shoestring	2.84	skuovva+báddi
+skuvlaahki	N	school age	3.18	skuvla+ahki
+skuvlabargu	N	schoolwork	3.89	skuvla+bargu
+skuvlabeaivi	N	school day	3.61	skuvla+beaivi
+skuvlabiebmu	N	school food	1.39	skuvla+biebmu
+skuvlabusse	N	school bag	1.39	skuvla+busse
+skuvlabáiki	N	school place	1.1	skuvla+báiki
+skuvlabálvalus	N	school service	0.7	skuvla+bálvalus
+skuvladiibmu	N	school time	0.99	skuvla+diibmu
+skuvladilálašvuohta	N	school day	3.61	skuvla+dilálašvuohta
+skuvladoaimmahat	N	school office	1.79	skuvla+doaimmahat
+skuvladuođaštus	N	school certificate	2.2	skuvla+duođaštus
+skuvladállu	N	schoolhouse	4.3	skuvla+dállu
+skuvladássi	N	school level	3.43	skuvla+dássi
+skuvlaeiseváldi	N	school authorities	1.79	skuvla+eiseváldi
+skuvlafierpmádat	N	school network	0.99	skuvla+fierpmádat
+skuvlafága	N	school subject	1.1	skuvla+fága
+skuvlafálaldat	N	school offer	0.3	skuvla+fálaldat
+skuvlageaidnu	N	school road	1.8	skuvla+geaidnu
+skuvlagirji	N	school book	1.79	skuvla+girji
+skuvlagántuvra	N	school office	1.79	skuvla+kantuvra
+skuvlahistorjá	N	school history	3.26	skuvla+historjá
+skuvlahálddahus	N	school administration	2.48	skuvla+hálddahus
+skuvlajahki	N	school year	5.63	skuvla+jahki
+skuvlajuohku	N	school division	3.09	skuvla+juohku
+skuvlakantuvra	N	school office	1.79	skuvla+kantuvra
+skuvlakontuvra	N	school office	1.79	skuvla+kantuvra
+skuvlalatnja	N	schoolroom	2.61	skuvla+latnja
+skuvlaluopmu	N	school holiday	2.48	skuvla+luopmu
+skuvlalávdegoddi	N	school board	5.59	skuvla+lávdegoddi
+skuvlalávka	N	school bag	0.99	skuvla+lávka
+skuvlamusihkka	N	school music	1.39	skuvla+musihkka
+skuvlamáhttu	N	school art	0.81	skuvla+máhttu
+skuvlamáksu	N	school fee	1.79	skuvla+máksu
+skuvlamánná	N	school child	1.1	skuvla+mánná
+skuvlaneahtta	N	school network	0.59	skuvla+neahtta
+skuvlaoabbá	N	school nurse	1.15	skuvla+oabbá
+skuvlaoktavuohta	N	school association	0.59	skuvla+oktavuohta
+skuvlaolmmái	N	school friend	1.5	skuvla+olmmái
+skuvlarektor	N	school head	2.08	skuvla+rektor
+skuvlaráđđehus	N	school board	5.59	skuvla+ráđđehus
+skuvlaráđđi	N	school means	0.3	skuvla+ráđđi
+skuvlaseahkka	N	school bag	0.99	skuvla+seahkka
+skuvlaservodat	N	school community	2.78	skuvla+servodat
+skuvlaskibir	N	schoolboy	4.05	skuvla+skibir
+skuvlaskihpár	N	school friend	1.9	skuvla+skihpár
+skuvlastivra	N	school board	5.59	skuvla+stivra
+skuvlastivrejupmi	N	school administration	2.48	skuvla+stivrejupmi
+skuvlastohpu	N	schoolhouse	3.9	skuvla+stohpu
+skuvlaviessu	N	schoolhouse	4.3	skuvla+viessu
+skuvlavisti	N	schoolhouse	4.3	skuvla+visti
+skuvlaáigi	N	school age	2.78	skuvla+áigi
+skuvlaáigodat	N	school age	2.78	skuvla+áigodat
+skuvlaásahus	N	school set	0.99	skuvla+ásahus
+smávvabiila	N	small car	2.56	smávis+biila
+smávvadiggi	N	small court	0.99	smávis+diggi
+smávvadoaibma	N	small task	1.39	smávis+doaibma
+smávvafanas	N	small boat	3.81	smávis+fanas
+smávvafuođđu	N	small game	2.48	smávis+fuođđu
+smávvagávpot	N	small town	5.31	smávis+gávpot
+smávvaindustriija	N	small industry	1.1	smávis+industriija
+smávvajoavku	N	small band	2.89	smávis+joavku
+smávvamánná	N	small child	3.0	smávis+mánná
+smávvapartihkal	N	small particle	1.1	smávis+partihkal
+smávvapáhkka	N	small package	1.39	smávis+páhkka
+smávvaskuvla	N	small school	2.48	smávis+skuvla
+smávvaskálá	N	small scale	4.15	smávis+skálá
+smávvaviessu	N	small house	3.0	smávis+viessu
+smávvaášši	N	small thing	2.56	smávis+ášši
+smávvašibit	N	small livestock	0.7	smávis+šibit
+soadjageahči	N	wingtip	4.1	soadjá+geahči
+soadjaspeajal	N	wing mirror	1.61	soadjá+speajal
+soadjegeahči	N	wingtip	4.1	soadji+geahči
+soadjespeajal	N	wing mirror	1.61	soadji+speajal
+soahkemuorra	N	birchwood	2.9	soahki+muorra
+soahkevuovdi	N	birch forest	1.1	soahki+vuovdi
+soahtebálvalus	N	war service	2.31	soahti+bálvalus
+soahtedilli	N	war situation	1.79	soahti+dilli
+soahtedilálašvuohta	N	war day	1.1	soahti+dilálašvuohta
+soahtehistorjá	N	war history	1.79	soahti+historjá
+soahtekriminalitehta	N	war crime	3.95	soahti+kriminalitehta
+soahteoaivámuš	N	war chief	0.99	soahti+oaivámuš
+soahteskiipa	N	warship	5.53	soahti+skiipa
+soahteáigi	N	wartime	6.84	soahti+áigi
+soađeáigi	N	wartime	6.84	soahti+áigi
+sohkabealdássedeaddu	N	gender balance	2.4	sohkabealli+dássedeaddu
+sohkabealdássádat	N	gender balance	2.4	sohkabealli+dássádat
+sohkabealidentitehta	N	gender identity	5.04	sohkabealli+identitehta
+sohkabealledássetvuohta	N	gender balance	2.4	sohkabealli+dássetvuohta
+sohkabeallerolla	N	gender role	2.49	sohkabealli+rolla
+sohkaboahtimuš	N	blood coming	1.21	sohka+boahtimuš
+sohkabáddi	N	bloodline	4.45	sohka+báddi
+sohkadovdu	N	family feeling	0.7	sohka+dovdu
+sohkaduogáš	N	family background	3.47	sohka+duogáš
+sohkagirji	N	family book	1.1	sohka+girji
+sohkahistorjá	N	family history	4.66	sohka+historjá
+sohkajápmu	N	family grave	0.81	sohka+jápmu
+sohkamuorra	N	family tree	4.3	sohka+muorra
+sohkanamma	N	family name	4.49	sohka+namma
+sohkariekti	N	family law	3.36	sohka+riekti
+soijabáhpu	N	soybean	4.87	soija+báhpu
+sosialistapartiija	N	socialist party	4.11	sosialista+partiija
+sotnabeaieahket	N	sunday evening	4.44	sotnabeaivi+eahket
+sotnabeaiidja	N	sunday night	5.7	sotnabeaivi+idja
+sotnabeaiiđit	N	sunday morning	5.62	sotnabeaivi+iđit
+sotnabeaiskuvla	N	sunday school	3.61	sotnabeaivi+skuvla
+speallankoarta	N	playing card	3.0	speallan+koarta
+spiinnebiergu	N	pig meat	1.39	spiidni+biergu
+spiinnelatiidna	N	pig latin	1.95	spiidni+latiidna
+spánskkagiella	N	spanish language	3.89	spánska+giella
+standárdareive	N	gauge line	1.28	standárda+reive
+stiilabargu	N	classwork	2.61	stiila+bargu
+stivralahttu	N	board member	4.77	stivra+lahttu
+stivrendokumeanta	N	administration act	0.3	stivren+dokumeanta
+stivrendássi	N	administration degree	1.39	stivren+dássi
+stivrenváldi	N	command authority	0.41	stivren+váldi
+stivrenásahus	N	command set	0.59	stivren+ásahus
+stivrrabargu	N	government work	1.97	stivra+bargu
+stivrradoaibma	N	government job	0.88	stivra+doaibma
+stivrraválga	N	government election	0.59	stivra+válga
+stivrraáirras	N	government agent	1.28	stivra+áirras
+stivrračoahkkin	N	board meeting	3.73	stivra+čoahkkin
+stoahkanareála	N	play area	3.73	stoahkan+areála
+stobudilli	N	house state	-0.1	stohpu+dilli
+stohpohaddi	N	house price	3.16	stohpu+haddi
+stohpohuksen	N	housebuilding	3.37	stohpu+huksen
+stohpoáibmu	N	room air	0.59	stohpu+áibmu
+strukturdoaibmabidju	N	constitution act	1.4	struktuvra+doaibmabidju
+strukturgollu	N	build cost	1.39	struktuvra+gollu
+stuorabearaš	N	large family	3.91	stuoris+bearaš
+stuoraservodat	N	large community	1.76	stuoris+servodat
+stuoraskuvla	N	large school	1.39	stuoris+skuvla
+stuorisvuođaáigi	N	great time	4.07	stuorisvuohta+áigi
+stuorraborgár	N	large national	2.08	stuoris+borgár
+stuorrabumme	N	great barrier	1.74	stuoris+bumme
+stuorradiggi	N	great court	1.1	stuoris+diggi
+stuorragierdu	N	big band	3.63	stuoris+gierdu
+stuorragávpot	N	large town	1.95	stuoris+gávpot
+stuorraneillet	N	big pink	1.8	stuoris+neillet
+stuorraniibi	N	large knife	2.08	stuoris+niibi
+stuorranávdi	N	large carnivore	1.1	stuoris+návdi
+stuorraoabbá	N	big sister	2.31	stuoris+oabbá
+stuorraservodat	N	large community	1.76	stuoris+servodat
+stuorraulli	N	great flood	1.23	stuoris+ulli
+stuorravašši	N	great anger	-0.21	stuoris+vašši
+stuorraviellja	N	big brother	4.83	stuoris+viellja
+sturrodatdilálašvuohta	N	great day	3.34	sturrodat+dilálašvuohta
+sturrodatjoavku	N	great band	0.59	sturrodat+joavku
+sturrodatšládja	N	great form	0.01	sturrodat+šládja
+stádaalmennet	N	state common	1.97	stáda+almennet
+stádaarkiiva	N	state archive	1.21	stáda+arkiiva
+stádaborgár	N	state national	1.4	stáda+borgár
+stádabudjeahtta	N	state budget	3.71	stáda+budjeahtta
+stádabušeahtta	N	state budget	3.71	stáda+bušeahtta
+stádabálvalus	N	state service	0.3	stáda+bálvalus
+stádabáŋku	N	state bank	3.21	stáda+báŋku
+stádadoarjja	N	state support	2.69	stáda+doarjja
+stádadáhkádus	N	state insurance	1.55	stáda+dáhkádus
+stádaeana	N	crown land	2.56	stáda+eana
+stádaeanan	N	crown land	2.56	stáda+eana
+stádaeatnan	N	crown land	2.56	stáda+eana
+stádaeiseváldi	N	state government	5.61	stáda+eiseváldi
+stádaetáhta	N	state authority	1.8	stáda+etáhta
+stádafápmu	N	state power	3.63	stáda+fápmu
+stádagalledeapmi	N	state visit	3.59	stáda+galledeapmi
+stádagirku	N	state church	2.16	stáda+girku
+stádagássa	N	state gas	0.7	stáda+gássa
+stádahálddahus	N	state administration	2.82	stáda+hálddahus
+stádahálddašeapmi	N	state administration	2.82	stáda+hálddašeapmi
+stádainstitušuvdna	N	state authority	1.0	stáda+institušuvdna
+stádalahttu	N	state member	0.3	stáda+lahttu
+stádaleavga	N	state flag	2.08	stáda+leavga
+stádaministtar	N	state minister	2.24	stáda+ministtar
+stádaneahtta	N	state network	-0.1	stáda+neahtta
+stádaoaivámuš	N	state chief	1.51	stáda+oaivámuš
+stádaorgána	N	state member	-0.1	stáda+orgána
+stádaraporta	N	country report	0.99	stáda+raporta
+stádaruhta	N	state money	2.0	stáda+ruhta
+stádaservodat	N	state community	1.2	stáda+servodat
+stádavealgi	N	state debt	2.24	stáda+vealgi
+stádavuovdi	N	state forest	2.74	stáda+vuovdi
+stádavuođđudus	N	state formation	0.81	stáda+vuođđudus
+stádaváldi	N	state authority	1.0	stáda+váldi
+stádaásahus	N	state set	-0.1	stáda+ásahus
+stáhtaalmennet	N	state common	2.37	stáhta+almennet
+stáhtaalmmái	N	countryman	3.69	stáhta+almmái
+stáhtaarkiiva	N	state archive	1.61	stáhta+arkiiva
+stáhtaborgár	N	state national	1.8	stáhta+borgár
+stáhtabudjeahtta	N	state budget	4.11	stáhta+budjeahtta
+stáhtabušeahtta	N	state budget	4.11	stáhta+bušeahtta
+stáhtabálvalus	N	state service	0.7	stáhta+bálvalus
+stáhtabáŋku	N	state bank	3.61	stáhta+báŋku
+stáhtadoarjja	N	state support	3.09	stáhta+doarjja
+stáhtadáhkádus	N	state insurance	1.95	stáhta+dáhkádus
+stáhtaeana	N	state land	2.56	stáhta+eana
+stáhtaeanan	N	state land	2.56	stáhta+eana
+stáhtaeatnan	N	state land	2.56	stáhta+eana
+stáhtaeiseváldi	N	state government	6.01	stáhta+eiseváldi
+stáhtaekonomiija	N	state house	4.81	stáhta+ekonomiija
+stáhtaetáhta	N	state authority	2.2	stáhta+etáhta
+stáhtafápmu	N	state power	4.03	stáhta+fápmu
+stáhtagalledeapmi	N	state visit	3.99	stáhta+galledeapmi
+stáhtagirku	N	state church	2.56	stáhta+girku
+stáhtagántuvra	N	state office	3.33	stáhta+kantuvra
+stáhtagássa	N	state gas	1.1	stáhta+gássa
+stáhtahálddahus	N	state administration	3.22	stáhta+hálddahus
+stáhtahálddašeapmi	N	state administration	3.22	stáhta+hálddašeapmi
+stáhtainstitušuvdna	N	state authority	1.4	stáhta+institušuvdna
+stáhtakantuvra	N	state office	3.33	stáhta+kantuvra
+stáhtakapitalisma	N	state capitalism	3.04	stáhta+kapitalisma
+stáhtakontuvra	N	state office	3.33	stáhta+kantuvra
+stáhtalahttu	N	state member	0.7	stáhta+lahttu
+stáhtaleavga	N	state flag	2.48	stáhta+leavga
+stáhtaminister	N	state minister	2.64	stáhta+minister
+stáhtaministtar	N	state minister	2.64	stáhta+ministtar
+stáhtaneahtta	N	state network	0.3	stáhta+neahtta
+stáhtaoaivámuš	N	state chief	1.91	stáhta+oaivámuš
+stáhtaolmmái	N	countryman	3.69	stáhta+olmmái
+stáhtaorgána	N	state member	0.3	stáhta+orgána
+stáhtaoskkoldat	N	state religion	3.22	stáhta+oskkoldat
+stáhtaossodat	N	state command	2.78	stáhta+ossodat
+stáhtaraporta	N	country report	1.39	stáhta+raporta
+stáhtaruhta	N	state money	2.4	stáhta+ruhta
+stáhtarádji	N	state border	2.56	stáhta+rádji
+stáhtarádjá	N	state border	2.56	stáhta+rádjá
+stáhtaservodat	N	state community	1.6	stáhta+servodat
+stáhtaveahkki	N	state assistance	1.39	stáhta+veahkki
+stáhtavealgi	N	state debt	2.64	stáhta+vealgi
+stáhtavuovdi	N	state forest	3.14	stáhta+vuovdi
+stáhtavuođđudus	N	state formation	1.21	stáhta+vuođđudus
+stáhtaváldi	N	state authority	1.4	stáhta+váldi
+stáhtaásahus	N	state set	0.3	stáhta+ásahus
+stávvaldeaddu	N	syllable weight	1.39	stávval+deaddu
+stávvalrádji	N	syllable boundary	0.7	stávval+rádji
+suhkanfanas	N	rowboat	2.15	suhkan+fanas
+suhkkesoaivi	N	thick head	1.1	suohkat+oaivi
+suodjalanguovlu	N	protection area	1.39	suodjaleapmi+guovlu
+suodjalannjuolggadus	N	protection law	2.77	suodjaleapmi+njuolggadus
+suodjalanplána	N	protection plan	1.1	suodjaleapmi+plána
+suodjalusdepartemeanta	N	protection department	0.59	suodjalus+departemeanta
+suodjaluseiseváldi	N	protection authority	1.15	suodjalus+eiseváldi
+suodjaluslávdegoddi	N	protection board	1.79	suodjalus+lávdegoddi
+suodjalussuorgi	N	protection branch	1.39	suodjalus+suorgi
+suohkančoahkkin	N	parish meeting	0.19	suohkan+čoahkkin
+suollemassátni	N	secret word	1.1	suollemas+sátni
+suomagiella	N	finnish language	2.08	suopma+giella
+suomarádji	N	finnish border	1.61	suopma+rádji
+suorbmageahči	N	fingertip	2.68	suorbma+geahči
+suorgedepartemeanta	N	branch office	1.55	suorgi+departemeanta
+suorgedássi	N	industry level	0.81	suorgi+dássi
+suorgeeiseváldi	N	industry government	0.41	suorgi+eiseváldi
+suorgeetáhta	N	industry authority	1.15	suorgi+etáhta
+symptomarievdadus	N	sign change	0.7	symptoma+rievdadus
+sáddobábir	N	sandpaper	3.4	sáddu+bábir
+sáddobábur	N	sandpaper	3.4	sáddu+bábur
+ságaáigi	N	talk time	0.99	sáhka+áigi
+sáhkavuorrolistu	N	address book	1.95	sáhkavuorru+listu
+sáhpperáhkku	N	gallbladder	3.24	sáhppi+ráhkku
+sáibogeađgi	N	soapstone	4.0	sáibu+geađgi
+sámegiella	N	sami language	1.79	sápmi+giella
+sámekultuvra	N	sami culture	2.08	sápmi+kultuvra
+sámeleana	N	moorland	3.14	sámil+eana
+sámeleanan	N	moorland	3.14	sámil+eana
+sámeloaivi	N	moorhead	2.84	sámil+oaivi
+sámeálbmot	N	sami people	2.94	sápmi+álbmot
+sárdnelistu	N	address book	1.15	sárdni+listu
+sátnedáidda	N	word art	1.61	sátni+dáidda
+sátnefriddjavuohta	N	word freedom	1.1	sátni+friddjavuohta
+sátneguhkkodat	N	word length	2.64	sátni+guhkkodat
+sátneortnet	N	word order	4.43	sátni+ortnet
+sátnevuorrolistu	N	address book	1.95	sátnevuorru+listu
+sátnevuorru	N	word go	2.09	sátni+vuorru
+sáttobábir	N	sandpaper	3.4	sáttu+bábir
+sáttobábur	N	sandpaper	3.4	sáttu+bábur
+sáttogeađgi	N	sandstone	5.81	sáttu+geađgi
+sáttogáddi	N	sandbank	2.6	sáttu+gáddi
+sáttokássa	N	sandbox	3.81	sáttu+kássa
+sáttoáhpi	N	sand sea	1.39	sáttu+áhpi
+teakstačállin	N	copywriting	2.4	teaksta+čállin
+tearbmaprojeakta	N	term project	1.61	tearbma+projeakta
+tearbmaprošeakta	N	term project	1.61	tearbma+prošeakta
+tekstiilaindustriija	N	cloth industry	0.7	tekstiila+industriija
+telefonbálvalus	N	telephone service	3.63	telefovdna+bálvalus
+telefongirji	N	phone book	2.43	telefovdna+girji
+telefonguovddáš	N	telephone central	0.7	telefovdna+guovddáš
+telefonkataloga	N	phone book	2.03	telefovdna+kataloga
+telefonlinnjá	N	telephone line	3.22	telefovdna+linnjá
+telefonnummar	N	phone number	4.41	telefovdna+nummar
+telefonnummir	N	phone number	4.41	telefovdna+nummir
+telefonságastallan	N	phone conversation	2.31	telefovdna+ságastallan
+telefonásahus	N	telephone set	0.3	telefovdna+ásahus
+telefovdnabálvalus	N	telephone service	3.63	telefovdna+bálvalus
+telefovdnafierpmádat	N	telephone network	3.64	telefovdna+fierpmádat
+telefovdnaguovddáš	N	telephone central	0.7	telefovdna+guovddáš
+telefovdnalinjá	N	telephone line	2.42	telefovdna+linjá
+temperaturerohus	N	temperature difference	2.74	temperatuvra+erohus
+terminologiijalistu	N	language book	0.7	terminologiija+listu
+terminologiijaprošeakta	N	language project	1.21	terminologiija+prošeakta
+togabileahtta	N	train ticket	2.2	toga+bileahtta
+tuiskkagiella	N	german language	3.91	tuiska+giella
+tuolloviessu	N	custom house	2.16	tuollu+viessu
+turismaindustriija	N	tourism industry	4.62	turisma+industriija
+turistabivddus	N	tourist trap	0.99	turista+bivddus
+turistaindustriija	N	tourist industry	3.56	turista+industriija
+uhcamánná	N	small child	3.0	uhcci+mánná
+uhcamánáš	N	small child	2.6	uhcci+mánáš
+uksabeallji	N	door handle	1.8	uksa+beallji
+uksabiellu	N	doorbell	5.29	uksa+biellu
+ulbmiljoavku	N	target band	0.59	ulbmil+joavku
+ulbmillohku	N	goal number	1.39	ulbmil+lohku
+ullofabrihkka	N	wool mill	0.3	ullu+fabrihkka
+universiteahttabuohcceviessu	N	university hospital	4.71	universiteahtta+buohcceviessu
+universiteahttamusea	N	university museum	1.95	universiteahtta+musea
+universiteahttasearvevuohta	N	university community	2.71	universiteahtta+searvevuohta
+universiteahttastivra	N	university board	2.08	universiteahtta+stivra
+universitehtabuohcceviessu	N	university hospital	4.71	universitehta+buohcceviessu
+universitehtamusea	N	university museum	1.95	universitehta+musea
+universitehtasearvevuohta	N	university community	2.71	universitehta+searvevuohta
+universitehtastivra	N	university board	2.08	universitehta+stivra
+unnabustávva	N	small character	0.3	unni+bustávva
+unnagánddaš	N	little baby	1.79	unni+gánddaš
+unnamánná	N	small child	2.6	unni+mánná
+unnamánáš	N	small child	2.2	unni+mánáš
+unnaoabbá	N	little sister	3.4	unni+oabbá
+unnavieljaš	N	little brothers	1.1	unni+vieljaš
+unnaviellja	N	little brother	3.43	unni+viellja
+uvjageardi	N	downtime	4.89	uvja+geardi
+uvjasiidu	N	downside	6.38	uvja+siidu
+uvjačielgi	N	down back	0.99	uvja+čielgi
+vahkkobeaivi	N	weekday	5.84	vahkku+beaivi
+vahkkoloahppa	N	weekend	9.21	vahkku+loahppa
+vahkubeaivi	N	weekday	5.84	vahkku+beaivi
+vahkuloahppa	N	weekend	9.21	vahkku+loahppa
+varrabeana	N	bloodhound	2.39	varra+beana
+varraboras	N	blood cancer	2.77	varra+boras
+varrabáŋku	N	blood bank	1.95	varra+báŋku
+varradeaddu	N	blood pressure	5.39	varra+deaddu
+varradeatta	N	blood pressure	5.39	varra+deatta
+varrahipmu	N	bloodlust	2.55	varra+hipmu
+varrajoavku	N	blood bank	1.55	varra+joavku
+varraluoitin	N	blood count	0.99	varra+luoitin
+varrasohkar	N	blood sugar	4.93	varra+sohkar
+varrasonahat	N	blood cancer	2.77	varra+sonahat
+varračájánas	N	blood sample	2.94	varra+čájánas
+veahkabajádas	N	power increase	0.59	veahka+bajádas
+veahkadatnjiedjan	N	people check	0.7	veahkadat+njiedjan
+veahkahoavda	N	crew chief	1.54	veahka+hoavda
+veahkaválddálašvuohta	N	power power	1.21	veahka+válddálašvuohta
+veahkaváldi	N	power authority	1.28	veahka+váldi
+veahkaváldindahku	N	power act	1.15	veahkaváldin+dahku
+veahkkedoarjja	N	help support	4.43	veahkki+doarjja
+veahkkeneavvu	N	help implement	1.1	veahkki+neavvu
+veahkkereaidu	N	help implement	1.1	veahkki+reaidu
+veahkkeregisttar	N	help counter	1.1	veahkki+registtar
+veahkkeskovvi	N	help form	1.39	veahkki+skovvi
+veahkkeásahus	N	help set	2.09	veahkki+ásahus
+veaikeruvke	N	copper mine	2.64	veaiki+ruvke
+vealgedássi	N	debt level	1.95	vealgi+dássi
+vealgenoađđi	N	debt burden	2.69	vealgi+noađđi
+vealgereantu	N	debt interest	1.39	vealgi+reantu
+vearrodahku	N	tax act	2.08	vearru+dahku
+vearrodiehtu	N	tax information	0.99	vearru+diehtu
+vearrodienas	N	tax credit	4.63	vearru+dienas
+vearrodieđáhus	N	tax information	0.59	vearru+dieđáhus
+vearrodoaimmahat	N	tax office	1.1	vearru+doaimmahat
+vearroeiseváldi	N	tax authorities	2.64	vearru+eiseváldi
+vearroetáhta	N	tax authority	1.61	vearru+etáhta
+vearroguovddáš	N	tax capital	1.1	vearru+guovddáš
+vearrogántuvra	N	tax office	1.1	vearru+kantuvra
+vearrojahki	N	tax year	3.3	vearru+jahki
+vearrokantuvra	N	tax office	1.1	vearru+kantuvra
+vearrokontuvra	N	tax office	1.1	vearru+kantuvra
+vearrolivnnet	N	tax assessment	1.95	vearru+livnnet
+vearroláhka	N	tax law	3.26	vearru+láhka
+vearromearri	N	tax amount	1.1	vearru+mearri
+vearromáksin	N	tax charge	1.61	vearru+máksin
+vearronjuolggadus	N	tax law	3.26	vearru+njuolggadus
+vearroruhta	N	tax money	2.83	vearru+ruhta
+vearrovuođđu	N	tax base	3.26	vearru+vuođđu
+vearrováldi	N	tax authority	0.81	vearru+váldi
+veasttabealli	N	west side	4.1	veasta+bealli
+veasttageahči	N	west end	4.62	veasta+geahči
+videofilbma	N	video film	0.7	video+filbma
+videospeallu	N	video game	6.36	video+speallu
+vierisgiella	N	foreign language	4.13	vieris+giella
+vieriskapitála	N	foreign capital	2.16	vieris+kapitála
+vierissátni	N	foreign word	0.7	vieris+sátni
+vierroolmmoš	N	address human	0.7	vierru+olmmoš
+viesoduohki	N	house behind	0.7	viessu+duohki
+viessobargu	N	housework	4.18	viessu+bargu
+viessoeaiggát	N	house owner	1.79	viessu+eaiggát
+viessohuksen	N	housebuilding	3.77	viessu+huksen
+viessoláigu	N	house rent	1.61	viessu+láigu
+viessomálle	N	house design	0.7	viessu+málle
+viessoplána	N	house design	0.7	viessu+plána
+viessosáhpán	N	house mouse	1.1	viessu+sáhpán
+viessoveahkki	N	house help	1.61	viessu+veahkki
+viessočoavdda	N	door key	0.7	viessu+čoavdda
+viesttarbealli	N	west side	4.9	viesttar+bealli
+viesttargeahči	N	west end	5.42	viesttar+geahči
+vihasuorpmas	N	wedding ring	2.67	vihat+suorpmas
+viidnestobueaiggát	N	bar owner	2.94	viidnestohpu+eaiggát
+viidnestohpu	N	winehouse	2.8	viidni+stohpu
+vilgesnásti	N	white star	2.48	vielgat+násti
+vilgesviidni	N	white wine	3.18	vielgat+viidni
+virgeahki	N	postage	6.25	virgi+ahki
+virgebargu	N	office job	1.44	virgi+bargu
+virgedoaibma	N	office job	1.04	virgi+doaibma
+virgedoaimmahat	N	post office	5.9	virgi+doaimmahat
+virgedállu	N	office building	3.46	virgi+dállu
+virgejoavku	N	postbank	2.21	virgi+joavku
+virgekoda	N	postcode	5.25	virgi+koda
+virgelatnja	N	office door	0.35	virgi+latnja
+virgeáigi	N	postage	5.85	virgi+áigi
+virusdávda	N	virus disease	1.39	virus+dávda
+vistebuollin	N	house fire	3.78	visti+buollin
+vistehuksen	N	housebuilding	3.77	visti+huksen
+visteláigu	N	house rent	1.61	visti+láigu
+voltamihttár	N	voltmeter	3.03	volta+mihttár
+vulošlássa	N	matlock	4.47	vuloš+lássa
+vuodjanmáhttu	N	swimming ability	1.61	vuodjan+máhttu
+vuodjanoahpahus	N	swimming lesson	0.7	vuodjan+oahpahus
+vuodjansearvi	N	swimming association	1.21	vuodjan+searvi
+vuodjenlávži	N	drive belt	0.81	vuodjin+lávži
+vuodjindiibmu	N	drivetime	1.81	vuodjin+diibmu
+vuodjingeaidnu	N	driveway	6.0	vuodjin+geaidnu
+vuodjinteknihkka	N	drive technology	1.55	vuodjin+teknihkka
+vuodjinvuohki	N	driveway	6.0	vuodjin+vuohki
+vuodjináigi	N	drivetime	2.61	vuodjin+áigi
+vuoigŋadagus	N	breath work	1.15	vuoigŋa+dagus
+vuoivvasvihki	N	liver injury	0.99	vuoivvas+vihki
+vuoiŋŋahatbohcci	N	breathing tube	1.9	vuoiŋŋahat+bohcci
+vuoiŋŋalašeallin	N	spiritual life	3.3	vuoiŋŋalaš+eallin
+vuoiŋŋastanbeaivi	N	rest day	2.2	vuoiŋŋasteapmi+beaivi
+vuoiŋŋastanlatnja	N	restroom	4.69	vuoiŋŋasteapmi+latnja
+vuoiŋŋastanáigi	N	rest time	1.1	vuoiŋŋasteapmi+áigi
+vuojadanbasseaŋga	N	swimming pool	4.84	vuojadeapmi+basseaŋga
+vuojadandiibmu	N	bath time	-0.1	vuojadeapmi+diibmu
+vuoktafierbmi	N	hair net	1.1	vuokta+fierbmi
+vuoktanállu	N	hairpin	3.74	vuokta+nállu
+vuoktačuohppan	N	haircut	5.13	vuokta+čuohppan
+vuollegisdeaddu	N	low pressure	3.83	vuollegaš+deaddu
+vuollegisdeatta	N	low pressure	3.83	vuollegaš+deatta
+vuollerádjedássi	N	minimum level	2.71	vuollerádji+dássi
+vuollerádjeeaktu	N	minimum term	2.37	vuollerádji+eaktu
+vuolláičállistáda	N	i state	1.21	vuolláičálli+stáda
+vuolláičállistáhta	N	i state	1.61	vuolláičálli+stáhta
+vuonccesviessu	N	chicken house	1.1	vuonccis+viessu
+vuoncábiergu	N	chicken meat	1.95	vuonccis+biergu
+vuoncáidviessu	N	chicken house	1.1	vuonccis+viessu
+vuoncáidvisti	N	chicken house	1.1	vuonccis+visti
+vuorasolmmoš	N	old person	1.95	vuoras+olmmoš
+vuorrobargu	N	go work	0.59	vuorru+bargu
+vuorrogalledeapmi	N	go visit	1.15	vuorru+galledeapmi
+vuorrolatnja	N	go door	-0.21	vuorru+latnja
+vuorroolmmái	N	batman	7.72	vuorru+olmmái
+vuorročáhci	N	bottom water	0.7	vuorru+čáhci
+vuosttašeahket	N	first evening	2.2	vuosttaš+eahket
+vuosttašgiella	N	first language	4.09	vuosttaš+giella
+vuosttašriekti	N	first law	3.38	vuosttaš+riekti
+vuosttašskearru	N	former board	1.15	vuosttaš+skearru
+vuosttašvuoigatvuohta	N	first claim	1.61	vuosttaš+vuoigatvuohta
+vuosttaščájáhus	N	first show	3.97	vuosttaš+čájáhus
+vuosttaščájálmas	N	first play	3.76	vuosttaš+čájálmas
+vuovdeareála	N	forest area	3.04	vuovdi+areála
+vuovdebuollin	N	forest fire	3.53	vuovdi+buollin
+vuovdedoalloministeriija	N	forestry department	1.15	vuovdedoallu+ministeriija
+vuovdeeana	N	forestland	3.4	vuovdi+eana
+vuovdeeanan	N	forestland	3.4	vuovdi+eana
+vuovdeguovlu	N	forest area	3.04	vuovdi+guovlu
+vuovdegáhtten	N	forest protection	0.7	vuovdi+gáhtten
+vuovdeindustriija	N	forest industry	1.79	vuovdi+industriija
+vuovdeláhka	N	forest law	1.39	vuovdi+láhka
+vuovdesuodjalus	N	forest protection	1.1	vuovdi+suodjalus
+vuovdesuorgi	N	forest industry	0.99	vuovdi+suorgi
+vuovdeviidodat	N	forest area	3.04	vuovdi+viidodat
+vuovdinhaddi	N	sale price	3.71	vuovdin+haddi
+vuovdinsearvi	N	retail association	0.3	vuovdin+searvi
+vuovdinšiehtadus	N	sale agreement	1.1	vuovdin+šiehtadus
+vuođđobiire	N	base area	1.39	vuođđu+biire
+vuođđodoarjja	N	base support	0.99	vuođđu+doarjja
+vuođđogeasus	N	bottom team	1.1	vuođđu+geasus
+vuođđogeađgi	N	foundation stone	2.86	vuođđu+geađgi
+vuođđogiella	N	base language	0.99	vuođđu+giella
+vuođđogursa	N	foundation course	0.59	vuođđu+gursa
+vuođđogurse	N	foundation course	0.59	vuođđu+gurse
+vuođđogálga	N	base form	1.1	vuođđu+gálga
+vuođđojuohku	N	bottom section	1.39	vuođđu+juohku
+vuođđokursa	N	foundation course	0.59	vuođđu+kursa
+vuođđolinjá	N	baseline	5.24	vuođđu+linjá
+vuođđolohku	N	base number	0.7	vuođđu+lohku
+vuođđoláhkabeaivi	N	constitution day	1.1	vuođđoláhka+beaivi
+vuođđomateriála	N	base material	1.9	vuođđu+materiála
+vuođđomearri	N	base amount	1.55	vuođđu+mearri
+vuođđonuohtta	N	baseline	5.64	vuođđu+nuohtta
+vuođđooassi	N	bottom part	2.08	vuođđu+oassi
+vuođđoplána	N	base plan	1.39	vuođđu+plána
+vuođđoproseanta	N	base point	0.88	vuođđu+proseanta
+vuođđoriekti	N	bottom right	3.74	vuođđu+riekti
+vuođđoskovvi	N	base form	1.9	vuođđu+skovvi
+vuođđosubmi	N	base amount	1.15	vuođđu+submi
+vuođđočiehka	N	bottom corner	3.04	vuođđu+čiehka
+vuođđočáhci	N	bottom water	1.1	vuođđu+čáhci
+váffelruovdi	N	soft iron	0.7	váffel+ruovdi
+váhkkádeahkki	N	calf muscle	1.79	váhkká+deahkki
+váhnemiidmáksu	N	major consideration	0.19	váhnen+máksu
+váhnenakšuvdna	N	major motion	0.48	váhnen+akšuvdna
+váhnendoarjja	N	major support	0.59	váhnen+doarjja
+váhnenjietna	N	major voice	0.19	váhnen+jietna
+váhnenkonferánsa	N	major conference	0.59	váhnen+konferánsa
+váhnenlohpi	N	major holiday	0.59	váhnen+lohpi
+váhnenmáksu	N	major consideration	0.19	váhnen+máksu
+váhnenráđđi	N	major means	-0.21	váhnen+ráđđi
+váhnenvuoládus	N	major discount	0.3	váhnen+vuoládus
+váibmodeahkki	N	heart muscle	3.04	váibmu+deahkki
+váibmodávda	N	heart disease	5.23	váibmu+dávda
+váibmoravkin	N	heartbeat	5.72	váibmu+ravkin
+váibmoravkkas	N	heartbeat	5.72	váibmu+ravkkas
+váibmovuođđu	N	heart foundation	2.29	váibmu+vuođđu
+váktabeana	N	guard dog	1.15	vákta+beana
+váldeduovdda	N	authority area	1.51	váldi+duovdda
+váldeguovlu	N	authority area	1.91	váldi+guovlu
+váldoguovlu	N	authority area	2.71	váldu+guovlu
+váldostivra	N	authority board	1.61	váldu+stivra
+válgabadji	N	election period	2.77	válga+badji
+válgabargu	N	election work	1.1	válga+bargu
+válgabeaivi	N	election day	4.64	válga+beaivi
+válgaboađus	N	election result	3.09	válga+boađus
+válgadiggi	N	election court	0.99	válga+diggi
+válgaeiseváldi	N	election authorities	1.39	válga+eiseváldi
+válgaidja	N	election night	3.4	válga+idja
+válgajahki	N	election year	3.37	válga+jahki
+válgaláhka	N	election law	3.04	válga+láhka
+válgalávdegoddi	N	election commission	3.8	válga+lávdegoddi
+válganammagoddi	N	election commission	3.8	válga+nammagoddi
+válganjuolggadus	N	election law	3.04	válga+njuolggadus
+válgastivra	N	election board	2.64	válga+stivra
+vánddardanolmmái	N	travel companion	0.99	vánddardeapmi+olmmái
+vánddardančuozáhat	N	travel destination	-0.1	vánddardeapmi+čuozáhat
+vánhemiideahket	N	parents even	0.59	vánhen+eahket
+vánhenbuolva	N	parents generation	1.61	vánhen+buolva
+vánheneana	N	major land	1.28	vánhen+eana
+vánheneanan	N	major land	1.28	vánhen+eana
+vánhenjietna	N	major voice	0.19	vánhen+jietna
+vánhenlohpi	N	parents permission	1.39	vánhen+lohpi
+vánhenmáksu	N	major consideration	0.19	vánhen+máksu
+vánhenráđđi	N	major means	-0.21	vánhen+ráđđi
+vánhenvuoládus	N	major discount	0.3	vánhen+vuoládus
+várjalusmekanisma	N	protection mechanism	0.99	várjalus+mekanisma
+várregilga	N	mountainside	4.09	várri+gilga
+várrehusčuovga	N	warning light	2.08	várrehus+čuovga
+várreolmmái	N	mountain man	2.4	várri+olmmái
+várreskuvla	N	mountain school	1.1	várri+skuvla
+várrevielti	N	mountain slope	1.79	várri+vielti
+vásihusealáhus	N	time living	1.68	vásihus+ealáhus
+vásihuslohku	N	time number	0.7	vásihus+lohku
+vásáhusdiehtu	N	experience knowledge	0.99	vásáhus+diehtu
+vásáhusealáhus	N	experience living	0.99	vásáhus+ealáhus
+vásáhuskonferánsa	N	experience conference	0.7	vásáhus+konferánsa
+vásáhuslonuheapmi	N	experience exchange	0.3	vásáhus+lonuheapmi
+ádjoeana	N	flatland	3.16	ádju+eana
+ádjoeanan	N	flatland	3.16	ádju+eana
+áhčieana	N	fatherland	4.99	áhčči+eana
+áhčieanan	N	fatherland	4.99	áhčči+eana
+áibmadasilbmi	N	capital world	2.54	áibmadas+ilbmi
+áibmoambulánsa	N	air ambulance	4.71	áibmu+ambulánsa
+áibmobissu	N	air gun	1.21	áibmu+bissu
+áibmobumpa	N	air pump	1.55	áibmu+bumpa
+áibmodeaddu	N	air pressure	3.94	áibmu+deaddu
+áibmodeatta	N	air pressure	3.94	áibmu+deatta
+áibmofalleheapmi	N	air attack	3.01	áibmu+falleheapmi
+áibmofievru	N	air transport	3.52	áibmu+fievru
+áibmogeardi	N	airtime	3.97	áibmu+geardi
+áibmogivvir	N	air gun	1.61	áibmu+givvir
+áibmojohtalus	N	air traffic	5.15	áibmu+johtalus
+áibmojohtolat	N	air traffic	5.15	áibmu+johtolat
+áibmopoasta	N	airmail	3.69	áibmu+poasta
+áibmorávdnji	N	airflow	5.08	áibmu+rávdnji
+áibmoskiipa	N	airship	6.19	áibmu+skiipa
+áicogaskoapmi	N	sense means	1.61	áicu+gaskoapmi
+áidestoalpu	N	fence post	1.1	áidi+stoalpu
+áigebadji	N	time period	5.65	áigi+badji
+áigebodda	N	time period	5.65	áigi+bodda
+áigeearru	N	time difference	3.18	áigi+earru
+áigeerohus	N	time difference	3.18	áigi+erohus
+áigegaska	N	age gap	2.09	áigi+gaska
+áigegeavaheapmi	N	time access	1.61	áigi+geavaheapmi
+áigegollu	N	time cost	1.39	áigi+gollu
+áigelinnjá	N	timeline	7.4	áigi+linnjá
+áigelohku	N	time number	1.1	áigi+lohku
+áigemearka	N	time mark	1.1	áigi+mearka
+áigemearri	N	time count	0.99	áigi+mearri
+áigemuddu	N	age level	0.41	áigi+muddu
+áigeperspektiiva	N	time perspective	1.39	áigi+perspektiiva
+áigerámma	N	timeframe	5.51	áigi+rámma
+áigetabealla	N	timetable	5.95	áigi+tabealla
+áigečuokkis	N	time point	1.1	áigi+čuokkis
+áigečála	N	time writing	2.89	áigi+čála
+áiggegollu	N	time cost	1.39	áigi+gollu
+áiggeádji	N	time delay	3.76	áigi+ádji
+áiggeájáhus	N	time delay	3.76	áigi+ájáhus
+áikamuorra	N	oak tree	3.43	áika+muorra
+ájagáddi	N	spring bank	1.5	ája+gáddi
+ájaroggi	N	cause depression	0.3	ája+roggi
+ákšodearri	N	axe blade	1.1	ákšu+dearri
+ákšoávju	N	axe blade	0.7	ákšu+ávju
+álbmotalmmái	N	folkman	2.21	álbmot+almmái
+álbmotbellodat	N	people party	1.1	álbmot+bellodat
+álbmotdiehtu	N	people notice	0.81	álbmot+diehtu
+álbmotdánsa	N	people dance	1.61	álbmot+dánsa
+álbmotfeasta	N	people party	0.7	álbmot+feasta
+álbmotgeardi	N	people time	0.7	álbmot+geardi
+álbmotjienasteapmi	N	people vote	2.08	álbmot+jienasteapmi
+álbmotlašlávlla	N	popular song	2.97	álbmotlaš+lávlla
+álbmotlašmeahcci	N	national forest	4.19	álbmotlaš+meahcci
+álbmotlohkan	N	people read	2.64	álbmot+lohkan
+álbmotolmmái	N	folkman	2.21	álbmot+olmmái
+álbmotriekti	N	people right	2.3	álbmot+riekti
+álbmotrievdan	N	people change	1.5	álbmot+rievdan
+álbmotruoktu	N	people home	1.1	álbmot+ruoktu
+álbmotstruktuvra	N	people build	1.79	álbmot+struktuvra
+álbmotveahkki	N	people help	2.2	álbmot+veahkki
+álbmotvuoigatvuohta	N	people claim	1.95	álbmot+vuoigatvuohta
+álbmotčearda	N	people form	0.59	álbmot+čearda
+álbmotčoahkkin	N	people meeting	0.3	álbmot+čoahkkin
+álgoboahtimuš	N	start coming	1.8	álgu+boahtimuš
+álgodilli	N	start state	-0.1	álgu+dilli
+álgolohkan	N	beginning reading	0.7	álgu+lohkan
+álgoriika	N	origin country	0.81	álgu+riika
+álgostuhkka	N	start bit	1.9	álgu+stuhkka
+álgoáigi	N	start time	2.74	álgu+áigi
+álgočájus	N	origin act	0.3	álgu+čájus
+ámmátallaskuvla	N	business school	3.67	ámmát+allaskuvla
+ámmátalmmái	N	businessman	6.93	ámmát+almmái
+ámmátbargu	N	business work	1.39	ámmát+bargu
+ámmátdoaimmahat	N	business activity	2.53	ámmát+doaimmahat
+ámmátdássi	N	business degree	1.55	ámmát+dássi
+ámmáteallin	N	business life	1.39	ámmát+eallin
+ámmáthárjánupmi	N	business experience	1.79	ámmát+hárjánupmi
+ámmátjoavku	N	business bank	1.68	ámmát+joavku
+ámmátlihttu	N	business association	2.24	ámmát+lihttu
+ámmátnamma	N	business name	1.95	ámmát+namma
+ámmátolmmoš	N	business person	1.39	ámmát+olmmoš
+ámmátolmmái	N	businessman	6.93	ámmát+olmmái
+ámmátorganisašuvdna	N	business association	2.24	ámmát+organisašuvdna
+ámmátovttastus	N	business association	2.64	ámmát+ovttastus
+ámmátsearvi	N	business association	2.24	ámmát+searvi
+ámmátskuvla	N	business school	4.47	ámmát+skuvla
+ámmátsuorgi	N	business industry	0.81	ámmát+suorgi
+ámmátvásihus	N	business experience	1.79	ámmát+vásihus
+ámmátásahus	N	business set	0.3	ámmát+ásahus
+áradolla	N	fire fire	1.1	ára+dolla
+árageađgi	N	firestone	4.43	ára+geađgi
+árbeopmodat	N	legacy capital	-0.1	árbi+opmodat
+árbevearru	N	inheritance tax	3.37	árbi+vearru
+árbevierrodállu	N	heritage building	1.8	árbevierru+dállu
+árbevierrojoavku	N	heritage bank	1.55	árbevierru+joavku
+árpmuáigi	N	quarter time	0.59	árbmu+áigi
+árraeahket	N	early evening	3.95	árrat+eahket
+árraiđit	N	early morning	5.33	árrat+iđit
+árraloddi	N	early bird	3.14	árrat+loddi
+árramánnávuohta	N	early childhood	4.91	árrat+mánnávuohta
+árračakča	N	early autumn	3.33	árrat+čakča
+árvobuvttadeapmi	N	mass making	0.99	árvu+buvttadeapmi
+árvosátnedássi	N	grade level	2.64	árvosátni+dássi
+ássanvisteplána	N	flat design	-0.1	ássanvisti+plána
+ávkeárvu	N	gain mass	0.3	ávki+árvu
+ávvudanbeaivi	N	celebration day	1.39	ávvudeapmi+beaivi
+áššedovdilávdegoddi	N	authority board	1.61	áššedovdi+lávdegoddi
+áššejohtu	N	thing going	2.49	ášši+johtu
+čakčabeaivi	N	fall day	0.99	čakča+beaivi
+čakčabodda	N	autumn period	2.3	čakča+bodda
+čakčadálvi	N	fall winter	2.54	čakča+dálvi
+čakčaeahket	N	fall even	1.2	čakča+eahket
+čakčalohkanbadji	N	fall term	0.59	čakča+lohkanbadji
+čalbmedávda	N	eye disease	2.4	čalbmi+dávda
+čalbmegeahčastat	N	eye look	1.1	čalbmi+geahčastat
+čalbmemuorra	N	eye tree	1.1	čalbmi+muorra
+čalbmesparru	N	face few	0.7	čalbmi+sparru
+čalbmevihki	N	eye injury	0.7	čalbmi+vihki
+čalbmevuođđu	N	face bottom	0.7	čalbmi+vuođđu
+čalbmečiehka	N	eyebrow	3.81	čalbmi+čiehka
+čađahandássi	N	experience level	2.08	čađaheapmi+dássi
+čađahanplána	N	experience design	1.68	čađaheapmi+plána
+čađahanvuođđu	N	time base	0.81	čađaheapmi+vuođđu
+čađahanáigemearri	N	timeslot	3.7	čađaheapmi+áigemearri
+čibbedákti	N	foot bone	0.7	čibbi+dákti
+čiegusboles	N	secret police	3.83	čiegus+boles
+čiehkabeavdi	N	corner table	1.1	čiehka+beavdi
+čiehkageađgi	N	cornerstone	6.1	čiehka+geađgi
+čiehkačievččasteapmi	N	corner kick	2.57	čiehka+čievččasteapmi
+čielgebáddi	N	backline	3.27	čielgi+báddi
+čielgebávččas	N	back pain	3.28	čielgi+bávččas
+čielgedákti	N	backbone	5.77	čielgi+dákti
+čielgeskearru	N	backboard	2.63	čielgi+skearru
+čielgevihki	N	back injury	2.46	čielgi+vihki
+čižžeboras	N	breast cancer	5.68	čižži+boras
+čižžemielki	N	breast milk	3.5	čižži+mielki
+čoahkkananbáiki	N	meeting place	3.19	čoahkkaneapmi+báiki
+čoahkkanansadji	N	meeting place	3.19	čoahkkaneapmi+sadji
+čoahkkinbeaivi	N	meeting day	0.3	čoahkkin+beaivi
+čoahkkinbáiki	N	meeting place	3.19	čoahkkin+báiki
+čoahkkingiella	N	assembly language	4.32	čoahkkin+giella
+čoahkkinlatnja	N	meeting room	2.42	čoahkkin+latnja
+čoahkkináigi	N	meeting time	0.59	čoahkkin+áigi
+čoahkkinálbmot	N	meeting people	2.24	čoahkkin+álbmot
+čoakkánbáiki	N	meeting place	3.19	čoakkán+báiki
+čoavddadiehtu	N	key information	2.43	čoavdda+diehtu
+čoavddadoaibma	N	key task	1.1	čoavdda+doaibma
+čoavddaguoibmi	N	key partner	1.39	čoavdda+guoibmi
+čoavddaguovlu	N	key area	2.94	čoavdda+guovlu
+čoavddajoavku	N	keybank	3.16	čoavdda+joavku
+čoavddaráigi	N	keyhole	3.08	čoavdda+ráigi
+čoavddasadji	N	key position	0.81	čoavdda+sadji
+čoavddasátni	N	keyword	5.77	čoavdda+sátni
+čoavddavuohki	N	key way	1.79	čoavdda+vuohki
+čoavjeboras	N	stomach cancer	2.71	čoavji+boras
+čoavjebávččas	N	stomach pain	2.48	čoavji+bávččas
+čuggenhávvi	N	stab wound	2.64	čuggen+hávvi
+čujuhuslistu	N	address book	1.15	čujuhus+listu
+čujuhusálbmot	N	showing people	1.9	čujuhus+álbmot
+čuohppanáigi	N	cut time	1.1	čuohppan+áigi
+čuohteduhát	N	hundred thousand	4.45	čuohti+duhát
+čuohtejahki	N	hundred year	1.61	čuohti+jahki
+čuojahanjoavku	N	bell bank	0.7	čuojaheapmi+joavku
+čuojahanskáhppu	N	call box	0.3	čuojaheapmi+skáhppu
+čuojahanvuohki	N	bellway	3.64	čuojaheapmi+vuohki
+čuokkesmearri	N	point count	1.68	čuokkis+mearri
+čuokkessáhcu	N	point line	1.1	čuokkis+sáhcu
+čuovgabárru	N	lightwave	3.4	čuovga+bárru
+čuovgajahki	N	lightyear	3.71	čuovga+jahki
+čuovgasuonjar	N	light beam	2.54	čuovga+suonjar
+čuovvolandáhpi	N	following way	2.34	čuovvoleapmi+dáhpi
+čuovvolannotáhta	N	following brief	0.7	čuovvoleapmi+notáhta
+čuovvolanvuohki	N	following way	2.74	čuovvoleapmi+vuohki
+čuovvolanášši	N	following issue	0.19	čuovvoleapmi+ášši
+čáhcealmmái	N	waterman	4.58	čáhci+almmái
+čáhcebohcci	N	water pipe	2.83	čáhci+bohcci
+čáhcebohtal	N	water bottle	3.89	čáhci+bohtal
+čáhcebumpa	N	water pump	2.49	čáhci+bumpa
+čáhcedeaddu	N	water pressure	3.38	čáhci+deaddu
+čáhcedoaimmahat	N	water activity	0.59	čáhci+doaimmahat
+čáhcedássi	N	water level	4.69	čáhci+dássi
+čáhcefápmu	N	water power	3.09	čáhci+fápmu
+čáhcegoaikkanas	N	water drop	1.1	čáhci+goaikkanas
+čáhceguovlu	N	water area	1.95	čáhci+guovlu
+čáhcehivvodat	N	drink plenty	0.59	čáhci+hivvodat
+čáhceivdni	N	watercolour	4.47	čáhci+ivdni
+čáhcejohtalus	N	water transport	2.34	čáhci+johtalus
+čáhcejohtolat	N	water transport	2.34	čáhci+johtolat
+čáhcejuohku	N	lake section	-0.1	čáhci+juohku
+čáhceloddi	N	waterbird	2.61	čáhci+loddi
+čáhceláhka	N	water law	1.1	čáhci+láhka
+čáhceláse	N	water glass	1.39	čáhci+láse
+čáhcelávgu	N	water bath	1.1	čáhci+lávgu
+čáhcemelovdna	N	watermelon	4.83	čáhci+melovdna
+čáhceoaivi	N	lakehead	1.99	čáhci+oaivi
+čáhceolmmái	N	waterman	4.58	čáhci+olmmái
+čáhceplána	N	water plan	1.39	čáhci+plána
+čáhcepumpa	N	water pump	2.49	čáhci+pumpa
+čáhcerenne	N	water boards	1.95	čáhci+renne
+čáhceriekti	N	water right	1.1	čáhci+riekti
+čáhceráhtis	N	water wheel	1.61	čáhci+ráhtis
+čáhceráđđehus	N	water board	3.09	čáhci+ráđđehus
+čáhcesabet	N	water ski	2.56	čáhci+sabet
+čáhcespábba	N	water bowl	1.39	čáhci+spábba
+čáhcesteampal	N	water air	2.6	čáhci+steampal
+čáhcesuddjen	N	water protection	1.1	čáhci+suddjen
+čáhcesuohpa	N	waterford	5.24	čáhci+suohpa
+čáhcevahát	N	water damage	3.07	čáhci+vahát
+čáhceviidodat	N	water area	1.95	čáhci+viidodat
+čáhceváddu	N	water damage	3.07	čáhci+váddu
+čáhceváhpi	N	drink water	2.29	čáhci+váhpi
+čáhcevátnivuohta	N	water shortage	2.3	čáhci+vátnivuohta
+čáhceája	N	water source	3.03	čáhci+ája
+čáhceálddis	N	water bowl	1.39	čáhci+álddis
+čáhcešaddu	N	water plant	2.08	čáhci+šaddu
+čáhppesbihppor	N	black pepper	3.58	čáhppat+bihppor
+čáhppesgarjá	N	black raven	2.4	čáhppat+garjá
+čáhppesmuorji	N	blackberry	4.83	čáhppat+muorji
+čáhppesnjunni	N	black head	0.59	čáhppat+njunni
+čáhppesolmmoš	N	black person	3.3	čáhppat+olmmoš
+čáhppesroahttu	N	black rat	2.83	čáhppat+roahttu
+čáhppesrohttu	N	black plague	0.81	čáhppat+rohttu
+čáhppessieđga	N	dark willow	0.99	čáhppat+sieđga
+čáhppesskážir	N	black blade	0.7	čáhppat+skážir
+čáhppesstárra	N	black woman	3.97	čáhppat+stárra
+čáhppesáibmu	N	heavy air	1.28	čáhppat+áibmu
+čájáhuslatnja	N	showroom	5.22	čájáhus+latnja
+čálabábir	N	writing paper	1.39	čála+bábir
+čálaráidu	N	text line	-0.1	čála+ráidu
+čálašanguoibmi	N	writing partner	1.39	čálašeapmi+guoibmi
+čállinbábir	N	writing paper	1.39	čállin+bábir
+čállingilvu	N	writing competition	0.99	čállin+gilvu
+čállinlatnja	N	writing room	1.1	čállin+latnja
+čázeoaivi	N	lakehead	1.99	čáhci+oaivi
+čázeváddu	N	water damage	3.07	čáhci+váddu
+čáziidsuodjaleapmi	N	water protection	1.1	čáhci+suodjaleapmi
+šaddanbeaidearvvuohta	N	birthday greeting	1.1	šaddanbeaivi+dearvvuohta
+šaddanbeaivi	N	birthday	8.3	šaddan+beaivi
+šaddanbáiki	N	birthplace	5.91	šaddan+báiki
+šaddansadji	N	birthplace	5.91	šaddan+sadji
+šaddobiebmu	N	plant food	2.48	šaddu+biebmu
+šaddoborramuš	N	plant food	2.48	šaddu+borramuš
+šaddodieđa	N	plant science	1.39	šaddu+dieđa
+šaddogovččas	N	plant cover	1.21	šaddu+govččas
+šaddočoakkáldat	N	plant collection	1.1	šaddu+čoakkáldat
+šaddošládja	N	plant form	0.3	šaddu+šládja
+šearbmasturrodat	N	screen size	2.71	šearbma+sturrodat
+šibitbiebmu	N	pet food	3.14	šibit+biebmu
+šibitfuođar	N	livestock feed	0.59	šibit+fuođar
+šibitčájáhus	N	livestock show	1.9	šibit+čájáhus
+šiehtadallanbeavdi	N	conference table	1.39	šiehtadallan+beavdi
+šiehtadallandáhttu	N	conference will	2.93	šiehtadallan+dáhttu
+šiehtadallanlávdegoddi	N	conference board	1.8	šiehtadallan+lávdegoddi
+šiehtadallančoahkkin	N	conference meeting	-0.1	šiehtadallan+čoahkkin
+šiehtadallančoavddus	N	conference action	1.55	šiehtadallan+čoavddus
+šilljovisti	N	courthouse	5.98	šillju+visti
+šipmárbealli	N	backside	3.73	šimir+bealli
+šleađgaduolbbus	N	electricity board	1.39	šleađga+duolbbus
+šušmedákti	N	heel bone	1.39	šušmi+dákti
+šáhkkalihttu	N	chess association	1.39	šáhkka+lihttu
+šáhkkasearvi	N	chess association	1.39	šáhkka+searvi

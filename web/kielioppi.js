@@ -55,6 +55,8 @@ function build(d, tag) {
     add("end", cur, cur + end, end ? L`Lisää pääte <b>-${end}</b>.` : L("Ei päätettä: muoto on valmis.")); return { form: cur + end, steps: st };
   }
   if (g === "NX") { const e = EX[tag]; add("base", w, w, L("Sana pysyy kokonaan samana.")); add("end", w, w + e, e ? L`Lisää pääte <b>-${e}</b>.` : L("Ei päätettä.")); return { form: w + e, steps: st }; }
+  // Ilman genetiivivartaloa (Npl = vain monikossa, esim. mihcamárat; sweep 09.12.: d.gen puuttui -> TypeError oma sana -kohdassa) ei rakennetta
+  if (isN && !d.gen) return null;
   if (isN) {
     if (tag === "Ess") {
       if (g === "N2v") { const s = d.gen.slice(0, -1); add("base", w, s, L("Ota genetiivi ja siitä pois -a.")); add("end", s, s + "in", L("Lisää <b>-in</b>.")); return { form: s + "in", steps: st }; }
@@ -375,7 +377,7 @@ window.openKielioppi = openKielioppi; window.hideKielioppi = hideKielioppi; wind
 // Kielioppi omana aiheryhmänään ja Harjoittele otsikkorivillä. Toistaiseksi vain DEV; muualla entinen Harjoittele-laatta.
 const ICO_T = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h7M4 12h7M4 18h7M15 6h5M15 12h3M15 18h5"/></svg>';
 const ICO_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>';
-const homeOn = () => available() && sanastoSami() !== "smn";  // Taivutus ja uusi Harjoittele (BETA-kytkin)
+const homeOn = () => available() && sanastoSami() !== "smn";  // Taivutus (BETA-kytkin)
 const asteOn = () => langOk() && sanastoSami() !== "smn";  // Kielioppi-ryhmä, pikahaku ja Astevaihtelu: aina
 window.sanastoTop = () => {
   // Inarinsaamessa (käyttäjä 07.12.) pelkkä haku aiheista ja sanoista: Kieliopin sisältö on vain pohjoissaameksi
@@ -405,7 +407,7 @@ window.sanastoHead = (home) => {
   try { localStorage.setItem("satni-harj-siirto", String(n + 1)); } catch (e) { /* ei tallennusta */ }
   void b.offsetWidth; b.classList.add("in");
 };
-window.harjUusi = homeOn;
+window.harjUusi = () => langOk() && sanastoSami() !== "smn";  // uusi Harjoittele aina päällä (käyttäjä 09.12.: erotettu Kieliopin BETA-kytkimestä, 1.5.0)
 window.sanastoOpened = () => { sanOpened = true; };
 const plainKey = (x) => fold(String(x)).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/ŋ/g, "n").replace(/ŧ/g, "t");
 function searchSanastot(v) {

@@ -239,6 +239,18 @@ REGISTER_OVERRIDE = {("eng", "arse"): "vulgar", ("eng", "tit"): "vulgar", ("eng"
                      ("fin", "hihhuli"): "derogatory", ("fin", "venakko"): "offensive"}
 
 
+# Espanjan tyylimerkinnät käsin (käyttäjä 11.12.: "label them at minimum"; Wiktionaryn espanjan aineistoa ei ole ladattu).
+# Vain sanat, jotka ovat alatyylisiä tai loukkaavia kaikissa merkityksissään; gitano (romani), perra (naarakoira),
+# cornudo (sarvekas), teta, mear, pedo, cachondo ovat tavallisia tai arkisia, eikä niitä merkitä.
+SPA_REGISTER = {
+    "hijo de puta": "offensive", "hija de puta": "offensive", "gilipollas": "offensive", "pendejo": "offensive",
+    "retrasado": "offensive", "subnormal": "offensive",
+    "follar": "vulgar", "echar un polvo": "vulgar", "correrse": "vulgar", "joder": "vulgar", "carajo": "vulgar",
+    "cojones": "vulgar", "cojón": "vulgar", "polla": "vulgar", "picha": "vulgar", "verga": "vulgar", "mierda": "vulgar",
+    "irse a la mierda": "vulgar", "cagar": "vulgar", "culo": "vulgar",
+}
+
+
 def register_rows(src):
     """Taulu register (lang, term, tag): sovelluksen käännössanat, jotka Wiktionary merkitsee kaikissa merkityksissään
     loukkaaviksi (offensive), halventaviksi (derogatory) tai alatyylisiksi (vulgar). Sanakortti näyttää merkinnän."""
@@ -255,6 +267,12 @@ def register_rows(src):
             for term in split(v):
                 if term in reg.get(lang, {}) and (lang, term) not in REGISTER_EXCLUDE:
                     rows[(lang, term)] = REGISTER_OVERRIDE.get((lang, term), reg[lang][term])
+    texts = [v for (v,) in src.execute("SELECT spa_translation FROM dictionary WHERE coalesce(spa_translation, '') <> ''")]
+    texts += [v for (v,) in src.execute("SELECT translations FROM meanings WHERE lang = 'spa' AND coalesce(translations, '') <> ''")]
+    for v in texts:
+        for term in split(v):
+            if term in SPA_REGISTER:
+                rows[("spa", term)] = SPA_REGISTER[term]
     return sorted((lang, term, tag) for (lang, term), tag in rows.items())
 
 

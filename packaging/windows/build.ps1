@@ -14,7 +14,7 @@ param(
 $ErrorActionPreference = "Stop"
 $Repo = (Resolve-Path "$PSScriptRoot\..\..").Path
 $Out = [IO.Path]::GetFullPath((Join-Path $Repo $Out))
-foreach ($f in @("satni_desktop.py", "tts.py", "version.py", "sami_icon.ico", "web\index.html", "web\data\satni-web.db.gz")) {
+foreach ($f in @("satni_desktop.py", "desktop_files.py", "tts.py", "version.py", "sami_icon.ico", "web\index.html", "web\data\satni-web.db.gz")) {
     if (-not (Test-Path (Join-Path $Repo $f))) { throw "Missing $f (version.py: python bump_version.py; web\data: packaging\windows\web-data.txt)" }
 }
 
@@ -23,7 +23,7 @@ New-Item -ItemType Directory -Force $Out | Out-Null
 $Src = Join-Path $Out "src"; $Work = Join-Path $Out "work"; $Dist = Join-Path $Out "dist"; $Venv = Join-Path $Out "venv"
 New-Item -ItemType Directory -Force $Src | Out-Null
 # Only the files the app needs, like build_qt_exe.sh
-foreach ($f in @("satni_desktop.py", "tts.py", "version.py", "sami_icon.ico")) { Copy-Item (Join-Path $Repo $f) $Src }
+foreach ($f in @("satni_desktop.py", "desktop_files.py", "tts.py", "version.py", "sami_icon.ico")) { Copy-Item (Join-Path $Repo $f) $Src }
 Copy-Item -Recurse (Join-Path $Repo "web") (Join-Path $Src "web")
 
 # Own Python environment with pinned build tools. Windows PowerShell treats a native program's stderr as an
@@ -31,7 +31,7 @@ Copy-Item -Recurse (Join-Path $Repo "web") (Join-Path $Src "web")
 & $Python -m venv $Venv
 $Py = Join-Path $Venv "Scripts\python.exe"
 cmd /c "`"$Py`" -m pip install --quiet --upgrade pip > `"$Out\pip.log`" 2>&1"
-cmd /c "`"$Py`" -m pip install --quiet pyinstaller==6.22.3 PySide6==6.9.3 certifi==2024.8.30 >> `"$Out\pip.log`" 2>&1"
+cmd /c "`"$Py`" -m pip install --quiet pyinstaller==6.22.3 PySide6==6.9.3 certifi==2026.11.20 >> `"$Out\pip.log`" 2>&1"
 if ($LASTEXITCODE -ne 0) { Get-Content "$Out\pip.log" -Tail 20; throw "pip install failed" }
 
 Push-Location $Src

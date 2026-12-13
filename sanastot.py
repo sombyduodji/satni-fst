@@ -568,6 +568,24 @@ def lists():
             if lst[0] in mod.HINTS:
                 lst_d["hint"] = {"fi": mod.HINTS[lst[0]][0], "nb": mod.HINTS[lst[0]][1]}
             L.append(lst_d)
+    # Joulu (joulu.py, opettajan lista, käyttäjä 2026-12-09): saame ja suomi listasta sellaisinaan; synonyymit samalle
+    # riville (juovlaáddjá, juovlastállu ...); monikon ja fraasin sanakortti perusmuodosta (EXTRA lemma)
+    import joulu
+    for lst in joulu.LISTS:
+        rows = []
+        for s_, pos, fi, nb, _en in joulu.words(lst):
+            x = joulu.EXTRA.get(s_, {})
+            smes = []
+            for w in [s_] + x.get("alt", []):
+                lem, lpos = (x.get("lemma", w), x.get("pos", pos)) if w == s_ else (joulu.ALT_LEMMA.get(w, w), pos)
+                # Toivotuksilla ja alkuosilla (golle-) ei sanakorttia
+                e = entry(lem, lpos if lpos in ("N", "V", "A", "Adv") else None) if lpos not in ("Phr", "Pref") or w != lem else None
+                smes.append({"w": [w], "id": e[0] if e else None, "fi": fi, "nb": nb})
+            r = row([fi], [nb], smes)
+            if x.get("dial"):
+                r["note"] = {"fi": x["dial"], "nb": x["dial"]}
+            rows.append(r)
+        L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows})
     # Olla: leat ja kieltoverbi (leat.py, käyttäjä 2026-11-28), Ihmiset-ryhmään pronominien perään. Napautus avaa
     # leat-verbin sanakortin (kielteisissä kieltoverbin ii)
     import leat
@@ -677,7 +695,8 @@ import ruoka as _ruoka
 import verbit as _verbit
 import keho as _keho
 import tunteet as _tunteet
-for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS:
+import joulu as _joulu
+for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS:
     SECTIONS[_l[0]] = [(sec[0], sec[1], [w[0] for w in sec[3]]) for sec in _l[3]]
 # Apusanojen osiot samasta tiedostosta (apusanat.py)
 import apusanat as _apu

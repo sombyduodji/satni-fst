@@ -166,12 +166,13 @@ in the same way ([`fin_px.py`](fin_px.py)) and kept only when Voikko analyses th
 possessive suffix.
 Voikko is a build tool only. None of its data is distributed with the app.
 
-## Finnish and Norwegian word pairs — Leipzig Corpora Collection, CC BY
+## Finnish, Norwegian and English word pairs — Leipzig Corpora Collection, CC BY
 
 In the photo search's sentence view (experimental), the order of the Finnish translation options uses counts of Finnish word
 pairs (*ennen joulua* rather than *ennen jouluja*). The counts come from the Finnish text corpora of the
 [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/fin) (news 2020 and 2022, Wikipedia 2021,
-1 million sentences each) and its Norwegian corpora (bokmål newscrawl 2019, Norwegian Wikipedia 2021), Wortschatz Leipzig,
+1 million sentences each), its Norwegian corpora (bokmål newscrawl 2019, Norwegian Wikipedia 2021) and English corpora
+(news 2023, Wikipedia 2016; used for English compound translations), Wortschatz Leipzig,
 Universität Leipzig. Downloadable text corpora are licensed under
 [CC BY](https://wortschatz.uni-leipzig.de/en/usage) (checked 2026-11-18). Changes: [`fin_ngrams.py`](fin_ngrams.py) keeps
 only counts of word pairs that occur at least three times and whose words the app can produce as translations, and how
@@ -206,6 +207,17 @@ Downloaded by [`hae_lahteet.sh`](hae_lahteet.sh) from the publishers' own addres
   dictionary translations of its parts is kept (čoakkán + mearrádus = kokous + päätös = kokouspäätös); no corpus text is included.
   The same method adds 327 compounds as new headwords with a Finnish or Norwegian translation and 39 Norwegian translations
   to existing words ([`rinnakkais_sanat.tsv`](rinnakkais_sanat.tsv); a random sample of 13 was checked against the source pages).
+- **Compound suggestions (unchecked):** [`yhdyssanat/cmp_auto.py`](yhdyssanat/cmp_auto.py) builds a Finnish suggestion
+  for 2,941 North Sámi compounds without a translation from the dictionary meanings of their parts
+  ([`cmp_auto.tsv`](cmp_auto.tsv)); the app marks them as unchecked. A suggestion is kept only if the Finnish compound
+  occurs in Finnish texts, counted in the National Library of Finland's newspaper n-grams
+  ([Kansalliskirjaston lehtikokoelman suomenkieliset n-grammit 1820–2000](http://urn.fi/urn:nbn:fi:lb-2014073038), FNC1,
+  Kansalliskirjasto / Kielipankki, CC BY; 1950s–2000s), the Leipzig Finnish news corpus (see above) and GiellaLT's
+  corpus-fin. Only word counts are used; no text is included.
+- **Verb + object pairs:** [`verbiobjekti.py`](verbiobjekti.py) counts which nouns are objects of which verbs in the
+  parsed free texts of GiellaLT's [corpus-sme](https://github.com/giellalt/corpus-sme) ([`verbiobjekti.tsv`](verbiobjekti.tsv),
+  pairs seen at least twice). Lause uses the counts to choose between translations of a verb and its object
+  (*sulkea ovi* = *giddet uksa*). Only counts are used; no text is included.
 - **Words checked by the author:** [`omat_sanat.tsv`](omat_sanat.tsv) adds words confirmed by the author, a native
   North Sámi speaker (guovtteolbmobeavdi = kahden hengen pöytä, bord for to).
 - **Related words in other Sámi languages:** [Álgu](https://kaino.kotus.fi/algu), the Etymological Database of the Saami
@@ -246,6 +258,12 @@ audio files ([`web/voices/`](web/voices/), made with [`hae_aaninaytteet.sh`](hae
 same service) so that it plays without a network connection. Divvun (UiT The Arctic University of Norway)
 has given permission (2026-10-30) to keep generated samples in the app.
 
+## English practice audio — Chatterbox
+
+The English listening-practice clips (`web/audio/w/*-en.ogg`) were synthesised offline with Resemble AI's
+[Chatterbox](https://github.com/resemble-ai/chatterbox) (MIT), its built-in default voice; each clip was checked with
+Whisper large-v3 before it was used. English verb forms are generated from the verb list's English meanings.
+
 ## Spoken word lists — Chatterbox Finnish and Divvun
 
 The word lists' audio ([`web/audio/`](web/audio/)) says the Finnish word and then the North Sámi word (the Norwegian
@@ -258,6 +276,23 @@ Giellatekno's speech synthesis, voices Biret, Máhtte and Sunná, with Divvun's 
 The single-word clips (`web/audio/s/`, every tappable North Sámi word in the word lists and every word of the topic
 games, in all three voices) and the listening-practice clips (`web/audio/w/`: Finnish by Chatterbox Finnish, Harri;
 North Sámi by Divvun) are made the same way and included in the app, so they play without a network connection.
+
+## Norwegian practice audio — Piper
+
+The Norwegian listening-practice clips (`web/audio/w/*-nb.ogg`) were synthesised offline with
+[Piper](https://github.com/rhasspy/piper) using the voice `no_NO-talesyntese-medium` (rhasspy/piper-voices, MIT; trained
+on Språkbanken's talesyntese data, CC0). Each clip was checked with NB-Whisper large speech recognition (National Library
+of Norway, Apache-2.0) before it was used. Verb forms come from Norsk ordbank (see Norwegian inflection).
+
+## Downloadable word audio and voice packs
+
+Spoken Finnish, Norwegian and English words for your own lists, the North Sámi word pronunciations (most common words first,
+in the Biret, Máhtte and Sunná voices) and the Máhtte and Sunná voice packs are not part of the app: they are downloaded on request from [satni-audio](https://github.com/sombyduodji/satni-audio)
+(`https://sombyduodji.github.io/satni-audio/`). The Finnish, Norwegian and English clips are licensed under
+CC BY 4.0 (Sátni FST word audio); Finnish: Chatterbox Finnish, Harri (as above); Norwegian: Piper `no_NO-talesyntese-medium`
+(as above); English: Chatterbox (as above). The words are the first meanings of the most frequent North Sámi dictionary
+entries (GiellaLT dictionaries, CC BY 4.0), and every clip was checked with Whisper. The North Sámi word pronunciations and the Máhtte and Sunná clips are output
+of Divvun's and Giellatekno's speech synthesis, shared with their permission (see Pronunciation).
 
 ## Greetings word list
 
@@ -300,6 +335,7 @@ Linux app, the Debian copyright files of the bundled system libraries.
 
 | Component | Where | Licence |
 |---|---|---|
+| [jsQR](https://github.com/cozmo/jsQR) 1.4.0 (reads a QR code from a picture: Open link) | `web/vendor/jsQR.js` (unmodified) | Apache-2.0 |
 | [sql.js](https://github.com/sql-js/sql.js) 1.10.3 (SQLite compiled to WebAssembly) | `web/vendor/` | MIT ([LICENSE-sql.js.txt](web/vendor/LICENSE-sql.js.txt)); SQLite itself is public domain |
 | [Qt for Python / PySide6](https://doc.qt.io/qtforpython/) 6.9.3 (incl. Qt WebEngine) | desktop builds only, not in this repository | LGPL-3.0 |
 | [PyInstaller](https://pyinstaller.org/) | builds the desktop apps | GPL-2.0 with bootloader exception |
