@@ -12,6 +12,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Pystysuunta (screenOrientation=portrait) saisi Playn vaatimaan pystynäytön ja pudottamaan vaakanäytölliset laitteet
+         (Chromebookit ym., 26 laitetta 1.5.0:ssa); ominaisuus ei ole pakollinen, joten ne pysyvät tuettuina -->
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
 
     <application
         android:allowBackup="true"
