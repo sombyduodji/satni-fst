@@ -1037,11 +1037,37 @@ function peliVoice(q, ok) {
 // Mykistys koskee tätäkin. peliNext odottaa äänen loppuun kuten Biretin lauseissa.
 function peliWordAudio(q) {
   // Aloittelija ja Edistynyt aina äänettömiä (käyttäjä 05.12.): vain osalla niiden sanoista on äänite, ja satunnainen ääni olisi epätasainen
-  if (!q || q.kg || q.voice != null || q.hear || q.clock || settings.gameMute || !canOpus || !peliRun || peliSamiOf(peliRun) !== "sme" || !peliHasAudio(q.sme)) return;
+  if (!q || q.kg || q.voice != null || q.hear || q.clock || settings.gameMute || !canOpus || !peliRun || peliSamiOf(peliRun) !== "sme") return;
+  // Omat listat (käyttäjä 13.12.: laitteelle ladattu ääni ei soinut pelissä): sanakirjan sanojen ladatut ääntämiset ja
+  // listaa varten haetut äänet, kuten harjoituksessa; vain laitteelta, ei verkkoa
+  const own = String(peliRun.mode).startsWith("oma-");
+  if (!peliHasAudio(q.sme)) { if (own) peliLocalAudio(q.sme); return; }
   if (PELI_MODES.find((m) => m.id === peliRun.mode)?.group === "words") return;
   peliStopAudio();
   peliAudio = window.sayAudio(peliVoiceName(), q.sme);  // ladattu Máhtte/Sunná välimuistista (aanipaketit.js)
   peliAudio.play().catch(() => {});
+}
+// Laitteella oleva ääni: Audio heti (peliNext odottaa sen loppumista), lähde haetaan välimuistista; puuttuessa error,
+// jolloin peli jatkaa ilman odotusta
+function peliLocalAudio(sme) {
+  peliStopAudio();
+  const a = new Audio();
+  let dead = false, url = null;
+  a.vpStop = () => { dead = true; };
+  const free = () => { if (url) { URL.revokeObjectURL(url); url = null; } };
+  a.addEventListener("ended", free); a.addEventListener("error", free);
+  peliAudio = a;
+  (async () => {
+    const voice = (typeof VOICES !== "undefined" && VOICES[settings.voice]) || "biret";
+    let b = window.swBlob ? await window.swBlob(peliVoiceName(), sme) : null;
+    if (!b && typeof caches !== "undefined") {
+      try { const r = await (await caches.open("satni-tts")).match(`tts-cache/${voice}/${encodeURIComponent(sme)}`); if (r) b = await r.blob(); } catch (e) { /* ei välimuistia */ }
+    }
+    if (dead) return;
+    if (!b) { a.dispatchEvent(new Event("error")); return; }
+    url = URL.createObjectURL(b); a.src = url;
+    a.play().catch(() => {});
+  })();
 }
 
 // Väärä vastaus, kun elämiä on jäljellä: elämä pois, sama sana jatkuu (palauttaa true). Ääntä ei soiteta, koska

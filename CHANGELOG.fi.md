@@ -3,6 +3,12 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.5.1 — 2026-12-13
+
+- **Omien listojen laitteelle ladatut ääntämiset soivat nyt peleissä.** Sana, jolla ei ole sovelluksen omaa äänitettä (esimerkiksi *čoarbbealli*), oli peleissä äänetön, vaikka sen ääntäminen oli jo laitteella. Nyt se soi ilman verkkoa kuten Harjoituksessa.
+- **Android:** kun Android oli sulkenut sovelluksen taustalla, avaaminen ei enää hae vanhaa jaettua sanaa uudelleen, vaan palaat siihen, mihin jäit.
+- Etusivun käännetty tervehdys vaihtaa kieltä heti.
+
 ## 1.5.0 — 2026-12-13
 
 Omat sanalistat, jaettavat harjoitukset ja pelit, varmuuskopio, ladattavat ääntämiset ja uusi osoite: **https://satni.somby.fi**.

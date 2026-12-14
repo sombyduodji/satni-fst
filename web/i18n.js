@@ -403,7 +403,7 @@ const UI_TEXTS = {
          taivutusmuodot: GiellaLT lang-smn ja lang-sms (GPL-3.0). Kuvan lausenäkymän suomen ja norjan sanaparit:
          Leipzig Corpora Collection (Wortschatz Leipzig, CC BY; vain sanaparien ja sanojen määrät, ei lauseita). Sukulaissanat muissa saamen kielissä: Álgu (Kotimaisten kielten keskus, CC BY 4.0). Paikannimet: Kartverket Stedsnavn (© Kartverket, CC BY 4.0). Korpusfrekvenssit: SIKOR (UiT, CC BY 3.0). Sátni FST on vapaa ohjelma (GPL-3.0).
          Astevaihtelun ryhmät: Oahpa (Giellatekno). Kaikki lähteet, lisenssit ja tehdyt muutokset: Lisenssit-painike alla.
-         <a href="https://sombyduodji.github.io/satni-fst/privacy.html" target="_blank" rel="noopener">Tietosuojaseloste</a>.
+         <a href="https://satni.somby.fi/privacy.html" target="_blank" rel="noopener">Tietosuojaseloste</a>.
          Lähdekoodi: <a href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">github.com/sombyduodji/satni-fst</a>.</p>
       </details>`,
     close: "Sulje", licenses: "Lisenssit", licensesTitle: "Lisenssit ja tekijänoikeudet",
@@ -788,7 +788,7 @@ const UI_TEXTS = {
          skoltesamisk i bilder: GiellaLT lang-smn og lang-sms (GPL-3.0). Finske og norske ordpar i setningsvisningen
          for bilder: Leipzig Corpora Collection (Wortschatz Leipzig, CC BY; bare antall ordpar og ord, ingen setninger). Beslektede ord i andre samiske språk: Álgu (Kotus, Institute for the Languages of Finland, CC BY 4.0). Stedsnavn: Kartverket Stedsnavn (© Kartverket, CC BY 4.0). Korpusfrekvenser: SIKOR (UiT, CC BY 3.0). Sátni FST er fri programvare (GPL-3.0).
          Stadievekslingsgrupper: Oahpa (Giellatekno). Alle kilder, lisenser og endringer: Lisenser-knappen nedenfor.
-         <a href="https://sombyduodji.github.io/satni-fst/privacy.html" target="_blank" rel="noopener">Personvernerklæring</a>.
+         <a href="https://satni.somby.fi/privacy.html" target="_blank" rel="noopener">Personvernerklæring</a>.
          Kildekode: <a href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">github.com/sombyduodji/satni-fst</a>.</p>
       </details>`,
     close: "Lukk", licenses: "Lisenser", licensesTitle: "Lisenser og opphavsrett",
@@ -1175,6 +1175,7 @@ UI_TEXTS.en = {
        inflected forms in photos: GiellaLT lang-smn and lang-sms (GPL-3.0). Finnish and Norwegian word pairs in the sentence view
        for photos: Leipzig Corpora Collection (Wortschatz Leipzig, CC BY; only counts of word pairs and words, no sentences). Related words in other Sámi languages: Álgu (Kotus, Institute for the Languages of Finland, CC BY 4.0). Place names: Kartverket Stedsnavn (© Kartverket, CC BY 4.0). Corpus frequencies: SIKOR (UiT, CC BY 3.0). Sátni FST is free software (GPL-3.0).
        Gradation groups: Oahpa (Giellatekno). All sources, licences and changes: the Licences button below.
+       <a href="https://satni.somby.fi/privacy.html" target="_blank" rel="noopener">Privacy policy</a>.
        Source code: <a href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">github.com/sombyduodji/satni-fst</a>.</p>
     </details>`,
   close: "Close", licenses: "Licences", licensesTitle: "Licences and copyright",

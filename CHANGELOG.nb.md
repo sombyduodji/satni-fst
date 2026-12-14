@@ -3,6 +3,12 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.5.1 — 2026-12-13
+
+- **Spillene spiller nå nedlastede uttaler av ordene i dine egne lister.** Et ord uten innebygd lydopptak (for eksempel *čoarbbealli*) var stumt i spillene selv om uttalen allerede lå på enheten. Nå spilles det uten nett, slik som i Øving.
+- **Android:** når Android hadde lukket appen i bakgrunnen, søker den ikke lenger etter et gammelt delt ord når du åpner den igjen; du kommer tilbake dit du var.
+- Den oversatte hilsenen på Hjem bytter språk med en gang.
+
 ## 1.5.0 — 2026-12-13
 
 Egne ordlister, delbare øvelser og spill, sikkerhetskopi, nedlastbar uttale og en ny adresse: **https://satni.somby.fi**.

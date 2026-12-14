@@ -396,6 +396,10 @@ def main():
     # Sivu ei tarvitse file://-osoitteita (tietoturvakatselmus 2026-12-04): oma osoitejärjestelmä on paikallinen, joten
     # oletuksena se saisi lukea tiedostoja file://-osoitteista
     profile.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, False)
+    # Oma osoitejärjestelmä on "paikallinen", ja Qt estää paikalliselta sisällöltä oletuksena kaikki verkkopyynnöt
+    # (ERR_NETWORK_ACCESS_DENIED): äänipaketit ja Divvunin ääntämiset eivät latautuneet työpöytäversiossa (käyttäjä 13.12.).
+    # Sallitut osoitteet rajaa sivun CSP (connect-src, media-src).
+    profile.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True)
 
     handler.desktop_name = "satni-fst" + suffix
     handler.channel = channel

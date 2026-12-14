@@ -744,6 +744,7 @@ function setUiLanguage(code) {
   applyStaticTexts();
   applyExperimental();
   renderSidebar();
+  renderToday();  // etusivun käännetty tervehdys uudella kielellä (testi 13.12.: jäi vanhalle kielelle uudelleenlataukseen asti)
   if (typeof harjLangChanged === "function") harjLangChanged();  // Harjoittele auki: aiheet uudella kielellä (testi 09.12.)
   // Vain kun sanakortti on näkyvissä: etusivulla kielen vaihto ei saa avata edellistä sanaa
   if (db && state.query && !$("word").hidden) searchAgainKeepingWord();

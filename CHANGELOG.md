@@ -3,6 +3,12 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.5.1 — 2026-12-13
+
+- **Games now play downloaded pronunciations of your own list words.** A word that has no built-in recording (for example *čoarbbealli*) stayed silent in games even when its pronunciation was already on the device. It now plays offline, as it does in Practice.
+- **Android:** reopening the app after Android had closed it in the background no longer searches an old shared word again; you return to where you were.
+- The translated greeting on Home now changes language straight away.
+
 ## 1.5.0 — 2026-12-13
 
 Your own word lists, shareable practice and games, a backup file, downloadable pronunciations, and a new address: **https://satni.somby.fi**.
