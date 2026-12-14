@@ -139,9 +139,14 @@ public class MainActivity extends Activity {
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBackOrFinish);
         }
         cleanOldCache();
-        String shared = sharedText(getIntent());
-        boolean voices = voicesFile(getIntent());
-        pendingFile = voices ? null : fileText(getIntent());
+        // Jaettu teksti tai tiedosto vain uudella käynnistyksellä (puhelintesti 13.12., 1.5.1): kun Android oli lopettanut
+        // sovelluksen taustalla, tehtävän alkuperäinen SEND-intentti tuli uudelleen ja vanha jaettu sana haettiin taas,
+        // ja käyttäjän paikka (restoreState) jäi palauttamatta. Viimeisimmistä avattu tai palautettu ikkuna ei jaa uudelleen.
+        boolean fresh = savedInstanceState == null
+                && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0;
+        String shared = fresh ? sharedText(getIntent()) : null;
+        boolean voices = fresh && voicesFile(getIntent());
+        pendingFile = fresh && !voices ? fileText(getIntent()) : null;
         if (shared != null) {
             web.loadUrl(START_URL + "?text=" + Uri.encode(shared));
         } else if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
