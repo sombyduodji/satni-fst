@@ -282,10 +282,15 @@ function showFirstRun() {
     if (!b) return;
     setUiLanguage(b.dataset.lang);
     try { localStorage.removeItem("satni-first-run"); } catch (e) { /* yksityinen tila */ }
+    chosen = true;
     $("first-run").close();
   };
   // Esc ei ohita kielen valintaa
+  let chosen = false;
   $("first-run").oncancel = (e) => e.preventDefault();
+  // Android 11:n WebView sulkee ikkunan Takaisin-näppäimellä cancel-tapahtumasta välittämättä (puhelintesti 14.12.):
+  // avataan heti uudelleen, kunnes kieli on valittu (tämä käsittelijä ennen muita close-kuuntelijoita)
+  $("first-run").onclose = () => { if (!chosen) { try { $("first-run").showModal(); } catch (e) { /* ei avattavissa */ } } };
   try { localStorage.setItem("satni-first-run", "1"); } catch (e) { /* yksityinen tila */ }
   $("first-run").showModal();
 }
@@ -364,7 +369,7 @@ const afterOverlayPop = [];
 const overlayLayerFns = [];   // näkymäkohtaiset kerrokset (sanastot.js, minipeli.js, lauseet.js)
 const isOverlayState = (s) => !!(s && s.satniOverlay);
 const overlayDepth = (s) => (isOverlayState(s) ? s.satniDepth || 1 : 0);
-const OVERLAY_VIEWS = ["peli-view", "sanasto-view", "lause-view", "settings-view", "puu-view", "kielioppi-view"];
+const OVERLAY_VIEWS = ["peli-view", "sanasto-view", "lause-view", "settings-view", "puu-view", "kielioppi-view", "ohje-view"];
 const overlayViewOpen = () => OVERLAY_VIEWS.some((id) => $(id) && !$(id).hidden);
 // Myös valikko (drawer) ja aloitussivun ikkunat (Tietoa, palaute, tuki) ovat kerroksia: ilman omaa merkintää Takaisin
 // valikon ollessa auki poistui Chromessa sovelluksesta (yötesti 2026-11-15)
@@ -372,7 +377,7 @@ const drawerOpen = () => document.body.classList.contains("sidebar-open");
 // Koko näytön näkymän ollessa auki Tab kiertää vain näkymän ja alapalkin sisällä (UI-katselmus 10.12.: Tab karkasi
 // näkymästä alla olevalle sivulle ja piilossa olevaan ☰-painikkeeseen). Ei inert-attribuuttia: ohjelma kohdistaa
 // hakukenttään samalla kun se sulkee näkymän, eikä se saa estyä.
-const FULL_VIEWS = ["peli-view", "settings-view", "puu-view", "sanasto-view", "kielioppi-view", "lause-view", "sent-view", "ocr-view"];
+const FULL_VIEWS = ["peli-view", "settings-view", "puu-view", "ohje-view", "sanasto-view", "kielioppi-view", "lause-view", "sent-view", "ocr-view"];
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey || drawerOpen() || document.querySelector("dialog[open]")) return;
   const open = FULL_VIEWS.map((id) => $(id)).filter((v) => v && !v.hidden && v.getClientRects().length);
@@ -744,6 +749,9 @@ function setUiLanguage(code) {
   applyStaticTexts();
   applyExperimental();
   renderSidebar();
+  renderToday();  // etusivun käännetty tervehdys uudella kielellä (testi 13.12.: jäi vanhalle kielelle uudelleenlataukseen asti)
+  if (typeof sanastoLangChanged === "function") sanastoLangChanged();
+  ocrLangChanged();  // Sanastot auki: uudella kielellä (koko testi 14.12.)
   if (typeof harjLangChanged === "function") harjLangChanged();  // Harjoittele auki: aiheet uudella kielellä (testi 09.12.)
   // Vain kun sanakortti on näkyvissä: etusivulla kielen vaihto ei saa avata edellistä sanaa
   if (db && state.query && !$("word").hidden) searchAgainKeepingWord();
@@ -1366,6 +1374,9 @@ function queryDatabase(query) {
   if (fixed.length) return fixed;
   const li = listIndexRows(query);
   if (li.length) return li;
+  // Tavuviivoin kirjoitettu yhdyssana (guovtte-olbmo-beavddi = guovtteolbmobeavddi; puhelintesti 14.12.: ei osumia)
+  const unhy = String(query).replace(/(?<=\p{L})-(?=\p{L})/gu, "");
+  if (unhy !== String(query) && !/\s/.test(unhy)) { const r = queryDatabase(unhy); if (r.length) return r.map((x) => ({ ...x, spellFix: x.spellFix || unhy })); }
   // Artikkeli tai infinitiivin merkki alussa (the dog, å spise, an apple): haku ilman sitä (yötyö 09.12.: ei löytynyt mitään,
   // vaikka "to eat" ja "dog" löytyivät)
   const strip = { eng: /^(the|a|an|to)\s+(?=\S)/i, nob: /^(å|aa?|en|ei|et)\s+(?=\S)/i }[settings.lang];
@@ -1792,7 +1803,13 @@ function queryDatabaseRaw(query) {
             [r.id, base, capitalize(base)]).map((x) => x.tag);
           return !tags.length || tags.some((tg) => !tg.startsWith("Imprt") || tg === "Imprt+Sg2") ? 1 : 0;
         };
-        const ranked = hits.map((r, i) => [r, canTake(r), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
+        // Korpuksessa esiintyvä sana ennen esiintymätöntä (käyttäjä 14.12.: gullogo = kuuluuko, verbin gullot muoto gullo,
+        // ei harvinainen adverbi gullo "kuulemma", jolla ei ole frekvenssiä)
+        // Vain perusmuotona osunut, korpuksessa esiintymätön sana väistyy (ei vaikuta taivutusmuoto-osumiin: geasason)
+        // ja vain, kun korpuksen sana on eri sanaluokkaa (gullo Adv / gullot V; ei geasa Pron / gii Pron = kenelle)
+        const seenPos = new Set(hits.filter((r) => r.freq > 0).map((r) => r.pos));
+        const seenIn = (r) => (fold(r.sme_lemma) === fold(stem) && !(r.freq > 0) && [...seenPos].some((p) => p !== r.pos) ? 0 : 1);
+        const ranked = hits.map((r, i) => [r, canTake(r), i]).sort((a, b) => b[1] - a[1] || seenIn(b[0]) - seenIn(a[0]) || a[2] - b[2]).map((x) => x[0]);
         return [...ranked.map((r) => ({ ...r, clitics: [...(r.clitics || []), clitic], cliticStem: r.cliticStem || stem })),
           ...results];
       }
@@ -2267,6 +2284,12 @@ function searchNow(query, index = 0, pushHistory = true) {
   if (isSlowWildcard(query)) { wildcardSearch(query, index, pushHistory, run); return; }
   setSearchBusy(null);
   let res = queryDatabase(query);
+  // Tavuviivoin kirjoitettu yhdyssana (guovtte-olbmo-beavddi): haetaan ilman tavuviivoja, jolloin myös yhdyssanan osat
+  // näkyvät (puhelintesti 14.12.: "Ei osumia"); oikeat tavuviivalliset hakusanat (e-poasta) löytyvät jo yllä
+  if (!res.some((r) => r.rank < PREFIX_RANK) && /\p{L}-\p{L}/u.test(query) && !/[*?\s]/.test(query)) {
+    query = query.replace(/(?<=\p{L})-(?=\p{L})/gu, "");
+    res = queryDatabase(query);
+  }
   // Saamen kirjaimet puuttuvat ja vaihtoehtoja on tasan yksi (cahci -> čáhci; QoL 11.12.: ennen iso "Ei osumia" -kortti,
   // vaikka aloitussivun ohje lupaa cahci = čáhci): sana auki suoraan, kortissa "Haettiin: čáhci"
   if (!res.some((r) => r.rank < PREFIX_RANK) && !/[*?\s]/.test(query)) {
@@ -4292,7 +4315,10 @@ function inflectionClassCell(w) {
 // (áhčči, áhči; beana, beatnaga), adjektiivi lisäksi attribuuttimuoto (vielgat, vielgada, attr. vilges), verbi
 // infinitiivi ja preesensin yksikön 1. persoona (dahkat, dagan). Väri asteen mukaan (vahva vihreä, heikko oranssi);
 // napautus avaa Aste-välilehden, jos sanalla on astevaihtelu.
-const PRINCIPAL_TAGS = { N: [["Sg+Nom", "Pl+Nom"], ["Sg+Gen", "Pl+Gen"]], A: [["Sg+Nom"], ["Sg+Gen"], ["Attr"]], V: [["Inf"], ["Ind+Prs+Sg1"]] };
+// Num ja Pron kuten N (máŋga, máŋgga); vain 3. persoonan verbeillä Sg3 (rávdat, rávdá) (käyttäjä 14.12.: astevaihtelun
+// esimerkkimuodot puuttuivat)
+const PRINCIPAL_TAGS = { N: [["Sg+Nom", "Pl+Nom"], ["Sg+Gen", "Pl+Gen"]], A: [["Sg+Nom"], ["Sg+Gen"], ["Attr"]], V: [["Inf"], ["Ind+Prs+Sg1", "Ind+Prs+Sg3"]] };
+PRINCIPAL_TAGS.NUM = PRINCIPAL_TAGS.PRON = PRINCIPAL_TAGS.N;
 // Astevaihtelun konsonanttiaines korostettuna muodossa (áhčči: hčč vihreänä ja alleviivattuna, áhči: hč oranssina).
 // Kohta valitaan vokaalien välistä (painollisen tavun jälkeen); yhdyssanassa viimeinen osuma (sámemánná). Jos
 // kohtaa ei löydy varmasti, muotoa ei korosteta.
@@ -4313,8 +4339,10 @@ function renderPrincipal() {
   for (const alts of tags) {
     const tag = alts.find((x) => state.paradigm.get(x)?.length);
     if (!tag) continue;
-    const f = state.paradigm.get(tag)[0];
-    if (seen.has(f)) continue;
+    // Rinnakkaismuodoista ensimmäinen uusi (Ráste: genetiivi Ráste/Rástte -> Rástte; boandafidnu -> boandafitnu)
+    // Ensimmäisenä hakusana itse, jos se on rinnakkaismuotojen joukossa (leat, ei leahkit)
+    const fs = state.paradigm.get(tag), f = !parts.length && fs.includes(w.sme_lemma) ? w.sme_lemma : fs.find((x) => !seen.has(x));
+    if (!f) continue;
     seen.add(f);
     // Astevaihtelun näyttö pois asetuksista: muodot ilman korostusta (kuten taulukossa)
     const g = settings.showGrade ? state.grades.get(tag + "|" + f) : null;
@@ -5286,9 +5314,9 @@ function renderSidebar() {
   $("menu-history").hidden = menuTab !== "history";
   $("menu-favourites").hidden = menuTab !== "favourites";
   $("fav-count").textContent = settings.favourites.length ? `(${settings.favourites.length})` : "";
-  fill("favourites", settings.favourites, esc(t("noFavourites")));
+  fill("favourites", settings.favourites, `<span class="em-ic" aria-hidden="true">☆</span><b>${esc(t("noFavourites"))}</b><span>${esc(t("noFavouritesHint"))}</span>`);
   // Historiasta 10 viimeisintä; Lisää… näyttää loput, ja valikon avaaminen palauttaa kymmeneen
-  fill("history", historyExpanded ? settings.history : settings.history.slice(0, HISTORY_SHOWN), esc(t("noHistory")));
+  fill("history", historyExpanded ? settings.history : settings.history.slice(0, HISTORY_SHOWN), `<span class="em-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span><b>${esc(t("noHistory"))}</b><span>${esc(t("noHistoryHint"))}</span>`);
   $("history-more").hidden = historyExpanded || settings.history.length <= HISTORY_SHOWN;
   $("history-more").textContent = t("historyAll", settings.history.length);
   $("clear-history").disabled = !settings.history.length;
@@ -5424,6 +5452,7 @@ function closeAllViews() {
   if (!$("settings-view").hidden) { hideSettings(); closed = true; }
   if ($("puu-view") && !$("puu-view").hidden) { hidePuuttuvat(); closed = true; }
   if ($("kielioppi-view") && !$("kielioppi-view").hidden) { hideKielioppi(); closed = true; }
+  if ($("ohje-view") && !$("ohje-view").hidden && typeof hideOhje === "function") { hideOhje(); closed = true; }
   if (!$("sanasto-view").hidden) { closeFormPop(); hideSanastot(); closed = true; }
   if (!$("peli-view").hidden) { hidePeli(); closed = true; }
   if (!$("lause-view").hidden) { $("lause-view").hidden = true; overlayClosed(); closed = true; }
@@ -5440,6 +5469,17 @@ function syncFrame() {
 window.addEventListener("resize", syncFrame);
 window.addEventListener("resize", () => { clearTimeout(fitNavLabels.t); fitNavLabels.t = setTimeout(fitNavLabels, 150); });
 if (typeof ResizeObserver === "function") new ResizeObserver(() => syncFrame()).observe(document.documentElement);  // vierityspalkki tulee tai lähtee
+// Esc sulki näkymän: näppäimistön kohdistus alapalkin nykyiseen välilehteen (leveällä hakukenttään), ei <body>:yn
+// (koko testi 14.12.: kohdistus katosi, Tab alkoi sivun alusta)
+function escRestoreFocus() {
+  setTimeout(() => {
+    const a = document.activeElement;
+    if (a && a !== document.body && a.offsetParent) return;  // joku muu siirsi jo kohdistuksen
+    const nav = document.querySelector('#bottom-nav button.active');
+    const target = nav && nav.offsetParent ? nav : $("search");
+    if (target && target.offsetParent) target.focus({ preventScroll: true });
+  }, 60);
+}
 function syncBottomNav() {
   const nav = $("bottom-nav");
   if (!nav) return;
@@ -5476,7 +5516,22 @@ function textZoomFactor() {
   p.remove();
   return textZoomF || 1;
 }
+// Päivän sana aloitussivulla: pitkä sana pienennetään mahtumaan, ettei se katkea keskeltä (puhelintesti 14.12.: 130 %:lla
+// juovlamuor/ra). Pienin koko 60 % alkuperäisestä; sitä pidempi saa yhä rivittyä.
+function fitWodWord() {
+  const b = document.querySelector(".home-wod-row b");
+  if (!b) return;
+  b.style.fontSize = "";
+  b.style.whiteSpace = "nowrap";
+  const fs = parseFloat(getComputedStyle(b).fontSize), tz = textZoomFactor();
+  if (b.scrollWidth > b.clientWidth + 1 && fs) {
+    const to = Math.max(fs * 0.6, fs * b.clientWidth / b.scrollWidth * 0.97);
+    b.style.fontSize = Math.floor(to / tz * 10) / 10 + "px";
+  }
+  b.style.whiteSpace = b.scrollWidth > b.clientWidth + 1 ? "" : "nowrap";
+}
 function fitNavLabels() {
+  textZoomF = 0;  // tekstikoon vaihto muuttaa Androidin zoomia: mitataan joka kerta (puhelintesti 14.12.: vanha arvo, "Sana…")
   if (typeof letterRowSize === "function") letterRowSize();
   const nav = $("bottom-nav");
   if (!nav) return;
@@ -5487,7 +5542,8 @@ function fitNavLabels() {
     // Tila = painikkeen sisäleveys (span on yhtä leveä kuin tekstinsä), väh. 3 px väli naapuriin (puhelintesti 11.12.:
     // "SanastotHarjoitus" kiinni)
     const b = s.parentElement, bs = getComputedStyle(b);
-    const w = Math.min(s.getBoundingClientRect().width + 3, b.getBoundingClientRect().width - (parseFloat(bs.paddingLeft) + parseFloat(bs.paddingRight)) * pageZoom()) , sw = rg.getBoundingClientRect().width;
+    // Väli naapuriin mitataan painikkeen sisäleveydestä (puhelintesti 15.12.: OnePlus 130 %, "Sanastot" ja "Harjoitus" kiinni)
+    const w = b.getBoundingClientRect().width - (parseFloat(bs.paddingLeft) + parseFloat(bs.paddingRight)) * pageZoom() - 2 , sw = rg.getBoundingClientRect().width;
     if (!w || sw <= w - 3) continue;
     const fs = parseFloat(getComputedStyle(s).fontSize) || 11;
     const tz = textZoomFactor();
@@ -5495,6 +5551,7 @@ function fitNavLabels() {
     // riittänyt "Sanastot"-sanalle, 14 px riittää ja on yhä normaalia suurempi)
     s.style.fontSize = Math.max(8 * Math.min(tz, 1.75) / tz, Math.floor(fs / tz * (w - 3) / sw * 10) / 10) + "px";
   }
+  fitWodWord();
   // Pelien otsikko (QoL 11.12.: 130 %:lla "Gam"): ahtaassa otsikkorivissä kielen lyhenne pois ⚙-painikkeesta
   const ph = $("peli-view")?.querySelector(".sanasto-head"), pt = $("peli-title");
   if (ph && pt && !$("peli-view").hidden) {
@@ -5509,6 +5566,25 @@ document.fonts?.addEventListener?.("loadingdone", () => fitNavLabels());
 function textZoomChanged() { textZoomF = 0; setTimeout(fitNavLabels, 150); setTimeout(fitNavLabels, 700); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) textZoomChanged(); });
 window.satniTextZoomChanged = textZoomChanged;  // Android: MainActivity.onConfigurationChanged (WebView ei saa visibilitychangea)
+function navScrollTop(el) { if (el && el.scrollTop > 0) el.scrollTo({ top: 0, behavior: "smooth" }); }
+function resetNavTab(what) {
+  const backAll = (id) => { for (let i = 0; i < 4 && $(id) && !$(id).hidden; i++) $(id).click(); };
+  if (what === "sanasto") {
+    if (typeof closeFormPop === "function") closeFormPop();
+    if ($("kielioppi-view") && !$("kielioppi-view").hidden && typeof hideKielioppi === "function") hideKielioppi();
+    if (typeof sanastoStopAudio === "function") sanastoStopAudio();
+    backAll("sanasto-back");
+    const q = $("san-q");
+    if (q && q.value) { q.value = ""; q.dispatchEvent(new Event("input", { bubbles: true })); q.blur(); }
+    navScrollTop($("sanasto-body"));
+  } else if (what === "peli") {
+    backAll("peli-back");
+    navScrollTop($("peli-body"));
+  } else if (what === "lause") {
+    if ($("sent-view") && !$("sent-view").hidden) backAll("sent-back");
+    navScrollTop($("lause-view").querySelector(".sanasto-body, .lause-body") || $("lause-view"));
+  } else navScrollTop($(NAV_VIEWS[what]));
+}
 function bindBottomNav() {
   const nav = $("bottom-nav");
   if (!nav) return;
@@ -5516,11 +5592,22 @@ function bindBottomNav() {
   nav.addEventListener("click", (e) => {
     const b = e.target.closest("[data-nav]");
     if (!b) return;
+    // Kosketuksella tai hiirellä painettu välilehti ei jää kohdistetuksi: Androidin Takaisin-näppäin (3 painikkeen
+    // navigointi) näytti muuten valkoisen kohdistuskehän (Nothing 13.12., käyttäjä 14.12.). Näppäimistöllä painettu (detail 0) säilyy.
+    if (e.detail > 0) b.blur();
     const what = b.dataset.nav;
     if (what === "harj") {
       // Jo auki: asetuksissa ei mitään; käynnissä olevasta harjoituksesta takaisin valintaan (testi 10.12.: napautus ei tehnyt mitään)
       if ($("harj") && !$("harj").hidden) {
-        if (typeof harjRun === "undefined" || !harjRun) return;
+        // Uusi napautus avoimeen harjoitukseen palaa valintaan (käyttäjä 13.12.): asetuspaneeli kiinni, tallennetuista
+        // takaisin, ja sivun alkuun
+        if (typeof harjRun === "undefined" || !harjRun) {
+          const el = $("harj"), sh = el.querySelector(".hj2-sheet:not([hidden])");
+          if (sh && typeof harjSheet === "function") harjSheet(false);
+          else if (el.dataset.mode === "saved" || el.querySelector(".hj-runsheet")) { closeHarj(); closeAllViews(); closeDrawer(); whenOverlayHistoryIdle(() => { openHarjAlone(); syncBottomNav(); }); return; }
+          navScrollTop(el); navScrollTop($("sanasto-body"));
+          return;
+        }
         closeHarj(); closeAllViews(); closeDrawer();
         whenOverlayHistoryIdle(() => { openHarjAlone(); syncBottomNav(); });
         return;
@@ -5539,9 +5626,10 @@ function bindBottomNav() {
     }
     // Jo auki (käyttäjä 10.12.: Sulje pois, alapalkki riittää): avoimen näkymän napautus palaa sen alkuun
     // (pelistä pelivalikkoon, listasta Sanastojen aiheisiin) näkymän oman Takaisin-painikkeen kautta
+    // Toinen napautus (käyttäjä 13.12.): aina osion päänäkymään saakka, vaikka oltaisiin monta tasoa syvällä (kielioppi,
+    // sanan kupla, lista, aiheen haku; peli; lauseen erittely), ja päänäkymässä sivun alkuun
     if (what !== "home" && what !== "more" && !$(NAV_VIEWS[what]).hidden) {
-      const back = { peli: "peli-back", sanasto: "sanasto-back" }[what];
-      if (back && $(back) && !$(back).hidden) $(back).click();
+      resetNavTab(what);
       return;
     }
     const closed = closeAllViews();
@@ -5562,6 +5650,7 @@ function bindBottomNav() {
     if (!overlayViewOpen() || !(history.state && history.state.satniOverlay)) return;
     e.preventDefault();
     history.back();
+    escRestoreFocus();
   });
   const watch = new MutationObserver(syncBottomNav);
   for (const id of [...Object.values(NAV_VIEWS), "settings-view", "lause-btn", "ocr-btn", "peli-btn"]) watch.observe($(id), { attributes: true, attributeFilter: ["hidden"] });
@@ -5575,7 +5664,12 @@ function bindBottomNav() {
     // Lisäksi tekstikenttä kohdistettuna: pelkkä matalampi ikkuna (jaettu näyttö, matala selainikkuna) ei ole
     // näppäimistö, eikä palkki saa silloin kadota (yötesti 2026-11-16)
     const el = document.activeElement, typing = !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
-    document.body.classList.toggle("kbd-open", typing && h < tallest[w] - 150);
+    const open = typing && h < tallest[w] - 150;
+    document.body.classList.toggle("kbd-open", open);
+    // Varmistus (käyttäjä 13.12.: alapalkki jäi piiloon puhelimen Chromessa, kun näppäimistön sulkeutumisesta ei tullut
+    // tapahtumaa): palkin ollessa piilossa tarkistetaan tilanne puolen sekunnin välein, kunnes näppäimistö on kiinni
+    clearTimeout(checkKeyboard.t);
+    if (open) checkKeyboard.t = setTimeout(checkKeyboard, 500);
   };
   window.addEventListener("resize", checkKeyboard);
   document.addEventListener("focusin", checkKeyboard);
@@ -5591,7 +5685,8 @@ function bindBottomNav() {
 // muualla (selain, työpöytä) koko sivun CSS-zoom; "system" = 100 % (selaimen oma zoomaus toimii kuten ennenkin)
 function applyTextSize() {
   setTimeout(syncFrame, 50);  // CSS-zoom siirtää palstaa
-  setTimeout(fitNavLabels, 120); setTimeout(fitNavLabels, 400);  // alapalkin tekstit uudelle koolle (Androidissa natiivi zoom vaihtuu hetken päästä)
+  for (const ms of [120, 400, 1000, 2000]) setTimeout(fitNavLabels, ms);  // (puhelintesti 14.12.: OnePlus/Android 11 vaihtaa zoomin hitaammin, "Sana…")
+  // alapalkin tekstit uudelle koolle (Androidissa natiivi zoom vaihtuu hetken päästä)
   setTimeout(refitSearchPlaceholder, 200);  // Androidin tekstin zoomaus vaihtuu natiivisti hetken päästä
   const v = settings.textSize || "system";
   if (window.SatniApp && window.SatniApp.setTextZoom) {
@@ -5726,9 +5821,10 @@ function renderSettingsSummary() {
 }
 // Lause suomeksi ja norjaksi (käyttäjä 08.12.: "make it work on Norwegian too"); norjaksi saame -> norja (kuvan lausekone),
 // englanniksi ei (englannin käännökset enimmäkseen konekäännöksiä)
-// Englanti -> saame (lauseet-en.js, 09.12.): kokeilu vain DEV-versiossa
+// Englanti -> saame (lauseet-en.js, 09.12.): kaikissa versioissa 1.6.0:sta (käyttäjä 14.12.)
 // Englannin Lause: DEV ja BETA (09.12.: englanti samanveroiseksi; julkaistuun versioon, kun laatu on mitattu käyttäjän kanssa)
-const lauseEnOk = () => typeof lauseEnTranslate === "function" && ["DEV", "BETA"].includes(channelTag(window.SATNI_VERSION));
+// Englanti myös julkaistussa versiossa (käyttäjä 14.12.: 1.5.0:n muutosloki lupasi sen, mutta se oli vain DEV/BETA-kokeilu)
+const lauseEnOk = () => typeof lauseEnTranslate === "function";
 function lauseUiOk() { return settings.uiLang === "fi" || settings.uiLang === "nb" || (settings.uiLang === "en" && lauseEnOk()); }
 function bindSettings() {
   $("settings-btn").onclick = openSettings;
@@ -7000,6 +7096,21 @@ function ocrMatches(r, from) {
   return words;
 }
 
+// Käyttöliittymän kieli vaihtui kuvanäkymän ollessa auki: tilarivi uudella kielellä ja sanan kupla kiinni (avautuu
+// uudella kielellä; puhelintesti 14.12.: jäi edelliselle kielelle)
+// Puhelimessa kieli vaihdetaan Asetuksista, jolloin Kuva-näkymä on piilossa (puhelintesti 15.12.): päivitys odottaa,
+// kunnes näkymä tulee taas näkyviin
+let ocrLangDirty = false;
+function ocrLangChanged() {
+  if (!ocr || !ocr.r || typeof ocr.statusOf !== "function") return;
+  if ($("ocr-view").hidden) { ocrLangDirty = true; return; }
+  ocrLangDirty = false;
+  ocr.status = ocr.statusOf();
+  $("ocr-bubble").hidden = true;
+  layoutOcr(false);
+}
+if ($("ocr-view")) new MutationObserver(() => { if (ocrLangDirty && !$("ocr-view").hidden) ocrLangChanged(); })
+  .observe($("ocr-view"), { attributes: true, attributeFilter: ["hidden"] });
 function analyzeOcr() {
   const { r } = ocr;
   let words = ocrMatches(r, settings.ocrFrom), switched = false;
@@ -7076,8 +7187,9 @@ function analyzeOcr() {
     });
   ocr.words = [...words, ...unknown];
   ocr.picked = null;
-  ocr.status = (!r.words.length ? t("ocrNoText") : found ? t("ocrFound", found) : t("ocrNoWords")) +
+  ocr.statusOf = () => (!r.words.length ? t("ocrNoText") : found ? t("ocrFound", found) : t("ocrNoWords")) +
     (switched ? ` · ${t("ocrDirSwitched")}` : "");
+  ocr.status = ocr.statusOf();
   $("ocr-bubble").hidden = true;
   // Sama kuva jo näkyvissä (ocrResult, suunnan vaihto, toinen luku): vain merkinnät vaihtuvat. Kuvan luominen
   // uudelleen dekoodasi sen joka kerta (puhelimen grafiikkamuisti +45 Mt, Samsung 2026-11-20) ja välähti.
@@ -7721,6 +7833,8 @@ function lauseSmeBuild(text, choice, x0 = 20, caps0 = null) {
   // Roomalainen numero (gov. 1.5 (II), oassi III): ei sanaksi (II = kieltoverbi ii); ei, jos koko teksti on isoilla
   const caps = caps0 ?? !/\p{Ll}/u.test(text);
   for (const t of text.split(/\s+/).filter(Boolean)) {
+    // Erillinen ajatusviiva edellisen sanan välimerkiksi (muuten se katosi käännöksestä; koko testi 14.12.)
+    if (/^[–—-]$/.test(t) && words.length) { words[words.length - 1].t += " " + t; continue; }
     const clean = t.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "");
     words.push({ t, clean, cx: x, cy: 100, w: 0, h: 40, a: 0, roman: !caps && /^[IVXLC]{2,}$/.test(clean) });
     x += 100;
@@ -7944,7 +8058,9 @@ function sentTokensInner(raw) {
     // leat enintään kolme sanaa ennen (eaba leat vel ráđđádallan = eivät ole vielä neuvotelleet)
     const pw3 = n > 2 ? ocr.words.find((x) => x.cx === rows[n - 3].cx && x.cy === rows[n - 3].cy) : null;
     const afterLeat = [pw, pw2, pw3].some((x) => x && SME_LEAT.has(lem(x)));
-    const punct = (r.t.match(/[.,!?:;)"”»]+$/) || [""])[0], lead = (r.t.match(/^[(«"“„]+/) || [""])[0];  // ( alussa (yötyö 10.12.)
+    // Sanojen välinen ajatusviiva (Eadni – áhčči) liitetään edelliseen sanaan lauseSmeBuildissa: " –" perään (koko testi 14.12.)
+    const dash = (r.t.match(/ [–—-]$/) || [""])[0], tt = dash ? r.t.slice(0, -dash.length) : r.t;
+    const punct = (tt.match(/[.,!?:;)"”»]+$/) || [""])[0] + dash, lead = (r.t.match(/^[(«"“„]+/) || [""])[0];  // ( alussa (yötyö 10.12.)
     const tok = { t: r.t, clean: r.clean, cx: r.cx, cy: r.cy, w: r.w, h: r.h, a: r.a, punct, lead, word: w ? w.word : (r.clean || r.t).toLowerCase() };
     // Versaali (SÁMEDIGGI) tunnistetaan kuin pienaakkosin; tuntematon versaali (TV, CD, NRK) jää sellaisenaan kuten nimi
     const allCaps = /^\p{Lu}/u.test(r.clean || "") && !capWord(r.clean || "");
@@ -8015,7 +8131,7 @@ function sentTokensInner(raw) {
       const opts = [...(pref ? [...(pt.length ? translationOfForm(pw, pt, null, [pref]).split(" / ") : []), pref] : []), ...(g.form ? g.form.split(" / ") : []), ...splitList(g.trans).map(strip), ...(g.alt ? [g.alt.text] : [])]
         .map((x) => x.trim()).filter(Boolean);
       const verb = settings.ocrFrom === "sme" && settings.lang === ocrTo() ? sentVerbForms(g, w.word, prevP, prevLemma, negFar) : null;
-      tok.opts = verb ? [...new Set([...verb, ...opts.filter((o) => !g.form || !g.form.split(" / ").includes(o))])] : sentNegOrder([...new Set(opts)], prev);
+      tok.opts = verb ? [...new Set([...verb, ...opts.filter((o) => !g.form || !g.form.split(" / ").includes(o)).map((o) => verb.altOf?.get(o) || o)])] : sentNegOrder([...new Set(opts)], prev);
       tok.lemma = g.lemma || "";
       // Kysyvä verbi + pronomini perässä: persoonaan sopiva muoto ensin (Bohtetgo don = Tulitko sinä / Kom du; yötyö 10.12.)
       const qP = prevP !== prev && n + 1 < rows.length && (rows[n + 1].clean === prevP || (rows[n + 2]?.clean || "").toLowerCase() === prevP) && SME_PRON[prevP];
@@ -8056,7 +8172,8 @@ function sentTokensInner(raw) {
       }
       // Iso alkukirjain keskellä lausetta (Siiddas = Siida-museo, ei "kotona"): oletuksena sana sellaisenaan, käännös valittavissa
       // Virkkeen alussa (edellinen sana päättyy . ! ? :) käännös kuten lauseen ensimmäisellä sanalla
-      if (cap && n > 0 && !/[.!?:]$/.test(rows[n - 1].t || "") && !tok.name && !g.prop) tok.opts = [r.clean, ...tok.opts];
+      // Persoonapronomini ei ole nimi (puhelintesti 14.12.: "ja Mun" jäi kääntämättä)
+      if (cap && n > 0 && !/[.!?:]$/.test(rows[n - 1].t || "") && !tok.name && !g.prop && !SME_PRON[(r.clean || "").toLowerCase()]) tok.opts = [r.clean, ...tok.opts];
     }
     // Tuntematon yhdyssana (prográmma + fitnodat): osien käännökset ehdotukseksi
     if (tok.unknown && sentCanSplit() && !hy) {
@@ -10052,6 +10169,17 @@ function sentVerbForms(g, word, prev, prevLemma, negFar = false) {
   pairs.splice(0, pairs.length, ...negOnly);
   const out = [...new Set(pairs.map(([, x]) => x))];
   out.tagOf = new Map(pairs.map(([tag, x]) => [x, tag]).reverse());  // teksti -> tagi (lauseyhteyden säännöt)
+  // Muut merkitykset samassa muodossa (puhelintesti 14.12.: valittu "kulkea" tuli perusmuotona, "Me kulkea huomenna")
+  out.altOf = new Map();
+  if (pairs.length) {
+    const top = pairs[0][0];
+    for (const b of list) {
+      if (b === base || /\s/.test(b)) continue;
+      let x = translationOfForm(data.word, [top], null, [b]).split(" / ")[0].trim();
+      if (neg) x = x.replace(/^\(ei\)\s+/, "");
+      if (x && x !== b) out.altOf.set(b, x);
+    }
+  }
   return out.length ? out : null;
 }
 // Jokerihaku sanan korjauskenttään (*oahkkinb*lvalusa, sámi?): enintään viisi yleisintä sanaa ja niiden täsmäävä muoto.
@@ -12321,6 +12449,21 @@ function openShared(text) {
     if (lk) window.omRoute(lk[0]); else window.omOpenFileText(text);
     return true;
   }
+  // Jaetun sanan linkki (Jaa sana: …/app/#/sana/beana[/2]); App Linksin kautta kaikki ne avautuvat sovelluksessa
+  // (puhelintesti 14.12.: avasi aloitussivun, koska linkki poistettiin hakutekstistä)
+  const sk = text.match(/#\/sana\/([^\s/#?&]+)(?:\/(\d+))?/);
+  if (sk && (typeof omOwnLinkHost !== "function" || omOwnLinkHost(text))) {
+    if (!db) { pendingShared = text; return false; }
+    while (closeOpenDialog()) { /* jaettu sana edelle */ }
+    closeDrawer();
+    if (typeof sanastoCardHash !== "undefined") sanastoCardHash = null;
+    if (closeAllViews()) syncBottomNav();
+    const w = safeDecode(sk[1]).slice(0, 200);
+    $("search").value = w;
+    search(w, Number(sk[2] || 0));
+    window.scrollTo(0, 0);
+    return true;
+  }
   text = text.slice(0, 4000);
   const plain = cleanQuery(text).replace(/https?:\/\/\S+/g, " ").split(/\s+/).filter(Boolean);
   const words = plain.map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")).filter(Boolean).slice(0, SHARE_MAX_WORDS);
@@ -12686,18 +12829,27 @@ function bindEvents() {
     histLong = false;
     if (!a) return;
     a.classList.add("pressing");
-    histPress = setTimeout(() => {
-      histLong = true;
-      const w = safeDecode(a.getAttribute("href").replace("#/sana/", ""));
-      settings.history = settings.history.filter((x) => x !== w);
-      saveSettings();
-      renderSidebar();
-      toast(t("historyRemoved", w), 2500);
-    }, 600);
+    histPress = setTimeout(() => histRemove(a), 600);
   });
+  const histRemove = (a) => {
+    if (histLong) return;
+    histLong = true;
+    const w = safeDecode(a.getAttribute("href").replace("#/sana/", ""));
+    settings.history = settings.history.filter((x) => x !== w);
+    saveSettings();
+    renderSidebar();
+    toast(t("historyRemoved", w), 2500);
+  };
   for (const ev of ["pointerup", "pointerleave", "pointercancel"]) $("history").addEventListener(ev, histCancel);
   $("history").addEventListener("click", (e) => { if (histLong) { e.preventDefault(); e.stopPropagation(); histLong = false; } }, true);
-  $("history").addEventListener("contextmenu", (e) => { if (e.target.closest("li a")) e.preventDefault(); });
+  // Androidin WebView peruu osoitinpainalluksen linkin omalla pitkällä painalluksella (puhelintesti 14.12.): sen
+  // contextmenu-tapahtuma poistaa sanan samoin
+  $("history").addEventListener("contextmenu", (e) => {
+    const a = e.target.closest("li a");
+    if (!a) return;
+    e.preventDefault();
+    if (e.pointerType !== "mouse" && (IS_ANDROID || e.pointerType === "touch")) { clearTimeout(histPress); histRemove(a); }
+  });
   $("clear-history-cancel").onclick = () => $("clear-history-dlg").close();
   $("no-mail-cancel").onclick = () => $("no-mail-dlg").close();
   // Sanaparin sirut ja yhden sanan muoto avaavat sanan oman kortin; Takaisin palaa sanapariin (historia)
@@ -12888,7 +13040,7 @@ function pxRefresh() {
 // käytettäessä fokus siirtyy avattuun näkymään, pysyy siinä uudelleenpiirron jälkeen (sama painike tai näkymän
 // pääpainike) ja palaa suljettaessa avanneeseen painikkeeseen. Kosketus- ja hiirikäytössä fokusta ei siirretä.
 function bindViewFocus() {
-  const views = ["peli-view", "sanasto-view", "lause-view", "settings-view", "puu-view", "kielioppi-view"].map($).filter(Boolean);
+  const views = ["peli-view", "sanasto-view", "lause-view", "settings-view", "puu-view", "kielioppi-view", "ohje-view"].map($).filter(Boolean);
   const shell = [".topbar", ".searchbar", ".layout"].map((s) => document.querySelector(s)).filter(Boolean);
   let kbd = false, opener = null, lastKey = null, autoFocused = null;
   document.addEventListener("keydown", (e) => { if (["Tab", "Enter", " ", "Escape", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) kbd = true; }, true);

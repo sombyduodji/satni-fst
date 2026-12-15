@@ -3,6 +3,30 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.6.0 — ikke utgitt
+
+- **Brukerveiledning i appen** (*Mer → Brukerveiledning*): hurtigguide og full veiledning på finsk, norsk og engelsk, med innholdsfortegnelse og *Åpne*-knapper som tar deg rett til riktig side.
+- **Lause på engelsk:** setningsoversettelse virker nå også med engelsk brukergrensesnitt (engelsk → nordsamisk og nordsamisk → engelsk).
+- **Øvingen fortsetter der du slapp:** *Fortsett* starter fra samme kort og runde, ikke fra begynnelsen. *Øving*-knappen i en ordliste starter øvingen med en gang.
+- **Spill:** et ord du svarte feil på, kommer tilbake noen spørsmål senere og må besvares riktig to ganger (også i spillet med tre liv og i 60-sekundersutfordringen). Tilbake under svartilbakemeldingen går ut av spillet med en gang.
+- **Delte lister:** ny dialog *Åpne delt lenke* (lim inn, åpne, QR-bilde eller fil). Har du allerede samme liste, i hvilken som helst rekkefølge, åpnes din egen liste; har den delte flere ord, kan du legge til de manglende eller lagre den som ny liste.
+- **Navigering:** et nytt trykk på gjeldende fane i bunnlinjen går tilbake til hovedvisningen for den delen. *Mer*-menyen har ny utforming, og tom historikk og tomme favoritter viser et hint.
+- **Android:** lenker til satni.somby.fi åpnes rett i appen (Android 12 og nyere). Nettbrett og utbrettede sammenleggbare telefoner roterer fritt; telefoner holder seg i stående format.
+- **99 nye finske oversettelser** fra en nordsamisk morsmålsbruker (for eksempel *telefončoahkkin* = puhelinkokous, *bálges* = paliskunta).
+- **Sikkerhetskopi:** sammenslåing beholder sendte *Hjelp med oversettelser*-svar. En flyttelenke sier nå at dataene kommer fra en lenke.
+- **Sikkerhet:** skrivebordsappen sender også innholdssikkerhetsregelen som header, og på Linux er Chromiums sandkasse på der systemet tillater det.
+- **Ordkort:** stadievekslingslinjen viser en sterk og en svak eksempelform for hvert ord (*leat, lean*; *máŋga, máŋgga*). En form med spørrepartikkel åpner verbet først (*gullogo* → *gullot*).
+- **Søk:** et sammensatt ord skrevet med bindestreker blir funnet (*boazo-guohtun* → *boazoguohtun*). En delt ordlenke (…/app/#/sana/…) åpner ordkortet i appen.
+- **Lause:** *Mun* med stor forbokstav midt i en setning blir oversatt, en tankestrek mellom ord beholdes, og de andre betydningene av et verb tilbys i samme form (*Mii mannat* → *vi går*, *vi reiser*).
+- **Brukerveiledning:** hvordan du legger nettappen på Hjem-skjermen på iPhone og iPad.
+- Rettelser: bunnlinjen kommer tilbake etter at tastaturet lukkes i mobilnettlesere; ingen fokusring på en fane etter Tilbake-tasten; Esc lukker hjelpe- og innstillingsvinduer først; et dobbelttrykk på *Neste* i Øving hopper ikke lenger over et kort; lyttespillet tilbyr egne lister med nedlastet lyd; listens *Spill*-knapp starter det valgte spillet; språkvalget ved første oppstart kan ikke lukkes uten å velge; bunnlinjens tekster får plass igjen etter endret tekststørrelse; et langt trykk fjerner et ord fra menyhistorikken på Android; spillstatistikken sier *beste resultat*.
+
+## 1.5.1 — 2026-12-13
+
+- **Spillene spiller nå nedlastede uttaler av ordene i dine egne lister.** Et ord uten innebygd lydopptak (for eksempel *čoarbbealli*) var stumt i spillene selv om uttalen allerede lå på enheten. Nå spilles det uten nett, slik som i Øving.
+- **Android:** når Android hadde lukket appen i bakgrunnen, søker den ikke lenger etter et gammelt delt ord når du åpner den igjen; du kommer tilbake dit du var.
+- Den oversatte hilsenen på Hjem bytter språk med en gang.
+
 ## 1.5.0 — 2026-12-13
 
 Egne ordlister, delbare øvelser og spill, sikkerhetskopi, nedlastbar uttale og en ny adresse: **https://satni.somby.fi**.

@@ -222,7 +222,7 @@ const UI_TEXTS = {
       <p>Testissä Wiktionaryn saame–saksa-sanoja vasten noin 80 % kolmen lähteen ja noin 94 % neljän tai useamman lähteen sanoista
       oli sama tai synonyymi. Testisanoja oli vain noin 800, joten luku on suuntaa antava. Sanakortissa näkyy saksa (≈) ja
       lähteiden määrä, ja saksan sanalla voi hakea.</p>`,
-    noFavourites: "Ei vielä suosikkeja", noHistory: "Ei hakuja",
+    noFavourites: "Ei vielä suosikkeja", noHistory: "Ei hakuja", noHistoryHint: "Hakemasi sanat näkyvät tässä.", noFavouritesHint: "Lisää sana suosikiksi sanakortin tähdellä.",
     addFavourite: "Lisää suosikkeihin", removeFavourite: "Poista suosikeista",
     loadingTitle: "Ladataan sanakirjaa…",
     loadingText: "Ensimmäisellä kerralla ladataan sanakirja, noin 55 Mt. Sen jälkeen se toimii myös ilman verkkoyhteyttä. Wi-Fi-yhteydellä myös taivutusmuodot ja äänet ladataan taustalla (yhteensä noin 150 Mt).",
@@ -366,7 +366,7 @@ const UI_TEXTS = {
     // Tietoa-ikkuna. Ääntämisen kuvaus on sovittu Divvunin kanssa (2026-10-29), älä muuta sisältöä.
     aboutWeb: (v) => (v ? `Versio ${v} (web)` : "Web-versio"), aboutDesktop: (v) => `Versio ${v} (työpöytä)`,
     aboutAndroid: (v) => `Versio ${v} (Android)`,
-    home: "Aloitussivulle", madeBy: "Tekijä:", openLinkMenu: "Avaa linkki", sendFeedback: "Lähetä palautetta", feedbackIntro: "Virheet, puuttuvat sanat, käännöskorjaukset ja ideat ovat tervetulleita.", feedbackOpenMail: "Avaa sähköposti", feedbackGithub: "Tee ilmoitus GitHubissa", feedbackSubject: "Sátni FST -palaute", support: "Osallistu ja tue",
+    home: "Aloitussivulle", madeBy: "Tekijä:", openLinkMenu: "Avaa linkki", guideMenu: "Käyttöohje", guideMenuTitle: "Käyttöohje", sendFeedback: "Lähetä palautetta", feedbackIntro: "Virheet, puuttuvat sanat, käännöskorjaukset ja ideat ovat tervetulleita.", feedbackOpenMail: "Avaa sähköposti", feedbackGithub: "Tee ilmoitus GitHubissa", feedbackSubject: "Sátni FST -palaute", support: "Osallistu ja tue",
     aboutBody: `<p class="about-tagline">Pohjoissaamen taivutin ja sanakirja, joka perustuu avoimeen lähdekoodiin.</p>
       <h3>Tekijä</h3>
       <p><strong>Juha Somby</strong><br>
@@ -609,7 +609,7 @@ const UI_TEXTS = {
       <p>I en test mot Wiktionarys samisk–tyske ord var rundt 80 % av ordene med tre kilder og rundt 94 % med fire eller flere
       like eller synonymer. Testen hadde bare rundt 800 ord, så tallet er omtrentlig. Ordkortet viser tysk (≈) og antall
       kilder, og du kan søke med det tyske ordet.</p>`,
-    noFavourites: "Ingen favoritter ennå", noHistory: "Ingen søk",
+    noFavourites: "Ingen favoritter ennå", noHistory: "Ingen søk", noHistoryHint: "Ordene du søker på, vises her.", noFavouritesHint: "Legg til et ord med stjernen på ordkortet.",
     addFavourite: "Legg til i favoritter", removeFavourite: "Fjern fra favoritter",
     loadingTitle: "Laster ordboken…",
     loadingText: "Første gang lastes ordboken ned, ca. 55 MB. Deretter fungerer den også uten nettilkobling. På Wi-Fi lastes også bøyningsformer og lyder ned i bakgrunnen (ca. 150 MB i alt).",
@@ -750,7 +750,7 @@ const UI_TEXTS = {
     // Oversettelse av den finske teksten som er avtalt med Divvun (2026-10-29)
     aboutWeb: (v) => (v ? `Versjon ${v} (nett)` : "Nettversjon"), aboutDesktop: (v) => `Versjon ${v} (skrivebord)`,
     aboutAndroid: (v) => `Versjon ${v} (Android)`,
-    home: "Til startsiden", madeBy: "Laget av", openLinkMenu: "Åpne lenke", sendFeedback: "Send tilbakemelding", feedbackIntro: "Feil, manglende ord, rettelser av oversettelser og ideer er velkomne.", feedbackOpenMail: "Åpne e-post", feedbackGithub: "Meld fra på GitHub", feedbackSubject: "Tilbakemelding om Sátni FST", support: "Bidra og støtt",
+    home: "Til startsiden", madeBy: "Laget av", openLinkMenu: "Åpne lenke", guideMenu: "Veiledning", guideMenuTitle: "Brukerveiledning", sendFeedback: "Send tilbakemelding", feedbackIntro: "Feil, manglende ord, rettelser av oversettelser og ideer er velkomne.", feedbackOpenMail: "Åpne e-post", feedbackGithub: "Meld fra på GitHub", feedbackSubject: "Tilbakemelding om Sátni FST", support: "Bidra og støtt",
     aboutBody: `<p class="about-tagline">Nordsamisk bøyingsverktøy og ordbok basert på åpen kildekode.</p>
       <h3>Laget av</h3>
       <p><strong>Juha Somby</strong><br>
@@ -845,7 +845,7 @@ UI_TEXTS.en = {
     a photo, and the dictionary words are marked in it. Tap a word to see its translation. With <b>Choose words yourself</b>
     you can paint or circle the words you want with a finger.</p>
     <p>Choose the photo language with the language button: North Sámi, and Inari and Skolt Sámi if they are turned on in
-    the settings. In the English user interface, translating a whole sentence is not available.</p>
+    the settings.</p>
     <p>The text is recognised on the phone with Google's ML Kit. Unknown Sámi words are read once more with the National
     Library of Norway's Sámi text recognition model (Tesseract), also on the phone. The photo never leaves the device,
     and ML Kit's sending of usage statistics to Google is turned off.</p>`,
@@ -994,7 +994,7 @@ UI_TEXTS.en = {
     <p>In a test against Wiktionary's Sámi–German words, about 80 % of the words with three sources and about 94 % with four
     or more were the same or a synonym. The test had only about 800 words, so the figure is approximate. The word card shows
     German (≈) and the number of sources, and you can search with the German word.</p>`,
-  noFavourites: "No favourites yet", noHistory: "No searches",
+  noFavourites: "No favourites yet", noHistory: "No searches", noHistoryHint: "Words you look up appear here.", noFavouritesHint: "Add a word with the star on its word card.",
   addFavourite: "Add to favourites", removeFavourite: "Remove from favourites",
   loadingTitle: "Loading the dictionary…",
   loadingText: "The first time, the dictionary is downloaded, about 55 MB. After that, it also works offline. On Wi-Fi, word forms and sounds are also downloaded in the background (about 150 MB in total).",
@@ -1134,7 +1134,7 @@ UI_TEXTS.en = {
   // Tietoa-ikkuna. Ääntämisen kuvaus on sovittu Divvunin kanssa (2026-10-29), älä muuta sisältöä.
   aboutWeb: (v) => (v ? `Version ${v} (web)` : "Web version"), aboutDesktop: (v) => `Version ${v} (desktop)`,
   aboutAndroid: (v) => `Version ${v} (Android)`,
-  home: "To the start page", madeBy: "Made by:", openLinkMenu: "Open link", sendFeedback: "Send feedback", feedbackIntro: "Errors, missing words, translation fixes and ideas are welcome.", feedbackOpenMail: "Open email", feedbackGithub: "Report on GitHub", feedbackSubject: "Sátni FST feedback", support: "Take part and support",
+  home: "To the start page", madeBy: "Made by:", openLinkMenu: "Open link", guideMenu: "User guide", guideMenuTitle: "User guide", sendFeedback: "Send feedback", feedbackIntro: "Errors, missing words, translation fixes and ideas are welcome.", feedbackOpenMail: "Open email", feedbackGithub: "Report on GitHub", feedbackSubject: "Sátni FST feedback", support: "Take part and support",
   aboutBody: `<p class="about-tagline">A North Sámi inflector and dictionary based on open-source software.</p>
     <h3>Author</h3>
     <p><strong>Juha Somby</strong><br>

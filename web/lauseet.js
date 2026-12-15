@@ -1566,8 +1566,9 @@ function openLause() {
 }
 function lauseClear() { $("lause-clear").hidden = !$("lause-input").value; }
 function lauseFocus(input) {
-  // Valmiin lauseen kohdalla ei avata näppäimistöä sanojen päälle
-  if (!input.value.trim()) input.focus();
+  // Näppäimistö aukeaa vain, kun käyttäjä napauttaa tekstikenttää (käyttäjä 15.12.): välilehden avaus tai suunnan vaihto ei
+  // tuo sitä esiin. Tietokoneella (hiiri, ei kosketusta) kohdistus säilyy, koska se ei peitä mitään.
+  if (!input.value.trim() && !matchMedia("(pointer: coarse)").matches) input.focus();
 }
 
 // Takaisin-ele ja Esc: ensin pieni sanakortti, sitten sanan valikko, sitten näkymä (MainActivity.goBackOrFinish kutsuu closeOcr:ia)

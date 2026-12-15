@@ -64,6 +64,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        applyOrientation(getResources().getConfiguration());
         web = new WebView(this);
         // Android 15 piirtää sovelluksen tilarivin ja navigointipalkin alle: sisältö niiden väliin.
         // Reunus asetetaan ympäröivälle kehykselle, koska WebView ei huomioi omaa reunustaan.
@@ -139,9 +140,14 @@ public class MainActivity extends Activity {
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBackOrFinish);
         }
         cleanOldCache();
-        String shared = sharedText(getIntent());
-        boolean voices = voicesFile(getIntent());
-        pendingFile = voices ? null : fileText(getIntent());
+        // Jaettu teksti tai tiedosto vain uudella käynnistyksellä (puhelintesti 13.12., 1.5.1): kun Android oli lopettanut
+        // sovelluksen taustalla, tehtävän alkuperäinen SEND-intentti tuli uudelleen ja vanha jaettu sana haettiin taas,
+        // ja käyttäjän paikka (restoreState) jäi palauttamatta. Viimeisimmistä avattu tai palautettu ikkuna ei jaa uudelleen.
+        boolean fresh = savedInstanceState == null
+                && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0;
+        String shared = fresh ? sharedText(getIntent()) : null;
+        boolean voices = fresh && voicesFile(getIntent());
+        pendingFile = fresh && !voices ? fileText(getIntent()) : null;
         if (shared != null) {
             web.loadUrl(START_URL + "?text=" + Uri.encode(shared));
         } else if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
@@ -462,9 +468,18 @@ public class MainActivity extends Activity {
     @Override
     public void onConfigurationChanged(android.content.res.Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        applyOrientation(newConfig);  // taittopuhelin avattu tai suljettu: puhelin- tai taulutettuasento
         applyTextZoom(getPreferences(MODE_PRIVATE).getInt(PREF_TEXT_ZOOM, -1));
         // Alapalkin tekstit sovitetaan uuteen kokoon (outo testi 11.12.: 200 %:lla "Sanas…", kunnes sovellus käynnistettiin uudelleen)
         web.evaluateJavascript("window.satniTextZoomChanged && satniTextZoomChanged()", null);
+    }
+
+    /** Pystylukitus vain puhelimille (käyttäjä 14.12., 1.6.0): manifestin portrait jäi 11.12. alkaen myös taulutettuihin,
+     *  ja Android 15:ssä ja vanhemmissa vaakataulutetulla sovellus näkyi kapeana palkkina. Leveä näyttö (lyhyempi sivu
+     *  vähintään 600 dp: taulutetut, avatut taittopuhelimet) kääntyy vapaasti, myös pelissä (korkeutta riittää). */
+    private void applyOrientation(android.content.res.Configuration c) {
+        setRequestedOrientation(c.smallestScreenWidthDp >= 600 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
     }
 
     @Override
@@ -737,8 +752,8 @@ public class MainActivity extends Activity {
          *  alle. Lukitus kun pelinäkymä avautuu, vapautus kun se sulkeutuu (web/minipeli.js tarkkailee näkymää). */
         @android.webkit.JavascriptInterface
         public void lockPortrait(boolean on) {
-            // Koko sovellus on nyt pystyssä (AndroidManifest, käyttäjä 11.12.): vapautus palaa pystyasentoon
-            runOnUiThread(() -> setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT));
+            // Puhelin aina pystyssä (AndroidManifest, käyttäjä 11.12.), taulutettu vapaa (käyttäjä 14.12.)
+            runOnUiThread(() -> applyOrientation(getResources().getConfiguration()));
         }
 
         /** Natiivi soitin vain Android 10+:lla: MediaPlayer soittaa Ogg Opus -tiedostoja vasta siitä alkaen. Vanhemmilla

@@ -108,6 +108,7 @@ function renderHome() {
     ${homeList(t("favourites").replace(/^★\s*/, "★ "), favs, settings.favourites.length, "favourites")}
     ${homePxCard()}
     <button type="button" class="home-auta" data-puu-open>${'<span class="home-ic i-help">' + svg("help") + "</span>"}<span><b>${esc(t("puuHelp"))}</b></span><span class="home-ar" aria-hidden="true">›</span></button>`;
+  requestAnimationFrame(() => typeof fitWodWord === "function" && fitWodWord());  // pitkä päivän sana mahtumaan (130 %)
   for (const b of box.querySelectorAll("[data-puu-open]")) b.onclick = () => openPuuttuvat();
   const nb = box.querySelector("[data-home-next]"); if (nb && nx) nb.onclick = (e) => { e.stopPropagation(); nx.go(); };
 }

@@ -210,7 +210,7 @@ function openHarjAlone() {
   openSanastot();
   openHarj(null);
 }
-function openHarj(listId) {
+function openHarj(listId, start = false) {
   if (!harjAvailable()) return;
   sanastoStopAudio();
   closeFormPop();
@@ -223,8 +223,11 @@ function openHarj(listId) {
     let first = false;
     try { first = !localStorage.getItem(HARJ_STORE); } catch (e) { /* yksityinen tila */ }
     const pre = listId ? known : first ? HARJ_DEFAULT.lists.filter((id) => harjIndex.lists.some((l) => l.id === id)) : [];
+    // Listan Harjoitus-painike aloittaa heti (käyttäjä 13.12.): listan sanat viimeksi käytetyillä asetuksilla. Yleisvalintaa
+    // ei tallenneta, joten Harjoitus-välilehden omat valinnat säilyvät. Valinta näkyy, kun harjoitus lopetetaan.
     if (harjV2()) harjRenderV2({ ...o, lists: pre }, listId ? null : harjLast());
     else harjRenderSetup({ ...o, lists: known });
+    if (start && listId && known.length) harjStart({ ...o, lists: known });
   }, () => toast(t("loadFailed", "harjoitus.json"))).catch((e) => { console.error(e); toast(t("harjBroken")); });
 }
 
@@ -329,7 +332,27 @@ function harjLast() {
   try { has = !!localStorage.getItem(HARJ_STORE); } catch (e) { /* yksityinen tila */ }
   if (!has) return null;
   const o = harjOpts(), lists = (Array.isArray(o.lists) ? o.lists : []).filter((id) => harjIndex.lists.some((l) => l.id === id));
-  return lists.length ? { ...o, lists } : null;
+  return lists.length ? { ...o, lists, resume: true } : null;
+}
+// Jatka siitä, mihin jäit (käyttäjä 14.12.): ajo tallentaa korttien järjestyksen, kohdan ja kierroksen. Jatka-painikkeet
+// (Koti, Harjoitus) jatkavat samasta kortista, jos valinnat ovat samat; muuten alusta kuten ennen.
+const HARJ_RESUME = "satni-harj-resume";
+// Sama pakka = samat aiheet, osat, lukualueet, kellotasot, suunta ja järjestystapa (muut asetukset eivät vaikuta korttien joukkoon)
+const harjSig = (o) => JSON.stringify([(o.lists || []).slice().sort(), o.dir, o.secs || {}, o.nums || null, o.ranges || null, o.clock || null, harjOrd(o), !!o.dueOnly]);
+function harjResumeSave() {
+  const r = harjRun;
+  if (!r || !r.deck || !r.deck.length) return;
+  try { localStorage.setItem(HARJ_RESUME, JSON.stringify({ sig: harjSig(r.opts), keys: r.deck.map(harjKey), pos: r.pos % r.deck.length, round: r.round })); } catch (e) { /* ei tallennusta */ }
+}
+function harjResumeGet(o) {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(HARJ_RESUME) || "null"); } catch (e) { return null; }
+  if (!s || s.sig !== harjSig(o) || !Array.isArray(s.keys) || !s.keys.length) return null;
+  const by = new Map(harjDeck({ ...o, resume: false }).map((it) => [harjKey(it), it]));
+  if (by.size !== s.keys.length) return null;  // sanasto muuttunut: alusta
+  const deck = s.keys.map((k) => by.get(k));
+  if (deck.some((it) => !it)) return null;
+  return { deck, pos: Math.min(Math.max(0, s.pos | 0), deck.length - 1), round: Math.max(1, s.round | 0) };
 }
 const harjCount = (o) => harjIndex.lists.filter((l) => o.lists.includes(l.id)).reduce((n, l) => { n[l.id === "kello" ? 1 : 0] += harjRows(l, o).length; return n; }, [0, 0]);
 const HJ_THINK = [2, 3, 4, 5, 7];
@@ -587,6 +610,11 @@ const harjSides = (it, dir) => {
 // Ajo natiivisoittimella (ei, jos palvelun käynnistys kiellettiin ja ajo siirtyi sivun soittimeen)
 const harjRunNative = () => harjNative() && !(harjRun && harjRun.web);
 function harjStart(o, keepDeck = null) {
+  if (o.resume && !keepDeck) {
+    const rs = harjResumeGet(o);
+    o = { ...o, resume: false };
+    if (rs) { o.startPos = rs.pos; o.startRound = rs.round; keepDeck = rs.deck; }
+  }
   const deck = keepDeck || harjDeck(o);
   // Tyhjä pakka (sweep 09.12.: suomeksi valittu osa "Se" on englanniksi tyhjä, kun kieli vaihtui; Jatka/Viimeisin
   // toisi tyhjän ajon): ensin ilman osarajausta, sitten takaisin valintaan ilmoituksen kanssa
@@ -852,12 +880,14 @@ function harjAdvance() {
     if (harjOrd(r.opts) === 2) r.deck = harjSrsSort(r.deck);
     else if (harjOrd(r.opts) === 1) { const last = r.deck[r.deck.length - 1]; harjShuffle(r.deck); if (r.deck.length > 1 && r.deck[0] === last) { const j = 1 + Math.floor(Math.random() * (r.deck.length - 1)); [r.deck[0], r.deck[j]] = [r.deck[j], r.deck[0]]; } }
   }
+  harjResumeSave();
   harjStep();
 }
 
 function harjHalt() {
   const r = harjRun;
   if (!r) return;
+  harjResumeSave();
   clearTimeout(r.timer);
   r.stage = null; r.later = null; r.playFin = null;
   if (r.audio) { r.audio.onended = r.audio.onerror = null; r.audio.pause(); r.audio.removeAttribute("src"); r.audio.load(); }
@@ -1029,6 +1059,14 @@ function harjStopRun() {
   if (harjRunNative()) window.SatniApp.drillControl("stop");
   harjRun = null;
 }
+// ?-ohjeteksti auki: Esc ja Takaisin sulkevat ensin sen, kuten pelin ja sanakortin ohjeet (koko testi 14.12.)
+function harjHelpClose() {
+  const h = $("harj") && $("harj").querySelector("#hj2-help");
+  if (!h || h.hidden) return false;
+  h.hidden = true;
+  $("harj").querySelector('[data-act="help"]')?.setAttribute("aria-expanded", "false");
+  return true;
+}
 function closeHarj() {
   const el = $("harj");
   // Piilossa oleva näkymä: ajo pysähtyy silti (yötesti 11.12., käyttäjä 11.12.: ääni ei saa jatkua ilman näkymää);
@@ -1055,6 +1093,7 @@ window.satniDrill = {
     if (e.round != null) r.round = e.round;
     if (e.order) r.deck = e.order.map((i) => r.deckOrig[i]);
     if (e.paused != null) r.paused = e.paused;
+    if (e.pos != null) harjResumeSave();  // natiivi soitin: kohta talteen (Jatka siitä, mihin jäit)
     if (e.phase) { r.phase = e.phase; if (e.phase === "think") r.count = e.count || r.opts.think; }
     if (e.type === "count" && r.phase === "think") {
       const c = $("harj").querySelector(".hj-count");
@@ -1080,11 +1119,13 @@ function bindHarj() {
     if (!b) return;
     if (b.dataset.act === "stop") harjStopToPicker() || closeHarj();
     else if (b.dataset.act === "pause") harjPause(!harjRun.paused);
-    else if (b.dataset.act === "next") harjNext();
+    // Tupla- ja kolmoisnapautus ei ohita useaa korttia (puhelintesti 14.12.): Seuraava ja Edellinen kerran 350 ms:ssa
+    else if ((b.dataset.act === "next" || b.dataset.act === "prev") && performance.now() - (el._stepAt || 0) < 350) return;
+    else if (b.dataset.act === "next") { el._stepAt = performance.now(); harjNext(); }
     else if (b.dataset.act === "report") harjReport();
     else if (b.dataset.act === "mark" && harjRun) harjToggleMark();
     else if (b.dataset.act === "runset" && harjRun) harjRunSheet();
-    else if (b.dataset.act === "prev") harjPrev();
+    else if (b.dataset.act === "prev") { el._stepAt = performance.now(); harjPrev(); }
     else if (b.dataset.act === "awake") {
       const on = b.getAttribute("aria-pressed") !== "true";
       b.setAttribute("aria-pressed", String(on));
@@ -1097,14 +1138,14 @@ function bindHarj() {
   // Sanastojen napautukset: listan painike ja yleisnäkymän laatta
   $("sanasto-body").addEventListener("click", (e) => {
     const b = e.target.closest("[data-harj]");
-    if (b) { e.stopPropagation(); openHarj(b.dataset.harj || null); }
+    if (b) { e.stopPropagation(); openHarj(b.dataset.harj || null, !!b.dataset.harj); }
   }, true);
   // Takaisin-ele, Esc ja verkkoversion Takaisin: ensin harjoitus kiinni
   overlayLayerFns.push(() => (!el.hidden ? 1 : 0) + (el.querySelector(".hj2-sheet:not([hidden])") ? 1 : 0) + (el.dataset.mode === "saved" ? 1 : 0) + (el.querySelector(".hj-runsheet") ? 1 : 0));
   const closeOcrBase = window.closeOcr;
-  window.closeOcr = () => harjRunSheetDone() || harjSheet(false) || harjSavedBack() || harjStopToPicker() || closeHarj() || (closeOcrBase ? closeOcrBase() : false);
+  window.closeOcr = () => harjRunSheetDone() || harjSheet(false) || harjHelpClose() || harjSavedBack() || harjStopToPicker() || closeHarj() || (closeOcrBase ? closeOcrBase() : false);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !el.hidden && (harjRunSheetDone() || harjSheet(false) || harjSavedBack() || harjStopToPicker() || closeHarj())) { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (e.key === "Escape" && !el.hidden && (harjRunSheetDone() || harjSheet(false) || harjHelpClose() || harjSavedBack() || harjStopToPicker() || closeHarj())) { e.preventDefault(); e.stopImmediatePropagation(); }
     if (e.key === " " && harjRun && !el.hidden && !el.querySelector(".hj-runsheet") && !e.target.closest("input,textarea")) { e.preventDefault(); harjPause(!harjRun.paused); }
   }, true);
   window.addEventListener("popstate", () => { if (!el.hidden) closeHarj(); });

@@ -39,6 +39,7 @@ const BK_TEXTS = {
     settingsI: "asetukset", mergeB: "Yhdistä", replaceB: "Korvaa", cancel: "Peruuta",
     mergeD: "Yhdistä: mitään ei poisteta. Listat, suosikit, historia, ennätykset ja kerrattavat yhdistetään; asetukset tulevat varmuuskopiosta.",
     replaceD: "Korvaa: tämän laitteen asetukset, listat ja edistyminen korvataan varmuuskopion tiedoilla.",
+    linkWarn: "Tiedot tulevat linkistä. Avaa vain siirtolinkkejä, jotka teit itse: Korvaa poistaisi tämän laitteen listat ja edistymisen.",
     replaceAsk: "Korvataanko tämän laitteen tiedot? Nykyiset omat listat, suosikit ja ennätykset poistuvat.", replaceYes: "Korvaa tiedot",
     vxB: "Tallenna äänet tiedostoon", vxD: (x) => x || "Ei ladattuja ääniä", vxShare: "Jaa äänitiedosto", vxIn: "Palauta äänet", vxInD: "Avaa .satnivoices-tiedosto",
     vxHead: "Äänet tiedostoon", vxNote: "Tallenna ladatut äänet (Máhtte, Sunná, sanaäänet ja tallennetut ääntämiset) omaan tiedostoonsa (.satnivoices) ja palauta ne toisella laitteella ilman uutta latausta. Äänet eivät ole varmuuskopiossa.",
@@ -63,6 +64,7 @@ const BK_TEXTS = {
     settingsI: "innstillinger", mergeB: "Slå sammen", replaceB: "Erstatt", cancel: "Avbryt",
     mergeD: "Slå sammen: ingenting slettes. Lister, favoritter, historikk, rekorder og repetisjonsord slås sammen; innstillingene hentes fra sikkerhetskopien.",
     replaceD: "Erstatt: innstillinger, lister og fremdrift på denne enheten erstattes med dataene i sikkerhetskopien.",
+    linkWarn: "Dataene kommer fra en lenke. Åpne bare flyttelenker du har laget selv: Erstatt ville slette listene og fremdriften på denne enheten.",
     replaceAsk: "Vil du erstatte dataene på denne enheten? Nåværende egne lister, favoritter og rekorder slettes.", replaceYes: "Erstatt dataene",
     vxB: "Lagre lydene i en fil", vxD: (x) => x || "Ingen nedlastede lyder", vxShare: "Del lydfilen", vxIn: "Gjenopprett lyder", vxInD: "Åpne en .satnivoices-fil",
     vxHead: "Lyder i fil", vxNote: "Lagre de nedlastede lydene (Máhtte, Sunná, ordlyder og lagrede uttaler) i en egen fil (.satnivoices) og gjenopprett dem på en annen enhet uten ny nedlasting. Lydene er ikke med i sikkerhetskopien.",
@@ -87,6 +89,7 @@ const BK_TEXTS = {
     settingsI: "settings", mergeB: "Merge", replaceB: "Replace", cancel: "Cancel",
     mergeD: "Merge: nothing is deleted. Lists, favourites, history, records and review words are combined; settings come from the backup.",
     replaceD: "Replace: the settings, lists and progress on this device are replaced with the backup.",
+    linkWarn: "This data comes from a link. Only open move links you made yourself: Replace would delete the lists and progress on this device.",
     replaceAsk: "Replace the data on this device? Your current own lists, favourites and records will be deleted.", replaceYes: "Replace data",
     vxB: "Save voices to a file", vxD: (x) => x || "No downloaded voices", vxShare: "Share voice file", vxIn: "Restore voices", vxInD: "Open a .satnivoices file",
     vxHead: "Voices in a file", vxNote: "Save the downloaded voices (Máhtte, Sunná, word sounds and saved pronunciations) to a file of their own (.satnivoices) and restore them on another device without downloading again. Voices aren't part of the backup.",
@@ -124,7 +127,7 @@ async function bkReceive(code) {
   const m = String(code).match(/^1\.([A-Za-z0-9_-]+)$/);
   if (!m || m[1].length > BK_MOVE_MAX || typeof DecompressionStream !== "function") throw new Error("format");
   const text = new TextDecoder("utf-8", { fatal: true }).decode(await omInflate(omUnB64(m[1]), BK_MAX));
-  if (!bkOpenText(text)) throw new Error("bad");
+  if (!bkOpenText(text, true)) throw new Error("bad");
 }
 window.bkReceive = bkReceive;
 
@@ -231,7 +234,15 @@ const BK_MERGE = {
   "satni-harj-siirto": (cur, b) => String(Math.max(+cur || 0, +b || 0)),
   "satni-puuttuvat": (cur, b) => {
     const c = bkJson(cur, {}), n = bkJson(b, {}), out = bkObj(c) ? { ...c } : {};
-    for (const [lang, marks] of Object.entries(bkObj(n) ? n : {})) if (bkObj(marks)) out[lang] = { ...marks, ...(bkObj(out[lang]) ? out[lang] : {}) };
+    // Sanakohtaisesti vahvempi tila voittaa: lähetetty > luonnos > ohitettu (1.6.0, käyttäjä 13.12.: laitteen luonnos ei saa peittää
+    // varmuuskopion lähetettyä vastausta, ettei jo lähetettyä sanaa ehdoteta uudelleen); tasatilanteessa laitteen oma
+    const rank = (m) => ({ sent: 3, draft: 2, skip: 1 })[bkObj(m) ? m.st : ""] || 0;
+    for (const [lang, marks] of Object.entries(bkObj(n) ? n : {})) {
+      if (!bkObj(marks)) continue;
+      const mine = bkObj(out[lang]) ? out[lang] : {}, merged = { ...mine };
+      for (const [k, m] of Object.entries(marks)) if (!(k in mine) || rank(m) > rank(mine[k])) merged[k] = m;
+      out[lang] = merged;
+    }
     return JSON.stringify(out);
   },
   // Päivän Árvit: laitteen oma tila, jos sellainen on (saman päivän arvaukset)
@@ -281,7 +292,9 @@ function bkAskReplace(b) {
   });
   if (!d.open) d.showModal();
 }
-function bkOpenText(text) {
+// fromLink: siirtolinkistä tulleet tiedot (yötesti 14.12., käyttäjä 14.12.): kuka tahansa voi lähettää #/siirto/-linkin, joten
+// ikkuna kertoo sen; Yhdistä on yhä ensisijainen ja Korvaa kysyy erikseen
+function bkOpenText(text, fromLink = false) {
   if (typeof text === "string" && text.length > BK_MAX) { toast(bkT("big")); return false; }
   const b = bkParse(text);
   if (!b) { toast(bkT("bad"), 6000); return false; }
@@ -291,6 +304,7 @@ function bkOpenText(text) {
     `<p>${esc(bkT("from", when && !isNaN(when) ? when.toLocaleDateString(bkLoc()) : "?", b.app))}</p>` +
     (items.length ? `<ul class="bk-sum">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "") +
     (b.format > BK_FORMAT || bkNewer(b.app) ? `<p class="bk-warn">${esc(bkT("newer"))}</p>` : "") +
+    (fromLink ? `<p class="bk-warn">${esc(bkT("linkWarn"))}</p>` : "") +
     `<p class="set-note">${esc(bkT("mergeD"))}</p><p class="set-note">${esc(bkT("replaceD"))}</p>` +
     `<div class="dialog-actions">${omBtn("cancel", bkT("cancel"))}${omBtn("replace", bkT("replaceB"))}${omBtn("merge", bkT("mergeB"), "primary")}</div>`);
   d.addEventListener("click", (e) => {

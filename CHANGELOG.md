@@ -3,6 +3,30 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.0 — unreleased
+
+- **User guide in the app** (*More → User guide*): a quick start and the full guide in Finnish, Norwegian and English, with a table of contents and *Open* buttons that take you straight to the right page.
+- **Lause in English:** sentence translation now also works with the English interface (English → North Sámi and North Sámi → English).
+- **Practice continues where you left off:** *Continue* starts from the same card and round, not from the beginning. A word list's *Practice* button starts practising straight away.
+- **Games:** a word you got wrong comes back a few questions later and has to be answered right twice (also in the three-lives game and the 60-second challenge). Back during the answer feedback now leaves the game at once.
+- **Shared lists:** a new *Open shared link* dialog (paste, open, QR image or file). A received list that you already have, in any word order, opens your own list; if it has more words you can add the missing ones or save it as a new list.
+- **Navigation:** tapping the current tab in the bottom bar again takes you back to that section's main view. The *More* menu has a new layout, and empty history and favourites show a hint.
+- **Android:** links to satni.somby.fi open straight in the app (Android 12 and newer). Tablets and unfolded foldables rotate freely; phones stay in portrait.
+- **99 new Finnish translations** from a native North Sámi speaker (for example *telefončoahkkin* = puhelinkokous, *bálges* = paliskunta).
+- **Backup:** merging keeps your sent *Help with translations* answers. A move link now says that the data comes from a link.
+- **Security:** the desktop app also sends its content security policy as a header, and on Linux keeps Chromium's sandbox on wherever the system allows it.
+- **Word card:** the gradation line shows a strong and a weak sample form for every word (*leat, lean*; *máŋga, máŋgga*). A question-clitic form opens the verb first (*gullogo* → *gullot*, kuuluuko).
+- **Search:** a compound typed with hyphens is found (*boazo-guohtun* → *boazoguohtun*). A shared word link (…/app/#/sana/…) opens the word card in the app.
+- **Lause:** a capitalised *Mun* in the middle of a sentence is translated, a dash between words is kept, and the other meanings offered for a verb are in the same form (*Mii mannat* → *menemme*, *kuljemme*).
+- **User guide:** how to add the web app to the Home Screen on iPhone and iPad.
+- Fixes: the bottom bar comes back after the keyboard closes in phone browsers; no focus ring on a tab after the Back key; Esc closes help and settings windows first; a double tap on *Next* in Practice no longer skips a card; the listening game offers your own lists whose words have downloaded audio; a list's *Play* button starts the chosen game; the first-run language choice can't be closed without choosing; bottom bar labels fit again after a text size change; a long press removes a word from the menu history on Android; the game statistics say *best score*.
+
+## 1.5.1 — 2026-12-13
+
+- **Games now play downloaded pronunciations of your own list words.** A word that has no built-in recording (for example *čoarbbealli*) stayed silent in games even when its pronunciation was already on the device. It now plays offline, as it does in Practice.
+- **Android:** reopening the app after Android had closed it in the background no longer searches an old shared word again; you return to where you were.
+- The translated greeting on Home now changes language straight away.
+
 ## 1.5.0 — 2026-12-13
 
 Your own word lists, shareable practice and games, a backup file, downloadable pronunciations, and a new address: **https://satni.somby.fi**.

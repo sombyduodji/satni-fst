@@ -3,6 +3,30 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.0 — julkaisematon
+
+- **Käyttöohje sovelluksessa** (*Lisää → Käyttöohje*): pikaopas ja koko ohje suomeksi, norjaksi ja englanniksi, sisällysluettelo ja *Avaa*-painikkeet, jotka vievät suoraan oikealle sivulle.
+- **Lause englanniksi:** lauseiden kääntäminen toimii nyt myös englanninkielisellä käyttöliittymällä (englanti → pohjoissaame ja pohjoissaame → englanti).
+- **Harjoitus jatkuu siitä, mihin jäit:** *Jatka* aloittaa samasta kortista ja kierroksesta eikä alusta. Sanaston *Harjoitus*-painike aloittaa harjoittelun heti.
+- **Pelit:** väärin mennyt sana palaa muutaman kysymyksen päästä, ja se pitää osata kahdesti (myös kolmen elämän pelissä ja 60 sekunnin haasteessa). Takaisin vastauksen palautteen aikana poistuu pelistä heti.
+- **Jaetut listat:** uusi *Avaa jaettu linkki* -ikkuna (liitä, avaa, QR-kuva tai tiedosto). Jos sinulla on jo sama lista missä tahansa sanajärjestyksessä, oma listasi avautuu; jos jaetussa on enemmän sanoja, voit lisätä puuttuvat tai tallentaa sen uutena listana.
+- **Liikkuminen:** nykyisen välilehden uusi napautus alapalkissa palaa osion päänäkymään. *Lisää*-valikolla on uusi asettelu, ja tyhjä historia ja suosikit näyttävät vihjeen.
+- **Android:** satni.somby.fi-linkit avautuvat suoraan sovelluksessa (Android 12 ja uudemmat). Tabletit ja avatut taittopuhelimet kääntyvät vapaasti; puhelimet pysyvät pystyssä.
+- **99 uutta suomennosta** äidinkieliseltä pohjoissaamen puhujalta (esimerkiksi *telefončoahkkin* = puhelinkokous, *bálges* = paliskunta).
+- **Varmuuskopio:** yhdistäminen säilyttää lähetetyt *Auta käännöksissä* -vastaukset. Siirtolinkki kertoo, että tiedot tulevat linkistä.
+- **Tietoturva:** työpöytäsovellus lähettää sisällön suojauskäytännön myös otsakkeena, ja Linuxissa Chromiumin hiekkalaatikko on päällä aina, kun järjestelmä sallii sen.
+- **Sanakortti:** astevaihtelurivillä on vahva ja heikko esimerkkimuoto jokaisella sanalla (*leat, lean*; *máŋga, máŋgga*). Kysymysliitteinen muoto avaa ensin verbin (*gullogo* → *gullot*, kuuluuko).
+- **Haku:** tavuviivoin kirjoitettu yhdyssana löytyy (*boazo-guohtun* → *boazoguohtun*). Jaettu sanalinkki (…/app/#/sana/…) avaa sanakortin sovelluksessa.
+- **Lause:** isolla kirjoitettu *Mun* keskellä lausetta käännetään, sanojen välinen ajatusviiva säilyy, ja verbin muut merkitykset tarjotaan samassa muodossa (*Mii mannat* → *menemme*, *kuljemme*).
+- **Käyttöohje:** miten selainversion saa iPhonen ja iPadin Koti-valikkoon.
+- Korjauksia: alapalkki palaa näppäimistön sulkeuduttua puhelimen selaimessa; välilehdelle ei jää kohdistuskehää Takaisin-näppäimen jälkeen; Esc sulkee ensin ohje- ja asetusikkunat; Harjoituksen *Seuraava*-painikkeen tuplanapautus ei ohita korttia; kuuntelupeli tarjoaa omat listat, joiden sanoille on ladattu ääni; listan *Pelaa*-painike aloittaa valitun pelin; ensimmäisen käynnistyksen kielivalintaa ei voi sulkea valitsematta; alapalkin tekstit mahtuvat taas tekstikoon vaihtuessa; pitkä painallus poistaa sanan valikon historiasta Androidissa; pelitilastossa lukee *paras tulos*.
+
+## 1.5.1 — 2026-12-13
+
+- **Omien listojen laitteelle ladatut ääntämiset soivat nyt peleissä.** Sana, jolla ei ole sovelluksen omaa äänitettä (esimerkiksi *čoarbbealli*), oli peleissä äänetön, vaikka sen ääntäminen oli jo laitteella. Nyt se soi ilman verkkoa kuten Harjoituksessa.
+- **Android:** kun Android oli sulkenut sovelluksen taustalla, avaaminen ei enää hae vanhaa jaettua sanaa uudelleen, vaan palaat siihen, mihin jäit.
+- Etusivun käännetty tervehdys vaihtaa kieltä heti.
+
 ## 1.5.0 — 2026-12-13
 
 Omat sanalistat, jaettavat harjoitukset ja pelit, varmuuskopio, ladattavat ääntämiset ja uusi osoite: **https://satni.somby.fi**.

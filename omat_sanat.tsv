@@ -2,7 +2,7 @@
 # GiellaLT:n analysaattori ei tunne sitä (esim. lukusanaan alkavat yhdyssanat). Esimerkki: saame, suomi, norja.
 # taipuu_kuin: yhdyssanan viimeinen osa; jos generaattori ei taivuta sanaa, taulukko tehdään sen muodoista (guovtteolbmo + beavddi).
 sme	pos	fi	nb	en	esimerkki_sme	esimerkki_fi	esimerkki_nb	taipuu_kuin
-guovtteolbmobeavdi	N	kahden hengen pöytä	bord for to	table for two	Mun várrejin guovtteolbmobeavddi.	Varasin kahden hengen pöydän.	Jeg reserverte et bord for to.	
+guovtteolbmobeavdi	N	kahden hengen pöytä	bord for to	table for two	Mun várrejin guovtteolbmobeavddi.	Varasin kahden hengen pöydän.	Jeg reserverte et bord for to.	beavdi
 # 2026-11-30: yhdyssanat rinnakkaisteksteistä (rinnakkais/certain.py, reitti A: vastine = osien sanakirjakäännösten yhdistelmä), käyttäjä hyväksyi
 dearvvašvuođaministeriija	N	terveysministeriö						ministeriija
 dearvvašvuođačálli	N	terveyssihteeri						čálli
@@ -110,3 +110,5 @@ juovlačuovga	N	jouluvalo		Christmas light
 eahpeortnet	N		uorden		Heaisa lea eahpeortnegis.		Heisen er i uorden.	
 # 2026-12-10: eduskunnan oikeusasiamiehen virallinen pohjoissaamenkielinen nimitys (oikeusasiamies.fi, Kela: Riikkabeivviid vuoigatvuođaáššeolbmo); sanakirjassa ennestään -olmmái/-almmái
 vuoigatvuođaáššeolmmoš	N	oikeusasiamies		ombudsman				olmmoš
+# 2026-12-15: käyttäjä (pohjoissaamen äidinkielinen) hyväksyi; váralašvuohta oli vain norjaksi (risiko); váralaš on jo várálaš-sanan kirjoitusasu (kirjoitusasut.tsv)
+váralašvuohta	N	vaarallisuus, riski		danger, risk				

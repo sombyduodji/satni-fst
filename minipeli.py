@@ -111,8 +111,10 @@ def english(db, data, lists):
                 f, n = f.strip().lower(), n.strip().lower()
                 if not f or not n or "(" in f or "(" in n:
                     continue
-                for p in poss:
-                    for k in wikt["idx"].get((f, n, p), ()):
+                # Järjestetty (13.12.: joukkojen järjestys vaihtui ajosta toiseen, ja tasapeli luohkká = class / grade
+                # ratkesi satunnaisesti): tasapelissä aakkosjärjestyksessä ensimmäinen
+                for p in sorted(poss):
+                    for k in sorted(wikt["idx"].get((f, n, p), ())):
                         sc[k] += 1
         if not sc:
             return ""

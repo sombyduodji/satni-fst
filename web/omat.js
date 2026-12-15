@@ -48,8 +48,11 @@ const OM_TEXTS = {
     recvTitle: "Jaettu lista", recvFound: (n, k) => `${n} ${n === 1 ? "sana" : "sanaa"} · ${k} löytyy sanakirjasta`, recvMore: (n) => `+ ${n} muuta`,
     saveTo: "Tallenna omiin listoihin", saveShort: "Tallenna", nameTaken: (s) => `Sinulla on jo lista tällä nimellä. Ehdotus: ${s}`, saved: "Tallennettu omiin listoihin",
     alreadyHave: "Lista on jo omissa listoissasi.",
+    mergeTitle: (n, k) => `Sinulla on jo lista ${n}: siinä on ${k} näistä sanoista.`, mergeAdd: (m, n) => (m === 1 ? `Lisää puuttuva sana listaan ${n}` : `Lisää puuttuvat ${m} sanaa listaan ${n}`),
+    saveNew: "Tallenna uutena listana", merged: (m, n) => `${m} ${m === 1 ? "sana" : "sanaa"} lisätty listaan ${n}`, sameWords: (n) => `Samat sanat ovat jo listassa ${n}.`,
+    allIn: (n) => `Kaikki sanat ovat jo listassa ${n}.`, nameUsed: "Sinulla on jo lista tällä nimellä. Anna uusi nimi.", nameAsk: (n) => `Sinulla on jo lista nimeltä ${n}, jossa on eri sanat. Anna uudelle listalle oma nimi.`,
     savedBody: "Harjoittele ja Pelaa toimivat heti. Äänet voi ladata laitteelle nyt tai myöhemmin listan asetuksista (⚙).", openList: "Avaa lista",
-    badLink: "Linkkiä ei voitu lukea. Se voi olla katkennut viestissä.", badFile: "Tiedosto ei ole Sátni FST:n sanalista.", notSatniFile: "Tämä ei ole Sátni FST:n tiedosto (.satni, .satnibackup tai .satnivoices).", olTitle: "Avaa jaettu linkki", olIntro: "Liitä Sátni FST:n jakolinkki (lista, sanasto, harjoitus tai peli), valitse kuva QR-koodista tai avaa .satni-tiedosto.", olLabel: "Linkki", olOpen: "Avaa", olQr: "QR-koodin kuva", olFile: ".satni-tiedosto", olDrop: "Voit myös vetää kuvan tai tiedoston tähän.", olNoQr: "Kuvasta ei löytynyt QR-koodia. Kokeile tarkempaa kuvaa, jossa koodi näkyy kokonaan.", olNotSatni: "Tämä ei ole Sátni FST:n jakolinkki.", olEmpty: "Liitä ensin linkki.", olReading: "Luetaan QR-koodia…",
+    badLink: "Linkkiä ei voitu lukea. Se voi olla katkennut viestissä.", badFile: "Tiedosto ei ole Sátni FST:n sanalista.", notSatniFile: "Tämä ei ole Sátni FST:n tiedosto (.satni, .satnibackup tai .satnivoices).", olTitle: "Avaa jaettu linkki", olIntro: "Avaa lista, sanasto, harjoitus tai peli, jonka joku on jakanut sinulle.", olOr: "tai", olQrSub: "kuva galleriasta", olFileSub: "jaettu tiedosto", olPaste: "Liitä", olLabel: "Linkki", olOpen: "Avaa", olQr: "QR-koodin kuva", olFile: ".satni-tiedosto", olDrop: "Voit myös vetää kuvan tai tiedoston tähän.", olNoQr: "Kuvasta ei löytynyt QR-koodia. Kokeile tarkempaa kuvaa, jossa koodi näkyy kokonaan.", olNotSatni: "Tämä ei ole Sátni FST:n jakolinkki.", olEmpty: "Liitä ensin linkki.", olReading: "Luetaan QR-koodia…",
     sendSubject: (n) => `Lista pysyväksi: ${n}`, sendIntro: "Ehdotan tätä listaa Sátni FST:n pysyväksi sanastoksi.",
     linkList: "Jaa linkki", shareGame: "Jaa peli", shareHarj: "Jaa harjoitus", linkGame: "Jaa linkki tähän peliin", linkHarj: "Jaa linkki tähän harjoitukseen", harjNA: "Harjoitus toimii, kun sovelluksen kieli on suomi, norja tai englanti ja saame on pohjoissaame.", practice: "Harjoittele", play: "Pelaa", manage: "Omat listat", manageSub: (n) => (n ? `${n} ${n === 1 ? "lista" : "listaa"}` : "Ei listoja"),
     manageIntro: "Omat sanalistat näkyvät Sanastoissa, Harjoittelussa ja Peleissä.", openSanastot: "Avaa", dropHere: "Pudota .satni-tiedosto tähän",
@@ -92,8 +95,11 @@ const OM_TEXTS = {
     recvTitle: "Delt liste", recvFound: (n, k) => `${n} ord · ${k} finnes i ordboka`, recvMore: (n) => `+ ${n} til`,
     saveTo: "Lagre i egne lister", saveShort: "Lagre", nameTaken: (s) => `Du har allerede en liste med dette navnet. Forslag: ${s}`, saved: "Lagret i egne lister",
     alreadyHave: "Listen finnes allerede blant dine lister.",
+    mergeTitle: (n, k) => `Du har allerede listen ${n}: den har ${k} av disse ordene.`, mergeAdd: (m, n) => (m === 1 ? `Legg til det manglende ordet i ${n}` : `Legg til de ${m} manglende ordene i ${n}`),
+    saveNew: "Lagre som ny liste", merged: (m, n) => `${m} ord lagt til i ${n}`, sameWords: (n) => `De samme ordene finnes allerede i listen ${n}.`,
+    allIn: (n) => `Alle ordene finnes allerede i listen ${n}.`, nameUsed: "Du har allerede en liste med dette navnet. Velg et nytt navn.", nameAsk: (n) => `Du har allerede en liste som heter ${n}, med andre ord. Gi den nye lista et eget navn.`,
     savedBody: "Øv og Spill virker med en gang. Lyd kan lastes ned nå eller senere fra listeinnstillingene (⚙).", openList: "Åpne listen",
-    badLink: "Lenken kunne ikke leses. Den kan ha blitt kuttet i meldingen.", badFile: "Filen er ikke en ordliste fra Sátni FST.", notSatniFile: "Dette er ikke en Sátni FST-fil (.satni, .satnibackup eller .satnivoices).", olTitle: "Åpne delt lenke", olIntro: "Lim inn en delingslenke fra Sátni FST (liste, ordliste, øvelse eller spill), velg et bilde av en QR-kode eller åpne en .satni-fil.", olLabel: "Lenke", olOpen: "Åpne", olQr: "Bilde av QR-kode", olFile: ".satni-fil", olDrop: "Du kan også dra et bilde eller en fil hit.", olNoQr: "Fant ingen QR-kode i bildet. Prøv et skarpere bilde der hele koden vises.", olNotSatni: "Dette er ikke en delingslenke fra Sátni FST.", olEmpty: "Lim inn en lenke først.", olReading: "Leser QR-koden…",
+    badLink: "Lenken kunne ikke leses. Den kan ha blitt kuttet i meldingen.", badFile: "Filen er ikke en ordliste fra Sátni FST.", notSatniFile: "Dette er ikke en Sátni FST-fil (.satni, .satnibackup eller .satnivoices).", olTitle: "Åpne delt lenke", olIntro: "Åpne en liste, ordliste, øvelse eller et spill som noen har delt med deg.", olOr: "eller", olQrSub: "bilde fra galleriet", olFileSub: "delt fil", olPaste: "Lim inn", olLabel: "Lenke", olOpen: "Åpne", olQr: "Bilde av QR-kode", olFile: ".satni-fil", olDrop: "Du kan også dra et bilde eller en fil hit.", olNoQr: "Fant ingen QR-kode i bildet. Prøv et skarpere bilde der hele koden vises.", olNotSatni: "Dette er ikke en delingslenke fra Sátni FST.", olEmpty: "Lim inn en lenke først.", olReading: "Leser QR-koden…",
     sendSubject: (n) => `Liste som fast ordliste: ${n}`, sendIntro: "Jeg foreslår denne listen som fast ordliste i Sátni FST.",
     linkList: "Del lenke", shareGame: "Del spillet", shareHarj: "Del øvelsen", linkGame: "Del lenke til dette spillet", linkHarj: "Del lenke til denne øvelsen", harjNA: "Øvelsen fungerer når appens språk er finsk, norsk eller engelsk og samisk er nordsamisk.", practice: "Øv", play: "Spill", manage: "Egne lister", manageSub: (n) => (n ? `${n} ${n === 1 ? "liste" : "lister"}` : "Ingen lister"),
     manageIntro: "Egne ordlister vises i Ordlister, Øv og Spill.", openSanastot: "Åpne", dropHere: "Slipp en .satni-fil her",
@@ -136,8 +142,11 @@ const OM_TEXTS = {
     recvTitle: "Shared list", recvFound: (n, k) => `${n} ${n === 1 ? "word" : "words"} · ${k} found in the dictionary`, recvMore: (n) => `+ ${n} more`,
     saveTo: "Save to your lists", saveShort: "Save", nameTaken: (s) => `You already have a list with this name. Suggestion: ${s}`, saved: "Saved to your lists",
     alreadyHave: "You already have this list.",
+    mergeTitle: (n, k) => `You already have the list ${n}: it has ${k} of these words.`, mergeAdd: (m, n) => (m === 1 ? `Add the missing word to ${n}` : `Add the ${m} missing words to ${n}`),
+    saveNew: "Save as a new list", merged: (m, n) => `${m} ${m === 1 ? "word" : "words"} added to ${n}`, sameWords: (n) => `The same words are already in your list ${n}.`,
+    allIn: (n) => `All the words are already in your list ${n}.`, nameUsed: "You already have a list with this name. Choose a new name.", nameAsk: (n) => `You already have a list called ${n} with different words. Give the new list its own name.`,
     savedBody: "Practice and Play work right away. Download audio now or later from the list's cogwheel menu.", openList: "Open list",
-    badLink: "The link couldn't be read. It may have been cut off in the message.", badFile: "This file isn't a Sátni FST word list.", notSatniFile: "This is not a Sátni FST file (.satni, .satnibackup or .satnivoices).", olTitle: "Open a shared link", olIntro: "Paste a Sátni FST share link (list, word list, practice or game), pick a picture of a QR code or open a .satni file.", olLabel: "Link", olOpen: "Open", olQr: "QR code picture", olFile: ".satni file", olDrop: "You can also drag a picture or a file here.", olNoQr: "No QR code found in the picture. Try a sharper picture that shows the whole code.", olNotSatni: "This isn't a Sátni FST share link.", olEmpty: "Paste a link first.", olReading: "Reading the QR code…",
+    badLink: "The link couldn't be read. It may have been cut off in the message.", badFile: "This file isn't a Sátni FST word list.", notSatniFile: "This is not a Sátni FST file (.satni, .satnibackup or .satnivoices).", olTitle: "Open a shared link", olIntro: "Open a list, word list, practice or game that someone shared with you.", olOr: "or", olQrSub: "picture from gallery", olFileSub: "shared file", olPaste: "Paste", olLabel: "Link", olOpen: "Open", olQr: "QR code picture", olFile: ".satni file", olDrop: "You can also drag a picture or a file here.", olNoQr: "No QR code found in the picture. Try a sharper picture that shows the whole code.", olNotSatni: "This isn't a Sátni FST share link.", olEmpty: "Paste a link first.", olReading: "Reading the QR code…",
     sendSubject: (n) => `Permanent list suggestion: ${n}`, sendIntro: "I suggest this list as a permanent word list in Sátni FST.",
     linkList: "Share link", shareGame: "Share game", shareHarj: "Share practice", linkGame: "Share a link to this game", linkHarj: "Share a link to this practice", harjNA: "Practice works when the app language is Finnish, Norwegian or English and the Sámi language is North Sámi.", practice: "Practice", play: "Play", manage: "Your lists", manageSub: (n) => (n ? `${n} ${n === 1 ? "list" : "lists"}` : "No lists"),
     manageIntro: "Your word lists show in Word lists, Practice and Games.", openSanastot: "Open", dropHere: "Drop a .satni file here",
@@ -1173,26 +1182,39 @@ async function omSendSatni(uid) {
 function omReceive(data, after = null, onCancel = null) {
   const words = (data.w || []).filter((w) => w && w.l).slice(0, OM_MAX_WORDS);
   if (!words.length) { toast(omT("badLink")); if (onCancel) onCancel(); return; }
+  // Vertailu omiin listoihin sanojen perusmuodoilla, järjestyksestä välittämättä (käyttäjä 13.12.):
+  // samat sanat -> olemassa oleva lista; kaikki jo listassa -> se lista; osa sanoista ja lisää -> lisää puuttuvat tai uusi lista;
+  // sama nimi ilman yhteisiä sanoja -> uusi nimi
+  const S = new Set(words.map((w) => omClean(w.l)));
+  const cmp = omAll().map((o) => { const own = new Set(o.w.map((w) => w.l)); let common = 0; for (const l of S) if (own.has(l)) common++; return { o, common, size: own.size }; });
+  const sameSet = cmp.find((c) => c.common === S.size && c.size === S.size);
   // Pelin tai harjoituksen linkki: samat sanat jo omana listana -> suoraan peliin (ei toista kopiota)
-  const same = after && omAll().find((o) => o.w.length === words.length && o.w.every((w, i) => w.l === words[i].l));
-  if (same) { after(omId(same)); return; }
-  // Saman listan linkki toiseen kertaan (QoL2 11.12.: syntyi kaksoiskappale "Lista 2"): sama nimi ja samat sanat -> avataan olemassa oleva
-  const dup = !after && omAll().find((o) => o.n === omClean(data.n) && o.w.length === words.length && o.w.every((w, i) => w.l === words[i].l));
-  if (dup) { toast(omT("alreadyHave")); omOpenList(omId(dup)); return; }
+  if (after && sameSet) { after(omId(sameSet.o)); return; }
+  const name0 = omClean(data.n), sameName = (o) => !!name0 && o.n.toLowerCase() === name0.toLowerCase();
+  if (!after) {
+    if (sameSet) { toast(sameName(sameSet.o) ? omT("alreadyHave") : omT("sameWords", sameSet.o.n)); omOpenList(omId(sameSet.o)); return; }
+    const sup = cmp.find((c) => c.common === S.size && sameName(c.o)) || cmp.find((c) => c.common === S.size);
+    if (sup) { toast(omT("allIn", sup.o.n)); omOpenList(omId(sup.o)); return; }
+  }
+  // Lisättävä lista: sama nimi ja yhteisiä sanoja, tai lista, jonka sanoista vähintään puolet on jaetussa listassa
+  const mergeC = !after && (cmp.find((c) => sameName(c.o) && c.common > 0) ||
+    cmp.filter((c) => c.common >= 2 && c.common * 2 >= c.size).sort((a, b) => b.common - a.common)[0]);
   const fake = { w: words };
   const rows = omResolve(fake);
   const found = rows.filter((x) => x.ok).length, lang = omLang();
   const first = rows.slice(0, 10);
   const sugg = omUniqueName(data.n || omT("newList"));
   const taken = omClean(data.n) && sugg !== omClean(data.n);
+  const missing = mergeC ? rows.filter((x) => !mergeC.o.w.some((w) => w.l === x.w.l)) : [];
   const d = omDialog(`<h2>${esc(omT("recvTitle"))}</h2><div class="om-recv-head">${omSvg(OM_ICON)}<span><b>${esc(data.n || omT("newList"))}</b><small>${esc(omT("recvFound", rows.length, found))}</small></span></div>` +
     // Esikatselu samanlaisina ruutuina kuin listan näkymä (käyttäjä 10.12.: siistimmäksi): merkitys pienellä, saame alla
     `<div class="om-recv-rows">` + first.map((x) => `<div class="om-recv-row${x.ok ? "" : " om-recv-miss"}">${x.ok ? `<span>${esc(x[lang] ? omTr(x[lang]) : omFiFb(omTr(x.fi), lang))}</span>` : `<span class="om-miss">${esc(omT("missing"))}</span>`}<b lang="se">${esc(x.w.l)}</b></div>`).join("") +
     (rows.length > first.length ? `<div class="om-recv-more">${esc(omT("recvMore", rows.length - first.length))}</div>` : "") + `</div>` +
+    (mergeC && missing.length ? `<div class="om-merge"><p>${esc(omT("mergeTitle", mergeC.o.n, mergeC.common))}</p>${omBtn("merge", omT("mergeAdd", missing.length, mergeC.o.n), "primary")}</div><div class="ol-or"><span>${esc(omT("saveNew"))}</span></div>` : "") +
     `<label class="om-lab">${esc(omT("name"))}<input type="text" class="om-name" maxlength="${OM_NAME_MAX}" value="${esc(sugg)}"></label>` +
-    (taken ? `<p class="om-sub">${esc(omT("nameTaken", sugg))}</p>` : "") +
+    (taken && !(mergeC && sameName(mergeC.o)) ? `<p class="om-sub">${esc(omT("nameAsk", omClean(data.n)))}</p>` : "") +
     `<label class="om-lab">${esc(omT("expire"))}${omExpSelect()}</label><p class="om-err" hidden></p>` +
-    `<div class="dialog-actions om-even">${omBtn("cancel", omT("cancel"))}${omBtn("save", omT("saveShort"), "primary")}</div>`, "om-recv");
+    `<div class="dialog-actions om-even">${omBtn("cancel", omT("cancel"))}${omBtn("save", omT("saveShort"), mergeC && missing.length ? "" : "primary")}</div>`, "om-recv ol-dlg");
   const inp = d.querySelector(".om-name"), err = d.querySelector(".om-err");
   let saved = false;
   if (onCancel) d.addEventListener("close", () => { if (!saved) onCancel(); }, { once: true });
@@ -1200,9 +1222,21 @@ function omReceive(data, after = null, onCancel = null) {
   d.addEventListener("click", (e) => {
     const a = e.target.closest("[data-om-act]")?.dataset.omAct;
     if (a === "cancel") d.close();
+    if (a === "merge" && mergeC) {
+      const o = omByUid(mergeC.o.u);
+      if (!o) return;
+      let n = 0;
+      for (const x of missing) if (omPush(o, { l: x.w.l, p: x.w.p, fi: x.fi || x.w.fi, nb: x.nb || x.w.nb, en: x.en || x.w.en })) n++;
+      omSave(); saved = true; d.close();
+      toast(n ? omT("merged", n, o.n) : omT("allIn", o.n));
+      omOpenList(omId(o));
+      return;
+    }
     if (a !== "save") return;
     const name = omClean(inp.value);
     if (!name) { err.textContent = omT("nameEmpty"); err.hidden = false; return; }
+    // Varattu nimi: pyydetään uusi (käyttäjä 13.12.), ei hiljaista "(2)"-päätettä
+    if (omAll().some((o) => o.n.toLowerCase() === name.toLowerCase())) { err.textContent = omT("nameUsed"); err.hidden = false; inp.focus(); inp.select(); return; }
     const o = omCreate(name, rows.map((x) => ({ l: x.w.l, p: x.w.p, fi: x.fi || x.w.fi, nb: x.nb || x.w.nb, en: x.en || x.w.en })));
     const x = omExpFrom(d.querySelector(".om-exp").value);
     if (o && x) { o.x = x; omSave(); }
@@ -1700,11 +1734,22 @@ function omOpenLinkText(text) {
 }
 function omOpenLinkDialog() {
   if (typeof closeDrawer === "function") closeDrawer();
-  const d = omDialog(`<h2>${esc(omT("olTitle"))}</h2><p class="muted small">${esc(omT("olIntro"))}</p>` +
-    `<label class="om-lab">${esc(omT("olLabel"))}<input type="text" class="om-name ol-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…"></label>` +
+  // Ulkoasu (käyttäjä 13.12.: facelift): linkki ja Avaa ensin, sitten "tai" ja kaksi kuvakkeellista vaihtoehtoa, Peruuta alhaalla
+  const SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  const icQr = `<svg ${SV}><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1.5M20.5 14v1.5"/></svg>`;
+  const icFile = `<svg ${SV}><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></svg>`;
+  const icLink = `<svg ${SV}><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`;
+  const opt = (act, ic, title, sub) => `<button type="button" class="ol-opt" data-om-act="${act}"><span class="ol-oi">${ic}</span><span><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`;
+  const canPaste = !!(navigator.clipboard && navigator.clipboard.readText);
+  const d = omDialog(`<div class="ol-head"><span class="ol-hi">${icLink}</span><div><h2>${esc(omT("olTitle"))}</h2><p class="muted small">${esc(omT("olIntro"))}</p></div></div>` +
+    `<label class="ol-lab" for="ol-link-in">${esc(omT("olLabel"))}</label>` +
+    `<div class="ol-field"><input id="ol-link-in" type="text" class="ol-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…">` +
+    (canPaste ? `<button type="button" class="ol-paste" data-om-act="paste">${esc(omT("olPaste"))}</button>` : "") + `</div>` +
     `<p class="om-err" hidden></p>` +
-    `<div class="ol-alt">${omBtn("qr", omT("olQr"))}${omBtn("file", omT("olFile"))}</div><p class="muted small ol-drop">${esc(omT("olDrop"))}</p>` +
-    `<div class="dialog-actions">${omBtn("cancel", omT("cancel"))}${omBtn("ok", omT("olOpen"), "primary")}</div>`, "ol-dlg");
+    `<button type="button" class="chip-btn primary ol-go" data-om-act="ok">${esc(omT("olOpen"))}</button>` +
+    `<div class="ol-or"><span>${esc(omT("olOr"))}</span></div>` +
+    `<div class="ol-alt">${opt("qr", icQr, omT("olQr"), omT("olQrSub"))}${opt("file", icFile, omT("olFile"), omT("olFileSub"))}</div><p class="muted small ol-drop">${esc(omT("olDrop"))}</p>` +
+    `<div class="ol-foot">${omBtn("cancel", omT("cancel"))}</div>`, "ol-dlg");
   const inp = d.querySelector(".ol-link"), err = d.querySelector(".om-err");
   const fail = (k) => { err.textContent = omT(k); err.hidden = false; };
   inp.addEventListener("input", () => { err.hidden = true; });
@@ -1749,6 +1794,7 @@ function omOpenLinkDialog() {
     const a = e.target.closest("[data-om-act]")?.dataset.omAct;
     if (a === "cancel") d.close();
     else if (a === "ok") go(inp.value);
+    else if (a === "paste") navigator.clipboard.readText().then((t) => { if (t) { inp.value = t.trim(); err.hidden = true; } else inp.focus(); }).catch(() => inp.focus());
     else if (a === "qr") pick("image/*");
     else if (a === "file") pick(".satni,application/json,text/plain");
   });

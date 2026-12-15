@@ -538,9 +538,16 @@ document.addEventListener("click", async (e) => {
   if (act.startsWith("pack:")) {
     const v = act.slice(5);
     if (vpRun[v]) return;
-    if (navigator.onLine === false) { if (typeof toast === "function") toast(vpT("offline")); return; }
-    const job = vpStart(v), r = await job.p;
-    if (!job.ac.signal.aborted && typeof toast === "function") toast(r.done ? vpT("done", VP_NAME[v]) : vpT("failed"));
+    // Ilman verkkoa viesti myös riville (puhelintesti 14.12.: lentotilassa ei näkynyt mitään); virhe ei jää hiljaiseksi
+    const rowMsg = (m) => { const st = document.querySelector(`.vp-prow[data-v="${v}"] .vp-stat`); if (st) st.textContent = m; if (typeof toast === "function") toast(m); };
+    if (navigator.onLine === false) { rowMsg(vpT("offline")); return; }
+    let r = null;
+    const job = vpStart(v);
+    try { r = await job.p; } catch (err) { r = { done: false }; }
+    if (!job.ac.signal.aborted) {
+      if (r && r.done) { if (typeof toast === "function") toast(vpT("done", VP_NAME[v])); }
+      else setTimeout(() => rowMsg(navigator.onLine === false ? vpT("offline") : vpT("failed")), 50);  // vpRender piirtää rivin ensin
+    }
     return;
   }
   if (act.startsWith("wstop:")) {
@@ -744,6 +751,20 @@ window.swBlob = async (voice, text) => {
     try { const r = await (await swCacheOpen()).match(u); if (r) return await r.blob(); } catch (e) { /* ei välimuistia */ }
   }
   return null;
+};
+// Pelien kuuntelutapa (minipeli.js): synkroninen tarkistin laitteelle ladatuista sanaäänistä (kaikki äänet, kuten
+// swBlob ilman verkkoa) ja omia listoja varten tallennetuista ääntämisistä (satni-tts); puhelintesti 14.12.: Guldal ei
+// tarjonnut omaa listaa, jonka sanoilla oli vain ladattu ääni
+window.swLocalChecker = async () => {
+  const keys = new Set();
+  try { if (Object.keys(swState()).length && typeof caches !== "undefined") { const have = await swHave(); for (const v of SW_VOICES) for (const f of have[v].keys()) keys.add(f); } } catch (e) { /* ei välimuistia */ }
+  const tts = new Set();
+  try {
+    if (typeof caches !== "undefined") for (const r of await (await caches.open("satni-tts")).keys()) {
+      const m = r.url.match(/tts-cache\/[^/]+\/([^?#]+)/); if (m) { try { tts.add(decodeURIComponent(m[1])); } catch (e) { /* rikkinäinen */ } }
+    }
+  } catch (e) { /* ei välimuistia */ }
+  return (text) => { const k = String(text || "").trim(); return tts.has(k) || (keys.size > 0 && keys.has(vpMd5(swEnc.encode(k)).slice(0, 10))); };
 };
 // Asetusten rivit (kuten sanaäänissä): ääni, tasot, tila ja Lataa / Päivitä / Tarkista päivitykset
 async function swRows() {

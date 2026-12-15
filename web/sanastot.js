@@ -110,6 +110,15 @@ function openSanastot() {
     .catch(() => { $("sanasto-body").textContent = t("loadFailed", "sanastot.json"); });
 }
 
+// Käyttöliittymän kieli vaihtui Sanastojen ollessa auki: piirretään uudelleen, vieritys säilyy (koko testi 14.12.:
+// jäi edelliselle kielelle sulkemiseen asti). Harjoittelu piirtää omansa (harjLangChanged).
+function sanastoLangChanged() {
+  if ($("sanasto-view").hidden || !sanastot || ($("harj") && !$("harj").hidden)) return;
+  const y = window.scrollY;
+  closeFormPop();
+  if (sanastoAuki) renderSanasto(sanastoAuki); else renderSanastoGrid();
+  window.scrollTo(0, y);
+}
 // Takaisin-ele ja Esc: ensin lista -> yleisnäkymä, sitten näkymä kiinni
 function closeSanastot() {
   if ($("sanasto-view").hidden) return false;
@@ -1005,6 +1014,15 @@ function bindSanastot() {
   window.addEventListener("popstate", () => {
     sanastoStopAudio();
     if (sanastoReturnHash && location.hash !== sanastoReturnHash) { sanastoReturnHash = null; openSanastot(); }
+  });
+  // Esc listasta avatulla sanakortilla palaa listaan kuten selaimen Takaisin (koko testi 14.12.: Esc ei tehnyt mitään)
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented || !sanastoReturnHash || location.hash !== sanastoReturnHash) return;  // listasta avattu kortti näkyvissä
+    if (document.querySelector("dialog[open]") || (typeof drawerOpen === "function" && drawerOpen()) || $("word").hidden) return;
+    const el = document.activeElement;
+    if (el && /^(INPUT|TEXTAREA)$/.test(el.tagName) && el.value) return;  // kentän Esc tyhjentää ensin
+    e.preventDefault();
+    history.back();
   });
   let press = null, longDone = false;
   const body = $("sanasto-body");

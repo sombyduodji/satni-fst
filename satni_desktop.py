@@ -35,16 +35,39 @@ try:
 except ImportError:
     VERSION = "kehitysversio"
 
+def _sandbox_ok():
+    """Voiko Chromiumin nimiavaruushiekkalaatikko toimia tällä Linuxilla (ilman SUID-apuohjelmaa)?"""
+    force = os.environ.get("SATNI_SANDBOX")
+    if force in ("0", "1"):
+        return force == "1"
+
+    def val(path):
+        try:
+            with open(path) as f:
+                return f.read().strip()
+        except OSError:
+            return None
+    if val("/proc/sys/kernel/apparmor_restrict_unprivileged_userns") == "1":
+        return False  # Ubuntu 23.10+: AppArmor estää ilman erillistä profiilia
+    if val("/proc/sys/kernel/unprivileged_userns_clone") == "0":
+        return False  # Debianin vanha kytkin
+    if val("/proc/sys/user/max_user_namespaces") in ("0", None):
+        return False
+    return True
+
+
 if getattr(sys, "frozen", False):
     BASE_DIR = sys._MEIPASS
     # LD_LIBRARY_PATH osoittaa ohjelman omiin kirjastoihin, ja se jätetään paikalleen, koska
     # Chromiumin apuohjelma (QtWebEngineProcess) tarvitsee niitä. Selain avataan siistityllä
     # ympäristöllä (open_external).
     if sys.platform.startswith("linux"):
-        # Chromiumin hiekkalaatikko vaatisi AppImagessa erityisoikeuksia, ja uusissa Ubuntuissa
-        # ohjelma ei muuten käynnistyisi. Sovellus näyttää vain omaa paikallista sisältöään;
-        # ulkoiset linkit avataan järjestelmän selaimessa.
-        os.environ.setdefault("QTWEBENGINE_DISABLE_SANDBOX", "1")
+        # Chromiumin hiekkalaatikko tarvitsee AppImagessa (ei SUID-apuohjelmaa) käyttäjän nimiavaruudet. Uudet Ubuntut
+        # (AppArmor apparmor_restrict_unprivileged_userns=1) estävät ne, jolloin ohjelma ei käynnistyisi hiekkalaatikon
+        # kanssa: vain silloin se otetaan pois (yötesti 14.12., käyttäjä 14.12.; ennen aina pois). Sovellus näyttää vain
+        # omaa paikallista sisältöään, ja ulkoiset linkit avataan järjestelmän selaimessa. SATNI_SANDBOX=0/1 ohittaa.
+        if not _sandbox_ok():
+            os.environ.setdefault("QTWEBENGINE_DISABLE_SANDBOX", "1")
         # Ohjelmistopiirto: paketoidussa versiossa Qt valitsi joillakin koneilla Vulkanin, kun taas
         # Chromium tuotti OpenGL-tekstuureja, ja ikkuna jäi tyhjäksi ("Compositor returned null
         # texture"). Sanakirja ei tarvitse näytönohjainta. SATNI_GPU=1 ottaa sen takaisin käyttöön.
@@ -57,6 +80,23 @@ else:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 WEB_DIR = os.path.join(BASE_DIR, "web")
+
+
+def _page_csp():
+    """Sivun suojauskäytäntö (CSP) index.html:n meta-tagista: sama käytäntö lähetetään myös HTTP-otsakkeena
+    (yötesti 14.12., käyttäjä 14.12.). LocalContentCanAccessRemoteUrls on päällä, ja meta-tagi koskee vain index.html:ää;
+    otsake koskee jokaista satni://-vastausta. Yksi lähde, jotteivät kaksi käytäntöä erkane."""
+    import html
+    import re
+    try:
+        with open(os.path.join(WEB_DIR, "index.html"), encoding="utf-8") as f:
+            m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', f.read())
+    except OSError:
+        return None
+    return html.unescape(m.group(1)).encode() if m else None
+
+
+PAGE_CSP = _page_csp()
 SCHEME = b"satni"
 START_URL = QUrl("satni://app/index.html")
 DEBUG = bool(os.environ.get("SATNI_DEBUG"))
@@ -146,6 +186,11 @@ class WebFileHandler(QWebEngineUrlSchemeHandler):
         buffer = QBuffer(parent=job)  # vapautuu pyynnön mukana
         buffer.setData(QByteArray(data))
         buffer.open(QBuffer.OpenModeFlag.ReadOnly)
+        if PAGE_CSP and hasattr(job, "setAdditionalResponseHeaders"):  # Qt 6.6+
+            # QMultiMap: arvo listana, muuten PySide tekee jokaisesta tavusta oman arvonsa (koko testi 14.12.: otsake
+            # tuli 383 yksittäisenä merkkinä takaperin)
+            job.setAdditionalResponseHeaders({QByteArray(b"Content-Security-Policy"): [QByteArray(PAGE_CSP)],
+                                              QByteArray(b"X-Content-Type-Options"): [QByteArray(b"nosniff")]})
         job.reply(mime.encode(), buffer)
 
     def start_tts(self, job, voice_id):
@@ -311,7 +356,14 @@ class MainWindow(QMainWindow):
             QTimer.singleShot(200, lambda: self.view.load(START_URL))
 
     def on_loaded(self, ok):
-        self.loaded = bool(ok)
+        if not ok:
+            # Keskeytetty lataus (esim. varmuuskopion Korvaa lataa sivun uudelleen) voi raportoida false, vaikka sivu on
+            # käytössä: kysytään sivulta, ettei toisesta käynnistyksestä tullut tiedosto jää jonoon (koko testi 14.12.)
+            self.page.runJavaScript("typeof omOpenFileText === 'function'", 0,
+                                    lambda ready: self.on_loaded(True) if ready is True else None)
+            self.loaded = False
+            return
+        self.loaded = True
         if ok and self.pending_file is not None:
             text, self.pending_file = self.pending_file, None
             self.page.runJavaScript(f"window.omOpenFileText && omOpenFileText({json.dumps(text)})")
@@ -396,6 +448,10 @@ def main():
     # Sivu ei tarvitse file://-osoitteita (tietoturvakatselmus 2026-12-04): oma osoitejärjestelmä on paikallinen, joten
     # oletuksena se saisi lukea tiedostoja file://-osoitteista
     profile.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, False)
+    # Oma osoitejärjestelmä on "paikallinen", ja Qt estää paikalliselta sisällöltä oletuksena kaikki verkkopyynnöt
+    # (ERR_NETWORK_ACCESS_DENIED): äänipaketit ja Divvunin ääntämiset eivät latautuneet työpöytäversiossa (käyttäjä 13.12.).
+    # Sallitut osoitteet rajaa sivun CSP (connect-src, media-src).
+    profile.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True)
 
     handler.desktop_name = "satni-fst" + suffix
     handler.channel = channel
@@ -441,7 +497,8 @@ def start_self_test(app, window):
     result = {"exit": 1}
     js_search = "if (typeof db !== 'undefined' && db) { location.hash = '#/sana/dagan'; 'ok' } else { 'wait' }"
     js_state = ("JSON.stringify({lemma: document.getElementById('lemma').textContent, "
-                "rows: document.querySelectorAll('#panel-table tr').length, tts: window.__tts || '', speak: window.__speak || ''})")
+                "rows: document.querySelectorAll('#panel-table tr').length, tts: window.__tts || '', speak: window.__speak || '', "
+                "net: window.__net || ''})")
     # Ajetaan oikea Kuuntele-toiminto (speak) äänettömästi: Audio korvataan, jotta testi ei soita mitään,
     # ja virheilmoitus (toast) tarkistetaan
     js_tts = ("window.Audio = function () { this.play = () => Promise.resolve(); };"
@@ -449,7 +506,12 @@ def start_self_test(app, window):
               ".catch(e => window.__tts = 'ERR ' + e.message);"
               "speak('bures').then(() => window.__speak = document.getElementById('toast').hidden ? 'ok' "
               ": document.getElementById('toast').textContent);"
-              "copyText('dagan-testi')")
+              "copyText('dagan-testi');"
+              # Sivun omat verkkopyynnöt (13.12.: Qt esti ne, äänipaketit ja ääntämiset eivät latautuneet; 1.5.1):
+              # äänipakettien ja sanaäänten luettelot GitHub Pagesista suoraan sivulta, kuten lataus tekee
+              "Promise.all(['https://sombyduodji.github.io/satni-audio/s/packs.json', "
+              "'https://sombyduodji.github.io/satni-audio/sanat.json'].map(u => fetch(u, {cache: 'no-store'})"
+              ".then(r => r.status).catch(e => 'ERR ' + e.message))).then(a => window.__net = a.join(' '))")
 
     def poll(tries=60):
         def got(answer):
@@ -467,7 +529,7 @@ def start_self_test(app, window):
         def got(state):
             clip = app.clipboard().text()
             print(f"Testi: {state} leikepöytä: {clip}")
-            ok = all(part in (state or "") for part in ('"lemma":"dahkat"', '"tts":"200', '"speak":"ok"'))
+            ok = all(part in (state or "") for part in ('"lemma":"dahkat"', '"tts":"200', '"speak":"ok"', '"net":"200 200"'))
             ok = ok and clip == "dagan-testi"
             print("OK" if ok else "VIRHE")
             app.exit(0 if ok else 1)

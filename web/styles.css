@@ -1967,7 +1967,7 @@ body.drawer-layout .sidebar { display: flex; flex-direction: column; gap: 10px; 
 .sidebar .menu-acts { order: 1; }
 .sidebar .menu-tabs { order: 2; }
 .sidebar .menu-pane { order: 3; margin: 0 !important; }
-.sidebar .menu-foot { order: 5; margin-top: auto; }
+.sidebar .menu-foot { order: 5; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); }  /* leveällä alarivi sisällön alle, ei paneelin pohjaan (1.6.0) */
 .menu-grab { display: none; }
 .menu-pane { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto !important; }
 .menu-pane[hidden] { display: none; }
@@ -1982,19 +1982,28 @@ body.drawer-layout .sidebar { display: flex; flex-direction: column; gap: 10px; 
 .sidebar .word-list li a { display: flex; align-items: baseline; gap: 10px; padding: 9px 12px; border-radius: 0; font-size: 15px; }
 .wl-w { flex: 0 1 auto; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 .wl-tr { flex: 1 1 0; min-width: 0; text-align: right; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
-.sidebar .word-list .empty { padding: 12px; text-align: center; }
+.sidebar .word-list .empty { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 12px; text-align: center; color: var(--muted); font-size: 13px; }
+.sidebar .word-list .empty b { color: var(--text); font-size: 14px; font-weight: 650; }
+.sidebar .word-list .empty .em-ic { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 4px; border-radius: 50%; background: var(--chip); color: var(--accent); font-size: 18px; }
+.sidebar .word-list .empty .em-ic svg { width: 17px; height: 17px; }
 .sidebar .history-actions { margin-top: 2px; }
 .sidebar .history-actions .link-btn { padding: 8px 2px; }
 .sidebar .history-actions .more { margin-left: auto; color: var(--accent); font-weight: 600; }
-.menu-acts { flex-direction: row !important; gap: 7px; margin: 0 !important; padding: 0 !important; border: 0 !important; }
-.menu-links > .menu-act { flex: 1 1 0; width: auto; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 4px 8px;
-  border-radius: 13px; background: var(--chip); font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.2; }
-.menu-links > .menu-act:hover { background: color-mix(in srgb, var(--accent) 12%, var(--chip)); }
-.menu-act svg { width: 21px; height: 21px; flex: none; }
-.menu-act span { max-width: 100%; text-align: center; line-height: 1.2; }
-.menu-links > .menu-act.pri { background: var(--select); color: var(--accent); }
+/* Valikon toiminnot (1.6.0, käyttäjä 13.12.: "Lisää-valikko tarvitsee UI/UX-parannuksen"): kaksi saraketta vaakarivipainikkeita,
+   kuvake värillisessä ruudussa saamenlipun väreillä, nimi yhdellä rivillä; ei enää valitun näköistä korostusta */
+.menu-acts { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+.menu-links > .menu-act { display: flex; flex-direction: row; align-items: center; gap: 10px; width: auto; min-width: 0; min-height: 52px; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 650; text-align: left; line-height: 1.2; }
+.menu-links > .menu-act:hover { background: var(--chip); }
+.menu-links > .menu-act:active { transform: scale(.98); }
+.menu-act .ma-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 15%, transparent); }
+.menu-act svg { width: 19px; height: 19px; flex: none; }
+.menu-act > span:last-child { min-width: 0; text-align: left; overflow-wrap: break-word; hyphens: auto; }
+@media (min-width: 701px) { .menu-acts { grid-template-columns: 1fr; gap: 6px; } .menu-links > .menu-act { min-height: 46px; padding: 6px 10px; } }
+#settings-btn { --c: #3b7ddd; } #guide-btn { --c: #2f9e4f; } #openlink-btn { --c: #d19a00; } #support-btn { --c: #e0453a; }
 .menu-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.menu-foot .menu-author { padding: 4px 2px; font-size: 12.5px; }
+.menu-foot .menu-author { min-height: 40px; padding: 8px 2px; font-size: 13px; }
 .menu-foot #menu-version { font-size: 12px; }
 @media (max-width: 700px) {
   body.drawer-layout .sidebar { top: auto; left: 0; right: 0; bottom: var(--nav-h); width: auto; max-height: calc(100% - var(--nav-h) - 56px);
@@ -2005,7 +2014,8 @@ body.drawer-layout .sidebar { display: flex; flex-direction: column; gap: 10px; 
   .sidebar .menu-tabs { order: 1; }
   .sidebar .menu-pane { order: 2; }
   .sidebar .menu-acts { order: 4; }
-  .sidebar .menu-foot { margin-top: 0; justify-content: center; }
+  .sidebar .menu-foot { margin-top: 0; justify-content: space-between; align-items: center; padding: 2px 2px 0; border-top: 1px solid var(--border); }
+  .sidebar .menu-acts { padding-top: 4px !important; }
 }
 
 /* Valikon alarivi: tekijä ja selvästi linkiltä näyttävä Tietoa ja lisenssit (avaa Tietoa-ikkunan, jossa lisenssit) */
@@ -3891,3 +3901,64 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
   .vp-item .vp-txt { flex: 1 1 110px; }
   .vp-item .vp-acts { margin-left: auto; }
 }
+
+/* Käyttöohje (ohje.js, 1.6.0): pikaopas korttiruudukkona, koko ohje osioittain Avaa-painikkeineen */
+.ohje-body { line-height: 1.5; gap: 0; }
+.ohje-body > * { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; box-sizing: border-box; flex: none; }
+.oh-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--chip); margin-bottom: 14px; }
+.oh-tabs button { flex: 1; min-width: 0; padding: 8px 6px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.oh-tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
+.oh-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+@media (min-width: 700px) { .oh-grid { grid-template-columns: 1fr 1fr; } }
+.oh-card, .oh-note, .oh-sec, .oh-toc { border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px 8px; background: var(--surface); margin-bottom: 10px; }
+.oh-grid > .oh-card { margin-bottom: 0; }
+.ohje-body h3 { font-size: 16px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+.ohje-body h4 { font-size: 14.5px; margin: 10px 0 3px; }
+.ohje-body p { margin: 0 0 7px; font-size: 14.5px; }
+.oh-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: 13px; flex: none; }
+.oh-r { background: #d52b1e; } .oh-b { background: #1f5fbf; } .oh-g { background: #2a8a3e; } .oh-y { background: #e8b100; color: #3a2c00; }
+.oh-num { color: var(--accent); }
+.oh-note { border: 1.5px solid #d52b1e; background: color-mix(in srgb, #d52b1e 7%, var(--surface)); }
+.oh-note h3 { color: #d52b1e; }
+.oh-ui { font-weight: 700; background: var(--chip); border: 1px solid var(--border); border-radius: 5px; padding: 0 4px; white-space: nowrap; }
+.oh-url { color: var(--accent); white-space: nowrap; }
+.oh-ic { width: 16px; height: 16px; vertical-align: -3px; }
+.oh-intro { font-size: 15px; }
+.oh-toc ol { margin: 0; padding-left: 26px; columns: 2; column-gap: 20px; }
+@media (max-width: 480px) { .oh-toc ol { columns: 1; } }
+.oh-toc li { padding: 1px 0; break-inside: avoid; }
+.oh-toc .link-btn { padding: 3px 0; text-align: left; font-size: 14.5px; }
+.oh-sec { scroll-margin-top: 8px; }
+.oh-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 4px 0 6px; }
+.oh-acts .link-btn { margin-left: auto; font-size: 13px; }
+.oh-credits, .oh-pdf { font-size: 13px !important; color: var(--muted); }
+.oh-pdf { padding-bottom: 18px; }
+/* Avaa jaettu linkki (facelift 13.12.) */
+.ol-dlg .ol-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.ol-dlg .ol-head h2 { margin: 0 0 4px; }
+.ol-dlg .ol-head p { margin: 0; }
+.ol-dlg .ol-hi { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; flex: none; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.ol-dlg .ol-hi svg { width: 22px; height: 22px; }
+.ol-dlg .ol-lab { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+.ol-dlg .ol-field { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); }
+.ol-dlg .ol-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+.ol-dlg .ol-link { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; font-size: 16px; padding: 8px 0; }
+.ol-dlg .ol-paste { flex: none; min-height: 38px; padding: 6px 12px; border-radius: 9px; border: 0; background: var(--surface-alt, var(--surface)); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.ol-dlg .om-err { margin: 8px 0 0; }
+.ol-dlg .ol-go { display: block; width: 100%; min-height: 46px; margin-top: 10px; border-radius: 12px; font-weight: 700; }
+.ol-dlg .ol-or { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: var(--muted); font-size: 13px; }
+.ol-dlg .ol-or::before, .ol-dlg .ol-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.ol-dlg .ol-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.ol-dlg .ol-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--border);
+  background: var(--surface-alt, var(--surface)); color: var(--text); font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.ol-dlg .ol-opt > span:last-child { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ol-dlg .ol-opt b { font-size: 15px; } .ol-dlg .ol-opt small { color: var(--muted); font-size: 13px; }
+.ol-dlg .ol-oi { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.ol-dlg .ol-oi svg { width: 20px; height: 20px; }
+.ol-dlg .ol-foot { display: flex; justify-content: flex-end; margin-top: 14px; }
+@media (max-width: 340px) { .ol-dlg .ol-alt { grid-template-columns: 1fr; } }
+/* Jaettu lista: lisää puuttuvat sanat olemassa olevaan listaan (13.12.) */
+.om-recv .om-merge { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.om-recv .om-merge p { margin: 0; }
+.om-recv .om-merge .chip-btn { min-height: 44px; font-weight: 700; white-space: normal; }

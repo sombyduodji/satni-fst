@@ -710,7 +710,8 @@ function pgwClick(e) {
   if (a === "mode") { st.mode = v; st.step = 4; return pgwRender(); }
   const id = [st.mode, ...pgwOpt(st)].join("~");
   if (a === "share") return omShareBuiltin("peli", id, pt().modes[st.mode][0], omT("shareGame"));
-  if (a === "try") { const opt = pgwOpt(st), mode = st.mode; pgwClose(); return peliOpenShared(mode, opt); }
+  // Kokeile itse pelien sisältä: Takaisin palaa pelivalikkoon eikä sulje Pelejä (puhelintesti 14.12.)
+  if (a === "try") { const opt = pgwOpt(st), mode = st.mode; pgwClose(); peliOpenShared(mode, opt); peliFromList = false; return; }
 }
 function bindPeli2() {
   if (!$("peli-body")) return;
