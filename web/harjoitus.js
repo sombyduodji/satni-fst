@@ -10,7 +10,7 @@
 "use strict";
 const HARJ_WHOLE = ["talo", "huonekalut", "syominen", "liha", "vaatteet"];  // Harjoittele: pienet listat ilman osia (käyttäjä 05.12.)
 // 1.3.0:n jälkeen lisätyt listat (Koti ja Ruoka): alle 10 sanaa aina ilman osia (käyttäjä 05.12.)
-const HARJ_NEW = ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut", "maito", "leipa", "liha", "kuivat", "juomat", "verbit", "keho", "vaatteet", "tunteet", "joulu", "jouluruoka", "joulukoriste"];
+const HARJ_NEW = ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut", "maito", "leipa", "liha", "kuivat", "juomat", "verbit", "keho", "vaatteet", "tunteet", "joulu", "jouluruoka", "joulukoriste", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta", "koulu", "koulupaiva", "koulutavarat", "kouluverbit", "sapmi", "kielet", "paikat", "luontopaikat", "duodji", "luohti", "maisema"];
 
 let harjIndex = null;          // harjoitus.json käyttäjän kielen mukaan (harjView)
 let harjAll = null;            // harjoitus.json kokonaan (pelien kerrattavat käyttävät tätä)
@@ -202,7 +202,10 @@ const harjV2 = () => typeof harjUusi === "function" && harjUusi();
 // käynnissä oleva harjoitus jatkuu ennallaan
 function harjLangChanged() {
   const el = $("harj");
-  if (!el || el.hidden || !el.innerHTML || harjRun || !el.querySelector(".hj2, .hj-sheet")) return;
+  // Käynnissä oleva harjoitus on rakennettu vanhan kielen sanoista ja äänistä (BETA-testi 16.12.: norjaksi vaihdon jälkeen
+  // kortit näyttivät suomen sanan otsikolla "på norsk"): ajo pysähtyy ja aiheet piirretään uudella kielellä
+  if (harjRun) { harjSetAwake(false); harjStopRun(); if (el && !el.hidden) { openHarj(null); return; } }
+  if (!el || el.hidden || !el.innerHTML || !el.querySelector(".hj2, .hj-sheet")) return;
   openHarj(null);
 }
 function openHarjAlone() {

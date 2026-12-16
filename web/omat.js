@@ -431,7 +431,8 @@ function omHarjLists(all) {
 // (sombyduodji/satni-audio, CC BY 4.0), luettelo sanat.json { fi: { teksti: ["sana/<tiedosto>.ogg", kesto] }, nb, en }.
 // Ladatut leikkeet ja luettelo Cache Storagessa (OM_WORDS_CACHE, osoite avaimena); verkkoon mennään vain käyttäjän
 // avatessa Lataa äänet -ikkunan. omWordAudio = ladatut: { kieli: { teksti: ["dl:<osoite>", kesto] } }
-const OM_WORDS_BASE = "https://sombyduodji.github.io/satni-audio/", OM_WORDS_INDEX = OM_WORDS_BASE + "sanat.json", OM_WORDS_CACHE = "satni-words";
+// DEV-verkkosivu: suomen sanaäänet omalta testipalvelimelta kuten äänipaketit (sama ehto kuin aanipaketit.js:n VP_BASE, käyttäjä 15.12.; omat.js latautuu ensin)
+const OM_WORDS_BASE = (/^satni-dev\./.test(location.hostname)) ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/", OM_WORDS_INDEX = OM_WORDS_BASE + "sanat.json", OM_WORDS_CACHE = "satni-words";
 let omWordAudio = null, omRemoteAudio = null;
 // Leikkeen osoite versiolla (sanat.json neljäs kenttä = sisällön tiiviste, 10.12.): korjattu leike = uusi osoite
 const omWUrl = (v) => OM_WORDS_BASE + v[0] + (v[3] ? "?v=" + v[3] : "");
@@ -527,7 +528,8 @@ let omHasStored = false; try { omHasStored = !!localStorage.getItem("satni-omat"
 if (omHasStored) setTimeout(() => { try { window.SatniApp?.sayPrepare?.(); } catch (e) { /* ei siltaa */ } }, 3000);
 function omSyncHarj() {
   if (typeof harjAll === "undefined" || !harjAll) return;
-  omHarjInject(harjAll).then(() => { harjIndex = null; });
+  // Etusivun "Jatka"-kortti hakee hakemiston uudelleen (Motorola-testi 16.12.: tähti tai listan muutos piilotti kortin)
+  omHarjInject(harjAll).then(() => { harjIndex = null; if (typeof homeHarjAsked !== "undefined") homeHarjAsked = false; });
 }
 
 // --- Ikkunat ---
@@ -1316,6 +1318,8 @@ function omRoute(hash) {
     } else if (kind === "lista") {
       try { omReceive(await omDecode(id)); } catch (e) { toast(omT("badLink")); }
     } else if (kind === "sanasto") {
+      // Avoin harjoitus kiinni ensin, muuten lista jäi sen alle (Samsung-testi 16.12.: linkki Harjoituksen ollessa auki)
+      if (typeof closeHarj === "function") closeHarj();
       await loadSanastot().catch(() => {});
       if (sanastoLists().some((l) => l.id === id)) omOpenList(id); else openSanastot();
     } else if (kind === "harjoittele") {
@@ -1740,7 +1744,9 @@ function omOpenLinkDialog() {
   const icFile = `<svg ${SV}><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></svg>`;
   const icLink = `<svg ${SV}><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`;
   const opt = (act, ic, title, sub) => `<button type="button" class="ol-opt" data-om-act="${act}"><span class="ol-oi">${ic}</span><span><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`;
-  const canPaste = !!(navigator.clipboard && navigator.clipboard.readText);
+  // Android-sovelluksen WebView kieltää leikepöydän lukemisen (Nothing-testi 16.12.: Liitä ei tehnyt mitään): ei painiketta,
+  // kentän pitkä painallus liittää
+  const canPaste = !!(navigator.clipboard && navigator.clipboard.readText) && !(typeof IS_ANDROID !== "undefined" && IS_ANDROID);
   const d = omDialog(`<div class="ol-head"><span class="ol-hi">${icLink}</span><div><h2>${esc(omT("olTitle"))}</h2><p class="muted small">${esc(omT("olIntro"))}</p></div></div>` +
     `<label class="ol-lab" for="ol-link-in">${esc(omT("olLabel"))}</label>` +
     `<div class="ol-field"><input id="ol-link-in" type="text" class="ol-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…">` +

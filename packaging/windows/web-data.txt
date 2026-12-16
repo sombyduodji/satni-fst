@@ -16,5 +16,6 @@
 # 1.5.0-beta.8: 659 -vuohta derivations (Finnish via der_fin), podcast removed, Norwegian forms fixed, Lause data, plural-only names.
 # 1.5.0: five Norwegian place-name meanings fixed (korjaukset.tsv), word ids unchanged from 1.5.0-beta.8.
 # 1.6.0-beta.1: 99 native-speaker translations, gradation sample forms, váralašvuohta, guovtteolbmobeavdi inflection, Lause data.
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.6.0-beta.1/satni-fst-web-data-1.6.0-beta.1.tar
-sha256=8bb40a5e84140a5255b5f69fcefe7fa5d3b2fd54d20854b0ebcc9c1933fe5a62
+# 1.6.0-beta.2: new topic lists (reindeer, school, Sápmi, duodji, luohti, landscape) and their games.
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.6.0-beta.2/satni-fst-web-data-1.6.0-beta.2.tar
+sha256=150d0231544f4a48a78cb1733db174506c3609a20d7342714144632ea36ea145

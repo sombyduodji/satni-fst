@@ -237,7 +237,10 @@ import tunteet as _tunteet
 for _k, _h in list(_kasvit.HINTS.items()) + list(_koti.HINTS.items()):
     HINTS[_k] = _h[2]
 import joulu as _joulu  # Joulu (opettajan lista, 2026-12-09)
-for _l in _arki.LISTS + _kasvit.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS:
+import poronhoito as _poronhoito, koulu as _koulu, sapmi as _sapmi  # Porot ja poronhoito, Koulu, Sápmi (2026-12-15)
+for _k, _h in list(_poronhoito.HINTS.items()) + list(_koulu.HINTS.items()) + list(_sapmi.HINTS.items()):
+    HINTS[_k] = _h[2]
+for _l in _arki.LISTS + _kasvit.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS + _poronhoito.LISTS + _koulu.LISTS + _sapmi.LISTS:
     _w = lambda l: [w for sec in l[3] for w in sec[3]]
     TITLES[_l[0]] = _l[2][2]
     SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]

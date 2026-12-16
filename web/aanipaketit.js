@@ -5,7 +5,10 @@
    lataa). Päivitys hakee vain puuttuvat. Kaikki Cache Storageen (satni-voice-<ääni>, satni-words); verkkoon vain
    käyttäjän pyynnöstä. Paketin puuttuessa soi Biret (vpVoice), sanakortti hakee valitun äänen verkosta kuten ennen. */
 "use strict";
-const VP_BASE = "https://sombyduodji.github.io/satni-audio/";
+// DEV-verkkosivu lataa paketit omalta testipalvelimeltaan (käyttäjä 15.12.: säästää GitHubin kaistaa, ja uudet äänet
+// näkyvät DEVissä heti, ennen GitHub Pagesin päivitystä). BETA, julkaistu sivu ja sovellukset käyttävät GitHubia.
+const VP_DEV_HOST = /^satni-dev\./.test(location.hostname);
+const VP_BASE = VP_DEV_HOST ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/";
 const VP_PACKS = ["mahtte", "sunna"];
 const VP_NAME = { mahtte: "Máhtte", sunna: "Sunná" };
 const VP_SIZE = { mahtte: 26.2e6, sunna: 25.0e6 };  // s/packs.json (10.12.)

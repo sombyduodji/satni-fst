@@ -61,11 +61,18 @@ const SANASTO_ICON = {
   family: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1-4 3-4s3 1.5 3 4"/>',
   palette: '<path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.5-1.5 0-1-.8-1.4-.8-2.3 0-.9.7-1.7 1.7-1.7H17a4 4 0 004-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   deer: '<path d="M12 21v-6M8.5 13c1 1.5 2 2 3.5 2s2.5-.5 3.5-2M8.5 13c-1-1-1.5-2.5-1-4M15.5 13c1-1 1.5-2.5 1-4M7.5 9C5 8 4 6 4 3M7.5 9c0-2 1-3.5 2.5-4.5M6 6l-2 0M16.5 9c2.5-1 3.5-3 3.5-6M16.5 9c0-2-1-3.5-2.5-4.5M18 6h2"/>',
+  // Suopunki, koulu ja kirja (15.12.)
+  lasso: '<ellipse cx="13" cy="8" rx="7.5" ry="4.5"/><path d="M7.5 11c-1.5 2-2 4.5-1 6.5s3.5 3 5 2.5M5.5 9.5L3 21"/>',
+  school: '<path d="M3 10l9-5.5 9 5.5"/><path d="M5 9v10.5h14V9"/><path d="M10 19.5v-4.5h4v4.5"/><path d="M12 4.5V2"/><path d="M12 2h3v2h-3"/>',
+  book: '<path d="M4 5.5c2.5-1 5.5-1 8 .5v14c-2.5-1.5-5.5-1.5-8-.5z"/><path d="M20 5.5c-2.5-1-5.5-1-8 .5v14c2.5-1.5 5.5-1.5 8-.5z"/>',
   fish: '<path d="M21 12c-2.5-3.5-5.5-5-9-5-2.6 0-4.6 1.3-6 3L3 8v8l3-2c1.4 1.7 3.4 3 6 3 3.5 0 6.5-1.5 9-5z"/><circle cx="16.5" cy="11" r="1" fill="currentColor" stroke="none"/>',
   snow: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>',
   person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
   question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17v.5"/>',
   star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  // Luohti ja maisema (15.12.): nuotti, tunturi
+  note: '<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  mountain: '<path d="M2.5 19.5l7-12 4.5 7 2.5-3.5 5 8.5z"/><path d="M7 11.5l2.5 1.5 2-1.5"/>',
   greet: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
 };
 const sanastoSvg = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -149,10 +156,17 @@ function hideSanastot() {
 // muutama saamen sana esimakuna ja sanojen määrä.
 const APU_LISTS = ["tamajase", "taallajatuolla", "aikasanat", "sidesanat"];
 const SANASTO_GROUPS = [
-  { id: "perus", color: "yellow", lists: ["luvut", "varit", "kysymykset", "verbit", "tamajase", "lahellajakaukana", "sidesanat"] },
+  // Aiheiden uudistus (käyttäjä 15.12.): kielioppisanat omaan ryhmäänsä, Porot ja poronhoito, Työ ja perinteet, Koulu.
+  // Listojen tunnisteet ennallaan (jaetut linkit, harjoituksen edistyminen ja pelien tulokset säilyvät)
+  { id: "perus", color: "yellow", lists: ["luvut", "varit", "kysymykset", "tervehdykset", "verbit", "sidesanat"] },
+  { id: "lauseet", color: "red", lists: ["pronominit", "omistus", "leat", "tamajase", "lahellajakaukana", "taallajatuolla", "suunnat"] },
   { id: "aika", color: "blue", lists: ["viikonpaivat", "kuukaudet", "vuodenajat", "aika", "kellonajat", "aikasanat"] },
-  { id: "ihmiset", color: "red", lists: ["suku", "pronominit", "omistus", "leat", "tervehdykset", "keho", "vaatteet", "tunteet"] },
-  { id: "luonto", color: "green", lists: ["suunnat", "taallajatuolla", "saa", "porot", "elaimet", "kasvit", "kalastus"] },
+  { id: "ihmiset", color: "red", lists: ["suku", "keho", "vaatteet", "tunteet"] },
+  { id: "luonto", color: "green", lists: ["saa", "elaimet", "kasvit", "maisema"] },
+  { id: "sapmi", color: "blue", lists: ["sapmi", "kielet", "paikat", "luontopaikat"] },
+  { id: "porot", color: "red", lists: ["porot", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta"] },
+  { id: "perinteet", color: "blue", lists: ["kalastus", "duodji", "luohti"] },
+  { id: "koulu", color: "yellow", lists: ["koulu", "koulupaiva", "koulutavarat", "kouluverbit"] },
   // Arki (käyttäjä 2026-11-26): arjen tilanteet, aluksi vain sanoja (arki.py)
   { id: "arki", color: "blue", lists: ["kaupassa", "pankissa", "liikkeella"] },
   // Ruoka (ruoka.py, 1.4.0): kaupan osastot, hedelmät ja kasvikset sekä syöminen
@@ -209,7 +223,7 @@ function renderSanastoGrid() {
   $("sanasto-back").hidden = true;
   $("sanasto-speak").hidden = true;
   $("sanasto-body").onscroll = null;
-  const all = sanastoLists();
+  const all = sanastoLists().map((l) => sanastoForLang(l, lang));
   const byId = Object.fromEntries(all.map((l) => [l.id, l]));
   const listed = new Set(SANASTO_GROUPS.flatMap((g) => g.lists));
   const groups = SANASTO_GROUPS.map((g) => ({ ...g, lists: g.lists.filter((id) => byId[id]) }));
@@ -318,10 +332,16 @@ function sanastoSendReport() {
 // (čuođiokta) vain kaiutin.
 const sanastoWord = (w, id, main) => `<span class="sw${main ? " main" : ""}" data-say="${esc(w)}"${id ? ` data-id="${id}"` : ""}>${esc(w)}</span>`;
 
+// Sanariviltä puuttuu käyttöliittymän kielen käännös (suomi on aina): rivi piilotetaan siltä kieleltä
+const sanastoNoUi = (r, lang) => lang !== "fi" && Array.isArray(r.fi) && Array.isArray(r.sme) && Array.isArray(r[lang]) && !r[lang].some((x) => (x || "").trim());
+// Lista ilman rivejä, joilla ei ole käyttöliittymän kielen käännöstä (laatan määrä ja esikatselu samoin, BETA-testi 16.12.)
+const sanastoForLang = (l, lang) => (l.rows && l.rows.some((r) => sanastoNoUi(r, lang)) ? { ...l, rows: l.rows.filter((r) => !sanastoNoUi(r, lang)) } : l);
 function renderSanasto(listId) {
   const lang = sanastoLang();
-  const l = sanastoLists().find((x) => x.id === listId);
-  if (!l) { sanastoAuki = null; return renderSanastoGrid(); }
+  const l0 = sanastoLists().find((x) => x.id === listId);
+  if (!l0) { sanastoAuki = null; return renderSanastoGrid(); }
+  // Sana ilman varmistettua käännöstä valitulla kielellä piiloon (käyttäjä 16.12.: badjealmmái norjaksi, Auta-kysymys)
+  const l = sanastoForLang(l0, lang);
   if (sanastoAuki !== listId) sanastoLastWord = null;
   sanastoAuki = listId;
   closeFormPop();
@@ -850,7 +870,7 @@ function sanastoSpeakAll() {
 // Listan yläreunan painikkeet (2026-11-23): Harjoittele kuunnellen ja Pelaa (jos listalle on pelitila)
 const SANASTO_GAME = { varit: "colours", kysymykset: "questions", viikonpaivat: "time", kuukaudet: "time", vuodenajat: "time",
   luvut: "ordinals", elaimet: "animals", marjat: "berries", kellonajat: "clock", lahellajakaukana: "nearfar",
-  maito: "ruoka", leipa: "ruoka", liha: "ruoka", kuivat: "ruoka", juomat: "ruoka", joulu: "christmas", jouluruoka: "christmas", joulukoriste: "christmas", talo: "koti", huonekalut: "koti", keittio: "koti", sahko: "koti", kylpyhuone: "koti", tyokalut: "koti", aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "animals", saa: "weather", taallajatuolla: "herethere", tamajase: "nearfar", sidesanat: "smallwords", kaupassa: "arki", pankissa: "arki", liikkeella: "arki", syominen: "ruoka", kasvit: "plants", kalastus: "fishing", verbit: "verbs", keho: "body", vaatteet: "body", tunteet: "body" };  // yhdistetyt pelit 05.12. (Ruoka, Koti, Arki, Eläimet, Lähellä ja kaukana) ja 1.4.0:n listat (audit 07.12.)
+  maito: "ruoka", leipa: "ruoka", liha: "ruoka", kuivat: "ruoka", juomat: "ruoka", joulu: "christmas", jouluruoka: "christmas", joulukoriste: "christmas", talo: "koti", huonekalut: "koti", keittio: "koti", sahko: "koti", kylpyhuone: "koti", tyokalut: "koti", aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "reindeer", poronimet: "reindeer", badjeolbmot: "reindeer", suopunki: "reindeer", laidun: "reindeer", porosta: "reindeer", koulu: "school", sapmi: "sapmi", kielet: "sapmi", paikat: "sapmi", luontopaikat: "landscape", duodji: "traditions", luohti: "traditions", maisema: "landscape", koulupaiva: "school", koulutavarat: "school", kouluverbit: "school", saa: "weather", taallajatuolla: "herethere", tamajase: "nearfar", sidesanat: "smallwords", kaupassa: "arki", pankissa: "arki", liikkeella: "arki", syominen: "ruoka", kasvit: "plants", kalastus: "fishing", verbit: "verbs", keho: "body", vaatteet: "body", tunteet: "body" };  // yhdistetyt pelit 05.12. (Ruoka, Koti, Arki, Eläimet, Lähellä ja kaukana) ja 1.4.0:n listat (audit 07.12.)
 const SANASTO_GAME_SMN = ["time", "colours", "questions", "animals", "berries"];
 function sanastoActions(listId) {
   // Tyhjälle omalle listalle ei Harjoittele-painiketta (omat.js)
@@ -1065,6 +1085,17 @@ function bindSanastot() {
   });
 }
 
+// Listan oman rivin käännös kuplaan, kun sanakirjassa ei ole käyttöliittymän kielen käännöstä (BETA-testi 16.12.:
+// englanniksi badjeolmmoš, guohtun ja skuvlabeaivi näyttivät kuplan ilman merkitystä, vaikka rivillä oli käännös)
+function sanastoRowGloss(w) {
+  if (!w.closest("#sanasto-body") || !sanastoAuki) return "";
+  const lang = sanastoLang(), l = sanastoLists().find((x) => x.id === sanastoAuki);
+  const has = (x) => (x?.w || []).includes(w.dataset.say);
+  const row = l?.rows?.find((r) => Array.isArray(r.sme) && r.sme.some(has));
+  const own = row?.sme.find(has)?.[lang];  // sanan oma käännös (rivillä voi olla useita saamen sanoja)
+  if (typeof own === "string" && own.trim()) return own.trim();
+  return row && Array.isArray(row[lang]) ? row[lang].map((x) => (x || "").trim()).filter(Boolean).slice(0, 2).join(", ") : "";
+}
 // Sanakortin muodon kupla (app.js: #form-pop) myös sanastojen sanoille, lisänä sanakortin avaus
 function sanastoOpenPop(w) {
   closeFormPop();
@@ -1080,11 +1111,12 @@ function sanastoOpenPop(w) {
     const col = LANGUAGES[settings.lang]?.col || "finnish_translation";
     const r = all(`SELECT sme_lemma, ${col} AS tr FROM dictionary WHERE id = ?`, [Number(w.dataset.id)])[0];
     if (r) {
-      const tr = splitList(r.tr || "").slice(0, 2).join(", ");
+      const tr = splitList(r.tr || "").slice(0, 2).join(", ") || sanastoRowGloss(w);
       const base = fold(r.sme_lemma) !== fold(w.dataset.say) ? r.sme_lemma : "";
       gloss = [base ? `← ${base}` : "", tr].filter(Boolean).join(" · ");
     }
   }
+  if (!gloss && sanastoSami() !== "smn") gloss = sanastoRowGloss(w);
   pop.innerHTML = `<span class="b-word" lang="${sanastoSami() === "smn" && w.closest("#sanasto-view") ? "smn" : "se"}">${esc(w.dataset.say)}${gloss ? `<small class="b-gloss">${esc(gloss)}</small>` : ""}</span>`
     + (sanastoSami() === "smn" ? "" : `<button class="b-speak" aria-label="${esc(t("listenTo", w.dataset.say))}">${SPEAK_ICON}</button>`)
     + `<button class="b-copy" aria-label="${esc(t("copy"))}">${COPY_ICON}</button>`

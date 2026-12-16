@@ -2698,23 +2698,14 @@ body.sidebar-open #help-btn, body:has(dialog[open]:not(#help-dlg)) #help-btn { p
   background: transparent; color: var(--accent); cursor: pointer; }
 .pp-say svg { width: 20px; height: 20px; }
 .pp-say:disabled { opacity: .5; }
-/* Kirjanmerkki tuloksissa: sana kerrattaviin (08.12.) */
-.peli-played li.rv { grid-template-columns: 22px minmax(0, auto) minmax(0, 1fr) 36px 36px; }
 /* Ilmoita virheestä -painike joka rivillä (09.12.): yksi sarake lisää */
 .peli-played li { grid-template-columns: 22px minmax(0, auto) minmax(0, 1fr) 36px 32px; }
-.peli-played li.rv { grid-template-columns: 22px minmax(0, auto) minmax(0, 1fr) 36px 36px 32px; }
 .pp-rep { width: 32px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 16px; cursor: pointer; }
 .pp-rep:hover, .pp-rep:focus-visible { color: var(--flag-red); }
 .peli-prev-link { font-size: 13px; color: var(--muted); padding: 0; }
 .peli-prev .peli-sheet-in h3 { margin: 0 0 8px; }
-.pp-rev { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 10px;
-  background: transparent; color: var(--muted); cursor: pointer; }
-.pp-rev svg { width: 20px; height: 20px; }
-.pp-rev[aria-pressed="true"] { color: var(--accent); }
-.pp-rev[aria-pressed="true"] svg path { fill: currentColor; }
 .peli-share { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .peli-share svg { width: 18px; height: 18px; }
-.pm3-revnote { margin: 4px 2px 0; }
 .pm3-set .hj-rsws .hj-awake { margin: 0; }
 
 /* Guldal (kuuntelupeli, 2026-11-26): kolme pelitapaa rinnakkain ja iso kuuntelupainike */
@@ -3962,3 +3953,5 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
   background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
 .om-recv .om-merge p { margin: 0; }
 .om-recv .om-merge .chip-btn { min-height: 44px; font-weight: 700; white-space: normal; }
+/* Escin jälkeen siirretty kohdistus ilman rengasta, kunnes käyttäjä liikkuu näppäimillä (app.js escRestoreFocus, 16.12.) */
+.esc-focus:focus, .esc-focus:focus-visible { outline: none !important; box-shadow: none !important; }

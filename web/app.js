@@ -851,6 +851,15 @@ function withQueryMemo(fn) {
 
 function toast(text, ms = 3500) {
   const el = $("toast");
+  // Avoin modaali-ikkuna on ylimmässä kerroksessa: ilmoitus sen sisään, muuten se jää ikkunan alle (Nothing-testi 16.12.:
+  // Jaa -> Kopioi linkki, "Kopioitu" ei näkynyt)
+  const dlgs = [...document.querySelectorAll("dialog[open]")].filter((d) => { try { return d.matches(":modal"); } catch (e) { return false; } });
+  const host = dlgs[dlgs.length - 1] || document.body;
+  if (el.parentNode !== host) {
+    host.appendChild(el);
+    // Ikkuna poistetaan sulkemisen jälkeen (omDialog): ilmoitus takaisin sivulle ennen sitä
+    if (host !== document.body) host.addEventListener("close", () => document.body.appendChild(el), { once: true });
+  }
   el.textContent = text;
   el.hidden = false;
   clearTimeout(toast.timer);
@@ -1327,17 +1336,23 @@ function applyChannelDefaults() {
     addLang("eng"); addLang("spa");
     settings.skolt = true; settings.skoltViaSme = true;
   }
-  try { localStorage.setItem("satni-channel-defaults", tag + "-" + CHANNEL_DEFAULTS); } catch (e) { /* yksityinen tila */ }
+  try {
+    localStorage.setItem("satni-channel-defaults", tag + "-" + CHANNEL_DEFAULTS);
+    // Ilmoitus odottaa, kunnes se on näytetty (BETA-testi 16.12.: uudelleenlataus ennen kielen valintaa ohitti sen)
+    if (tag === "BETA") localStorage.setItem("satni-channel-notice", "1");
+  } catch (e) { /* yksityinen tila */ }
   saveSettings();
   applyChannelFeatures(tag);
   return tag === "BETA";
 }
+function channelNoticePending() { try { return localStorage.getItem("satni-channel-notice") === "1"; } catch (e) { return false; } }
 function showChannelNotice() {
   // Jaettu lista, harjoitus tai peli voi avautua samalla hetkellä (ensikäynnistys linkistä): BETA-ilmoitus odottaa,
   // kunnes muut ikkunat on suljettu, eikä peitä vastaanottoa (käyttäjä 10.12.)
   const other = [...document.querySelectorAll("dialog[open]")].find((d) => d.id !== "exp-dlg");
   if (other) { other.addEventListener("close", () => setTimeout(showChannelNotice, 400), { once: true }); return; }
   if ($("exp-dlg").open) return;
+  try { localStorage.removeItem("satni-channel-notice"); } catch (e) { /* yksityinen tila */ }
   $("exp-dlg-title").textContent = t("betaOnTitle");
   $("exp-dlg-body").innerHTML = t("betaOnBody");
   $("exp-cancel").hidden = true;
@@ -5457,6 +5472,8 @@ function closeAllViews() {
   if (!$("peli-view").hidden) { hidePeli(); closed = true; }
   if (!$("lause-view").hidden) { $("lause-view").hidden = true; overlayClosed(); closed = true; }
   if (!$("ocr-view").hidden) { $("ocr-view").hidden = true; closed = true; }
+  // Kuvan lausenäkymä (Nothing-testi 16.12.: alapalkin Koti, Lause ja Sanastot jättivät sen päällimmäiseksi)
+  if ($("sent-view") && !$("sent-view").hidden) { $("sent-view").hidden = true; $("sent-view").classList.remove("solo"); sent = null; closed = true; }
   return closed;
 }
 // Kehyksen reunat kiinteille näkymille (styles.css, yli 1200 px): bodyn todellinen paikka, ettei vierityspalkin leveys siirrä
@@ -5477,7 +5494,17 @@ function escRestoreFocus() {
     if (a && a !== document.body && a.offsetParent) return;  // joku muu siirsi jo kohdistuksen
     const nav = document.querySelector('#bottom-nav button.active');
     const target = nav && nav.offsetParent ? nav : $("search");
-    if (target && target.offsetParent) target.focus({ preventScroll: true });
+    if (!target || !target.offsetParent) return;
+    // Kohdistus siirtyy, mutta rengasta ei piirretä ennen kuin käyttäjä liikkuu näppäimillä (BETA-testi 16.12.: Esc jätti
+    // oranssin renkaan Koti-välilehteen)
+    target.classList.add("esc-focus");
+    target.focus({ preventScroll: true, focusVisible: false });
+    const drop = (e) => {
+      if (e.type === "keydown" && !["Tab", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+      target.classList.remove("esc-focus");
+      document.removeEventListener("keydown", drop, true); target.removeEventListener("blur", drop);
+    };
+    document.addEventListener("keydown", drop, true); target.addEventListener("blur", drop);
   }, 60);
 }
 function syncBottomNav() {
@@ -12525,9 +12552,11 @@ function bindEvents() {
     input.focus();
     updateSuggestions(false);  // tyhjä kenttä: viimeksi haetut ja suosikit
   };
+  let searchEscClear = false;
   input.addEventListener("input", () => {
     clearTimeout(suggestTimer);
     clearTimeout(formTimer);
+    if (searchEscClear) { searchEscClear = false; if (!input.value) return; }
     suggestTimer = setTimeout(() => updateSuggestions(false), 120);
     // Ei kesken nuolinäppäimillä tehdyn valinnan
     formTimer = setTimeout(() => {
@@ -12538,7 +12567,12 @@ function bindEvents() {
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" && moveSuggestion(1)) e.preventDefault();
     else if (e.key === "ArrowUp" && moveSuggestion(-1)) e.preventDefault();
-    else if (e.key === "Escape") hideSuggestions();
+    else if (e.key === "Escape") {
+      // Ensimmäinen Esc sulkee avoimen ehdotuslistan ja jättää tekstin; seuraava tyhjentää kentän (selaimen oma) avaamatta
+      // viimeksi haettuja (BETA-testi 16.12.: Esc tyhjensi kentän ja avasi viimeksi haetut, vasta toinen Esc sulki)
+      if (!$("suggestions").hidden) e.preventDefault(); else searchEscClear = true;
+      hideSuggestions();
+    }
     else if (e.key === "Enter") {
       e.preventDefault();
       const s = activeSuggestion >= 0 ? suggestions[activeSuggestion] : null;
@@ -12574,7 +12608,13 @@ function bindEvents() {
   const pickVoice = async (name, radio) => {
     const prev = settings.voice;
     if (window.vpPickVoice && !(await window.vpPickVoice(name))) { radio.checked = false; const r = $("voice-list").querySelector(`input[value="${prev}"]`); if (r) r.checked = true; return false; }
-    settings.voice = name; saveSettings(); renderSettingsSummary(); return true;
+    settings.voice = name; saveSettings(); renderSettingsSummary();
+    // Paketin lataus piirsi listan uudelleen vanhalla valinnalla (Samsung-testi 16.12.: Biret jäi korostetuksi Máhtten
+    // latauksen jälkeen): valinta näkyviin
+    const r = $("voice-list").querySelector(`input[value="${CSS.escape(name)}"]`);
+    if (r && !r.checked) r.checked = true;
+    if (typeof renderVoiceList === "function") renderVoiceList();
+    return true;
   };
   $("voice-list").addEventListener("change", (e) => { pickVoice(e.target.value, e.target); });
   // Koko äänisiru valitsee äänen ja soittaa sen näytteen (sovelluksessa oleva lause); kaiutinpainike soittaa vain
@@ -12949,7 +12989,7 @@ async function main() {
     if (r) { seen.push(r.sme_lemma); if (seen.length > 300) seen.shift(); search(r.sme_lemma); }
   };
   ex.appendChild(rnd);
-  const channelNotice = applyChannelDefaults();
+  const channelNotice = applyChannelDefaults() || (channelTag(window.SATNI_VERSION) === "BETA" && channelNoticePending());
   applyStaticTexts();
   bindEvents();
   bindExperimental();

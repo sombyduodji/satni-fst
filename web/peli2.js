@@ -6,7 +6,7 @@
 const P2_TEXTS = {
   fi: {
     vLabel: "Pelin muoto", vNormal: "Tavallinen", vTimed: "⏱ 60 s", vTimedSub: "aikahaaste", vMeaning: "Käännös", vMeaningSub: "suomesta", vDict: "Sanelu", vDictSub: "korvakuulolta",
-    share: "Jaa tulos", shStreak: "putki", shBest: "paras putki", shWins: "voitot", shareText: "Árvit – päivän saamen sana", shareFail: "Jakaminen ei onnistunut", copied: "Tulos kopioitu", shRight: "oikein heti", shDay: "päivä", sndLabel: "Äänet", sndOn: "Sanat ja palaute ääneen", revLabel: "Kertaus", revOn: "Lisää väärät vastaukset kerrattaviin", revNote: "Väärin menneet sanat tulevat Harjoittelun kerrattaviin sanoihin. Tulosten kirjanmerkillä voi lisätä tai poistaa sanan.",
+    share: "Jaa tulos", shStreak: "putki", shBest: "paras putki", shWins: "voitot", shareText: "Árvit – päivän saamen sana", shareFail: "Jakaminen ei onnistunut", copied: "Tulos kopioitu", shRight: "oikein heti", shDay: "päivä", sndLabel: "Äänet", sndOn: "Sanat ja palaute ääneen",
     gTitle: "Pelien ohje", gDone: "Selvä", gStyles: "Pelitavat", gVariants: "Pelin muoto", gArv: "Päivän arvoitus",
     gChoose: "Valitse oikea vastaus neljästä. Kysymys on joko saameksi tai suomeksi.",
     gWrite: "Kirjoita sana saameksi. Vihjeet (kirjainten määrä, ensimmäinen kirjain, kuuntele) maksavat pisteen.",
@@ -35,7 +35,7 @@ const P2_TEXTS = {
   },
   nb: {
     vLabel: "Spillvariant", vNormal: "Vanlig", vTimed: "⏱ 60 s", vTimedSub: "på tid", vMeaning: "Oversett", vMeaningSub: "fra norsk", vDict: "Diktat", vDictSub: "etter gehør",
-    share: "Del resultatet", shStreak: "rekke", shBest: "beste rekke", shWins: "seire", shareText: "Árvit – dagens samiske ord", shareFail: "Delingen mislyktes", copied: "Resultatet er kopiert", shRight: "riktig med en gang", shDay: "dag", sndLabel: "Lyd", sndOn: "Ord og tilbakemelding med lyd", revLabel: "Repetisjon", revOn: "Legg feil svar til repetisjon", revNote: "Ord du svarer feil på, kommer i ordene til repetisjon i Øv. Med bokmerket i resultatene kan du legge til eller fjerne et ord.",
+    share: "Del resultatet", shStreak: "rekke", shBest: "beste rekke", shWins: "seire", shareText: "Árvit – dagens samiske ord", shareFail: "Delingen mislyktes", copied: "Resultatet er kopiert", shRight: "riktig med en gang", shDay: "dag", sndLabel: "Lyd", sndOn: "Ord og tilbakemelding med lyd",
     gTitle: "Spillguide", gDone: "Greit", gStyles: "Spillmåter", gVariants: "Spillvariant", gArv: "Dagens gåte",
     gChoose: "Velg riktig svar blant fire. Spørsmålet er enten på samisk eller norsk.",
     gWrite: "Skriv ordet på samisk. Hint (antall bokstaver, første bokstav, lytt) koster et poeng.",
@@ -64,7 +64,7 @@ const P2_TEXTS = {
   },
   en: {
     vLabel: "Game variant", vNormal: "Standard", vTimed: "⏱ 60 s", vTimedSub: "timed", vMeaning: "Translate", vMeaningSub: "from English", vDict: "Dictation", vDictSub: "by ear",
-    share: "Share result", shStreak: "streak", shBest: "best streak", shWins: "wins", shareText: "Árvit – today's Sámi word", shareFail: "Sharing didn't work", copied: "Result copied", shRight: "right first time", shDay: "date", sndLabel: "Sound", sndOn: "Words and feedback aloud", revLabel: "Review", revOn: "Add wrong answers to review", revNote: "Words you get wrong go to the review words in Practice. Use the bookmark in the results to add or remove a word.",
+    share: "Share result", shStreak: "streak", shBest: "best streak", shWins: "wins", shareText: "Árvit – today's Sámi word", shareFail: "Sharing didn't work", copied: "Result copied", shRight: "right first time", shDay: "date", sndLabel: "Sound", sndOn: "Words and feedback aloud",
     gTitle: "How the games work", gDone: "Got it", gStyles: "Ways to play", gVariants: "Game variant", gArv: "Daily puzzle",
     gChoose: "Choose the right answer out of four. The question is either in Sámi or in English.",
     gWrite: "Write the word in Sámi. Hints (number of letters, first letter, listen) cost a point.",
@@ -112,10 +112,16 @@ const p2Time = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `$
 // --- Uusi pelivalikko (käyttäjä 06.12.: layout A + Muitte neljäntenä pelitapana) ---
 const PELI_SECTIONS = [
   { id: "vocab", color: "yellow", modes: ["beginner", "advanced"] },
-  { id: "perus", color: "yellow", modes: ["ordinals", "colours", "questions", "verbs", "nearfar", "smallwords"] },
+  // Ryhmät kuten Sanastoissa (aiheiden uudistus 15.12.)
+  { id: "perus", color: "yellow", modes: ["ordinals", "colours", "questions", "greetings", "verbs", "smallwords"] },
+  { id: "lauseet", color: "red", modes: ["pronouns", "possessive", "tobe", "nearfar", "herethere"] },
   { id: "aika", color: "blue", modes: ["time", "daytime", "beforeafter", "clock"] },
-  { id: "ihmiset", color: "red", modes: ["family", "pronouns", "possessive", "tobe", "greetings", "body"] },
-  { id: "luonto", color: "green", modes: ["animals", "berries", "plants", "fishing", "weather", "herethere"] },
+  { id: "ihmiset", color: "red", modes: ["family", "body"] },
+  { id: "luonto", color: "green", modes: ["animals", "berries", "plants", "weather", "landscape"] },
+  { id: "sapmi", color: "blue", modes: ["sapmi"] },
+  { id: "porot", color: "red", modes: ["reindeer"] },
+  { id: "perinteet", color: "blue", modes: ["fishing", "traditions"] },
+  { id: "koulu", color: "yellow", modes: ["school"] },
   { id: "arki", color: "blue", modes: ["arki", "ruoka", "koti"] },
   { id: "juhlat", color: "green", modes: ["christmas"] },
   { id: "grammar", color: "red", modes: ["kgN", "kgV"] },
@@ -203,19 +209,17 @@ function pm3SettingsHtml({ T, sami, mem, best, tried, total, rules }) {
     `<div class="pm3-set-l">${esc(P.rulesHead)}</div><ul class="peli-rules pm3-set-rules" aria-label="${esc(peliRulesLead(T))}">${rules}</ul>` +
     `<div class="peli-actions"><button type="button" class="peli-primary" data-p2act="setclose">${esc(P.done)}</button></div></div></div>`;
 }
-// Äänet ja Kertaus -kytkimet (käyttäjä 08.12.: äänipainike otsikkoriviltä ⚙:n taakse; väärät vastaukset kerrattaviin)
+// Äänet-kytkin (käyttäjä 08.12.: äänipainike otsikkoriviltä ⚙:n taakse; Kertaus-kytkin poistettu 15.12.: pelit eivät lisää kerrattaviin)
 function pm3SwitchesHtml(sami) {
   const P = p2t(), sw = (k, on, label) => `<button type="button" class="hj-awake hj-rsw" data-gsw="${k}" aria-pressed="${on}"><span class="hj-sw" aria-hidden="true"></span><span>${esc(label)}</span></button>`;
-  return `<div class="pm3-set-l">${esc(P.sndLabel)}</div><div class="hj-rsws">${sw("snd", !settings.gameMute, P.sndOn)}</div>` +
-    (sami === "sme" && typeof harjReviewSet === "function" ? `<div class="pm3-set-l">${esc(P.revLabel)}</div><div class="hj-rsws">${sw("rev", peliReviewOn(), P.revOn)}</div><p class="muted small pm3-revnote">${esc(P.revNote)}</p>` : "");
+  return `<div class="pm3-set-l">${esc(P.sndLabel)}</div><div class="hj-rsws">${sw("snd", !settings.gameMute, P.sndOn)}</div>`;
 }
 function pm3SwitchToggle(b) {
   const on = b.getAttribute("aria-pressed") !== "true";
   if (b.dataset.gsw === "snd") { settings.gameMute = !on; saveSettings(); if (!on) { peliStopAudio(); p2StopAudio(); } }
-  else peliStore.set("satni-peli-review", on);
   b.setAttribute("aria-pressed", String(on));
 }
-// ⚙ kesken pelin: sama arkki pienempänä (äänet ja kertaus); pysäyttää 60 s ajastimen (peliSheetOpen), Valmis jatkaa
+// ⚙ kesken pelin: sama arkki pienempänä (äänet); pysäyttää 60 s ajastimen (peliSheetOpen), Valmis jatkaa
 function peliGameSet(open) {
   const cur = $("peli-body").querySelector(".peli-gset");
   if (!open) { if (!cur) return false; cur.remove(); $("peli-rules-btn").focus({ preventScroll: true }); if (typeof peliTimerStart === "function") peliTimerStart(); return true; }
