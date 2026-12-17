@@ -21,6 +21,12 @@ Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/so
 - **Käyttöohje:** miten selainversion saa iPhonen ja iPadin Koti-valikkoon.
 - Korjauksia: alapalkki palaa näppäimistön sulkeuduttua puhelimen selaimessa; välilehdelle ei jää kohdistuskehää Takaisin-näppäimen jälkeen; Esc sulkee ensin ohje- ja asetusikkunat; Harjoituksen *Seuraava*-painikkeen tuplanapautus ei ohita korttia; kuuntelupeli tarjoaa omat listat, joiden sanoille on ladattu ääni; listan *Pelaa*-painike aloittaa valitun pelin; ensimmäisen käynnistyksen kielivalintaa ei voi sulkea valitsematta; alapalkin tekstit mahtuvat taas tekstikoon vaihtuessa; pitkä painallus poistaa sanan valikon historiasta Androidissa; pelitilastossa lukee *paras tulos*.
 
+## 1.5.3 — 2026-12-17
+
+Vain verkkoversio (satni.somby.fi); Android-, Windows- ja Linux-sovellukset pysyvät versiossa 1.5.2.
+
+- **Äänet soivat verkkoversiossa heti.** Kun ääntämisiä oli ladattu paljon, jokainen ääni saattoi odottaa puhelimessa noin 4 sekuntia, ja useat äänet yhtä aikaa saattoivat jumittua minuuteiksi ja estää sanakirjan avautumisen. Nyt äänet alkavat heti.
+
 ## 1.5.2 — 2026-12-17
 
 - **Kuuntelupeli:** omien listojen sanat, joille on ladattu ääntäminen, soivat nyt, vaikka Asetuksissa on valittu toinen ääni (esimerkiksi ääntämiset ladattu Biretillä ja valittuna Sunná). Ennen peli tarjosi näitä sanoja mutta oli äänetön.

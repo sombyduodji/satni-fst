@@ -1,6 +1,6 @@
 /* Service worker: sovellus ja sanakirja toimivat ilman verkkoyhteyttä ensimmäisen käynnin jälkeen.
    Kun tiedostoja päivitetään, kasvata VERSION, jolloin selaimet hakevat uudet tiedostot. */
-const VERSION = "satni-v1282";  // v1282: kertavihje osoittaa alapalkin Lisää-painiketta (G13), persoonapronominin muoto avaa perussanan kortin kaikilla kielillä (S13), tomáhta/tomáhtta-otsikko aina pääasu (C22); v1281: sanakortilta avattu lista sulkeutuu Androidin takaisin-eleellä suoraan kortille (puhelintesti 17.12. L06); v1280: varmuuskopion Lataa odottaa Asetusten tarkistuksen ja sanaäänten edistyminen näkyy uudelleenpiirron jälkeen (Samsung-testi 17.12.); v1279: sanakortin Listoissa-linkki avaa listan kortin päälle, Takaisin palaa kortille (verkkotesti 17.12. L06); v1278: varmuuskopio muistaa ladattujen äänten valinnan ja kysyy palautuksen jälkeen Lataa / Palauta äänitiedostosta / Ei nyt; kesken jäänyt äänilataus kysytään seuraavalla käynnistyksellä (käyttäjä 17.12.); v1277: englanninkielinen sanaparin muotovinkki (mun namma -> mu namma), Esc harjoituksessa sulkee ensin avoimen ikkunan, Lauseen vanha tulos himmeänä hitaan laitteen napautusrivin aikana (testit 17.12.); v1276: DEV näyttää saamen sanaäänten tasot myös words.jsonin "t"-avaimista; varmuuskopion palautus säilyttää Top 5 000 / 20 000 -valinnan (17.12.); v1275: Lause esilämmittää 7+ sanan saamenkielisen virkkeen 3 sanan ikkunoina (pisin jumi ~10× lyhyempi, 17.12.); v1274: saamen äänet omasta reposta satni-audio-sme (17.12.); v1273: listan edellinen/seuraava-nimet kahdelle riville, jos ei mahdu: allekkain (17.12.); v1270: saamen sanaäänet Top 20 000 (17.12.); v1269: Sää ja lumi -pelin sanamäärä 34 (yötesti 17.12.); v1263: 7 englannin harjoitussanaa (kuunneltu 16.12.: draught reindeer, fishhook, oar, gun, bow, licence, pine marten); badjealmmái piiloon norjaksi + Auta-kysymys; v1262: v1262: kaikki 89 paikkaa Harjoituksessa (kuunnellut otot: Karigasniemi, Nuvvus, Ruotsin kaupungit, Pechenga, Torne River)
+const VERSION = "satni-v1283";  // v1283: äänet välimuistista ilman ignoreSearchia (puhelintesti 17.12.: 4 s viive jokaiseen ääneen); v1282: kertavihje osoittaa alapalkin Lisää-painiketta (G13), persoonapronominin muoto avaa perussanan kortin kaikilla kielillä (S13), tomáhta/tomáhtta-otsikko aina pääasu (C22); v1281: sanakortilta avattu lista sulkeutuu Androidin takaisin-eleellä suoraan kortille (puhelintesti 17.12. L06); v1280: varmuuskopion Lataa odottaa Asetusten tarkistuksen ja sanaäänten edistyminen näkyy uudelleenpiirron jälkeen (Samsung-testi 17.12.); v1279: sanakortin Listoissa-linkki avaa listan kortin päälle, Takaisin palaa kortille (verkkotesti 17.12. L06); v1278: varmuuskopio muistaa ladattujen äänten valinnan ja kysyy palautuksen jälkeen Lataa / Palauta äänitiedostosta / Ei nyt; kesken jäänyt äänilataus kysytään seuraavalla käynnistyksellä (käyttäjä 17.12.); v1277: englanninkielinen sanaparin muotovinkki (mun namma -> mu namma), Esc harjoituksessa sulkee ensin avoimen ikkunan, Lauseen vanha tulos himmeänä hitaan laitteen napautusrivin aikana (testit 17.12.); v1276: DEV näyttää saamen sanaäänten tasot myös words.jsonin "t"-avaimista; varmuuskopion palautus säilyttää Top 5 000 / 20 000 -valinnan (17.12.); v1275: Lause esilämmittää 7+ sanan saamenkielisen virkkeen 3 sanan ikkunoina (pisin jumi ~10× lyhyempi, 17.12.); v1274: saamen äänet omasta reposta satni-audio-sme (17.12.); v1273: listan edellinen/seuraava-nimet kahdelle riville, jos ei mahdu: allekkain (17.12.); v1270: saamen sanaäänet Top 20 000 (17.12.); v1269: Sää ja lumi -pelin sanamäärä 34 (yötesti 17.12.); v1263: 7 englannin harjoitussanaa (kuunneltu 16.12.: draught reindeer, fishhook, oar, gun, bow, licence, pine marten); badjealmmái piiloon norjaksi + Auta-kysymys; v1262: v1262: kaikki 89 paikkaa Harjoituksessa (kuunnellut otot: Karigasniemi, Nuvvus, Ruotsin kaupungit, Pechenga, Torne River)
 // Sanastojen äänet: sanat ja lauseet kolmella äänellä hakemistosta (audio/s/index.json); tervehdysten keskustelu poistettu 07.12.
 const AUDIO = [];
 // Minipelin palauteäänet (Biret): viikonpäivät, vuodenajat ja kuukaudet, oikein ja väärin
@@ -116,13 +116,16 @@ self.addEventListener("fetch", (event) => {
 
   // Äänet: äänivälimuistista (pysyy päivitysten yli; syncAudio poistaa muuttuneet), muuten verkosta ja talteen
   if (/\/audio\/.+\.(ogg|mp3)$/.test(url.pathname)) {
+    // Haku osoitteella ilman kyselyosaa, ei ignoreSearchilla: se käy koko ~10 000 äänen välimuistin läpi (puhelintesti 17.12.:
+    // Samsungilla 4,1 s jokaista ääntä kohden, tavallinen haku 0,1 s; Nothingilla rinnakkaiset haut jumittuivat minuuteiksi)
+    const key = url.origin + url.pathname;
     event.respondWith(caches.open(AUDIO_CACHE).then(async (cache) => {
-      const cached = await cache.match(event.request, { ignoreSearch: true });
+      const cached = await cache.match(key);
       if (cached) return cached;
       const response = await fetch(event.request);
-      if (response.ok) cache.put(event.request, response.clone());
+      if (response.ok) cache.put(key, response.clone());
       return response;
-    }).catch(() => caches.match(event.request, { ignoreSearch: true }).then((r) => r || Response.error())));
+    }).catch(() => caches.match(key).then((r) => r || Response.error())));
     return;
   }
 
