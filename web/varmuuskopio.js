@@ -12,6 +12,7 @@ const BK_KEYS = [
   "satni-peli-listen", "satni-peli-kbd", "satni-peli-dict", "satni-peli-review", "satni-peli-lives", "satni-peli-keys",
   "satni-peli-help", "satni-p2-pairs", "satni-p2-size", "satni-arvadus", "satni-arvadus-smn", "satni-arv-keys",
   "satni-puuttuvat", "satni-lause-dir", "satni-lause-picks", "satni-uivoice-local", "satni-devvoice",
+  "satni-audio-wish",  // ladattujen äänten valinta (ei ääniä; aanipaketit.js awCurrent, käyttäjä 17.12.)
 ];
 // Tiedostomuodon versio (käyttäjä 10.12.): kasvaa, kun avainten rakenne muuttuu. Vanhempi tiedosto päivitetään
 // BK_MIGRATE-askelilla (1 -> 2 -> ...) ennen tuontia; uudemman version tiedostosta tuodaan tunnetut avaimet ja
@@ -143,6 +144,9 @@ function bkBuild() {
   if (typeof saveSettings === "function") saveSettings();  // muistissa olevat asetukset ensin talteen
   const data = {};
   for (const k of BK_KEYS) { const v = bkGet(k); if (v != null) data[k] = v; }
+  // Äänten valinta lasketaan laitteen nykytilasta (ei vanhaa palautuksesta jäänyttä arvoa)
+  delete data["satni-audio-wish"];
+  try { const w = typeof window.awCurrent === "function" ? window.awCurrent() : null; if (w) data["satni-audio-wish"] = JSON.stringify(w); } catch (e) { /* ilman äänten valintaa */ }
   return JSON.stringify({ satni: "backup", v: BK_FORMAT, app: window.SATNI_VERSION || "", platform: window.SATNI_PLATFORM || (IS_DESKTOP ? "desktop" : "web"), created: new Date().toISOString(), data });
 }
 const bkFileName = () => `satni-fst-${bkDate()}.satnibackup`;
@@ -383,6 +387,12 @@ setTimeout(() => { try {
     const kind = sessionStorage.getItem(BK_DONE);
     sessionStorage.removeItem(BK_DONE);
     setTimeout(() => toast(bkT(kind === "voices" ? "vxDone" : "done"), 5000), 1200);
+    // Varmuuskopion äänten valinta: kysytään, ladataanko puuttuvat (käyttäjä 17.12.); arvo pois laitteelta käsittelyn jälkeen
+    if (kind !== "voices") {
+      const w = bkJson(bkGet("satni-audio-wish"), null);
+      try { localStorage.removeItem("satni-audio-wish"); } catch (e) { /* ei tallennusta */ }
+      if (w && typeof window.awAfterRestore === "function") setTimeout(() => { try { window.awAfterRestore(w); } catch (e) { /* ei kysymystä */ } }, 2500);
+    }
   }
 } catch (e) { /* ei sessionStoragea */ } }, 0);
 setTimeout(bkRender, 0);
@@ -516,7 +526,8 @@ function vxMergeState(st) {
   const tiers = { ...cur(VP_WKEY, {}) };
   for (const [l, t] of Object.entries(bkJson(st[VP_WKEY], {}))) if (vpWLangs.includes(l) && VP_TIERS.includes(+t)) tiers[l] = Math.max(+tiers[l] || 0, +t);
   const sw = { ...cur(SW_KEY, {}) };  // saamen sanojen tasot: suurempi voittaa
-  for (const [v, t] of Object.entries(bkJson(st[SW_KEY], {}))) if (SW_VOICES.includes(v) && VP_TIERS.includes(+t)) sw[v] = Math.max(+sw[v] || 0, +t);
+  // Saamen sanojen tasot ovat SW_TIERS (5 000 / 10 000 / 20 000), ei sanaäänten VP_TIERS: ennen vain 10 000 palautui (äänichatti 17.12.)
+  for (const [v, t] of Object.entries(bkJson(st[SW_KEY], {}))) { const n = swTierOf(t); if (SW_VOICES.includes(v) && n) sw[v] = Math.max(swTierOf(sw[v]), n); }
   try { localStorage.setItem(SW_KEY, JSON.stringify(sw)); } catch (e) { /* täynnä */ }
   const ver = cur(VP_VKEY, {});
   for (const [v, x] of Object.entries(bkJson(st[VP_VKEY], {}))) if (VP_PACKS.includes(v) && bkObj(x)) ver[v] = { ...x, ...(bkObj(ver[v]) ? ver[v] : {}) };

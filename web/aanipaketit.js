@@ -352,7 +352,9 @@ const vpRun = {};
 function vpStart(v) {
   if (vpRun[v]) return vpRun[v];
   const job = vpRun[v] = { ac: new AbortController(), st: {} };
+  vpPend("p", v, true);
   job.p = vpDownload(v, job.ac.signal, vpProgFn(() => document.querySelector(`.vp-prow[data-v="${v}"]`), VP_SIZE[v], job.st))
+    .then((r) => { if (r?.done || job.ac.signal.aborted) vpPend("p", v, false); return r; })
     .finally(() => { delete vpRun[v]; vpRender(); });
   vpRender();
   return job;
@@ -506,7 +508,11 @@ async function vpRender() {
         act = chk ? `<span class="small vp-ok">✓ ${vpEsc(vpT("upToDate"))}</span>` : vpBtn("recheck:" + l, vpT("recheck"));
       } else act = have[l].n ? vpBtn("recheck:" + l, vpT("recheck")) : vpDl("words:" + l, vpT("load"));  // ladattu: Tarkista päivitykset (käyttäjä 13.12.)
     } else if (have[l].n) stat = vpT("have", have[l].n);
-    rows.push(`<div data-l="${l}" class="vp-wrow vp-item${tier && stat.startsWith("✓") ? " vp-done" : ""}"><div class="vp-row">${vpBadge(l === "nb" ? "NO" : l.toUpperCase())}<div class="vp-txt"><b>${vpEsc(vpT("lang")[l])}</b><span class="muted small vp-stat">${vpEsc(stat)}</span></div>${act ? `<div class="vp-acts">${act}</div>` : ""}</div>${seg}</div>`);
+    // Lataus käynnissä: edistyminen ja Peruuta myös uudelleenpiirrossa (Samsung-testi 17.12.: Asetusten avaus piirsi rivin
+    // uudelleen latauksen alettua, ja edistyminen päivitti irrotettua riviä)
+    let bar = "";
+    if (vpWAc[l]) { const pr = vpWProg[l]; stat = pr ? vpT("loading", pr[0], pr[1]) : vpT("checking"); act = vpBtn("wstop:" + l, vpT("cancel")); bar = `<div class="progress om-bar"><div style="width:${pr ? Math.round(100 * pr[0] / Math.max(1, pr[1])) : 0}%"></div></div>`; }
+    rows.push(`<div data-l="${l}" class="vp-wrow vp-item${tier && stat.startsWith("✓") ? " vp-done" : ""}"><div class="vp-row">${vpBadge(l === "nb" ? "NO" : l.toUpperCase())}<div class="vp-txt"><b>${vpEsc(vpT("lang")[l])}</b><span class="muted small vp-stat">${vpEsc(stat)}</span></div>${act ? `<div class="vp-acts">${act}</div>` : ""}</div>${seg}${bar}</div>`);
   }
   rows.push(...await swRows());
   rows.push(`<p class="om-prog vp-prog" aria-live="polite">${vpBusy ? vpEsc(vpBusy) : ""}</p>`);
@@ -550,17 +556,21 @@ async function vpWordsRun(l) {
     if (acts) acts.innerHTML = vpBtn("wstop:" + l, vpT("cancel"));
     else row?.querySelector(".vp-row")?.insertAdjacentHTML("beforeend", `<div class="vp-acts">${vpBtn("wstop:" + l, vpT("cancel"))}</div>`);
     if (row && !row.querySelector(".om-bar")) row.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
+    vpPend("w", l, true);
     await omWordsDownload(need, l, ac.signal, (a, b) => {
-      vpBusy = vpT("loading", a, b);
-      const st = row?.querySelector(".vp-stat"); if (st) st.textContent = vpBusy;
-      const bar = row?.querySelector(".om-bar > div"); if (bar) bar.style.width = `${Math.round(100 * a / b)}%`;
+      a = Math.min(a, b); vpBusy = vpT("loading", a, b); vpWProg[l] = [a, b];  // uusintakierros voi laskea yli (2 108 / 2 106)
+      const r = document.querySelector(`.vp-wrow[data-l="${l}"]`);  // rivi haetaan joka kerta (uudelleenpiirto vaihtaa sen)
+      if (r && !r.querySelector(".om-bar")) r.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
+      const st = r?.querySelector(".vp-stat"); if (st) st.textContent = vpBusy;
+      const bar = r?.querySelector(".om-bar > div"); if (bar) bar.style.width = `${Math.round(100 * a / b)}%`;
     });
   }
-  const stopped = vpWAc[l]?.signal.aborted; delete vpWAc[l];
+  vpPend("w", l, false);
+  const stopped = vpWAc[l]?.signal.aborted; delete vpWAc[l]; delete vpWProg[l];
   vpBusy = null; vpWChecked[l] = !stopped;
   vpRender();
 }
-const vpWAc = {};
+const vpWAc = {}, vpWProg = {};
 
 document.addEventListener("click", async (e) => {
   const b = e.target.closest?.("#vp-packs [data-vp], #vp-manage [data-vp]");
@@ -659,8 +669,27 @@ const SW_CLIP = 6200;
 const SW_TIERS = [0, 5000, 10000, 20000];  // Top 20 000 käyttäjä 17.12. (satni-audio upto 20000)
 // Vanha DEV-valinta (1 000 / 3 000 / 10 000 / kaikki) lähimpään uuteen tasoon
 // Vanha "Kaikki" (1e9) pysyy 10 000:ssa, jotta 20 000:n taso ei ala latautua kysymättä
-const swTierOf = (x) => { x = Number(x) || 0; return x <= 0 ? 0 : x <= 5000 ? 5000 : x === 20000 ? 20000 : 10000; };
 let swMeta = {};  // { ääni: { upto, t } }  // keskikoko tavuina (s/words.json 12.12.: 11,7 Mt / 1 880)
+// DEV-palvelimella tasot myös s/words.json:n "t"-avaimista (äänichatti 17.12.): uusi taso (esim. Top 30 000) näkyy
+// satni-devillä heti, kun äänet on synkronoitu, ennen kuin se lisätään SW_TIERSiin; julkaistut versiot pysyvät SW_TIERSissä
+const swTiers = () => {
+  if (!VP_DEV_HOST) return SW_TIERS;
+  const s = new Set(SW_TIERS);
+  for (const v of SW_VOICES) for (const k of Object.keys(swMeta[v]?.t || {})) { const n = +k; if (Number.isInteger(n) && swTierOk(n)) s.add(n); }
+  return [...s].sort((a, b) => a - b);
+};
+// Tason nimi: SW_TIERSin tasoille käännetty nimi, muille luku käyttöliittymän kielen muodossa (Top-etuliite samasta käännöksestä)
+const swTierLabel = (n, long = false) => {
+  const i = SW_TIERS.indexOf(n);
+  if (i > 0) return long ? vpT("smeTier")[i] : vpT("smeTierB")[i - 1];
+  const num = n.toLocaleString(vpL() === "en" ? "en-GB" : vpL() === "nb" ? "nb-NO" : "fi-FI").replace(/\u202f/g, "\u00a0");
+  return long ? vpT("smeTier")[1].replace(vpT("smeTierB")[0], num) : num;
+};
+// Tunnettu taso pysyy; vanha DEV-valinta (1 000 / 3 000 / 10 000 / kaikki) lähimpään uuteen tasoon.
+// Vanha "Kaikki" (1e9) pysyy 10 000:ssa, jotta suurempi taso ei ala latautua kysymättä
+// DEV: myös luettelon tasot, jotka eivät ole vielä latautuneet (muuten tallennettu 30 000 putoaisi 10 000:een ennen luetteloa)
+const swTierOk = (n) => n > 0 && n <= 200000 && n % 1000 === 0;
+const swTierOf = (x) => { x = Number(x) || 0; return x <= 0 ? 0 : swTiers().includes(x) || (VP_DEV_HOST && swTierOk(x) && x !== 1000 && x !== 3000) ? x : x <= 5000 ? 5000 : 10000; };
 const swClipUrl = (v, f) => `${VP_SBASE}s/words/${v}/${f}.ogg`;
 const swKeyUrl = (v, e) => swClipUrl(v, e[0]) + (e[3] ? "?v=" + e[3] : "");
 const swState = () => {
@@ -806,9 +835,9 @@ async function swRows() {
   const st = swState(), have = await swHave(), out = [];
   out.push(`<div class="vp-sub"><b>${vpEsc(vpT("smeHead"))}</b><span class="muted small">${vpEsc(vpT("smeDesc"))}</span></div>`);
   for (const v of SW_VOICES) {
-    const saved = st[v] || 0, tier = swPend[v] || saved, ti = SW_TIERS.indexOf(tier), n = have[v].size;
-    const seg = `<div class="vp-seg" role="group" aria-label="${vpEsc(SW_NAME[v])}">` + SW_TIERS.slice(1).map((x, i) =>
-      `<button type="button" class="vp-seg-b" data-vp="swtier:${v}:${x}" aria-pressed="${x === tier}"${x === tier && x !== saved ? ' data-pend="1"' : ""}>${vpEsc(vpT("smeTierB")[i])}</button>`).join("") + `</div>`;
+    const saved = st[v] || 0, tier = swPend[v] || saved, tl = tier ? swTierLabel(tier, true) : "", n = have[v].size;
+    const seg = `<div class="vp-seg" role="group" aria-label="${vpEsc(SW_NAME[v])}">` + swTiers().slice(1).map((x) =>
+      `<button type="button" class="vp-seg-b" data-vp="swtier:${v}:${x}" aria-pressed="${x === tier}"${x === tier && x !== saved ? ' data-pend="1"' : ""}>${vpEsc(swTierLabel(x))}</button>`).join("") + `</div>`;
     let stat = swMsg[v] || (n ? vpT("have", n) : vpT("notYet")), act = "";
     if (swAc[v]) { stat = vpT("loadingT"); act = vpBtn("swstop:" + v, vpT("cancel")); }
     else if (tier) {
@@ -819,7 +848,7 @@ async function swRows() {
         stat = vpSep(stat, parts);
         act = vpDl("swrun:" + v, n ? vpT("updB") : vpT("load"), vpFmt(need.length * SW_CLIP));
       } else if (need) {
-        stat = swTierDone(v, tier) ? `✓ ${vpT("doneTier", vpT("smeTier")[ti] || "", n)}` : vpT("smePartial", n, vpT("smeTier")[ti] || "");
+        stat = swTierDone(v, tier) ? `✓ ${vpT("doneTier", tl, n)}` : vpT("smePartial", n, tl);
         act = swChecked[v] ? `<span class="small vp-ok">✓ ${vpEsc(vpT("upToDate"))}</span>` : vpBtn("swcheck:" + v, vpT("recheck"));
       } else act = n ? vpBtn("swcheck:" + v, vpT("recheck")) : vpDl("swrun:" + v, vpT("load"));  // ladattu: Tarkista päivitykset, ei Lataa (käyttäjä 13.12.)
     }
@@ -833,7 +862,7 @@ async function swAct(act, b) {
   if (k === "swstop") { swAc[v]?.abort(); b.disabled = true; const s0 = b.closest(".vp-wrow")?.querySelector(".vp-stat"); if (s0) s0.textContent = vpT("stopping"); return; }
   if (k === "swtier") {
     const n = Number(x);
-    if (!SW_TIERS.includes(n)) return;
+    if (!swTiers().includes(n)) return;
     if (n === (swState()[v] || 0)) delete swPend[v]; else swPend[v] = n;
     swChecked[v] = false;
     if (!swRemote && navigator.onLine !== false) { swStat(v, vpT("checking")); await swFetch(); swStat(v, null); }
@@ -860,12 +889,14 @@ async function swAct(act, b) {
   if (need.length) {
     const ac = swAc[v] = new AbortController();
     vpRender();
+    vpPend("s", v, true);
     await swDownload(v, need, ac.signal, (a, n) => {
       const row = document.querySelector(`.vp-wrow[data-sw="${v}"]`);
       const s1 = row?.querySelector(".vp-stat"); if (s1) s1.textContent = vpT("loading", a, n);
       if (row && !row.querySelector(".om-bar")) row.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
       const bar = row?.querySelector(".om-bar > div"); if (bar) bar.style.width = `${Math.round(100 * a / n)}%`;
     });
+    vpPend("s", v, false);
     swChecked[v] = !ac.signal.aborted; delete swAc[v];
   } else swChecked[v] = true;
   vpRender();
@@ -887,3 +918,125 @@ async function swStartCheck() {
 void swStartCheck;
 window.swCaches = () => [SW_CACHE];
 window.SW_KEY = SW_KEY;
+
+// ===================== Äänten valinta varmuuskopiossa ja keskeneräinen lataus (käyttäjä 17.12.) =====================
+// Varmuuskopio (.satnibackup) muistaa, mitkä äänet laitteelle oli ladattu (ei itse ääniä): palautuksen jälkeen kysytään
+// Lataa / Palauta äänitiedostosta / Ei nyt. Lataus käyttää samoja latauksia kuin Asetukset (sovelluksen ollessa auki;
+// keskeytynyt jatkuu puuttuvista). Jos sovellus suljetaan kesken, seuraava käynnistys kysyy jatketaanko.
+const VP_PEND_KEY = "satni-audio-pending";
+const AW_TEXTS = {
+  fi: {
+    restTitle: "Äänet tässä varmuuskopiossa", restBody: "Varmuuskopiossa ei ole itse ääniä, mutta se muistaa, mitä tälle laitteelle oli ladattu:",
+    pendTitle: "Äänten lataus jäi kesken", pendBody: "Lataus keskeytyi, kun sovellus suljettiin. Puuttuvat äänet:",
+    dl: "Lataa", vx: "Palauta äänitiedostosta", later: "Ei nyt", cont: "Jatka latausta",
+    pack: (n) => `${n} (äänipaketti)`, words: (l, t) => `${l}: ${t}`, sme: (v, t) => `Saame (${v}): ${t}`, size: (s) => `noin ${s}`,
+    laterNote: "Valinta on tallessa: lataa myöhemmin kohdasta Asetukset → Ääni ja lataukset.",
+  },
+  nb: {
+    restTitle: "Lyder i denne sikkerhetskopien", restBody: "Sikkerhetskopien inneholder ikke selve lydene, men husker hva som var lastet ned på enheten:",
+    pendTitle: "Nedlastingen av lyder ble ikke fullført", pendBody: "Nedlastingen stoppet da appen ble lukket. Lyder som mangler:",
+    dl: "Last ned", vx: "Gjenopprett fra lydfil", later: "Ikke nå", cont: "Fortsett nedlastingen",
+    pack: (n) => `${n} (lydpakke)`, words: (l, t) => `${l}: ${t}`, sme: (v, t) => `Samisk (${v}): ${t}`, size: (s) => `omtrent ${s}`,
+    laterNote: "Valget er lagret: last ned senere under Innstillinger → Lyd og nedlastinger.",
+  },
+  en: {
+    restTitle: "Sounds in this backup", restBody: "The backup doesn't contain the sounds themselves, but it remembers what had been downloaded:",
+    pendTitle: "Sound download unfinished", pendBody: "The download stopped when the app was closed. Missing sounds:",
+    dl: "Download", vx: "Restore from voice file", later: "Not now", cont: "Continue download",
+    pack: (n) => `${n} (voice pack)`, words: (l, t) => `${l}: ${t}`, sme: (v, t) => `Sámi (${v}): ${t}`, size: (s) => `about ${s}`,
+    laterNote: "Your choice is saved: download later in Settings → Sound and downloads.",
+  },
+};
+const awT = (k, ...a) => { const L = AW_TEXTS[vpL()] || AW_TEXTS.fi; const v = L[k] ?? AW_TEXTS.fi[k]; return typeof v === "function" ? v(...a) : v; };
+const vpPendGet = () => { try { const x = JSON.parse(localStorage.getItem(VP_PEND_KEY) || "{}"); return x && typeof x === "object" && !Array.isArray(x) ? x : {}; } catch (e) { return {}; } };
+function vpPend(kind, id, on) {
+  const x = vpPendGet(), m = x[kind] && typeof x[kind] === "object" ? x[kind] : {};
+  if (on) m[id] = 1; else delete m[id];
+  if (Object.keys(m).length) x[kind] = m; else delete x[kind];
+  try { if (Object.keys(x).length) localStorage.setItem(VP_PEND_KEY, JSON.stringify(x)); else localStorage.removeItem(VP_PEND_KEY); } catch (e) { /* ei tallennusta */ }
+}
+// Nykyinen valinta varmuuskopioon: { p: [paketit], w: { kieli: taso }, s: { ääni: taso } }
+window.awCurrent = () => {
+  const w = {}, s = {}, ws = vpWState(), ss = swState();
+  for (const l of vpWLangs) if (VP_TIERS.includes(+ws[l]) && +ws[l] > 0) w[l] = +ws[l];
+  for (const v of SW_VOICES) if (ss[v]) s[v] = ss[v];
+  const p = VP_PACKS.filter((v) => vpState[v]);
+  return p.length || Object.keys(w).length || Object.keys(s).length ? { p, w, s } : null;
+};
+// Mitä valinnasta puuttuu tältä laitteelta: { p: [], w: { kieli: taso }, s: { ääni: taso } } tai null
+function awMissing(x) {
+  if (!x || typeof x !== "object") return null;
+  const p = (Array.isArray(x.p) ? x.p : []).filter((v) => VP_PACKS.includes(v) && !vpState[v]);
+  const w = {}, s = {}, ws = vpWState(), ss = swState();
+  for (const [l, t] of Object.entries(x.w && typeof x.w === "object" ? x.w : {})) if (vpWLangs.includes(l) && VP_TIERS.includes(+t) && +t > (+ws[l] || 0)) w[l] = +t;
+  for (const [v, t] of Object.entries(x.s && typeof x.s === "object" ? x.s : {})) { const n = swTierOf(t); if (SW_VOICES.includes(v) && n > (ss[v] || 0)) s[v] = n; }
+  return p.length || Object.keys(w).length || Object.keys(s).length ? { p, w, s } : null;
+}
+function awLines(m) {
+  const out = [];
+  let bytes = 0;
+  for (const v of m.p) { out.push(awT("pack", VP_NAME[v])); bytes += VP_SIZE[v]; }
+  for (const [l, t] of Object.entries(m.w)) { out.push(awT("words", vpT("lang")[l], vpT("tier")[VP_TIERS.indexOf(t)])); if (t < 1e9) bytes += t * VP_CLIP[l]; }
+  for (const [v, t] of Object.entries(m.s)) { out.push(awT("sme", SW_NAME[v], swTierLabel(t, true))); bytes += t * SW_CLIP; }
+  return { out, bytes };
+}
+// Valinta talteen (sanaäänten ja saamen tasot näkyvät Asetuksissa ladattavina; paketeilla oma Lataa-painike)
+function awSaveChoice(m) {
+  const ws = vpWState(); for (const [l, t] of Object.entries(m.w)) ws[l] = Math.max(+ws[l] || 0, t); vpWSave(ws);
+  const ss = swState(); for (const [v, t] of Object.entries(m.s)) ss[v] = Math.max(ss[v] || 0, t); swSave(ss);
+  vpWordsMemo = null; swMemo = null;
+}
+// Lataukset käyntiin ja Asetukset → Ääni ja lataukset näkyviin (edistyminen riveillä; sovellusta voi käyttää sillä välin)
+async function awStart(m) {
+  awSaveChoice(m);
+  try { if (typeof openSettings === "function") { openSettings(); showSettingsPage("sound"); } } catch (e) { /* asetukset eivät auenneet */ }
+  setTimeout(() => document.getElementById("vp-head")?.scrollIntoView({ block: "start" }), 300);
+  if (navigator.onLine === false) { if (typeof toast === "function") toast(vpT("offline")); return; }
+  for (const v of m.p) { vpNoticeShown = true; vpStart(v); }
+  // vpWordsRun ei käynnisty, jos Asetusten avaus on vielä tarkistamassa (vpBusy; Samsung-testi 17.12.: lataus jäi aloittamatta)
+  const idle = async () => { for (let i = 0; i < 150 && vpBusy; i++) await new Promise((r) => setTimeout(r, 200)); };
+  for (const l of Object.keys(m.w)) { vpPend("w", l, true); try { await idle(); await vpWordsRun(l); } catch (e) { /* jatkuu seuraavalla */ } }
+  for (const v of Object.keys(m.s)) { vpPend("s", v, true); try { await swAct("swrun:" + v, null); } catch (e) { /* jatkuu seuraavalla */ } }
+}
+// Kysymys: Lataa / (Palauta äänitiedostosta) / Ei nyt
+function awAsk(m, title, body, withVx, onLater) {
+  const { out, bytes } = awLines(m);
+  const d = vpDialog(`<h2>${vpEsc(title)}</h2><p>${vpEsc(body)}</p><ul class="bk-sum">${out.map((x) => `<li>${vpEsc(x)}</li>`).join("")}</ul>` +
+    (bytes ? `<p class="small muted">${vpEsc(awT("size", vpFmt(bytes)))}</p>` : "") +
+    `<div class="dialog-actions">${vpBtn("later", awT("later"))}${withVx ? vpBtn("vx", awT("vx")) : ""}${vpBtn("dl", withVx ? awT("dl") : awT("cont"), "primary")}</div>`);
+  d.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-vp]")?.dataset.vp;
+    if (!a) return;
+    d.close();
+    if (a === "dl") awStart(m);
+    else if (a === "vx") { awSaveChoice(m); if (typeof vxPick === "function") vxPick(); }
+    else onLater?.();
+  });
+}
+// Varmuuskopion palautuksen jälkeen (varmuuskopio.js kutsuu uudelleenlatauksen jälkeen)
+window.awAfterRestore = (x) => {
+  const m = awMissing(x);
+  if (!m) return;
+  if (m.p.length) vpNoticeShown = true;  // ei toista kysymystä valitun äänen paketista
+  const go = () => { if (document.querySelector("dialog[open]")) { setTimeout(go, 1500); return; }
+    awAsk(m, awT("restTitle"), awT("restBody"), true, () => { awSaveChoice(m); if (typeof toast === "function") toast(awT("laterNote"), 6000); }); };
+  go();
+};
+// Käynnistyksessä: edellisellä kerralla kesken jäänyt lataus (sovellus suljettiin)
+setTimeout(function awPendCheck() {
+  const x = vpPendGet();
+  if (!Object.keys(x).length || typeof caches === "undefined") return;
+  if (document.querySelector("dialog[open]")) { setTimeout(awPendCheck, 3000); return; }
+  const m = { p: Object.keys(x.p || {}).filter((v) => VP_PACKS.includes(v) && !vpState[v]), w: {}, s: {} };
+  const ws = vpWState(), ss = swState();
+  for (const l of Object.keys(x.w || {})) if (vpWLangs.includes(l) && +ws[l] > 0) m.w[l] = +ws[l];
+  for (const v of Object.keys(x.s || {})) if (SW_VOICES.includes(v) && ss[v]) m.s[v] = ss[v];
+  // Merkinnät, joita ei enää ole valittuna (esim. taso poistettu), pois
+  try { localStorage.removeItem(VP_PEND_KEY); } catch (e) { /* ei tallennusta */ }
+  for (const v of m.p) vpPend("p", v, true);
+  for (const l of Object.keys(m.w)) vpPend("w", l, true);
+  for (const v of Object.keys(m.s)) vpPend("s", v, true);
+  if (!m.p.length && !Object.keys(m.w).length && !Object.keys(m.s).length) return;
+  if (m.p.length) vpNoticeShown = true;
+  awAsk(m, awT("pendTitle"), awT("pendBody"), false, () => { try { localStorage.removeItem(VP_PEND_KEY); } catch (e) { /* ei tallennusta */ } });
+}, 4000);

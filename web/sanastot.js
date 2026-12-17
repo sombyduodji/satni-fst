@@ -16,6 +16,7 @@ function sanastoRestoreScroll(key) {
   body.scrollTop = y;
   if (y) requestAnimationFrame(() => { body.scrollTop = y; });
 }
+let sanastoFromCard = false;  // lista avattiin sanakortin Listoissa-linkistä (sulkeminen palaa kortille)
 let sanastoCardHash = null;   // sanakortti, jolta palattiin listaan: näkymän sulkeminen vie aloitussivulle, ei kortille
 
 const SANASTO_ICON = {
@@ -131,6 +132,8 @@ function closeSanastot() {
   if ($("sanasto-view").hidden) return false;
   sanastoStopAudio();
   if (closeFormPop()) return true;  // takaisin-ele sulkee ensin sanan kuplan
+  // Sanakortin Listoissa-linkistä avattu lista: suoraan takaisin kortille (Androidin takaisin-ele, puhelintesti 17.12. L06)
+  if (sanastoAuki && sanastoFromCard) { sanastoAuki = null; hideSanastot(); return true; }
   if (sanastoAuki) { sanastoAuki = null; renderSanastoGrid(); } else hideSanastot();
   return true;
 }
@@ -139,6 +142,7 @@ function closeSanastot() {
 // listasta avatun kortin taakse: näkyviin kortti, jolta sanastot avattiin, tai aloitussivu, kuten verkkoversiossa
 // (käyttäjä 2026-11-22; ennen kortti korvattiin aina aloitussivulla).
 function hideSanastot() {
+  sanastoFromCard = false;
   sanastoStopAudio();
   const was = !$("sanasto-view").hidden;
   $("sanasto-view").hidden = true;
@@ -214,6 +218,7 @@ const sanastoHasAudio = (l) => canOpus && sanastoSami() !== "smn" && !!(l.audio 
 const SANASTO_AUDIO_MARK = '<svg class="st-aud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
 function renderSanastoGrid() {
+  sanastoFromCard = false;  // yleisnäkymään siirrytty: listat palaavat taas yleisnäkymään
   sanastoStopAudio();
   closeFormPop();
   const lang = sanastoLang();
@@ -1136,3 +1141,18 @@ function sanastoOpenPop(w) {
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindSanastot); else bindSanastot();
+
+// Sanakortin "Listoissa: … ›" -linkki (app.js renderPhraseCard): lista avataan kortin päälle ilman osoitteen vaihtoa,
+// jotta Takaisin palaa kortille (verkkotesti 17.12. L06: #/sanasto/-osoite korvattiin tyhjällä, ja Takaisin vei aloitussivulle)
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.('a[href^="#/sanasto/"]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (!/^#\/sana\//.test(location.hash) || !$("sanasto-view").hidden || a.closest("#sanasto-view, dialog")) return;
+  e.preventDefault();
+  let id = a.getAttribute("href").slice("#/sanasto/".length);
+  try { id = decodeURIComponent(id); } catch (err) { /* sellaisenaan */ }
+  loadSanastot().catch(() => {}).then(() => {
+    if (sanastoLists().some((l) => l.id === id)) { sanastoAuki = id; sanastoFromCard = true; }
+    openSanastot();
+  });
+});

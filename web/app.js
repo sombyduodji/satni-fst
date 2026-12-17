@@ -307,13 +307,26 @@ function showMenuTip() {
     $("first-run").addEventListener("close", showMenuTip, { once: true });
     return;
   }
-  const btn = $("sidebar-toggle");
-  if (!btn.getClientRects().length) return;  // alapalkki käytössä: valikko on nimetty Lisää-painike
+  // Yläpalkin ☰ on piilossa kaikilla leveyksillä 10.12. alkaen (b999c25d): vihje osoittaa alapalkin Lisää-painiketta
+  // (testi 17.12. G13: vihjettä ei näytetty enää koskaan)
+  const top = $("sidebar-toggle"), more = document.querySelector('#bottom-nav [data-nav="more"]');
+  const btn = top.getClientRects().length ? top : more?.getClientRects().length ? more : null;
+  if (!btn) return;
   const tip = $("menu-tip");
-  const r = btn.getBoundingClientRect();
+  const r = btn.getBoundingClientRect(), z = pageZoom();
   tip.textContent = t("menuTip");
-  tip.style.top = `${r.bottom / pageZoom() + 10}px`;
-  tip.style.left = `${r.left / pageZoom()}px`;
+  tip.classList.toggle("up", btn === more);
+  if (btn === more) {  // vihje painikkeen yläpuolelle, nuoli painikkeen keskelle
+    tip.style.top = "auto";
+    tip.style.left = "auto";
+    tip.style.bottom = `${(innerHeight - r.top) / z + 10}px`;
+    const right = Math.max(8, (innerWidth - r.right) / z), mid = (innerWidth - r.left - r.width / 2) / z;
+    tip.style.right = `${right}px`;
+    tip.style.setProperty("--arrow-right", `${Math.max(8, mid - right - 6)}px`);
+  } else {
+    tip.style.top = `${r.bottom / z + 10}px`;
+    tip.style.left = `${r.left / z}px`;
+  }
   tip.hidden = false;
   btn.classList.add("menu-tip-target");
   const seen = setTimeout(() => {
@@ -1541,9 +1554,13 @@ function queryDatabaseRaw(query) {
   // (mas: vain dict-sme-nob:ssa omana sananaan, suomeksi ensin mii "mikä", jonka paikallissija mas on)
   const col = LANGUAGES[settings.lang].col;
   const exactIds = new Set();  // tarkka saamen hakusana (järjestys alla: ennen toisten sanojen taivutusmuotoja)
-  for (const r of all(`SELECT ${cols}, dial_same FROM dictionary WHERE lemma_fold = ? OR variant_fold = ?`, [q, q])) {
+  for (const r of all(`SELECT ${cols}, dial_same, dialect FROM dictionary WHERE lemma_fold = ? OR variant_fold = ?`, [q, q])) {
     const first = r.sme_lemma.charAt(0);
-    const rank = r.sme_lemma !== query.trim() && first !== first.toLowerCase() ? 6 : r[col] ? 1 : 5.5;
+    // Persoonapronominin muoto omana hakusanana (munnje = til meg): perussanan kortti taulukkoineen ensin kaikilla
+    // kielillä, kuten suomeksi, jossa muodolla ei ole omaa käännöstä (testi 17.12. S13). Muut muodot (geasa) ennallaan.
+    const persForm = r.pos === "Pron" && r[col] && hasTable("form_of") &&
+      all("SELECT d.sme_lemma FROM form_of f JOIN dictionary d ON d.id = f.base_id WHERE f.word_id = ?", [r.id]).some((b) => PERS_PRONOUNS[b.sme_lemma]);
+    const rank = r.sme_lemma !== query.trim() && first !== first.toLowerCase() ? 6 : r[col] && !persForm ? 1 : 5.5;
     add(r, rank);
     if (rank === 5.5 && r.pos !== "Pron") exactIds.add(r.id);  // pronominien muodot menevät ristiin (goappát = goabbá Pl+Nom "kummat")
   }
@@ -2489,7 +2506,11 @@ function pairBuild(ws, choice = {}) {
   if (sme) {
     const sp = pairSpelled(ws, sme.toks);
     if (sp) { const s2 = pairSme(sp.join(" "), choice); if (s2) { words = sp; sme = s2; } }
-    const f = pairFix(words, sme.toks);
+    // Englannin käännöskerros ei liitä sanoihin saamen jäsennystä (ctx), joten korjaus jäsennetään suomen kautta
+    // (mun namma -> mu namma, ođas biila -> ođđa biila myös englanniksi; testi 17.12., S17)
+    let fixToks = sme.toks;
+    if (!fixToks.some((x) => x.ctx)) { const l0 = settings.lang; try { settings.lang = "fin"; fixToks = lauseSmeBuild(words.join(" "), choice).toks; } catch (e) { fixToks = sme.toks; } finally { settings.lang = l0; } }
+    const f = pairFix(words, fixToks);
     if (f) { const s2 = pairSme(f.join(" "), choice); if (s2) { words = f; sme = s2; } }
   } else fin = pairFin(text, choice) || pairNob(text, choice) || pairEng(text, choice);
   if (!sme && !fin) return null;
@@ -3120,6 +3141,8 @@ const ATTESTED_POSITIONS = {
 // Haettu sana; jokerihaussa valitun rivin täsmännyt muoto (á?bmogis -> álbmogis)
 const searchedWord = () => state.results?.[state.index]?.wild || state.query;
 function shownLemma(w) {
+  // Kirjoitusasuvariantti (tomáhta / tomáhtta): aina sama kortti ja pääasu otsikkona, toinen "Myös:"-rivillä (käyttäjä 17.12., C22)
+  if (w.dialect === "variant") return w.sme_lemma;
   return w.dial_same && fold(searchedWord()) === fold(w.dial_same) ? w.dial_same : w.sme_lemma;
 }
 

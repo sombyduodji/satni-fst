@@ -21,6 +21,14 @@ All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/somb
 - **User guide:** how to add the web app to the Home Screen on iPhone and iPad.
 - Fixes: the bottom bar comes back after the keyboard closes in phone browsers; no focus ring on a tab after the Back key; Esc closes help and settings windows first; a double tap on *Next* in Practice no longer skips a card; the listening game offers your own lists whose words have downloaded audio; a list's *Play* button starts the chosen game; the first-run language choice can't be closed without choosing; bottom bar labels fit again after a text size change; a long press removes a word from the menu history on Android; the game statistics say *best score*.
 
+## 1.5.2 — 2026-12-17
+
+- **Listening game:** your own list words with downloaded pronunciations now play even when a different voice is chosen in Settings (for example, pronunciations downloaded with Biret and Sunná chosen). Before, the game offered these words but stayed silent.
+- The bottom bar comes back after the keyboard closes in phone browsers.
+- Back during a game's answer feedback goes to the game menu with one press.
+- **Android:** the app no longer closes when it goes to the background after you have opened many words (about 50 or more) in one go.
+- Restoring a backup keeps your choice of Sámi word pronunciations (Top 5 000); before, you had to choose it again.
+
 ## 1.5.1 — 2026-12-13
 
 - **Games now play downloaded pronunciations of your own list words.** A word that has no built-in recording (for example *čoarbbealli*) stayed silent in games even when its pronunciation was already on the device. It now plays offline, as it does in Practice.

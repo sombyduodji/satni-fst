@@ -485,8 +485,25 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-        if (!webGone) web.saveState(outState);
+        if (webGone) return;
+        // WebViewn tila (selaushistoria) kasvaa jokaisesta sivun sisäisestä siirtymästä (#/sana/...). Noin 50–60 siirtymän
+        // jälkeen se oli ~527 kt, ja taustalle siirtäminen kaatoi sovelluksen (TransactionTooLargeException; Android
+        // sallii tallennetulle tilalle noin 1 Mt yhteensä; 1.6.0-sovellustesti 17.12., Motorola). Liian iso tila jätetään
+        // pois: onCreate avaa silloin aloitussivun (restoreState palauttaa null) kaatumisen sijaan.
+        Bundle st = new Bundle();
+        web.saveState(st);
+        android.os.Parcel p = android.os.Parcel.obtain();
+        try {
+            p.writeBundle(st);
+            if (p.dataSize() <= MAX_WEB_STATE_BYTES) outState.putAll(st);
+            else android.util.Log.w("SatniFST", "WebView state " + p.dataSize() + " B too large, not saved");
+        } finally {
+            p.recycle();
+        }
     }
+
+    /** Suurin tallennettava WebViewn tila; Androidin raja on noin 1 Mt koko tapahtumalle. */
+    private static final int MAX_WEB_STATE_BYTES = 300 * 1024;
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {

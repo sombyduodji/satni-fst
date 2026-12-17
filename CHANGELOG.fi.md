@@ -21,6 +21,14 @@ Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/so
 - **Käyttöohje:** miten selainversion saa iPhonen ja iPadin Koti-valikkoon.
 - Korjauksia: alapalkki palaa näppäimistön sulkeuduttua puhelimen selaimessa; välilehdelle ei jää kohdistuskehää Takaisin-näppäimen jälkeen; Esc sulkee ensin ohje- ja asetusikkunat; Harjoituksen *Seuraava*-painikkeen tuplanapautus ei ohita korttia; kuuntelupeli tarjoaa omat listat, joiden sanoille on ladattu ääni; listan *Pelaa*-painike aloittaa valitun pelin; ensimmäisen käynnistyksen kielivalintaa ei voi sulkea valitsematta; alapalkin tekstit mahtuvat taas tekstikoon vaihtuessa; pitkä painallus poistaa sanan valikon historiasta Androidissa; pelitilastossa lukee *paras tulos*.
 
+## 1.5.2 — 2026-12-17
+
+- **Kuuntelupeli:** omien listojen sanat, joille on ladattu ääntäminen, soivat nyt, vaikka Asetuksissa on valittu toinen ääni (esimerkiksi ääntämiset ladattu Biretillä ja valittuna Sunná). Ennen peli tarjosi näitä sanoja mutta oli äänetön.
+- Alapalkki palaa näppäimistön sulkeuduttua puhelimen selaimessa.
+- Takaisin pelin vastauspalautteen aikana vie pelivalikkoon yhdellä painalluksella.
+- **Android:** sovellus ei enää sulkeudu, kun se siirtyy taustalle sen jälkeen, kun on avattu paljon sanoja (noin 50 tai enemmän) peräkkäin.
+- Varmuuskopion palautus säilyttää saamen sanojen ääntämisten valinnan (Top 5 000); ennen se piti valita uudelleen.
+
 ## 1.5.1 — 2026-12-13
 
 - **Omien listojen laitteelle ladatut ääntämiset soivat nyt peleissä.** Sana, jolla ei ole sovelluksen omaa äänitettä (esimerkiksi *čoarbbealli*), oli peleissä äänetön, vaikka sen ääntäminen oli jo laitteella. Nyt se soi ilman verkkoa kuten Harjoituksessa.

@@ -1148,7 +1148,8 @@ function bindHarj() {
   const closeOcrBase = window.closeOcr;
   window.closeOcr = () => harjRunSheetDone() || harjSheet(false) || harjHelpClose() || harjSavedBack() || harjStopToPicker() || closeHarj() || (closeOcrBase ? closeOcrBase() : false);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !el.hidden && (harjRunSheetDone() || harjSheet(false) || harjHelpClose() || harjSavedBack() || harjStopToPicker() || closeHarj())) { e.preventDefault(); e.stopImmediatePropagation(); }
+    // Avoin ikkuna (⚑ ilmoita, vahvistus) sulkeutuu Escillä ensin itse, harjoitus jatkuu (testi 17.12., P18)
+    if (e.key === "Escape" && !el.hidden && !document.querySelector("dialog[open]") && (harjRunSheetDone() || harjSheet(false) || harjHelpClose() || harjSavedBack() || harjStopToPicker() || closeHarj())) { e.preventDefault(); e.stopImmediatePropagation(); }
     if (e.key === " " && harjRun && !el.hidden && !el.querySelector(".hj-runsheet") && !e.target.closest("input,textarea")) { e.preventDefault(); harjPause(!harjRun.paused); }
   }, true);
   window.addEventListener("popstate", () => { if (!el.hidden) closeHarj(); });

@@ -150,12 +150,13 @@ function lauseLater(fn, delay = 0) {
   const id = ++lauseJob;
   clearTimeout(lauseJobTimer); clearTimeout(lauseJobFallback); cancelAnimationFrame(lauseJobRaf);
   $("lause-go-row").hidden = true;
+  lause.goStale = false;
   lauseBusy(true);
   lauseTick = performance.now();
   const run = () => {
     if (id !== lauseJob) return;
     let r = null;
-    const done = () => { if (id === lauseJob) { lauseBusy(false); lauseCacheSave(); } };
+    const done = () => { if (id === lauseJob) { lauseBusy(false); if (lause.goStale) $("lause-view").classList.add("lause-stale"); lauseCacheSave(); } };  // goStale: hidas laite jätti pitkän tekstin napautuksen varaan, vanha tulos himmeänä (testi 17.12., Z13)
     try { r = fn(id); } finally { if (!(r && typeof r.then === "function")) done(); }
     if (r && typeof r.then === "function") r.then(done, done);
   };
@@ -211,6 +212,10 @@ function lauseSmeGo(id) {
 // Peruuta-napautuksen. Kyselyt jäävät yhteiseen muistiin (queryMemo), joten lopullinen koko tekstin käännös on lähes
 // välitön (771 merkkiä: 377 ms -> 11 ms) ja täsmälleen sama kuin kerralla käännetty.
 const LAUSE_CHUNK_WORDS = 8;
+// Virkkeen esilämmitys (käyttäjä 17.12.: 20 sanan virke jumitti puhelimen 1,2–2,1 s; ajasta 85–90 % on sanakirjakyselyjä):
+// virke käännetään ensin 3 sanan ikkunoina, joiden välissä selain ehtii piirtää, ja kyselyt jäävät queryMemoon. Koko
+// virkkeen käännös on sen jälkeen lähes välitön ja täsmälleen sama kuin kerralla käännetty (pisin jumi noin 10× lyhyempi).
+const LAUSE_WARM_WORDS = 3, LAUSE_WARM_MIN = 7;
 let lauseMemo = null, lauseMemoJob = 0;
 // Virkkeet pitkän tekstin käännökseen: raja vain, kun seuraava sana alkaa isolla eikä piste kuulu järjestyslukuun (24. beaivi)
 // tai lyhenteeseen; 260 tekstin vertailu (13.12.): yhdistetty tulos sama kuin yhdellä kertaa käännettynä
@@ -232,7 +237,7 @@ function lauseProgress(i, n) {
 }
 function lauseSmeChunked(id) {
   const text = $("lause-input").value;
-  if (id == null || text.length <= LAUSE_SLOW_LEN || (text.length < LAUSE_STEP_LEN && lauseNewWords(text) < 2 * LAUSE_CHUNK_WORDS)) { renderLauseSme(); return null; }
+  if (id == null || lauseWords(text) < LAUSE_WARM_MIN) { renderLauseSme(); return null; }
   // Kyselymuisti: peruttu osittainen käännös jättää muistinsa seuraavalle (Peruuta -> Käännä jatkaa siitä), ja muistin
   // tyhjentää vain viimeisin sen omistava käännös (ennen peruttu käännös tyhjensi uuden käännöksen muistin kesken)
   if (text !== lause.smeText) { lause.smeText = text; lause.smeChoice = {}; }
@@ -240,6 +245,13 @@ function lauseSmeChunked(id) {
   let x = 20;
   if (!queryMemo) queryMemo = new Map();
   if (own) { lauseMemo = queryMemo; lauseMemoJob = id; }
+  // Tehtävät: jokaiselle virkkeelle ensin 3 sanan esilämmitysikkunat (tulos hylätään), sitten koko virke
+  const tasks = [];
+  for (const part of parts) {
+    const w = part.split(/\s+/).filter(Boolean);
+    if (w.length >= LAUSE_WARM_MIN) for (let k = 0; k < w.length; k += LAUSE_WARM_WORDS) tasks.push({ warm: w.slice(k, k + LAUSE_WARM_WORDS).join(" ") });
+    tasks.push({ part });
+  }
   let i = 0;
   const end = () => { if (own && lauseMemoJob === id) { if (queryMemo === lauseMemo) queryMemo = null; lauseMemo = null; } };
   return new Promise((resolve) => {
@@ -247,13 +259,17 @@ function lauseSmeChunked(id) {
       if (id !== lauseJob || $("lause-input").value !== text) { end(); resolve(); return; }  // peruttu tai teksti muuttui
       const t0 = performance.now();
       try {
-        do { const r = lauseSmeBuild(parts[i++], lause.smeChoice, x, caps); built.push(r); x = r.x; } while (i < parts.length && performance.now() - t0 < 60);
-      } catch (e) { i = parts.length; built.length = 0; }  // virhe: lopullinen käännös yhtenä palana, kuten ennen
-      lauseProgress(i, parts.length);
-      if (i < parts.length) { setTimeout(step, 0); return; }
+        do {
+          const tk = tasks[i++];
+          if (tk.warm != null) { try { lauseSmeBuild(tk.warm, {}, 20, caps); } catch (e) { /* vain esilämmitys */ } continue; }
+          const r = lauseSmeBuild(tk.part, lause.smeChoice, x, caps); built.push(r); x = r.x;
+        } while (i < tasks.length && performance.now() - t0 < 50);
+      } catch (e) { i = tasks.length; built.length = 0; }  // virhe: lopullinen käännös yhtenä palana, kuten ennen
+      lauseProgress(i, tasks.length);
+      if (i < tasks.length) { setTimeout(step, 0); return; }
       try { renderLauseSmeNow(built.length === parts.length ? lauseSmeMerge(built, lause.smeChoice) : null); } finally { end(); resolve(); }
     };
-    lauseProgress(0, parts.length);
+    lauseProgress(0, tasks.length);
     setTimeout(step, 0);
   });
 }
@@ -1929,6 +1945,8 @@ function bindLause() {
     clearTimeout(timer);
     // Muuttumaton teksti: ei käännöstä eikä latausmerkkiä
     const v0 = $("lause-input").value, dirty = lauseDir() === "sme" ? v0 !== lause.smeText : lauseNbOwn() ? v0 !== lause.nbText : v0 !== lause.parsedText;
+    // Takaisin jo käännettyyn tekstiin hitaan laitteen napautusrivin jälkeen: tulos on taas ajan tasalla (testi 17.12., Z13)
+    if (!dirty && lause.goStale && !$("lause-go-row").hidden) { lause.goStale = false; $("lause-go-row").hidden = true; $("lause-view").classList.remove("lause-stale"); }
     if (!dirty) { if ($("lause-busy") && !$("lause-busy").hidden) lauseCancel(true); return; }
     // Käännä-painike odottaa tätä samaa tekstiä: painikkeen napautus vie kohdistuksen kentästä (change), eikä se saa
     // piilottaa painiketta sormen alta (käyttäjä 11.12.: Käännä piti painaa monta kertaa)
@@ -1938,11 +1956,11 @@ function bindLause() {
       // muuten sanan napautus heti kirjoittamisen jälkeen avaa valikon, jonka uudelleenpiirto heti sulkee
       if (lauseDir() === "sme") {
         const v = $("lause-input").value;
-        if (v === lause.smeText) { $("lause-go-row").hidden = true; return; }
+        if (v === lause.smeText) { $("lause-go-row").hidden = true; $("lause-view").classList.remove("lause-stale"); return; }
         // Hidas laite: pitkä teksti käännetään vasta napautuksella, ettei kirjoitus jumitu
         // Nopeus vielä tuntematon (esim. pitkä teksti liitetty heti): kokeillaan 8 ensimmäisellä sanalla
         if (v.length > LAUSE_SLOW_LEN && !lauseSmeRate) { const probe = (v.match(/\S+/g) || []).slice(0, 1).join(" "), n0 = Math.max(1, lauseNewWords(probe)), t0 = performance.now(); try { lauseSmeBuild(probe, {}); } catch (e) { /* tuntematon */ } lauseSmeRate = (performance.now() - t0) / n0 * 1.5; }
-        if (v.length > LAUSE_SLOW_LEN && (lauseSmeSlow || lauseNewWords(v) * lauseSmeRate > 1500)) { $("lause-go-row").querySelector("span").textContent = t("lauseGoNote"); $("lause-go-row").hidden = false; lause.goText = v; try { localStorage.setItem(lauseKey("sme"), v); } catch (e) { /* yksityinen tila */ } return; }
+        if (v.length > LAUSE_SLOW_LEN && (lauseSmeSlow || lauseNewWords(v) * lauseSmeRate > 1500)) { $("lause-go-row").querySelector("span").textContent = t("lauseGoNote"); $("lause-go-row").hidden = false; lause.goStale = true; lause.goText = v; try { localStorage.setItem(lauseKey("sme"), v); } catch (e) { /* yksityinen tila */ } return; }
         return lauseSmeGo(id);
       }
       if ($("lause-input").value === lause.parsedText) return;

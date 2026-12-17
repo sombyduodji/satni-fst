@@ -18,5 +18,6 @@
 # 1.6.0-beta.1: 99 native-speaker translations, gradation sample forms, váralašvuohta, guovtteolbmobeavdi inflection, Lause data.
 # 1.6.0-beta.2: new topic lists (reindeer, school, Sápmi, duodji, luohti, landscape) and their games.
 # 1.6.0-beta.3: same data as beta.2 (Sámi voices moved to satni-audio-sme; no data change).
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.6.0-beta.3/satni-fst-web-data-1.6.0-beta.3.tar
+# 1.6.0-beta.4: same data as beta.2 (beta.3 was never published).
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.6.0-beta.4/satni-fst-web-data-1.6.0-beta.4.tar
 sha256=150d0231544f4a48a78cb1733db174506c3609a20d7342714144632ea36ea145
