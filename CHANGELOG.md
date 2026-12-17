@@ -3,6 +3,12 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.5.3 — 2026-12-17
+
+Web version only (satni.somby.fi); the Android, Windows and Linux apps are unchanged at 1.5.2.
+
+- **Sounds play straight away in the web app.** With many pronunciations downloaded, each sound could wait about 4 seconds on a phone, and several at once could hang for minutes and stop the dictionary from opening. Sounds now start at once.
+
 ## 1.5.2 — 2026-12-17
 
 - **Listening game:** your own list words with downloaded pronunciations now play even when a different voice is chosen in Settings (for example, pronunciations downloaded with Biret and Sunná chosen). Before, the game offered these words but stayed silent.

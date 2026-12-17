@@ -3,6 +3,12 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.5.3 — 2026-12-17
+
+Vain verkkoversio (satni.somby.fi); Android-, Windows- ja Linux-sovellukset pysyvät versiossa 1.5.2.
+
+- **Äänet soivat verkkoversiossa heti.** Kun ääntämisiä oli ladattu paljon, jokainen ääni saattoi odottaa puhelimessa noin 4 sekuntia, ja useat äänet yhtä aikaa saattoivat jumittua minuuteiksi ja estää sanakirjan avautumisen. Nyt äänet alkavat heti.
+
 ## 1.5.2 — 2026-12-17
 
 - **Kuuntelupeli:** omien listojen sanat, joille on ladattu ääntäminen, soivat nyt, vaikka Asetuksissa on valittu toinen ääni (esimerkiksi ääntämiset ladattu Biretillä ja valittuna Sunná). Ennen peli tarjosi näitä sanoja mutta oli äänetön.

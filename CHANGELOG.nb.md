@@ -3,6 +3,12 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.5.3 — 2026-12-17
+
+Bare nettversjonen (satni.somby.fi); appene for Android, Windows og Linux er uendret på 1.5.2.
+
+- **Lyd spilles med en gang i nettappen.** Med mange nedlastede uttaler kunne hver lyd vente omtrent 4 sekunder på en telefon, og flere lyder samtidig kunne henge i minutter og hindre ordboken i å åpne seg. Nå starter lyden med en gang.
+
 ## 1.5.2 — 2026-12-17
 
 - **Lyttespillet:** ord i dine egne lister med nedlastet uttale spilles nå selv om en annen stemme er valgt i Innstillinger (for eksempel uttaler lastet ned med Biret og Sunná valgt). Før tilbød spillet disse ordene, men var stumt.
