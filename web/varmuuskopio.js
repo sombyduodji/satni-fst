@@ -497,7 +497,8 @@ function vxMergeState(st) {
   const tiers = { ...cur(VP_WKEY, {}) };
   for (const [l, t] of Object.entries(bkJson(st[VP_WKEY], {}))) if (vpWLangs.includes(l) && VP_TIERS.includes(+t)) tiers[l] = Math.max(+tiers[l] || 0, +t);
   const sw = { ...cur(SW_KEY, {}) };  // saamen sanojen tasot: suurempi voittaa
-  for (const [v, t] of Object.entries(bkJson(st[SW_KEY], {}))) if (SW_VOICES.includes(v) && VP_TIERS.includes(+t)) sw[v] = Math.max(+sw[v] || 0, +t);
+  // saamen tasot swTierOf:lla (ei sanaäänten VP_TIERSillä, joka pudotti Top 5 000 -valinnan; äänichatti 17.12., 1.5.2)
+  for (const [v, t] of Object.entries(bkJson(st[SW_KEY], {}))) { const n = swTierOf(t); if (SW_VOICES.includes(v) && n) sw[v] = Math.max(swTierOf(sw[v]), n); }
   try { localStorage.setItem(SW_KEY, JSON.stringify(sw)); } catch (e) { /* täynnä */ }
   const ver = cur(VP_VKEY, {});
   for (const [v, x] of Object.entries(bkJson(st[VP_VKEY], {}))) if (VP_PACKS.includes(v) && bkObj(x)) ver[v] = { ...x, ...(bkObj(ver[v]) ? ver[v] : {}) };

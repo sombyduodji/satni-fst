@@ -5576,7 +5576,12 @@ function bindBottomNav() {
     // Lisäksi tekstikenttä kohdistettuna: pelkkä matalampi ikkuna (jaettu näyttö, matala selainikkuna) ei ole
     // näppäimistö, eikä palkki saa silloin kadota (yötesti 2026-11-16)
     const el = document.activeElement, typing = !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
-    document.body.classList.toggle("kbd-open", typing && h < tallest[w] - 150);
+    const open = typing && h < tallest[w] - 150;
+    document.body.classList.toggle("kbd-open", open);
+    // Varmistus (käyttäjä 13.12.: alapalkki jäi piiloon puhelimen Chromessa, kun näppäimistön sulkeutumisesta ei tullut
+    // tapahtumaa): palkin ollessa piilossa tarkistetaan tilanne puolen sekunnin välein, kunnes näppäimistö on kiinni
+    clearTimeout(checkKeyboard.t);
+    if (open) checkKeyboard.t = setTimeout(checkKeyboard, 500);
   };
   window.addEventListener("resize", checkKeyboard);
   document.addEventListener("focusin", checkKeyboard);
