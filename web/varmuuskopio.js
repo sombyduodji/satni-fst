@@ -493,7 +493,12 @@ async function vxHeader(blob) {
       if (e.c === "satni-tts") {
         const r = new URL(e.u, location.href), base = new URL(".", location.href).href;
         ok = /^tts-(cache|meta)\/[^\s\\]+$/.test(e.u) && !/\.\.|%2e/i.test(e.u) && (r.href.startsWith(base + "tts-cache/") || r.href.startsWith(base + "tts-meta/"));
-      } else ok = e.u.startsWith(VP_BASE) && !/\.\.|%2e|\\/i.test(e.u.slice(VP_BASE.length)) && new URL(e.u).href.startsWith(VP_BASE);
+      } else {
+        // Saamen äänet omassa reposta 1.6.0:sta (17.12.): vanhan osoitteen (1.5.x, satni-audio/s/) leikkeet uuteen osoitteeseen
+        if (e.c !== "satni-words" && e.u.startsWith(VP_OLD_S)) e.u = VP_SBASE + "s/" + e.u.slice(VP_OLD_S.length);
+        const B = e.c === "satni-words" ? VP_BASE : VP_SBASE;
+        ok = e.u.startsWith(B) && !/\.\.|%2e|\\/i.test(e.u.slice(B.length)) && new URL(e.u).href.startsWith(B);
+      }
     } catch (x) { ok = false; }
     if (ok) list.push({ c: e.c, u: e.u, t: /^(audio\/[\w.+-]+|application\/json)$/.test(e.t) ? e.t : "application/octet-stream", off, n: e.n });
     off += e.n;

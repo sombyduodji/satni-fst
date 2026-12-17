@@ -273,10 +273,20 @@ function sanastoNav() {
   const order = sanastoOrder(), i = order.indexOf(sanastoAuki);
   if (i < 0 || order.length < 2) return "";
   const lang = sanastoLang(), byId = Object.fromEntries(sanastoLists().map((l) => [l.id, l]));
-  const btn = (id, dir) => id ? `<button type="button" class="sn-btn ${dir}" data-list="${esc(id)}"><b>${dir === "prev" ? "‹ " : ""}${esc(byId[id].title[lang])}${dir === "next" ? " ›" : ""}</b>` +
+  const btn = (id, dir) => id ? `<button type="button" class="sn-btn ${dir}" data-list="${esc(id)}"><b>${dir === "prev" ? "‹\u00a0" : ""}${esc(byId[id].title[lang])}${dir === "next" ? "\u00a0›" : ""}</b>` +
     `<small>${esc(t(dir === "prev" ? "sanastoPrev" : "sanastoNext"))}</small></button>` : `<span class="sn-btn none"></span>`;
   return `<nav class="sanasto-nav">${btn(order[i - 1], "prev")}${btn(order[i + 1], "next")}</nav>`;
 }
+// Edellinen/seuraava-nimi ei mahdu kahdelle riville (suuri tekstikoko, kapea näyttö) -> painikkeet allekkain. Mitataan,
+// koska Androidin tekstizoomi kasvattaa fonttia eikä näy em-mittaisissa säiliökyselyissä (Samsung 130 %, 17.12.)
+function sanastoFitNav() {
+  const nav = document.querySelector("#sanasto-body .sanasto-nav");
+  if (!nav) return;
+  nav.classList.remove("stack");
+  if ([...nav.querySelectorAll(".sn-btn b")].some((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)) nav.classList.add("stack");
+}
+window.sanastoFitNav = sanastoFitNav;
+window.addEventListener("resize", () => sanastoFitNav());
 const sanastoFoot = () => sanastoAuki?.startsWith?.("oma-")
   // Oma lista: ei selausta valmiisiin listoihin eikä virheilmoitusta (käyttäjän omat sanat); ohje vain, kun sanoja on
   ? (sanastoLists().find((l) => l.id === sanastoAuki)?.rows.length ? (window.omAddRow ? window.omAddRow() : "") + `<p class="sanasto-hint">${esc(t("sanastoHelp"))}</p>` : "")
@@ -444,7 +454,7 @@ function renderSanasto(listId) {
     const uiOf = (r) => (r[lang] || r.fi).filter(Boolean);
     const finish = () => {
       html += `${sanastoFoot()}`;
-      $("sanasto-body").innerHTML = html;
+      $("sanasto-body").innerHTML = html; sanastoFitNav();
       sanastoRestoreScroll(l.id);
     };
     // Ilmansuunnat kompassina: pohjoinen ylhäällä, etelä alhaalla, itä oikealla, länsi vasemmalla
@@ -642,7 +652,7 @@ function renderSanasto(listId) {
           (r.note && r.note[lang] ? `<span class="se-note">${esc(r.note[lang])}</span>` : "") + `</div>`;
       }).join("") + `</div>`;
       html += `${sanastoFoot()}`;
-      $("sanasto-body").innerHTML = html;
+      $("sanasto-body").innerHTML = html; sanastoFitNav();
       sanastoRestoreScroll(l.id);
       return;
     }
@@ -734,7 +744,7 @@ function renderSanasto(listId) {
   // Apusanojen esimerkit (2026-11-23): saamenkieliset lauseet sanakirjoista, osa käännöksistä uusia: hiljainen huomautus
   if (APU_LISTS.includes(l.id)) html += `<p class="sanasto-hint">${esc(t("apuExNote"))}</p>`;
   html += `${sanastoFoot()}`;
-  $("sanasto-body").innerHTML = html;
+  $("sanasto-body").innerHTML = html; sanastoFitNav();
   sanastoRestoreScroll(l.id);
   sanastoBindJump();
 }

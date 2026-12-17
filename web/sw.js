@@ -1,6 +1,6 @@
 /* Service worker: sovellus ja sanakirja toimivat ilman verkkoyhteyttä ensimmäisen käynnin jälkeen.
    Kun tiedostoja päivitetään, kasvata VERSION, jolloin selaimet hakevat uudet tiedostot. */
-const VERSION = "satni-v1268";  // v1263: 7 englannin harjoitussanaa (kuunneltu 16.12.: draught reindeer, fishhook, oar, gun, bow, licence, pine marten); badjealmmái piiloon norjaksi + Auta-kysymys; v1262: v1262: kaikki 89 paikkaa Harjoituksessa (kuunnellut otot: Karigasniemi, Nuvvus, Ruotsin kaupungit, Pechenga, Torne River)
+const VERSION = "satni-v1274";  // v1274: saamen äänet omasta reposta satni-audio-sme (17.12.); v1273: listan edellinen/seuraava-nimet kahdelle riville, jos ei mahdu: allekkain (17.12.); v1270: saamen sanaäänet Top 20 000 (17.12.); v1269: Sää ja lumi -pelin sanamäärä 34 (yötesti 17.12.); v1263: 7 englannin harjoitussanaa (kuunneltu 16.12.: draught reindeer, fishhook, oar, gun, bow, licence, pine marten); badjealmmái piiloon norjaksi + Auta-kysymys; v1262: v1262: kaikki 89 paikkaa Harjoituksessa (kuunnellut otot: Karigasniemi, Nuvvus, Ruotsin kaupungit, Pechenga, Torne River)
 // Sanastojen äänet: sanat ja lauseet kolmella äänellä hakemistosta (audio/s/index.json); tervehdysten keskustelu poistettu 07.12.
 const AUDIO = [];
 // Minipelin palauteäänet (Biret): viikonpäivät, vuodenajat ja kuukaudet, oikein ja väärin
@@ -95,7 +95,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== location.origin) return;
   // DEVin äänipaketit (/satni-audio/, käyttäjä 15.12.): aanipaketit.js tallentaa ne omiin välimuisteihinsa kuten GitHubista
-  if (url.pathname.startsWith("/satni-audio/")) return;
+  if (/^\/satni-audio(-sme)?\//.test(url.pathname)) return;  // 17.12.: saamen äänet /satni-audio-sme/
 
   // Sanakirja ja inarin/koltan kuvasanastot (data/satni-smn.db.gz, satni-sms.db.gz; ladataan vain valittaessa),
   // omistusliitemuodot (satni-px.db.gz, 1.3.0; verkossa vasta kun haku ei muuten löydä)

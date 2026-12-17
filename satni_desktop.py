@@ -509,7 +509,7 @@ def start_self_test(app, window):
               "copyText('dagan-testi');"
               # Sivun omat verkkopyynnöt (13.12.: Qt esti ne, äänipaketit ja ääntämiset eivät latautuneet; 1.5.1):
               # äänipakettien ja sanaäänten luettelot GitHub Pagesista suoraan sivulta, kuten lataus tekee
-              "Promise.all(['https://sombyduodji.github.io/satni-audio/s/packs.json', "
+              "Promise.all(['https://sombyduodji.github.io/satni-audio-sme/s/packs.json', "
               "'https://sombyduodji.github.io/satni-audio/sanat.json'].map(u => fetch(u, {cache: 'no-store'})"
               ".then(r => r.status).catch(e => 'ERR ' + e.message))).then(a => window.__net = a.join(' '))")
 

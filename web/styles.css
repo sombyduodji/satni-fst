@@ -1830,12 +1830,16 @@ body.sidebar-open .bottom-nav { z-index: 38; }
 /* --- Kokeilu (test-fable): sanastojen ja minipelin asettelu (S1, S2, P1, P2) --- */
 /* S2: edellinen ja seuraava aihe listan lopussa */
 .sanasto-nav { display: flex; align-items: stretch; gap: 8px; margin-top: 14px; }
+/* Nimi ei mahdu kahdelle riville (sanastoFitNav, 17.12.: 130 % 360 dp:llä "‹ Kysymyssa…"): painikkeet allekkain täysleveinä */
+.sanasto-nav.stack { flex-direction: column; }
+.sanasto-nav.stack .sn-btn.none { display: none; }
 .sn-btn { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .sn-btn.next { text-align: right; }
 .sn-btn.none { visibility: hidden; }
-.sn-btn b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sn-btn small { color: var(--muted); font-size: 12px; }
+/* Pitkä listan nimi kahdelle riville, ei katkaisua (yötesti 17.12., käyttäjä: kaksi riviä); pienet otsikot samalle tasolle */
+.sn-btn b { font-size: 14px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: break-word; }
+.sn-btn small { color: var(--muted); font-size: 12px; margin-top: auto; }
 .sn-pos { align-self: center; flex: none; color: var(--muted); font-size: 12.5px; font-weight: 700; }
 /* P1: kesken jäänyt peli valikon yläosassa */
 .peli-resume { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--select); font-size: 14px; }

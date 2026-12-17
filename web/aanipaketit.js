@@ -1,5 +1,5 @@
 /* Äänipaketit (käyttäjä 10.12.): sovelluksessa Harri, norja, englanti ja Biret. Máhtte ja Sunná ladattavina
-   paketteina (sanastojen sanat ja lauseet, sombyduodji.github.io/satni-audio/s/<ääni>/<hash>.ogg; hash = saamenkielisen
+   paketteina (sanastojen sanat ja lauseet, sombyduodji.github.io/satni-audio-sme/s/<ääni>/<hash>.ogg; hash = saamenkielisen
    tekstin MD5:n 10 ensimmäistä merkkiä, sama kuin audio/s/index.json:ssa, joten sama teksti on aina sama tiedosto).
    Sanaäänet (fi/nb/en) Top 1 000 / 3 000 / 10 000 / Kaikki pohjoissaamen sanan yleisyyden mukaan (sanat.json, omat.js
    lataa). Päivitys hakee vain puuttuvat. Kaikki Cache Storageen (satni-voice-<ääni>, satni-words); verkkoon vain
@@ -9,6 +9,11 @@
 // näkyvät DEVissä heti, ennen GitHub Pagesin päivitystä). BETA, julkaistu sivu ja sovellukset käyttävät GitHubia.
 const VP_DEV_HOST = /^satni-dev\./.test(location.hostname);
 const VP_BASE = VP_DEV_HOST ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/";
+// Saamen äänet (Máhtte, Sunná, saamen sanaäänet) omassa reposta 1.6.0:sta (käyttäjä 17.12.: satni-audio-sme, oma 1 Gt:n
+// Pages-raja; satni-audio jää suomen, norjan ja englannin sanaäänille ja 1.5.x:lle). Vanhalla osoitteella ladatut
+// leikkeet siirretään välimuistissa uusiin avaimiin kerran (vpMig), joten mitään ei tarvitse ladata uudelleen.
+const VP_SBASE = VP_DEV_HOST ? location.origin + "/satni-audio-sme/" : "https://sombyduodji.github.io/satni-audio-sme/";
+const VP_OLD_S = VP_BASE + "s/";
 const VP_PACKS = ["mahtte", "sunna"];
 const VP_NAME = { mahtte: "Máhtte", sunna: "Sunná" };
 const VP_SIZE = { mahtte: 26.2e6, sunna: 25.0e6 };  // s/packs.json (10.12.)
@@ -31,7 +36,7 @@ const VP_TEXTS = {
     nowTitle: (x) => `${x}n ääni on nyt erillinen paketti`, nowBody: (x, s) => `Sovelluksessa on mukana Biret. ${x}n äänen voi ladata (${s}); siihen asti sanastot, harjoitukset ja pelit puhuvat Biretin äänellä.`,
     toBiret: "Vaihda Birettiin", loadingT: "Ladataan…", stopping: "Keskeytetään…", partial: (p) => `Osittain ladattu (${p} %)`,
     smeHead: "Saamen sanojen ääntämiset", smeDesc: "Sanakortin 🔈 ilman verkkoa: yleisimmät saamen sanat, joita ei ole sanastoissa. Valitse ääni ja määrä.", smeOf: (x) => `saamen sanat: ${x}`,
-    smeTierB: ["5 000", "10 000"], smeTier: ["Ei", "Top 5 000", "Top 10 000"],
+    smeTierB: ["5 000", "10 000", "20 000"], smeTier: ["Ei", "Top 5 000", "Top 10 000", "Top 20 000"],
     smeNotYet: "Ei vielä saatavilla. Valintasi on tallessa: sovellus tarkistaa paketin uudelleen myöhemmin.",
     smePartial: (n, t) => `${n} ladattu · ${t} on vielä tekeillä, loput tulevat päivityksinä`,
     smeNew: (n) => `Uusia saamen sanojen ääniä: ${n}. Lataa ne: Asetukset › Äänet.`,
@@ -51,7 +56,7 @@ const VP_TEXTS = {
     nowTitle: (x) => `Stemmen til ${x} er nå en egen pakke`, nowBody: (x, s) => `Appen har Biret med. Stemmen til ${x} kan lastes ned (${s}); til da snakker ordlister, øvelser og spill med Birets stemme.`,
     toBiret: "Bytt til Biret", loadingT: "Laster ned…", stopping: "Avbryter…", partial: (p) => `Delvis lastet ned (${p} %)`,
     smeHead: "Uttale av samiske ord", smeDesc: "🔈 på ordkortet uten nett: de vanligste samiske ordene som ikke er i ordlistene. Velg stemme og antall.", smeOf: (x) => `samiske ord: ${x}`,
-    smeTierB: ["5 000", "10 000"], smeTier: ["Ingen", "Topp 5 000", "Topp 10 000"],
+    smeTierB: ["5 000", "10 000", "20 000"], smeTier: ["Ingen", "Topp 5 000", "Topp 10 000", "Topp 20 000"],
     smeNotYet: "Ikke tilgjengelig ennå. Valget ditt er lagret: appen sjekker pakken igjen senere.",
     smePartial: (n, t) => `${n} lastet ned · ${t} er fortsatt under arbeid, resten kommer som oppdateringer`,
     smeNew: (n) => `Nye uttaler av samiske ord: ${n}. Last dem ned: Innstillinger › Lyder.`,
@@ -71,7 +76,7 @@ const VP_TEXTS = {
     nowTitle: (x) => `${x}'s voice is now a separate pack`, nowBody: (x, s) => `The app includes Biret. ${x}'s voice can be downloaded (${s}); until then word lists, practice and games speak in Biret's voice.`,
     toBiret: "Switch to Biret", loadingT: "Downloading…", stopping: "Stopping…", partial: (p) => `Partly downloaded (${p} %)`,
     smeHead: "Sámi word pronunciations", smeDesc: "🔈 on the word card without a connection: the most common Sámi words that aren't in the word lists. Choose a voice and how many.", smeOf: (x) => `Sámi words: ${x}`,
-    smeTierB: ["5,000", "10,000"], smeTier: ["None", "Top 5,000", "Top 10,000"],
+    smeTierB: ["5,000", "10,000", "20,000"], smeTier: ["None", "Top 5,000", "Top 10,000", "Top 20,000"],
     smeNotYet: "Not available yet. Your choice is saved: the app will check for the pack again later.",
     smePartial: (n, t) => `${n} downloaded · ${t} is still being made, the rest will come as updates`,
     smeNew: (n) => `New Sámi word pronunciations: ${n}. Download them: Settings › Sounds.`,
@@ -98,7 +103,7 @@ const vpOk = (v) => !VP_PACKS.includes(v) || !!vpState[v];
 window.vpVoice = (name) => { const v = (typeof VOICES !== "undefined" && VOICES[name ?? settings.voice]) || "biret"; return vpOk(v) ? v : "biret"; };
 window.vpIsPack = (v) => VP_PACKS.includes(v);
 const vpCacheOpen = (v) => caches.open("satni-voice-" + v);
-const vpFileUrl = (v, f) => `${VP_BASE}s/${v}/${f}.ogg`;
+const vpFileUrl = (v, f) => `${VP_SBASE}s/${v}/${f}.ogg`;
 // Välimuistin avain sisällön versiolla (käyttäjä 12.12.: Tarkista päivitykset löytää aina uusitut leikkeet): versio kulkee
 // leikkeen mukana myös .satnivoices-tiedostossa, eikä se katoa localStoragen tyhjennyksessä kuten satni-vp-ver
 const vpKeyUrl = (v, f, h) => vpFileUrl(v, f) + (h ? "?v=" + h : "");
@@ -114,7 +119,7 @@ const vpVer = () => { try { return JSON.parse(localStorage.getItem(VP_VKEY) || "
 const vpVerSave = (x) => { try { localStorage.setItem(VP_VKEY, JSON.stringify(x)); } catch (e) { /* täynnä */ } };
 async function vpRemoteFetch() {
   try {
-    const r = await fetch(VP_BASE + "s/packs.json", { cache: "no-cache" });
+    const r = await fetch(VP_SBASE + "s/packs.json", { cache: "no-cache" });
     if (r.ok) {
       // Ulkoista dataa (10.12. kovennus): vain tiedostonimi -> 6 heksamerkin tiiviste
       const x = await r.json(), out = {};
@@ -224,6 +229,30 @@ const vpFiles = (v) => [...new Set(Object.values(((typeof sayIndex !== "undefine
 const vpHaveMemo = {};
 let vpWordsMemo = null;
 window.vpWordsDirty = () => { vpWordsMemo = null; };
+// Saamen äänet uuteen osoitteeseen (17.12., 1.6.0): vanhalla osoitteella (satni-audio/s/) ladatut leikkeet ja sanaluettelo
+// siirretään kerran uusiin avaimiin (versio ?v= säilyy). Soitto toimii jo ennen siirtoa, koska vpHave ja swHave lukevat
+// tiedostonimen osoitteesta riippumatta; siirto vain pitää päivitystarkistukset ja varmuuskopiot yhdessä osoitteessa.
+// Taustalla viiveellä, ettei käynnistys hidastu; keskeytynyt siirto jatkuu seuraavalla kerralla (merkki vasta lopuksi).
+const VP_MIG_KEY = "satni-sme-moved";
+setTimeout(async () => {
+  if (typeof caches === "undefined") return;
+  try { if (localStorage.getItem(VP_MIG_KEY) === VP_SBASE) return; } catch (e) { /* ei localStoragea */ }
+  try {
+    let moved = 0;
+    for (const name of [...VP_PACKS.map((v) => "satni-voice-" + v), "satni-sme-words"]) {
+      if (!(await caches.has(name))) continue;
+      const c = await caches.open(name);
+      for (const req of await c.keys()) {
+        if (!req.url.startsWith(VP_OLD_S)) continue;
+        const r = await c.match(req);
+        if (r) await c.put(VP_SBASE + "s/" + req.url.slice(VP_OLD_S.length), r);
+        await c.delete(req); moved++;
+      }
+    }
+    if (moved) { for (const k in vpHaveMemo) delete vpHaveMemo[k]; swMemo = null; }
+    try { localStorage.setItem(VP_MIG_KEY, VP_SBASE); } catch (e) { /* ei localStoragea */ }
+  } catch (e) { /* jatkuu seuraavalla käynnistyksellä */ }
+}, 5000);
 // Asetukset avattaessa luetaan valmiiksi taustalla (ensimmäinen luku vie Androidilla sekunteja)
 window.vpWarm = () => { for (const k in vpWPend) delete vpWPend[k];  // lataamaton valinta ei jää, kun Asetukset avataan uudelleen (puhelintesti 10.12.)
   for (const v of VP_PACKS) if (vpState[v]) vpHave(v); vpWordsHave(); };
@@ -620,18 +649,19 @@ setTimeout(() => { window.vpStartupCheck().catch(() => {}); }, 2500);
 // Yleisimmät saamen sanat, joita ei ole sanastoissa, kolmella Divvunin äänellä ladattavina (GitHub satni-audio:
 // s/words.json { ääni: { n, bytes, w: { sana: [tiedosto, kesto, sija, versio] } } }, leikkeet s/words/<ääni>/<tiedosto>.ogg,
 // tiedosto = sanan MD5:n 10 ensimmäistä merkkiä). Tasot kuten sanaäänissä (Top 1 000 / 3 000 / 10 000 / Kaikki yleisyyden
-// mukaan; 1.5.0: Top 5 000 / Top 10 000, SW_TIERS); välimuistin avaimessa ?v=<versio>, joten Tarkista päivitykset löytää uudet ja uusitut leikkeet. Sanakortin 🔈
+// mukaan; 1.5.0: Top 5 000 / Top 10 000, 17.12.: + Top 20 000, SW_TIERS); välimuistin avaimessa ?v=<versio>, joten Tarkista päivitykset löytää uudet ja uusitut leikkeet. Sanakortin 🔈
 // soittaa ladatun leikkeen ensin (app.js ttsBlob), muuten Divvunin palvelu kuten ennen.
-const SW_IDX_URL = VP_BASE + "s/words.json", SW_CACHE = "satni-sme-words", SW_KEY = "satni-smewords";
+const SW_IDX_URL = VP_SBASE + "s/words.json", SW_CACHE = "satni-sme-words", SW_KEY = "satni-smewords";
 const SW_VOICES = ["biret", "mahtte", "sunna"], SW_NAME = { biret: "Biret", mahtte: "Máhtte", sunna: "Sunná" };
 const SW_CLIP = 6200;
 // Tasot 1.5.0:ssa (käyttäjä 12.12.): Top 5 000 ja Top 10 000 per ääni. Paketit kasvavat haun edetessä:
 // s/words.json:n "upto" (sija, johon asti haku on valmis) tai "t"-määrät kertovat, onko taso valmis.
-const SW_TIERS = [0, 5000, 10000];
+const SW_TIERS = [0, 5000, 10000, 20000];  // Top 20 000 käyttäjä 17.12. (satni-audio upto 20000)
 // Vanha DEV-valinta (1 000 / 3 000 / 10 000 / kaikki) lähimpään uuteen tasoon
-const swTierOf = (x) => { x = Number(x) || 0; return x <= 0 ? 0 : x <= 5000 ? 5000 : 10000; };
+// Vanha "Kaikki" (1e9) pysyy 10 000:ssa, jotta 20 000:n taso ei ala latautua kysymättä
+const swTierOf = (x) => { x = Number(x) || 0; return x <= 0 ? 0 : x <= 5000 ? 5000 : x === 20000 ? 20000 : 10000; };
 let swMeta = {};  // { ääni: { upto, t } }  // keskikoko tavuina (s/words.json 12.12.: 11,7 Mt / 1 880)
-const swClipUrl = (v, f) => `${VP_BASE}s/words/${v}/${f}.ogg`;
+const swClipUrl = (v, f) => `${VP_SBASE}s/words/${v}/${f}.ogg`;
 const swKeyUrl = (v, e) => swClipUrl(v, e[0]) + (e[3] ? "?v=" + e[3] : "");
 const swState = () => {
   try {

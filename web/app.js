@@ -5559,6 +5559,7 @@ function fitWodWord() {
 }
 function fitNavLabels() {
   textZoomF = 0;  // tekstikoon vaihto muuttaa Androidin zoomia: mitataan joka kerta (puhelintesti 14.12.: vanha arvo, "Sana…")
+  window.sanastoFitNav?.();  // listan edellinen/seuraava allekkain, jos nimi ei mahdu (17.12.)
   if (typeof letterRowSize === "function") letterRowSize();
   const nav = $("bottom-nav");
   if (!nav) return;

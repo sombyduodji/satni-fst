@@ -287,8 +287,10 @@ of Norway, Apache-2.0) before it was used. Verb forms come from Norsk ordbank (s
 ## Downloadable word audio and voice packs
 
 Spoken Finnish, Norwegian and English words for your own lists, the North Sámi word pronunciations (most common words first,
-in the Biret, Máhtte and Sunná voices) and the Máhtte and Sunná voice packs are not part of the app: they are downloaded on request from [satni-audio](https://github.com/sombyduodji/satni-audio)
-(`https://sombyduodji.github.io/satni-audio/`). The Finnish, Norwegian and English clips are licensed under
+in the Biret, Máhtte and Sunná voices) and the Máhtte and Sunná voice packs are not part of the app: they are downloaded on request,
+the Finnish, Norwegian and English words from [satni-audio](https://github.com/sombyduodji/satni-audio)
+(`https://sombyduodji.github.io/satni-audio/`) and the North Sámi audio from [satni-audio-sme](https://github.com/sombyduodji/satni-audio-sme)
+(`https://sombyduodji.github.io/satni-audio-sme/`). The Finnish, Norwegian and English clips are licensed under
 CC BY 4.0 (Sátni FST word audio); Finnish: Chatterbox Finnish, Harri (as above); Norwegian: Piper `no_NO-talesyntese-medium`
 (as above); English: Chatterbox (as above). The words are the first meanings of the most frequent North Sámi dictionary
 entries (GiellaLT dictionaries, CC BY 4.0), and every clip was checked with Whisper. The North Sámi word pronunciations and the Máhtte and Sunná clips are output

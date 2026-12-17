@@ -583,7 +583,8 @@ Norwegian practice audio and verb forms (Harjoittele / Øv in Norwegian)
   https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-110/
 
 Downloadable word audio and voice packs (not part of the app; downloaded on
-request from https://sombyduodji.github.io/satni-audio/)
+request from https://sombyduodji.github.io/satni-audio/ (Finnish, Norwegian
+and English) and https://sombyduodji.github.io/satni-audio-sme/ (North Sámi))
   Finnish, Norwegian and English word clips: Sátni FST word audio, CC BY 4.0
   (CC-BY-4.0.txt). Voices: Chatterbox Finnish (Finnish-NLP, MIT; voice after
   Harri Tapani Ylilammi's LibriVox reading, public domain), Piper
