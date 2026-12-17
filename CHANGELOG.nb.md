@@ -3,6 +3,14 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.5.2 — 2026-12-17
+
+- **Lyttespillet:** ord i dine egne lister med nedlastet uttale spilles nå selv om en annen stemme er valgt i Innstillinger (for eksempel uttaler lastet ned med Biret og Sunná valgt). Før tilbød spillet disse ordene, men var stumt.
+- Bunnlinjen kommer tilbake etter at tastaturet lukkes i mobilnettlesere.
+- Tilbake mens et spill viser svaret, går til spillmenyen med ett trykk.
+- **Android:** appen lukkes ikke lenger når den går i bakgrunnen etter at du har åpnet mange ord (rundt 50 eller flere) etter hverandre.
+- Gjenoppretting av en sikkerhetskopi beholder valget av samiske orduttaler (Topp 5 000); før måtte du velge det på nytt.
+
 ## 1.5.1 — 2026-12-13
 
 - **Spillene spiller nå nedlastede uttaler av ordene i dine egne lister.** Et ord uten innebygd lydopptak (for eksempel *čoarbbealli*) var stumt i spillene selv om uttalen allerede lå på enheten. Nå spilles det uten nett, slik som i Øving.

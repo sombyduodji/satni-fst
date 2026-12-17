@@ -3,6 +3,14 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.5.2 — 2026-12-17
+
+- **Kuuntelupeli:** omien listojen sanat, joille on ladattu ääntäminen, soivat nyt, vaikka Asetuksissa on valittu toinen ääni (esimerkiksi ääntämiset ladattu Biretillä ja valittuna Sunná). Ennen peli tarjosi näitä sanoja mutta oli äänetön.
+- Alapalkki palaa näppäimistön sulkeuduttua puhelimen selaimessa.
+- Takaisin pelin vastauspalautteen aikana vie pelivalikkoon yhdellä painalluksella.
+- **Android:** sovellus ei enää sulkeudu, kun se siirtyy taustalle sen jälkeen, kun on avattu paljon sanoja (noin 50 tai enemmän) peräkkäin.
+- Varmuuskopion palautus säilyttää saamen sanojen ääntämisten valinnan (Top 5 000); ennen se piti valita uudelleen.
+
 ## 1.5.1 — 2026-12-13
 
 - **Omien listojen laitteelle ladatut ääntämiset soivat nyt peleissä.** Sana, jolla ei ole sovelluksen omaa äänitettä (esimerkiksi *čoarbbealli*), oli peleissä äänetön, vaikka sen ääntäminen oli jo laitteella. Nyt se soi ilman verkkoa kuten Harjoituksessa.

@@ -3,6 +3,14 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.5.2 — 2026-12-17
+
+- **Listening game:** your own list words with downloaded pronunciations now play even when a different voice is chosen in Settings (for example, pronunciations downloaded with Biret and Sunná chosen). Before, the game offered these words but stayed silent.
+- The bottom bar comes back after the keyboard closes in phone browsers.
+- Back during a game's answer feedback goes to the game menu with one press.
+- **Android:** the app no longer closes when it goes to the background after you have opened many words (about 50 or more) in one go.
+- Restoring a backup keeps your choice of Sámi word pronunciations (Top 5 000); before, you had to choose it again.
+
 ## 1.5.1 — 2026-12-13
 
 - **Games now play downloaded pronunciations of your own list words.** A word that has no built-in recording (for example *čoarbbealli*) stayed silent in games even when its pronunciation was already on the device. It now plays offline, as it does in Practice.
