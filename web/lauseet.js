@@ -1593,7 +1593,7 @@ function closeLause() {
   if (sent?.lause && sent.sheet != null) { sent.sheet = null; sent.split = null; renderSentView(); return true; }
   if (!$("lause-card").hidden) $("lause-card").hidden = true;
   else if (!$("lause-pop").hidden) lauseClosePop();
-  else { $("lause-view").hidden = true; overlayClosed(); }
+  else { $("lause-view").hidden = true; overlayClosed(); if (typeof stopTts === "function") stopTts(); }
   return true;
 }
 
@@ -1717,6 +1717,8 @@ function lauseSwitchNote() {
     g = lauseGuessDir;
   }
   el.hidden = !g || g === lauseDir();
+  // Väärän suunnan käännös on hölynpölyä (Motorola 18.12.: "Minä vahvenen Helsingissä…"): piiloon, kunnes suunta vaihtuu
+  el.parentElement?.classList.toggle("lause-wrongdir", !el.hidden);
   if (el.hidden) return;
   el.querySelector("span").textContent = t(g === "sme" ? "lauseLooksSme" : "lauseLooksFi");
   const b = el.querySelector("button");
@@ -1867,8 +1869,16 @@ function bindLause() {
     if (!b || b.dataset.dir === lauseDir()) return;
     const input = $("lause-input");
     try { localStorage.setItem(lauseKey(lauseDir()), input.value); localStorage.setItem("satni-lause-dir", b.dataset.dir); } catch (err) { /* yksityinen tila */ }
+    // Kääntäjien tapaan (käyttäjä 18.12., U5: teksti näytti katoavan): jos uudella suunnalla ei ole omaa tekstiä,
+    // näkyvä käännös siirtyy syötteeksi (fi "minä luen" -> sme-kenttään "mun lohkan"); muuten suunnan oma teksti
+    const from = lauseDir(), shown = (from === "sme" ? $("sent-text")?.closest("#lause-smeui") && $("sent-text")?.textContent
+      : !$("lause-result").hidden && $("lause-sme").textContent) || "";
     lause.dir = b.dataset.dir;
     try { input.value = localStorage.getItem(lauseKey(lause.dir)) || ""; } catch (err) { input.value = ""; }
+    if (!input.value.trim() && input.value !== undefined && shown.trim() && $("lause-input").value === "") {
+      input.value = shown.trim().replace(/\s+/g, " ").slice(0, 300);
+      try { localStorage.setItem(lauseKey(lause.dir), input.value); } catch (err) { /* yksityinen tila */ }
+    }
     lauseLimitNote();
     input.dataset.dir = lause.dir;
     renderLauseDir(); lauseCacheShow(lause.dir, input.value);
@@ -1984,7 +1994,7 @@ function bindLause() {
   if ($("lause-cancel")) $("lause-cancel").onclick = () => { clearTimeout(timer); lauseCancel(); };
   // Sulje oikeassa yläkulmassa (käyttäjä 10.12.), kuten Sanastoissa ja peleissä
   if ($("lause-close")) $("lause-close").onclick = () => {
-    clearTimeout(timer); lauseCancel(true);
+    clearTimeout(timer); lauseCancel(true); if (typeof stopTts === "function") stopTts();  // lauseen ääni pois (äänitesti 18.12.)
     if (sent?.lause && sent.sheet != null) { sent.sheet = null; sent.split = null; }
     $("lause-card").hidden = true; lauseClosePop();
     $("lause-view").hidden = true; overlayClosed();
@@ -2000,6 +2010,7 @@ function bindLause() {
       renderLause();
       lauseSave();
     }
+    lauseSwitchNote();  // kielivihje pois tyhjennettäessä (Motorola/OnePlus 18.12.)
     $("lause-input").focus();
   };
   $("lause-input").addEventListener("compositionend", reparse);

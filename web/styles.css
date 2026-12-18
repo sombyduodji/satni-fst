@@ -253,6 +253,7 @@ html.view-open { overflow: hidden; }
 .sw-ico.loading { opacity: .5; }
 .sanasto-row .sub-line { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .sanasto-row .sw { cursor: pointer; border-radius: 4px; -webkit-touch-callout: none; user-select: none; }
+.sw[role=button] { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }  /* myös muut asettelut (AppImage-testi 18.12.) */
 .sanasto-row .sw:active { background: var(--chip); }
 /* Sanastojen sana avaa kuplan: hento pisteviiva vihjeenä, valittu sana korostettuna */
 #sanasto-body .sw { cursor: pointer; border-radius: 4px; text-decoration: underline dotted color-mix(in srgb, var(--muted) 60%, transparent);
@@ -729,7 +730,9 @@ table.paradigm.grouped tr.gap-after td { height: 4px; }
 /* Ruudukkotaulukoissa (sijamuodot) laatikon sisällä hento raidoitus, joka auttaa pitkän rivin seuraamisessa */
 table.paradigm.boxed tbody tr:not(.gap):not(.section):nth-child(even) td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
 .form { cursor: pointer; border-radius: 4px; }
-.form:hover { background: var(--select); }
+/* Pitkä painallus ei valitse tekstiä (QoL 18.12.: valintapalkki jäi kellumaan seuraavaan näkymään) */
+.form[role=button], table.paradigm .form-tr, table.paradigm .pron, table.paradigm td.label, table.paradigm th { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+@media (hover: hover) { .form:hover { background: var(--select); } }
 .form.picked { background: var(--select); outline: 2px solid var(--accent); }
 .pron { color: var(--muted); }
 .form-tr { display: block; color: var(--muted); font-size: 12px; font-style: italic; font-weight: 400; line-height: 1.25; margin-top: 1px; }
@@ -857,6 +860,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 /* ✕ ylänurkassa pitkissä ikkunoissa (Tietoa, Osallistu ja tue): pysyy näkyvissä vieritettäessä (UI-katselmus 10.12.) */
 .dlg-x-form { position: sticky; top: 4px; height: 0; display: flex; justify-content: flex-end; margin: -16px -20px 0 0; z-index: 2; }
 .dlg-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.dlg-x-form + h2 { padding-right: 34px; }  /* otsikko ei osu ✕-painikkeeseen (QoL 18.12.: Take part and support, 360 px) */
 .dlg-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Osallistu ja tue -ikkunassa: Buy me a coffee (pyöreä kahvikuppilogo + teksti), sama ulkoasu kuin kotisivulla */
 .coffee-btn {
@@ -1786,7 +1790,7 @@ body.sidebar-open .bottom-nav { z-index: 38; }
 .bottom-nav svg { width: 24px; height: 24px; padding: 2px 14px; box-sizing: content-box; border-radius: 14px; }
 .bottom-nav button.active { color: var(--accent); }
 .bottom-nav button.active svg { background: var(--select); }
-.bottom-nav button:hover:not(.active) svg { background: var(--chip); }
+@media (hover: hover) { .bottom-nav button:hover:not(.active) svg { background: var(--chip); } }  /* kosketus: ei jää harmaaksi (QoL 18.12.) */
 .bottom-nav button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bottom-nav.many button { font-size: 10px; letter-spacing: -.01em; }
 .bottom-nav.many svg { padding: 2px 10px; }
@@ -3500,6 +3504,9 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .hjs-gr h3 small { color: var(--muted); font-weight: 400; }
 .hjs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
 .hjs-row > span { min-width: 0; overflow-wrap: anywhere; }
+.hjs-say { min-width: 0; overflow-wrap: anywhere; text-align: start; background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; cursor: pointer; border-radius: 6px; }
+.hjs-say.loading { opacity: .6; }
+.hjs-go { width: 100%; margin: 4px 0 10px; }
 .hjs-row b { display: block; }
 .hjs-row span span { color: var(--muted); }
 .hjs-row small { color: color-mix(in srgb, var(--flag-red) 70%, var(--text)); white-space: nowrap; }
@@ -3538,6 +3545,10 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .addlist-btn { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0 4px; width: 34px; height: 34px; display: inline-grid; place-items: center; }
 .addlist-btn svg { width: 23px; height: 23px; }
 .addlist-btn:hover { color: var(--text); }
+.addlist-btn.on { color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.chip-btn.lnb-alt[aria-pressed="true"] { background: var(--btn-blue); color: var(--on-flag); border-color: var(--btn-blue); font-weight: 600; }  /* valittu saamen sana (QoL 18.12.) */
+.addlist-btn.on svg path:nth-child(2) { fill: currentColor; fill-opacity: .25; }
 .addlist-btn[hidden] { display: none; }
 .sanasto-actions .om-gear-btn, .sanasto-actions .om-share-btn { flex: none; width: 46px; display: grid; place-items: center; border-radius: 14px; cursor: pointer;
   border: 1.5px solid color-mix(in srgb, var(--tc, var(--accent)) 45%, var(--border)); background: var(--surface); color: var(--tb, var(--accent)); padding: 0; }
@@ -3765,8 +3776,11 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 /* Kapealla näytöllä taulukon vaihtoehtoiset muodot rivittyvät " / "-kohdasta, eikä taulukko leviä ruutua leveämmäksi */
 @media (max-width: 520px) {
   table.paradigm td, table.paradigm.grouped .form, table.paradigm.grouped .form-tr, table.paradigm.grouped .pron, table.paradigm .form { white-space: normal; }
-  table.paradigm .form { overflow-wrap: break-word; }
+  /* anywhere eikä break-word: vain anywhere kaventaa taulukon sarakkeen (puhelintesti 18.12.: oahpahusdepartemeanta,
+     monikkosarake ruudun ulkopuolella 360 px:llä; käyttäjä 18.12.: pitkät muodot rivittyvät) */
+  table.paradigm .form, table.paradigm .form-tr { overflow-wrap: anywhere; }
 }
+@media (max-width: 400px) { table.paradigm td { padding: 6px 8px; } }
 /* Tyhjän haun vihje leipätekstin kokoisena, ei otsikkokokoisena */
 .word .trans-box.plain .translation { font-size: 15.5px; line-height: 1.45; color: var(--muted); overflow-wrap: break-word; }
 /* Sanaperhe-pilleri vasemmalle tasattuna myös rivittyessään */
@@ -3960,3 +3974,8 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
 .om-recv .om-merge .chip-btn { min-height: 44px; font-weight: 700; white-space: normal; }
 /* Escin jälkeen siirretty kohdistus ilman rengasta, kunnes käyttäjä liikkuu näppäimillä (app.js escRestoreFocus, 16.12.) */
 .esc-focus:focus, .esc-focus:focus-visible { outline: none !important; box-shadow: none !important; }
+.vx-busy { display: inline-flex; align-items: center; gap: 8px; }
+.vx-busy .sugg-ring { display: inline-block; }
+
+/* Lause: teksti näyttää toiselta kieleltä -> käännös piiloon, kunnes suunta vaihdetaan (lauseet.js lauseSwitchNote, 18.12.) */
+.lause-wrongdir > #lause-fi, .lause-wrongdir > #lause-smeui { display: none !important; }

@@ -6,7 +6,7 @@
 const P2_TEXTS = {
   fi: {
     vLabel: "Pelin muoto", vNormal: "Tavallinen", vTimed: "⏱ 60 s", vTimedSub: "aikahaaste", vMeaning: "Käännös", vMeaningSub: "suomesta", vDict: "Sanelu", vDictSub: "korvakuulolta",
-    share: "Jaa tulos", shStreak: "putki", shBest: "paras putki", shWins: "voitot", shareText: "Árvit – päivän saamen sana", shareFail: "Jakaminen ei onnistunut", copied: "Tulos kopioitu", shRight: "oikein heti", shDay: "päivä", sndLabel: "Äänet", sndOn: "Sanat ja palaute ääneen",
+    share: "Jaa tulos", shStreak: "putki", shBest: "paras putki", shWins: "voitot", shareText: "Árvit – päivän saamen sana", shareFail: "Jakaminen ei onnistunut", copied: "Tulos kopioitu", shRight: "oikein heti", shDay: "päivä", sndLabel: "Äänet tässä pelitavassa", sndOn: "Sanat ja palaute ääneen",
     gTitle: "Pelien ohje", gDone: "Selvä", gStyles: "Pelitavat", gVariants: "Pelin muoto", gArv: "Päivän arvoitus",
     gChoose: "Valitse oikea vastaus neljästä. Kysymys on joko saameksi tai suomeksi.",
     gWrite: "Kirjoita sana saameksi. Vihjeet (kirjainten määrä, ensimmäinen kirjain, kuuntele) maksavat pisteen.",
@@ -20,7 +20,7 @@ const P2_TEXTS = {
     gRecords: "Ennätykset pidetään erikseen jokaiselle pelitavalle ja muodolle.",
     settings: "Peliasetukset", settingsBtn: "Peliasetukset", done: "Valmis", results: "Tulokset", rulesHead: "Säännöt", langShort: { sme: "pohjoissaame", smn: "inarinsaame" },
     secVocab: "Sanavarasto", playedShort: "pelattu", secArki: "Arki, ruoka ja koti", secGrammar: "Kielioppi", secOther: "Muut", played: (a, b) => `${a}/${b} pelattu`, memory: "Muitte", memorySub: "muista", bestMovesShort: (n) => `${n} siirtoa`,
-    pairs: "Muistipeli", pairsSub: "Valitse aihe ja koko", pairsPick: "Valitse aihe", size: "Koko", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} paria`, tooFew: (n) => `${n} ${n === 1 ? "sana" : "sanaa"}`, pairsHelp: "Käännä kaksi korttia: saamen sana ja sen merkitys. Oikea pari jää näkyviin.",
+    pairs: "Muistipeli", pairsSub: "Valitse aihe ja koko", pairsPick: "Valitse aihe", size: "Koko", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} paria`, tooFew: (n) => `${n} ${n === 1 ? "sana" : "sanaa"} · tarvitaan ${P2_SIZES[0]}`, pairsHelp: "Käännä kaksi korttia: saamen sana ja sen merkitys. Oikea pari jää näkyviin.",
     moves: "Siirrot", found: "Parit", best: "Ennätys", bestMoves: (n) => `ennätys ${n} siirtoa`, pairsCount: (n) => `${n} paria`,
     pairsDone: "Kaikki parit löytyivät!", pairsResult: (m, t) => `${m} siirtoa · ${t}`, newBest: "Uusi ennätys!", again: "Pelaa uudelleen", other: "Toinen aihe",
     card: "Kortti", cardHidden: (n) => `Kortti ${n}, kääntämättä`,
@@ -35,7 +35,7 @@ const P2_TEXTS = {
   },
   nb: {
     vLabel: "Spillvariant", vNormal: "Vanlig", vTimed: "⏱ 60 s", vTimedSub: "på tid", vMeaning: "Oversett", vMeaningSub: "fra norsk", vDict: "Diktat", vDictSub: "etter gehør",
-    share: "Del resultatet", shStreak: "rekke", shBest: "beste rekke", shWins: "seire", shareText: "Árvit – dagens samiske ord", shareFail: "Delingen mislyktes", copied: "Resultatet er kopiert", shRight: "riktig med en gang", shDay: "dag", sndLabel: "Lyd", sndOn: "Ord og tilbakemelding med lyd",
+    share: "Del resultatet", shStreak: "rekke", shBest: "beste rekke", shWins: "seire", shareText: "Árvit – dagens samiske ord", shareFail: "Delingen mislyktes", copied: "Resultatet er kopiert", shRight: "riktig med en gang", shDay: "dag", sndLabel: "Lyd i denne spillmåten", sndOn: "Ord og tilbakemelding med lyd",
     gTitle: "Spillguide", gDone: "Greit", gStyles: "Spillmåter", gVariants: "Spillvariant", gArv: "Dagens gåte",
     gChoose: "Velg riktig svar blant fire. Spørsmålet er enten på samisk eller norsk.",
     gWrite: "Skriv ordet på samisk. Hint (antall bokstaver, første bokstav, lytt) koster et poeng.",
@@ -49,7 +49,7 @@ const P2_TEXTS = {
     gRecords: "Rekordene holdes for hver spillmåte og variant for seg.",
     settings: "Spillinnstillinger", settingsBtn: "Spillinnstillinger", done: "Ferdig", results: "Resultater", rulesHead: "Regler", langShort: { sme: "nordsamisk", smn: "enaresamisk" },
     secVocab: "Ordforråd", playedShort: "spilt", secArki: "Hverdag, mat og hjem", secGrammar: "Grammatikk", secOther: "Andre", played: (a, b) => `${a}/${b} spilt`, memory: "Muitte", memorySub: "husk", bestMovesShort: (n) => `${n} trekk`,
-    pairs: "Memory", pairsSub: "Velg emne og størrelse", pairsPick: "Velg emne", size: "Størrelse", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} par`, tooFew: (n) => `${n} ord`, pairsHelp: "Snu to kort: det samiske ordet og betydningen. Et riktig par blir liggende med forsiden opp.",
+    pairs: "Memory", pairsSub: "Velg emne og størrelse", pairsPick: "Velg emne", size: "Størrelse", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} par`, tooFew: (n) => `${n} ord · trenger ${P2_SIZES[0]}`, pairsHelp: "Snu to kort: det samiske ordet og betydningen. Et riktig par blir liggende med forsiden opp.",
     moves: "Trekk", found: "Par", best: "Rekord", bestMoves: (n) => `rekord ${n} trekk`, pairsCount: (n) => `${n} par`,
     pairsDone: "Alle parene er funnet!", pairsResult: (m, t) => `${m} trekk · ${t}`, newBest: "Ny rekord!", again: "Spill igjen", other: "Annet emne",
     card: "Kort", cardHidden: (n) => `Kort ${n}, ikke snudd`,
@@ -64,7 +64,7 @@ const P2_TEXTS = {
   },
   en: {
     vLabel: "Game variant", vNormal: "Standard", vTimed: "⏱ 60 s", vTimedSub: "timed", vMeaning: "Translate", vMeaningSub: "from English", vDict: "Dictation", vDictSub: "by ear",
-    share: "Share result", shStreak: "streak", shBest: "best streak", shWins: "wins", shareText: "Árvit – today's Sámi word", shareFail: "Sharing didn't work", copied: "Result copied", shRight: "right first time", shDay: "date", sndLabel: "Sound", sndOn: "Words and feedback aloud",
+    share: "Share result", shStreak: "streak", shBest: "best streak", shWins: "wins", shareText: "Árvit – today's Sámi word", shareFail: "Sharing didn't work", copied: "Result copied", shRight: "right first time", shDay: "date", sndLabel: "Sound in this game", sndOn: "Words and feedback aloud",
     gTitle: "How the games work", gDone: "Got it", gStyles: "Ways to play", gVariants: "Game variant", gArv: "Daily puzzle",
     gChoose: "Choose the right answer out of four. The question is either in Sámi or in English.",
     gWrite: "Write the word in Sámi. Hints (number of letters, first letter, listen) cost a point.",
@@ -78,7 +78,7 @@ const P2_TEXTS = {
     gRecords: "Records are kept separately for each way to play and variant.",
     settings: "Game settings", settingsBtn: "Game settings", done: "Done", results: "Results", rulesHead: "Rules", langShort: { sme: "North Sámi", smn: "Inari Sámi" },
     secVocab: "Vocabulary", playedShort: "played", secArki: "Everyday, food and home", secGrammar: "Grammar", secOther: "Other", played: (a, b) => `${a}/${b} played`, memory: "Muitte", memorySub: "remember", bestMovesShort: (n) => `${n} moves`,
-    pairs: "Memory", pairsSub: "Choose a topic and size", pairsPick: "Choose a topic", size: "Size", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} pairs`, tooFew: (n) => `${n} ${n === 1 ? "word" : "words"}`, pairsHelp: "Turn over two cards: the Sámi word and its meaning. A matching pair stays face up.",
+    pairs: "Memory", pairsSub: "Choose a topic and size", pairsPick: "Choose a topic", size: "Size", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} pairs`, tooFew: (n) => `${n} ${n === 1 ? "word" : "words"} · needs ${P2_SIZES[0]}`, pairsHelp: "Turn over two cards: the Sámi word and its meaning. A matching pair stays face up.",
     moves: "Moves", found: "Pairs", best: "Record", bestMoves: (n) => `record ${n} moves`, pairsCount: (n) => `${n} pairs`,
     pairsDone: "All pairs found!", pairsResult: (m, t) => `${m} moves · ${t}`, newBest: "New record!", again: "Play again", other: "Another topic",
     card: "Card", cardHidden: (n) => `Card ${n}, face down`,
@@ -99,8 +99,8 @@ window.peli2On = () => !!p2;
 function p2Stop() { if (!p2) return; clearTimeout(p2.timer); clearInterval(p2.tick); p2 = null; p2StopAudio(); }
 function p2StopAudio() { if (p2Audio) { p2Audio.vpStop?.(); p2Audio.pause(); p2Audio.removeAttribute("src"); p2Audio.load(); p2Audio = null; } }
 // Mukana tuleva äänite valitulla äänellä (kuten pelien sanaääni); mykistys koskee tätäkin
-function p2Say(sme) {
-  if (settings.gameMute || typeof canOpus === "undefined" || !canOpus || !peliHasAudio(sme)) return false;
+function p2Say(sme, core = false) {
+  if ((!core && window.peliMuted?.()) || typeof canOpus === "undefined" || !canOpus || !peliHasAudio(sme)) return false;
   p2StopAudio();
   p2Audio = window.sayAudio(peliVoiceName(), sme);
   p2Audio.play().catch(() => {});
@@ -117,12 +117,12 @@ const PELI_SECTIONS = [
   { id: "lauseet", color: "red", modes: ["pronouns", "possessive", "tobe", "nearfar", "herethere"] },
   { id: "aika", color: "blue", modes: ["time", "daytime", "beforeafter", "clock"] },
   { id: "ihmiset", color: "red", modes: ["family", "body"] },
-  { id: "luonto", color: "green", modes: ["animals", "berries", "plants", "weather", "landscape"] },
+  { id: "luonto", color: "green", modes: ["animals", "plants", "weather", "landscape"] },
   { id: "sapmi", color: "blue", modes: ["sapmi"] },
   { id: "porot", color: "red", modes: ["reindeer"] },
   { id: "perinteet", color: "blue", modes: ["fishing", "traditions"] },
   { id: "koulu", color: "yellow", modes: ["school"] },
-  { id: "arki", color: "blue", modes: ["arki", "ruoka", "koti"] },
+  { id: "arki", color: "blue", modes: ["arki", "ruoka", "berries", "koti"] },
   { id: "juhlat", color: "green", modes: ["christmas"] },
   { id: "grammar", color: "red", modes: ["kgN", "kgV"] },
 ];
@@ -146,10 +146,10 @@ function peliMenuV3({ T, sami, modes, bests, row, rules }) {
   if (mem) {
     const size = p2Size(), bm = peliStore.get("satni-p2-pairs", {}), have = new Set(p2PairModes(sami).map((m) => m.id));
     const sizes = `<div class="pm3-size" role="radiogroup" aria-label="${esc(P.size)}">${P2_SIZES.map((n, i) => `<button type="button" role="radio" class="pm3-sz" data-p2size="${n}" aria-checked="${n === size}"><b>${esc(P.sizes[i])}</b><small>${esc(P.sizeSub(n))}</small></button>`).join("")}</div>`;
-    const tile = (m) => { const n = p2PairPool(m.id, sami).length, off = n < size, b = bm[p2BestKey(m.id, size, sami)];
+    const tile = (m) => { const n = p2PairPool(m.id, sami).length, fit = p2FitSize(n, size), off = !fit, b = bm[p2BestKey(m.id, fit || size, sami)];
       return `<button type="button" class="pm3-tile p2-mode${off ? " p2-off" : ""}" data-p2mode="${m.id}"${off ? ' aria-disabled="true"' : ""} style="--tc: var(--flag-${m.color}); --tb: var(--btn-${m.color})">` +
         `<span class="pt-ico">${peliModeIcon(m.id)}</span>${b ? `<span class="pm3-best">${esc(P.bestMovesShort(b.m))}</span>` : ""}` +
-        `<span class="pm3-name">${esc(T.modes[m.id][0])}</span><small>${esc(off ? P.tooFew(n) : P.pairsCount(size))}</small></button>`; };
+        `<span class="pm3-name">${esc(T.modes[m.id][0])}</span><small>${esc(off ? P.tooFew(n) : P.pairsCount(fit))}</small></button>`; };
     const pm = p2PairModes(sami).concat(modes.filter((m) => !have.has(m.id) && m.group === "cats" && !peliIsClock(m.id) && p2PairPool(m.id, sami).length >= 4));
     return top + arv + styles + sizes + rulesHtml + p2Sections(pm, tile, () => "");
   }
@@ -212,17 +212,22 @@ function pm3SettingsHtml({ T, sami, mem, best, tried, total, rules }) {
 // Äänet-kytkin (käyttäjä 08.12.: äänipainike otsikkoriviltä ⚙:n taakse; Kertaus-kytkin poistettu 15.12.: pelit eivät lisää kerrattaviin)
 function pm3SwitchesHtml(sami) {
   const P = p2t(), sw = (k, on, label) => `<button type="button" class="hj-awake hj-rsw" data-gsw="${k}" aria-pressed="${on}"><span class="hj-sw" aria-hidden="true"></span><span>${esc(label)}</span></button>`;
-  return `<div class="pm3-set-l">${esc(P.sndLabel)}</div><div class="hj-rsws">${sw("snd", !settings.gameMute, P.sndOn)}</div>`;
+  return `<div class="pm3-set-l">${esc(P.sndLabel)}</div><div class="hj-rsws">${sw("snd", !window.peliMuted?.(), P.sndOn)}</div>`;
 }
 function pm3SwitchToggle(b) {
   const on = b.getAttribute("aria-pressed") !== "true";
-  if (b.dataset.gsw === "snd") { settings.gameMute = !on; saveSettings(); if (!on) { peliStopAudio(); p2StopAudio(); } }
+  if (b.dataset.gsw === "snd") { window.peliSetMuted?.(!on); if (!on) { peliStopAudio(); p2StopAudio(); } window.renderPeliMute?.(); }
   b.setAttribute("aria-pressed", String(on));
 }
 // ⚙ kesken pelin: sama arkki pienempänä (äänet); pysäyttää 60 s ajastimen (peliSheetOpen), Valmis jatkaa
 function peliGameSet(open) {
   const cur = $("peli-body").querySelector(".peli-gset");
-  if (!open) { if (!cur) return false; cur.remove(); $("peli-rules-btn").focus({ preventScroll: true }); if (typeof peliTimerStart === "function") peliTimerStart(); return true; }
+  if (!open) {
+    if (!cur) return false;
+    cur.remove(); $("peli-rules-btn").focus({ preventScroll: true }); if (typeof peliTimerStart === "function") peliTimerStart();
+    const after = window.peliAfterSet; window.peliAfterSet = null; after?.();  // odottanut seuraava kysymys
+    return true;
+  }
   if (cur) return true;
   const P = p2t(), sami = peliRun ? peliSamiOf(peliRun) : p2 ? (p2.sami || p2Sami()) : peliMenuSami();
   const d = document.createElement("div");
@@ -294,6 +299,8 @@ const P2_PAIRS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 // ============ Parit ============
 // Koko (käyttäjä 06.12.): 4 x 4 = 8 paria, 4 x 5 = 10, 4 x 6 = 12; valinta muistetaan, ennätys koon mukaan
 const P2_SIZES = [8, 10, 12];
+// Valittu koko tai seuraava pienempi, johon aiheen sanat riittävät (käyttäjä 18.12.: Värit 9 sanaa harmaana 4 x 5:ssä)
+const p2FitSize = (have, size = p2Size()) => P2_SIZES.filter((n) => n <= Math.min(size, have)).pop() || 0;
 const p2Size = () => { const n = peliStore.get("satni-p2-size", 10); return P2_SIZES.includes(n) ? n : 10; };
 const p2BestKey = (mode, n = p2Size(), sami = p2Sami()) => (n === 10 ? mode : mode + ":" + n) + (sami === "smn" ? "@smn" : "");
 // Aiheet: pelivalikon aihepelit (ei Aloittelija/Edistynyt, Taivutus, kello); vähintään 6 paria
@@ -318,15 +325,15 @@ function p2PairsMenu() {
     `<div class="peli-style three p2-size" role="radiogroup" aria-label="${esc(T.size)}">${P2_SIZES.map((n, i) => `<button type="button" class="ps-opt" role="radio" aria-checked="${n === size}" data-p2size="${n}"><span class="ps-txt"><b>${esc(T.sizes[i])}</b><small>${esc(T.sizeSub(n))}</small></span><span class="ps-check" aria-hidden="true">${PELI_OK}</span></button>`).join("")}</div>` +
     `<h3>${esc(T.pairsPick)}</h3><div class="pm-list">` +
     // Aihe vain kokoihin, jotka se täyttää (käyttäjä 06.12.: Värit 9 sanaa ei täytä 4 x 6:ta, rivi jäi vajaaksi)
-    p2PairModes().map((m) => { const have = p2PairPool(m.id).length, off = have < size, b = best[p2BestKey(m.id, size)];
+    p2PairModes().map((m) => { const have = p2PairPool(m.id).length, fit = p2FitSize(have, size), off = !fit, b = best[p2BestKey(m.id, fit || size)];
       return `<button type="button" class="peli-tile pm-row p2-mode${off ? " p2-off" : ""}" data-p2mode="${m.id}"${off ? ' aria-disabled="true"' : ""} style="--tc: var(--flag-${m.color}); --tb: var(--btn-${m.color})"><span class="pt-ico">${peliModeIcon(m.id)}</span>` +
-        `<span class="pm-text"><span class="pt-name">${esc(PT.modes[m.id][0])} <small class="pm-n">· ${esc(off ? T.tooFew(have) : T.pairsCount(size))}</small></span></span>` +
+        `<span class="pm-text"><span class="pt-name">${esc(PT.modes[m.id][0])} <small class="pm-n">· ${esc(off ? T.tooFew(have) : T.pairsCount(fit))}</small></span></span>` +
         `<span class="pm-best${b ? "" : " none"}"><small>${esc(T.best)}</small><b>${b ? b.m : PT.none}</b></span></button>`; }).join("") + `</div></div>`;
 }
 function p2PairsStart(mode) {
   p2Stop();
-  const sami = p2Sami(), all = shuffle(p2PairPool(mode, sami).slice()), n = Math.min(p2Size(), all.length), pick = all.slice(0, n);
-  if (n < p2Size()) return p2PairsMenu();  // ei vajaata ruudukkoa
+  const sami = p2Sami(), all = shuffle(p2PairPool(mode, sami).slice()), n = p2FitSize(all.length), pick = all.slice(0, n);
+  if (!n) return p2PairsMenu();  // ei vajaata ruudukkoa: pienempi koko, jos sanat eivät riitä valittuun
   const cards = shuffle(pick.flatMap((p, k) => [{ k, s: true, t: p[0] }, { k, s: false, t: p[1] }]));
   p2 = { kind: "pairs", mode, sami, cards, open: [], done: new Set(), moves: 0, start: 0, end: 0, n, timer: null, tick: null };
   p2PairsRender();
@@ -393,14 +400,16 @@ function p2PairsUpdate(i) {
   const b = $("peli-body").querySelector(`[data-p2card="${i}"]`);
   if (!b) return;
   const tmp = document.createElement("div"); tmp.innerHTML = p2CardHtml(p2.cards[i], i);
+  const had = document.activeElement === b;
   const nb = tmp.firstChild; b.replaceWith(nb);
+  if (had) nb.focus({ preventScroll: true });  // näppäimistöllä pelattaessa kohdistus pysyy kortissa (QoL 18.12.)
   if (nb.classList.contains("up")) p2Fit(nb);
   p2PairsHead();
 }
 function p2PairsWin() {
   const T = p2t(), PT = pt(), g = p2;
   g.end = Date.now(); clearInterval(g.tick); p2PairsHead();
-  const bk = p2BestKey(g.mode), best = peliStore.get("satni-p2-pairs", {}), prev = best[bk], ms = g.end - g.start;
+  const bk = p2BestKey(g.mode, g.n), best = peliStore.get("satni-p2-pairs", {}), prev = best[bk], ms = g.end - g.start;
   const isNew = !prev || g.moves < prev.m || (g.moves === prev.m && ms < prev.t);
   if (isNew) { best[bk] = { m: g.moves, t: ms }; peliStore.set("satni-p2-pairs", best); }
   peliStore.set("satni-peli-games", (peliStore.get("satni-peli-games", 0) || 0) + 1);
@@ -493,7 +502,7 @@ function arvRender() {
 }
 function arvEndHtml(st) {
   const T = p2t(), w = arvWord(), lang = sanastoLang(), mean = w[lang] || (w.fi + (lang === "fi" ? "" : " " + T.wInFinnish));  // puuttuva käännös: suomeksi ja merkintä (testi 06.12.)
-  const audio = arvSami === "sme" && !settings.gameMute && typeof canOpus !== "undefined" && canOpus && peliHasAudio(w.w);
+  const audio = arvSami === "sme" && typeof canOpus !== "undefined" && canOpus && peliHasAudio(w.w);
   return `<div class="p2-win arv-end"><h3>${esc(st.won ? T.wWon(st.guesses.length) : T.wLost)}</h3>` +
     // Jaa vain voitetusta pelistä (käyttäjä 07.12.)
     (st.won ? `<button type="button" class="peli-primary arv-share" data-p2act="share">↗ ${esc(T.share)}</button>` : "") +
@@ -649,7 +658,7 @@ function pgwOpt(st) {
 }
 // Aiheet valinnoilla laskettuina (pelin muuttujat hetkeksi oppaan valintoihin)
 function pgwModes(st) {
-  if (st.style === "memory") return p2PairModes(st.sami).filter((m) => p2PairPool(m.id, st.sami).length >= st.size);
+  if (st.style === "memory") return p2PairModes(st.sami).filter((m) => p2FitSize(p2PairPool(m.id, st.sami).length, st.size) > 0);
   const keep = [peliWrite, peliListen, peliDict, peliTimed];
   peliWrite = st.style === "write"; peliListen = st.style === "listen"; peliDict = st.v === "dict"; peliTimed = st.v === "timed";
   try { return peliModesFor(st.sami).filter((m) => m.group === "kg" || peliPool(m.id, st.sami, peliAudioOnly(st.sami)).length >= 4); }
@@ -740,7 +749,8 @@ function bindPeli2() {
     const t = e.target.closest("[data-p2]");
     if (t) { e.stopPropagation(); return t.dataset.p2 === "pairs" ? p2PairsMenu() : arvOpen(p2Sami()); }
     const m = e.target.closest("[data-p2mode]");
-    if (m) { e.stopPropagation(); return m.getAttribute("aria-disabled") === "true" ? undefined : p2PairsStart(m.dataset.p2mode); }
+    // Harmaa ruutu kertoo syyn (käyttäjä 18.12.: napautus ei tehnyt mitään)
+    if (m) { e.stopPropagation(); return m.getAttribute("aria-disabled") === "true" ? (typeof toast === "function" && toast(p2t().tooFew(p2PairPool(m.dataset.p2mode).length))) : p2PairsStart(m.dataset.p2mode); }
     const z = e.target.closest("[data-p2size]");
     if (z) { e.stopPropagation(); peliStore.set("satni-p2-size", Number(z.dataset.p2size)); return p2 && p2.kind === "pairsMenu" ? p2PairsMenu() : renderPeliMenu(); }
     const c = e.target.closest("[data-p2card]");
@@ -776,7 +786,7 @@ function bindPeli2() {
       return omShareBuiltin("peli", [mode, ...pgwOpt(st)].join("~"), pt().modes[mode][0], omT("shareGame"));
     }
     if (act === "guideclose") return pm3GuideClose();
-    if (act === "listen") return p2Say(arvWord().w);
+    if (act === "listen") return p2Say(arvWord().w, true);  // käyttäjän pyytämä ääni soi myös mykistettynä
     if (act === "share") return arvShare(e.target.closest("[data-p2act]"));
     if (act === "card") { const w = arvWord().w; hidePeli(); if (typeof search === "function") { search(w); peliCardReturn = location.hash; } }
   }, true);

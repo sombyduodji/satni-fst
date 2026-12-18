@@ -32,7 +32,7 @@ const VP_TEXTS = {
     delBody: "Äänet poistetaan laitteelta. Ne voi ladata uudelleen.", delVoice: (x) => `Valittu ääni vaihtuu Birettiin, kunnes ${x} ladataan uudelleen.`,
     wordsOf: (l) => `sanaäänet: ${l}`, deleted: "Poistettu",
     askTitle: (x) => `${x}: lataa ääni`, askBody: (x, s) => `${x}n ääni ladataan erikseen (${s}). Sen jälkeen sanastot, harjoitukset ja pelit puhuvat ${x}n äänellä myös ilman verkkoa.`,
-    cancel: "Peruuta", load: "Lataa", loading: (a, b) => `Ladataan… ${a} / ${b}`, done: (x) => `${x} ladattu`, failed: "Lataus keskeytyi. Yritä uudelleen.",
+    cancel: "Peruuta", load: "Lataa", loading: (a, b) => `Ladataan… ${a} / ${b}`, deleting: (a, b) => `Poistetaan… ${a} / ${b}`, done: (x) => `${x} ladattu`, donePart: (x, n) => `${x} ladattu. ${n} tiedostoa jäi puuttumaan; Päivitä hakee ne (puuttuvat sanat soivat Biretillä).`, failed: "Lataus keskeytyi. Yritä uudelleen.",
     nowTitle: (x) => `${x}n ääni on nyt erillinen paketti`, nowBody: (x, s) => `Sovelluksessa on mukana Biret. ${x}n äänen voi ladata (${s}); siihen asti sanastot, harjoitukset ja pelit puhuvat Biretin äänellä.`,
     toBiret: "Vaihda Birettiin", loadingT: "Ladataan…", stopping: "Keskeytetään…", partial: (p) => `Osittain ladattu (${p} %)`,
     smeHead: "Saamen sanojen ääntämiset", smeDesc: "Sanakortin 🔈 ilman verkkoa: yleisimmät saamen sanat, joita ei ole sanastoissa. Valitse ääni ja määrä.", smeOf: (x) => `saamen sanat: ${x}`,
@@ -52,7 +52,7 @@ const VP_TEXTS = {
     delBody: "Lydene slettes fra enheten. De kan lastes ned på nytt.", delVoice: (x) => `Valgt stemme byttes til Biret til ${x} lastes ned igjen.`,
     wordsOf: (l) => `ordlyder: ${l}`, deleted: "Slettet",
     askTitle: (x) => `${x}: last ned stemmen`, askBody: (x, s) => `Stemmen til ${x} lastes ned separat (${s}). Deretter snakker ordlister, øvelser og spill med ${x}s stemme, også uten nett.`,
-    cancel: "Avbryt", load: "Last ned", loading: (a, b) => `Laster ned… ${a} / ${b}`, done: (x) => `${x} lastet ned`, failed: "Nedlastingen stoppet. Prøv igjen.",
+    cancel: "Avbryt", load: "Last ned", loading: (a, b) => `Laster ned… ${a} / ${b}`, deleting: (a, b) => `Sletter… ${a} / ${b}`, done: (x) => `${x} lastet ned`, donePart: (x, n) => `${x} lastet ned. ${n} filer mangler; Oppdater henter dem (manglende ord spilles med Biret).`, failed: "Nedlastingen stoppet. Prøv igjen.",
     nowTitle: (x) => `Stemmen til ${x} er nå en egen pakke`, nowBody: (x, s) => `Appen har Biret med. Stemmen til ${x} kan lastes ned (${s}); til da snakker ordlister, øvelser og spill med Birets stemme.`,
     toBiret: "Bytt til Biret", loadingT: "Laster ned…", stopping: "Avbryter…", partial: (p) => `Delvis lastet ned (${p} %)`,
     smeHead: "Uttale av samiske ord", smeDesc: "🔈 på ordkortet uten nett: de vanligste samiske ordene som ikke er i ordlistene. Velg stemme og antall.", smeOf: (x) => `samiske ord: ${x}`,
@@ -72,7 +72,7 @@ const VP_TEXTS = {
     delBody: "The clips are removed from this device. You can download them again.", delVoice: (x) => `The voice switches to Biret until ${x} is downloaded again.`,
     wordsOf: (l) => `word voices: ${l}`, deleted: "Deleted",
     askTitle: (x) => `${x}: download the voice`, askBody: (x, s) => `${x}'s voice is a separate download (${s}). After that, word lists, practice and games speak in ${x}'s voice, offline too.`,
-    cancel: "Cancel", load: "Download", loading: (a, b) => `Downloading… ${a} / ${b}`, done: (x) => `${x} downloaded`, failed: "The download stopped. Try again.",
+    cancel: "Cancel", load: "Download", loading: (a, b) => `Downloading… ${a} / ${b}`, deleting: (a, b) => `Deleting… ${a} / ${b}`, done: (x) => `${x} downloaded`, donePart: (x, n) => `${x} downloaded. ${n} files are missing; Update fetches them (missing words play in Biret).`, failed: "The download stopped. Try again.",
     nowTitle: (x) => `${x}'s voice is now a separate pack`, nowBody: (x, s) => `The app includes Biret. ${x}'s voice can be downloaded (${s}); until then word lists, practice and games speak in Biret's voice.`,
     toBiret: "Switch to Biret", loadingT: "Downloading…", stopping: "Stopping…", partial: (p) => `Partly downloaded (${p} %)`,
     smeHead: "Sámi word pronunciations", smeDesc: "🔈 on the word card without a connection: the most common Sámi words that aren't in the word lists. Choose a voice and how many.", smeOf: (x) => `Sámi words: ${x}`,
@@ -280,11 +280,13 @@ async function vpMissing(v) {
 async function vpDownload(v, signal, prog, only) {
   if (!vpRemote) await vpRemoteFetch();  // versiot avaimiin (ilman niitä uusitut leikkeet jouduttaisiin tunnistamaan MD5:llä)
   const files = only || await vpMissing(v), c = await vpCacheOpen(v), total = only ? only.length : vpFiles(v).length;
-  let i = 0, ok = 0, bytes = 0, list = files;
+  let i = 0, ok = 0, bytes = 0, list = files, streak = 0;
   const failed = [];
+  // Verkko poissa: 24 peräkkäistä virhettä lopettaa (puhelintesti 18.12.: ~25 000 epäonnistunutta pyyntöä ja 50 s)
+  const dead = () => streak >= 24 || navigator.onLine === false;
   const base = only ? 0 : total - files.length;
   const work = async () => {
-    while (i < list.length && !signal.aborted) {
+    while (i < list.length && !signal.aborted && !dead()) {
       const f = list[i++];
       try {
         const h = vpRemote?.[v]?.v?.[f] || "", u = vpKeyUrl(v, f, h);
@@ -292,21 +294,23 @@ async function vpDownload(v, signal, prog, only) {
         bytes += Number(r.headers.get("content-length")) || 6000;
         const have = await vpHave(v), oldU = vpKeyUrls[v]?.get(f);
         if (oldU && oldU !== u) await c.delete(oldU);  // vanha versio pois
-        await c.put(u, r); ok++; have.add(f);
+        await c.put(u, r); ok++; have.add(f); streak = 0;
         (vpKeyUrls[v] ||= new Map()).set(f, u);
         if (h) (vpKeyVer[v] ||= new Map()).set(f, h); else vpKeyVer[v]?.delete(f);
-      } catch (e) { if (list === files) failed.push(f); }
+      } catch (e) { if (list === files) failed.push(f); if (!signal.aborted) streak++; }
       prog(base + ok, total, bytes);
     }
   };
   await Promise.all([work(), work(), work(), work(), work(), work()]);
   // Yksittäiset katkokset (10.12.: 3 / 4 396 epäonnistui, toisella yrityksellä 200): uusi kierros epäonnistuneille
-  if (failed.length && !signal.aborted) { list = failed; i = 0; await Promise.all([work(), work()]); }
+  if (failed.length && !signal.aborted && !dead()) { list = failed; i = 0; await Promise.all([work(), work()]); }
   const fail = files.length - ok;
   // Asennettu, kun lähes kaikki ovat laitteella (yksittäinen puuttuva sana soi Biretillä)
   if (!only && !signal.aborted && base + ok >= total * 0.98) { vpState[v] = 1; vpSave(); }
   return { ok, fail, done: !!vpState[v] };
 }
+// Valmis, mutta muutama tiedosto puuttuu (verkkokierros 18.12.: "Sunná ladattu", vaikka 37 puuttui): kerrotaan määrä
+const vpDoneMsg = (v, r) => (r && r.fail > 0 ? vpT("donePart", VP_NAME[v], r.fail) : vpT("done", VP_NAME[v]));
 async function vpDelete(v) {
   try { await caches.delete("satni-voice-" + v); } catch (e) { /* ei välimuistia */ }
   delete vpHaveMemo[v]; delete vpKeyVer[v]; delete vpKeyUrls[v];
@@ -354,7 +358,9 @@ function vpStart(v) {
   const job = vpRun[v] = { ac: new AbortController(), st: {} };
   vpPend("p", v, true);
   job.p = vpDownload(v, job.ac.signal, vpProgFn(() => document.querySelector(`.vp-prow[data-v="${v}"]`), VP_SIZE[v], job.st))
-    .then((r) => { if (r?.done || job.ac.signal.aborted) vpPend("p", v, false); return r; })
+    // Lataus päättyi (valmis, peruttu tai verkkovirhe): kesken-merkintä pois; se jää vain, jos sovellus suljetaan kesken
+    // (Windows-testi 18.12.: verkkovirheen jälkeen käynnistys väitti sovelluksen sulkeutuneen)
+    .then((r) => { vpPend("p", v, false); return r; })
     .finally(() => { delete vpRun[v]; vpRender(); });
   vpRender();
   return job;
@@ -366,7 +372,7 @@ function vpDownloadDialog(v, title, body, extra = "") {
     const size = vpFmt(VP_SIZE[v]);
     const d = vpDialog(`<h2>${vpEsc(title)}</h2><p>${vpEsc(body)}</p><p class="om-prog" aria-live="polite"></p>` +
       `<div class="dialog-actions">${extra}${vpBtn("cancel", vpT("cancel"))}${vpBtn("load", vpT("dl", size), "primary")}</div>`);
-    vpLeft(v).then((x) => { const b = d.querySelector("[data-vp=load]"); if (b && !ac && x < VP_SIZE[v] * 0.98) b.textContent = vpT("dl", vpFmt(x)); });
+    vpLeft(v).then((x) => { const b = d.querySelector("[data-vp=load]"); if (b && !ac && x < VP_SIZE[v] * 0.98) { b.textContent = vpT("dl", vpFmt(x)); const p = d.querySelector("p"); if (p) p.textContent = p.textContent.replace(size, vpFmt(x)); } });  // sama koko tekstissä ja napissa (Motorola 18.12.)
     let ac = null, result = false, tick = null;
     d.addEventListener("close", () => { clearInterval(tick); ac?.abort(); resolve(result); vpRender(); });
     d.addEventListener("click", async (e) => {
@@ -386,7 +392,7 @@ function vpDownloadDialog(v, title, body, extra = "") {
       tick = setInterval(() => { const b = p.querySelector(".om-bar > div"); if (b) b.style.width = (job.st.pc || 0) + "%"; const x = p.querySelector(".vp-progtxt"); if (x) x.textContent = job.st.txt || ""; }, 300);
       const r = await job.p; clearInterval(tick);
       if (ac.signal.aborted) return;
-      if (r.done) { result = true; if (typeof toast === "function") toast(vpT("done", VP_NAME[v])); d.close(); vpRender(); }
+      if (r.done) { result = true; if (typeof toast === "function") toast(vpDoneMsg(v, r)); d.close(); vpRender(); }
       else { p.textContent = vpT("failed"); lb.hidden = false; lb.textContent = vpT("dl", vpFmt(await vpLeft(v))); ac = null; }
     };
     if (vpRun[v]) run(d.querySelector("[data-vp=load]"));  // lataus jo käynnissä: näytetään sen eteneminen
@@ -451,13 +457,15 @@ const vpWChecked = {};
 const vpWPend = {};  // napautettu mutta ei ladattu taso (ei tallenneta: käyttäjä 10.12.)  // tällä käynnillä tarkistettu (näytetään Ajan tasalla)
 // Uusin luettelo GitHubista (käyttäjän valinnasta tai Tarkista-painikkeesta): uudet käännökset näkyvät Päivitä-painikkeena
 async function vpCheck() {
-  if (vpBusy) return;
+  if (vpBusy) return null;
+  let ok = false;
   if (navigator.onLine !== false && typeof omRemoteFetch === "function") {
     vpBusy = vpT("checking"); vpRender();
-    try { await omRemoteFetch(); } catch (e) { /* ei verkkoa */ }
+    try { await omRemoteFetch(); ok = !!omRemoteFetch.ok; } catch (e) { /* ei verkkoa */ }
     vpBusy = null;
   }
-  vpRender();
+  await vpRender();  // piirto valmiiksi ennen kuin kutsuja kirjoittaa riville
+  return ok;
 }
 // Vain uusin piirto kirjoittaa (10.12.: latauksen aikana alkanut hidas piirto valmistui viimeisenä ja jätti
 // valmiin paketin riville "Ladataan… 100 %")
@@ -506,7 +514,8 @@ async function vpRender() {
       } else if (need) {
         stat = `✓ ${vpT("doneTier", tn, have[l].n)}`;
         act = chk ? `<span class="small vp-ok">✓ ${vpEsc(vpT("upToDate"))}</span>` : vpBtn("recheck:" + l, vpT("recheck"));
-      } else act = have[l].n ? vpBtn("recheck:" + l, vpT("recheck")) : vpDl("words:" + l, vpT("load"));  // ladattu: Tarkista päivitykset (käyttäjä 13.12.)
+      } else { act = have[l].n ? vpBtn("recheck:" + l, vpT("recheck")) : vpDl("words:" + l, vpT("load"));  // ladattu: Tarkista päivitykset (käyttäjä 13.12.)
+        if (have[l].n) stat = vpT("have", have[l].n); }  // luettelo ei vielä haettu: ladatut näkyvät silti (Windows-testi 18.12.: "Ei ladattu")
     } else if (have[l].n) stat = vpT("have", have[l].n);
     // Lataus käynnissä: edistyminen ja Peruuta myös uudelleenpiirrossa (Samsung-testi 17.12.: Asetusten avaus piirsi rivin
     // uudelleen latauksen alettua, ja edistyminen päivitti irrotettua riviä)
@@ -517,7 +526,11 @@ async function vpRender() {
   rows.push(...await swRows());
   rows.push(`<p class="om-prog vp-prog" aria-live="polite">${vpBusy ? vpEsc(vpBusy) : ""}</p>`);
   if (seq !== vpRenderSeq) return;
+  // Kohdistus säilyy uudelleenpiirrossa samassa painikkeessa tai saman rivin painikkeessa (AppImage-testi 18.12.)
+  const fa = box.contains(document.activeElement) ? document.activeElement.closest("[data-vp]") : null;
+  const fv = fa?.dataset.vp, fr = fa?.closest("[data-l], [data-v]"), fsel = fr ? (fr.dataset.l != null ? `[data-l="${CSS.escape(fr.dataset.l)}"]` : `[data-v="${CSS.escape(fr.dataset.v)}"]`) : null;
   box.innerHTML = rows.join("");
+  if (fa) (box.querySelector(`[data-vp="${CSS.escape(fv)}"]`) || (fsel && (fa.closest(".vp-acts") ? box.querySelector(`${fsel} .vp-acts [data-vp]`) : null)) || (fsel && box.querySelector(`${fsel} [data-vp]`)))?.focus({ preventScroll: true });
   // Äänet tiedostoon -kortti ajan tasalle (puhelintesti 12.12.: latauksen jälkeen siinä luki yhä "Ei ladattuja ääniä")
   if (typeof window.vxRender === "function") window.vxRender();
   // Ladatut äänet: koko ja poisto
@@ -547,17 +560,19 @@ async function vpWordsRun(l) {
   const ws = vpWState(); if (vpWPend[l]) { ws[l] = vpWPend[l]; vpWSave(ws); delete vpWPend[l]; }  // tallennus vasta latauksessa
   const tier = ws[l] || 0, have = await vpWordsHave();
   const need = vpWordsWanted(idx, l, tier, have[l]);
+  let res = null;
   if (need.length && typeof omWordsDownload === "function") {
     const ac = new AbortController(); vpWAc[l] = ac;
-    const row = document.querySelector(`.vp-wrow[data-l="${l}"]`);
+    const row = document.querySelector(`.vp-wrow[data-l="${l}"]`), hadF = !!row?.contains(document.activeElement);
     row?.querySelectorAll("button").forEach((b) => { b.disabled = true; });
     // Peruuta myös sanaäänille (testi 10.12.: vain Máhtella ja Sunnálla oli Peruuta)
     const acts = row?.querySelector(".vp-acts");
     if (acts) acts.innerHTML = vpBtn("wstop:" + l, vpT("cancel"));
     else row?.querySelector(".vp-row")?.insertAdjacentHTML("beforeend", `<div class="vp-acts">${vpBtn("wstop:" + l, vpT("cancel"))}</div>`);
     if (row && !row.querySelector(".om-bar")) row.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
+    if (hadF) row.querySelector('[data-vp^="wstop:"]')?.focus({ preventScroll: true });  // näppäimistö Peruuta-painikkeeseen (AppImage-testi 18.12.)
     vpPend("w", l, true);
-    await omWordsDownload(need, l, ac.signal, (a, b) => {
+    res = await omWordsDownload(need, l, ac.signal, (a, b) => {
       a = Math.min(a, b); vpBusy = vpT("loading", a, b); vpWProg[l] = [a, b];  // uusintakierros voi laskea yli (2 108 / 2 106)
       const r = document.querySelector(`.vp-wrow[data-l="${l}"]`);  // rivi haetaan joka kerta (uudelleenpiirto vaihtaa sen)
       if (r && !r.querySelector(".om-bar")) r.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
@@ -567,8 +582,11 @@ async function vpWordsRun(l) {
   }
   vpPend("w", l, false);
   const stopped = vpWAc[l]?.signal.aborted; delete vpWAc[l]; delete vpWProg[l];
-  vpBusy = null; vpWChecked[l] = !stopped;
+  // Verkko katkesi (palvelin ei vastaa): ilmoitus ja Lataa takaisin, ei hiljaista "Ei ladattu" -tilaa (Windows-testi 18.12.)
+  const failed = !stopped && res && res.fail > 0;
+  vpBusy = null; vpWChecked[l] = !stopped && !failed;
   vpRender();
+  if (failed && typeof toast === "function") toast(vpT("failed"));
 }
 const vpWAc = {}, vpWProg = {};
 
@@ -587,19 +605,22 @@ document.addEventListener("click", async (e) => {
     const job = vpStart(v);
     try { r = await job.p; } catch (err) { r = { done: false }; }
     if (!job.ac.signal.aborted) {
-      if (r && r.done) { if (typeof toast === "function") toast(vpT("done", VP_NAME[v])); }
+      if (r && r.done) { if (typeof toast === "function") toast(vpDoneMsg(v, r)); }
       else setTimeout(() => rowMsg(navigator.onLine === false ? vpT("offline") : vpT("failed")), 50);  // vpRender piirtää rivin ensin
     }
     return;
   }
+  // Pysäytys: kohdistettua painiketta ei poisteta käytöstä (kohdistus putoaisi sivulle), vaan merkitään (AppImage-testi 18.12.)
+  const stopOff = () => { if (b === document.activeElement) b.setAttribute("aria-disabled", "true"); else b.disabled = true; };
+  if ((act.startsWith("wstop:") || act.startsWith("stop:")) && b.getAttribute("aria-disabled") === "true") return;
   if (act.startsWith("wstop:")) {
-    const l = act.slice(6); vpWAc[l]?.abort(); b.disabled = true;
+    const l = act.slice(6); vpWAc[l]?.abort(); stopOff();
     const st = b.closest(".vp-wrow")?.querySelector(".vp-stat"); if (st) st.textContent = vpT("stopping");
     return;
   }
   if (act.startsWith("stop:")) {
     const v = act.slice(5); vpRun[v]?.ac.abort();
-    b.disabled = true; const st = b.closest(".vp-prow")?.querySelector(".vp-stat"); if (st) st.textContent = vpT("stopping");
+    stopOff(); const st = b.closest(".vp-prow")?.querySelector(".vp-stat"); if (st) st.textContent = vpT("stopping");
     return;
   }
   if (act === "check") { vpCheck(); return; }
@@ -622,7 +643,15 @@ document.addEventListener("click", async (e) => {
     if (x === (vpWState()[l] || 0)) delete vpWPend[l]; else vpWPend[l] = x;
     vpWChecked[l] = false; vpCheck(); return;
   }
-  if (act.startsWith("recheck:")) { const l = act.slice(8); await vpCheck(); vpWChecked[l] = true; vpRender(); return; }
+  if (act.startsWith("recheck:")) {
+    const l = act.slice(8), ok = await vpCheck();
+    if (ok === null) return;  // tarkistus jo käynnissä
+    // Ilman verkkoa ei merkitä tarkistetuksi, vaan kerrotaan miksi (Windows-testi 18.12.: ei palautetta lainkaan)
+    if (ok) { vpWChecked[l] = true; vpRender(); return; }
+    const st = document.querySelector(`.vp-wrow[data-l="${l}"] .vp-stat`), m = vpT("offline");
+    if (st) st.textContent = m; if (typeof toast === "function") toast(m);
+    return;
+  }
   if (act.startsWith("words:") || act.startsWith("check:")) { vpWordsRun(act.split(":")[1]); return; }
   if (act.startsWith("sw")) { swAct(act, b); return; }
   if (!act.startsWith("del-")) return;
@@ -636,13 +665,20 @@ document.addEventListener("click", async (e) => {
     if (a === "no") d.close();
     if (a !== "yes") return;
     d.close();
-    if (kind === "sme") await swDelete(x);
+    // Edistyminen rivillä (käyttäjä 18.12.: saamen sanaäänten poisto kesti ilman merkkiä); rivin painikkeet pois käytöstä
+    const row = b?.closest(".vp-item, .vp-row") || null;  // Hallitse-luettelon rivi: koko- ja määrärivi tilalle
+    row?.querySelectorAll("button").forEach((x) => { x.disabled = true; });
+    const stat = row?.querySelector(".vp-stat") || row?.querySelector(".vp-txt .muted");
+    const prog = (i, n) => { if (stat && n) stat.innerHTML = `<span class="vx-busy"><span class="sugg-ring" aria-hidden="true"></span>${vpEsc(vpT("deleting", i, n))}</span>`; };
+    prog(0, 1);
+    if (kind === "sme") await swDelete(x, prog);
     else if (kind === "pack") {
       await vpDelete(x);
       if (inUse) { settings.voice = "Biret"; saveSettings(); if (typeof renderVoiceList === "function") renderVoiceList(); if (typeof renderSettingsSummary === "function") renderSettingsSummary(); }
     } else {
       const c = await vpWordsCache(), have = await vpWordsHave();
-      if (c) for (const u of have[x].urls) await c.delete(u);
+      const us = c ? [...have[x].urls] : [];
+      for (let i = 0; i < us.length; i++) { await c.delete(us[i]); if (i % 50 === 0) prog(i, us.length); }
       vpWordsMemo = null;
       const ws = vpWState(); delete ws[x]; vpWSave(ws);
       if (typeof omWordAudioLoad === "function") { await omWordAudioLoad(true); if (typeof omSyncHarj === "function") omSyncHarj(); }
@@ -765,10 +801,13 @@ function swWanted(v, tier, have) {
 }
 async function swDownload(v, list, signal, prog) {
   const c = await swCacheOpen(), km = (await swHave())[v];
-  let ok = 0, fail = 0, i = 0, cur = list;
+  let ok = 0, fail = 0, i = 0, cur = list, streak = 0;
   const failed = [];
+  // Verkko poissa (puhelintarkistus 18.12.: ~40 s ennen ilmoitusta): lopetus 24 peräkkäisen virheen jälkeen tai heti
+  // offline-tilassa, kuten vpDownloadissa; jäljelle jääneet lasketaan epäonnistuneiksi
+  const dead = () => streak >= 24 || navigator.onLine === false;
   const work = async () => {
-    while (i < cur.length && !signal.aborted) {
+    while (i < cur.length && !signal.aborted && !dead()) {
       const e = cur[i++], u = swKeyUrl(v, e), old = km.get(e[0]);
       try {
         if (old !== u) {
@@ -776,20 +815,21 @@ async function swDownload(v, list, signal, prog) {
           if (old) await c.delete(old);  // vanha versio pois
           await c.put(u, r); km.set(e[0], u);
         }
-        ok++;
-      } catch (err) { if (cur === list) failed.push(e); else fail++; }
+        ok++; streak = 0;
+      } catch (err) { if (cur === list) failed.push(e); else fail++; if (!signal.aborted) streak++; }
       prog(ok, list.length);
     }
   };
   // Kuusi rinnakkain (GitHub Pages hylkäsi osan kahdeksalla, 10.12.), sitten epäonnistuneet uudelleen
   await Promise.all(Array.from({ length: 6 }, work));
-  if (failed.length && !signal.aborted) { await new Promise((r) => setTimeout(r, 1500)); cur = failed; i = 0; await Promise.all([work(), work()]); }
+  if (failed.length && !signal.aborted && !dead()) { await new Promise((r) => setTimeout(r, 1500)); cur = failed; i = 0; await Promise.all([work(), work()]); }
+  if (dead() && !signal.aborted) return { ok, fail: Math.max(1, list.length - ok) };
   return { ok, fail: failed.length ? fail : 0 };
 }
-async function swDelete(v) {
+async function swDelete(v, prog) {
   try {
-    const c = await swCacheOpen(), have = await swHave();
-    for (const u of have[v].values()) await c.delete(u);
+    const c = await swCacheOpen(), have = await swHave(), us = [...have[v].values()];
+    for (let i = 0; i < us.length; i++) { await c.delete(us[i]); if (prog && i % 50 === 0) prog(i, us.length); }
     have[v].clear();
   } catch (e) { /* ei välimuistia */ }
   const st = swState(); delete st[v]; swSave(st);
@@ -890,14 +930,17 @@ async function swAct(act, b) {
     const ac = swAc[v] = new AbortController();
     vpRender();
     vpPend("s", v, true);
-    await swDownload(v, need, ac.signal, (a, n) => {
+    const res = await swDownload(v, need, ac.signal, (a, n) => {
       const row = document.querySelector(`.vp-wrow[data-sw="${v}"]`);
       const s1 = row?.querySelector(".vp-stat"); if (s1) s1.textContent = vpT("loading", a, n);
       if (row && !row.querySelector(".om-bar")) row.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
       const bar = row?.querySelector(".om-bar > div"); if (bar) bar.style.width = `${Math.round(100 * a / n)}%`;
     });
     vpPend("s", v, false);
-    swChecked[v] = !ac.signal.aborted; delete swAc[v];
+    // Verkkovirhe: ilmoitus ja Lataa takaisin (äänitesti 18.12.: saamen Top N -lataus epäonnistui hiljaa)
+    const failed = !ac.signal.aborted && res && res.fail > 0;
+    swChecked[v] = !ac.signal.aborted && !failed; delete swAc[v];
+    if (failed && typeof toast === "function") toast(vpT("failed"));
   } else swChecked[v] = true;
   vpRender();
 }
@@ -992,7 +1035,8 @@ async function awStart(m) {
   try { if (typeof openSettings === "function") { openSettings(); showSettingsPage("sound"); } } catch (e) { /* asetukset eivät auenneet */ }
   setTimeout(() => document.getElementById("vp-head")?.scrollIntoView({ block: "start" }), 300);
   if (navigator.onLine === false) { if (typeof toast === "function") toast(vpT("offline")); return; }
-  for (const v of m.p) { vpNoticeShown = true; vpStart(v); }
+  // Jatka-reitillä sama ilmoitus kuin tavallisessa latauksessa (Windows-äänikierros 18.12.: ei ilmoitusta)
+  for (const v of m.p) { vpNoticeShown = true; vpStart(v).p.then((r) => { if (r?.done && typeof toast === "function") toast(vpDoneMsg(v, r)); }, () => {}); }
   // vpWordsRun ei käynnisty, jos Asetusten avaus on vielä tarkistamassa (vpBusy; Samsung-testi 17.12.: lataus jäi aloittamatta)
   const idle = async () => { for (let i = 0; i < 150 && vpBusy; i++) await new Promise((r) => setTimeout(r, 200)); };
   for (const l of Object.keys(m.w)) { vpPend("w", l, true); try { await idle(); await vpWordsRun(l); } catch (e) { /* jatkuu seuraavalla */ } }

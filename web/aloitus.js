@@ -140,7 +140,9 @@ async function homePxRun(b, auto) {
   // Automaattisesta latauksesta ilmoitus vain onnistuessa; keskeytyessä kortti tarjoaa painiketta
   // Ensikäynnistyksen kielivalinnan aikana ilmoitus vasta valinnan jälkeen ja valitulla kielellä (UI-katselmus 10.12.)
   const fr = $("first-run");
-  const say = () => toast(t(ok ? "pxCardDone" : "pxCardFail"));
+  // Toinen ilmoitus näkyvissä (esim. jaetun linkin viesti ensikäynnillä): tämä vasta sen jälkeen, ei päälle (verkkotesti 18.12.)
+  let waits = 0;
+  const say = () => { const el = $("toast"); if (el && !el.hidden && waits++ < 10) { setTimeout(say, 1500); return; } toast(t(ok ? "pxCardDone" : "pxCardFail")); };
   if (ok || !auto) { if (fr?.open) fr.addEventListener("close", say, { once: true }); else say(); }
   if (ok && typeof pxRefresh === "function") pxRefresh();
   if ($("home-box")) renderHome();

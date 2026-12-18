@@ -17,7 +17,7 @@ import time
 from urllib.parse import parse_qs
 
 from PySide6.QtCore import QBuffer, QByteArray, QObject, QSettings, QUrl, Signal
-from PySide6.QtGui import QDesktopServices, QIcon
+from PySide6.QtGui import QDesktopServices, QIcon, QKeySequence, QShortcut
 from PySide6.QtWebEngineCore import (
     QWebEnginePage, QWebEngineProfile, QWebEngineSettings, QWebEngineUrlRequestJob, QWebEngineUrlScheme,
     QWebEngineUrlSchemeHandler,
@@ -121,7 +121,7 @@ class WebFileHandler(QWebEngineUrlSchemeHandler):
     sisäinen selain ei anna sivun kirjoittaa leikepöydälle.
     """
 
-    tts_ready = Signal(object, object, object)  # job, äänitiedoston polku, virhe
+    tts_ready = Signal(object, object, object)  # job, (äänen tavut, MIME-tyyppi), virhe
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -210,27 +210,27 @@ class WebFileHandler(QWebEngineUrlSchemeHandler):
 
         def worker():
             try:
-                self.tts_ready.emit(job, tts.fetch(text, voice, limit), None)
+                # Tiedosto luetaan tässä säikeessä: taustapakkaus voi korvata .wavin .ogg:lla (tts.fetch_audio)
+                self.tts_ready.emit(job, tts.fetch_audio(text, voice, limit), None)
             except Exception as e:
                 self.tts_ready.emit(job, None, e)
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def reply_tts(self, job, path, error):
+    def reply_tts(self, job, audio, error):
         if job not in self.pending:
             return
         self.pending.discard(job)
-        if error or not path:
+        if error or not audio:
             if DEBUG:
                 print(f"[tts] {error}")
             job.fail(QWebEngineUrlRequestJob.Error.RequestFailed)
             return
-        with open(path, "rb") as f:
-            data = f.read()
+        data, mime = audio  # audio/ogg (Ogg Opus, pakattu välimuistissa) tai audio/wav (ensimmäinen soitto)
         buffer = QBuffer(parent=job)
         buffer.setData(QByteArray(data))
         buffer.open(QBuffer.OpenModeFlag.ReadOnly)
-        job.reply(b"audio/wav", buffer)
+        job.reply(mime.encode(), buffer)
 
 
 def open_external(url):
@@ -292,6 +292,11 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(420, 500)
 
         self.view = QWebEngineView(self)
+        # Ikkunan otsikko sivun mukaan: käyttöliittymän kieli ja DEV/BETA-merkintä (Windows-testi 18.12.)
+        # Sivun document.title luetaan joka kerta: historiaan palatessa Qt antaa merkinnän vanhan otsikon (Windows-äänitesti
+        # 18.12.: kieli vaihdettu päällysnäkymässä -> sulkeminen palautti vanhan kielen otsikon)
+        self.view.titleChanged.connect(lambda _t: self.sync_title())
+        self.view.urlChanged.connect(lambda _u: self.sync_title())
         self.page = AppPage(profile, self.view)
         self.view.setPage(self.page)
         self.view.loadFinished.connect(self.on_loaded)
@@ -314,10 +319,66 @@ class MainWindow(QMainWindow):
         self.settings = QSettings()
         if not self.restoreGeometry(self.settings.value("window/geometry", QByteArray())):
             self.resize(1200, 860)  # kehys alkaa yli 1200 px:n (styles.css): ensimmäisellä avauksella ei reunoja
+        # Selaimen tavalliset näppäimet (AppImage-testi 18.12.): Alt+←/→ historia, Ctrl + / − / 0 suurennus (säilyy)
+        try:
+            z = float(self.settings.value("window/zoom", 1.0))
+        except (TypeError, ValueError):
+            z = 1.0
+        self.want_zoom = min(3.0, max(0.5, z))  # käyttäjän valinta; käytössä enintään ikkunan leveyden sallima
+        self.apply_zoom()
+        for keys, fn in ((("Alt+Left", QKeySequence.StandardKey.Back), self.view.back),
+                         (("Alt+Right", QKeySequence.StandardKey.Forward), self.view.forward),
+                         (("Ctrl++", "Ctrl+=", QKeySequence.StandardKey.ZoomIn), lambda: self.zoom(1)),
+                         (("Ctrl+-", QKeySequence.StandardKey.ZoomOut), lambda: self.zoom(-1)),
+                         (("Ctrl+0",), lambda: self.zoom(0))):
+            seen = set()
+            for k in keys:
+                seq = QKeySequence(k)
+                if seq.isEmpty() or seq.toString() in seen:
+                    continue
+                seen.add(seq.toString())
+                QShortcut(seq, self, activated=fn)
         self.loaded = False
         self.pending_file = None
         self.pending_voices = False
         self.view.load(START_URL)
+
+    ZOOM_STEPS = (0.5, 0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
+
+    MIN_CSS_WIDTH = 360  # sivu ei kapene pienen puhelimen leveyttä kapeammaksi (Windows-testi 18.12.: 200 % -> ~210 px)
+
+    def apply_zoom(self):
+        w = self.view.width() or self.width()
+        cap = max(0.5, w / self.MIN_CSS_WIDTH) if w > 0 else 3.0
+        z = min(self.want_zoom, cap)
+        if abs(self.view.zoomFactor() - z) > 0.001:
+            self.view.setZoomFactor(z)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "want_zoom"):
+            self.apply_zoom()  # isompi ikkuna palauttaa valitun suurennuksen
+
+    def sync_title(self):
+        def got(t):
+            if isinstance(t, str) and t and not t.startswith("http"):
+                self.setWindowTitle(t)
+        try:
+            self.page.runJavaScript("document.title", got)
+        except Exception:
+            pass
+
+    def zoom(self, step):
+        z = self.want_zoom
+        if step == 0:
+            z = 1.0
+        elif step > 0:
+            z = next((v for v in self.ZOOM_STEPS if v > z + 0.001), self.ZOOM_STEPS[-1])
+        else:
+            z = next((v for v in reversed(self.ZOOM_STEPS) if v < z - 0.001), self.ZOOM_STEPS[0])
+        self.want_zoom = z
+        self.apply_zoom()
+        self.settings.setValue("window/zoom", z)
 
     def open_file(self, path):
         """Avattu .satni- tai .satnibackup-tiedosto sivulle (omat.js: omOpenFileText tunnistaa varmuuskopion);

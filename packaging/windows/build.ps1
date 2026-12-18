@@ -33,11 +33,14 @@ $Py = Join-Path $Venv "Scripts\python.exe"
 cmd /c "`"$Py`" -m pip install --quiet --upgrade pip > `"$Out\pip.log`" 2>&1"
 cmd /c "`"$Py`" -m pip install --quiet pyinstaller==6.22.3 PySide6==6.9.3 certifi==2026.11.20 >> `"$Out\pip.log`" 2>&1"
 if ($LASTEXITCODE -ne 0) { Get-Content "$Out\pip.log" -Tail 20; throw "pip install failed" }
+# libsndfile for compressing the pronunciation cache to Ogg Opus (tts.py uses it via ctypes; no numpy/cffi)
+cmd /c "`"$Py`" -m pip install --quiet --no-deps soundfile==0.14.0 >> `"$Out\pip.log`" 2>&1"
+if ($LASTEXITCODE -ne 0) { Get-Content "$Out\pip.log" -Tail 20; throw "pip install failed" }
 
 Push-Location $Src
 try {
     $Pyi = Join-Path $Venv "Scripts\pyinstaller.exe"
-    cmd /c "`"$Pyi`" --clean --noconfirm --windowed --onedir -n satni-fst --icon `"$Src\sami_icon.ico`" --add-data `"$Src\web;web`" --collect-data certifi --workpath `"$Work`" --distpath `"$Dist`" --specpath `"$Work`" satni_desktop.py > `"$Out\pyinstaller.log`" 2>&1"
+    cmd /c "`"$Pyi`" --clean --noconfirm --windowed --onedir -n satni-fst --icon `"$Src\sami_icon.ico`" --add-data `"$Src\web;web`" --collect-data certifi --collect-binaries _soundfile_data --collect-data _soundfile_data --workpath `"$Work`" --distpath `"$Dist`" --specpath `"$Work`" satni_desktop.py > `"$Out\pyinstaller.log`" 2>&1"
     if ($LASTEXITCODE -ne 0) { Get-Content "$Out\pyinstaller.log" -Tail 30; throw "PyInstaller failed" }
 } finally { Pop-Location }
 

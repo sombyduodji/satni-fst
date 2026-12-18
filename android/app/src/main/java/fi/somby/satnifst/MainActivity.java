@@ -150,8 +150,12 @@ public class MainActivity extends Activity {
         pendingFile = fresh && !voices ? fileText(getIntent()) : null;
         if (shared != null) {
             web.loadUrl(START_URL + "?text=" + Uri.encode(shared));
-        } else if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
+        } else if (savedInstanceState == null) {
             web.loadUrl(START_URL);
+        } else if (web.restoreState(savedInstanceState) == null) {
+            // Koko tila jäi pois (liian iso, pitkä istunto): ainakin sama sivu (#/sana/...) takaisin (puhelintesti 18.12.)
+            String last = savedInstanceState.getString(STATE_URL);
+            web.loadUrl(last != null && last.startsWith("https://" + HOST + "/") ? last : START_URL);
         }
     }
 
@@ -477,6 +481,14 @@ public class MainActivity extends Activity {
     /** Pystylukitus vain puhelimille (käyttäjä 14.12., 1.6.0): manifestin portrait jäi 11.12. alkaen myös taulutettuihin,
      *  ja Android 15:ssä ja vanhemmissa vaakataulutetulla sovellus näkyi kapeana palkkina. Leveä näyttö (lyhyempi sivu
      *  vähintään 600 dp: taulutetut, avatut taittopuhelimet) kääntyy vapaasti, myös pelissä (korkeutta riittää). */
+    /** Harjoituksen välimuistiääni: vain kirjaimia, numeroita ja .-_ nimessä (ei polkuja). */
+    java.io.File drillClipFile(String name) {
+        if (name == null || !name.matches("[A-Za-z0-9._-]{1,80}") || name.startsWith(".")) return null;
+        java.io.File d = new java.io.File(getCacheDir(), "drill");
+        if (!d.isDirectory() && !d.mkdirs()) return null;
+        return new java.io.File(d, name);
+    }
+
     private void applyOrientation(android.content.res.Configuration c) {
         setRequestedOrientation(c.smallestScreenWidthDp >= 600 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                 : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
@@ -486,6 +498,8 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         if (webGone) return;
+        String url = web.getUrl();
+        if (url != null && url.length() < 2000) outState.putString(STATE_URL, url);  // pieni varapaluu, jos koko tila jää pois
         // WebViewn tila (selaushistoria) kasvaa jokaisesta sivun sisäisestä siirtymästä (#/sana/...). Noin 50–60 siirtymän
         // jälkeen se oli ~527 kt, ja taustalle siirtäminen kaatoi sovelluksen (TransactionTooLargeException; Android
         // sallii tallennetulle tilalle noin 1 Mt yhteensä; 1.6.0-sovellustesti 17.12., Motorola). Liian iso tila jätetään
@@ -504,6 +518,8 @@ public class MainActivity extends Activity {
 
     /** Suurin tallennettava WebViewn tila; Androidin raja on noin 1 Mt koko tapahtumalle. */
     private static final int MAX_WEB_STATE_BYTES = 300 * 1024;
+    /** Nykyisen sivun osoite tallennetussa tilassa (varapaluu, kun koko WebViewn tila on liian iso). */
+    private static final String STATE_URL = "satni_url";
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -757,6 +773,27 @@ public class MainActivity extends Activity {
         public String version() {
             String v = appVersion();
             return v == null ? "" : v;
+        }
+
+        /** Harjoituksen ääni, jota ei ole sovelluksen mukana (ladattu Máhtte/Sunná, omien listojen äänet; käyttäjä 18.12.:
+         *  näillä harjoitus soi natiivisoittimella kuten Biretillä, myös näytön ollessa pois). Sivu antaa tiedoston
+         *  base64:nä; se tallennetaan välimuistikansioon ja palautetaan polku "file:/…" soittolistaan. */
+        @android.webkit.JavascriptInterface
+        public String drillClipPath(String name) {
+            java.io.File f = drillClipFile(name);
+            return f != null && f.length() > 0 ? "file:" + f.getAbsolutePath() : "";
+        }
+        @android.webkit.JavascriptInterface
+        public String drillPutClip(String name, String b64) {
+            java.io.File f = drillClipFile(name);
+            if (f == null || b64 == null || b64.length() > 4_000_000) return "";
+            try {
+                byte[] b = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                java.io.File tmp = new java.io.File(f.getPath() + ".part");
+                try (java.io.FileOutputStream o = new java.io.FileOutputStream(tmp)) { o.write(b); }
+                if (!tmp.renameTo(f)) { tmp.delete(); return ""; }
+                return "file:" + f.getAbsolutePath();
+            } catch (Exception e) { return ""; }
         }
 
         /** Kuunteluharjoitus (web/harjoitus.js): soittolista, miettimisaika ja ilmoituksen tekstit JSONina. */

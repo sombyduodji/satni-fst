@@ -1,6 +1,27 @@
 /* Service worker: sovellus ja sanakirja toimivat ilman verkkoyhteyttä ensimmäisen käynnin jälkeen.
    Kun tiedostoja päivitetään, kasvata VERSION, jolloin selaimet hakevat uudet tiedostot. */
-const VERSION = "satni-v1297";  // v1297: kirjoitusvirhe-ehdotusten sanalistat ladataan taustalla (ensimmäinen osumaton haku ei jumita); Android 7–9 -ilmoitus neuvoo päivittämään Chromen tai WebViewn; v1296: varmuuskopion palautus latautuu aina uudelleen; työpöydän toinen saman päivän tallennus näyttää ilmoituksen; v1295: työpöytäversiossa Jaa tulos kopioi, Liitä-painike pois (Ctrl+V), tallennuksen peruminen ei näytä ”tallennettu”; valikon näppäimistökohdistus; Árvit-ohjeteksti; v1294: Harjoittelun Jatka ei ala alusta kertausajon jälkeen; v1293: v1293: osumaton suomen/norjan haku ei jumita (kirjainmuunnelmat yhdellä esikyselyllä); jaettu sana enintään 100 merkkiä; v1292: v1292: jaettu harjoituslinkki jo auki olevassa välilehdessä ei sulkeudu heti; v1291: v1291: Merkitykset-välilehden nimi vaihtuu kielen mukana; palautuksen ”myöhemmin”-ilmoitus oikealla asetussivun nimellä; v1290: v1290: käyttöohje 1.6.0:aan (Lause englanniksi, uudet toiminnot, äänet varmuuskopiossa) fi/nb/en; v1289: vielä 20 harjoituskorttia sai englannin (käyttäjän kuuntelu 17.12.); v1288: verkkoversion Takaisin sulkee pinotuista ikkunoista vain päällimmäisen; v1287: 110 harjoituskorttia sai englannin (käyttäjän kuuntelemat otot 17.12.); v1286: verkkoversion Takaisin kesken harjoituksen palaa ensin harjoitusvalintaan
+const VERSION = "satni-v1319";  // v1319: käyttäjän päätökset 18.12. (Motorola/OnePlus): kesken jääneen pelin uudelleenaloitus nimeää ja aloittaa pelin, kellonajat eivät ole sanoja, Marjat ruoan luona, boadatgo ja norjan mana, perusmuodon selite, harjoitus pysyy tauolla Seuraavalla, Lause piilottaa väärän suunnan käännöksen, ei pistettä väärän yrityksen jälkeen
+// v1318: Motorola/OnePlus 18.12.: Lauseen kielivihje pois tyhjennettäessä, listan yhdistäminen kertoo mitä mahtuu, vieraan linkin jako kertoo, äänipaketin koko sama tekstissä ja napissa, nb Øving
+// v1317: työpöytätesti dev.113 (G8): Esc pelin "Katso sanasto" -listasta palaa pelin tulokseen eikä etusivulle
+// v1316: puhelintesti dev.113: harjoitus Máhtten/Sunnán äänellä soittaa valitun äänen (CSP connect-src blob:), pelivalikon äänikytkin koskee valittua pelitapaa
+// v1315: kellon ja pelien palauteäänet myös Máhtten ja Sunnán äänellä (kello-*-sme-<ääni>, kello-q-<ääni>, kello/aika/kysy-*-ok|no-<ääni>), esilatauslistassa
+// v1314: pelikohtainen mykistys, kello ja palaute valitulla äänellä (Biret varalla), jaetun listan yhdistämistarjous, näppäinkohdistus ei putoa sivulle, englanninkielinen haku suomen näkymässä, äänten tallennuksen peruutus ja poiston edistyminen, harjoitus Máhtte/Sunná natiivisoittimella
+// v1313: alapalkin napautus ei katoa haun jälkeen (Firefox), Enter siirtää kohdistuksen muodon kuplaan, lataamaton ääni avaa vain latausikkunan, Sanastojen kuuntelu ilman verkkoa
+// v1312: puhelinten äänitesti 18.12.: näkymän vaihto pysäyttää äänen, kuuntelupeli toisella äänellä ilman verkkoa, äänipaketin lataus lopettaa heti verkon kadottua
+// v1311: äänitesti 18.12.: äänet eivät soi päällekkäin eivätkä jatku näkymästä poistuttua; saamen sanaäänten latausvirhe näkyy
+// v1310: Windows-testi 18.12.: sanaäänten latausvirhe näkyy, kohdistus Kerrattaviin, pelin ruudunlukija
+// v1309: AppImage-testi 18.12.: Esc listan pelistä listaan, Čálen toistuva Enter, muodon kuplan Tab
+// v1308: puhelintesti 18.12.: Kerrattavien sanojen tuplanapautus soittaa kerran; harjoituslinkin selitys
+// v1307: käyttäjä 18.12.: linkin viesti ei peity, pelilinkin otsikko ja Peruuta, yksi ikkuna ensimmäiseen listaan
+// v1306: puhelintesti 18.12.: Muitte ei jää jumiin palatessa, Kerrattavien sanakortin Takaisin palaa listaan
+// v1305: käyttäjä 18.12.: muodon kupla näppäimistöllä, haku ilman osumia valitsee tekstin, kerrattavat sanat kuunneltavissa ja harjoiteltavissa, Muitte pienempi ruudukko, pitkät muodot rivittyvät kapealla; täyteen listaan ei tarjota lisäystä
+// v1304: pelin ja harjoituksen linkki: puuttuvat sanat samannimiseen omaan listaan tai suoraan peliin omalla listalla, ei toista kopiota (käyttäjä 18.12.)
+// v1303: Windows-testi 18.12.: Harjoitus kohdistaa itseensä eikä piilossa olevaan hakukenttään; ladatut sanaäänet näkyvät ennen luettelon hakua; Tarkista päivitykset kertoo, jos verkkoa ei ole
+// v1302: AppImage-uusintatesti 18.12.: Lataa siirtää kohdistuksen Peruuta-painikkeeseen, Peruuta ei pudota kohdistusta, Asetusten alasivut kohdistavat Takaisin-painikkeeseen ja paluu sivun painikkeeseen
+// v1301: AppImage-testi 18.12.: Tab pysyy Harjoituksessa; tuplaklikkaus ei sulje juuri avattua ikkunaa; kohdistus säilyy ääniasetuksissa, jakoikkunassa ja Kieliopin sulkiessa; "1 elämä jäljellä"; Sanastojen sanat eivät valitu missään asettelussa
+// v1300: taulukon käännökset, ääntämykset ja sijojen nimet eivät valitu pitkällä painalluksella; näkymän vaihto poistaa tekstivalinnan (puhelintesti 18.12.)
+// v1299: puhelintesti 18.12.: taulukon muodon pitkä painallus ei valitse tekstiä, kosketuksella ei jää hover-korostusta (alapalkki, muodot), Lisää listaan ei ole kytkin ruudunlukijalle (tila nimessä); APK: englannin sanaparit natiivisti
+// v1298: QoL: Harjoituksen kirjanmerkki oletuksena päällä (käyttäjä 18.12.), Muitte ja Vállje/Guldal pysyvät näppäimistöllä pelattavina, pelit kertovat ruudunlukijalle oikein/väärin, Sanastojen sanat näppäimistöllä, Lauseen valittu saamen sana korostettu, ohjeen painikenimet, englannin "to review"; kirjoitus hakusivulla vie hakukenttään, osumaton haku jättää kohdistuksen kenttään; Lisää listaan näyttää, onko sana jo listalla; taulukon muodot näppäimistöllä; ikkunoilla nimi ruudunlukijalle; ✕ ei osu otsikkoon; v1297: kirjoitusvirhe-ehdotusten sanalistat ladataan taustalla (ensimmäinen osumaton haku ei jumita); Android 7–9 -ilmoitus neuvoo päivittämään Chromen tai WebViewn; v1296: varmuuskopion palautus latautuu aina uudelleen; työpöydän toinen saman päivän tallennus näyttää ilmoituksen; v1295: työpöytäversiossa Jaa tulos kopioi, Liitä-painike pois (Ctrl+V), tallennuksen peruminen ei näytä ”tallennettu”; valikon näppäimistökohdistus; Árvit-ohjeteksti; v1294: Harjoittelun Jatka ei ala alusta kertausajon jälkeen; v1293: v1293: osumaton suomen/norjan haku ei jumita (kirjainmuunnelmat yhdellä esikyselyllä); jaettu sana enintään 100 merkkiä; v1292: v1292: jaettu harjoituslinkki jo auki olevassa välilehdessä ei sulkeudu heti; v1291: v1291: Merkitykset-välilehden nimi vaihtuu kielen mukana; palautuksen ”myöhemmin”-ilmoitus oikealla asetussivun nimellä; v1290: v1290: käyttöohje 1.6.0:aan (Lause englanniksi, uudet toiminnot, äänet varmuuskopiossa) fi/nb/en; v1289: vielä 20 harjoituskorttia sai englannin (käyttäjän kuuntelu 17.12.); v1288: verkkoversion Takaisin sulkee pinotuista ikkunoista vain päällimmäisen; v1287: 110 harjoituskorttia sai englannin (käyttäjän kuuntelemat otot 17.12.); v1286: verkkoversion Takaisin kesken harjoituksen palaa ensin harjoitusvalintaan
 // Sanastojen äänet: sanat ja lauseet kolmella äänellä hakemistosta (audio/s/index.json); tervehdysten keskustelu poistettu 07.12.
 const AUDIO = [];
 // Minipelin palauteäänet (Biret): viikonpäivät, vuodenajat ja kuukaudet, oikein ja väärin
@@ -9,12 +30,18 @@ for (let i = 0; i < 11; i++) AUDIO.push(`audio/peli/kysy-${i}-ok.ogg`, `audio/pe
 // Kello (kello.py): 144 aikaa, pelin palaute ja kuunteluharjoitus (Biret ja Harri), Biretin kysymys
 AUDIO.push("audio/peli/kello-q.ogg");
 for (let i = 0; i < 144; i++) AUDIO.push(`audio/peli/kello-${i}-ok.ogg`, `audio/peli/kello-${i}-no.ogg`, `audio/w/kello-${i}-fi.ogg`, `audio/w/kello-${i}-sme.ogg`);
+for (const v of ["mahtte", "sunna"]) {  // Máhtten ja Sunnán versiot (Biret varalla, jos tiedosto puuttuu)
+  AUDIO.push(`audio/peli/kello-q-${v}.ogg`);
+  for (let i = 0; i < 27; i++) AUDIO.push(`audio/peli/aika-${i}-ok-${v}.ogg`, `audio/peli/aika-${i}-no-${v}.ogg`);
+  for (let i = 0; i < 11; i++) AUDIO.push(`audio/peli/kysy-${i}-ok-${v}.ogg`, `audio/peli/kysy-${i}-no-${v}.ogg`);
+  for (let i = 0; i < 144; i++) AUDIO.push(`audio/peli/kello-${i}-ok-${v}.ogg`, `audio/peli/kello-${i}-no-${v}.ogg`, `audio/w/kello-${i}-sme-${v}.ogg`);
+}
 const APP_SHELL = [
   "./", "index.html", "boot.js", "styles.css", "i18n.js", "app.js", "lauseet.js", "lauseet-nb.js", "lauseet-nb-forms.json", "lauseet-en.js", "sanastot.js", "harjoitus.js", "audio/w/harjoitus.json", "audio/s/index.json", "data/sanastot.json", "minipeli.js", "peli2.js", "arvadus.json", "arvit-smn.json", "tarkistettavat.js", "puuttuvat.js", "kielioppi-aste.js", "kielioppi-i18n.js", "kielioppi.js", "aloitus.js", "qr.js", "omat.js", "varmuuskopio.js", "ohje-data.js", "ohje.js", "aanipaketit.js", "data/minipeli.json", "data/kello.json", "manifest.webmanifest",
   "vendor/sql-wasm.js", "vendor/sql-wasm.wasm", "vendor/jsQR.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/coffee.svg", "icons/logo-hattu.svg", "icons/play/fi.png", "icons/play/no.png", "icons/play/en.png",
   "voices/biret.wav", "voices/mahtte.wav", "voices/sunna.wav",  // äänivalinnan näytteet
-  "licenses/NOTICES.txt", "licenses/GPL-3.0.txt", "licenses/LGPL-3.0.txt", "licenses/CC-BY-4.0.txt", "licenses/CC-BY-3.0.txt",  // Lisenssit
+  "licenses/NOTICES.txt", "licenses/GPL-3.0.txt", "licenses/LGPL-3.0.txt", "licenses/LGPL-2.1.txt", "licenses/CC-BY-4.0.txt", "licenses/CC-BY-3.0.txt",  // Lisenssit
   "licenses/MPL-2.0.txt", "licenses/Apache-2.0.txt", "licenses/CC-BY-SA-4.0.txt", "vendor/LICENSE-sql.js.txt",
 ];
 const DATA = "data/satni-web.db.gz";

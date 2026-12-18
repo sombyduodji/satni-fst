@@ -37,7 +37,7 @@ const BK_TEXTS = {
     saved: "Varmuuskopio tallennettu", bad: "Tiedosto ei ole Sátni FST:n varmuuskopio tai se on vioittunut.", big: "Tiedosto on liian suuri.",
     askTitle: "Palauta varmuuskopio", from: (d, v) => `Tehty ${d}${v ? ` · versio ${v}` : ""}`,
     lists: (n) => (n === 1 ? "1 oma lista" : `${n} omaa listaa`), favs: (n) => (n === 1 ? "1 suosikki" : `${n} suosikkia`), hist: (n) => (n === 1 ? "1 haku historiassa" : `${n} hakua historiassa`), srs: (n) => (n === 1 ? "1 kerrattava sana" : `${n} kerrattavaa sanaa`), tops: (n) => `ennätykset ${n} pelistä`,
-    settingsI: "asetukset", mergeB: "Yhdistä", replaceB: "Korvaa", cancel: "Peruuta",
+    settingsI: "asetukset", mergeB: "Yhdistä", replaceB: "Korvaa", vxStopped: "Äänten tallennus peruttiin", cancel: "Peruuta",
     mergeD: "Yhdistä: mitään ei poisteta. Listat, suosikit, historia, ennätykset ja kerrattavat yhdistetään; asetukset tulevat varmuuskopiosta.",
     replaceD: "Korvaa: tämän laitteen asetukset, listat ja edistyminen korvataan varmuuskopion tiedoilla.",
     linkWarn: "Tiedot tulevat linkistä. Avaa vain siirtolinkkejä, jotka teit itse: Korvaa poistaisi tämän laitteen listat ja edistymisen.",
@@ -62,7 +62,7 @@ const BK_TEXTS = {
     saved: "Sikkerhetskopien er lagret", bad: "Filen er ikke en sikkerhetskopi fra Sátni FST, eller den er skadet.", big: "Filen er for stor.",
     askTitle: "Gjenopprett sikkerhetskopi", from: (d, v) => `Laget ${d}${v ? ` · versjon ${v}` : ""}`,
     lists: (n) => (n === 1 ? "1 egen liste" : `${n} egne lister`), favs: (n) => (n === 1 ? "1 favoritt" : `${n} favoritter`), hist: (n) => `${n} søk i historikken`, srs: (n) => `${n} ord til repetisjon`, tops: (n) => `rekorder i ${n} spill`,
-    settingsI: "innstillinger", mergeB: "Slå sammen", replaceB: "Erstatt", cancel: "Avbryt",
+    settingsI: "innstillinger", mergeB: "Slå sammen", replaceB: "Erstatt", vxStopped: "Lagringen av stemmer ble avbrutt", cancel: "Avbryt",
     mergeD: "Slå sammen: ingenting slettes. Lister, favoritter, historikk, rekorder og repetisjonsord slås sammen; innstillingene hentes fra sikkerhetskopien.",
     replaceD: "Erstatt: innstillinger, lister og fremdrift på denne enheten erstattes med dataene i sikkerhetskopien.",
     linkWarn: "Dataene kommer fra en lenke. Åpne bare flyttelenker du har laget selv: Erstatt ville slette listene og fremdriften på denne enheten.",
@@ -87,7 +87,7 @@ const BK_TEXTS = {
     saved: "Backup saved", bad: "This file isn't a Sátni FST backup, or it is damaged.", big: "The file is too large.",
     askTitle: "Restore backup", from: (d, v) => `Made ${d}${v ? ` · version ${v}` : ""}`,
     lists: (n) => (n === 1 ? "1 own list" : `${n} own lists`), favs: (n) => (n === 1 ? "1 favourite" : `${n} favourites`), hist: (n) => (n === 1 ? "1 search in history" : `${n} searches in history`), srs: (n) => (n === 1 ? "1 word to review" : `${n} words to review`), tops: (n) => (n === 1 ? "records in 1 game" : `records in ${n} games`),
-    settingsI: "settings", mergeB: "Merge", replaceB: "Replace", cancel: "Cancel",
+    settingsI: "settings", mergeB: "Merge", replaceB: "Replace", vxStopped: "Saving the voices was cancelled", cancel: "Cancel",
     mergeD: "Merge: nothing is deleted. Lists, favourites, history, records and review words are combined; settings come from the backup.",
     replaceD: "Replace: the settings, lists and progress on this device are replaced with the backup.",
     linkWarn: "This data comes from a link. Only open move links you made yourself: Replace would delete the lists and progress on this device.",
@@ -428,6 +428,7 @@ async function vxCollect(prog) {
   const entries = [], blobs = [];
   let total = 0;
   for (const name of vxCaches()) {
+    if (vxCancel) throw vxAbortErr();
     let c;
     try { if (!(await caches.has(name))) continue; c = await caches.open(name); } catch (e) { continue; }
     for (const req of await c.keys()) {
@@ -436,9 +437,12 @@ async function vxCollect(prog) {
       const r = await c.match(req);
       if (!r) continue;
       const b = await r.blob();
+      // Vain äänet (käyttäjä 18.12.: hakemistot s/words.json ja sanaäänten luettelo olivat ~7,6 Mt tiedostosta, mutta
+      // palautus ohittaa kaiken muun kuin äänen; luettelot haetaan uudelleen verkosta tarvittaessa)
+      if (!vxIsAudio(new Uint8Array(await b.slice(0, 4).arrayBuffer()))) continue;
       entries.push({ c: name, u, t: r.headers.get("content-type") || b.type || "", n: b.size });
       blobs.push(b); total += b.size;
-      if (entries.length % 100 === 0) prog(entries.length);
+      if (entries.length % 100 === 0) { prog(entries.length); if (vxCancel) throw vxAbortErr(); }
     }
   }
   return { entries, blobs, total };
@@ -452,7 +456,8 @@ async function vxBuild(prog) {
   const len = new Uint8Array(4); new DataView(len.buffer).setUint32(0, head.length, true);
   return { blob: new Blob([VX_MAGIC, len, head, ...blobs], { type: "application/octet-stream" }), n: entries.length, total };
 }
-const vxFileName = () => `satni-fst-aanet-${bkDate()}.satnivoices`;
+// Neutraali nimi kuten varmuuskopiossa (Windows-kierros 18.12.: "aanet" kaikilla kielillä); tiedostopääte kertoo sisällön
+const vxFileName = () => `satni-fst-${bkDate()}.satnivoices`;
 // Android: iso tiedosto ei mahdu tekstinä siltaan, joten se kirjoitetaan 1 Mt:n paloina (MainActivity: binBegin/binChunk/binEnd)
 const vxB64 = (blob) => new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = fail; r.readAsDataURL(blob); });
 async function vxAndroidWrite(blob, name, share, prog) {
@@ -460,17 +465,29 @@ async function vxAndroidWrite(blob, name, share, prog) {
   if (!A || typeof A.binBegin !== "function" || !A.binBegin(name)) return false;
   const CH = 1 << 20;
   for (let o = 0; o < blob.size; o += CH) {
+    if (vxCancel) { A.binEnd(false, true); throw vxAbortErr(); }
     if (!A.binChunk(await vxB64(blob.slice(o, o + CH)))) { A.binEnd(false, true); return false; }
     prog(Math.round(100 * Math.min(blob.size, o + CH) / blob.size));
   }
   return A.binEnd(!!share, false);
 }
-let vxBusy = false;
+let vxBusy = false, vxCancel = false;
+const vxAbortErr = () => Object.assign(new Error("cancel"), { name: "AbortError" });
 async function vxExport(share = false) {
   if (vxBusy) return;
-  vxBusy = true;
+  vxBusy = true; vxCancel = false;
   const st = document.getElementById("vx-status");
-  const say = (t) => { if (st) st.textContent = t; };
+  // Tallennus kestää isolla äänimäärällä ~20 s (käyttäjä 18.12.): pyörivä merkki, teksti ja Peruuta
+  const say = (t) => {
+    if (!st) return;
+    if (!t) { st.textContent = ""; return; }
+    if (!st.querySelector(".vx-busy")) {
+      st.innerHTML = `<span class="vx-busy"><span class="sugg-ring" aria-hidden="true"></span><span class="vx-txt"></span> <button type="button" class="link-btn vx-cancel">${esc(bkT("cancel"))}</button></span>`;
+      st.querySelector(".vx-cancel").onclick = () => { vxCancel = true; };
+    }
+    st.querySelector(".vx-txt").textContent = t;
+  };
+  say(bkT("vxBuilding", 0));
   try {
     const r = await vxBuild((n) => say(bkT("vxBuilding", n)));
     if (!r) { say(""); toast(bkT("vxNone")); return; }
@@ -493,8 +510,9 @@ async function vxExport(share = false) {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     say(""); if (!IS_DESKTOP) toast(bkT("vxSaved"));
   } catch (e) {
-    say(""); toast(String(e && e.message || e), 6000);
-  } finally { vxBusy = false; }
+    say("");
+    if (e && e.name === "AbortError") toast(bkT("vxStopped")); else toast(String(e && e.message || e), 6000);
+  } finally { vxBusy = false; vxCancel = false; }
 }
 window.vxSaved = (ok) => { if (ok) toast(bkT("vxSaved")); };
 

@@ -331,6 +331,30 @@ Qt 6.9.3 and Qt for Python (PySide6, Shiboken6) 6.9.3, incl. Qt WebEngine
   Qt includes ICU (International Components for Unicode), © Unicode, Inc.,
   under the Unicode License: https://www.unicode.org/license.txt
 
+libsndfile 1.2.2 (via python-soundfile 0.14.0): stores the desktop
+pronunciation cache as Ogg Opus
+  © Erik de Castro Lopo and contributors.
+  Licence: GNU LGPL version 2.1 (LGPL-2.1.txt). Included as a separate,
+  unmodified library file that can be replaced.
+  Source: https://github.com/libsndfile/libsndfile and
+  https://github.com/bastibe/libsndfile-binaries
+  The library includes these codecs, each under its own licence:
+  libopus (© Xiph.Org Foundation, Skype Limited, Octasic, Jean-Marc Valin,
+  Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de
+  Castro Lopo; BSD 3-clause), libogg and libvorbis (© Xiph.Org
+  Foundation; BSD 3-clause), FLAC (© Josh Coalson, Xiph.Org Foundation;
+  BSD 3-clause), mpg123 and LAME (LGPL 2.1).
+  BSD 3-clause: Redistribution and use in source and binary forms, with or
+  without modification, are permitted provided that the copyright notice,
+  this list of conditions and the disclaimer are retained; neither the
+  names of the copyright holders nor of the contributors may be used to
+  endorse products without permission. THIS SOFTWARE IS PROVIDED "AS IS",
+  WITHOUT ANY WARRANTY.
+
+python-soundfile 0.14.0
+  © Bastian Bechtold. Licence: BSD 3-clause (as above).
+  Source: https://github.com/bastibe/python-soundfile
+
 Python 3.12
   © Python Software Foundation.
   Licence: PSF License Agreement and the licences of the third-party
