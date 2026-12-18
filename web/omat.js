@@ -1311,6 +1311,9 @@ function omRoute(hash) {
   id = Object.hasOwn(OM_ALIAS, id) ? OM_ALIAS[id] : id;  // __proto__, toString (turvatesti 10.12.)
   // Osoite pois, ettei uudelleenlataus avaa samaa uudelleen
   if (location.hash.startsWith("#/" + kind + "/")) history.replaceState(null, "", location.pathname + location.search);
+  // Sama popstate avaa harjoituksen ja (seuraava kuuntelija) sulkisi sen heti: merkki saman tapahtuman ajaksi
+  // (verkkotesti 17.12., O37: jaettu harjoituslinkki jo auki olevassa välilehdessä sulkeutui heti)
+  window.omRouteBusy = true; setTimeout(() => { window.omRouteBusy = false; }, 0);
   omWhenReady(async () => {
     if (kind === "siirto") {
       // Tietojen siirto vanhasta osoitteesta (varmuuskopio.js: bkMove, käyttäjä 13.12.)
@@ -1746,7 +1749,9 @@ function omOpenLinkDialog() {
   const opt = (act, ic, title, sub) => `<button type="button" class="ol-opt" data-om-act="${act}"><span class="ol-oi">${ic}</span><span><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`;
   // Android-sovelluksen WebView kieltää leikepöydän lukemisen (Nothing-testi 16.12.: Liitä ei tehnyt mitään): ei painiketta,
   // kentän pitkä painallus liittää
-  const canPaste = !!(navigator.clipboard && navigator.clipboard.readText) && !(typeof IS_ANDROID !== "undefined" && IS_ANDROID);
+  // Työpöytäversiossa (Qt) readText ei valmistu koskaan (AppImage-testi 18.12.): Ctrl+V kenttään
+  const canPaste = !!(navigator.clipboard && navigator.clipboard.readText) && !(typeof IS_ANDROID !== "undefined" && IS_ANDROID) &&
+    !(typeof IS_DESKTOP !== "undefined" && IS_DESKTOP);
   const d = omDialog(`<div class="ol-head"><span class="ol-hi">${icLink}</span><div><h2>${esc(omT("olTitle"))}</h2><p class="muted small">${esc(omT("olIntro"))}</p></div></div>` +
     `<label class="ol-lab" for="ol-link-in">${esc(omT("olLabel"))}</label>` +
     `<div class="ol-field"><input id="ol-link-in" type="text" class="ol-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…">` +

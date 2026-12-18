@@ -36,13 +36,14 @@ try {
         lang = /^(nb|nn|no)\b/.test(nl) ? "nb" : /^(fi|se|smn|sms)\b/.test(nl) || !nl ? "fi" : "en";
       }
     } catch (e) {}
+    // Android 7–9:ssä sovellusten selainmoottorin antaa Chrome, ei Android System WebView (yötesti 18.12.): mainitaan molemmat
     var nb = lang === "nb", en = lang === "en", app = location.hostname === "appassets.androidplatform.net";
     h.textContent = nb ? "Nettleseren er for gammel" : en ? "Your browser is too old" : "Selain on liian vanha";
     p.textContent = nb
-      ? (app ? "Oppdater «Android System WebView» i Google Play og åpne appen på nytt." : "Oppdater nettleseren til nyeste versjon og åpne siden på nytt.")
+      ? (app ? "Oppdater Chrome eller «Android System WebView» i Google Play og åpne appen på nytt." : "Oppdater nettleseren til nyeste versjon og åpne siden på nytt.")
       : en
-      ? (app ? "Update \u201cAndroid System WebView\u201d in Google Play and open the app again." : "Update your browser to the latest version and open the page again.")
-      : (app ? "Päivitä ”Android System WebView” Google Playssa ja avaa sovellus uudelleen." : "Päivitä selain uusimpaan versioon ja avaa sivu uudelleen.");
+      ? (app ? "Update Chrome or \u201cAndroid System WebView\u201d in Google Play and open the app again." : "Update your browser to the latest version and open the page again.")
+      : (app ? "Päivitä Chrome tai ”Android System WebView” Google Playssa ja avaa sovellus uudelleen." : "Päivitä selain uusimpaan versioon ja avaa sivu uudelleen.");
     // Muu käyttöliittymä (hakukenttä, valikko, alapalkki, painikkeet) ei toimi ilman app.js:ää ja jäisi suomeksi,
     // koska i18n.js ei myöskään aja: piilotetaan, jolloin näkyy vain nimi ja tämä ilmoitus (käyttäjä 2026-11-28)
     var hide = document.querySelectorAll("#sidebar-toggle, .header-tools, .brand-sub, .searchbar, #search-busy, #sidebar, #drawer-scrim, #menu-tip, #bottom-nav, #loading .progress");

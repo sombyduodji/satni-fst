@@ -204,7 +204,7 @@ function harjLangChanged() {
   const el = $("harj");
   // Käynnissä oleva harjoitus on rakennettu vanhan kielen sanoista ja äänistä (BETA-testi 16.12.: norjaksi vaihdon jälkeen
   // kortit näyttivät suomen sanan otsikolla "på norsk"): ajo pysähtyy ja aiheet piirretään uudella kielellä
-  if (harjRun) { harjSetAwake(false); harjStopRun(); if (el && !el.hidden) { openHarj(null); return; } }
+  if (harjRun) { harjSetAwake(false); harjStopRun(); if (el && !el.hidden) { openHarj(null); if (typeof overlayClosed === "function") overlayClosed(); return; } }
   if (!el || el.hidden || !el.innerHTML || !el.querySelector(".hj2, .hj-sheet")) return;
   openHarj(null);
 }
@@ -345,6 +345,9 @@ const harjSig = (o) => JSON.stringify([(o.lists || []).slice().sort(), o.dir, o.
 function harjResumeSave() {
   const r = harjRun;
   if (!r || !r.deck || !r.deck.length) return;
+  // Kertaus (vain merkityt sanat) ei korvaa tavallisen ajon kohtaa: Jatka jatkaa tavallista pakkaa (emulaattoritesti
+  // 18.12.: Kertaa -> Takaisin -> Jatka alkoi alusta, koska yksi tallennuspaikka ja eri allekirjoitus)
+  if (r.opts && r.opts.dueOnly) return;
   try { localStorage.setItem(HARJ_RESUME, JSON.stringify({ sig: harjSig(r.opts), keys: r.deck.map(harjKey), pos: r.pos % r.deck.length, round: r.round })); } catch (e) { /* ei tallennusta */ }
 }
 function harjResumeGet(o) {
@@ -629,6 +632,7 @@ function harjStart(o, keepDeck = null) {
   harjRun = { deck, deckOrig: deck.slice(), pos: o.startPos || 0, phase: null, opts: o, timer: null, audio: null, paused: false, round: o.startRound || 1 };
   delete $("harj").dataset.v2;
   $("harj").dataset.mode = "run";
+  if (typeof overlayOpened === "function") overlayOpened();  // historiamerkintä ajolle (verkkoversion Takaisin)
   harjRenderRun();
   if (deck.some((it) => it.src)) harjSayPrepare();  // laitteen ääni omien listojen sanoille
   // Omat listat sivun soittimella (natiivi soitin ei hae Divvunin ääniä)
@@ -1054,6 +1058,7 @@ function harjStopToPicker() {
   if (harjRunNative()) window.SatniApp.drillControl("stop");
   harjRun = null;
   openHarj(null);
+  if (typeof overlayClosed === "function") overlayClosed();  // ajon historiamerkintä pois (■-painike; Takaisin-eleellä ohitetaan)
   return true;
 }
 function harjStopRun() {
@@ -1144,7 +1149,11 @@ function bindHarj() {
     if (b) { e.stopPropagation(); openHarj(b.dataset.harj || null, !!b.dataset.harj); }
   }, true);
   // Takaisin-ele, Esc ja verkkoversion Takaisin: ensin harjoitus kiinni
-  overlayLayerFns.push(() => (!el.hidden ? 1 : 0) + (el.querySelector(".hj2-sheet:not([hidden])") ? 1 : 0) + (el.dataset.mode === "saved" ? 1 : 0) + (el.querySelector(".hj-runsheet") ? 1 : 0));
+  // Harjoitus-välilehdeltä avattuna (harjAlone) Sanastot ja harjoitus ovat yksi kerros: yksi napautus, yksi historiamerkintä
+  overlayLayerFns.push(() => (!el.hidden && !window.harjAlone ? 1 : 0) + (el.querySelector(".hj2-sheet:not([hidden])") ? 1 : 0) + (el.dataset.mode === "saved" ? 1 : 0) + (el.querySelector(".hj-runsheet") ? 1 : 0) +
+    // Käynnissä oleva harjoitus omana kerroksenaan (puhelintesti 17.12.: puhelimen Chromessa Takaisin kesken harjoituksen vei
+    // suoraan Kotiin; Androidin Takaisin ja Esc palaavat ensin valintaan, harjStopToPicker)
+    (el.dataset.mode === "run" && harjRun ? 1 : 0));
   const closeOcrBase = window.closeOcr;
   window.closeOcr = () => harjRunSheetDone() || harjSheet(false) || harjHelpClose() || harjSavedBack() || harjStopToPicker() || closeHarj() || (closeOcrBase ? closeOcrBase() : false);
   document.addEventListener("keydown", (e) => {
@@ -1152,7 +1161,7 @@ function bindHarj() {
     if (e.key === "Escape" && !el.hidden && !document.querySelector("dialog[open]") && (harjRunSheetDone() || harjSheet(false) || harjHelpClose() || harjSavedBack() || harjStopToPicker() || closeHarj())) { e.preventDefault(); e.stopImmediatePropagation(); }
     if (e.key === " " && harjRun && !el.hidden && !el.querySelector(".hj-runsheet") && !e.target.closest("input,textarea")) { e.preventDefault(); harjPause(!harjRun.paused); }
   }, true);
-  window.addEventListener("popstate", () => { if (!el.hidden) closeHarj(); });
+  window.addEventListener("popstate", () => { if (!el.hidden && !window.omRouteBusy) closeHarj(); });
   // Selaimessa taustalle siirtyminen pysäyttää (Androidissa natiivi soitin jatkaa)
   document.addEventListener("visibilitychange", () => { if (document.hidden && harjRun && !harjRunNative()) harjPause(true); });
   // Sanastonäkymän sulkeminen sulkee myös harjoituksen

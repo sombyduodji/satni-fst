@@ -930,7 +930,7 @@ const AW_TEXTS = {
     pendTitle: "Äänten lataus jäi kesken", pendBody: "Lataus keskeytyi, kun sovellus suljettiin. Puuttuvat äänet:",
     dl: "Lataa", vx: "Palauta äänitiedostosta", later: "Ei nyt", cont: "Jatka latausta",
     pack: (n) => `${n} (äänipaketti)`, words: (l, t) => `${l}: ${t}`, sme: (v, t) => `Saame (${v}): ${t}`, size: (s) => `noin ${s}`,
-    laterNote: "Valinta on tallessa: lataa myöhemmin kohdasta Asetukset → Ääni ja lataukset.",
+    laterNote: "Valinta on tallessa: lataa myöhemmin kohdasta Asetukset → Äänet ja lataukset.",
   },
   nb: {
     restTitle: "Lyder i denne sikkerhetskopien", restBody: "Sikkerhetskopien inneholder ikke selve lydene, men husker hva som var lastet ned på enheten:",
@@ -944,7 +944,7 @@ const AW_TEXTS = {
     pendTitle: "Sound download unfinished", pendBody: "The download stopped when the app was closed. Missing sounds:",
     dl: "Download", vx: "Restore from voice file", later: "Not now", cont: "Continue download",
     pack: (n) => `${n} (voice pack)`, words: (l, t) => `${l}: ${t}`, sme: (v, t) => `Sámi (${v}): ${t}`, size: (s) => `about ${s}`,
-    laterNote: "Your choice is saved: download later in Settings → Sound and downloads.",
+    laterNote: "Your choice is saved: download later in Settings → Sounds and downloads.",
   },
 };
 const awT = (k, ...a) => { const L = AW_TEXTS[vpL()] || AW_TEXTS.fi; const v = L[k] ?? AW_TEXTS.fi[k]; return typeof v === "function" ? v(...a) : v; };

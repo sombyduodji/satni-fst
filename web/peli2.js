@@ -590,11 +590,11 @@ async function arvShare(btn) {
     const blob = await new Promise((r) => c.toBlob(r, "image/png"));
     const file = blob && new File([blob], "arvit.png", { type: "image/png" });
     if (file && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
-    await navigator.clipboard.writeText(text);
+    await copyText(text);  // työpöytä: leikepöytä sovelluksen kautta (navigator.clipboard ei valmistu Qt:ssa, 18.12.)
     toast(T.copied);
   } catch (e) {
     if (e && e.name === "AbortError") return;  // käyttäjä sulki jakovalikon
-    try { await navigator.clipboard.writeText(text); toast(T.copied); } catch (e2) { toast(T.shareFail); }
+    try { await copyText(text); toast(T.copied); } catch (e2) { toast(T.shareFail); }
   }
 }
 window.arvShareCanvas = arvShareCanvas; window.arvShareText = arvShareText;

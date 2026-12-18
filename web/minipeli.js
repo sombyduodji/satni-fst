@@ -786,11 +786,11 @@ async function peliShare(btn) {
     const blob = await new Promise((r) => c.toBlob(r, "image/png"));
     const file = blob && new File([blob], "satni-peli.png", { type: "image/png" });
     if (file && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
-    await navigator.clipboard.writeText(text);
+    await copyText(text);  // työpöytä: leikepöytä sovelluksen kautta (navigator.clipboard ei valmistu Qt:ssa, 18.12.)
     toast(P.copied);
   } catch (e) {
     if (e && e.name === "AbortError") return;
-    try { await navigator.clipboard.writeText(text); toast(P.copied); } catch (e2) { toast(P.shareFail); }
+    try { await copyText(text); toast(P.copied); } catch (e2) { toast(P.shareFail); }
   }
 }
 window.peliShareCanvas = peliShareCanvas; window.peliShareText = peliShareText; window.peliShareInfo = peliShareInfo;

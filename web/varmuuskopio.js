@@ -135,6 +135,8 @@ window.bkReceive = bkReceive;
 const bkGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const bkJson = (s, d) => { try { const v = JSON.parse(s); return v ?? d; } catch (e) { return d; } };
 const bkObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+// Avaimet, joiden arvo on JSON-taulukko (a) tai -olio (o); muut ovat lukuja tai merkkijonoja
+const BK_SHAPE = { "satni-settings": "o", "satni-omat": "a", "satni-harj-srs": "o", "satni-p2-pairs": "o", "satni-peli-top": "o", "satni-puuttuvat": "o" };
 const bkLoc = () => ({ fi: "fi-FI", nb: "nb-NO", en: "en-GB" }[typeof sanastoLang === "function" ? sanastoLang() : "fi"] || "fi-FI");
 const bkShow = (iso) => { const d = iso ? new Date(iso + "T12:00:00") : null; return d && !isNaN(d) ? d.toLocaleDateString(bkLoc()) : iso; };
 const bkDate = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -167,10 +169,18 @@ async function bkExport(share = false) {
       if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); bkMarkSaved(); return; }
     } catch (e) { if (e && e.name === "AbortError") return; }
   }
+  // Työpöytä: tallennusikkuna voidaan perua, joten ilmoitus vasta kun tiedosto on kirjoitettu (AppImage-testi 18.12.)
+  if (IS_DESKTOP) { bkDlWait[name] = (ok) => { if (ok) { bkMarkSaved(); toast(bkT("saved")); } }; omDownload(name, text); return; }
   omDownload(name, text);
   bkMarkSaved();
   toast(bkT("saved"));
 }
+// Uudelleenlataus vasta, kun suljetun ikkunan historiamerkinnän poisto (history.go) on valmis: muuten history.go
+// saattoi perua latauksen, ja palautus jäi näkymättä (AppImage-testi 18.12., Yhdistä)
+function bkReload() { setTimeout(() => whenOverlayHistoryIdle(() => location.reload()), 0); }
+// Työpöytäversion lataus valmis tai peruttu (satni_desktop.py save_download kutsuu ehdotetulla tiedostonimellä)
+const bkDlWait = {};
+window.satniDownloadDone = (name, ok) => { const f = bkDlWait[name]; delete bkDlWait[name]; if (f) f(!!ok); };
 // Android: SAF-tallennus valmis (MainActivity kutsuu)
 window.bkSaved = (ok) => { if (ok) { bkMarkSaved(); toast(bkT("saved")); } };
 
@@ -185,7 +195,11 @@ function bkParse(text) {
   const data = {};
   for (const k of BK_KEYS) {
     const v = src[k];
-    if (typeof v === "string" && v.length <= BK_VAL_MAX) data[k] = v;
+    if (typeof v !== "string" || v.length > BK_VAL_MAX) continue;
+    // Vioittunut JSON-arvo hylkää koko tiedoston (verkkotesti 17.12.: Korvaa kirjoitti omiksi listoiksi "[[[[" ja listat katosivat)
+    const shape = BK_SHAPE[k];
+    if (shape) { const j = bkJson(v, undefined); if (shape === "a" ? !Array.isArray(j) : !bkObj(j)) return null; }
+    data[k] = v;
   }
   if (!Object.keys(data).length) return null;
   return { format: fmt, app: typeof j.app === "string" ? j.app.slice(0, 40) : "", created: typeof j.created === "string" ? j.created.slice(0, 30) : "", data };
@@ -283,7 +297,7 @@ function bkApply(b, mode) {
     toast(String(e && e.message || e), 6000);
     return;
   }
-  location.reload();
+  bkReload();
 }
 function bkAskReplace(b) {
   const d = omDialog(`<h2>${esc(bkT("replaceB"))}</h2><p>${esc(bkT("replaceAsk"))}</p>` +
@@ -474,9 +488,10 @@ async function vxExport(share = false) {
       } catch (e) { if (e && e.name === "AbortError") { say(""); return; } }
     }
     const url = URL.createObjectURL(r.blob), a = document.createElement("a");
+    if (IS_DESKTOP) bkDlWait[name] = (ok) => { if (ok) toast(bkT("vxSaved")); };
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    say(""); toast(bkT("vxSaved"));
+    say(""); if (!IS_DESKTOP) toast(bkT("vxSaved"));
   } catch (e) {
     say(""); toast(String(e && e.message || e), 6000);
   } finally { vxBusy = false; }
@@ -579,7 +594,7 @@ async function vxRestoreBlob(blob) {
       vxMergeState(h.state);
       if (Object.keys(noVer).length) { const ver = bkJson(bkGet(VP_VKEY), {}); for (const [v, fs] of Object.entries(noVer)) if (ver[v]) for (const f of fs) delete ver[v][f]; try { localStorage.setItem(VP_VKEY, JSON.stringify(ver)); } catch (e) { /* täynnä */ } }
       sessionStorage.setItem(BK_DONE, "voices");
-      location.reload();
+      bkReload();
     } catch (err) {
       running = false; d.close();
       toast(String(err && err.message || err), 8000);

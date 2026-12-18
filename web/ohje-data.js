@@ -7,7 +7,7 @@ const OHJE_TEXTS = {
   "lang": "fi",
   "qs_title": "Pikaopas",
   "man_title": "Käyttöohje",
-  "version": "Versio 1.5.0",
+  "version": "Versio 1.6.0",
   "tagline": "Pohjoissaamen sanakirja, taivutukset, harjoitukset ja pelit",
   "footer": "Sátni FST · maksuton pohjoissaamen sanakirja · satni.somby.fi",
   "toc": "Sisältö",
@@ -37,7 +37,7 @@ const OHJE_TEXTS = {
     "body": [
      "{ui:Sanastot}: aihepiirien sanalistat, esim. värit, eläimet ja kellonajat.",
      "{ui:Harjoitus}: kuuntele sana ja vastaa mielessäsi tai ääneen.",
-     "{ui:Pelit}: valitse, kirjoita, kuuntele tai muista parit. Joka päivä uusi {i:Árvit}-sanaristikko."
+     "{ui:Pelit}: valitse, kirjoita, kuuntele tai muista parit. Joka päivä uusi {i:Árvit}-sana-arvoitus."
     ]
    },
    {
@@ -54,7 +54,7 @@ const OHJE_TEXTS = {
     "body": [
      "Avaa oma lista ja paina {ic:share}. Näytä {b:QR-koodi} luokan taululla, {ui:Kopioi linkki}, {ui:Lähetä…} viestinä tai tallenna {ui:Tiedosto (.satni)}.",
      "Valmis peli oppilaille: {ui:Pelit} → {ic:share} {ui:Jaa peli oppilaille}.",
-     "Jaettu linkki avautuu suoraan sovelluksessa tai selaimessa. Tietokoneella: {ui:Lisää} → {ui:Avaa linkki}."
+     "Jaettu linkki avautuu suoraan sovelluksessa tai selaimessa. Voit myös liittää sen kohdassa {ui:Lisää} → {ui:Avaa linkki}."
     ]
    },
    {
@@ -74,7 +74,7 @@ const OHJE_TEXTS = {
   ],
   "qs_help_h": "Apua ja palaute",
   "qs_help": [
-   "Joka sivulla on {ui:?}-painike, joka kertoo, mitä sivulla voi tehdä.",
+   "Useimmilla sivuilla on {ui:?}-painike, joka kertoo, mitä sivulla voi tehdä.",
    "Virheet, puuttuvat sanat ja ideat: {ui:Lisää} → {ui:Osallistu ja tue} → {ui:Lähetä palautetta}, tai sähköpostilla {url:satni@somby.fi}.",
    "{pdf}Koko käyttöohje: {url:satni.somby.fi}"
   ],
@@ -97,7 +97,8 @@ const OHJE_TEXTS = {
      "Valitse käyttöliittymän kieli: suomi, norja tai englanti. Kieli määrää myös, mille kielelle sanat käännetään. Sen voi vaihtaa milloin tahansa: {ui:Lisää} → {ui:Asetukset} → {ui:Kieli ja ulkoasu}.",
      "{h:Aloitussivu}",
      "Aloitussivulla on päivän tervehdys saameksi, päivän sana taivutusmuotoineen, viimeksi haetut sanat ja pikalinkki harjoitukseen.",
-     "Alareunan valikosta pääset kaikkiin osiin: {ui:Koti}, {ui:Sanastot}, {ui:Harjoitus}, {ui:Pelit}, {ui:Lause}, Androidissa {ui:Kuva} ja {ui:Lisää}."
+     "Alareunan valikosta pääset kaikkiin osiin: {ui:Koti}, {ui:Sanastot}, {ui:Harjoitus}, {ui:Pelit}, {ui:Lause}, Androidissa {ui:Kuva} ja {ui:Lisää}.",
+     "Napauta avoinna olevaa välilehteä uudelleen, niin palaat osion päänäkymään."
     ]
    },
    {
@@ -124,9 +125,9 @@ const OHJE_TEXTS = {
      "06-list"
     ],
     "body": [
-     "{ui:Sanastot} sisältää yli 40 aihepiirin sanalistat: luvut, värit, kysymyssanat, verbit, viikonpäivät, kellonajat, perhe, eläimet ja paljon muuta. Ylimpänä on haku, jolla löydät aiheen, sanan tai säännön.",
+     "{ui:Sanastot} sisältää yli 60 aihepiirin sanalistat: luvut, värit, kysymyssanat, verbit, viikonpäivät, kellonajat, perhe, eläimet ja paljon muuta. Ylimpänä on haku, jolla löydät aiheen, sanan tai säännön.",
      "Avaa lista: näet sanat käännöksineen ja esimerkkeineen. Napauta sanaa kuullaksesi sen tai avataksesi sanakortin.",
-     "Listan yläreunassa: {ui:Harjoitus} harjoittelee juuri tätä listaa, {ui:Pelaa} avaa pelin listan sanoilla ja {ic:share} jakaa listan.",
+     "Listan yläreunassa: {ui:Harjoitus} aloittaa heti tämän listan harjoituksen, {ui:Pelaa} avaa pelin listan sanoilla ja {ic:share} jakaa listan.",
      "{ui:Kielioppi}-osiossa on astevaihtelun selitys esimerkkeineen. Omat listasi näkyvät kohdassa {ui:Omat listat}."
     ]
    },
@@ -139,7 +140,9 @@ const OHJE_TEXTS = {
     "body": [
      "Harjoituksessa kuulet tai näet sanan toisella kielellä, mietit hetken ja kuulet sitten vastauksen saameksi. Vastaa mielessäsi tai ääneen.",
      "Valitse harjoiteltavat aiheet napauttamalla niitä ({ui:Valitse kaikki} valitsee ryhmän kaikki). Paina lopuksi {ui:Aloita}. Painikkeessa näkyy korttien määrä ja suunta, esim. suomi → saame.",
-     "{ic:gear} asetuksista valitset suunnan, miettimisajan, tauon vastauksen jälkeen ja järjestyksen (sekoitettu, listan järjestys tai heikoimmat ensin). {ic:share} jakaa valitun harjoituksen linkkinä.",
+     "{ic:gear} asetuksista valitset suunnan, miettimisajan, tauon vastauksen jälkeen ja järjestyksen (sekoitettu, listan järjestys tai heikot ensin). {ic:share} jakaa valitun harjoituksen linkkinä.",
+     "{ui:Jatka siitä, mihin jäit} (aloitussivulla ja harjoituksen alussa) jatkaa samasta kortista ja kierroksesta.",
+     "Sanat, joita et osaa: kytke {ic:gear} asetuksista päälle {ui:Merkitse kerrattavia sanoja} ja merkitse sana painikkeella {ui:Lisää kerrattaviin}. Merkityt sanat ovat kohdassa {ui:Kerrattavat sanat}, ja {ui:Kertaus} harjoittelee ne kaikista aiheista.",
      "Androidissa harjoitus jatkuu myös näytön ollessa sammuksissa, joten sitä voi kuunnella esimerkiksi kävellessä."
     ]
    },
@@ -153,6 +156,7 @@ const OHJE_TEXTS = {
     "body": [
      "{b:Árvit} on päivän sana-arvoitus: arvaa viiden kirjaimen saamenkielinen sana kuudella yrityksellä. Joka päivä uusi.",
      "Muut pelit: valitse ensin pelitapa – {b:Vállje} (valitse oikea vastaus), {b:Čále} (kirjoita), {b:Guldal} (kuuntele) tai {b:Muitte} (muistipeli) – ja sitten {b:Tavallinen} (3 elämää) tai {b:60 s} aikahaaste. Napauta lopuksi sanastoa: aloittelija, edistynyt, aihepiirit tai omat listasi.",
+     "Väärin mennyt sana tulee uudelleen muutaman kysymyksen päästä, ja se pitää osata kahdesti. Takaisin-painallus vastauksen palautteen aikana vie heti pelivalikkoon.",
      "Ennätykset tallentuvat laitteeseen. {ic:share} {ui:Jaa peli oppilaille} tekee valmiin pelin linkiksi tai QR-koodiksi."
     ]
    },
@@ -183,7 +187,9 @@ const OHJE_TEXTS = {
      "{h:Jaa}",
      "Paina {ic:share}. Vaihtoehdot: {b:QR-koodi} (oppilaat skannaavat sen puhelimen kameralla), {ui:Kopioi linkki}, {ui:Lähetä…}, {ui:Kopioi tekstinä}, {ui:Tallenna kuvana} ja {ui:Tiedosto (.satni)} pitkille listoille.",
      "{h:Avaa jaettu lista}",
-     "Puhelimessa napauta linkkiä tai skannaa QR-koodi, ja paina {ui:Tallenna}. Tietokoneella {ui:Lisää} → {ui:Avaa linkki}: liitä linkki tai valitse QR-kuva tai .satni-tiedosto. Selaimessa linkki aukeaa suoraan."
+     "Puhelimessa napauta linkkiä tai skannaa QR-koodi, ja paina {ui:Tallenna}. Selaimessa linkki aukeaa suoraan.",
+     "{ui:Lisää} → {ui:Avaa linkki} toimii kaikissa laitteissa: liitä linkki ja paina {ui:Avaa} tai valitse {ui:QR-koodin kuva} tai {ui:.satni-tiedosto}.",
+     "Jos sinulla on jo sama lista, avautuu oma listasi. Jos jaetussa listassa on enemmän sanoja, voit lisätä puuttuvat sanat omaan listaasi tai tallentaa sen uutena listana."
     ]
    },
    {
@@ -194,7 +200,7 @@ const OHJE_TEXTS = {
      "13-settings"
     ],
     "body": [
-     "{ui:Lisää} avaa paneelin, jossa ovat {ui:Historia} ja {ui:★ Suosikit}, {ui:Asetukset}, {ui:Avaa linkki}, {ui:Osallistu ja tue} sekä {ui:Tietoa ja lisenssit}.",
+     "{ui:Lisää} avaa paneelin, jossa ovat {ui:Historia} ja {ui:★ Suosikit}, {ui:Asetukset}, {ui:Käyttöohje}, {ui:Avaa linkki}, {ui:Osallistu ja tue} sekä {ui:Tietoa ja lisenssit}.",
      "{h:Asetukset}",
      "{ui:Kieli ja ulkoasu}: kieli, vaalea tai tumma teema ja tekstin koko.",
      "{ui:Sanakortti}: mitä sanakortissa näytetään, esim. astevaihtelun värit.",
@@ -214,8 +220,12 @@ const OHJE_TEXTS = {
     "body": [
      "Valitse ääntämisen ääni: {b:Biret}, {b:Máhtte} tai {b:Sunná}. Ääntämiset ovat Divvunin saamen puhesynteesiä. Biretin ääntämiset ovat sanastoissa valmiiksi mukana.",
      "{b:Äänipaketit} lataavat Máhtten tai Sunnán äänen laitteelle (noin 25 Mt), jolloin ne toimivat myös ilman verkkoa listoissa, harjoituksissa ja peleissä.",
+     "{ui:Saamen sanojen ääntämiset}: sanakortin {ic:spk} toimii ilman verkkoa myös yleisimmille saamen sanoille, joita ei ole sanastoissa. Valitse ääni ja määrä (Top 5 000, 10 000 tai 20 000).",
+     "{ui:Lataa lisää ääniä}: suomen-, norjan- ja englanninkieliset ääntämiset omien listojen ja sanakorttien merkityksille, yleisimmät sanat ensin (1 000, 3 000, 10 000 tai kaikki).",
+     "Kun äänet on ladattu, {ui:Tarkista päivitykset} hakee uudet ja korjatut äänet. Sovellus tarkistaa vain, kun napautat painiketta.",
      "{b:Laitteen ääni} lukee suomen-, norjan- ja englanninkieliset sanat laitteen omalla puheäänellä harjoituksissa.",
-     "{b:Lataa kaikki sanamuodot} (32 Mt): harvinaisemmat taivutusmuodot haulle ilman verkkoa. Kytke pois, jos haluat säästää mobiilidataa."
+     "{b:Lataa kaikki sanamuodot} (32 Mt): harvinaisemmat taivutusmuodot haulle ilman verkkoa. Kytke pois, jos haluat säästää mobiilidataa.",
+     "{ui:Tallenna äänet tiedostoon} tekee ladatuista äänistä .satnivoices-tiedoston. Toisessa laitteessa {ui:Palauta äänet} tuo ne ilman uutta latausta."
     ]
    },
    {
@@ -227,7 +237,7 @@ const OHJE_TEXTS = {
     "body": [
      "Sátni FST:ssä ei ole käyttäjätiliä, eikä mitään lähetetä palvelimelle. Omat listat, suosikit, historia, harjoitusten edistyminen ja asetukset ovat vain siinä laitteessa ja selaimessa, jota käytät. Sovelluksen poisto tai selaimen tietojen tyhjennys poistaa ne.",
      "{ui:Tallenna varmuuskopio} tekee kaikesta yhden tiedoston (.satnibackup). Avaa se toisessa laitteessa kohdasta {ui:Palauta varmuuskopio}. Tiedosto toimii Androidissa, Windowsissa, Linuxissa ja selaimessa.",
-     "Ladatut äänet eivät ole varmuuskopiossa: lataa ne uudessa laitteessa uudelleen tai siirrä ne omana tiedostonaan kohdasta {ui:Äänet ja lataukset}.",
+     "Varmuuskopiossa ei ole itse ääniä, mutta se muistaa, mitä ääniä oli ladattu. Palautuksen jälkeen sovellus kysyy puuttuvista äänistä: {ui:Lataa} lataa ne, {ui:Palauta äänitiedostosta} avaa .satnivoices-tiedoston ja {ui:Ei nyt} jättää latauksen myöhemmäksi (kohta {ui:Äänet ja lataukset}).",
      "{h:Uusi osoite}",
      "Selainversio muutti versiossa 1.5.0 osoitteeseen {url:satni.somby.fi}. Jos käytit vanhaa osoitetta, avaa se ja napauta aloitussivun korttia {ui:Sátni FST on muuttanut}: tiedot siirtyvät uuteen osoitteeseen. Sovellusten käyttäjien ei tarvitse tehdä mitään."
     ]
@@ -243,8 +253,9 @@ const OHJE_TEXTS = {
      "Vastauksesi lähetetään sähköpostilla, ja ne tarkistetaan ennen kuin ne lisätään sanakirjaan.",
      "{h:Palaute}",
      "Sanakortin {ic:flag} ilmoittaa virheestä juuri siinä sanassa. Muu palaute: {ui:Lisää} → {ui:Osallistu ja tue} → {ui:Lähetä palautetta}, tai {url:satni@somby.fi}.",
+     "{ui:Osallistu ja tue} -ikkunan {ui:Giitu!}-kortti kertoo, ketkä ovat auttaneet sovelluksen teossa.",
      "{h:Vinkki}",
-     "Lähes joka sivulla on {ui:?}-painike, joka näyttää lyhyen ohjeen juuri sille sivulle."
+     "Useimmilla sivuilla on {ui:?}-painike, joka näyttää lyhyen ohjeen juuri sille sivulle."
     ]
    }
   ],
@@ -255,7 +266,7 @@ const OHJE_TEXTS = {
   "lang": "nb",
   "qs_title": "Hurtigguide",
   "man_title": "Brukerveiledning",
-  "version": "Versjon 1.5.0",
+  "version": "Versjon 1.6.0",
   "tagline": "Nordsamisk ordbok, bøying, øvinger og spill",
   "footer": "Sátni FST · gratis nordsamisk ordbok · satni.somby.fi",
   "toc": "Innhold",
@@ -302,7 +313,7 @@ const OHJE_TEXTS = {
     "body": [
      "Åpne en egen liste og trykk {ic:share}. Vis {b:QR-koden} på tavla, {ui:Kopier lenken}, {ui:Send …} som melding eller lagre {ui:Fil (.satni)}.",
      "Ferdig spill for elever: {ui:Spill} → {ic:share} {ui:Del et spill med elever}.",
-     "En delt lenke åpnes rett i appen eller nettleseren. På datamaskin: {ui:Mer} → {ui:Åpne lenke}."
+     "En delt lenke åpnes rett i appen eller nettleseren. Du kan også lime den inn under {ui:Mer} → {ui:Åpne lenke}."
     ]
    },
    {
@@ -322,7 +333,7 @@ const OHJE_TEXTS = {
   ],
   "qs_help_h": "Hjelp og tilbakemelding",
   "qs_help": [
-   "Hver side har en {ui:?}-knapp som forteller hva du kan gjøre der.",
+   "De fleste sidene har en {ui:?}-knapp som forteller hva du kan gjøre der.",
    "Feil, manglende ord og ideer: {ui:Mer} → {ui:Bidra og støtt} → {ui:Send tilbakemelding}, eller e-post til {url:satni@somby.fi}.",
    "{pdf}Hele brukerveiledningen: {url:satni.somby.fi}"
   ],
@@ -345,7 +356,8 @@ const OHJE_TEXTS = {
      "Velg språk for brukergrensesnittet: finsk, norsk eller engelsk. Språket bestemmer også hvilket språk ordene oversettes til. Du kan endre det når som helst: {ui:Mer} → {ui:Innstillinger} → {ui:Språk og utseende}.",
      "{h:Startsiden}",
      "Startsiden viser dagens hilsen på samisk, dagens ord med bøyningsformer, de siste søkene og en snarvei til øving.",
-     "Menyen nederst leder til alle deler: {ui:Hjem}, {ui:Ordlister}, {ui:Øving}, {ui:Spill}, {ui:Setning}, på Android {ui:Bilde}, og {ui:Mer}."
+     "Menyen nederst leder til alle deler: {ui:Hjem}, {ui:Ordlister}, {ui:Øving}, {ui:Spill}, {ui:Setning}, på Android {ui:Bilde}, og {ui:Mer}.",
+     "Trykk på fanen du allerede er i, så kommer du tilbake til hovedvisningen for den delen."
     ]
    },
    {
@@ -372,9 +384,9 @@ const OHJE_TEXTS = {
      "06-list"
     ],
     "body": [
-     "{ui:Ordlister} har lister for over 40 emner: tall, farger, spørreord, verb, ukedager, klokkeslett, familie, dyr og mye mer. Øverst er et søk etter emne, ord eller regel.",
+     "{ui:Ordlister} har lister for over 60 emner: tall, farger, spørreord, verb, ukedager, klokkeslett, familie, dyr og mye mer. Øverst er et søk etter emne, ord eller regel.",
      "Åpne en liste: du ser ordene med oversettelser og eksempler. Trykk på et ord for å høre det eller åpne ordkortet.",
-     "Øverst i lista: {ui:Øving} øver akkurat denne lista, {ui:Spill} åpner et spill med listens ord, og {ic:share} deler lista.",
+     "Øverst i lista: {ui:Øving} starter straks øving på akkurat denne lista, {ui:Spill} åpner et spill med listens ord, og {ic:share} deler lista.",
      "Under {ui:Grammatikk} finner du stadievekslingen forklart med eksempler. Dine egne lister vises under {ui:Egne lister}."
     ]
    },
@@ -387,7 +399,9 @@ const OHJE_TEXTS = {
     "body": [
      "I øvingen hører eller ser du ordet på et annet språk, tenker et øyeblikk og hører så svaret på samisk. Svar i tankene eller høyt.",
      "Velg emner ved å trykke på dem ({ui:Velg alle} velger hele gruppen). Trykk til slutt {ui:Start}. Knappen viser antall kort og retning, f.eks. norsk → samisk.",
-     "I {ic:gear} innstillingene velger du retning, betenkningstid, pause etter svaret og rekkefølge (blandet, listens rekkefølge eller svakeste først). {ic:share} deler den valgte øvingen som lenke.",
+     "I {ic:gear} innstillingene velger du retning, betenkningstid, pause etter svaret og rekkefølge (blandet, listens rekkefølge eller svake først). {ic:share} deler den valgte øvingen som lenke.",
+     "{ui:Fortsett der du slapp} (på startsiden og øverst i øvingen) fortsetter fra samme kort og runde.",
+     "Ord du ikke kan: slå på {ui:Merk ord til repetisjon} i {ic:gear} innstillingene, og merk ordet med {ui:Legg til repetisjon}. De merkede ordene finner du under {ui:Ord til repetisjon}, og {ui:Repetisjon} øver på dem fra alle emner.",
      "På Android fortsetter øvingen også når skjermen er av, så du kan lytte f.eks. mens du går."
     ]
    },
@@ -401,6 +415,7 @@ const OHJE_TEXTS = {
     "body": [
      "{b:Árvit} er dagens ordgåte: gjett et samisk ord på fem bokstaver på seks forsøk. Ny hver dag.",
      "Andre spill: velg først spillmåte – {b:Vállje} (velg riktig svar), {b:Čále} (skriv), {b:Guldal} (lytt) eller {b:Muitte} (husk) – og så {b:Vanlig} (3 liv) eller {b:60 s} på tid. Trykk til slutt på et ordforråd: nybegynner, viderekommen, emner eller dine egne lister.",
+     "Et ord du svarer feil på, kommer igjen noen spørsmål senere og må besvares riktig to ganger. Trykker du Tilbake mens svaret vises, kommer du rett til spillmenyen.",
      "Rekordene lagres på enheten. {ic:share} {ui:Del et spill med elever} gjør et ferdig spill om til lenke eller QR-kode."
     ]
    },
@@ -431,7 +446,9 @@ const OHJE_TEXTS = {
      "{h:Del}",
      "Trykk {ic:share}. Valg: {b:QR-kode} (elevene skanner den med mobilkameraet), {ui:Kopier lenken}, {ui:Send …}, {ui:Kopier som tekst}, {ui:Lagre som bilde} og {ui:Fil (.satni)} for lange lister.",
      "{h:Åpne en delt liste}",
-     "På mobilen trykker du på lenken eller skanner QR-koden og trykker {ui:Lagre}. På datamaskin: {ui:Mer} → {ui:Åpne lenke}: lim inn lenken eller velg QR-bildet eller .satni-filen. I nettleseren åpnes lenken direkte."
+     "På mobilen trykker du på lenken eller skanner QR-koden og trykker {ui:Lagre}. I nettleseren åpnes lenken direkte.",
+     "{ui:Mer} → {ui:Åpne lenke} virker på alle enheter: lim inn lenken og trykk {ui:Åpne}, eller velg {ui:Bilde av QR-kode} eller {ui:.satni-fil}.",
+     "Har du allerede den samme lista, åpnes din egen liste. Har den delte lista flere ord, kan du legge de manglende ordene til i din liste eller lagre den som ny liste."
     ]
    },
    {
@@ -442,7 +459,7 @@ const OHJE_TEXTS = {
      "13-settings"
     ],
     "body": [
-     "{ui:Mer} åpner et panel med {ui:Historikk} og {ui:★ Favoritter}, {ui:Innstillinger}, {ui:Åpne lenke}, {ui:Bidra og støtt} og {ui:Om og lisenser}.",
+     "{ui:Mer} åpner et panel med {ui:Historikk} og {ui:★ Favoritter}, {ui:Innstillinger}, {ui:Veiledning}, {ui:Åpne lenke}, {ui:Bidra og støtt} og {ui:Om og lisenser}.",
      "{h:Innstillinger}",
      "{ui:Språk og utseende}: språk, lyst eller mørkt tema og tekststørrelse.",
      "{ui:Ordkort}: hva ordkortet viser, f.eks. farger for stadieveksling.",
@@ -462,8 +479,12 @@ const OHJE_TEXTS = {
     "body": [
      "Velg stemme for uttalen: {b:Biret}, {b:Máhtte} eller {b:Sunná}. Uttalen er Divvuns samiske talesyntese. Birets uttale er med i ordlistene fra start.",
      "{b:Lydpakker} laster ned Máhttes eller Sunnás stemme til enheten (ca. 25 MB), slik at de virker uten nett i lister, øvinger og spill.",
+     "{ui:Uttale av samiske ord}: {ic:spk} på ordkortet virker uten nett også for de vanligste samiske ordene som ikke er i ordlistene. Velg stemme og antall (Topp 5 000, 10 000 eller 20 000).",
+     "{ui:Last ned flere lyder}: finsk, norsk og engelsk uttale av betydningene i egne lister og på ordkort, de vanligste ordene først (1 000, 3 000, 10 000 eller alle).",
+     "Når lydene er lastet ned, henter {ui:Se etter oppdateringer} nye og rettede lyder. Appen sjekker bare når du trykker på knappen.",
      "{b:Enhetens stemme} leser norske, finske og engelske ord med enhetens egen talestemme i øvingene.",
-     "{b:Last ned alle ordformer} (32 MB): sjeldnere bøyningsformer for søk uten nett. Slå av hvis du vil spare mobildata."
+     "{b:Last ned alle ordformer} (32 MB): sjeldnere bøyningsformer for søk uten nett. Slå av hvis du vil spare mobildata.",
+     "{ui:Lagre lydene i en fil} lager en .satnivoices-fil av de nedlastede lydene. På en annen enhet henter {ui:Gjenopprett lyder} dem uten ny nedlasting."
     ]
    },
    {
@@ -475,7 +496,7 @@ const OHJE_TEXTS = {
     "body": [
      "Sátni FST har ingen brukerkonto, og ingenting sendes til en server. Egne lister, favoritter, historikk, øvingsfremdrift og innstillinger finnes bare på den enheten og i den nettleseren du bruker. Avinstallering eller tømming av nettleserdata sletter dem.",
      "{ui:Lagre sikkerhetskopi} samler alt i én fil (.satnibackup). Åpne den på en annen enhet med {ui:Gjenopprett sikkerhetskopi}. Filen virker på Android, Windows, Linux og i nettleseren.",
-     "Nedlastede lyder er ikke med i sikkerhetskopien: last dem ned på nytt på den nye enheten, eller flytt dem som egen fil under {ui:Lyd og nedlastinger}.",
+     "Sikkerhetskopien inneholder ikke selve lydene, men husker hvilke lyder som var lastet ned. Etter gjenoppretting spør appen om lydene som mangler: {ui:Last ned} henter dem, {ui:Gjenopprett fra lydfil} åpner en .satnivoices-fil, og med {ui:Ikke nå} laster du dem ned senere under {ui:Lyd og nedlastinger}.",
      "{h:Ny adresse}",
      "Nettversjonen flyttet i versjon 1.5.0 til {url:satni.somby.fi}. Brukte du den gamle adressen, åpner du den og trykker på kortet {ui:Sátni FST har flyttet} på startsiden: dataene flyttes til den nye adressen. Brukere av appene trenger ikke gjøre noe."
     ]
@@ -491,8 +512,9 @@ const OHJE_TEXTS = {
      "Svarene dine sendes med e-post og blir sjekket før de legges inn i ordboka.",
      "{h:Tilbakemelding}",
      "{ic:flag} på ordkortet melder fra om feil i akkurat det ordet. Annen tilbakemelding: {ui:Mer} → {ui:Bidra og støtt} → {ui:Send tilbakemelding}, eller {url:satni@somby.fi}.",
+     "Kortet {ui:Giitu!} i {ui:Bidra og støtt} viser hvem som har hjulpet med appen.",
      "{h:Tips}",
-     "Nesten hver side har en {ui:?}-knapp med en kort veiledning for akkurat den siden."
+     "De fleste sidene har en {ui:?}-knapp med en kort veiledning for akkurat den siden."
     ]
    }
   ],
@@ -503,7 +525,7 @@ const OHJE_TEXTS = {
   "lang": "en",
   "qs_title": "Quick start",
   "man_title": "User guide",
-  "version": "Version 1.5.0",
+  "version": "Version 1.6.0",
   "tagline": "North Sámi dictionary, inflection, practice and games",
   "footer": "Sátni FST · free North Sámi dictionary · satni.somby.fi",
   "toc": "Contents",
@@ -550,15 +572,15 @@ const OHJE_TEXTS = {
     "body": [
      "Open your list and tap {ic:share}. Show the {b:QR code} on the board, {ui:Copy link}, {ui:Send…} it in a message or save a {ui:File (.satni)}.",
      "A ready game for learners: {ui:Games} → {ic:share} {ui:Share a game with learners}.",
-     "A shared link opens straight in the app or the browser. On a computer: {ui:More} → {ui:Open link}."
+     "A shared link opens straight in the app or the browser. You can also paste it under {ui:More} → {ui:Open link}."
     ]
    },
    {
     "n": "6",
-    "title": "Photo",
+    "title": "Sentence and Photo",
     "body": [
-     "{ui:Photo} (Android): take a photo of Sámi text and tap a word. The photo never leaves the phone.",
-     "The sentence translator ({ui:Sentence}) is available when the interface language is Finnish or Norwegian."
+     "{ui:Sentence}: translates a short sentence from English into Sámi or from Sámi into English. The translation is a rough guide.",
+     "{ui:Photo} (Android): take a photo of Sámi text and tap a word. The photo never leaves the phone."
     ]
    }
   ],
@@ -570,7 +592,7 @@ const OHJE_TEXTS = {
   ],
   "qs_help_h": "Help and feedback",
   "qs_help": [
-   "Every page has a {ui:?} button that tells you what you can do there.",
+   "Most pages have a {ui:?} button that tells you what you can do there.",
    "Mistakes, missing words and ideas: {ui:More} → {ui:Take part and support} → {ui:Send feedback}, or email {url:satni@somby.fi}.",
    "{pdf}Full user guide: {url:satni.somby.fi}"
   ],
@@ -593,7 +615,8 @@ const OHJE_TEXTS = {
      "Choose the interface language: Finnish, Norwegian or English. It also sets the language words are translated into. You can change it at any time: {ui:More} → {ui:Settings} → {ui:Language and appearance}.",
      "{h:The start page}",
      "The start page shows a greeting of the day in Sámi, the word of the day with its forms, your recent searches and a shortcut to practice.",
-     "The bar at the bottom leads everywhere: {ui:Home}, {ui:Word lists}, {ui:Practice}, {ui:Games}, on Android {ui:Photo}, and {ui:More}."
+     "The bar at the bottom leads everywhere: {ui:Home}, {ui:Word lists}, {ui:Practice}, {ui:Games}, {ui:Sentence}, on Android {ui:Photo}, and {ui:More}.",
+     "Tap the tab you are already on to go back to that section's main view."
     ]
    },
    {
@@ -620,9 +643,9 @@ const OHJE_TEXTS = {
      "06-list"
     ],
     "body": [
-     "{ui:Word lists} has lists for over 40 topics: numbers, colours, question words, verbs, days of the week, clock times, family, animals and more. At the top is a search for topics, words or rules.",
+     "{ui:Word lists} has lists for over 60 topics: numbers, colours, question words, verbs, days of the week, clock times, family, animals and more. At the top is a search for topics, words or rules.",
      "Open a list to see the words with translations and examples. Tap a word to hear it or open its word card.",
-     "At the top of the list: {ui:Practice} practises just this list, {ui:Play} opens a game with its words, and {ic:share} shares it.",
+     "At the top of the list: {ui:Practice} starts practising just this list at once, {ui:Play} opens a game with its words, and {ic:share} shares it.",
      "Under {ui:Grammar} you find consonant gradation explained with examples. Your own lists appear under {ui:Your lists}."
     ]
    },
@@ -636,6 +659,8 @@ const OHJE_TEXTS = {
      "In practice you hear or see the word in another language, think for a moment and then hear the answer in Sámi. Answer in your head or out loud.",
      "Pick topics by tapping them ({ui:Select all} picks the whole group). Then tap {ui:Start}. The button shows the number of cards and the direction, e.g. English → Sámi.",
      "In the {ic:gear} settings you choose the direction, thinking time, pause after the answer and order (shuffled, list order or weak first). {ic:share} shares the chosen practice as a link.",
+     "{ui:Continue where you left off} (on the start page and at the top of Practice) picks up from the same card and round.",
+     "Words you don't know: turn on {ui:Mark words for review} in the {ic:gear} settings and mark the word with {ui:Add to review}. Marked words are under {ui:Review words}, and {ui:Review} practises them from all topics.",
      "On Android, practice keeps going with the screen off, so you can listen while walking, for example."
     ]
    },
@@ -649,18 +674,21 @@ const OHJE_TEXTS = {
     "body": [
      "{b:Árvit} is the daily word puzzle: guess a five-letter Sámi word in six tries. A new one every day.",
      "Other games: first choose a style – {b:Vállje} (choose the right answer), {b:Čále} (write), {b:Guldal} (listen) or {b:Muitte} (memory) – then {b:Standard} (3 lives) or {b:60 s} timed. Finally tap a word set: beginner, advanced, a topic or one of your own lists.",
+     "A word you get wrong comes back a few questions later and must be answered right twice. Back during the answer feedback takes you straight to the game menu.",
      "Records are saved on the device. {ic:share} {ui:Share a game with learners} turns a ready game into a link or QR code."
     ]
    },
    {
     "id": "sentence",
-    "title": "Photo search",
-    "shots": [],
+    "title": "Sentence",
+    "shots": [
+     "11-lause"
+    ],
     "body": [
+     "{ui:Sentence} translates a short sentence from English into Sámi or from Sámi into English. Choose the direction at the top and type the sentence.",
+     "The translation is built from the dictionary's words and inflected forms. It is a {b:rough guide}: check the words. Tap a word to see its meanings or swap it for another.",
      "{h:Photo (Android only)}",
-     "In the {ui:Photo} tab you can take a photo of Sámi or Finnish text or pick one from the gallery. Tap a recognised word to open its word card. The text is recognised on the phone, and the photo never leaves the device.",
-     "{h:Sentence translator}",
-     "The {ui:Sentence} tab translates short sentences between Finnish or Norwegian and North Sámi. It appears when the interface language is Finnish or Norwegian."
+     "In the {ui:Photo} tab you can take a photo of Sámi or Finnish text or pick one from the gallery. Tap a recognised word to open its word card. The text is recognised on the phone, and the photo never leaves the device."
     ]
    },
    {
@@ -677,7 +705,9 @@ const OHJE_TEXTS = {
      "{h:Share}",
      "Tap {ic:share}. Options: {b:QR code} (learners scan it with the phone camera), {ui:Copy link}, {ui:Send…}, {ui:Copy as text}, {ui:Save as image} and {ui:File (.satni)} for long lists.",
      "{h:Open a shared list}",
-     "On a phone, tap the link or scan the QR code and tap {ui:Save}. On a computer: {ui:More} → {ui:Open link}: paste the link or choose the QR image or the .satni file. In a browser the link opens directly."
+     "On a phone, tap the link or scan the QR code and tap {ui:Save}. In a browser the link opens directly.",
+     "{ui:More} → {ui:Open link} works on every device: paste the link and tap {ui:Open}, or choose {ui:QR code picture} or {ui:.satni file}.",
+     "If you already have the same list, your own list opens. If the shared list has more words, you can add the missing words to your list or save it as a new list."
     ]
    },
    {
@@ -688,7 +718,7 @@ const OHJE_TEXTS = {
      "13-settings"
     ],
     "body": [
-     "{ui:More} opens a panel with {ui:History} and {ui:★ Favourites}, {ui:Settings}, {ui:Open link}, {ui:Take part and support} and {ui:About and licences}.",
+     "{ui:More} opens a panel with {ui:History} and {ui:★ Favourites}, {ui:Settings}, {ui:User guide}, {ui:Open link}, {ui:Take part and support} and {ui:About and licences}.",
      "{h:Settings}",
      "{ui:Language and appearance}: language, light or dark theme and text size.",
      "{ui:Word card}: what the word card shows, e.g. gradation colours.",
@@ -708,8 +738,12 @@ const OHJE_TEXTS = {
     "body": [
      "Choose the pronunciation voice: {b:Biret}, {b:Máhtte} or {b:Sunná}. The pronunciations are Divvun's Sámi speech synthesis. Biret's pronunciations come with the word lists.",
      "{b:Voice packs} download Máhtte's or Sunná's voice to the device (about 25 MB), so they work offline in lists, practice and games.",
+     "{ui:Sámi word pronunciations}: {ic:spk} on the word card also works offline for the most common Sámi words that aren't in the word lists. Choose a voice and how many (Top 5,000, 10,000 or 20,000).",
+     "{ui:Download more audio}: Finnish, Norwegian and English pronunciations of the meanings in your own lists and on word cards, most common words first (1,000, 3,000, 10,000 or all).",
+     "Once the audio is downloaded, {ui:Check for updates} fetches new and fixed clips. The app only checks when you tap the button.",
      "{b:Device voice} reads English, Finnish and Norwegian words with the device's own voice in practice.",
-     "{b:Download all word forms} (32 MB): rarer inflected forms for offline search. Turn it off to save mobile data."
+     "{b:Download all word forms} (32 MB): rarer inflected forms for offline search. Turn it off to save mobile data.",
+     "{ui:Save voices to a file} puts the downloaded voices in a .satnivoices file. On another device, {ui:Restore voices} brings them back without downloading again."
     ]
    },
    {
@@ -721,7 +755,7 @@ const OHJE_TEXTS = {
     "body": [
      "Sátni FST has no user account, and nothing is sent to a server. Your lists, favourites, history, practice progress and settings exist only on the device and in the browser you use. Uninstalling the app or clearing browser data deletes them.",
      "{ui:Save backup} puts everything in one file (.satnibackup). Open it on another device with {ui:Restore backup}. The file works on Android, Windows, Linux and in the browser.",
-     "Downloaded voices aren't in the backup: download them again on the new device, or move them as a separate file under {ui:Sounds and downloads}.",
+     "The backup doesn't contain the sounds themselves, but it remembers which ones were downloaded. After a restore the app asks about the missing sounds: {ui:Download} fetches them, {ui:Restore from voice file} opens a .satnivoices file, and with {ui:Not now} you download them later under {ui:Sounds and downloads}.",
      "{h:New address}",
      "In version 1.5.0 the web version moved to {url:satni.somby.fi}. If you used the old address, open it and tap the {ui:Sátni FST has moved} card on the start page: your data moves to the new address. App users don't need to do anything."
     ]
@@ -737,8 +771,9 @@ const OHJE_TEXTS = {
      "Your answers are sent by email and checked before they go into the dictionary.",
      "{h:Feedback}",
      "{ic:flag} on the word card reports a mistake in that word. Other feedback: {ui:More} → {ui:Take part and support} → {ui:Send feedback}, or {url:satni@somby.fi}.",
+     "The {ui:Giitu!} card in {ui:Take part and support} shows who has helped make the app.",
      "{h:Tip}",
-     "Almost every page has a {ui:?} button with a short guide to that page."
+     "Most pages have a {ui:?} button with a short guide to that page."
     ]
    }
   ],

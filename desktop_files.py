@@ -26,11 +26,11 @@ def file_arg(argv):
 
 
 def read_text(path):
-    """Tiedoston teksti (UTF-8), enintään MAX_BYTES; muuten None."""
+    """Tiedoston teksti (UTF-8; BOM ohitetaan, Windows-testi 18.12.), enintään MAX_BYTES; muuten None."""
     try:
         if os.path.getsize(path) > MAX_BYTES:
             return None
-        with open(path, encoding="utf-8", errors="replace") as f:
+        with open(path, encoding="utf-8-sig", errors="replace") as f:
             return f.read()
     except OSError:
         return None

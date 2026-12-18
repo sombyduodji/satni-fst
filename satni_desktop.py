@@ -385,8 +385,19 @@ def save_download(window, item):
     """Sivun lataus (oma lista .satni-tiedostona, QR-koodi kuvana): tallennuspaikka kysytään, oletuksena Lataukset."""
     from PySide6.QtCore import QStandardPaths
     from PySide6.QtWidgets import QFileDialog
-    name = os.path.basename(item.downloadFileName() or "lista.satni")
+    # Sivun antama nimi: downloadFileName on jo uniikiksi muutettu ("… (1).satnibackup"), jos Latauksissa on sama nimi,
+    # eikä sivu silloin tunnistanut valmistumisilmoitusta (AppImage-testi 18.12.)
+    name = os.path.basename(item.suggestedFileName() or item.downloadFileName() or "lista.satni")
     # Automaattitestit (SATNI_TEST_SAVE_DIR): tallennus kysymättä, koska näkymättömässä tilassa ikkunaan ei voi vastata
+    # Sivulle tieto, kun tiedosto on kirjoitettu tai tallennus peruttiin: varmuuskopion "tallennettu"-ilmoitus vasta
+    # silloin (AppImage-testi 18.12.: ilmoitus näkyi, vaikka tallennusikkuna peruttiin)
+    def done(ok):
+        window.page.runJavaScript(f"window.satniDownloadDone && satniDownloadDone({json.dumps(name)}, {'true' if ok else 'false'})")
+
+    def finished():
+        if item.isFinished():
+            done(item.state() == item.DownloadState.DownloadCompleted)
+    item.isFinishedChanged.connect(finished)
     test_dir = os.environ.get("SATNI_TEST_SAVE_DIR")
     if test_dir:
         item.setDownloadDirectory(test_dir)
@@ -397,6 +408,7 @@ def save_download(window, item):
     path, _ = QFileDialog.getSaveFileName(window, "", start)
     if not path:
         item.cancel()
+        done(False)
         return
     item.setDownloadDirectory(os.path.dirname(path))
     item.setDownloadFileName(os.path.basename(path))
