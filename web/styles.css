@@ -898,6 +898,10 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 .lause-clear { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; border: 0; border-radius: 50%;
   background: var(--chip); color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
 .lause-clear[hidden] { display: none; }
+/* Palauta edellinen lause (käyttäjä 19.12.) */
+.lause-prev { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0 0; }
+.lause-prev[hidden] { display: none; }
+.lause-prev-t { color: var(--muted); font-size: 0.9em; overflow-wrap: anywhere; min-width: 0; }
 .lause-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .lause-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 10px; border-radius: 10px;
   border: 1px solid transparent; background: var(--gd-bg); color: var(--text); font: inherit; cursor: pointer; text-align: left; }
@@ -1669,7 +1673,7 @@ body.drawer-layout .topbar > #sidebar-toggle { display: none; }  /* alapalkin Li
 .set-nav:hover { background: var(--surface-alt); }
 .set-nav:disabled { opacity: .5; cursor: default; }
 .set-nav .chev { color: var(--muted); font-size: 20px; flex: none; }
-.set-ico { width: 32px; height: 32px; border-radius: 9px; background: var(--section); display: grid; place-items: center; font-size: 16px; flex: none; }
+.set-ico { width: calc(32px * max(1, min(var(--tz, 1), 1.5))); height: calc(32px * max(1, min(var(--tz, 1), 1.5))); border-radius: 9px; background: var(--section); display: grid; place-items: center; font-size: 16px; flex: none; }
 .set-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .set-txt b { font-weight: 600; font-size: 15.5px; }
 .set-txt small { color: var(--muted); font-size: 13px; line-height: 1.35; }
@@ -1792,6 +1796,8 @@ body.sidebar-open .bottom-nav { z-index: 38; }
 .bottom-nav button.active svg { background: var(--select); }
 @media (hover: hover) { .bottom-nav button:hover:not(.active) svg { background: var(--chip); } }  /* kosketus: ei jää harmaaksi (QoL 18.12.) */
 .bottom-nav button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bottom-nav button span.wrap2 { white-space: normal; text-align: center; line-height: 1.02; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-overflow: clip; }  /* suuri fonttikoko: kaksi riviä (20.12.) */
+.bottom-nav:has(span.wrap2) svg { padding-top: 0; padding-bottom: 0; }
 .bottom-nav.many button { font-size: 10px; letter-spacing: -.01em; }
 .bottom-nav.many svg { padding: 2px 10px; }
 .sanasto-view, .lause-view, .ocr-view, .sent-view, .peli-view, .peli-sheet { bottom: var(--nav-h); }
@@ -3790,7 +3796,8 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .home-mini .home-rc b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 /* Äänten nimet kokonaan (QoL 11.12.: "Máh…", 130 %:lla "B… / M… / S…"): rivit rivittyvät, kun kolme ei mahdu */
 .settings-view .voice-list { flex-wrap: wrap; }
-.settings-view .voice-row { flex: 1 1 104px; }
+/* Perusleveys em-yksiköissä (1.6.0-puhelintesti 19.12.: suurimmalla fonttikoolla 104 px:n rivit katkaisivat nimet "Máh", "Sunn") */
+.settings-view .voice-row { flex: 1 1 calc(7em * var(--tz, 1)); }
 .settings-view .voice-row .voice-name { overflow: visible; text-overflow: clip; white-space: nowrap; }
 .peli-view .sanasto-head.tight .pm3-chip { display: none; }  /* ahdas otsikkorivi: vain ⚙ (QoL 11.12.) */
 /* Saamen kirjainrivi (QoL 11.12.) */
@@ -3837,7 +3844,9 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
 /* QoL2 11.12.: asetusten otsikot tavutetaan sanan keskeltä katkaisun sijaan (nb "Sikkerhetsko/pi", en "Language and…") */
 .settings-view .sanasto-head h2 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: normal; -webkit-line-clamp: 3; }
 /* QoL2 11.12.: Sanastojen kielivalinnan BETA-merkki rivitetään nimen alle, kun tila ei riitä (360 px / 130 %) */
-.peli-sami .pl-opt { white-space: normal; flex-wrap: wrap; row-gap: 1px; line-height: 1.15; min-width: 0; }
+.peli-sami .pl-opt, .pm3-seg .pl-opt { white-space: normal; flex-wrap: wrap; row-gap: 1px; line-height: 1.15; min-width: 0; }
+/* Suurimmalla fonttikoolla "Davvisámegiella" ei mahdu: rivitys sanan sisällä eikä yli pillerin (puhelintesti 19.12.) */
+.peli-sami .pl-opt, .pm3-seg .pl-opt { overflow-wrap: anywhere; }
 .peli-sami .pl-opt small { white-space: nowrap; }
 /* Puhelintesti 11.12.: kirjainrivi on hakulaatikon sisällä, joten × keskitetään hakukenttään (--sh = kentän korkeus,
    app.js: applyLetterRow) eikä koko laatikkoon, ja Hae/?-painikkeet pysyvät kentän tasalla */

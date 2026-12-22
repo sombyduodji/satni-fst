@@ -117,7 +117,7 @@ const PELI_SECTIONS = [
   { id: "lauseet", color: "red", modes: ["pronouns", "possessive", "tobe", "nearfar", "herethere"] },
   { id: "aika", color: "blue", modes: ["time", "daytime", "beforeafter", "clock"] },
   { id: "ihmiset", color: "red", modes: ["family", "body"] },
-  { id: "luonto", color: "green", modes: ["animals", "plants", "weather", "landscape"] },
+  { id: "luonto", color: "green", modes: ["weather", "animals", "plants", "landscape"] },
   { id: "sapmi", color: "blue", modes: ["sapmi"] },
   { id: "porot", color: "red", modes: ["reindeer"] },
   { id: "perinteet", color: "blue", modes: ["fishing", "traditions"] },
@@ -261,7 +261,10 @@ function p2Sections(list, tile, sub, few = false) {
   const secs = PELI_SECTIONS.concat([{ id: "other", color: "blue", modes: list.map((m) => m.id) }]);
   if (fw.length && !secs.some((x) => x.id === "omat")) secs.unshift({ id: "omat", color: "blue", modes: [] });
   for (const sec of secs) {
-    const ms = list.filter((m) => sec.modes.includes(m.id) && ids.has(m.id) && !used.has(m.id));
+    // Laattojen järjestys osion omasta listasta (kuten Sanastoissa), ei PELI_MODESin järjestyksestä
+    // (sovellustesti 19.12.: Marjat näkyi Arjen edellä, Sää ennen Kasveja)
+    const ms = list.filter((m) => sec.modes.includes(m.id) && ids.has(m.id) && !used.has(m.id))
+      .sort((a, b) => sec.modes.indexOf(a.id) - sec.modes.indexOf(b.id));
     const extra = sec.id === "omat" ? fw : [];
     if (!ms.length && !extra.length) continue;
     ms.forEach((m) => used.add(m.id));

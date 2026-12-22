@@ -21,5 +21,9 @@
 # 1.6.0-beta.4: same data as beta.2 (beta.3 was never published).
 # 1.6.0-beta.6: same data as beta.2 (beta.5 was web only).
 # 1.6.0-beta.7: voiced clock (kello.json: Máhtte and Sunná clips).
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.6.0-beta.7/satni-fst-web-data-1.6.0-beta.7.tar
+# 1.6.0-beta.8: same data as beta.7, re-attached to the beta.8 release.
+# 1.6.0-beta.9: same data as beta.7, re-attached to the beta.9 release (beta.8 was never published).
+# 1.6.0-beta.10: same data as beta.7, re-attached to the beta.10 release (beta.8 and beta.9 were not published).
+# 1.6.0: same data as beta.7, attached to the 1.6.0 release.
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.6.0/satni-fst-web-data-1.6.0.tar
 sha256=93715e66c3b592f9bd37c3ed979530cb2e62b3f20a516c7af205b92839b7170c

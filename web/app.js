@@ -10,6 +10,7 @@ function wordMap(o) { return Object.setPrototypeOf(o, null); }
 const DATA_URL = "data/satni-web.db.gz";
 // Divvunin ja Giellateknon puhesynteesi (UiT), käyttö sovittu Divvunin kanssa 2026-10-29
 const TTS_URL = "https://api-giellalt.uit.no/tts/se/";
+const TTS_TIMEOUT_MS = 15000;  // Divvunin puhepalvelun vastauksen enimmäisodotus (käyttäjä 21.12.)
 const VOICES = { "Biret": "biret", "Máhtte": "mahtte", "Sunná": "sunna" };
 // Giellateknon Neahttadigisánit-sanakirja (sanit.oahpa.no): käännökset, analyysit, sanahistoria ja haku teksteistä
 // (Korp). Käyttöliittymän kielen sanakirja: saame -> suomi tai saame -> norja. (Aiempi taivutusgeneraattori gtweb.uit.no
@@ -80,6 +81,55 @@ const DEFAULT_SETTINGS = {
 };
 // Ensimmäinen käynnistys: asetuksia ei ole vielä tallennettu, joten kysytään käyttöliittymän kieli
 // Kesken jäänyt kielivalinta (UI-testi 10.12.: Esc ohitti sen ja asetukset tallentuivat jo, eikä valinta tullut takaisin)
+// Isot äänivälimuistit osiin (beta.8-äänitesti 19.12.: Chromen Cache.keys() heittää "Operation too large", kun yhdessä
+// välimuistissa on yli ~19 000 merkintää; ladatut sanaäänet eivät silloin näkyneet ja saame haettiin taas Divvunilta).
+// "satni-words" (fi/nb/en) ja "satni-sme-words" (saamen sanaäänet) jaetaan 16 osaan osoitteen (ilman ?v=) tiivisteellä;
+// cacheOpen palauttaa olion, jolla on samat match/put/delete/keys kuin Cachella. Vanha yksi välimuisti siirretään kerran
+// (keys() tai, jos se on liian suuri, luettelon osoitteilla: bigMigrateUrls), ja sitten poistetaan.
+const BIG_CACHES = ["satni-words", "satni-sme-words"], BIG_N = 16;
+const bigMigrateUrls = {};  // nimi -> async (vanha Cache) => osoitteet, kun keys() ei onnistu (omat.js, aanipaketit.js)
+const bigShard = (u) => { const s = String(u).split("?")[0]; let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0) % BIG_N; };
+const bigName = (name, i) => name + "~" + i.toString(16);
+const bigReqUrl = (r) => (typeof r === "string" ? new URL(r, location.href).href : r.url);
+const bigMigrating = {};
+function bigMigrate(name) {
+  return bigMigrating[name] || (bigMigrating[name] = (async () => {
+    if (!(await caches.has(name))) return;
+    const old = await caches.open(name), shards = {};
+    const shard = async (u) => shards[bigShard(u)] || (shards[bigShard(u)] = await caches.open(bigName(name, bigShard(u))));
+    let reqs = null;
+    try { reqs = await old.keys(); } catch (e) { /* liian suuri: luettelon osoitteet */ }
+    if (!reqs) { try { reqs = await (bigMigrateUrls[name]?.(old) || []); } catch (e) { reqs = []; } }
+    for (const q of reqs) {
+      try { const r = await old.match(q); if (r) await (await shard(bigReqUrl(q))).put(q, r); } catch (e) { /* yksi leike: ohitetaan */ }
+    }
+    await caches.delete(name);
+  })().catch(() => {}));
+}
+async function cacheOpen(name) {
+  if (!BIG_CACHES.includes(name)) return caches.open(name);
+  await bigMigrate(name);
+  const open = {}, part = async (r) => { const i = bigShard(bigReqUrl(r)); return open[i] || (open[i] = await caches.open(bigName(name, i))); };
+  return {
+    match: async (r, o) => (await part(r)).match(r, o),
+    put: async (r, v) => (await part(r)).put(r, v),
+    delete: async (r, o) => (await part(r)).delete(r, o),
+    add: async (r) => (await part(r)).add(r),
+    keys: async () => { const out = []; for (let i = 0; i < BIG_N; i++) { if (await caches.has(bigName(name, i))) out.push(...await (await caches.open(bigName(name, i))).keys()); } return out; },
+  };
+}
+async function cacheHas(name) {
+  if (!BIG_CACHES.includes(name)) return caches.has(name);
+  if (await caches.has(name)) return true;
+  for (let i = 0; i < BIG_N; i++) if (await caches.has(bigName(name, i))) return true;
+  return false;
+}
+async function cacheDelete(name) {
+  if (!BIG_CACHES.includes(name)) return caches.delete(name);
+  let any = await caches.delete(name);
+  for (let i = 0; i < BIG_N; i++) any = (await caches.delete(bigName(name, i))) || any;
+  return any;
+}
 const FIRST_RUN = (() => { try { return localStorage.getItem("satni-settings") === null || localStorage.getItem("satni-first-run") === "1"; } catch (e) { return false; } })();
 let settings = loadSettings();
 // Tuplanapautuksen toinen napautus ei osu seuraavan näkymän painikkeeseen (käyttäjätesti 2026-11-30: Kieli ja ulkoasu
@@ -437,7 +487,7 @@ document.addEventListener("pointerdown", (e) => { if (e.target.closest?.("#botto
 // 18.12.: Enterin jälkeen seuraavaa sanaa ei voinut kirjoittaa). Ei, kun näkymä, valikko tai ikkuna on auki tai
 // kohdistus on jo kentässä tai painikkeessa, jota kirjain ohjaisi.
 document.addEventListener("keydown", (e) => {
-  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.key.length !== 1 || (e.key === " " && document.activeElement !== document.body)) return;
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || typeof e.key !== "string" || e.key.length !== 1 || (e.key === " " && document.activeElement !== document.body)) return;
   const a = document.activeElement, inp = $("search");
   if (!inp || inp.disabled || a === inp || overlayOpen() || FULL_VIEWS.some((id) => $(id) && !$(id).hidden)) return;
   if (a && a !== document.body && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || (a.tagName === "BUTTON" && e.key === " ") || (a.getAttribute("role") === "button" && e.key === " " && a.id !== "lemma"))) return;
@@ -792,6 +842,9 @@ function setUiLanguage(code) {
   settings.uiLang = code;
   settings.lang = UI_LANGUAGES[code].translationLang;
   saveSettings();
+  // Uuden käännöskielen kirjoitusvirhelista taustalla heti (yötesti 19.12.: muuten kielen vaihdon jälkeen ensimmäinen huti
+  // latasi listan kerralla, OnePlussalla sekunteja)
+  clearTimeout(setUiLanguage.typoT); setUiLanguage.typoT = setTimeout(() => { try { typoPreload(); } catch (e) { /* huti lataa itse */ } }, 1500);
   if (lFi) {
     try { lIn.value = localStorage.getItem(lauseKey("fi")) || ""; } catch (e) { lIn.value = ""; }
     if (!$("lause-view").hidden) {
@@ -917,7 +970,9 @@ function withQueryMemo(fn) {
 }
 
 function toast(text, ms = 3500) {
-  const el = $("toast");
+  let el = $("toast");
+  // Jos ikkuna poistettiin ilman close-tapahtumaa, ilmoitus lähti sen mukana: uusi tilalle (yötestin kovennus 19.12.)
+  if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); el.hidden = true; document.body.appendChild(el); }
   // Avoin modaali-ikkuna on ylimmässä kerroksessa: ilmoitus sen sisään, muuten se jää ikkunan alle (Nothing-testi 16.12.:
   // Jaa -> Kopioi linkki, "Kopioitu" ei näkynyt)
   const dlgs = [...document.querySelectorAll("dialog[open]")].filter((d) => { try { return d.matches(":modal"); } catch (e) { return false; } });
@@ -5425,19 +5480,28 @@ async function ttsBlob(text, signal, voiceName = settings.voice) {
   }
   if (signal.aborted) return null;
   if (!blob) {
+    // Enintään 15 s odotusta (yötestit 20.–21.12.: Motorola odotti Divvunia 18–55 s ilman mitään viestiä): uusi napautus
+    // perii yhä heti (signal), aikakatkaisu antaa oman viestin
+    const tc = new AbortController(), tTimer = setTimeout(() => tc.abort(), TTS_TIMEOUT_MS);
+    const onAbort = () => tc.abort();
+    signal.addEventListener("abort", onAbort, { once: true });
+    const late = () => !signal.aborted && tc.signal.aborted;
     let res;
     try {
       res = IS_DESKTOP
-        ? await fetch(`tts/${voice}?text=${encodeURIComponent(text)}&limit=${settings.ttsLimitMb || 1024}`, { signal })
+        ? await fetch(`tts/${voice}?text=${encodeURIComponent(text)}&limit=${settings.ttsLimitMb || 1024}`, { signal: tc.signal })
         : await fetch(TTS_URL + voice, {
-            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }), signal,
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }), signal: tc.signal,
           });
+      if (res.ok) blob = await res.blob();
     } catch (e) {
-      if (e.name === "AbortError") return null;
+      if (late()) throw new Error(t("ttsSlow"));
+      if (e.name === "AbortError" || signal.aborted) return null;
       throw new Error(t("ttsOffline"));
+    } finally {
+      clearTimeout(tTimer); signal.removeEventListener("abort", onAbort);
     }
     if (!res.ok) throw new Error(IS_DESKTOP ? t("ttsOffline") : t("ttsStatus", res.status));
-    blob = await res.blob();
     if (cache) {
       const size = blob.size;
       cache.put(key, new Response(blob, { headers: { "Content-Type": "audio/wav" } }))
@@ -5757,14 +5821,31 @@ function fitWodWord() {
   }
   b.style.whiteSpace = b.scrollWidth > b.clientWidth + 1 ? "" : "nowrap";
 }
+// Asetusten alasivun otsikko (Flip5 200 %: "Sounds and down-…"): pienennetään, kunnes mahtuu rajattuihin riveihin (väh. 60 %)
+function fitSettingsTitle() {
+  const st = $("settings-title");
+  if (!st || $("settings-view").hidden) return;
+  st.style.fontSize = "";
+  // line-clamp leikkaa tekstin, jolloin scrollHeight = clientHeight (puhelintesti 20.12.): mitataan ilman rajausta
+  const lim = st.clientHeight, f0 = parseFloat(getComputedStyle(st).fontSize), tz = textZoomFactor();
+  st.style.display = "block"; st.style.webkitLineClamp = "unset";
+  // Pitkä yksittäinen sana (fi "Käännöskielet", "Varmuuskopio" 412 px:n leveydellä, fonttikoko 2,0, yötesti 21.12.) ei rivity
+  // vaan ylittää leveyden: pienennetään myös, kun scrollWidth > clientWidth
+  for (let f = f0; (st.scrollHeight > lim + 1 || st.scrollWidth > st.clientWidth + 1) && f > f0 * 0.6; ) { f *= 0.92; st.style.fontSize = (f / tz).toFixed(1) + "px"; }
+  st.style.display = ""; st.style.webkitLineClamp = "";
+}
 function fitNavLabels() {
   textZoomF = 0;  // tekstikoon vaihto muuttaa Androidin zoomia: mitataan joka kerta (puhelintesti 14.12.: vanha arvo, "Sana…")
+  // CSS:n em-leveydet eivät kasva Androidin tekstizoomilla (setTextZoom suurentaa vain fonttikoot): --tz kertoo kertoimen
+  // (puhelintesti 19.12.: 200 %:lla äänten nimet katkesivat, flex-basis 7em laskettiin 15 px:stä)
+  document.documentElement.style.setProperty("--tz", String(textZoomFactor()));
   window.sanastoFitNav?.();  // listan edellinen/seuraava allekkain, jos nimi ei mahdu (17.12.)
   if (typeof letterRowSize === "function") letterRowSize();
   const nav = $("bottom-nav");
   if (!nav) return;
   for (const s of nav.querySelectorAll("button:not([hidden]) span")) {
     if (s.style.fontSize) s.style.fontSize = "";
+    s.classList.remove("wrap2");
     // Tekstin todellinen leveys Rangella (QoL2 11.12.: zoomilla ylitys alle 1 px, scrollWidth = clientWidth, mutta "…" näkyi)
     const rg = document.createRange(); rg.selectNodeContents(s);
     // Tila = painikkeen sisäleveys (span on yhtä leveä kuin tekstinsä), väh. 3 px väli naapuriin (puhelintesti 11.12.:
@@ -5778,7 +5859,15 @@ function fitNavLabels() {
     // Pienin näkyvä koko 8 px, suurella fonttikoolla 8 × min(tz, 1,75) (outo testi 11.12.: 200 %:lla 8 px -> 16 px ei
     // riittänyt "Sanastot"-sanalle, 14 px riittää ja on yhä normaalia suurempi)
     s.style.fontSize = Math.max(8 * Math.min(tz, 1.75) / tz, Math.floor(fs / tz * (w - 3) / sw * 10) / 10) + "px";
+    // Ei mahdu pienimmälläkään koolla (Flip5 200 %: "Word l…", "Practi…"): monisanainen teksti kahdelle riville, muuten
+    // pienin koko 10 px:n tasolle asti (normaali 11,5 px), jottei sana katkea
+    const sw2 = rg.getBoundingClientRect().width;
+    if (sw2 > w - 3) {
+      if (/\s/.test(s.textContent.trim())) s.classList.add("wrap2");
+      else s.style.fontSize = Math.max(10 / tz, Math.floor(parseFloat(s.style.fontSize) * (w - 3) / sw2 * 10) / 10) + "px";
+    }
   }
+  fitSettingsTitle();
   fitWodWord();
   // Pelien otsikko (QoL 11.12.: 130 %:lla "Gam"): ahtaassa otsikkorivissä kielen lyhenne pois ⚙-painikkeesta
   const ph = $("peli-view")?.querySelector(".sanasto-head"), pt = $("peli-title");
@@ -5956,6 +6045,7 @@ function showSettingsPage(page, back = false) {
   $("settings-title").textContent = t(page === "main" ? "settings" : SETTINGS_PAGES[page]);
   $("settings-back").setAttribute("aria-label", t("back"));
   $("settings-back").hidden = page === "main";  // pääsivulla vain Sulje (molemmat sulkisivat)
+  fitSettingsTitle();  // vasta Takaisin-painikkeen jälkeen: muuten otsikko mitattiin liian leveänä (dev.151, Flip5 200 %)
   $("settings-view").querySelector(".settings-body").scrollTop = 0;
   renderSettingsSummary();
   // Piilotetulla sivulla ollut kohdistus: alasivulla Takaisin-painikkeeseen, pääsivulla tulosivun painikkeeseen (AppImage-testi 18.12.)
@@ -13200,7 +13290,7 @@ function bindEvents() {
   document.addEventListener("close", queueOverlaySync, true);
   window.addEventListener("hashchange", routeFromHash);
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f" && db) { e.preventDefault(); input.focus(); input.select(); }
+    if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "f" && db) { e.preventDefault(); input.focus(); input.select(); }
   });
 }
 
@@ -13549,6 +13639,9 @@ $("lause-copy")?.addEventListener("click", async () => {
   const fix = () => {
     if (performance.now() - kbdAt > 1500 || !lost()) return;
     const el = target();
+    // Kosketuslaite: puhelimen näppäimistön Enter on myös keydown, ja tekstikentän kohdistus avasi näppäimistön uudelleen
+    // haun jälkeen (beta.8-puhelintesti: 1.5.2:ssa näppäimistö sulkeutui). Tekstikenttiin kohdistetaan vain hiiren kanssa.
+    if (el && /^(INPUT|TEXTAREA)$/.test(el.tagName) && !matchMedia("(pointer: fine)").matches) return;
     if (el) el.focus({ preventScroll: true });
   };
   const later = () => setTimeout(() => requestAnimationFrame(fix), 120);

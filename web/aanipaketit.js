@@ -7,7 +7,7 @@
 "use strict";
 // DEV-verkkosivu lataa paketit omalta testipalvelimeltaan (käyttäjä 15.12.: säästää GitHubin kaistaa, ja uudet äänet
 // näkyvät DEVissä heti, ennen GitHub Pagesin päivitystä). BETA, julkaistu sivu ja sovellukset käyttävät GitHubia.
-const VP_DEV_HOST = /^satni-dev\./.test(location.hostname);
+const VP_DEV_HOST = /^satni-dev\.local\.cloudfree\.space$/.test(location.hostname);
 const VP_BASE = VP_DEV_HOST ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/";
 // Saamen äänet (Máhtte, Sunná, saamen sanaäänet) omassa reposta 1.6.0:sta (käyttäjä 17.12.: satni-audio-sme, oma 1 Gt:n
 // Pages-raja; satni-audio jää suomen, norjan ja englannin sanaäänille ja 1.5.x:lle). Vanhalla osoitteella ladatut
@@ -118,13 +118,17 @@ let vpRemote = null;
 const vpVer = () => { try { return JSON.parse(localStorage.getItem(VP_VKEY) || "{}") || {}; } catch (e) { return {}; } };
 const vpVerSave = (x) => { try { localStorage.setItem(VP_VKEY, JSON.stringify(x)); } catch (e) { /* täynnä */ } };
 async function vpRemoteFetch() {
+  vpRemoteFetch.ok = false;  // tuliko luettelo verkosta (puhelintesti 19.12.: ilman verkkoa "✓ Ajan tasalla", kun luettelo oli jo muistissa)
+  // Selain tietää jo, ettei verkkoa ole: ei odoteta hakua (yötesti 20.12.: heti verkon katkettua fetch kesti 10–20 s,
+  // jolloin "Tarkistetaan…" jäi näkyviin; sama sääntö kuin omWordsDownloadissa)
+  if (navigator.onLine === false) return vpRemote;
   try {
     const r = await fetch(VP_SBASE + "s/packs.json", { cache: "no-cache" });
     if (r.ok) {
       // Ulkoista dataa (10.12. kovennus): vain tiedostonimi -> 6 heksamerkin tiiviste
       const x = await r.json(), out = {};
       for (const v of VP_PACKS) { const m = {}; for (const [f, h] of Object.entries(x?.[v]?.v || {})) if (/^[0-9a-f]{10}$/.test(f) && /^[0-9a-f]{6}$/.test(h)) m[f] = h; out[v] = { v: m }; }
-      vpRemote = out;
+      vpRemote = out; vpRemoteFetch.ok = true;
     }
   } catch (e) { /* ei verkkoa */ }
   return vpRemote;
@@ -240,8 +244,8 @@ setTimeout(async () => {
   try {
     let moved = 0;
     for (const name of [...VP_PACKS.map((v) => "satni-voice-" + v), "satni-sme-words"]) {
-      if (!(await caches.has(name))) continue;
-      const c = await caches.open(name);
+      if (!(await cacheHas(name))) continue;
+      const c = await cacheOpen(name);
       for (const req of await c.keys()) {
         if (!req.url.startsWith(VP_OLD_S)) continue;
         const r = await c.match(req);
@@ -422,7 +426,7 @@ window.vpStartupCheck = async () => {
 const vpWState = () => { try { return JSON.parse(localStorage.getItem(VP_WKEY) || "{}") || {}; } catch (e) { return {}; } };
 const vpWSave = (s) => { try { localStorage.setItem(VP_WKEY, JSON.stringify(s)); } catch (e) { /* ei tallennusta */ } };
 const vpWLangs = ["fi", "nb", "en"];
-async function vpWordsCache() { try { return await caches.open("satni-words"); } catch (e) { return null; } }
+async function vpWordsCache() { try { return await cacheOpen("satni-words"); } catch (e) { return null; } }
 // Ladatut sanaäänet kielittäin: { fi: { n, bytes, urls } }
 // Koko arvioidaan leikkeiden määrästä (ennen: oma cache.match jokaiselle leikkeelle, 1 000 leikettä = 2,8 s)
 async function vpWordsHave() {
@@ -542,7 +546,7 @@ async function vpRender() {
   }
   for (const l of vpWLangs) if (have[l].n) items.push({ k: "words:" + l, name: vpT("wordsOf", vpT("lang")[l]), size: have[l].bytes, n: have[l].n });
   const swh = await swHave();
-  for (const v of SW_VOICES) if (swh[v].size) items.push({ k: "sme:" + v, name: vpT("smeOf", SW_NAME[v]), size: swh[v].size * SW_CLIP, n: swh[v].size });
+  for (const v of SW_VOICES) if (swh[v].size) items.push({ k: "sme:" + v, name: vpT("smeOf", SW_NAME[v]), size: swh[v].size * swClip(v, swState()[v]), n: swh[v].size });
   const total = items.reduce((s, x) => s + x.size, 0);
   if (seq !== vpRenderSeq) return;
   document.getElementById("vp-manage-sum").textContent = vpT("manage") + (total ? ` · ${vpFmt(total)}` : "");
@@ -628,7 +632,7 @@ document.addEventListener("click", async (e) => {
     const v = act.slice(9); vpBusy = vpT("checking"); vpRender();
     await vpRemoteFetch();
     if (vpRemote) await vpFixed(v);  // versiottomien leikkeiden MD5 kerran Tarkistetaan…-tilassa (Motorola: 4 396 leikettä ~26 s)
-    vpBusy = null; vpPChecked[v] = !!vpRemote; if (!vpRemote && typeof toast === "function") toast(vpT("offline"));
+    vpBusy = null; vpPChecked[v] = !!vpRemoteFetch.ok; if (!vpRemoteFetch.ok && typeof toast === "function") toast(vpT("offline"));
     vpRender(); return;
   }
   if (act.startsWith("fix:")) {
@@ -700,6 +704,12 @@ setTimeout(() => { window.vpStartupCheck().catch(() => {}); }, 2500);
 const SW_IDX_URL = VP_SBASE + "s/words.json", SW_CACHE = "satni-sme-words", SW_KEY = "satni-smewords";
 const SW_VOICES = ["biret", "mahtte", "sunna"], SW_NAME = { biret: "Biret", mahtte: "Máhtte", sunna: "Sunná" };
 const SW_CLIP = 6200;
+// Tason koko ennen luetteloa: suurimman äänen (Biret) todelliset koot s/words.json:sta 20.12. (ennen 5 000 × 6 200 = ~31 Mt,
+// todellinen 23 Mt; kaikilla sanoilla ei ole ääntä)
+const SW_EST = { 5000: 24e6, 10000: 57e6, 20000: 130e6, 30000: 206e6, 35000: 239e6 };  // 35 000 = koko taajuuslista (DEV 20.12.)
+// Koko-arvio luettelon todellisista koosta: "t": { taso: [leikkeitä, tavuja] } (1.6.0-testi 19.12.: Top 30 000
+// näytti 168 Mt, todellinen 206 Mt; keskikoko kasvaa harvinaisemmissa, pitkissä sanoissa). Ilman luetteloa SW_CLIP.
+const swClip = (v, tier) => { const m = swMeta[v]?.t?.[tier]; return Array.isArray(m) && m[0] > 0 && m[1] > 0 ? m[1] / m[0] : SW_CLIP; };
 // Tasot 1.5.0:ssa (käyttäjä 12.12.): Top 5 000 ja Top 10 000 per ääni. Paketit kasvavat haun edetessä:
 // s/words.json:n "upto" (sija, johon asti haku on valmis) tai "t"-määrät kertovat, onko taso valmis.
 const SW_TIERS = [0, 5000, 10000, 20000];  // Top 20 000 käyttäjä 17.12. (satni-audio upto 20000)
@@ -708,8 +718,9 @@ const SW_TIERS = [0, 5000, 10000, 20000];  // Top 20 000 käyttäjä 17.12. (sat
 let swMeta = {};  // { ääni: { upto, t } }  // keskikoko tavuina (s/words.json 12.12.: 11,7 Mt / 1 880)
 // DEV-palvelimella tasot myös s/words.json:n "t"-avaimista (äänichatti 17.12.): uusi taso (esim. Top 30 000) näkyy
 // satni-devillä heti, kun äänet on synkronoitu, ennen kuin se lisätään SW_TIERSiin; julkaistut versiot pysyvät SW_TIERSissä
+// 19.12. (käyttäjä: Top 30 000 myös sovelluksiin): kaikissa versioissa, ei vain DEVissä. Taso näkyy vasta, kun äänilähde
+// (DEV-palvelin tai GitHubin satni-audio-sme) listaa sen s/words.json:ssa, joten julkaisematon taso ei näy BETAssa eikä vakaassa.
 const swTiers = () => {
-  if (!VP_DEV_HOST) return SW_TIERS;
   const s = new Set(SW_TIERS);
   for (const v of SW_VOICES) for (const k of Object.keys(swMeta[v]?.t || {})) { const n = +k; if (Number.isInteger(n) && swTierOk(n)) s.add(n); }
   return [...s].sort((a, b) => a - b);
@@ -725,7 +736,7 @@ const swTierLabel = (n, long = false) => {
 // Vanha "Kaikki" (1e9) pysyy 10 000:ssa, jotta suurempi taso ei ala latautua kysymättä
 // DEV: myös luettelon tasot, jotka eivät ole vielä latautuneet (muuten tallennettu 30 000 putoaisi 10 000:een ennen luetteloa)
 const swTierOk = (n) => n > 0 && n <= 200000 && n % 1000 === 0;
-const swTierOf = (x) => { x = Number(x) || 0; return x <= 0 ? 0 : swTiers().includes(x) || (VP_DEV_HOST && swTierOk(x) && x !== 1000 && x !== 3000) ? x : x <= 5000 ? 5000 : 10000; };
+const swTierOf = (x) => { x = Number(x) || 0; return x <= 0 ? 0 : swTiers().includes(x) || (swTierOk(x) && x !== 1000 && x !== 3000) ? x : x <= 5000 ? 5000 : 10000; };
 const swClipUrl = (v, f) => `${VP_SBASE}s/words/${v}/${f}.ogg`;
 const swKeyUrl = (v, e) => swClipUrl(v, e[0]) + (e[3] ? "?v=" + e[3] : "");
 const swState = () => {
@@ -737,11 +748,16 @@ const swState = () => {
   } catch (e) { return {}; }
 };
 const swSave = (x) => { try { localStorage.setItem(SW_KEY, JSON.stringify(x)); } catch (e) { /* ei tallennusta */ } };
-let swRemote = null, swMemo = null;
+let swRemote = null, swMemo = null, swHaveDone = null;  // swHaveDone: valmis avainkartta (swBlob ei odota sitä)
 const swPend = {}, swChecked = {}, swAc = {}, swMsg = {};
 // Saamen rivit eivät käytä yhteistä vpBusy-tilaa: muun paketin tarkistus ei saa niellä napautusta (testi 12.12.)
 const swStat = (v, t) => { swMsg[v] = t; const e = document.querySelector(`.vp-wrow[data-sw="${v}"] .vp-stat`); if (e) e.textContent = t || ""; };
 // Luettelo on ulkoista dataa: vain odotetun muotoiset rivit
+if (typeof bigMigrateUrls !== "undefined") bigMigrateUrls["satni-sme-words"] = async (old) => {
+  const r = await old.match(SW_IDX_URL), idx = r ? swClean(await r.json()) : null, out = [SW_IDX_URL];
+  for (const v of SW_VOICES) for (const e of Object.values(idx?.[v] || {})) { out.push(swKeyUrl(v, e)); if (e[3]) out.push(swClipUrl(v, e[0])); }
+  return out;
+};
 function swClean(x) {
   const out = {};
   for (const v of SW_VOICES) {
@@ -762,14 +778,15 @@ function swTierDone(v, tier) {
   const c = m.t?.[String(tier)];
   return Array.isArray(c) ? +c[0] >= tier * 0.95 : true;
 }
-const swCacheOpen = () => caches.open(SW_CACHE);
+const swCacheOpen = () => cacheOpen(SW_CACHE);
 let swMissing = false;  // luetteloa ei vielä julkaistu (404): valinta tallessa, tarkistetaan myöhemmin
 async function swFetch() {
+  swFetch.ok = false;  // tuliko luettelo verkosta (Tarkista päivitykset: Windows-testi 19.12. näytti palomuurin takana "Ajan tasalla")
   try {
     const r = await fetch(SW_IDX_URL, { cache: "no-cache" });
     swMissing = r.status === 404;
     try { localStorage.setItem("satni-smewords-checked", String(Date.now())); } catch (e) { /* ei tallennusta */ }
-    if (r.ok) { swRemote = swClean(await r.clone().json()); try { await (await swCacheOpen()).put(SW_IDX_URL, r); } catch (e) { /* ei välimuistia */ } return swRemote; }
+    if (r.ok) { swFetch.ok = true; swRemote = swClean(await r.clone().json()); try { await (await swCacheOpen()).put(SW_IDX_URL, r); } catch (e) { /* ei välimuistia */ } return swRemote; }
   } catch (e) { /* ei verkkoa */ }
   if (!swRemote) try { const r = await (await swCacheOpen()).match(SW_IDX_URL); if (r) swRemote = swClean(await r.json()); } catch (e) { /* ei luetteloa */ }
   return swRemote;
@@ -785,7 +802,7 @@ async function swHave() {
         if (m) out[m[1]].set(m[2], r.url);
       }
     } catch (e) { /* ei välimuistia */ }
-    return out;
+    return (swHaveDone = out);
   })());
 }
 // Valitun tason ladattavat: uudet ja uusitut (laitteella eri versio)
@@ -839,7 +856,10 @@ const swEnc = new TextEncoder();
 window.swBlob = async (voice, text) => {
   const st = swState();
   if (!Object.keys(st).length || typeof caches === "undefined") return null;
-  const key = String(text || "").trim(), f = vpMd5(swEnc.encode(key)).slice(0, 10), have = await swHave();
+  // Ei odoteta koko välimuistin avainlistaa (yötesti 22.12.: 18 513 leikettä, Motorolassa 15,8 s): jos se ei ole vielä
+  // valmis, leike haetaan tarkalla osoitteella luettelon versiosta (käyttäjä 22.12.). Vanhalla versiolla ladattu leike
+  // löytyy vasta, kun taustalla luettu avainlista on valmis; verkossa sana tulee silloin Divvunilta.
+  const key = String(text || "").trim(), f = vpMd5(swEnc.encode(key)).slice(0, 10), have = swHaveDone;
   if (!swRemote) { try { const r = await (await swCacheOpen()).match(SW_IDX_URL); if (r) swRemote = swClean(await r.json()); } catch (e) { /* ei luetteloa */ } }
   // Äänelle tarkoituksella puuttuva sana (12.12.: ru Máhttella ja Sunnálla, Olav Máhttella: Divvunin ääni on hiljainen):
   // sana on toisen äänen luettelossa sijalla, jonka tämä ääni on jo käynyt läpi -> toinen ladattu ääni myös verkossa,
@@ -848,7 +868,7 @@ window.swBlob = async (voice, text) => {
     && SW_VOICES.some((o) => o !== voice && swRemote[o]?.[key] && swRemote[o][key][2] <= up);
   const order = [voice, ...(navigator.onLine === false || omitted ? SW_VOICES.filter((x) => x !== voice) : [])];
   for (const v of order) {
-    const u = have[v]?.get(f);
+    const e = swRemote?.[v]?.[key], u = have ? have[v]?.get(f) : e && e[0] === f ? swKeyUrl(v, e) : null;
     if (!u) continue;
     try { const r = await (await swCacheOpen()).match(u); if (r) return await r.blob(); } catch (e) { /* ei välimuistia */ }
   }
@@ -872,6 +892,8 @@ window.swLocalChecker = async () => {
 async function swRows() {
   if (typeof caches === "undefined") return [];
   if (!swRemote) { try { const r = await (await swCacheOpen()).match(SW_IDX_URL); if (r) swRemote = swClean(await r.json()); } catch (e) { /* ei luetteloa */ } }
+  // Luetteloa ei haeta pelkästä sivun avaamisesta (käyttäjä 19.12.: ei verkkokutsuja ilman pyyntöä; 0c534d18:n taustahaku
+  // poistettu). Uusi taso näkyy luettelon tasoista ensimmäisen valinnan jälkeen; julkaistut tasot ovat SW_TIERSissä.
   const st = swState(), have = await swHave(), out = [];
   out.push(`<div class="vp-sub"><b>${vpEsc(vpT("smeHead"))}</b><span class="muted small">${vpEsc(vpT("smeDesc"))}</span></div>`);
   for (const v of SW_VOICES) {
@@ -886,11 +908,13 @@ async function swRows() {
       else if (need && need.length) {
         const parts = [need.fresh ? vpT("nNew", need.fresh) : "", need.fixed ? vpT("nFixed", need.fixed) : ""].filter(Boolean).join(", ");
         stat = vpSep(stat, parts);
-        act = vpDl("swrun:" + v, n ? vpT("updB") : vpT("load"), vpFmt(need.length * SW_CLIP));
+        act = vpDl("swrun:" + v, n ? vpT("updB") : vpT("load"), vpFmt(need.length * swClip(v, tier)));
       } else if (need) {
         stat = swTierDone(v, tier) ? `✓ ${vpT("doneTier", tl, n)}` : vpT("smePartial", n, tl);
         act = swChecked[v] ? `<span class="small vp-ok">✓ ${vpEsc(vpT("upToDate"))}</span>` : vpBtn("swcheck:" + v, vpT("recheck"));
-      } else act = n ? vpBtn("swcheck:" + v, vpT("recheck")) : vpDl("swrun:" + v, vpT("load"));  // ladattu: Tarkista päivitykset, ei Lataa (käyttäjä 13.12.)
+      // Luetteloa ei vielä ole (sitä ei haeta pyytämättä): koko arvioidaan tason koosta, ~ edessä (sovellustesti 19.12.:
+      // "Lataa" ilman kokoa). Arvio on yläkanttiin: kaikilla sanoilla ei ole ääntä.
+      } else act = n ? vpBtn("swcheck:" + v, vpT("recheck")) : vpDl("swrun:" + v, vpT("load"), "~" + vpFmt(SW_EST[tier] || tier * SW_CLIP));  // ladattu: Tarkista päivitykset, ei Lataa (käyttäjä 13.12.)
     }
     out.push(`<div data-sw="${v}" class="vp-wrow vp-item${tier && stat.startsWith("✓") ? " vp-done" : ""}"><div class="vp-row">${vpBadge(SW_NAME[v][0])}<div class="vp-txt"><b>${vpEsc(SW_NAME[v])}</b><span class="muted small vp-stat">${vpEsc(stat)}</span></div>${act ? `<div class="vp-acts">${act}</div>` : ""}</div>${seg}</div>`);
   }
@@ -913,8 +937,8 @@ async function swAct(act, b) {
   if (k === "swcheck") {
     if (navigator.onLine === false) { if (typeof toast === "function") toast(vpT("offline")); return; }
     swStat(v, vpT("checking"));
-    const r = await swFetch(); swStat(v, null); swChecked[v] = !!r;
-    if (!r && typeof toast === "function") toast(vpT("offline"));
+    await swFetch(); swStat(v, null); swChecked[v] = !!swFetch.ok;
+    if (!swFetch.ok && typeof toast === "function") toast(swMissing ? vpT("smeNotYet") : vpT("offline"));
     vpRender(); return;
   }
   if (k !== "swrun" || swAc[v]) return;
@@ -1020,7 +1044,7 @@ function awLines(m) {
   let bytes = 0;
   for (const v of m.p) { out.push(awT("pack", VP_NAME[v])); bytes += VP_SIZE[v]; }
   for (const [l, t] of Object.entries(m.w)) { out.push(awT("words", vpT("lang")[l], vpT("tier")[VP_TIERS.indexOf(t)])); if (t < 1e9) bytes += t * VP_CLIP[l]; }
-  for (const [v, t] of Object.entries(m.s)) { out.push(awT("sme", SW_NAME[v], swTierLabel(t, true))); bytes += t * SW_CLIP; }
+  for (const [v, t] of Object.entries(m.s)) { out.push(awT("sme", SW_NAME[v], swTierLabel(t, true))); const mt = swMeta[v]?.t?.[t]; bytes += Array.isArray(mt) && mt[1] > 0 ? mt[1] : t * SW_CLIP; }
   return { out, bytes };
 }
 // Valinta talteen (sanaäänten ja saamen tasot näkyvät Asetuksissa ladattavina; paketeilla oma Lataa-painike)
@@ -1084,3 +1108,9 @@ setTimeout(function awPendCheck() {
   if (m.p.length) vpNoticeShown = true;
   awAsk(m, awT("pendTitle"), awT("pendBody"), false, () => { try { localStorage.removeItem(VP_PEND_KEY); } catch (e) { /* ei tallennusta */ } });
 }, 4000);
+// Laitteelle ladattujen sanaäänien avaimet luetaan valmiiksi taustalla (yötesti 22.12.: Motorolassa 18 513 leikettä,
+// cache.keys() kesti 15 s, ja ensimmäinen kuuntelu odotti sen ennen Divvunin pyyntöä ja sen 15 s aikakatkaisua)
+setTimeout(() => {
+  if (!Object.keys(swState()).length || typeof caches === "undefined") return;
+  (window.requestIdleCallback || ((f) => setTimeout(f, 0)))(() => { swHave(); }, { timeout: 5000 });
+}, 6000);

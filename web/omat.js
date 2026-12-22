@@ -255,8 +255,31 @@ function omPush(o, w) {
 
 // --- Sanakirjahaku: perusmuoto + sanaluokka -> sanakirjan rivi tässä versiossa ---
 const omTr = (s) => (typeof splitList === "function" ? splitList(s || "").slice(0, 2).join(", ") : String(s || ""));
+// Ennakkohaku (1.6.0-puhelintesti 19.12.: 200 listaa × 500 sanaa jäädytti käynnistyksen OnePlussalla ~4,5 min, koska
+// jokainen sana haettiin omalla kyselyllä, Androidissa JavaBridgen yli, kahdesti): listojen perusmuodot haetaan kerralla
+// 400 sanan IN-kyselyinä muistiin, ja omLookup lukee sieltä. Sanakirja ei muutu istunnon aikana (uusi db = uusi muisti).
+let omLk = { db: null, m: new Map() };
+function omPrefetch(lemmas) {
+  if (typeof db === "undefined" || !db) return;
+  if (omLk.db !== db) omLk = { db, m: new Map() };
+  const need = [...new Set(lemmas)].filter((l) => typeof l === "string" && l && !omLk.m.has(l));
+  for (let i = 0; i < need.length; i += 400) {
+    const part = need.slice(i, i + 400);
+    let rows;
+    try { rows = all(`SELECT id, sme_lemma, pos, finnish_translation AS f, nob_translation AS n, eng_translation AS e FROM dictionary WHERE sme_lemma IN (${part.map(() => "?").join(",")}) ORDER BY id`, part); }
+    catch (e) { return; }  // haku epäonnistui: omLookup hakee sanat yksitellen kuten ennen
+    for (const l of part) omLk.m.set(l, []);
+    for (const r of rows) omLk.m.get(r.sme_lemma)?.push(r);
+  }
+}
 function omLookup(w) {
   if (typeof db === "undefined" || !db) return null;
+  if (omLk.db === db && omLk.m.has(w.l)) {
+    const any = omLk.m.get(w.l), rows = any.filter((r) => r.pos === w.p);
+    if (rows.length > 1) return omHomPick(rows.map((r) => ({ ...r })), w);
+    const r = rows[0] || (w.p ? null : any[0]);
+    return r ? { ...r } : null;
+  }
   try {
     const q = "SELECT id, sme_lemma, pos, finnish_translation AS f, nob_translation AS n, eng_translation AS e FROM dictionary WHERE sme_lemma = ?";
     // Samoin kirjoitettu ja sama sanaluokka (vuovdi = metsä / myyjä, 8 paria; käyttäjä 10.12.): oikea rivi merkityksen
@@ -314,6 +337,8 @@ function omResolve(o) {
 let omCache = null;
 function omSanastot() {
   if (omCache) return omCache;
+  const favs0 = (typeof settings !== "undefined" && Array.isArray(settings.favourites)) ? settings.favourites.slice(0, 500) : [];
+  omPrefetch([...omAll().flatMap((o) => o.w.map((w) => w.l)), ...favs0]);
   omCache = omAll().map((o) => {
     const rows = omResolve(o).map((x) => ({
       fi: [x.fi], nb: [x.nb], en: [x.en],
@@ -445,7 +470,7 @@ function omHarjLists(all) {
 // Ladatut leikkeet ja luettelo Cache Storagessa (OM_WORDS_CACHE, osoite avaimena); verkkoon mennään vain käyttäjän
 // avatessa Lataa äänet -ikkunan. omWordAudio = ladatut: { kieli: { teksti: ["dl:<osoite>", kesto] } }
 // DEV-verkkosivu: suomen sanaäänet omalta testipalvelimelta kuten äänipaketit (sama ehto kuin aanipaketit.js:n VP_BASE, käyttäjä 15.12.; omat.js latautuu ensin)
-const OM_WORDS_BASE = (/^satni-dev\./.test(location.hostname)) ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/", OM_WORDS_INDEX = OM_WORDS_BASE + "sanat.json", OM_WORDS_CACHE = "satni-words";
+const OM_WORDS_BASE = (/^satni-dev\.local\.cloudfree\.space$/.test(location.hostname)) ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/", OM_WORDS_INDEX = OM_WORDS_BASE + "sanat.json", OM_WORDS_CACHE = "satni-words";
 let omWordAudio = null, omRemoteAudio = null;
 // Leikkeen osoite versiolla (sanat.json neljäs kenttä = sisällön tiiviste, 10.12.): korjattu leike = uusi osoite
 const omWUrl = (v) => OM_WORDS_BASE + v[0] + (v[3] ? "?v=" + v[3] : "");
@@ -462,7 +487,13 @@ function omIdxClean(x) {
   return out;
 }
 window.omWUrl = omWUrl;
-const omCaches = () => (typeof caches !== "undefined" ? caches.open(OM_WORDS_CACHE) : Promise.reject(new Error("no caches")));
+// Liian suuren vanhan välimuistin siirto osiin (app.js: cacheOpen): osoitteet luettelosta, versiolla ja ilman
+if (typeof bigMigrateUrls !== "undefined") bigMigrateUrls["satni-words"] = async (old) => {
+  const r = await old.match(OM_WORDS_INDEX), idx = r ? omIdxClean(await r.json()) : null, out = [OM_WORDS_INDEX];
+  for (const k of ["fi", "nb", "en"]) for (const v of Object.values(idx?.[k] || {})) { out.push(omWUrl(v)); if (v[3]) out.push(OM_WORDS_BASE + v[0]); }
+  return out;
+};
+const omCaches = () => (typeof caches !== "undefined" ? cacheOpen(OM_WORDS_CACHE) : Promise.reject(new Error("no caches")));
 async function omWordAudioLoad(force) {
   if (omWordAudio && !force) return omWordAudio;
   const m = { fi: {}, nb: {}, en: {} };
@@ -495,12 +526,15 @@ function omWordsNeed(listId, lang) {
 }
 async function omWordsDownload(texts, lang, signal, prog) {
   const c = await omCaches();
-  let ok = 0, fail = 0, i = 0, list = texts;
+  let ok = 0, fail = 0, i = 0, list = texts, streak = 0;
   const failed = [];
+  // Verkko poissa (yötesti 19.12.: ~56 000 epäonnistunutta pyyntöä ja yli 2 min ennen ilmoitusta): lopetus 24 peräkkäisen
+  // virheen jälkeen tai heti offline-tilassa, kuten vpDownloadissa ja swDownloadissa
+  const dead = () => streak >= 24 || navigator.onLine === false;
   // Ladatut avaimet kerran (ennen: ignoreSearch-poisto jokaiselle leikkeelle kävi koko välimuistin läpi, käyttäjä 12.12.)
   const km = new Map((await c.keys()).map((r) => [r.url.split("?")[0], r.url]));
   const work = async () => {
-    while (i < list.length && !signal.aborted) {
+    while (i < list.length && !signal.aborted && !dead()) {
       const t = list[i++], u = omWUrl(omRemoteAudio[lang][t]), b0 = u.split("?")[0], old = km.get(b0);
       try {
         if (old !== u) {
@@ -508,15 +542,16 @@ async function omWordsDownload(texts, lang, signal, prog) {
           if (old) await c.delete(old);  // vanha versio pois
           await c.put(u, r); km.set(b0, u);
         }
-        ok++;
-      } catch (e) { if (list === texts) failed.push(t); else fail++; }
+        ok++; streak = 0;
+      } catch (e) { if (list === texts) failed.push(t); else fail++; if (!signal.aborted) streak++; }
       prog(ok + (list === texts ? failed.length : failed.length), texts.length);
     }
   };
   // Kuusi rinnakkain (10.12.: kahdeksalla GitHub Pages hylkäsi osan, vastaus ilman CORS-otsaketta), sitten epäonnistuneet uudelleen
   await Promise.all(Array.from({ length: 6 }, work));
-  if (failed.length && !signal.aborted) { await new Promise((r) => setTimeout(r, 1500)); list = failed; i = 0; await Promise.all([work(), work()]); }
+  if (failed.length && !signal.aborted && !dead()) { await new Promise((r) => setTimeout(r, 1500)); list = failed; i = 0; await Promise.all([work(), work()]); }
   else fail = failed.length;
+  if (dead() && !signal.aborted) fail = Math.max(1, texts.length - ok);  // jäljelle jääneet epäonnistuneiksi
   window.vpWordsDirty?.();
   await omWordAudioLoad(true);
   omCache = null; omSyncHarj();
@@ -893,8 +928,14 @@ async function omAudio(uid, opts = {}) {
     const naTxt = na ? " · " + omT("naN", na) : "";
     let smeOk = 0, smeFail = 0, uiR = { ok: 0, fail: 0 };
     const sme = (async () => {
-      for (const w of st.sme.need) {
+      // Verkko poissa (sovellustesti dev.125, B1: 450 sanaa jäi "Ladataan…"-tilaan ~23 min): lopetus heti offline-tilassa tai
+      // 3 peräkkäisen epäonnistuneen sanan jälkeen; jäljelle jääneet lasketaan epäonnistuneiksi, kuten omWordsDownloadissa
+      let streak = 0;
+      const need = st.sme.need;
+      for (let j = 0; j < need.length; j++) {
+        const w = need[j];
         if (sig.aborted) return;
+        if (navigator.onLine === false || streak >= 3) { smeFail += need.length - j; break; }
         const cached = await omTtsHave(st.voice, w);
         // Divvunin palvelu vastaa joskus virheellä (Nothing 10.12.: 1/2, heti perään onnistui): yksi uusi yritys
         let b = null;
@@ -903,11 +944,11 @@ async function omAudio(uid, opts = {}) {
         // 10.12.: 3,8 s:n välillä 2/6 onnistui, 4,5 s:n välillä 5/5. (curl ilman esikyselyä pärjää 2 s:lla.)
         for (let k = 0; k < 2 && !b && !sig.aborted; k++) {
           try { b = await ttsBlob(w, sig, settings.voice); } catch (err) { b = null; }
-          if (!b && k === 0 && !cached) await new Promise((r) => setTimeout(r, 6000));
+          if (!b && k === 0 && !cached && navigator.onLine !== false) await new Promise((r) => setTimeout(r, 6000));
         }
-        if (b) smeOk++; else smeFail++;
+        if (b) { smeOk++; streak = 0; } else { smeFail++; streak++; }
         omSetBar(d, "sme", smeBase + smeOk, smeTotal);
-        if (!cached) await new Promise((r) => setTimeout(r, 4500));
+        if (!cached && navigator.onLine !== false) await new Promise((r) => setTimeout(r, 4500));
       }
     })();
     const ui = st.ui.need.length ? omWordsDownload(st.ui.need, lang, sig, (i) => omSetBar(d, "ui", uiBase + i, uiTotal, naTxt)).then((r) => { uiR = r; }) : Promise.resolve();
@@ -918,7 +959,8 @@ async function omAudio(uid, opts = {}) {
     const fail = smeFail + uiR.fail;
     note.textContent = fail ? omT("audioFail", fail) : omT("loadedAll") + (st.ui.none.length ? " " + omT("uiNone", st.ui.none.length) : "");
     omCache = null; omSync(); omSyncHarj(); omVoiceLine();
-    if (fail) { go.disabled = false; finished = false; st = await omVoiceStatus(o, false); show(); return; }
+    // Painikkeen määrä päivittyy (Windows-testi beta.8: "Lataa puuttuvat (19)" laski jo ladatut suomen sanat)
+    if (fail) { go.disabled = false; finished = false; st = await omVoiceStatus(o, false); show(); go.textContent = omT("dlMissing", st.sme.need.length + st.ui.need.length); return; }
     go.hidden = true;
     omAskBtn();
     d.querySelector("[data-om-act=close]").textContent = omT(opts.openAfter ? "openList" : "close");
@@ -1313,15 +1355,23 @@ function omParseFile(text) {
   if (!j || j.satni !== "lista" || !Array.isArray(j.w)) return null;
   return { n: omClean(j.n).slice(0, OM_NAME_MAX), w: j.w.filter((w) => w && typeof w.l === "string").map((w) => ({ l: omClean(w.l), p: omClean(w.p), fi: omClean(w.fi), nb: omClean(w.nb), en: omClean(w.en) })) };
 }
-function omOpenFileText(text) {
+function omOpenFileText(text, name) {
   if (text === "") { toast(omT("notSatniFile")); return false; }  // Android: muu tiedosto Avaa sovelluksella -valikosta
   if (window.bkIsBackup?.(text)) { omWhenReady(() => window.bkOpenText(String(text))); return true; }  // .satnibackup (varmuuskopio.js)
+  // Työpöytä: tiedoston nimi mukana; rikkinäinen .satnibackup saa varmuuskopion viestin, ei sanalistan (Windows-testi 19.12.)
+  if (/\.satnibackup$/i.test(String(name || "")) && typeof bkT === "function") { toast(bkT("bad"), 6000); return false; }
   const d = omParseFile(String(text || "").slice(0, 400000));
   if (!d) { toast(omT("badFile")); return false; }
   omWhenReady(() => omReceive(d));
   return true;
 }
 window.omOpenFileText = omOpenFileText;
+// Avattua tiedostoa ei voitu käyttää (työpöytä, Android): "big" yli 20 Mt, muuten lukuvirhe (sovellustesti 19.12.: viestiä ei
+// ollut, tai yli 20 Mt:n varmuuskopio sanoi "ei Sátni FST:n tiedosto")
+function omOpenFileFail(kind) {
+  if (typeof bkT === "function") toast(bkT(kind === "big" ? "big" : "readFail"), 6000);
+}
+window.omOpenFileFail = omOpenFileFail;
 function omPickFile() {
   const inp = document.createElement("input");
   inp.type = "file"; inp.accept = ".satni,.satnibackup,.satnivoices,application/json,text/plain";
@@ -1694,7 +1744,7 @@ document.addEventListener("click", (e) => {
     if (a === "cancel") d.close();
     if (a !== "yes") return;
     d.close();
-    try { await caches.delete(OM_WORDS_CACHE); } catch (err) { /* ei välimuistia */ }
+    try { await cacheDelete(OM_WORDS_CACHE); } catch (err) { /* ei välimuistia */ }
     window.vpWordsDirty?.();
     omRemoteAudio = null; await omWordAudioLoad(true); omCache = null; omSyncHarj();
     if (typeof toast === "function") toast(omT("dlCleared"));

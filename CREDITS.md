@@ -313,14 +313,14 @@ chosen from the dictionary by ranking words that are common both in the North S�
 subtitles. The ranking used [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (Hermit Dave,
 OpenSubtitles 2018 frequency lists, content CC BY-SA 4.0); the lists themselves are not included. The animal words
 are the same as in the Máhtte learning game. The spoken feedback for weekdays, seasons, months and question words is
-Divvun's speech synthesis, voice Biret, with Divvun's permission. The topic games also play the North Sámi word itself from the bundled
+Divvun's speech synthesis, voices Biret, Máhtte and Sunná (the game plays the voice chosen in the settings), with Divvun's permission. The topic games also play the North Sámi word itself from the bundled
 single-word clips (see Spoken word lists).
 
 The clock game and the clock times in listening practice ([`kello.py`](kello.py), `web/data/kello.json`) use the North
 Sámi time expressions of GiellaLT's clock transducer in lang-sme (`transcriptor-clock-digit2text`, GPL-3.0): *beal
 njeallje*, *kvárta váile njeallje*, *logi váile beal njeallje*. The question *Ollugo diibmu lea?* is from GiellaLT's
 dict-spa-sme. The Finnish times are made by rules in `kello.py` and checked with Voikko. The North Sámi audio is Divvun's
-speech synthesis, voice Biret, and the Finnish is Chatterbox Finnish (Harri), as above; each clip was checked with
+speech synthesis, voices Biret, Máhtte and Sunná, and the Finnish is Chatterbox Finnish (Harri), as above; each clip was checked with
 speech recognition (Aalto wav2vec2 XLS-R North Sámi, Apache-2.0; Whisper large v3 Finnish, Apache-2.0).
 
 ## Other links

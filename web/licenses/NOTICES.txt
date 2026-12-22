@@ -299,8 +299,16 @@ and in Finnish film and TV subtitles. The ranking used FrequencyWords
 the lists themselves are not included.
   https://github.com/hermitdave/FrequencyWords
   The animal words are the same as in the Máhtte learning game. The spoken
-  feedback for weekdays, seasons and months is Divvun's and Giellatekno's
-  speech synthesis, voice Biret, with Divvun's permission.
+  feedback for weekdays, seasons, months and question words is Divvun's and
+  Giellatekno's speech synthesis, voices Biret, Máhtte and Sunná (the game
+  plays the voice chosen in the settings), with Divvun's permission.
+
+Clock game and clock times (data/kello.json): the North Sámi time
+expressions come from GiellaLT's clock transducer in lang-sme
+(transcriptor-clock-digit2text, GPL-3.0); the question "Ollugo diibmu lea?"
+is from GiellaLT's dict-spa-sme. The North Sámi audio is Divvun's speech
+synthesis, voices Biret, Máhtte and Sunná, with Divvun's permission; the
+Finnish audio is Chatterbox Finnish (Harri), as above.
 
 Logo: the Sámi flag (designed by Astrid Båhl, 1986) drawn as a drop.
 
@@ -387,8 +395,8 @@ Google ML Kit Text Recognition v2 16.0.1 (photo search)
   usage statistics to Google (its datatransport CCT backend) is removed from
   the app, so no statistics are sent.
 
-AndroidX libraries (incl. AndroidX Core 1.13.1) and the Kotlin standard
-library
+AndroidX libraries (incl. AndroidX Core 1.13.1 and AndroidX WebKit 1.18.0) and
+the Kotlin standard library
   © The Android Open Source Project and JetBrains s.r.o.
   Licence: Apache License 2.0 (Apache-2.0.txt)
 

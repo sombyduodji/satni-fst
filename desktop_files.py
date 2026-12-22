@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 EXTS = (".satni", ".satnibackup", ".satnivoices")
-MAX_BYTES = 5_000_000
+MAX_BYTES = 20_000_000  # suurin varmuuskopio ~8 milj. merkkiä, saamen kirjaimet 2 tavua (sovellustesti 19.12.)
 MIME = {".satni": "application/x-satni-list", ".satnibackup": "application/x-satni-backup", ".satnivoices": "application/x-satni-voices"}
 NAMES = {".satni": "Sátni FST word list", ".satnibackup": "Sátni FST backup", ".satnivoices": "Sátni FST voices"}
 
@@ -34,6 +34,14 @@ def read_text(path):
             return f.read()
     except OSError:
         return None
+
+
+def read_fail(path):
+    """Miksi read_text palautti None: "big" (yli MAX_BYTES) tai "read" (lukuvirhe)."""
+    try:
+        return "big" if os.path.getsize(path) > MAX_BYTES else "read"
+    except OSError:
+        return "read"
 
 
 def launch_command():

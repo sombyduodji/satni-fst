@@ -1,6 +1,39 @@
 /* Service worker: sovellus ja sanakirja toimivat ilman verkkoyhteyttä ensimmäisen käynnin jälkeen.
    Kun tiedostoja päivitetään, kasvata VERSION, jolloin selaimet hakevat uudet tiedostot. */
-const VERSION = "satni-v1319";  // v1319: käyttäjän päätökset 18.12. (Motorola/OnePlus): kesken jääneen pelin uudelleenaloitus nimeää ja aloittaa pelin, kellonajat eivät ole sanoja, Marjat ruoan luona, boadatgo ja norjan mana, perusmuodon selite, harjoitus pysyy tauolla Seuraavalla, Lause piilottaa väärän suunnan käännöksen, ei pistettä väärän yrityksen jälkeen
+const VERSION = "satni-v1352";  // v1352: swBlob hakee ladatun saamen sanaäänen tarkalla osoitteella odottamatta koko välimuistin avainlistaa (käyttäjä 22.12.)
+// v1351: ladattujen sanaäänien avaimet luetaan taustalla käynnistyksen jälkeen
+// v1350: Divvunin puhepalvelulle 15 s aikakatkaisu ja oma viesti (käyttäjä 21.12.)
+// v1349: asetusalasivun pitkä yksisanainen otsikko pienennetään myös leveyden mukaan
+// v1348: saamen sanaäänten 35 000 -tason kokoarvio
+// v1347: asetusalasivun otsikko sovitetaan Takaisin-painikkeen näyttämisen jälkeen
+// v1346: asetusalasivun otsikko mitataan ilman line-clampia (suuri fonttikoko)
+// v1345: pienet korjaukset (yksikkö 1 äänite, suuri fonttikoko, lukuvirheen viesti, Top-tason kokoarvio)
+// v1344: äänipakettien päivitystarkistus palaa heti, kun selain on offline-tilassa
+// v1343: lisenssit: AndroidX WebKit (Android-sovelluksen verkkorajaus)
+// v1342: tyhjä äänitiedosto: viesti heti ilman palautusikkunaa
+// v1341: Máhtte/Sunná Tarkista päivitykset ilman verkkoa kertoo sen, vaikka luettelo olisi jo muistissa
+// v1340: "Laitteella ei ole ladattuja ääniä" taas oikein äänten tallennuksessa (d2e9dda4 käytti samaa avainta)
+// v1339: viestit: liian suuri tai lukukelvoton avattu tiedosto (työpöytä, Android), tyhjä äänitiedosto, äänten palautuksen tallennusvirhe käännettynä; saamen tason koko-arvio ilman luetteloa
+// v1338: suurin fonttikoko Androidissa: äänten nimet eivät katkea (--tz), peliasetusten kielipainike rivittyy
+// v1337: varmuuskopion Korvaa-palautus pitää omat listat 200 listan ja 500 sanan rajoissa
+// v1336: saamen sanaäänten luetteloa ei haeta Asetukset → Ääni -sivun avaamisesta (ei verkkokutsuja ilman pyyntöä)
+// v1335: varmuuskopion yhdistäminen pysyy 200 listassa ja 500 sanassa listaa kohden; ilmoitus, jos jotain jäi pois
+// v1334: saamen Tarkista päivitykset ilman verkkoa kertoo sen (ei "Ajan tasalla"); varmuuskopion palautus perutaan kokonaan, jos tila loppuu (käännetty viesti); työpöytä: rikkinäinen .satnibackup ja liian suuri tiedosto saavat viestin
+// v1333: omat listat haetaan sanakirjasta 400 sanan erinä (200 × 500 sanaa jäädytti Android-käynnistyksen minuuteiksi); suurin fonttikoko: äänten nimet ja kielivalitsin
+// v1332: saamen sanaäänten Top 30 000 näkyy heti (luettelo haetaan taustalla) ja koko-arvio luettelon todellisista koista (168 -> 197 Mt)
+// v1331: sovelluksen oma suurin varmuuskopio (200 listaa × 500 sanaa, ~8 milj. merkkiä) palautuu: rajat 16 milj. / 8 milj. (web), 20 Mt (Android, työpöytä)
+// v1330: isot sanaäänivälimuistit 16 osaan (Chromen Cache.keys() "Operation too large" yli ~19 000 leikkeellä: ladatut äänet eivät soineet, saame Divvunilta, offline ei toiminut); offline-haku ensin sovelluksen välimuisteista
+// v1329: puhelimen näppäimistö sulkeutuu taas haun Enterin jälkeen (beta.8-puhelintesti, regressio 1.5.2:sta)
+// v1328: saamen sanaäänten tasot s/words.json:sta kaikissa versioissa (Top 30 000 sovelluksiin, käyttäjä 19.12.); oman listan uusintapainikkeen määrä
+// v1327: oman listan saamen äänten lataus lopettaa offline-tilassa tai 3 peräkkäisen virheen jälkeen (sovellustesti dev.125, B1)
+// v1326: NOTICES.txt: pelien ja kellon saamenkieliset äänet Biret, Máhtte ja Sunná (Windows-testi dev.125, 3e)
+// v1325: Lause alkaa uudella käynnistyksellä tyhjänä, "Palauta edellinen lause" fi/nb/en; ×-tyhjennyksen voi palauttaa (käyttäjä 19.12.)
+// v1324: kirjoitusvirhelista esiladataan kielen vaihdon jälkeen, ilmoitus-elementti luodaan uudelleen jos se katosi ikkunan mukana, DEV-äänien isäntä tarkka nimi (yötestin kovennukset 19.12.)
+// v1323: keydown ilman key-arvoa (Chromen automaattinen täyttö, synteettiset tapahtumat) ei kaada hakusivun kirjoitusohjausta (yötesti 19.12.)
+// v1322: sanaäänten lataus lopettaa ilman verkkoa (24 peräkkäistä virhettä tai offline) kuten äänipaketit (yötesti 19.12.)
+// v1321: pelivalikon laatat osion omassa järjestyksessä kuten Sanastoissa (Marjat Ruoan jälkeen; Luonto alkaa Säästä kuten Sanastoissa)
+// v1320: kirjoituspeli ei anna pisteitä väärän yrityksen jälkeen (sama sääntö kuin valintapelissä), ajastetun pelin sääntöteksti fi/nb/en
+// v1319: käyttäjän päätökset 18.12. (Motorola/OnePlus): kesken jääneen pelin uudelleenaloitus nimeää ja aloittaa pelin, kellonajat eivät ole sanoja, Marjat ruoan luona, boadatgo ja norjan mana, perusmuodon selite, harjoitus pysyy tauolla Seuraavalla, Lause piilottaa väärän suunnan käännöksen, ei pistettä väärän yrityksen jälkeen
 // v1318: Motorola/OnePlus 18.12.: Lauseen kielivihje pois tyhjennettäessä, listan yhdistäminen kertoo mitä mahtuu, vieraan linkin jako kertoo, äänipaketin koko sama tekstissä ja napissa, nb Øving
 // v1317: työpöytätesti dev.113 (G8): Esc pelin "Katso sanasto" -listasta palaa pelin tulokseen eikä etusivulle
 // v1316: puhelintesti dev.113: harjoitus Máhtten/Sunnán äänellä soittaa valitun äänen (CSP connect-src blob:), pelivalikon äänikytkin koskee valittua pelitapaa
@@ -116,7 +149,7 @@ self.addEventListener("activate", (event) => {
   // Poistetaan vanhojen versioiden välimuistit (sanakirja ja ääntämiset säilyvät)
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => ![VERSION, DATA_CACHE, AUDIO_CACHE, "satni-tts", "satni-words", "satni-sme-words"].includes(k) && !k.startsWith("satni-voice-")).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => ![VERSION, DATA_CACHE, AUDIO_CACHE, "satni-tts", "satni-words", "satni-sme-words"].includes(k) && !k.startsWith("satni-voice-") && !/^satni-(sme-)?words~[0-9a-f]$/.test(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -173,7 +206,11 @@ self.addEventListener("fetch", (event) => {
         return response;
       })
       // index.html vain sivun avaukselle: muuten puuttuva tiedosto (esim. licenses/desktop/files.txt) saisi sivun HTML:n
-      .catch(() => caches.match(event.request, { ignoreSearch: true })
-        .then((r) => r || (event.request.mode === "navigate" ? caches.match("index.html") : Response.error())))
+      // Ilman verkkoa ensin sovelluksen omista välimuisteista (beta.8-äänitesti 19.12.: caches.match kävi läpi myös ladatut
+      // sanaäänet, ~147 000 merkintää, ja offline-avaus kesti ~60 s)
+      .catch(async () => {
+        for (const n of [VERSION, DATA_CACHE, AUDIO_CACHE]) { const r = await (await caches.open(n)).match(event.request, { ignoreSearch: true }); if (r) return r; }
+        return event.request.mode === "navigate" ? ((await (await caches.open(VERSION)).match("index.html")) || caches.match("index.html")) : Response.error();
+      })
   );
 });

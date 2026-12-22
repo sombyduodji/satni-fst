@@ -124,6 +124,12 @@
         <meta-data
             android:name="android.webkit.WebView.MetricsOptOut"
             android:value="true" />
+        <!-- 3) WebView:n Safe Browsing (verkkotarkastus 19.12.): jokainen käynnistys sitoi Google Play -palveluiden
+                Safe Browsing -palvelun, joka otti yhteyden safebrowsing.googleapis.com:iin. Sovellus lataa vain omia
+                sivujaan (appassets), joten tarkistus ei suojaa mitään; pois, ettei käynnistys ota yhteyttä Googleen. -->
+        <meta-data
+            android:name="android.webkit.WebView.EnableSafeBrowsing"
+            android:value="false" />
         <service
             android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
             tools:node="merge">

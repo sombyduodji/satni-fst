@@ -747,6 +747,8 @@
       <textarea id="lause-input" rows="2" maxlength="300" data-i18n-placeholder="lausePlaceholder"></textarea>
       <button type="button" id="lause-clear" class="lause-clear" data-i18n-title="lauseClear" data-i18n-aria="lauseClear" hidden>×</button>
     </div>
+    <!-- Uusi käynnistys alkaa tyhjällä (käyttäjä 19.12.): edellinen lause palautettavissa (lauseet.js: lausePrevShow) -->
+    <p id="lause-prev" class="lause-prev" hidden><button type="button" class="chip-btn"><span aria-hidden="true">↺</span> <span data-i18n="lausePrev">Palauta edellinen lause</span></button> <span class="lause-prev-t"></span></p>
     <!-- Pituusraja (käyttäjätesti 2026-11-30: 500 sanaa jäädytti näkymän 106 s): näkyy, kun raja on täynnä -->
     <p id="lause-limit" class="set-note" data-i18n="lauseLimit" hidden></p>
     <!-- Hidas laite ja pitkä saamenkielinen teksti (yötesti 09.12.: 300 merkkiä jumitti 5–58 s): käännös napautuksella -->

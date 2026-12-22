@@ -3,7 +3,7 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
-## 1.6.0 — ikke utgitt
+## 1.6.0 — 2026-12-22
 
 - **Brukerveiledning i appen** (*Mer → Brukerveiledning*): hurtigguide og full veiledning på finsk, norsk og engelsk, med innholdsfortegnelse og *Åpne*-knapper som tar deg rett til riktig side.
 - **Lause på engelsk:** setningsoversettelse virker nå også med engelsk brukergrensesnitt (engelsk → nordsamisk og nordsamisk → engelsk).
@@ -19,7 +19,12 @@ Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.c
 - **Søk:** et sammensatt ord skrevet med bindestreker blir funnet (*boazo-guohtun* → *boazoguohtun*). En delt ordlenke (…/app/#/sana/…) åpner ordkortet i appen.
 - **Lause:** *Mun* med stor forbokstav midt i en setning blir oversatt, en tankestrek mellom ord beholdes, og de andre betydningene av et verb tilbys i samme form (*Mii mannat* → *vi går*, *vi reiser*).
 - **Brukerveiledning:** hvordan du legger nettappen på Hjem-skjermen på iPhone og iPad.
-- Rettelser: bunnlinjen kommer tilbake etter at tastaturet lukkes i mobilnettlesere; ingen fokusring på en fane etter Tilbake-tasten; Esc lukker hjelpe- og innstillingsvinduer først; et dobbelttrykk på *Neste* i Øving hopper ikke lenger over et kort; lyttespillet tilbyr egne lister med nedlastet lyd; listens *Spill*-knapp starter det valgte spillet; språkvalget ved første oppstart kan ikke lukkes uten å velge; bunnlinjens tekster får plass igjen etter endret tekststørrelse; et langt trykk fjerner et ord fra menyhistorikken på Android; spillstatistikken sier *beste resultat*.
+- **Nedlastede lyder:** store lydnedlastinger (over ca. 19 000 klipp) virker igjen i Chrome, på Android og i skrivebordsappene. Lydene lagres nå i 16 deler, og tidligere nedlastinger flyttes automatisk én gang. Det første ordet du lytter til etter oppstart venter ikke lenger på listen over nedlastede lyder, og nye størrelser for samiske ordlyder vises så snart de er publisert.
+- **Uten nett:** oppdateringssjekker sier at det ikke er forbindelse i stedet for *Oppdatert*, og lydnedlastinger stopper med en gang når forbindelsen blir borte og tilbyr *Prøv igjen*. Divvuns tale gir opp etter 15 sekunder med egen melding.
+- **Personvern (Android):** appen kontakter bare sine egne adresser. Nettleserkomponentens egne Google-oppslag og Safe Browsing-kontroller er slått av; personvernsiden beskriver dette.
+- **Sikkerhetskopier og filer:** tydelige meldinger om filer som er for store, uleselige eller skadet, og om gjenopprettinger som mislykkes. En mislykket *Erstatt*-gjenoppretting angres, så dataene dine blir værende.
+- **Lause** starter med en tom setning; *Hent forrige setning* henter den forrige tilbake.
+- Rettelser: bunnlinjen kommer tilbake etter at tastaturet lukkes i mobilnettlesere; ingen fokusring på en fane etter Tilbake-tasten; Esc lukker hjelpe- og innstillingsvinduer først; et dobbelttrykk på *Neste* i Øving hopper ikke lenger over et kort; lyttespillet tilbyr egne lister med nedlastet lyd; listens *Spill*-knapp starter det valgte spillet; språkvalget ved første oppstart kan ikke lukkes uten å velge; bunnlinjens tekster får plass igjen etter endret tekststørrelse; et langt trykk fjerner et ord fra menyhistorikken på Android; spillstatistikken sier *beste resultat*; skrivespillet gir ikke poeng etter et feil forsøk; tastaturet lukkes etter søk med Enter; innstillingstitler og tekster får plass også med største tekststørrelse; 16 korte samiske uttaler som ender på -s er klippet på nytt, så slutt-*s* høres.
 
 ## 1.5.3 — 2026-12-17
 

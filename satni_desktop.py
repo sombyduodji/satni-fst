@@ -391,12 +391,20 @@ class MainWindow(QMainWindow):
                 self.page.runJavaScript("window.vxOpenNative && vxOpenNative()")
             return
         text = desktop_files.read_text(path)
-        if text is None:
-            return
+        name = os.path.basename(path)
         if not self.loaded:
-            self.pending_file = text
+            self.pending_file = (text, name, path)
             return
-        self.page.runJavaScript(f"window.omOpenFileText && omOpenFileText({json.dumps(text)})")
+        self.deliver_file(text, name, path)
+
+    def deliver_file(self, text, name, path):
+        if text is None:
+            # Liian suuri tai lukukelvoton: oma viesti sivulle eikä hiljainen ohitus (Windows-testi 19.12.: yli 20 Mt:n
+            # tiedosto ei tehnyt mitään; AppImage-testi 19.12.: yli 20 Mt:n varmuuskopio sanoi "ei Sátni FST:n tiedosto")
+            kind = desktop_files.read_fail(path)
+            self.page.runJavaScript(f"window.omOpenFileFail && omOpenFileFail({json.dumps(kind)})")
+            return
+        self.page.runJavaScript(f"window.omOpenFileText && omOpenFileText({json.dumps(text)}, {json.dumps(name)})")
 
     def bring_to_front(self):
         if self.isMinimized():
@@ -426,8 +434,8 @@ class MainWindow(QMainWindow):
             return
         self.loaded = True
         if ok and self.pending_file is not None:
-            text, self.pending_file = self.pending_file, None
-            self.page.runJavaScript(f"window.omOpenFileText && omOpenFileText({json.dumps(text)})")
+            (text, name, path), self.pending_file = self.pending_file, None
+            self.deliver_file(text, name, path)
         if ok and self.pending_voices:
             self.pending_voices = False
             self.page.runJavaScript("window.vxOpenNative && vxOpenNative()")

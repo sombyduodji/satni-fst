@@ -3,7 +3,7 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
-## 1.6.0 — julkaisematon
+## 1.6.0 — 2026-12-22
 
 - **Käyttöohje sovelluksessa** (*Lisää → Käyttöohje*): pikaopas ja koko ohje suomeksi, norjaksi ja englanniksi, sisällysluettelo ja *Avaa*-painikkeet, jotka vievät suoraan oikealle sivulle.
 - **Lause englanniksi:** lauseiden kääntäminen toimii nyt myös englanninkielisellä käyttöliittymällä (englanti → pohjoissaame ja pohjoissaame → englanti).
@@ -19,7 +19,12 @@ Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/so
 - **Haku:** tavuviivoin kirjoitettu yhdyssana löytyy (*boazo-guohtun* → *boazoguohtun*). Jaettu sanalinkki (…/app/#/sana/…) avaa sanakortin sovelluksessa.
 - **Lause:** isolla kirjoitettu *Mun* keskellä lausetta käännetään, sanojen välinen ajatusviiva säilyy, ja verbin muut merkitykset tarjotaan samassa muodossa (*Mii mannat* → *menemme*, *kuljemme*).
 - **Käyttöohje:** miten selainversion saa iPhonen ja iPadin Koti-valikkoon.
-- Korjauksia: alapalkki palaa näppäimistön sulkeuduttua puhelimen selaimessa; välilehdelle ei jää kohdistuskehää Takaisin-näppäimen jälkeen; Esc sulkee ensin ohje- ja asetusikkunat; Harjoituksen *Seuraava*-painikkeen tuplanapautus ei ohita korttia; kuuntelupeli tarjoaa omat listat, joiden sanoille on ladattu ääni; listan *Pelaa*-painike aloittaa valitun pelin; ensimmäisen käynnistyksen kielivalintaa ei voi sulkea valitsematta; alapalkin tekstit mahtuvat taas tekstikoon vaihtuessa; pitkä painallus poistaa sanan valikon historiasta Androidissa; pelitilastossa lukee *paras tulos*.
+- **Ladatut äänet:** suuret äänilataukset (yli noin 19 000 leikettä) toimivat taas Chromessa, Androidissa ja työpöytäsovelluksissa. Äänet tallennetaan nyt 16 osaan, ja aiemmat lataukset siirretään kerran automaattisesti. Ensimmäinen kuuntelu käynnistyksen jälkeen ei enää odota ladattujen äänten luetteloa, ja saamen sanaäänten uudet koot näkyvät heti, kun ne julkaistaan.
+- **Ilman verkkoa:** päivitystarkistus kertoo, ettei yhteyttä ole, eikä näytä *Ajan tasalla*, ja äänten lataus pysähtyy heti yhteyden katketessa ja tarjoaa *Yritä uudelleen*. Divvunin puhe lopettaa yrittämisen 15 sekunnin jälkeen omalla viestillä.
+- **Yksityisyys (Android):** sovellus ottaa yhteyttä vain omiin osoitteisiinsa. Selainkomponentin omat Google-haut ja Safe Browsing -tarkistukset ovat pois päältä; tietosuojasivu kertoo tästä.
+- **Varmuuskopiot ja tiedostot:** selkeät viestit liian suurista, lukukelvottomista tai vioittuneista tiedostoista ja epäonnistuneista palautuksista. Epäonnistunut *Korvaa*-palautus perutaan, joten tietosi säilyvät.
+- **Lause** alkaa tyhjällä lauseella; *Palauta edellinen lause* tuo edellisen takaisin.
+- Korjauksia: alapalkki palaa näppäimistön sulkeuduttua puhelimen selaimessa; välilehdelle ei jää kohdistuskehää Takaisin-näppäimen jälkeen; Esc sulkee ensin ohje- ja asetusikkunat; Harjoituksen *Seuraava*-painikkeen tuplanapautus ei ohita korttia; kuuntelupeli tarjoaa omat listat, joiden sanoille on ladattu ääni; listan *Pelaa*-painike aloittaa valitun pelin; ensimmäisen käynnistyksen kielivalintaa ei voi sulkea valitsematta; alapalkin tekstit mahtuvat taas tekstikoon vaihtuessa; pitkä painallus poistaa sanan valikon historiasta Androidissa; pelitilastossa lukee *paras tulos*; kirjoituspeli ei anna pistettä väärän yrityksen jälkeen; näppäimistö sulkeutuu Enterillä haun jälkeen; asetusten otsikot ja tekstit mahtuvat suurimmallakin tekstikoolla; 16 lyhyttä -s-loppuista saamen ääntämistä leikattiin uudelleen, niin että loppu-*s* kuuluu.
 
 ## 1.5.3 — 2026-12-17
 

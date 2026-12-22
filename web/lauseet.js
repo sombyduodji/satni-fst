@@ -71,6 +71,30 @@ function lauseDir() {
   return lause.dir;
 }
 const lauseKey = (dir) => (dir === "sme" ? "satni-lause-sme" : settings.uiLang === "nb" ? "satni-lause-nb" : settings.uiLang === "en" ? "satni-lause-en" : "satni-lause");
+// Uusi käynnistys alkaa tyhjällä Lauseella (käyttäjä 19.12.): edellisen istunnon tekstit siirtyvät "-prev"-avaimiin, ja
+// "Palauta edellinen lause" tuo ne takaisin. Saman istunnon aikana (sessionStorage: sivun uudelleenlataus, suunnan ja
+// kielen vaihto) teksti säilyy kuten ennen. ×-tyhjennys tallentaa tyhjennetyn tekstin edelliseksi, joten senkin voi palauttaa.
+(() => {
+  try {
+    if (sessionStorage.getItem("satni-lause-live")) return;
+    for (const k of ["satni-lause", "satni-lause-nb", "satni-lause-en", "satni-lause-sme"]) {
+      const v = localStorage.getItem(k);
+      if (v && v.trim()) { localStorage.setItem(k + "-prev", v); localStorage.setItem(k, ""); }
+    }
+    sessionStorage.setItem("satni-lause-live", "1");
+  } catch (e) { /* yksityinen tila: ei tallennusta, Lause alkaa joka tapauksessa tyhjänä */ }
+})();
+function lauseSavePrev(dir, text) {
+  if (text && text.trim()) try { localStorage.setItem(lauseKey(dir) + "-prev", text); } catch (e) { /* yksityinen tila */ }
+}
+function lausePrevShow() {
+  const row = $("lause-prev"), input = $("lause-input");
+  if (!row || !input) return;
+  let p = "";
+  try { p = localStorage.getItem(lauseKey(lauseDir()) + "-prev") || ""; } catch (e) { /* yksityinen tila */ }
+  row.hidden = !!input.value.trim() || !p.trim();
+  if (!row.hidden) { const s = p.trim().replace(/\s+/g, " "); row.querySelector(".lause-prev-t").textContent = s.length > 70 ? s.slice(0, 67) + "…" : s; }
+}
 // Norja -> saame (lauseet-nb.js, käyttäjä 08.12.): suunta "fi" tarkoittaa omaa kieltä -> saame; norjaksi oma kone
 const lauseNbOwn = () => (settings.uiLang === "nb" || (settings.uiLang === "en" && typeof lauseEnTranslate === "function")) && lauseDir() === "fi" && typeof lauseNbTranslate === "function";
 function renderLauseNb(force) {
@@ -101,6 +125,7 @@ function renderLauseNb(force) {
 }
 function renderLauseDir() {
   const d = lauseDir(), fi = lauseUiOk();
+  lausePrevShow();
   $("lause-dir").hidden = !fi;
   if (d !== "sme" && $("lause-go-row")) $("lause-go-row").hidden = true;
   for (const b of $("lause-dir").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.dir === d));
@@ -1580,7 +1605,7 @@ function openLause() {
   }
   lauseFocus(input);
 }
-function lauseClear() { $("lause-clear").hidden = !$("lause-input").value; }
+function lauseClear() { $("lause-clear").hidden = !$("lause-input").value; lausePrevShow(); }
 function lauseFocus(input) {
   // Näppäimistö aukeaa vain, kun käyttäjä napauttaa tekstikenttää (käyttäjä 15.12.): välilehden avaus tai suunnan vaihto ei
   // tuo sitä esiin. Tietokoneella (hiiri, ei kosketusta) kohdistus säilyy, koska se ei peitä mitään.
@@ -1981,7 +2006,15 @@ function bindLause() {
     }, lauseDir() === "sme" && $("lause-input").value.length > 120 ? 700 : 300);  // pitkä saamenkielinen teksti: odotetaan kirjoitustaukoa pidempään
   };
   // Puhelimen näppäimistö: viimeinen sana voi olla vielä kesken (alleviivattu), joten luetaan myös sanan valmistuttua
-  $("lause-input").oninput = () => { $("lause-clear").hidden = !$("lause-input").value; lauseLimitNote(); lauseGrow(); reparse(); };
+  $("lause-input").oninput = () => { $("lause-clear").hidden = !$("lause-input").value; lausePrevShow(); lauseLimitNote(); lauseGrow(); reparse(); };
+  if ($("lause-prev")) $("lause-prev").querySelector("button").onclick = () => {
+    let p = "";
+    try { p = localStorage.getItem(lauseKey(lauseDir()) + "-prev") || ""; } catch (e) { /* yksityinen tila */ }
+    if (!p.trim()) return;
+    const input = $("lause-input");
+    input.value = p.slice(0, 300); input.dataset.dir = lauseDir();
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  };
   // × tyhjentää lauseen, sanojen valinnat ja tallennetun lauseen; kenttä saa kohdistuksen (näppäimistö auki)
   $("lause-go").onclick = () => {  // Käännä: pitkä teksti tai peruttu käännös; latausmerkki näkyy ennen raskasta käännöstä
     clearTimeout(timer);
@@ -2001,7 +2034,9 @@ function bindLause() {
   };
   $("lause-clear").onclick = () => {
     clearTimeout(timer); lauseCancel(true); $("lause-go-row").hidden = true;
+    lauseSavePrev(lauseDir(), $("lause-input").value);
     $("lause-input").value = "";
+    lausePrevShow();  // tyhjennetyn lauseen voi palauttaa
     if (lauseDir() === "sme") {
       renderLauseSme();
       try { localStorage.setItem(lauseKey("sme"), ""); } catch (e) { /* yksityinen tila */ }
