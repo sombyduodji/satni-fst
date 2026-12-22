@@ -108,6 +108,7 @@ function renderHome() {
     ${homeList(t("favourites").replace(/^★\s*/, "★ "), favs, settings.favourites.length, "favourites")}
     ${homePxCard()}
     <button type="button" class="home-auta" data-puu-open>${'<span class="home-ic i-help">' + svg("help") + "</span>"}<span><b>${esc(t("puuHelp"))}</b></span><span class="home-ar" aria-hidden="true">›</span></button>`;
+  requestAnimationFrame(() => typeof fitWodWord === "function" && fitWodWord());  // pitkä päivän sana mahtumaan (130 %)
   for (const b of box.querySelectorAll("[data-puu-open]")) b.onclick = () => openPuuttuvat();
   const nb = box.querySelector("[data-home-next]"); if (nb && nx) nb.onclick = (e) => { e.stopPropagation(); nx.go(); };
 }
@@ -139,7 +140,9 @@ async function homePxRun(b, auto) {
   // Automaattisesta latauksesta ilmoitus vain onnistuessa; keskeytyessä kortti tarjoaa painiketta
   // Ensikäynnistyksen kielivalinnan aikana ilmoitus vasta valinnan jälkeen ja valitulla kielellä (UI-katselmus 10.12.)
   const fr = $("first-run");
-  const say = () => toast(t(ok ? "pxCardDone" : "pxCardFail"));
+  // Toinen ilmoitus näkyvissä (esim. jaetun linkin viesti ensikäynnillä): tämä vasta sen jälkeen, ei päälle (verkkotesti 18.12.)
+  let waits = 0;
+  const say = () => { const el = $("toast"); if (el && !el.hidden && waits++ < 10) { setTimeout(say, 1500); return; } toast(t(ok ? "pxCardDone" : "pxCardFail")); };
   if (ok || !auto) { if (fr?.open) fr.addEventListener("close", say, { once: true }); else say(); }
   if (ok && typeof pxRefresh === "function") pxRefresh();
   if ($("home-box")) renderHome();

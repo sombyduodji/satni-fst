@@ -168,10 +168,18 @@ LIST_GAMES = {"daytime": "aika", "family": "suku", "weather": "saa", "pronouns":
               # Omistusliitteet (omistus.py, 2026-11-30)
               "possessive": "omistus",
               # Joulu (joulu.py, opettajan lista, käyttäjä 2026-12-09): yksi peli kolmesta listasta
-              "christmas": ("joulu", "jouluruoka", "joulukoriste")}
+              "christmas": ("joulu", "jouluruoka", "joulukoriste"),
+              # Porot ja poronhoito, Koulu (poronhoito.py, koulu.py, käyttäjä 2026-12-15): yksi peli kummastakin ryhmästä
+              "reindeer": ("porot", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta"),
+              "school": ("koulu", "koulupaiva", "koulutavarat", "kouluverbit"),
+              # Sápmi (sapmi.py, 15.12.): kansat, maat, kielet ja paikkoja
+              "sapmi": ("sapmi", "kielet", "paikat", "luontopaikat"),
+              # Duodji ja luohti, Maisema (sapmi.py, 15.12.)
+              "traditions": ("duodji", "luohti"), "landscape": "maisema"}
 LIST_GAME_SKIP = {"miessi", "čearpmat", "Buori iehčanasvuođabeaivvi!", "golle-", "silba-"}  # + joulun yhdyssanan alkuosat  # itsenäisyyspäivä vain suomeksi (07.12.)
 # Pienet pelit isompien osaksi (käyttäjä 05.12.): Porot Eläimiin, Tämä ja se Lähellä ja kaukana -peliin
-MERGE_INTO = {"animals": "porot", "nearfar": "tamajase"}
+# Porot omaan peliinsä (reindeer) 15.12., ei enää Eläimiin
+MERGE_INTO = {"nearfar": "tamajase"}
 # Sukulaissanat pelissä sanakirjan tarkalla merkityksellä (dict-sme-fin ja norjan käyttörajoitukset "om mors eldre
 # søster" jne.), muuten kysymyksessä olisi kaksi oikeaa vastausta (täti, setä; käyttäjä hyväksyi 2026-11-26)
 KIN = {"goaski": ("äidin vanhempi sisar", "mors eldre søster", "mother's elder sister"),
@@ -222,7 +230,8 @@ def list_game(lst):
         fi, nb, en = base((r.get("fi") or [""])[0]), base((r.get("nb") or [""])[0]), base((r.get("en") or [""])[0])
         if sme in KIN:
             fi, nb, en = KIN[sme]
-        if fi and nb:
+        # Norjannos voi puuttua (badjealmmái, 16.12.): peli näyttää sanan suomeksi ja englanniksi, norjaksi ohittaa
+        if fi:
             out.append([sme, fi, nb, en])
     return out
 

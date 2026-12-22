@@ -16,6 +16,7 @@ function sanastoRestoreScroll(key) {
   body.scrollTop = y;
   if (y) requestAnimationFrame(() => { body.scrollTop = y; });
 }
+let sanastoFromCard = false;  // lista avattiin sanakortin Listoissa-linkistä (sulkeminen palaa kortille)
 let sanastoCardHash = null;   // sanakortti, jolta palattiin listaan: näkymän sulkeminen vie aloitussivulle, ei kortille
 
 const SANASTO_ICON = {
@@ -61,11 +62,18 @@ const SANASTO_ICON = {
   family: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1-4 3-4s3 1.5 3 4"/>',
   palette: '<path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.5-1.5 0-1-.8-1.4-.8-2.3 0-.9.7-1.7 1.7-1.7H17a4 4 0 004-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   deer: '<path d="M12 21v-6M8.5 13c1 1.5 2 2 3.5 2s2.5-.5 3.5-2M8.5 13c-1-1-1.5-2.5-1-4M15.5 13c1-1 1.5-2.5 1-4M7.5 9C5 8 4 6 4 3M7.5 9c0-2 1-3.5 2.5-4.5M6 6l-2 0M16.5 9c2.5-1 3.5-3 3.5-6M16.5 9c0-2-1-3.5-2.5-4.5M18 6h2"/>',
+  // Suopunki, koulu ja kirja (15.12.)
+  lasso: '<ellipse cx="13" cy="8" rx="7.5" ry="4.5"/><path d="M7.5 11c-1.5 2-2 4.5-1 6.5s3.5 3 5 2.5M5.5 9.5L3 21"/>',
+  school: '<path d="M3 10l9-5.5 9 5.5"/><path d="M5 9v10.5h14V9"/><path d="M10 19.5v-4.5h4v4.5"/><path d="M12 4.5V2"/><path d="M12 2h3v2h-3"/>',
+  book: '<path d="M4 5.5c2.5-1 5.5-1 8 .5v14c-2.5-1.5-5.5-1.5-8-.5z"/><path d="M20 5.5c-2.5-1-5.5-1-8 .5v14c2.5-1.5 5.5-1.5 8-.5z"/>',
   fish: '<path d="M21 12c-2.5-3.5-5.5-5-9-5-2.6 0-4.6 1.3-6 3L3 8v8l3-2c1.4 1.7 3.4 3 6 3 3.5 0 6.5-1.5 9-5z"/><circle cx="16.5" cy="11" r="1" fill="currentColor" stroke="none"/>',
   snow: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>',
   person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
   question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17v.5"/>',
   star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  // Luohti ja maisema (15.12.): nuotti, tunturi
+  note: '<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  mountain: '<path d="M2.5 19.5l7-12 4.5 7 2.5-3.5 5 8.5z"/><path d="M7 11.5l2.5 1.5 2-1.5"/>',
   greet: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
 };
 const sanastoSvg = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -110,11 +118,24 @@ function openSanastot() {
     .catch(() => { $("sanasto-body").textContent = t("loadFailed", "sanastot.json"); });
 }
 
+// Käyttöliittymän kieli vaihtui Sanastojen ollessa auki: piirretään uudelleen, vieritys säilyy (koko testi 14.12.:
+// jäi edelliselle kielelle sulkemiseen asti). Harjoittelu piirtää omansa (harjLangChanged).
+function sanastoLangChanged() {
+  if ($("sanasto-view").hidden || !sanastot || ($("harj") && !$("harj").hidden)) return;
+  const y = window.scrollY;
+  closeFormPop();
+  if (sanastoAuki) renderSanasto(sanastoAuki); else renderSanastoGrid();
+  window.scrollTo(0, y);
+}
 // Takaisin-ele ja Esc: ensin lista -> yleisnäkymä, sitten näkymä kiinni
 function closeSanastot() {
   if ($("sanasto-view").hidden) return false;
   sanastoStopAudio();
   if (closeFormPop()) return true;  // takaisin-ele sulkee ensin sanan kuplan
+  // Sanakortin Listoissa-linkistä avattu lista: suoraan takaisin kortille (Androidin takaisin-ele, puhelintesti 17.12. L06)
+  if (sanastoAuki && sanastoFromCard) { sanastoAuki = null; hideSanastot(); return true; }
+  // Pelin tuloksen "Katso sanasto": takaisin tulokseen (Windows-kierros 18.12.: Esc vei etusivulle)
+  if (sanastoAuki && window.sanastoFromGame) { window.sanastoFromGame = false; sanastoAuki = null; hideSanastot(); if (typeof openPeli === "function") openPeli(); return true; }
   if (sanastoAuki) { sanastoAuki = null; renderSanastoGrid(); } else hideSanastot();
   return true;
 }
@@ -123,6 +144,8 @@ function closeSanastot() {
 // listasta avatun kortin taakse: näkyviin kortti, jolta sanastot avattiin, tai aloitussivu, kuten verkkoversiossa
 // (käyttäjä 2026-11-22; ennen kortti korvattiin aina aloitussivulla).
 function hideSanastot() {
+  sanastoFromCard = false;
+  window.sanastoFromGame = false;
   sanastoStopAudio();
   const was = !$("sanasto-view").hidden;
   $("sanasto-view").hidden = true;
@@ -140,10 +163,17 @@ function hideSanastot() {
 // muutama saamen sana esimakuna ja sanojen määrä.
 const APU_LISTS = ["tamajase", "taallajatuolla", "aikasanat", "sidesanat"];
 const SANASTO_GROUPS = [
-  { id: "perus", color: "yellow", lists: ["luvut", "varit", "kysymykset", "verbit", "tamajase", "lahellajakaukana", "sidesanat"] },
+  // Aiheiden uudistus (käyttäjä 15.12.): kielioppisanat omaan ryhmäänsä, Porot ja poronhoito, Työ ja perinteet, Koulu.
+  // Listojen tunnisteet ennallaan (jaetut linkit, harjoituksen edistyminen ja pelien tulokset säilyvät)
+  { id: "perus", color: "yellow", lists: ["luvut", "varit", "kysymykset", "tervehdykset", "verbit", "sidesanat"] },
+  { id: "lauseet", color: "red", lists: ["pronominit", "omistus", "leat", "tamajase", "lahellajakaukana", "taallajatuolla", "suunnat"] },
   { id: "aika", color: "blue", lists: ["viikonpaivat", "kuukaudet", "vuodenajat", "aika", "kellonajat", "aikasanat"] },
-  { id: "ihmiset", color: "red", lists: ["suku", "pronominit", "omistus", "leat", "tervehdykset", "keho", "vaatteet", "tunteet"] },
-  { id: "luonto", color: "green", lists: ["suunnat", "taallajatuolla", "saa", "porot", "elaimet", "kasvit", "kalastus"] },
+  { id: "ihmiset", color: "red", lists: ["suku", "keho", "vaatteet", "tunteet"] },
+  { id: "luonto", color: "green", lists: ["saa", "elaimet", "kasvit", "maisema"] },
+  { id: "sapmi", color: "blue", lists: ["sapmi", "kielet", "paikat", "luontopaikat"] },
+  { id: "porot", color: "red", lists: ["porot", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta"] },
+  { id: "perinteet", color: "blue", lists: ["kalastus", "duodji", "luohti"] },
+  { id: "koulu", color: "yellow", lists: ["koulu", "koulupaiva", "koulutavarat", "kouluverbit"] },
   // Arki (käyttäjä 2026-11-26): arjen tilanteet, aluksi vain sanoja (arki.py)
   { id: "arki", color: "blue", lists: ["kaupassa", "pankissa", "liikkeella"] },
   // Ruoka (ruoka.py, 1.4.0): kaupan osastot, hedelmät ja kasvikset sekä syöminen
@@ -191,6 +221,7 @@ const sanastoHasAudio = (l) => canOpus && sanastoSami() !== "smn" && !!(l.audio 
 const SANASTO_AUDIO_MARK = '<svg class="st-aud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
   '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
 function renderSanastoGrid() {
+  sanastoFromCard = false; window.sanastoFromGame = false;  // yleisnäkymään siirrytty: listat palaavat taas yleisnäkymään
   sanastoStopAudio();
   closeFormPop();
   const lang = sanastoLang();
@@ -200,7 +231,7 @@ function renderSanastoGrid() {
   $("sanasto-back").hidden = true;
   $("sanasto-speak").hidden = true;
   $("sanasto-body").onscroll = null;
-  const all = sanastoLists();
+  const all = sanastoLists().map((l) => sanastoForLang(l, lang));
   const byId = Object.fromEntries(all.map((l) => [l.id, l]));
   const listed = new Set(SANASTO_GROUPS.flatMap((g) => g.lists));
   const groups = SANASTO_GROUPS.map((g) => ({ ...g, lists: g.lists.filter((id) => byId[id]) }));
@@ -209,7 +240,7 @@ function renderSanastoGrid() {
   const words = all.reduce((n, l) => n + (l.kind === "clock" ? 0 : l.rows.length), 0);  // kellonajat eivät ole sanoja
   const tile = (l, color) => `<button type="button" class="sanasto-tile" data-list="${esc(l.id)}" style="--tc: var(--flag-${color}); --tb: var(--btn-${color})">` +
     `<span class="st-ico">${sanastoSvg(l.icon)}</span><span class="st-txt"><span class="st-title">${esc(l.title[lang])}</span>` +
-    `<span class="st-prev" lang="${sanastoSami() === "smn" ? "smn" : "se"}">${esc(sanastoPreview(l))}</span></span><span class="st-n">${esc(t("sanastoTileN", l.rows.length))}${sanastoHasAudio(l) ? SANASTO_AUDIO_MARK : ""}</span></button>`;
+    `<span class="st-prev" lang="${sanastoSami() === "smn" ? "smn" : "se"}">${esc(sanastoPreview(l))}</span></span><span class="st-n">${esc(t(l.kind === "clock" ? "sanastoTileClock" : "sanastoTileN", l.rows.length))}${sanastoHasAudio(l) ? SANASTO_AUDIO_MARK : ""}</span></button>`;
   // Määrä otsikkorivillä; inarinsaamessa lisäksi selite (perusmuodot, ei ääntä)
   $("sanasto-pos").textContent = t("sanastoCount", all.length, words);
   $("sanasto-body").innerHTML = sanastoSamiSwitch() + (sanastoSami() === "smn" ? `<p class="sanasto-intro">${esc(t("sanastoIntroSmn", all.length, words))}</p>` : "") +
@@ -250,10 +281,20 @@ function sanastoNav() {
   const order = sanastoOrder(), i = order.indexOf(sanastoAuki);
   if (i < 0 || order.length < 2) return "";
   const lang = sanastoLang(), byId = Object.fromEntries(sanastoLists().map((l) => [l.id, l]));
-  const btn = (id, dir) => id ? `<button type="button" class="sn-btn ${dir}" data-list="${esc(id)}"><b>${dir === "prev" ? "‹ " : ""}${esc(byId[id].title[lang])}${dir === "next" ? " ›" : ""}</b>` +
+  const btn = (id, dir) => id ? `<button type="button" class="sn-btn ${dir}" data-list="${esc(id)}"><b>${dir === "prev" ? "‹\u00a0" : ""}${esc(byId[id].title[lang])}${dir === "next" ? "\u00a0›" : ""}</b>` +
     `<small>${esc(t(dir === "prev" ? "sanastoPrev" : "sanastoNext"))}</small></button>` : `<span class="sn-btn none"></span>`;
   return `<nav class="sanasto-nav">${btn(order[i - 1], "prev")}${btn(order[i + 1], "next")}</nav>`;
 }
+// Edellinen/seuraava-nimi ei mahdu kahdelle riville (suuri tekstikoko, kapea näyttö) -> painikkeet allekkain. Mitataan,
+// koska Androidin tekstizoomi kasvattaa fonttia eikä näy em-mittaisissa säiliökyselyissä (Samsung 130 %, 17.12.)
+function sanastoFitNav() {
+  const nav = document.querySelector("#sanasto-body .sanasto-nav");
+  if (!nav) return;
+  nav.classList.remove("stack");
+  if ([...nav.querySelectorAll(".sn-btn b")].some((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)) nav.classList.add("stack");
+}
+window.sanastoFitNav = sanastoFitNav;
+window.addEventListener("resize", () => sanastoFitNav());
 const sanastoFoot = () => sanastoAuki?.startsWith?.("oma-")
   // Oma lista: ei selausta valmiisiin listoihin eikä virheilmoitusta (käyttäjän omat sanat); ohje vain, kun sanoja on
   ? (sanastoLists().find((l) => l.id === sanastoAuki)?.rows.length ? (window.omAddRow ? window.omAddRow() : "") + `<p class="sanasto-hint">${esc(t("sanastoHelp"))}</p>` : "")
@@ -307,12 +348,18 @@ function sanastoSendReport() {
 // Saamen sana: perässä kaiutin ja sanakortti (myös taivutusmuodoilla: vuossárgga avaa sanan vuossárga kortin, jossa
 // muodon käännös). Sanan napautus lukee sen myös ääneen ja pitkä painallus avaa kortin. Ilman sanakirjan sanaa
 // (čuođiokta) vain kaiutin.
-const sanastoWord = (w, id, main) => `<span class="sw${main ? " main" : ""}" data-say="${esc(w)}"${id ? ` data-id="${id}"` : ""}>${esc(w)}</span>`;
+const sanastoWord = (w, id, main) => `<span role="button" tabindex="0" class="sw${main ? " main" : ""}" data-say="${esc(w)}"${id ? ` data-id="${id}"` : ""}>${esc(w)}</span>`;
 
+// Sanariviltä puuttuu käyttöliittymän kielen käännös (suomi on aina): rivi piilotetaan siltä kieleltä
+const sanastoNoUi = (r, lang) => lang !== "fi" && Array.isArray(r.fi) && Array.isArray(r.sme) && Array.isArray(r[lang]) && !r[lang].some((x) => (x || "").trim());
+// Lista ilman rivejä, joilla ei ole käyttöliittymän kielen käännöstä (laatan määrä ja esikatselu samoin, BETA-testi 16.12.)
+const sanastoForLang = (l, lang) => (l.rows && l.rows.some((r) => sanastoNoUi(r, lang)) ? { ...l, rows: l.rows.filter((r) => !sanastoNoUi(r, lang)) } : l);
 function renderSanasto(listId) {
   const lang = sanastoLang();
-  const l = sanastoLists().find((x) => x.id === listId);
-  if (!l) { sanastoAuki = null; return renderSanastoGrid(); }
+  const l0 = sanastoLists().find((x) => x.id === listId);
+  if (!l0) { sanastoAuki = null; return renderSanastoGrid(); }
+  // Sana ilman varmistettua käännöstä valitulla kielellä piiloon (käyttäjä 16.12.: badjealmmái norjaksi, Auta-kysymys)
+  const l = sanastoForLang(l0, lang);
   if (sanastoAuki !== listId) sanastoLastWord = null;
   sanastoAuki = listId;
   closeFormPop();
@@ -371,8 +418,8 @@ function renderSanasto(listId) {
           ? [sec.card, sec.ord].map((src) => `<span class="nt-playcell">${src ? playBtn(src, sec.playLabel || sec.label) : ""}</span>`).join("")
           : `<span class="nt-sec">${esc(sec.label)}</span>`) + `</div>` : "") +
           `<span class="nt-n${z}" data-n="${r.n}">${r.n}</span>` +
-          `<span class="nt-cell${z}"><span class="sw main" data-say="${esc(r.card)}"${r.card_id ? ` data-id="${r.card_id}"` : ""}>${parts(r.card)}</span></span>` +
-          `<span class="nt-cell${z}">${r.ord ? `<span class="sw" data-say="${esc(r.ord)}"${r.ord_id ? ` data-id="${r.ord_id}"` : ""}>${parts(r.ord)}</span>` +
+          `<span class="nt-cell${z}"><span role="button" tabindex="0" class="sw main" data-say="${esc(r.card)}"${r.card_id ? ` data-id="${r.card_id}"` : ""}>${parts(r.card)}</span></span>` +
+          `<span class="nt-cell${z}">${r.ord ? `<span role="button" tabindex="0" class="sw" data-say="${esc(r.ord)}"${r.ord_id ? ` data-id="${r.ord_id}"` : ""}>${parts(r.ord)}</span>` +
             "" : ""}</span>`;
       }).join("") + `</div>`;
   } else {
@@ -397,12 +444,12 @@ function renderSanasto(listId) {
       if (cols >= 4) {
         const labels = ui.length === 1 && ui[0].includes(" · ") ? ui[0].split(" · ") : ui;
         const x = r.sme[0];
-        return `<div class="sanasto-row ptab" style="--cols:${cols}">` + x.w.map((w, k) => `<span class="pt-cell"><span class="sw${k === 0 ? " main" : ""}" ` +
+        return `<div class="sanasto-row ptab" style="--cols:${cols}">` + x.w.map((w, k) => `<span class="pt-cell"><span role="button" tabindex="0" class="sw${k === 0 ? " main" : ""}" ` +
           `data-say="${esc(w)}"${x.id ? ` data-id="${x.id}"` : ""}>${esc(w)}</span><span class="pt-fi">${esc(labels[k] || "")}</span></span>`).join("") + `</div>`;
       }
       // Kaksi tai kolme muotoa (viikonpäivät, kuukaudet, vuodenajat, ilmansuunnat): perusmuoto lihavoituna ja suomeksi
       // oikealla, toisella rivillä muut muodot pienemmin. Murremuodot rinnakkain (vuossárga it · mánnodat lä)
-      const tap = (x, w, main) => `<span class="sw${main ? " main" : ""}" data-say="${esc(w)}"${x.id ? ` data-id="${x.id}"` : ""}>${esc(w)}</span>`;
+      const tap = (x, w, main) => `<span role="button" tabindex="0" class="sw${main ? " main" : ""}" data-say="${esc(w)}"${x.id ? ` data-id="${x.id}"` : ""}>${esc(w)}</span>`;
       // Murremerkintä käyttöliittymän kielellä (it/lä, norjaksi ø/v), selite listan lopussa
       const dial = (d) => t(d === "it" ? "dialEast" : "dialWest");
       const main = r.sme.map((x) => `<span class="mr-w">${tap(x, x.w[0], true)}${x.dial ? `<span class="mr-dial">${esc(dial(x.dial))}</span>` : ""}</span>`).join(`<span class="mr-sep">·</span>`);
@@ -411,11 +458,11 @@ function renderSanasto(listId) {
       return `<div class="sanasto-row mrow">${numbered ? `<span class="mr-n">${++rowNo}</span>` : ""}<span class="mr-main">${main}</span><span class="mr-fi">${esc(ui[0] || "")}</span>` +
         (forms ? `<span class="mr-forms">${forms}</span>` : "") + note + `</div>`;
     };
-    const tapX = (x, w, main) => `<span class="sw${main ? " main" : ""}" data-say="${esc(w)}"${x.id ? ` data-id="${x.id}"` : ""}>${esc(w)}</span>`;
+    const tapX = (x, w, main) => `<span role="button" tabindex="0" class="sw${main ? " main" : ""}" data-say="${esc(w)}"${x.id ? ` data-id="${x.id}"` : ""}>${esc(w)}</span>`;
     const uiOf = (r) => (r[lang] || r.fi).filter(Boolean);
     const finish = () => {
       html += `${sanastoFoot()}`;
-      $("sanasto-body").innerHTML = html;
+      $("sanasto-body").innerHTML = html; sanastoFitNav();
       sanastoRestoreScroll(l.id);
     };
     // Ilmansuunnat kompassina: pohjoinen ylhäällä, etelä alhaalla, itä oikealla, länsi vasemmalla
@@ -440,7 +487,7 @@ function renderSanasto(listId) {
         const x = r.sme[0], ui = uiOf(r), ex = r.ex;
         return `<div class="colour" style="--c:${SWATCH[sanastoKey(x)] || "transparent"}"><span class="col-sw"></span><span class="col-txt">` +
           `<span class="col-sme">${tapX(x, x.w[0], true)}</span>` +
-          (ex ? `<span class="col-ex"><span class="sw" data-say="${esc(ex.sme)}">${esc(ex.sme)}</span> <span class="col-ex-fi">${esc(ex[lang] || ex.fi)}</span></span>` : "") +
+          (ex ? `<span class="col-ex"><span role="button" tabindex="0" class="sw" data-say="${esc(ex.sme)}">${esc(ex.sme)}</span> <span class="col-ex-fi">${esc(ex[lang] || ex.fi)}</span></span>` : "") +
           `</span><span class="col-fi">${esc(ui[0] || "")}</span></div>`;
       }).join("") + `</div>`;
       return finish();
@@ -491,7 +538,7 @@ function renderSanasto(listId) {
     // (Buorre iđit -> Ipmel atti!); hyvästit taulukkona lähtijälle ja jäävälle yhdelle, kahdelle ja useammalle
     if (l.id === "tervehdykset") {
       const by = byLemma(), ui = (r) => esc(uiOf(r)[0] || "");
-      const sayW = (w) => `<span class="sw" data-say="${esc(w)}">${esc(w)}</span>`;
+      const sayW = (w) => `<span role="button" tabindex="0" class="sw" data-say="${esc(w)}">${esc(w)}</span>`;
       const reply = (r) => r.reply ? `<div class="tv-reply"><span class="tv-arrow" aria-hidden="true">↳</span>` +
         `<span class="tv-sme">${sayW(r.reply.w[0])}</span><span class="tv-ui">${esc(r.reply[lang] || r.reply.fi || "")}</span></div>` : "";
       const note = (r) => (r.note && r.note[lang] ? `<div class="tv-note">${esc(r.note[lang])}</div>` : "");
@@ -576,7 +623,7 @@ function renderSanasto(listId) {
           const forms = r.sme[0].w.length > 1 ? `<div class="q-forms">` + r.sme[0].w.slice(1).map((w, k) => `<span class="q-form">${tapX(r.sme[0], w)}` +
             `<span class="q-form-fi">${esc(lab[k + 1] || "")}</span></span>`).join("") + `</div>` : "";
           return `<div class="q-card"><div class="q-word"><span class="q-sme">${tapX(r.sme[0], r.sme[0].w[0], true)}</span>` +
-          `<span class="q-fi">${esc(lab[0])}</span></div>` + forms + (r.ex ? `<div class="q-ex"><span class="sw" data-say="${esc(r.ex.sme)}">${esc(r.ex.sme)}</span>` +
+          `<span class="q-fi">${esc(lab[0])}</span></div>` + forms + (r.ex ? `<div class="q-ex"><span role="button" tabindex="0" class="sw" data-say="${esc(r.ex.sme)}">${esc(r.ex.sme)}</span>` +
           `<span class="q-ex-fi">${esc(r.ex[lang] || r.ex.fi)}</span></div>` : "") + `</div>`; }).join("") + `</div></section>`).join("");
       return finish();
     }
@@ -606,14 +653,14 @@ function renderSanasto(listId) {
       ];
       html += `<div class="season-grid">` + l.rows.map((r, k) => {
         const x = r.sme[0], ui = r[lang] || r.fi;
-        const tap = (w, main) => `<span class="sw${main ? " main" : ""}" data-say="${esc(w)}"${x.id ? ` data-id="${x.id}"` : ""}>${esc(w)}</span>`;
+        const tap = (w, main) => `<span role="button" tabindex="0" class="sw${main ? " main" : ""}" data-say="${esc(w)}"${x.id ? ` data-id="${x.id}"` : ""}>${esc(w)}</span>`;
         return `<div class="season s${r.sec || 0}${k % 2 ? " main" : ""}"><svg class="se-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" ` +
           `stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SEASON_ICON[r.sec || 0]}</svg><span class="se-fi">${esc(ui[0] || "")}</span><span class="se-sme">${tap(x.w[0], true)}</span>` +
           `<span class="se-form">${x.w.slice(1).map((w) => tap(w)).join(" · ")}</span>${ui[1] ? `<span class="se-ui">${esc(ui[1])}</span>` : ""}` +
           (r.note && r.note[lang] ? `<span class="se-note">${esc(r.note[lang])}</span>` : "") + `</div>`;
       }).join("") + `</div>`;
       html += `${sanastoFoot()}`;
-      $("sanasto-body").innerHTML = html;
+      $("sanasto-body").innerHTML = html; sanastoFitNav();
       sanastoRestoreScroll(l.id);
       return;
     }
@@ -690,10 +737,10 @@ function renderSanasto(listId) {
         return `<section class="sl-sec">${sec[lang] ? `<h3>${esc(sec[lang])}</h3>` : ""}<div class="sl-card apu">` + rows.map((r) => {
           const x = r.sme[0], ui = (r[lang] || r.fi).filter(Boolean)[0] || "";
           const head = x.w.length >= 4
-            ? `<div class="sanasto-row ptab" style="--cols:${x.w.length}">` + x.w.map((w, k) => `<span class="pt-cell"><span class="sw${k === 0 ? " main" : ""}" ` +
+            ? `<div class="sanasto-row ptab" style="--cols:${x.w.length}">` + x.w.map((w, k) => `<span class="pt-cell"><span role="button" tabindex="0" class="sw${k === 0 ? " main" : ""}" ` +
               `data-say="${esc(w)}"${x.id ? ` data-id="${x.id}"` : ""}>${esc(w)}</span><span class="pt-fi">${esc(ui.split(" · ")[k] || "")}</span></span>`).join("") + `</div>`
             : `<div class="apu-head">${sanastoWord(x.w[0], x.id, true)}<span class="apu-fi">${esc(ui)}</span></div>`;
-          const ex = r.ex ? `<div class="apu-ex"><span class="sw" data-say="${esc(r.ex.sme)}">${esc(r.ex.sme)}</span>` +
+          const ex = r.ex ? `<div class="apu-ex"><span role="button" tabindex="0" class="sw" data-say="${esc(r.ex.sme)}">${esc(r.ex.sme)}</span>` +
             `<span class="apu-ex-fi">${esc(r.ex[lang] || r.ex.fi)}</span></div>` : "";
           return `<div class="apu-row">${head}${ex}</div>`;
         }).join("") + `</div></section>`;
@@ -705,7 +752,7 @@ function renderSanasto(listId) {
   // Apusanojen esimerkit (2026-11-23): saamenkieliset lauseet sanakirjoista, osa käännöksistä uusia: hiljainen huomautus
   if (APU_LISTS.includes(l.id)) html += `<p class="sanasto-hint">${esc(t("apuExNote"))}</p>`;
   html += `${sanastoFoot()}`;
-  $("sanasto-body").innerHTML = html;
+  $("sanasto-body").innerHTML = html; sanastoFitNav();
   sanastoRestoreScroll(l.id);
   sanastoBindJump();
 }
@@ -835,13 +882,47 @@ function sanastoSpeakAll() {
   }
   if (l.audio && canOpus) return sanastoPlayAudio(l.audio, $("sanasto-speak"));
   const words = l.kind === "numbers" ? l.rows.map((r) => r.card) : l.rows.map((r) => r.sme[0].w[0]);
+  // Ilman verkkoa (käyttäjä 18.12.): sovelluksen omat sanaäänet peräkkäin valitulla äänellä
+  if (navigator.onLine === false && canOpus) return sanastoPlayClips(words, $("sanasto-speak"));
   sanastoPlayTts(words.join(", "), $("sanasto-speak"));
+}
+// Sanojen omat äänitteet yksi kerrallaan (sayIndex: valittu ääni, puuttuessa Biret); sanat ilman äänitettä ohitetaan
+async function sanastoClipUrl(w) {
+  const idx = await sayIndexReady(), v = window.vpVoice ? window.vpVoice() : "biret";
+  const n = idx[v]?.[w], bn = idx.biret?.[w];
+  if (n != null && v === "biret") return `audio/s/biret/${n}.ogg`;
+  if (n != null && window.vpBlob && (typeof vpOk !== "function" || vpOk(v))) {
+    try { const b = await window.vpBlob(v, n); if (b) return URL.createObjectURL(b); } catch (e) { /* ei välimuistissa */ }
+  }
+  return bn != null ? `audio/s/biret/${bn}.ogg` : null;
+}
+async function sanastoPlayClips(words, b) {
+  const a = new Audio();
+  sanastoBeginAudio(a, b, true);
+  const circle = b.querySelector(".play-ring circle");
+  let played = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (sanastoAudio !== a) return;
+    const u = await sanastoClipUrl(words[i]);
+    if (sanastoAudio !== a) { if (u?.startsWith("blob:")) URL.revokeObjectURL(u); return; }
+    if (!u) continue;
+    b.querySelector(".play-ring")?.classList.remove("pending");
+    a.src = u;
+    const ok = await new Promise((res) => { a.onended = () => res(true); a.onerror = () => res(false); a.play().catch(() => res(false)); });
+    if (u.startsWith("blob:")) URL.revokeObjectURL(u);
+    if (ok) played++;
+    if (circle) circle.style.strokeDashoffset = String(Math.max(0, 100 - (100 * (i + 1)) / words.length));
+    if (sanastoAudio === a && i < words.length - 1) await new Promise((r) => setTimeout(r, 350));
+  }
+  if (sanastoAudio !== a) return;
+  sanastoStopAudio();
+  if (!played) toast(t("ttsFailed", t("ttsOffline")));
 }
 
 // Listan yläreunan painikkeet (2026-11-23): Harjoittele kuunnellen ja Pelaa (jos listalle on pelitila)
 const SANASTO_GAME = { varit: "colours", kysymykset: "questions", viikonpaivat: "time", kuukaudet: "time", vuodenajat: "time",
   luvut: "ordinals", elaimet: "animals", marjat: "berries", kellonajat: "clock", lahellajakaukana: "nearfar",
-  maito: "ruoka", leipa: "ruoka", liha: "ruoka", kuivat: "ruoka", juomat: "ruoka", joulu: "christmas", jouluruoka: "christmas", joulukoriste: "christmas", talo: "koti", huonekalut: "koti", keittio: "koti", sahko: "koti", kylpyhuone: "koti", tyokalut: "koti", aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "animals", saa: "weather", taallajatuolla: "herethere", tamajase: "nearfar", sidesanat: "smallwords", kaupassa: "arki", pankissa: "arki", liikkeella: "arki", syominen: "ruoka", kasvit: "plants", kalastus: "fishing", verbit: "verbs", keho: "body", vaatteet: "body", tunteet: "body" };  // yhdistetyt pelit 05.12. (Ruoka, Koti, Arki, Eläimet, Lähellä ja kaukana) ja 1.4.0:n listat (audit 07.12.)
+  maito: "ruoka", leipa: "ruoka", liha: "ruoka", kuivat: "ruoka", juomat: "ruoka", joulu: "christmas", jouluruoka: "christmas", joulukoriste: "christmas", talo: "koti", huonekalut: "koti", keittio: "koti", sahko: "koti", kylpyhuone: "koti", tyokalut: "koti", aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "reindeer", poronimet: "reindeer", badjeolbmot: "reindeer", suopunki: "reindeer", laidun: "reindeer", porosta: "reindeer", koulu: "school", sapmi: "sapmi", kielet: "sapmi", paikat: "sapmi", luontopaikat: "landscape", duodji: "traditions", luohti: "traditions", maisema: "landscape", koulupaiva: "school", koulutavarat: "school", kouluverbit: "school", saa: "weather", taallajatuolla: "herethere", tamajase: "nearfar", sidesanat: "smallwords", kaupassa: "arki", pankissa: "arki", liikkeella: "arki", syominen: "ruoka", kasvit: "plants", kalastus: "fishing", verbit: "verbs", keho: "body", vaatteet: "body", tunteet: "body" };  // yhdistetyt pelit 05.12. (Ruoka, Koti, Arki, Eläimet, Lähellä ja kaukana) ja 1.4.0:n listat (audit 07.12.)
 const SANASTO_GAME_SMN = ["time", "colours", "questions", "animals", "berries"];
 function sanastoActions(listId) {
   // Tyhjälle omalle listalle ei Harjoittele-painiketta (omat.js)
@@ -893,7 +974,7 @@ function sanastoClockPlay(card) {
   card.classList.add("playing");
   sanastoClockCard = card;
   if (typeof canOpus === "undefined" || !canOpus) { setTimeout(() => sanastoClockCard === card && sanastoClockStop(), dur * 1000 + 600); return; }
-  const a = new Audio(`audio/w/kello-${card.dataset.clock}-sme.ogg`);
+  const a = satniVoicedAudio(`audio/w/kello-${card.dataset.clock}-sme.ogg`, (v) => `audio/w/kello-${card.dataset.clock}-sme-${v}.ogg`);
   sanastoClockAudio = a;
   a.addEventListener("loadedmetadata", () => { if (isFinite(a.duration) && a.duration > 0) card.style.setProperty("--kdur", `${a.duration}s`); });
   a.addEventListener("ended", () => setTimeout(() => { if (sanastoClockCard === card) sanastoClockStop(); }, 500));
@@ -953,7 +1034,7 @@ function sanastoClockZoom(card) {
       }, 250);
     };
     if (typeof canOpus !== "undefined" && canOpus) {
-      const a = new Audio(`audio/w/kello-${card.dataset.clock}-sme.ogg`);
+      const a = satniVoicedAudio(`audio/w/kello-${card.dataset.clock}-sme.ogg`, (v) => `audio/w/kello-${card.dataset.clock}-sme-${v}.ogg`);
       sanastoClockAudio = a;
       a.addEventListener("ended", finish);
       a.play().catch(() => {});
@@ -997,6 +1078,7 @@ function bindSanastot() {
       sanastoCardHash = sanastoReturnHash;
       sanastoReturnHash = null;
       openSanastot();
+      window.harjReturnSaved?.(sanastoCardHash);
       return true;
     }
     return backBase ? backBase() : false;
@@ -1004,7 +1086,16 @@ function bindSanastot() {
   // Selaimen takaisin-painike (verkkosovellus): Android hoitaa saman backToOcr:llä ennen historiaa
   window.addEventListener("popstate", () => {
     sanastoStopAudio();
-    if (sanastoReturnHash && location.hash !== sanastoReturnHash) { sanastoReturnHash = null; openSanastot(); }
+    if (sanastoReturnHash && location.hash !== sanastoReturnHash) { const h = sanastoReturnHash; sanastoReturnHash = null; openSanastot(); setTimeout(() => window.harjReturnSaved?.(h), 0); }  // sovelluksen oma popstate-käsittely ensin
+  });
+  // Esc listasta avatulla sanakortilla palaa listaan kuten selaimen Takaisin (koko testi 14.12.: Esc ei tehnyt mitään)
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented || !sanastoReturnHash || location.hash !== sanastoReturnHash) return;  // listasta avattu kortti näkyvissä
+    if (document.querySelector("dialog[open]") || (typeof drawerOpen === "function" && drawerOpen()) || $("word").hidden) return;
+    const el = document.activeElement;
+    if (el && /^(INPUT|TEXTAREA)$/.test(el.tagName) && el.value) return;  // kentän Esc tyhjentää ensin
+    e.preventDefault();
+    history.back();
   });
   let press = null, longDone = false;
   const body = $("sanasto-body");
@@ -1019,6 +1110,10 @@ function bindSanastot() {
   body.addEventListener("pointerleave", cancel);
   body.addEventListener("pointercancel", cancel);
   body.addEventListener("contextmenu", (e) => { if (e.target.closest(".sw")) e.preventDefault(); });
+  // Sanat näppäimistöllä: Enter tai välilyönti avaa kuplan (QoL 18.12.)
+  body.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".sw[role=button]")) { e.preventDefault(); e.target.click(); }
+  });
   body.addEventListener("click", (e) => {
     const tile = e.target.closest(".sanasto-tile[data-list], .sn-btn[data-list], .kg-sug[data-list]");
     if (tile) { if (!sanastoAuki) sanastoKeepScroll("grid"); return renderSanasto(tile.dataset.list); }
@@ -1047,6 +1142,17 @@ function bindSanastot() {
   });
 }
 
+// Listan oman rivin käännös kuplaan, kun sanakirjassa ei ole käyttöliittymän kielen käännöstä (BETA-testi 16.12.:
+// englanniksi badjeolmmoš, guohtun ja skuvlabeaivi näyttivät kuplan ilman merkitystä, vaikka rivillä oli käännös)
+function sanastoRowGloss(w) {
+  if (!w.closest("#sanasto-body") || !sanastoAuki) return "";
+  const lang = sanastoLang(), l = sanastoLists().find((x) => x.id === sanastoAuki);
+  const has = (x) => (x?.w || []).includes(w.dataset.say);
+  const row = l?.rows?.find((r) => Array.isArray(r.sme) && r.sme.some(has));
+  const own = row?.sme.find(has)?.[lang];  // sanan oma käännös (rivillä voi olla useita saamen sanoja)
+  if (typeof own === "string" && own.trim()) return own.trim();
+  return row && Array.isArray(row[lang]) ? row[lang].map((x) => (x || "").trim()).filter(Boolean).slice(0, 2).join(", ") : "";
+}
 // Sanakortin muodon kupla (app.js: #form-pop) myös sanastojen sanoille, lisänä sanakortin avaus
 function sanastoOpenPop(w) {
   closeFormPop();
@@ -1062,11 +1168,12 @@ function sanastoOpenPop(w) {
     const col = LANGUAGES[settings.lang]?.col || "finnish_translation";
     const r = all(`SELECT sme_lemma, ${col} AS tr FROM dictionary WHERE id = ?`, [Number(w.dataset.id)])[0];
     if (r) {
-      const tr = splitList(r.tr || "").slice(0, 2).join(", ");
+      const tr = splitList(r.tr || "").slice(0, 2).join(", ") || sanastoRowGloss(w);
       const base = fold(r.sme_lemma) !== fold(w.dataset.say) ? r.sme_lemma : "";
       gloss = [base ? `← ${base}` : "", tr].filter(Boolean).join(" · ");
     }
   }
+  if (!gloss && sanastoSami() !== "smn") gloss = sanastoRowGloss(w);
   pop.innerHTML = `<span class="b-word" lang="${sanastoSami() === "smn" && w.closest("#sanasto-view") ? "smn" : "se"}">${esc(w.dataset.say)}${gloss ? `<small class="b-gloss">${esc(gloss)}</small>` : ""}</span>`
     + (sanastoSami() === "smn" ? "" : `<button class="b-speak" aria-label="${esc(t("listenTo", w.dataset.say))}">${SPEAK_ICON}</button>`)
     + `<button class="b-copy" aria-label="${esc(t("copy"))}">${COPY_ICON}</button>`
@@ -1076,3 +1183,18 @@ function sanastoOpenPop(w) {
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindSanastot); else bindSanastot();
+
+// Sanakortin "Listoissa: … ›" -linkki (app.js renderPhraseCard): lista avataan kortin päälle ilman osoitteen vaihtoa,
+// jotta Takaisin palaa kortille (verkkotesti 17.12. L06: #/sanasto/-osoite korvattiin tyhjällä, ja Takaisin vei aloitussivulle)
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.('a[href^="#/sanasto/"]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (!/^#\/sana\//.test(location.hash) || !$("sanasto-view").hidden || a.closest("#sanasto-view, dialog")) return;
+  e.preventDefault();
+  let id = a.getAttribute("href").slice("#/sanasto/".length);
+  try { id = decodeURIComponent(id); } catch (err) { /* sellaisenaan */ }
+  loadSanastot().catch(() => {}).then(() => {
+    if (sanastoLists().some((l) => l.id === id)) { sanastoAuki = id; sanastoFromCard = true; }
+    openSanastot();
+  });
+});

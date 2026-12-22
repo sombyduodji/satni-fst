@@ -11,6 +11,7 @@ pyinstaller --clean --noconfirm --windowed --onedir -n satni-fst \
     --workpath "$WORK/build" --distpath "$WORK/dist" --specpath "$WORK" \
     --add-data "/src/web:web" \
     --collect-data certifi \
+    --collect-binaries _soundfile_data --collect-data _soundfile_data \
     /src/satni_desktop.py
 
 APPDIR="$WORK/AppDir"

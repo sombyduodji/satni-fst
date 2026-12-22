@@ -7,7 +7,7 @@
 <link rel="icon" href="satni-icon.svg" type="image/svg+xml">
 <style>
   :root { color-scheme: light dark; }
-  body { font: 16px/1.55 system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  body { font: 16px/1.55 system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; overflow-wrap: break-word; }
   h1 { font-size: 26px; margin-bottom: 4px; } h2 { margin-top: 40px; } h3 { font-size: 16px; margin: 22px 0 4px; }
   nav a { margin-right: 12px; } p { margin: 6px 0; }
 </style>
@@ -18,7 +18,7 @@
 
 <section id="fi" lang="fi">
 <h2>Tietosuoja</h2>
-<p>Päivitetty 13.12.2026. Sátni FST on Juha Sombyn tekemä maksuton sanakirjasovellus. Yhteys: <a href="mailto:satni@somby.fi">satni@somby.fi</a>.</p>
+<p>Päivitetty 21.12.2026. Sátni FST on Juha Sombyn tekemä maksuton sanakirjasovellus. Yhteys: <a href="mailto:satni@somby.fi">satni@somby.fi</a>.</p>
 <h3>Lyhyesti</h3>
 <p>Sovelluksessa ei ole tiliä, mainoksia eikä seurantaa. Kehittäjä ei kerää tietojasi. Sanakirjahaku toimii laitteella ilman verkkoyhteyttä.</p>
 <h3>Laitteelle tallennettavat tiedot</h3>
@@ -28,6 +28,7 @@
 <p>Kun kuuntelet sanan, kyseinen sana tai muoto lähetetään salattuna Divvunin ja Giellateknon puhesynteesipalveluun (api-giellalt.uit.no, UiT Norjan arktinen yliopisto), joka palauttaa äänen. Palvelu näkee verkkoyhteyden tiedot, kuten IP-osoitteen, kuten verkkopalvelut yleensä. Ääni säilytetään laitteella, jottei sitä tarvitse hakea uudelleen. Mitään ei lähetetä, jos et käytä kuuntelua.</p>
 <p>Valinnaiset äänipaketit (Máhtten ja Sunnán äänet, saamen sanojen ääntämiset Biretin, Máhtten ja Sunnán äänellä sekä merkitysten suomen-, norjan- ja englanninkieliset ääntämiset) ladataan GitHub Pagesista (sombyduodji.github.io, GitHub Inc.) vain, kun lataat paketin tai tarkistat sen päivitykset itse. GitHub näkee verkkoyhteyden tiedot, kuten IP-osoitteen; sovellus ei lähetä muuta.</p>
 <p>BETA-sovelluksessa (APK, Windows, AppImage) voit kytkeä päälle uuden BETA-version tarkistuksen (Asetukset → BETA; oletuksena pois). Päällä ollessaan sovellus hakee joka käynnistyksellä pienen versiotiedoston osoitteesta satni-beta.somby.fi (GitHub Pages, GitHub Inc.). GitHub näkee verkkoyhteyden tiedot, kuten IP-osoitteen; sovellus ei lähetä mitään muuta.</p>
+<p><b>Androidin selainkomponentti:</b> sovellus näyttää sivunsa Androidin WebView-komponentilla. Kun sovellus avautuu, WebView voi käynnistää puhelimessa Google Play -palveluiden Safe Browsing -palvelun. Sovelluksessa Safe Browsing ja WebView:n käyttötilastot on kytketty pois, eikä sovellus lähetä Googlelle mitään; testeissä tästä ei lähtenyt verkkoliikennettä.</p>
 <h3>Valokuvahaku (Android)</h3>
 <p>Teksti tunnistetaan puhelimessa Google ML Kitillä ja tuntemattomien saamen sanojen osalta Norjan kansalliskirjaston Tesseract-mallilla, eikä kuva lähde laitteelta. ML Kitin käyttötilastojen lähetys Googlelle on poistettu sovelluksesta käytöstä, joten tunnistuksesta ei lähetetä mitään. Sovellus ei pyydä kameran käyttöoikeutta: kuvan ottaa puhelimen oma kamerasovellus.</p>
 <h3>Ulkoiset linkit ja palaute</h3>
@@ -38,7 +39,7 @@
 
 <section id="nb" lang="nb">
 <h2>Personvern</h2>
-<p>Oppdatert 13.12.2026. Sátni FST er en gratis ordbokapp laget av Juha Somby. Kontakt: <a href="mailto:satni@somby.fi">satni@somby.fi</a>.</p>
+<p>Oppdatert 21.12.2026. Sátni FST er en gratis ordbokapp laget av Juha Somby. Kontakt: <a href="mailto:satni@somby.fi">satni@somby.fi</a>.</p>
 <h3>Kort fortalt</h3>
 <p>Appen har ingen konto, ingen reklame og ingen sporing. Utvikleren samler ikke inn opplysninger om deg. Ordboksøket virker på enheten uten nettilkobling.</p>
 <h3>Opplysninger som lagres på enheten</h3>
@@ -48,6 +49,7 @@
 <p>Når du lytter til et ord, sendes ordet eller formen kryptert til talesyntesetjenesten til Divvun og Giellatekno (api-giellalt.uit.no, UiT Norges arktiske universitet), som returnerer lyden. Tjenesten ser nettverksopplysninger som IP-adresse, slik nettjenester vanligvis gjør. Lyden lagres på enheten så den ikke må hentes på nytt. Ingenting sendes hvis du ikke bruker lytting.</p>
 <p>Valgfrie lydpakker (stemmene til Máhtte og Sunná, uttale av samiske ord med stemmene til Biret, Máhtte og Sunná og uttale av betydningene på finsk, norsk og engelsk) lastes ned fra GitHub Pages (sombyduodji.github.io, GitHub Inc.) bare når du selv laster ned en pakke eller ser etter oppdateringer. GitHub ser nettverksopplysninger som IP-adresse; appen sender ikke noe annet.</p>
 <p>I BETA-appen (APK, Windows, AppImage) kan du slå på sjekk etter ny BETA-versjon (Innstillinger → BETA; av som standard). Når den er på, henter appen en liten versjonsfil fra satni-beta.somby.fi (GitHub Pages, GitHub Inc.) hver gang den starter. GitHub ser nettverksopplysninger som IP-adresse; appen sender ikke noe annet.</p>
+<p><b>Androids nettleserkomponent:</b> appen viser sidene sine med Androids WebView-komponent. Når appen åpnes, kan WebView starte Google Play-tjenestenes Safe Browsing-tjeneste på telefonen. I appen er Safe Browsing og WebViews bruksstatistikk slått av, og appen sender ikke noe til Google; i tester gikk det ingen nettverkstrafikk fra dette.</p>
 <h3>Bildesøk (Android)</h3>
 <p>Teksten gjenkjennes på telefonen med Google ML Kit, og ukjente samiske ord med Nasjonalbibliotekets Tesseract-modell, og bildet forlater ikke enheten. ML Kits sending av bruksstatistikk til Google er slått av i appen, så ingenting sendes fra gjenkjenningen. Appen ber ikke om kameratillatelse: bildet tas av telefonens egen kameraapp.</p>
 <h3>Eksterne lenker og tilbakemelding</h3>
@@ -58,7 +60,7 @@
 
 <section id="en" lang="en">
 <h2>Privacy</h2>
-<p>Updated 13 December 2026. Sátni FST is a free dictionary app made by Juha Somby. Contact: <a href="mailto:satni@somby.fi">satni@somby.fi</a>.</p>
+<p>Updated 21 December 2026. Sátni FST is a free dictionary app made by Juha Somby. Contact: <a href="mailto:satni@somby.fi">satni@somby.fi</a>.</p>
 <h3>In short</h3>
 <p>The app has no account, no ads and no tracking. The developer does not collect your data. Dictionary search works on your device without a network connection.</p>
 <h3>Data stored on your device</h3>
@@ -68,6 +70,7 @@
 <p>When you listen to a word, that word or form is sent over an encrypted connection to the speech synthesis service of Divvun and Giellatekno (api-giellalt.uit.no, UiT The Arctic University of Norway), which returns the audio. The service sees network details such as your IP address, as web services generally do. The audio is kept on your device so it need not be fetched again. Nothing is sent if you do not use listening.</p>
 <p>Optional sound packs (the Máhtte and Sunná voices, pronunciations of Sámi words in the Biret, Máhtte and Sunná voices, and Finnish, Norwegian and English pronunciations of the meanings) are downloaded from GitHub Pages (sombyduodji.github.io, GitHub Inc.) only when you download a pack or check it for updates yourself. GitHub sees network details such as your IP address; the app sends nothing else.</p>
 <p>In the BETA app (APK, Windows, AppImage) you can turn on a check for a new BETA version (Settings → BETA; off by default). When it is on, the app fetches a small version file from satni-beta.somby.fi (GitHub Pages, GitHub Inc.) every time it starts. GitHub sees network details such as your IP address; the app sends nothing else.</p>
+<p><b>Android's browser component:</b> the app shows its pages with Android's WebView component. When the app opens, WebView may start the Safe Browsing service of Google Play services on the phone. In the app, Safe Browsing and WebView's usage statistics are turned off, and the app sends nothing to Google; in tests, this caused no network traffic.</p>
 <h3>Photo search (Android)</h3>
 <p>Text is recognised on the phone with Google ML Kit, and unknown Sámi words with the National Library of Norway's Tesseract model; the photo does not leave the device. ML Kit's sending of usage statistics to Google is switched off in the app, so nothing is sent from recognition. The app does not request camera permission: the phone's own camera app takes the photo.</p>
 <h3>External links and feedback</h3>

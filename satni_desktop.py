@@ -17,7 +17,7 @@ import time
 from urllib.parse import parse_qs
 
 from PySide6.QtCore import QBuffer, QByteArray, QObject, QSettings, QUrl, Signal
-from PySide6.QtGui import QDesktopServices, QIcon
+from PySide6.QtGui import QDesktopServices, QIcon, QKeySequence, QShortcut
 from PySide6.QtWebEngineCore import (
     QWebEnginePage, QWebEngineProfile, QWebEngineSettings, QWebEngineUrlRequestJob, QWebEngineUrlScheme,
     QWebEngineUrlSchemeHandler,
@@ -35,16 +35,39 @@ try:
 except ImportError:
     VERSION = "kehitysversio"
 
+def _sandbox_ok():
+    """Voiko Chromiumin nimiavaruushiekkalaatikko toimia tällä Linuxilla (ilman SUID-apuohjelmaa)?"""
+    force = os.environ.get("SATNI_SANDBOX")
+    if force in ("0", "1"):
+        return force == "1"
+
+    def val(path):
+        try:
+            with open(path) as f:
+                return f.read().strip()
+        except OSError:
+            return None
+    if val("/proc/sys/kernel/apparmor_restrict_unprivileged_userns") == "1":
+        return False  # Ubuntu 23.10+: AppArmor estää ilman erillistä profiilia
+    if val("/proc/sys/kernel/unprivileged_userns_clone") == "0":
+        return False  # Debianin vanha kytkin
+    if val("/proc/sys/user/max_user_namespaces") in ("0", None):
+        return False
+    return True
+
+
 if getattr(sys, "frozen", False):
     BASE_DIR = sys._MEIPASS
     # LD_LIBRARY_PATH osoittaa ohjelman omiin kirjastoihin, ja se jätetään paikalleen, koska
     # Chromiumin apuohjelma (QtWebEngineProcess) tarvitsee niitä. Selain avataan siistityllä
     # ympäristöllä (open_external).
     if sys.platform.startswith("linux"):
-        # Chromiumin hiekkalaatikko vaatisi AppImagessa erityisoikeuksia, ja uusissa Ubuntuissa
-        # ohjelma ei muuten käynnistyisi. Sovellus näyttää vain omaa paikallista sisältöään;
-        # ulkoiset linkit avataan järjestelmän selaimessa.
-        os.environ.setdefault("QTWEBENGINE_DISABLE_SANDBOX", "1")
+        # Chromiumin hiekkalaatikko tarvitsee AppImagessa (ei SUID-apuohjelmaa) käyttäjän nimiavaruudet. Uudet Ubuntut
+        # (AppArmor apparmor_restrict_unprivileged_userns=1) estävät ne, jolloin ohjelma ei käynnistyisi hiekkalaatikon
+        # kanssa: vain silloin se otetaan pois (yötesti 14.12., käyttäjä 14.12.; ennen aina pois). Sovellus näyttää vain
+        # omaa paikallista sisältöään, ja ulkoiset linkit avataan järjestelmän selaimessa. SATNI_SANDBOX=0/1 ohittaa.
+        if not _sandbox_ok():
+            os.environ.setdefault("QTWEBENGINE_DISABLE_SANDBOX", "1")
         # Ohjelmistopiirto: paketoidussa versiossa Qt valitsi joillakin koneilla Vulkanin, kun taas
         # Chromium tuotti OpenGL-tekstuureja, ja ikkuna jäi tyhjäksi ("Compositor returned null
         # texture"). Sanakirja ei tarvitse näytönohjainta. SATNI_GPU=1 ottaa sen takaisin käyttöön.
@@ -57,6 +80,23 @@ else:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 WEB_DIR = os.path.join(BASE_DIR, "web")
+
+
+def _page_csp():
+    """Sivun suojauskäytäntö (CSP) index.html:n meta-tagista: sama käytäntö lähetetään myös HTTP-otsakkeena
+    (yötesti 14.12., käyttäjä 14.12.). LocalContentCanAccessRemoteUrls on päällä, ja meta-tagi koskee vain index.html:ää;
+    otsake koskee jokaista satni://-vastausta. Yksi lähde, jotteivät kaksi käytäntöä erkane."""
+    import html
+    import re
+    try:
+        with open(os.path.join(WEB_DIR, "index.html"), encoding="utf-8") as f:
+            m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', f.read())
+    except OSError:
+        return None
+    return html.unescape(m.group(1)).encode() if m else None
+
+
+PAGE_CSP = _page_csp()
 SCHEME = b"satni"
 START_URL = QUrl("satni://app/index.html")
 DEBUG = bool(os.environ.get("SATNI_DEBUG"))
@@ -81,7 +121,7 @@ class WebFileHandler(QWebEngineUrlSchemeHandler):
     sisäinen selain ei anna sivun kirjoittaa leikepöydälle.
     """
 
-    tts_ready = Signal(object, object, object)  # job, äänitiedoston polku, virhe
+    tts_ready = Signal(object, object, object)  # job, (äänen tavut, MIME-tyyppi), virhe
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -146,6 +186,11 @@ class WebFileHandler(QWebEngineUrlSchemeHandler):
         buffer = QBuffer(parent=job)  # vapautuu pyynnön mukana
         buffer.setData(QByteArray(data))
         buffer.open(QBuffer.OpenModeFlag.ReadOnly)
+        if PAGE_CSP and hasattr(job, "setAdditionalResponseHeaders"):  # Qt 6.6+
+            # QMultiMap: arvo listana, muuten PySide tekee jokaisesta tavusta oman arvonsa (koko testi 14.12.: otsake
+            # tuli 383 yksittäisenä merkkinä takaperin)
+            job.setAdditionalResponseHeaders({QByteArray(b"Content-Security-Policy"): [QByteArray(PAGE_CSP)],
+                                              QByteArray(b"X-Content-Type-Options"): [QByteArray(b"nosniff")]})
         job.reply(mime.encode(), buffer)
 
     def start_tts(self, job, voice_id):
@@ -165,27 +210,27 @@ class WebFileHandler(QWebEngineUrlSchemeHandler):
 
         def worker():
             try:
-                self.tts_ready.emit(job, tts.fetch(text, voice, limit), None)
+                # Tiedosto luetaan tässä säikeessä: taustapakkaus voi korvata .wavin .ogg:lla (tts.fetch_audio)
+                self.tts_ready.emit(job, tts.fetch_audio(text, voice, limit), None)
             except Exception as e:
                 self.tts_ready.emit(job, None, e)
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def reply_tts(self, job, path, error):
+    def reply_tts(self, job, audio, error):
         if job not in self.pending:
             return
         self.pending.discard(job)
-        if error or not path:
+        if error or not audio:
             if DEBUG:
                 print(f"[tts] {error}")
             job.fail(QWebEngineUrlRequestJob.Error.RequestFailed)
             return
-        with open(path, "rb") as f:
-            data = f.read()
+        data, mime = audio  # audio/ogg (Ogg Opus, pakattu välimuistissa) tai audio/wav (ensimmäinen soitto)
         buffer = QBuffer(parent=job)
         buffer.setData(QByteArray(data))
         buffer.open(QBuffer.OpenModeFlag.ReadOnly)
-        job.reply(b"audio/wav", buffer)
+        job.reply(mime.encode(), buffer)
 
 
 def open_external(url):
@@ -247,6 +292,11 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(420, 500)
 
         self.view = QWebEngineView(self)
+        # Ikkunan otsikko sivun mukaan: käyttöliittymän kieli ja DEV/BETA-merkintä (Windows-testi 18.12.)
+        # Sivun document.title luetaan joka kerta: historiaan palatessa Qt antaa merkinnän vanhan otsikon (Windows-äänitesti
+        # 18.12.: kieli vaihdettu päällysnäkymässä -> sulkeminen palautti vanhan kielen otsikon)
+        self.view.titleChanged.connect(lambda _t: self.sync_title())
+        self.view.urlChanged.connect(lambda _u: self.sync_title())
         self.page = AppPage(profile, self.view)
         self.view.setPage(self.page)
         self.view.loadFinished.connect(self.on_loaded)
@@ -269,10 +319,66 @@ class MainWindow(QMainWindow):
         self.settings = QSettings()
         if not self.restoreGeometry(self.settings.value("window/geometry", QByteArray())):
             self.resize(1200, 860)  # kehys alkaa yli 1200 px:n (styles.css): ensimmäisellä avauksella ei reunoja
+        # Selaimen tavalliset näppäimet (AppImage-testi 18.12.): Alt+←/→ historia, Ctrl + / − / 0 suurennus (säilyy)
+        try:
+            z = float(self.settings.value("window/zoom", 1.0))
+        except (TypeError, ValueError):
+            z = 1.0
+        self.want_zoom = min(3.0, max(0.5, z))  # käyttäjän valinta; käytössä enintään ikkunan leveyden sallima
+        self.apply_zoom()
+        for keys, fn in ((("Alt+Left", QKeySequence.StandardKey.Back), self.view.back),
+                         (("Alt+Right", QKeySequence.StandardKey.Forward), self.view.forward),
+                         (("Ctrl++", "Ctrl+=", QKeySequence.StandardKey.ZoomIn), lambda: self.zoom(1)),
+                         (("Ctrl+-", QKeySequence.StandardKey.ZoomOut), lambda: self.zoom(-1)),
+                         (("Ctrl+0",), lambda: self.zoom(0))):
+            seen = set()
+            for k in keys:
+                seq = QKeySequence(k)
+                if seq.isEmpty() or seq.toString() in seen:
+                    continue
+                seen.add(seq.toString())
+                QShortcut(seq, self, activated=fn)
         self.loaded = False
         self.pending_file = None
         self.pending_voices = False
         self.view.load(START_URL)
+
+    ZOOM_STEPS = (0.5, 0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0)
+
+    MIN_CSS_WIDTH = 360  # sivu ei kapene pienen puhelimen leveyttä kapeammaksi (Windows-testi 18.12.: 200 % -> ~210 px)
+
+    def apply_zoom(self):
+        w = self.view.width() or self.width()
+        cap = max(0.5, w / self.MIN_CSS_WIDTH) if w > 0 else 3.0
+        z = min(self.want_zoom, cap)
+        if abs(self.view.zoomFactor() - z) > 0.001:
+            self.view.setZoomFactor(z)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "want_zoom"):
+            self.apply_zoom()  # isompi ikkuna palauttaa valitun suurennuksen
+
+    def sync_title(self):
+        def got(t):
+            if isinstance(t, str) and t and not t.startswith("http"):
+                self.setWindowTitle(t)
+        try:
+            self.page.runJavaScript("document.title", got)
+        except Exception:
+            pass
+
+    def zoom(self, step):
+        z = self.want_zoom
+        if step == 0:
+            z = 1.0
+        elif step > 0:
+            z = next((v for v in self.ZOOM_STEPS if v > z + 0.001), self.ZOOM_STEPS[-1])
+        else:
+            z = next((v for v in reversed(self.ZOOM_STEPS) if v < z - 0.001), self.ZOOM_STEPS[0])
+        self.want_zoom = z
+        self.apply_zoom()
+        self.settings.setValue("window/zoom", z)
 
     def open_file(self, path):
         """Avattu .satni- tai .satnibackup-tiedosto sivulle (omat.js: omOpenFileText tunnistaa varmuuskopion);
@@ -285,12 +391,20 @@ class MainWindow(QMainWindow):
                 self.page.runJavaScript("window.vxOpenNative && vxOpenNative()")
             return
         text = desktop_files.read_text(path)
-        if text is None:
-            return
+        name = os.path.basename(path)
         if not self.loaded:
-            self.pending_file = text
+            self.pending_file = (text, name, path)
             return
-        self.page.runJavaScript(f"window.omOpenFileText && omOpenFileText({json.dumps(text)})")
+        self.deliver_file(text, name, path)
+
+    def deliver_file(self, text, name, path):
+        if text is None:
+            # Liian suuri tai lukukelvoton: oma viesti sivulle eikä hiljainen ohitus (Windows-testi 19.12.: yli 20 Mt:n
+            # tiedosto ei tehnyt mitään; AppImage-testi 19.12.: yli 20 Mt:n varmuuskopio sanoi "ei Sátni FST:n tiedosto")
+            kind = desktop_files.read_fail(path)
+            self.page.runJavaScript(f"window.omOpenFileFail && omOpenFileFail({json.dumps(kind)})")
+            return
+        self.page.runJavaScript(f"window.omOpenFileText && omOpenFileText({json.dumps(text)}, {json.dumps(name)})")
 
     def bring_to_front(self):
         if self.isMinimized():
@@ -311,10 +425,17 @@ class MainWindow(QMainWindow):
             QTimer.singleShot(200, lambda: self.view.load(START_URL))
 
     def on_loaded(self, ok):
-        self.loaded = bool(ok)
+        if not ok:
+            # Keskeytetty lataus (esim. varmuuskopion Korvaa lataa sivun uudelleen) voi raportoida false, vaikka sivu on
+            # käytössä: kysytään sivulta, ettei toisesta käynnistyksestä tullut tiedosto jää jonoon (koko testi 14.12.)
+            self.page.runJavaScript("typeof omOpenFileText === 'function'", 0,
+                                    lambda ready: self.on_loaded(True) if ready is True else None)
+            self.loaded = False
+            return
+        self.loaded = True
         if ok and self.pending_file is not None:
-            text, self.pending_file = self.pending_file, None
-            self.page.runJavaScript(f"window.omOpenFileText && omOpenFileText({json.dumps(text)})")
+            (text, name, path), self.pending_file = self.pending_file, None
+            self.deliver_file(text, name, path)
         if ok and self.pending_voices:
             self.pending_voices = False
             self.page.runJavaScript("window.vxOpenNative && vxOpenNative()")
@@ -333,8 +454,19 @@ def save_download(window, item):
     """Sivun lataus (oma lista .satni-tiedostona, QR-koodi kuvana): tallennuspaikka kysytään, oletuksena Lataukset."""
     from PySide6.QtCore import QStandardPaths
     from PySide6.QtWidgets import QFileDialog
-    name = os.path.basename(item.downloadFileName() or "lista.satni")
+    # Sivun antama nimi: downloadFileName on jo uniikiksi muutettu ("… (1).satnibackup"), jos Latauksissa on sama nimi,
+    # eikä sivu silloin tunnistanut valmistumisilmoitusta (AppImage-testi 18.12.)
+    name = os.path.basename(item.suggestedFileName() or item.downloadFileName() or "lista.satni")
     # Automaattitestit (SATNI_TEST_SAVE_DIR): tallennus kysymättä, koska näkymättömässä tilassa ikkunaan ei voi vastata
+    # Sivulle tieto, kun tiedosto on kirjoitettu tai tallennus peruttiin: varmuuskopion "tallennettu"-ilmoitus vasta
+    # silloin (AppImage-testi 18.12.: ilmoitus näkyi, vaikka tallennusikkuna peruttiin)
+    def done(ok):
+        window.page.runJavaScript(f"window.satniDownloadDone && satniDownloadDone({json.dumps(name)}, {'true' if ok else 'false'})")
+
+    def finished():
+        if item.isFinished():
+            done(item.state() == item.DownloadState.DownloadCompleted)
+    item.isFinishedChanged.connect(finished)
     test_dir = os.environ.get("SATNI_TEST_SAVE_DIR")
     if test_dir:
         item.setDownloadDirectory(test_dir)
@@ -345,6 +477,7 @@ def save_download(window, item):
     path, _ = QFileDialog.getSaveFileName(window, "", start)
     if not path:
         item.cancel()
+        done(False)
         return
     item.setDownloadDirectory(os.path.dirname(path))
     item.setDownloadFileName(os.path.basename(path))
@@ -445,7 +578,8 @@ def start_self_test(app, window):
     result = {"exit": 1}
     js_search = "if (typeof db !== 'undefined' && db) { location.hash = '#/sana/dagan'; 'ok' } else { 'wait' }"
     js_state = ("JSON.stringify({lemma: document.getElementById('lemma').textContent, "
-                "rows: document.querySelectorAll('#panel-table tr').length, tts: window.__tts || '', speak: window.__speak || ''})")
+                "rows: document.querySelectorAll('#panel-table tr').length, tts: window.__tts || '', speak: window.__speak || '', "
+                "net: window.__net || ''})")
     # Ajetaan oikea Kuuntele-toiminto (speak) äänettömästi: Audio korvataan, jotta testi ei soita mitään,
     # ja virheilmoitus (toast) tarkistetaan
     js_tts = ("window.Audio = function () { this.play = () => Promise.resolve(); };"
@@ -453,7 +587,12 @@ def start_self_test(app, window):
               ".catch(e => window.__tts = 'ERR ' + e.message);"
               "speak('bures').then(() => window.__speak = document.getElementById('toast').hidden ? 'ok' "
               ": document.getElementById('toast').textContent);"
-              "copyText('dagan-testi')")
+              "copyText('dagan-testi');"
+              # Sivun omat verkkopyynnöt (13.12.: Qt esti ne, äänipaketit ja ääntämiset eivät latautuneet; 1.5.1):
+              # äänipakettien ja sanaäänten luettelot GitHub Pagesista suoraan sivulta, kuten lataus tekee
+              "Promise.all(['https://sombyduodji.github.io/satni-audio-sme/s/packs.json', "
+              "'https://sombyduodji.github.io/satni-audio/sanat.json'].map(u => fetch(u, {cache: 'no-store'})"
+              ".then(r => r.status).catch(e => 'ERR ' + e.message))).then(a => window.__net = a.join(' '))")
 
     def poll(tries=60):
         def got(answer):
@@ -471,7 +610,7 @@ def start_self_test(app, window):
         def got(state):
             clip = app.clipboard().text()
             print(f"Testi: {state} leikepöytä: {clip}")
-            ok = all(part in (state or "") for part in ('"lemma":"dahkat"', '"tts":"200', '"speak":"ok"'))
+            ok = all(part in (state or "") for part in ('"lemma":"dahkat"', '"tts":"200', '"speak":"ok"', '"net":"200 200"'))
             ok = ok and clip == "dagan-testi"
             print("OK" if ok else "VIRHE")
             app.exit(0 if ok else 1)

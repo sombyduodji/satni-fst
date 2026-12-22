@@ -204,6 +204,8 @@ public final class DrillService extends Service {
                 break;
             case ACTION_NEXT:
                 halt();
+                // Tauolla Seuraava näyttää seuraavan sanan ja pysyy tauolla; Toista soittaa sen (Motorola 18.12.)
+                if (paused) { advance(); phase = "ask"; emit("phase", false); refresh(); break; }
                 paused = false;
                 awake(true);
                 advance();
@@ -211,6 +213,7 @@ public final class DrillService extends Service {
             case ACTION_PREV:
                 // Edellinen sana uudelleen (käyttäjä 08.12.: ehtii merkitä kerrattavaksi); kierroksen alussa sama sana alusta
                 halt();
+                if (paused) { if (pos % order.size() > 0) pos--; phase = "ask"; emit("phase", false); refresh(); break; }
                 paused = false;
                 awake(true);
                 if (pos % order.size() > 0) pos--;
@@ -288,11 +291,14 @@ public final class DrillService extends Service {
         pending = null;
         audioOn = true;
         Runnable finish = () -> { if (gen == generation && !paused) { audioOn = false; done.run(); } };
-        try (AssetFileDescriptor fd = getAssets().openFd(path)) {
+        // "file:" = sivun välimuistikansioon tallentama ääni (ladattu ääni, oma lista); muuten sovelluksen assets
+        boolean file = path.startsWith("file:") && path.contains("/drill/");
+        try (AssetFileDescriptor fd = file ? null : getAssets().openFd(path)) {
             MediaPlayer mp = new MediaPlayer();
             mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
-            mp.setDataSource(fd.getFileDescriptor(), fd.getStartOffset(), fd.getLength());
+            if (file) mp.setDataSource(path.substring(5));
+            else mp.setDataSource(fd.getFileDescriptor(), fd.getStartOffset(), fd.getLength());
             mp.setOnCompletionListener(m -> finish.run());
             mp.setOnErrorListener((m, w, e) -> {
                 android.util.Log.w(TAG, "soitto epäonnistui " + path + " (" + w + "/" + e + ")");

@@ -101,8 +101,11 @@ if (-not (Test-Path venv\Scripts\python.exe)) { & "C:\Program Files\Python312\py
 cmd /c "venv\Scripts\python.exe -m pip install --quiet --upgrade pip > pip.log 2>&1"
 cmd /c "venv\Scripts\python.exe -m pip install --quiet pyinstaller==6.22.3 PySide6==6.9.3 certifi==2026.11.20 >> pip.log 2>&1"
 if ($LASTEXITCODE -ne 0) { Get-Content pip.log -Tail 20; exit 1 }
+# libsndfile ääntämisten pakkaukseen (tts.py, ctypes): ilman numpya ja cffi:tä
+cmd /c "venv\Scripts\python.exe -m pip install --quiet --no-deps soundfile==0.14.0 >> pip.log 2>&1"
+if ($LASTEXITCODE -ne 0) { Get-Content pip.log -Tail 20; exit 1 }
 Set-Location src
-cmd /c "..\venv\Scripts\pyinstaller.exe --clean --noconfirm --windowed --onedir -n satni-fst --icon C:\satni-build\src\sami_icon.ico --add-data C:\satni-build\src\web;web --collect-data certifi --workpath C:\satni-build\work --distpath C:\satni-build\dist --specpath C:\satni-build\work satni_desktop.py > C:\satni-build\pyinstaller.log 2>&1"
+cmd /c "..\venv\Scripts\pyinstaller.exe --clean --noconfirm --windowed --onedir -n satni-fst --icon C:\satni-build\src\sami_icon.ico --add-data C:\satni-build\src\web;web --collect-data certifi --collect-binaries _soundfile_data --collect-data _soundfile_data --workpath C:\satni-build\work --distpath C:\satni-build\dist --specpath C:\satni-build\work satni_desktop.py > C:\satni-build\pyinstaller.log 2>&1"
 if ($LASTEXITCODE -ne 0) { Get-Content C:\satni-build\pyinstaller.log -Tail 30; exit 1 }
 Select-String -Path C:\satni-build\pyinstaller.log -Pattern "completed successfully" | Select-Object -Last 1
 # Lisenssit: Pythonin lisenssi (sis. mukana tulevat OpenSSL, libffi, zlib ym.) Tietoa-ikkunan Lisenssit-kohtaan
