@@ -51,7 +51,7 @@ amas	vieras, tuntematon	fremmed, ukjent	oomâs	kyessi, puigâ, tubdâmettum, uá
 maŋimuš	viimeinen	sist		maajooš, majemuš	
 issoras	hirveä, kamala	forferdelig, fryktelig	hirmâd	hirmâd, hirmâdsâš, kaavhâd	
 eisseváldi	viranomaiset, viranomainen	myndighet		esiväldi, virgeomâhâš	
-joatkkaskuvla	lukio, ammattikoulu	videregående skole	jotkâškovlâ	luvâttuh, luvâttâh, áámmátškovlâ	
+joatkkaskuvla	lukio	videregående skole	jotkâškovlâ	luvâttuh, luvâttâh	
 meannudit	käyttäytyä	oppføre seg, behandle	kieđâvuššâđ	kevâttâttâđ, lattiđ, liävuttuddâđ, pađđeeđ, stalliđ, váimuskâddâđ	
 dárkkistit	tarkistaa	kontrollere, overprøve	tärhistiđ	tarkkuđ, časkeliđ	
 gullát	alkaa kuulla, havahtua	begynne å høre, våkne		uáinistiškyettiđ, čaraniđ	
@@ -70,13 +70,14 @@ suovvat	suoda, sallia	tillate, gi lov		salliđ, suovvâđ, tipteđ, unnuđ
 olggobealli	ulkopuoli	ytterside			
 coggat	panna, pistää	putte, stappe	nutkâđ	ceggiđ, cuggâđ, kamâdâttâđ, kamâttiđ, kazerdiđ, luávittiđ	
 priváhtta	yksityinen	privat		ovtâskâs, priivaat	
+eŋgelasgiella	englannin kieli	engelsk	eŋgâlâskielâ		
 oasálaš	osallinen, osittainen	medvirkende, aktør		kuáskulâš	
 vuoiggalaš	rehellinen	redelig	vuoigâlâš	fälskittem, rehelâš	
 šállošahtti	valitettava	beklagelig	šallišittee	vaidâlittee	
 baldit	pelottaa, pelästyttää	skremme		kovŋiđ, paldettiđ, paldeđ, polâttiđ, suorgâttiđ	
 tonna	tonni	tonn			
 áddjái	hidas, aikaa vievä	sein, tidkrevende		hittoođ, hiđes, hiđásmiđ, melguu, miälgus, njaavvâl	
-boddu	tauko, vapaatunti	pause	puddâ	kievđâ, potkâ, vuoiŋâstempuddâ	
+boddu	tauko	pause	puddâ	kievđâ, potkâ, vuoiŋâstempuddâ	
 deasta	huomio, huomioonotto	hensyn		huámmášume	
 kapihtal	luku, kappale	kapittel		káppálâh, kápuluh, loho, pittá, stukkâ	
 bistevaš	pysyvä	varig, fast	pištee	fastâ, pisovâš, pissoo, pištevâš	
@@ -127,7 +128,7 @@ eahpádus	epäily	tvil, betenkelighet	iäpádâs	arvâlus, arvâlâs, vävjim
 jury	valamiehistö	jury			
 hirpmástuvvat	yllättyä	bli forskrekket	hirmástuđ		
 árjjalaš	innokas	ivrig, energisk	iäljár	iälššáá, moovtig, pivduu, äŋgir	
-gihpa	vihko, kirjanen	hefte	mappi	kirjááš, vihko	
+gihpa	vihko	hefte	mappi	vihko	
 doarrun	tappelu, tappeleminen	kamp		tuáru, tuáruttem	
 čanastat	nuora, side	band, bånd		karâstâh, kievđâ, nuávlu, nyeri, orrâ, päddi	
 ovttastallat	seurustella	være sammen		servuustâllâđ, siärvástâllâđ	
@@ -142,9 +143,6 @@ goabbá	kumpi	hvilken av de to	kuábáš	kuábbáš, kuábbáš peri, kuábbáš
 galles	monelta	hva tid			
 gáhttu	kissa	katt	káttu	kaasi, kissá	
 beahceloddi	metso	storfugl		kuáppil, čuhčá	
-rotnu	maho vaadin	gjeldsimle	ronno		
-heargi	ajoporo, kuohittu urosporo	kjørerein	ergi	läbžiloje, vuájáán, vyeijimergi	
-vuonjal	vuonelo, naarasporo toisella ikävuodella	simle i toårsalderen	vuonjâl		
 eanamuorji	mansikka	jordbær	eennâmmyerji	mansik, mansikka	
 lávki	sipuli	løk	lävkki	siipuul	
 kálla	kaali	kål		kaali, kaalâ	
@@ -382,3 +380,159 @@ riššasákkit	tulitikut	fyrstikker
 juovlabábir	joululahjapaperi	gavepapir			
 juovlagoarta	joulukortti	julekort			
 donto	tonttu	nisse			
+rotnu	maho vaadin	gjeldsimle	ronno		
+heargi	ajoporo, kuohittu urosporo	kjørerein	ergi	läbžiloje, vuájáán, vyeijimergi	
+vuonjal	vuonelo, naarasporo toisella ikävuodella	simle i toårsalderen	vuonjâl		
+spáillit	pailakka	utemmet kastrert rein		späilihât, spääilih	
+stáinnat	ikimaho vaadin	simle som ikke får kalv			
+njuovvanboazu	teurasporo	slakterein		koddempuásui, njuovvâmpuásui	
+niesteboazu	eväsporo	nisterein			
+gabba	valkoinen poro	helt hvit rein	kobbâ		
+jievja	valkko	lys rein		jievjâ, kobbâ	
+muzet	mustikki	brunsvart rein			
+badjenisu	porosaamelaisnainen	reindriftskvinne			
+badjemánná	porosaamelaislapsi	reindriftsbarn			
+badjegánda	poropoika	reindriftsgutt			
+boazobargi	porotyöntekijä	reindriftsutøver			
+boazobeana	porokoira	reinhund			
+njoarostit	heittää suopungilla	kaste lasso	njuárustiđ		
+njoarosteapmi	suopungin heitto	lassokasting	njuárustem		
+čoarvegiella	sarvikiela	lassoring av horn		čuárvikielâ, čuárvivárvu	
+rátkit	erottaa	skille rein		iäruttiđ, pieijâđ meddâl, rätkiđ, sierriđ	
+boazoáidi	poroaita	reingjerde			
+mearkut	merkitä	merke		merhâšiđ, merkkiđ, merkkâdiđ, miärkkuđ, sargâđ, tikkádiđ	
+geažotbeallji	merkitsemätön poro	umerket rein			
+boazolohku	poromäärä	reintall	puásuiloho	puásuimeeri	
+goallus	kytkös	sammenbundet rekke			
+čora	porotokka, parttio	liten reinflokk	čuurâ	puáissijdâ, puásuisijdâ, sijdâ	
+nuvttot	nutukas	skalle	njuppâh	njuuppâh, páájáseh	
+gistta	kinnas	skinnhanske		kiistâ, loppook	
+skuvlamánná	koululapsi	skolebarn			
+luohkkálatnja	luokkahuone	klasserom			
+joatkkaskuvla	lukio	videregående skole	jotkâškovlâ	luvâttuh, luvâttâh	
+sámeskuvla	saamelaiskoulu	sameskole			
+skuvlamátki	koulumatka	skoletur			
+skuvlabusse	koulubussi	skolebuss			
+boddu	tauko, välitunti	pause	puddâ	kievđâ, potkâ, tijmekoskâ, vuoiŋâstempuddâ	
+ruovttubargu	läksy	hjemmelekse	päikkipargo	liäksu	
+eksámen	tentti	eksamen	iskos		
+geasseluopmu	kesäloma	sommerferie			
+skuvlajahki	kouluvuosi	skoleår			
+matematihkka	matematiikka	matematikk	matematiik		
+sámegiella	saamen kieli	samisk	sämikielâ		
+skuvlagirji	koulukirja	skolebok			
+gihpa	vihko	hefte	mappi	vihko	
+lohkat	lukea	lese	ettâđ	luuhâđ, lyeštiđ	
+sámemánná	saamelaislapsi	samebarn		sämipáárnáš, sämipärni	
+sámeguovlu	saamelaisalue	sameområde		sämikuávlu, säämi	
+suopmelaš	suomalainen	finlender		läddi, läddilâš, syemmilâš	
+ruoššalaš	venäläinen	russer		ruoššâ, ryešilâš, ryeššilâš	
+kveana	kveeni	kven			
+Norga	Norja	Norge	taažâ	Taažâ, lašmâd, tárukielâ, táárus	
+Ruoŧŧa	Ruotsi	Sverige	ruotâ	Ruotâ, ruotâkielâ, ruotâs	
+Suopma	Suomi	Finland	suomâ	Suomâ, suomâkielâ, suomâstiđ	
+Ruošša	Venäjä	Russland	ruoššâ	Ruoššâ, ruošâkielâ, ruošâs	
+riika	valtio	rike	riijkâ	rijkkâ, staatâ	
+nuortalašgiella	koltansaame	skoltesamisk		nuorttâkielâ, nuorttâlâškielâ, nuorttâsämikielâ	
+suomagiella	suomen kieli	finsk	suomâkielâ		
+ruoŧagiella	ruotsin kieli	svensk	ruotâkielâ		
+ruoššagiella	venäjän kieli	russisk	ruošâkielâ		
+eŋgelasgiella	englannin kieli	engelsk	eŋgâlâskielâ		
+Anár	Inari	Enare	aanaar		
+Ohcejohka	Utsjoki	Utsjoki	ucjuuhâ		
+Eanodat	Enontekiö	Enontekiö	iänudâh		
+Soađegilli	Sodankylä	Sodankylä	suáđigil		
+Roavvenjárga	Rovaniemi	Rovaniemi	ruávinjargâ		
+Suovvaguoika	Savukoski	Savukoski	suovâkuoškâ		
+Muoná	Muonio	Muonio	muonio		
+Gihttel	Kittilä	Kittilä	kittâl		
+Duortnus	Tornio	Torneå	tuárnus		
+Avvil	Ivalo	Ivalo	avveel		
+Suoločielgi	Saariselkä	Saariselkä	suáluičielgi		
+Gáregasnjárga	Karigasniemi	Karigasniemi	kärigâsnjargâ		
+Njuorggán	Nuorgam	Nuorgam	njuárgám		
+Heahttá	Hetta	Hetta	hiättá		
+Gárasavvon	Kaaresuvanto	Kaaresuvanto	käresavo		
+Vuovdaguoika	Outakoski	Outakoski	vuovdâkuoškâ		
+Veahčat	Vetsikko	Vetsikko	veeččâh		
+Njunnás	Nunnanen	Nunnanen	njunnáás		
+Nuvvos	Nuvvus	Nuvvus			
+Leammi	Lemmenjoki	Lemmenjoki	lemmee		
+Čeavetjávri	Sevettijärvi	Sevettijärvi	čevetjävri		
+Áŋŋel	Angeli	Angeli	aŋŋel		
+Jiellevárri	Jällivaara	Gällivare	vääččir		
+Johkamohkki	Jokimukka	Jokkmokk	juhâmokke		
+Čohkkiras	Jukkasjärvi	Jukkasjärvi			
+Luleju	Luulaja	Luleå			
+Biŧon	Piitime	Piteå			
+Ubmi	Uumaja	Umeå	ume		
+Háhpárándi	Haaparanta	Haparanda			
+Romsa	Tromssa	Tromsø	tromssa		
+Áltá	Alattio	Alta			
+Hámmerfeasta	Hammerfest	Hammerfest			
+Girkonjárga	Kirkkoniemi	Kirkenes	kirkkonjargâ		
+Čáhcesuolu	Vesisaari	Vadsø	čäcsuálui		
+Várggát	Vardø	Vardø	várgááh		
+Hárstták	Harstad	Harstad			
+Áhkánjárga	Narvik	Narvik			
+Guovdageaidnu	Koutokeino	Kautokeino	kuovdâkiäinu		
+Kárášjohka	Karasjoki	Karasjok	kárášjuuhâ		
+Deatnu	Teno	Tana	tiänu		
+Deanušaldi	Tana bru	Tana bru			
+Unjárga	Nesseby	Nesseby	uunjargâ		
+Vuonnabahta	Varangerbotn	Varangerbotn			
+Porsáŋgu	Porsanki	Porsanger	porsaŋg		
+Leavdnja	Lakselv	Lakselv	levnjâ		
+Bearalváhki	Berlevåg	Berlevåg			
+Báhcavuonna	Båtsfjord	Båtsfjord			
+Ávanuorri	Havøysund	Havøysund			
+Ráhkkerávju	Kvalsund	Kvalsund			
+Njávdán	Näätämö	Neiden	njiävđám		
+Gáivuotna	Kaivuono	Kåfjord	kaivuonâ		
+Ivgu	Yykeä	Lyngen			
+Ivgobahta	Skibotn	Skibotn			
+Ráisa	Nordreisa	Nordreisa			
+Skiervá	Skjervøy	Skjervøy			
+Loabák	Lavangen	Lavangen			
+Beahcán	Petsamo	Petsamo	piäccám		
+Murmánska	Murmansk	Murmansk	murmansk		
+Finnmárku	Finnmark	Finnmark	finnmark		
+Várjjat	Varanger	Varanger	vaarjâg		
+Nordlánda	Nordland	Nordland			
+Viestterálas	Vesterålen	Vesterålen			
+Lufuohttá	Lofootit	Lofoten			
+Anárjávri	Inarijärvi	Enaresjøen	aanaarjävri		
+Gilbbesjávri	Kilpisjärvi	Kilpisjärvi	kilbisjävri		
+Menešjávri	Menesjärvi	Menesjärvi			
+Njižžejávri	Nitsijärvi	Nitsijärvi	njižžjävri		
+Mierašjávri	Mierasjärvi	Mierasjärvi	mierâšjävri		
+Iijávri	Iijärvi	Iijärvi			
+Veahčajávri	Vetsijärvi	Vetsijärvi	veččâjävri		
+Vuottesjávri	Vuontisjärvi	Vuontisjärvi	vuodâsjävri		
+Máttajávri	Mantojärvi	Mantojärvi	maadâjävri		
+Giemajávri	Kemijärvi	Kemijärvi	kiemâjävri		
+Anárjohka	Inarijoki	Inarijoki	aanaarjuuhâ		
+Avviljohka	Ivalojoki	Ivalojoki	avveeljuuhâ		
+Leahttáseatnu	Lätäseno	Lätäseno			
+Ovnnesjohka	Ounasjoki	Ounasjoki	avnaasiänu		
+Giemajohka	Kemijoki	Kemijoki	kiemâjuuhâ		
+Fášku	Vaskojoki	Vaskojoki			
+Luiru	Luiro	Luiro			
+Duortnoseatnu	Tornionjoki	Torneälven			
+Álttáeatnu	Alattionjoki	Altaelva			
+Háldi	Halti	Halti	häldee		
+Bállasduottar	Pallastunturi	Pallastunturi			
+Gálddoaivi	Kaldoaivi	Kaldoaivi			
+Báišduottar	Paistunturi	Paistunturi	paištuodâr		
+Bátneduottar	Hammastunturi	Hammastunturi	pänituodâr		
+hearva	koriste	pynt		hervâ, hervâttâs, tiäppuđ, čiŋŋâ	
+veaiki	kupari	kobber	veigi	veški	
+luhkka	hartiaviitta	skulderkappe			
+gálssot	koipisukka	vinterbelling			
+liidni	kaulaliina	halsduk	lijne	raddelijne, čevelijne	
+gođus	kudelma	vev	kođos	kuuđâlm, čyeldim	
+sámemusihkka	saamelaismusiikki	samisk musikk			
+árbediehtu	perinnetieto	tradisjonell kunnskap			
+čohkka	huippu	fjelltopp		alemus-, njunoš-, čokke, čukkâ	
+eatnu	suuri joki	stor elv	juuhâ		
+guolbba	kangas	mo	kuolbâ	käägis	

@@ -1,11 +1,19 @@
 /* Äänipaketit (käyttäjä 10.12.): sovelluksessa Harri, norja, englanti ja Biret. Máhtte ja Sunná ladattavina
-   paketteina (sanastojen sanat ja lauseet, sombyduodji.github.io/satni-audio/s/<ääni>/<hash>.ogg; hash = saamenkielisen
+   paketteina (sanastojen sanat ja lauseet, sombyduodji.github.io/satni-audio-sme/s/<ääni>/<hash>.ogg; hash = saamenkielisen
    tekstin MD5:n 10 ensimmäistä merkkiä, sama kuin audio/s/index.json:ssa, joten sama teksti on aina sama tiedosto).
    Sanaäänet (fi/nb/en) Top 1 000 / 3 000 / 10 000 / Kaikki pohjoissaamen sanan yleisyyden mukaan (sanat.json, omat.js
    lataa). Päivitys hakee vain puuttuvat. Kaikki Cache Storageen (satni-voice-<ääni>, satni-words); verkkoon vain
    käyttäjän pyynnöstä. Paketin puuttuessa soi Biret (vpVoice), sanakortti hakee valitun äänen verkosta kuten ennen. */
 "use strict";
-const VP_BASE = "https://sombyduodji.github.io/satni-audio/";
+// DEV-verkkosivu lataa paketit omalta testipalvelimeltaan (käyttäjä 15.12.: säästää GitHubin kaistaa, ja uudet äänet
+// näkyvät DEVissä heti, ennen GitHub Pagesin päivitystä). BETA, julkaistu sivu ja sovellukset käyttävät GitHubia.
+const VP_DEV_HOST = /^satni-dev\.local\.cloudfree\.space$/.test(location.hostname);
+const VP_BASE = VP_DEV_HOST ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/";
+// Saamen äänet (Máhtte, Sunná, saamen sanaäänet) omassa reposta 1.6.0:sta (käyttäjä 17.12.: satni-audio-sme, oma 1 Gt:n
+// Pages-raja; satni-audio jää suomen, norjan ja englannin sanaäänille ja 1.5.x:lle). Vanhalla osoitteella ladatut
+// leikkeet siirretään välimuistissa uusiin avaimiin kerran (vpMig), joten mitään ei tarvitse ladata uudelleen.
+const VP_SBASE = VP_DEV_HOST ? location.origin + "/satni-audio-sme/" : "https://sombyduodji.github.io/satni-audio-sme/";
+const VP_OLD_S = VP_BASE + "s/";
 const VP_PACKS = ["mahtte", "sunna"];
 const VP_NAME = { mahtte: "Máhtte", sunna: "Sunná" };
 const VP_SIZE = { mahtte: 26.2e6, sunna: 25.0e6 };  // s/packs.json (10.12.)
@@ -24,11 +32,11 @@ const VP_TEXTS = {
     delBody: "Äänet poistetaan laitteelta. Ne voi ladata uudelleen.", delVoice: (x) => `Valittu ääni vaihtuu Birettiin, kunnes ${x} ladataan uudelleen.`,
     wordsOf: (l) => `sanaäänet: ${l}`, deleted: "Poistettu",
     askTitle: (x) => `${x}: lataa ääni`, askBody: (x, s) => `${x}n ääni ladataan erikseen (${s}). Sen jälkeen sanastot, harjoitukset ja pelit puhuvat ${x}n äänellä myös ilman verkkoa.`,
-    cancel: "Peruuta", load: "Lataa", loading: (a, b) => `Ladataan… ${a} / ${b}`, done: (x) => `${x} ladattu`, failed: "Lataus keskeytyi. Yritä uudelleen.",
+    cancel: "Peruuta", load: "Lataa", loading: (a, b) => `Ladataan… ${a} / ${b}`, deleting: (a, b) => `Poistetaan… ${a} / ${b}`, done: (x) => `${x} ladattu`, donePart: (x, n) => `${x} ladattu. ${n} tiedostoa jäi puuttumaan; Päivitä hakee ne (puuttuvat sanat soivat Biretillä).`, failed: "Lataus keskeytyi. Yritä uudelleen.",
     nowTitle: (x) => `${x}n ääni on nyt erillinen paketti`, nowBody: (x, s) => `Sovelluksessa on mukana Biret. ${x}n äänen voi ladata (${s}); siihen asti sanastot, harjoitukset ja pelit puhuvat Biretin äänellä.`,
     toBiret: "Vaihda Birettiin", loadingT: "Ladataan…", stopping: "Keskeytetään…", partial: (p) => `Osittain ladattu (${p} %)`,
     smeHead: "Saamen sanojen ääntämiset", smeDesc: "Sanakortin 🔈 ilman verkkoa: yleisimmät saamen sanat, joita ei ole sanastoissa. Valitse ääni ja määrä.", smeOf: (x) => `saamen sanat: ${x}`,
-    smeTierB: ["5 000", "10 000"], smeTier: ["Ei", "Top 5 000", "Top 10 000"],
+    smeTierB: ["5 000", "10 000", "20 000"], smeTier: ["Ei", "Top 5 000", "Top 10 000", "Top 20 000"],
     smeNotYet: "Ei vielä saatavilla. Valintasi on tallessa: sovellus tarkistaa paketin uudelleen myöhemmin.",
     smePartial: (n, t) => `${n} ladattu · ${t} on vielä tekeillä, loput tulevat päivityksinä`,
     smeNew: (n) => `Uusia saamen sanojen ääniä: ${n}. Lataa ne: Asetukset › Äänet.`,
@@ -44,11 +52,11 @@ const VP_TEXTS = {
     delBody: "Lydene slettes fra enheten. De kan lastes ned på nytt.", delVoice: (x) => `Valgt stemme byttes til Biret til ${x} lastes ned igjen.`,
     wordsOf: (l) => `ordlyder: ${l}`, deleted: "Slettet",
     askTitle: (x) => `${x}: last ned stemmen`, askBody: (x, s) => `Stemmen til ${x} lastes ned separat (${s}). Deretter snakker ordlister, øvelser og spill med ${x}s stemme, også uten nett.`,
-    cancel: "Avbryt", load: "Last ned", loading: (a, b) => `Laster ned… ${a} / ${b}`, done: (x) => `${x} lastet ned`, failed: "Nedlastingen stoppet. Prøv igjen.",
+    cancel: "Avbryt", load: "Last ned", loading: (a, b) => `Laster ned… ${a} / ${b}`, deleting: (a, b) => `Sletter… ${a} / ${b}`, done: (x) => `${x} lastet ned`, donePart: (x, n) => `${x} lastet ned. ${n} filer mangler; Oppdater henter dem (manglende ord spilles med Biret).`, failed: "Nedlastingen stoppet. Prøv igjen.",
     nowTitle: (x) => `Stemmen til ${x} er nå en egen pakke`, nowBody: (x, s) => `Appen har Biret med. Stemmen til ${x} kan lastes ned (${s}); til da snakker ordlister, øvelser og spill med Birets stemme.`,
     toBiret: "Bytt til Biret", loadingT: "Laster ned…", stopping: "Avbryter…", partial: (p) => `Delvis lastet ned (${p} %)`,
     smeHead: "Uttale av samiske ord", smeDesc: "🔈 på ordkortet uten nett: de vanligste samiske ordene som ikke er i ordlistene. Velg stemme og antall.", smeOf: (x) => `samiske ord: ${x}`,
-    smeTierB: ["5 000", "10 000"], smeTier: ["Ingen", "Topp 5 000", "Topp 10 000"],
+    smeTierB: ["5 000", "10 000", "20 000"], smeTier: ["Ingen", "Topp 5 000", "Topp 10 000", "Topp 20 000"],
     smeNotYet: "Ikke tilgjengelig ennå. Valget ditt er lagret: appen sjekker pakken igjen senere.",
     smePartial: (n, t) => `${n} lastet ned · ${t} er fortsatt under arbeid, resten kommer som oppdateringer`,
     smeNew: (n) => `Nye uttaler av samiske ord: ${n}. Last dem ned: Innstillinger › Lyder.`,
@@ -64,11 +72,11 @@ const VP_TEXTS = {
     delBody: "The clips are removed from this device. You can download them again.", delVoice: (x) => `The voice switches to Biret until ${x} is downloaded again.`,
     wordsOf: (l) => `word voices: ${l}`, deleted: "Deleted",
     askTitle: (x) => `${x}: download the voice`, askBody: (x, s) => `${x}'s voice is a separate download (${s}). After that, word lists, practice and games speak in ${x}'s voice, offline too.`,
-    cancel: "Cancel", load: "Download", loading: (a, b) => `Downloading… ${a} / ${b}`, done: (x) => `${x} downloaded`, failed: "The download stopped. Try again.",
+    cancel: "Cancel", load: "Download", loading: (a, b) => `Downloading… ${a} / ${b}`, deleting: (a, b) => `Deleting… ${a} / ${b}`, done: (x) => `${x} downloaded`, donePart: (x, n) => `${x} downloaded. ${n} files are missing; Update fetches them (missing words play in Biret).`, failed: "The download stopped. Try again.",
     nowTitle: (x) => `${x}'s voice is now a separate pack`, nowBody: (x, s) => `The app includes Biret. ${x}'s voice can be downloaded (${s}); until then word lists, practice and games speak in Biret's voice.`,
     toBiret: "Switch to Biret", loadingT: "Downloading…", stopping: "Stopping…", partial: (p) => `Partly downloaded (${p} %)`,
     smeHead: "Sámi word pronunciations", smeDesc: "🔈 on the word card without a connection: the most common Sámi words that aren't in the word lists. Choose a voice and how many.", smeOf: (x) => `Sámi words: ${x}`,
-    smeTierB: ["5,000", "10,000"], smeTier: ["None", "Top 5,000", "Top 10,000"],
+    smeTierB: ["5,000", "10,000", "20,000"], smeTier: ["None", "Top 5,000", "Top 10,000", "Top 20,000"],
     smeNotYet: "Not available yet. Your choice is saved: the app will check for the pack again later.",
     smePartial: (n, t) => `${n} downloaded · ${t} is still being made, the rest will come as updates`,
     smeNew: (n) => `New Sámi word pronunciations: ${n}. Download them: Settings › Sounds.`,
@@ -95,7 +103,7 @@ const vpOk = (v) => !VP_PACKS.includes(v) || !!vpState[v];
 window.vpVoice = (name) => { const v = (typeof VOICES !== "undefined" && VOICES[name ?? settings.voice]) || "biret"; return vpOk(v) ? v : "biret"; };
 window.vpIsPack = (v) => VP_PACKS.includes(v);
 const vpCacheOpen = (v) => caches.open("satni-voice-" + v);
-const vpFileUrl = (v, f) => `${VP_BASE}s/${v}/${f}.ogg`;
+const vpFileUrl = (v, f) => `${VP_SBASE}s/${v}/${f}.ogg`;
 // Välimuistin avain sisällön versiolla (käyttäjä 12.12.: Tarkista päivitykset löytää aina uusitut leikkeet): versio kulkee
 // leikkeen mukana myös .satnivoices-tiedostossa, eikä se katoa localStoragen tyhjennyksessä kuten satni-vp-ver
 const vpKeyUrl = (v, f, h) => vpFileUrl(v, f) + (h ? "?v=" + h : "");
@@ -110,13 +118,17 @@ let vpRemote = null;
 const vpVer = () => { try { return JSON.parse(localStorage.getItem(VP_VKEY) || "{}") || {}; } catch (e) { return {}; } };
 const vpVerSave = (x) => { try { localStorage.setItem(VP_VKEY, JSON.stringify(x)); } catch (e) { /* täynnä */ } };
 async function vpRemoteFetch() {
+  vpRemoteFetch.ok = false;  // tuliko luettelo verkosta (puhelintesti 19.12.: ilman verkkoa "✓ Ajan tasalla", kun luettelo oli jo muistissa)
+  // Selain tietää jo, ettei verkkoa ole: ei odoteta hakua (yötesti 20.12.: heti verkon katkettua fetch kesti 10–20 s,
+  // jolloin "Tarkistetaan…" jäi näkyviin; sama sääntö kuin omWordsDownloadissa)
+  if (navigator.onLine === false) return vpRemote;
   try {
-    const r = await fetch(VP_BASE + "s/packs.json", { cache: "no-cache" });
+    const r = await fetch(VP_SBASE + "s/packs.json", { cache: "no-cache" });
     if (r.ok) {
       // Ulkoista dataa (10.12. kovennus): vain tiedostonimi -> 6 heksamerkin tiiviste
       const x = await r.json(), out = {};
       for (const v of VP_PACKS) { const m = {}; for (const [f, h] of Object.entries(x?.[v]?.v || {})) if (/^[0-9a-f]{10}$/.test(f) && /^[0-9a-f]{6}$/.test(h)) m[f] = h; out[v] = { v: m }; }
-      vpRemote = out;
+      vpRemote = out; vpRemoteFetch.ok = true;
     }
   } catch (e) { /* ei verkkoa */ }
   return vpRemote;
@@ -221,6 +233,30 @@ const vpFiles = (v) => [...new Set(Object.values(((typeof sayIndex !== "undefine
 const vpHaveMemo = {};
 let vpWordsMemo = null;
 window.vpWordsDirty = () => { vpWordsMemo = null; };
+// Saamen äänet uuteen osoitteeseen (17.12., 1.6.0): vanhalla osoitteella (satni-audio/s/) ladatut leikkeet ja sanaluettelo
+// siirretään kerran uusiin avaimiin (versio ?v= säilyy). Soitto toimii jo ennen siirtoa, koska vpHave ja swHave lukevat
+// tiedostonimen osoitteesta riippumatta; siirto vain pitää päivitystarkistukset ja varmuuskopiot yhdessä osoitteessa.
+// Taustalla viiveellä, ettei käynnistys hidastu; keskeytynyt siirto jatkuu seuraavalla kerralla (merkki vasta lopuksi).
+const VP_MIG_KEY = "satni-sme-moved";
+setTimeout(async () => {
+  if (typeof caches === "undefined") return;
+  try { if (localStorage.getItem(VP_MIG_KEY) === VP_SBASE) return; } catch (e) { /* ei localStoragea */ }
+  try {
+    let moved = 0;
+    for (const name of [...VP_PACKS.map((v) => "satni-voice-" + v), "satni-sme-words"]) {
+      if (!(await cacheHas(name))) continue;
+      const c = await cacheOpen(name);
+      for (const req of await c.keys()) {
+        if (!req.url.startsWith(VP_OLD_S)) continue;
+        const r = await c.match(req);
+        if (r) await c.put(VP_SBASE + "s/" + req.url.slice(VP_OLD_S.length), r);
+        await c.delete(req); moved++;
+      }
+    }
+    if (moved) { for (const k in vpHaveMemo) delete vpHaveMemo[k]; swMemo = null; }
+    try { localStorage.setItem(VP_MIG_KEY, VP_SBASE); } catch (e) { /* ei localStoragea */ }
+  } catch (e) { /* jatkuu seuraavalla käynnistyksellä */ }
+}, 5000);
 // Asetukset avattaessa luetaan valmiiksi taustalla (ensimmäinen luku vie Androidilla sekunteja)
 window.vpWarm = () => { for (const k in vpWPend) delete vpWPend[k];  // lataamaton valinta ei jää, kun Asetukset avataan uudelleen (puhelintesti 10.12.)
   for (const v of VP_PACKS) if (vpState[v]) vpHave(v); vpWordsHave(); };
@@ -248,11 +284,13 @@ async function vpMissing(v) {
 async function vpDownload(v, signal, prog, only) {
   if (!vpRemote) await vpRemoteFetch();  // versiot avaimiin (ilman niitä uusitut leikkeet jouduttaisiin tunnistamaan MD5:llä)
   const files = only || await vpMissing(v), c = await vpCacheOpen(v), total = only ? only.length : vpFiles(v).length;
-  let i = 0, ok = 0, bytes = 0, list = files;
+  let i = 0, ok = 0, bytes = 0, list = files, streak = 0;
   const failed = [];
+  // Verkko poissa: 24 peräkkäistä virhettä lopettaa (puhelintesti 18.12.: ~25 000 epäonnistunutta pyyntöä ja 50 s)
+  const dead = () => streak >= 24 || navigator.onLine === false;
   const base = only ? 0 : total - files.length;
   const work = async () => {
-    while (i < list.length && !signal.aborted) {
+    while (i < list.length && !signal.aborted && !dead()) {
       const f = list[i++];
       try {
         const h = vpRemote?.[v]?.v?.[f] || "", u = vpKeyUrl(v, f, h);
@@ -260,21 +298,23 @@ async function vpDownload(v, signal, prog, only) {
         bytes += Number(r.headers.get("content-length")) || 6000;
         const have = await vpHave(v), oldU = vpKeyUrls[v]?.get(f);
         if (oldU && oldU !== u) await c.delete(oldU);  // vanha versio pois
-        await c.put(u, r); ok++; have.add(f);
+        await c.put(u, r); ok++; have.add(f); streak = 0;
         (vpKeyUrls[v] ||= new Map()).set(f, u);
         if (h) (vpKeyVer[v] ||= new Map()).set(f, h); else vpKeyVer[v]?.delete(f);
-      } catch (e) { if (list === files) failed.push(f); }
+      } catch (e) { if (list === files) failed.push(f); if (!signal.aborted) streak++; }
       prog(base + ok, total, bytes);
     }
   };
   await Promise.all([work(), work(), work(), work(), work(), work()]);
   // Yksittäiset katkokset (10.12.: 3 / 4 396 epäonnistui, toisella yrityksellä 200): uusi kierros epäonnistuneille
-  if (failed.length && !signal.aborted) { list = failed; i = 0; await Promise.all([work(), work()]); }
+  if (failed.length && !signal.aborted && !dead()) { list = failed; i = 0; await Promise.all([work(), work()]); }
   const fail = files.length - ok;
   // Asennettu, kun lähes kaikki ovat laitteella (yksittäinen puuttuva sana soi Biretillä)
   if (!only && !signal.aborted && base + ok >= total * 0.98) { vpState[v] = 1; vpSave(); }
   return { ok, fail, done: !!vpState[v] };
 }
+// Valmis, mutta muutama tiedosto puuttuu (verkkokierros 18.12.: "Sunná ladattu", vaikka 37 puuttui): kerrotaan määrä
+const vpDoneMsg = (v, r) => (r && r.fail > 0 ? vpT("donePart", VP_NAME[v], r.fail) : vpT("done", VP_NAME[v]));
 async function vpDelete(v) {
   try { await caches.delete("satni-voice-" + v); } catch (e) { /* ei välimuistia */ }
   delete vpHaveMemo[v]; delete vpKeyVer[v]; delete vpKeyUrls[v];
@@ -320,7 +360,11 @@ const vpRun = {};
 function vpStart(v) {
   if (vpRun[v]) return vpRun[v];
   const job = vpRun[v] = { ac: new AbortController(), st: {} };
+  vpPend("p", v, true);
   job.p = vpDownload(v, job.ac.signal, vpProgFn(() => document.querySelector(`.vp-prow[data-v="${v}"]`), VP_SIZE[v], job.st))
+    // Lataus päättyi (valmis, peruttu tai verkkovirhe): kesken-merkintä pois; se jää vain, jos sovellus suljetaan kesken
+    // (Windows-testi 18.12.: verkkovirheen jälkeen käynnistys väitti sovelluksen sulkeutuneen)
+    .then((r) => { vpPend("p", v, false); return r; })
     .finally(() => { delete vpRun[v]; vpRender(); });
   vpRender();
   return job;
@@ -332,7 +376,7 @@ function vpDownloadDialog(v, title, body, extra = "") {
     const size = vpFmt(VP_SIZE[v]);
     const d = vpDialog(`<h2>${vpEsc(title)}</h2><p>${vpEsc(body)}</p><p class="om-prog" aria-live="polite"></p>` +
       `<div class="dialog-actions">${extra}${vpBtn("cancel", vpT("cancel"))}${vpBtn("load", vpT("dl", size), "primary")}</div>`);
-    vpLeft(v).then((x) => { const b = d.querySelector("[data-vp=load]"); if (b && !ac && x < VP_SIZE[v] * 0.98) b.textContent = vpT("dl", vpFmt(x)); });
+    vpLeft(v).then((x) => { const b = d.querySelector("[data-vp=load]"); if (b && !ac && x < VP_SIZE[v] * 0.98) { b.textContent = vpT("dl", vpFmt(x)); const p = d.querySelector("p"); if (p) p.textContent = p.textContent.replace(size, vpFmt(x)); } });  // sama koko tekstissä ja napissa (Motorola 18.12.)
     let ac = null, result = false, tick = null;
     d.addEventListener("close", () => { clearInterval(tick); ac?.abort(); resolve(result); vpRender(); });
     d.addEventListener("click", async (e) => {
@@ -352,7 +396,7 @@ function vpDownloadDialog(v, title, body, extra = "") {
       tick = setInterval(() => { const b = p.querySelector(".om-bar > div"); if (b) b.style.width = (job.st.pc || 0) + "%"; const x = p.querySelector(".vp-progtxt"); if (x) x.textContent = job.st.txt || ""; }, 300);
       const r = await job.p; clearInterval(tick);
       if (ac.signal.aborted) return;
-      if (r.done) { result = true; if (typeof toast === "function") toast(vpT("done", VP_NAME[v])); d.close(); vpRender(); }
+      if (r.done) { result = true; if (typeof toast === "function") toast(vpDoneMsg(v, r)); d.close(); vpRender(); }
       else { p.textContent = vpT("failed"); lb.hidden = false; lb.textContent = vpT("dl", vpFmt(await vpLeft(v))); ac = null; }
     };
     if (vpRun[v]) run(d.querySelector("[data-vp=load]"));  // lataus jo käynnissä: näytetään sen eteneminen
@@ -382,7 +426,7 @@ window.vpStartupCheck = async () => {
 const vpWState = () => { try { return JSON.parse(localStorage.getItem(VP_WKEY) || "{}") || {}; } catch (e) { return {}; } };
 const vpWSave = (s) => { try { localStorage.setItem(VP_WKEY, JSON.stringify(s)); } catch (e) { /* ei tallennusta */ } };
 const vpWLangs = ["fi", "nb", "en"];
-async function vpWordsCache() { try { return await caches.open("satni-words"); } catch (e) { return null; } }
+async function vpWordsCache() { try { return await cacheOpen("satni-words"); } catch (e) { return null; } }
 // Ladatut sanaäänet kielittäin: { fi: { n, bytes, urls } }
 // Koko arvioidaan leikkeiden määrästä (ennen: oma cache.match jokaiselle leikkeelle, 1 000 leikettä = 2,8 s)
 async function vpWordsHave() {
@@ -417,13 +461,15 @@ const vpWChecked = {};
 const vpWPend = {};  // napautettu mutta ei ladattu taso (ei tallenneta: käyttäjä 10.12.)  // tällä käynnillä tarkistettu (näytetään Ajan tasalla)
 // Uusin luettelo GitHubista (käyttäjän valinnasta tai Tarkista-painikkeesta): uudet käännökset näkyvät Päivitä-painikkeena
 async function vpCheck() {
-  if (vpBusy) return;
+  if (vpBusy) return null;
+  let ok = false;
   if (navigator.onLine !== false && typeof omRemoteFetch === "function") {
     vpBusy = vpT("checking"); vpRender();
-    try { await omRemoteFetch(); } catch (e) { /* ei verkkoa */ }
+    try { await omRemoteFetch(); ok = !!omRemoteFetch.ok; } catch (e) { /* ei verkkoa */ }
     vpBusy = null;
   }
-  vpRender();
+  await vpRender();  // piirto valmiiksi ennen kuin kutsuja kirjoittaa riville
+  return ok;
 }
 // Vain uusin piirto kirjoittaa (10.12.: latauksen aikana alkanut hidas piirto valmistui viimeisenä ja jätti
 // valmiin paketin riville "Ladataan… 100 %")
@@ -472,14 +518,23 @@ async function vpRender() {
       } else if (need) {
         stat = `✓ ${vpT("doneTier", tn, have[l].n)}`;
         act = chk ? `<span class="small vp-ok">✓ ${vpEsc(vpT("upToDate"))}</span>` : vpBtn("recheck:" + l, vpT("recheck"));
-      } else act = have[l].n ? vpBtn("recheck:" + l, vpT("recheck")) : vpDl("words:" + l, vpT("load"));  // ladattu: Tarkista päivitykset (käyttäjä 13.12.)
+      } else { act = have[l].n ? vpBtn("recheck:" + l, vpT("recheck")) : vpDl("words:" + l, vpT("load"));  // ladattu: Tarkista päivitykset (käyttäjä 13.12.)
+        if (have[l].n) stat = vpT("have", have[l].n); }  // luettelo ei vielä haettu: ladatut näkyvät silti (Windows-testi 18.12.: "Ei ladattu")
     } else if (have[l].n) stat = vpT("have", have[l].n);
-    rows.push(`<div data-l="${l}" class="vp-wrow vp-item${tier && stat.startsWith("✓") ? " vp-done" : ""}"><div class="vp-row">${vpBadge(l === "nb" ? "NO" : l.toUpperCase())}<div class="vp-txt"><b>${vpEsc(vpT("lang")[l])}</b><span class="muted small vp-stat">${vpEsc(stat)}</span></div>${act ? `<div class="vp-acts">${act}</div>` : ""}</div>${seg}</div>`);
+    // Lataus käynnissä: edistyminen ja Peruuta myös uudelleenpiirrossa (Samsung-testi 17.12.: Asetusten avaus piirsi rivin
+    // uudelleen latauksen alettua, ja edistyminen päivitti irrotettua riviä)
+    let bar = "";
+    if (vpWAc[l]) { const pr = vpWProg[l]; stat = pr ? vpT("loading", pr[0], pr[1]) : vpT("checking"); act = vpBtn("wstop:" + l, vpT("cancel")); bar = `<div class="progress om-bar"><div style="width:${pr ? Math.round(100 * pr[0] / Math.max(1, pr[1])) : 0}%"></div></div>`; }
+    rows.push(`<div data-l="${l}" class="vp-wrow vp-item${tier && stat.startsWith("✓") ? " vp-done" : ""}"><div class="vp-row">${vpBadge(l === "nb" ? "NO" : l.toUpperCase())}<div class="vp-txt"><b>${vpEsc(vpT("lang")[l])}</b><span class="muted small vp-stat">${vpEsc(stat)}</span></div>${act ? `<div class="vp-acts">${act}</div>` : ""}</div>${seg}${bar}</div>`);
   }
   rows.push(...await swRows());
   rows.push(`<p class="om-prog vp-prog" aria-live="polite">${vpBusy ? vpEsc(vpBusy) : ""}</p>`);
   if (seq !== vpRenderSeq) return;
+  // Kohdistus säilyy uudelleenpiirrossa samassa painikkeessa tai saman rivin painikkeessa (AppImage-testi 18.12.)
+  const fa = box.contains(document.activeElement) ? document.activeElement.closest("[data-vp]") : null;
+  const fv = fa?.dataset.vp, fr = fa?.closest("[data-l], [data-v]"), fsel = fr ? (fr.dataset.l != null ? `[data-l="${CSS.escape(fr.dataset.l)}"]` : `[data-v="${CSS.escape(fr.dataset.v)}"]`) : null;
   box.innerHTML = rows.join("");
+  if (fa) (box.querySelector(`[data-vp="${CSS.escape(fv)}"]`) || (fsel && (fa.closest(".vp-acts") ? box.querySelector(`${fsel} .vp-acts [data-vp]`) : null)) || (fsel && box.querySelector(`${fsel} [data-vp]`)))?.focus({ preventScroll: true });
   // Äänet tiedostoon -kortti ajan tasalle (puhelintesti 12.12.: latauksen jälkeen siinä luki yhä "Ei ladattuja ääniä")
   if (typeof window.vxRender === "function") window.vxRender();
   // Ladatut äänet: koko ja poisto
@@ -491,7 +546,7 @@ async function vpRender() {
   }
   for (const l of vpWLangs) if (have[l].n) items.push({ k: "words:" + l, name: vpT("wordsOf", vpT("lang")[l]), size: have[l].bytes, n: have[l].n });
   const swh = await swHave();
-  for (const v of SW_VOICES) if (swh[v].size) items.push({ k: "sme:" + v, name: vpT("smeOf", SW_NAME[v]), size: swh[v].size * SW_CLIP, n: swh[v].size });
+  for (const v of SW_VOICES) if (swh[v].size) items.push({ k: "sme:" + v, name: vpT("smeOf", SW_NAME[v]), size: swh[v].size * swClip(v, swState()[v]), n: swh[v].size });
   const total = items.reduce((s, x) => s + x.size, 0);
   if (seq !== vpRenderSeq) return;
   document.getElementById("vp-manage-sum").textContent = vpT("manage") + (total ? ` · ${vpFmt(total)}` : "");
@@ -509,26 +564,35 @@ async function vpWordsRun(l) {
   const ws = vpWState(); if (vpWPend[l]) { ws[l] = vpWPend[l]; vpWSave(ws); delete vpWPend[l]; }  // tallennus vasta latauksessa
   const tier = ws[l] || 0, have = await vpWordsHave();
   const need = vpWordsWanted(idx, l, tier, have[l]);
+  let res = null;
   if (need.length && typeof omWordsDownload === "function") {
     const ac = new AbortController(); vpWAc[l] = ac;
-    const row = document.querySelector(`.vp-wrow[data-l="${l}"]`);
+    const row = document.querySelector(`.vp-wrow[data-l="${l}"]`), hadF = !!row?.contains(document.activeElement);
     row?.querySelectorAll("button").forEach((b) => { b.disabled = true; });
     // Peruuta myös sanaäänille (testi 10.12.: vain Máhtella ja Sunnálla oli Peruuta)
     const acts = row?.querySelector(".vp-acts");
     if (acts) acts.innerHTML = vpBtn("wstop:" + l, vpT("cancel"));
     else row?.querySelector(".vp-row")?.insertAdjacentHTML("beforeend", `<div class="vp-acts">${vpBtn("wstop:" + l, vpT("cancel"))}</div>`);
     if (row && !row.querySelector(".om-bar")) row.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
-    await omWordsDownload(need, l, ac.signal, (a, b) => {
-      vpBusy = vpT("loading", a, b);
-      const st = row?.querySelector(".vp-stat"); if (st) st.textContent = vpBusy;
-      const bar = row?.querySelector(".om-bar > div"); if (bar) bar.style.width = `${Math.round(100 * a / b)}%`;
+    if (hadF) row.querySelector('[data-vp^="wstop:"]')?.focus({ preventScroll: true });  // näppäimistö Peruuta-painikkeeseen (AppImage-testi 18.12.)
+    vpPend("w", l, true);
+    res = await omWordsDownload(need, l, ac.signal, (a, b) => {
+      a = Math.min(a, b); vpBusy = vpT("loading", a, b); vpWProg[l] = [a, b];  // uusintakierros voi laskea yli (2 108 / 2 106)
+      const r = document.querySelector(`.vp-wrow[data-l="${l}"]`);  // rivi haetaan joka kerta (uudelleenpiirto vaihtaa sen)
+      if (r && !r.querySelector(".om-bar")) r.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
+      const st = r?.querySelector(".vp-stat"); if (st) st.textContent = vpBusy;
+      const bar = r?.querySelector(".om-bar > div"); if (bar) bar.style.width = `${Math.round(100 * a / b)}%`;
     });
   }
-  const stopped = vpWAc[l]?.signal.aborted; delete vpWAc[l];
-  vpBusy = null; vpWChecked[l] = !stopped;
+  vpPend("w", l, false);
+  const stopped = vpWAc[l]?.signal.aborted; delete vpWAc[l]; delete vpWProg[l];
+  // Verkko katkesi (palvelin ei vastaa): ilmoitus ja Lataa takaisin, ei hiljaista "Ei ladattu" -tilaa (Windows-testi 18.12.)
+  const failed = !stopped && res && res.fail > 0;
+  vpBusy = null; vpWChecked[l] = !stopped && !failed;
   vpRender();
+  if (failed && typeof toast === "function") toast(vpT("failed"));
 }
-const vpWAc = {};
+const vpWAc = {}, vpWProg = {};
 
 document.addEventListener("click", async (e) => {
   const b = e.target.closest?.("#vp-packs [data-vp], #vp-manage [data-vp]");
@@ -538,19 +602,29 @@ document.addEventListener("click", async (e) => {
   if (act.startsWith("pack:")) {
     const v = act.slice(5);
     if (vpRun[v]) return;
-    if (navigator.onLine === false) { if (typeof toast === "function") toast(vpT("offline")); return; }
-    const job = vpStart(v), r = await job.p;
-    if (!job.ac.signal.aborted && typeof toast === "function") toast(r.done ? vpT("done", VP_NAME[v]) : vpT("failed"));
+    // Ilman verkkoa viesti myös riville (puhelintesti 14.12.: lentotilassa ei näkynyt mitään); virhe ei jää hiljaiseksi
+    const rowMsg = (m) => { const st = document.querySelector(`.vp-prow[data-v="${v}"] .vp-stat`); if (st) st.textContent = m; if (typeof toast === "function") toast(m); };
+    if (navigator.onLine === false) { rowMsg(vpT("offline")); return; }
+    let r = null;
+    const job = vpStart(v);
+    try { r = await job.p; } catch (err) { r = { done: false }; }
+    if (!job.ac.signal.aborted) {
+      if (r && r.done) { if (typeof toast === "function") toast(vpDoneMsg(v, r)); }
+      else setTimeout(() => rowMsg(navigator.onLine === false ? vpT("offline") : vpT("failed")), 50);  // vpRender piirtää rivin ensin
+    }
     return;
   }
+  // Pysäytys: kohdistettua painiketta ei poisteta käytöstä (kohdistus putoaisi sivulle), vaan merkitään (AppImage-testi 18.12.)
+  const stopOff = () => { if (b === document.activeElement) b.setAttribute("aria-disabled", "true"); else b.disabled = true; };
+  if ((act.startsWith("wstop:") || act.startsWith("stop:")) && b.getAttribute("aria-disabled") === "true") return;
   if (act.startsWith("wstop:")) {
-    const l = act.slice(6); vpWAc[l]?.abort(); b.disabled = true;
+    const l = act.slice(6); vpWAc[l]?.abort(); stopOff();
     const st = b.closest(".vp-wrow")?.querySelector(".vp-stat"); if (st) st.textContent = vpT("stopping");
     return;
   }
   if (act.startsWith("stop:")) {
     const v = act.slice(5); vpRun[v]?.ac.abort();
-    b.disabled = true; const st = b.closest(".vp-prow")?.querySelector(".vp-stat"); if (st) st.textContent = vpT("stopping");
+    stopOff(); const st = b.closest(".vp-prow")?.querySelector(".vp-stat"); if (st) st.textContent = vpT("stopping");
     return;
   }
   if (act === "check") { vpCheck(); return; }
@@ -558,7 +632,7 @@ document.addEventListener("click", async (e) => {
     const v = act.slice(9); vpBusy = vpT("checking"); vpRender();
     await vpRemoteFetch();
     if (vpRemote) await vpFixed(v);  // versiottomien leikkeiden MD5 kerran Tarkistetaan…-tilassa (Motorola: 4 396 leikettä ~26 s)
-    vpBusy = null; vpPChecked[v] = !!vpRemote; if (!vpRemote && typeof toast === "function") toast(vpT("offline"));
+    vpBusy = null; vpPChecked[v] = !!vpRemoteFetch.ok; if (!vpRemoteFetch.ok && typeof toast === "function") toast(vpT("offline"));
     vpRender(); return;
   }
   if (act.startsWith("fix:")) {
@@ -573,7 +647,15 @@ document.addEventListener("click", async (e) => {
     if (x === (vpWState()[l] || 0)) delete vpWPend[l]; else vpWPend[l] = x;
     vpWChecked[l] = false; vpCheck(); return;
   }
-  if (act.startsWith("recheck:")) { const l = act.slice(8); await vpCheck(); vpWChecked[l] = true; vpRender(); return; }
+  if (act.startsWith("recheck:")) {
+    const l = act.slice(8), ok = await vpCheck();
+    if (ok === null) return;  // tarkistus jo käynnissä
+    // Ilman verkkoa ei merkitä tarkistetuksi, vaan kerrotaan miksi (Windows-testi 18.12.: ei palautetta lainkaan)
+    if (ok) { vpWChecked[l] = true; vpRender(); return; }
+    const st = document.querySelector(`.vp-wrow[data-l="${l}"] .vp-stat`), m = vpT("offline");
+    if (st) st.textContent = m; if (typeof toast === "function") toast(m);
+    return;
+  }
   if (act.startsWith("words:") || act.startsWith("check:")) { vpWordsRun(act.split(":")[1]); return; }
   if (act.startsWith("sw")) { swAct(act, b); return; }
   if (!act.startsWith("del-")) return;
@@ -587,13 +669,20 @@ document.addEventListener("click", async (e) => {
     if (a === "no") d.close();
     if (a !== "yes") return;
     d.close();
-    if (kind === "sme") await swDelete(x);
+    // Edistyminen rivillä (käyttäjä 18.12.: saamen sanaäänten poisto kesti ilman merkkiä); rivin painikkeet pois käytöstä
+    const row = b?.closest(".vp-item, .vp-row") || null;  // Hallitse-luettelon rivi: koko- ja määrärivi tilalle
+    row?.querySelectorAll("button").forEach((x) => { x.disabled = true; });
+    const stat = row?.querySelector(".vp-stat") || row?.querySelector(".vp-txt .muted");
+    const prog = (i, n) => { if (stat && n) stat.innerHTML = `<span class="vx-busy"><span class="sugg-ring" aria-hidden="true"></span>${vpEsc(vpT("deleting", i, n))}</span>`; };
+    prog(0, 1);
+    if (kind === "sme") await swDelete(x, prog);
     else if (kind === "pack") {
       await vpDelete(x);
       if (inUse) { settings.voice = "Biret"; saveSettings(); if (typeof renderVoiceList === "function") renderVoiceList(); if (typeof renderSettingsSummary === "function") renderSettingsSummary(); }
     } else {
       const c = await vpWordsCache(), have = await vpWordsHave();
-      if (c) for (const u of have[x].urls) await c.delete(u);
+      const us = c ? [...have[x].urls] : [];
+      for (let i = 0; i < us.length; i++) { await c.delete(us[i]); if (i % 50 === 0) prog(i, us.length); }
       vpWordsMemo = null;
       const ws = vpWState(); delete ws[x]; vpWSave(ws);
       if (typeof omWordAudioLoad === "function") { await omWordAudioLoad(true); if (typeof omSyncHarj === "function") omSyncHarj(); }
@@ -610,18 +699,45 @@ setTimeout(() => { window.vpStartupCheck().catch(() => {}); }, 2500);
 // Yleisimmät saamen sanat, joita ei ole sanastoissa, kolmella Divvunin äänellä ladattavina (GitHub satni-audio:
 // s/words.json { ääni: { n, bytes, w: { sana: [tiedosto, kesto, sija, versio] } } }, leikkeet s/words/<ääni>/<tiedosto>.ogg,
 // tiedosto = sanan MD5:n 10 ensimmäistä merkkiä). Tasot kuten sanaäänissä (Top 1 000 / 3 000 / 10 000 / Kaikki yleisyyden
-// mukaan; 1.5.0: Top 5 000 / Top 10 000, SW_TIERS); välimuistin avaimessa ?v=<versio>, joten Tarkista päivitykset löytää uudet ja uusitut leikkeet. Sanakortin 🔈
+// mukaan; 1.5.0: Top 5 000 / Top 10 000, 17.12.: + Top 20 000, SW_TIERS); välimuistin avaimessa ?v=<versio>, joten Tarkista päivitykset löytää uudet ja uusitut leikkeet. Sanakortin 🔈
 // soittaa ladatun leikkeen ensin (app.js ttsBlob), muuten Divvunin palvelu kuten ennen.
-const SW_IDX_URL = VP_BASE + "s/words.json", SW_CACHE = "satni-sme-words", SW_KEY = "satni-smewords";
+const SW_IDX_URL = VP_SBASE + "s/words.json", SW_CACHE = "satni-sme-words", SW_KEY = "satni-smewords";
 const SW_VOICES = ["biret", "mahtte", "sunna"], SW_NAME = { biret: "Biret", mahtte: "Máhtte", sunna: "Sunná" };
 const SW_CLIP = 6200;
+// Tason koko ennen luetteloa: suurimman äänen (Biret) todelliset koot s/words.json:sta 20.12. (ennen 5 000 × 6 200 = ~31 Mt,
+// todellinen 23 Mt; kaikilla sanoilla ei ole ääntä)
+const SW_EST = { 5000: 24e6, 10000: 57e6, 20000: 130e6, 30000: 206e6, 35000: 239e6 };  // 35 000 = koko taajuuslista (DEV 20.12.)
+// Koko-arvio luettelon todellisista koosta: "t": { taso: [leikkeitä, tavuja] } (1.6.0-testi 19.12.: Top 30 000
+// näytti 168 Mt, todellinen 206 Mt; keskikoko kasvaa harvinaisemmissa, pitkissä sanoissa). Ilman luetteloa SW_CLIP.
+const swClip = (v, tier) => { const m = swMeta[v]?.t?.[tier]; return Array.isArray(m) && m[0] > 0 && m[1] > 0 ? m[1] / m[0] : SW_CLIP; };
 // Tasot 1.5.0:ssa (käyttäjä 12.12.): Top 5 000 ja Top 10 000 per ääni. Paketit kasvavat haun edetessä:
 // s/words.json:n "upto" (sija, johon asti haku on valmis) tai "t"-määrät kertovat, onko taso valmis.
-const SW_TIERS = [0, 5000, 10000];
+const SW_TIERS = [0, 5000, 10000, 20000];  // Top 20 000 käyttäjä 17.12. (satni-audio upto 20000)
 // Vanha DEV-valinta (1 000 / 3 000 / 10 000 / kaikki) lähimpään uuteen tasoon
-const swTierOf = (x) => { x = Number(x) || 0; return x <= 0 ? 0 : x <= 5000 ? 5000 : 10000; };
+// Vanha "Kaikki" (1e9) pysyy 10 000:ssa, jotta 20 000:n taso ei ala latautua kysymättä
 let swMeta = {};  // { ääni: { upto, t } }  // keskikoko tavuina (s/words.json 12.12.: 11,7 Mt / 1 880)
-const swClipUrl = (v, f) => `${VP_BASE}s/words/${v}/${f}.ogg`;
+// DEV-palvelimella tasot myös s/words.json:n "t"-avaimista (äänichatti 17.12.): uusi taso (esim. Top 30 000) näkyy
+// satni-devillä heti, kun äänet on synkronoitu, ennen kuin se lisätään SW_TIERSiin; julkaistut versiot pysyvät SW_TIERSissä
+// 19.12. (käyttäjä: Top 30 000 myös sovelluksiin): kaikissa versioissa, ei vain DEVissä. Taso näkyy vasta, kun äänilähde
+// (DEV-palvelin tai GitHubin satni-audio-sme) listaa sen s/words.json:ssa, joten julkaisematon taso ei näy BETAssa eikä vakaassa.
+const swTiers = () => {
+  const s = new Set(SW_TIERS);
+  for (const v of SW_VOICES) for (const k of Object.keys(swMeta[v]?.t || {})) { const n = +k; if (Number.isInteger(n) && swTierOk(n)) s.add(n); }
+  return [...s].sort((a, b) => a - b);
+};
+// Tason nimi: SW_TIERSin tasoille käännetty nimi, muille luku käyttöliittymän kielen muodossa (Top-etuliite samasta käännöksestä)
+const swTierLabel = (n, long = false) => {
+  const i = SW_TIERS.indexOf(n);
+  if (i > 0) return long ? vpT("smeTier")[i] : vpT("smeTierB")[i - 1];
+  const num = n.toLocaleString(vpL() === "en" ? "en-GB" : vpL() === "nb" ? "nb-NO" : "fi-FI").replace(/\u202f/g, "\u00a0");
+  return long ? vpT("smeTier")[1].replace(vpT("smeTierB")[0], num) : num;
+};
+// Tunnettu taso pysyy; vanha DEV-valinta (1 000 / 3 000 / 10 000 / kaikki) lähimpään uuteen tasoon.
+// Vanha "Kaikki" (1e9) pysyy 10 000:ssa, jotta suurempi taso ei ala latautua kysymättä
+// DEV: myös luettelon tasot, jotka eivät ole vielä latautuneet (muuten tallennettu 30 000 putoaisi 10 000:een ennen luetteloa)
+const swTierOk = (n) => n > 0 && n <= 200000 && n % 1000 === 0;
+const swTierOf = (x) => { x = Number(x) || 0; return x <= 0 ? 0 : swTiers().includes(x) || (swTierOk(x) && x !== 1000 && x !== 3000) ? x : x <= 5000 ? 5000 : 10000; };
+const swClipUrl = (v, f) => `${VP_SBASE}s/words/${v}/${f}.ogg`;
 const swKeyUrl = (v, e) => swClipUrl(v, e[0]) + (e[3] ? "?v=" + e[3] : "");
 const swState = () => {
   try {
@@ -632,11 +748,16 @@ const swState = () => {
   } catch (e) { return {}; }
 };
 const swSave = (x) => { try { localStorage.setItem(SW_KEY, JSON.stringify(x)); } catch (e) { /* ei tallennusta */ } };
-let swRemote = null, swMemo = null;
+let swRemote = null, swMemo = null, swHaveDone = null;  // swHaveDone: valmis avainkartta (swBlob ei odota sitä)
 const swPend = {}, swChecked = {}, swAc = {}, swMsg = {};
 // Saamen rivit eivät käytä yhteistä vpBusy-tilaa: muun paketin tarkistus ei saa niellä napautusta (testi 12.12.)
 const swStat = (v, t) => { swMsg[v] = t; const e = document.querySelector(`.vp-wrow[data-sw="${v}"] .vp-stat`); if (e) e.textContent = t || ""; };
 // Luettelo on ulkoista dataa: vain odotetun muotoiset rivit
+if (typeof bigMigrateUrls !== "undefined") bigMigrateUrls["satni-sme-words"] = async (old) => {
+  const r = await old.match(SW_IDX_URL), idx = r ? swClean(await r.json()) : null, out = [SW_IDX_URL];
+  for (const v of SW_VOICES) for (const e of Object.values(idx?.[v] || {})) { out.push(swKeyUrl(v, e)); if (e[3]) out.push(swClipUrl(v, e[0])); }
+  return out;
+};
 function swClean(x) {
   const out = {};
   for (const v of SW_VOICES) {
@@ -657,14 +778,15 @@ function swTierDone(v, tier) {
   const c = m.t?.[String(tier)];
   return Array.isArray(c) ? +c[0] >= tier * 0.95 : true;
 }
-const swCacheOpen = () => caches.open(SW_CACHE);
+const swCacheOpen = () => cacheOpen(SW_CACHE);
 let swMissing = false;  // luetteloa ei vielä julkaistu (404): valinta tallessa, tarkistetaan myöhemmin
 async function swFetch() {
+  swFetch.ok = false;  // tuliko luettelo verkosta (Tarkista päivitykset: Windows-testi 19.12. näytti palomuurin takana "Ajan tasalla")
   try {
     const r = await fetch(SW_IDX_URL, { cache: "no-cache" });
     swMissing = r.status === 404;
     try { localStorage.setItem("satni-smewords-checked", String(Date.now())); } catch (e) { /* ei tallennusta */ }
-    if (r.ok) { swRemote = swClean(await r.clone().json()); try { await (await swCacheOpen()).put(SW_IDX_URL, r); } catch (e) { /* ei välimuistia */ } return swRemote; }
+    if (r.ok) { swFetch.ok = true; swRemote = swClean(await r.clone().json()); try { await (await swCacheOpen()).put(SW_IDX_URL, r); } catch (e) { /* ei välimuistia */ } return swRemote; }
   } catch (e) { /* ei verkkoa */ }
   if (!swRemote) try { const r = await (await swCacheOpen()).match(SW_IDX_URL); if (r) swRemote = swClean(await r.json()); } catch (e) { /* ei luetteloa */ }
   return swRemote;
@@ -680,7 +802,7 @@ async function swHave() {
         if (m) out[m[1]].set(m[2], r.url);
       }
     } catch (e) { /* ei välimuistia */ }
-    return out;
+    return (swHaveDone = out);
   })());
 }
 // Valitun tason ladattavat: uudet ja uusitut (laitteella eri versio)
@@ -696,10 +818,13 @@ function swWanted(v, tier, have) {
 }
 async function swDownload(v, list, signal, prog) {
   const c = await swCacheOpen(), km = (await swHave())[v];
-  let ok = 0, fail = 0, i = 0, cur = list;
+  let ok = 0, fail = 0, i = 0, cur = list, streak = 0;
   const failed = [];
+  // Verkko poissa (puhelintarkistus 18.12.: ~40 s ennen ilmoitusta): lopetus 24 peräkkäisen virheen jälkeen tai heti
+  // offline-tilassa, kuten vpDownloadissa; jäljelle jääneet lasketaan epäonnistuneiksi
+  const dead = () => streak >= 24 || navigator.onLine === false;
   const work = async () => {
-    while (i < cur.length && !signal.aborted) {
+    while (i < cur.length && !signal.aborted && !dead()) {
       const e = cur[i++], u = swKeyUrl(v, e), old = km.get(e[0]);
       try {
         if (old !== u) {
@@ -707,20 +832,21 @@ async function swDownload(v, list, signal, prog) {
           if (old) await c.delete(old);  // vanha versio pois
           await c.put(u, r); km.set(e[0], u);
         }
-        ok++;
-      } catch (err) { if (cur === list) failed.push(e); else fail++; }
+        ok++; streak = 0;
+      } catch (err) { if (cur === list) failed.push(e); else fail++; if (!signal.aborted) streak++; }
       prog(ok, list.length);
     }
   };
   // Kuusi rinnakkain (GitHub Pages hylkäsi osan kahdeksalla, 10.12.), sitten epäonnistuneet uudelleen
   await Promise.all(Array.from({ length: 6 }, work));
-  if (failed.length && !signal.aborted) { await new Promise((r) => setTimeout(r, 1500)); cur = failed; i = 0; await Promise.all([work(), work()]); }
+  if (failed.length && !signal.aborted && !dead()) { await new Promise((r) => setTimeout(r, 1500)); cur = failed; i = 0; await Promise.all([work(), work()]); }
+  if (dead() && !signal.aborted) return { ok, fail: Math.max(1, list.length - ok) };
   return { ok, fail: failed.length ? fail : 0 };
 }
-async function swDelete(v) {
+async function swDelete(v, prog) {
   try {
-    const c = await swCacheOpen(), have = await swHave();
-    for (const u of have[v].values()) await c.delete(u);
+    const c = await swCacheOpen(), have = await swHave(), us = [...have[v].values()];
+    for (let i = 0; i < us.length; i++) { await c.delete(us[i]); if (prog && i % 50 === 0) prog(i, us.length); }
     have[v].clear();
   } catch (e) { /* ei välimuistia */ }
   const st = swState(); delete st[v]; swSave(st);
@@ -730,7 +856,10 @@ const swEnc = new TextEncoder();
 window.swBlob = async (voice, text) => {
   const st = swState();
   if (!Object.keys(st).length || typeof caches === "undefined") return null;
-  const key = String(text || "").trim(), f = vpMd5(swEnc.encode(key)).slice(0, 10), have = await swHave();
+  // Ei odoteta koko välimuistin avainlistaa (yötesti 22.12.: 18 513 leikettä, Motorolassa 15,8 s): jos se ei ole vielä
+  // valmis, leike haetaan tarkalla osoitteella luettelon versiosta (käyttäjä 22.12.). Vanhalla versiolla ladattu leike
+  // löytyy vasta, kun taustalla luettu avainlista on valmis; verkossa sana tulee silloin Divvunilta.
+  const key = String(text || "").trim(), f = vpMd5(swEnc.encode(key)).slice(0, 10), have = swHaveDone;
   if (!swRemote) { try { const r = await (await swCacheOpen()).match(SW_IDX_URL); if (r) swRemote = swClean(await r.json()); } catch (e) { /* ei luetteloa */ } }
   // Äänelle tarkoituksella puuttuva sana (12.12.: ru Máhttella ja Sunnálla, Olav Máhttella: Divvunin ääni on hiljainen):
   // sana on toisen äänen luettelossa sijalla, jonka tämä ääni on jo käynyt läpi -> toinen ladattu ääni myös verkossa,
@@ -739,22 +868,38 @@ window.swBlob = async (voice, text) => {
     && SW_VOICES.some((o) => o !== voice && swRemote[o]?.[key] && swRemote[o][key][2] <= up);
   const order = [voice, ...(navigator.onLine === false || omitted ? SW_VOICES.filter((x) => x !== voice) : [])];
   for (const v of order) {
-    const u = have[v]?.get(f);
+    const e = swRemote?.[v]?.[key], u = have ? have[v]?.get(f) : e && e[0] === f ? swKeyUrl(v, e) : null;
     if (!u) continue;
     try { const r = await (await swCacheOpen()).match(u); if (r) return await r.blob(); } catch (e) { /* ei välimuistia */ }
   }
   return null;
 };
+// Pelien kuuntelutapa (minipeli.js): synkroninen tarkistin laitteelle ladatuista sanaäänistä (kaikki äänet, kuten
+// swBlob ilman verkkoa) ja omia listoja varten tallennetuista ääntämisistä (satni-tts); puhelintesti 14.12.: Guldal ei
+// tarjonnut omaa listaa, jonka sanoilla oli vain ladattu ääni
+window.swLocalChecker = async () => {
+  const keys = new Set();
+  try { if (Object.keys(swState()).length && typeof caches !== "undefined") { const have = await swHave(); for (const v of SW_VOICES) for (const f of have[v].keys()) keys.add(f); } } catch (e) { /* ei välimuistia */ }
+  const tts = new Set();
+  try {
+    if (typeof caches !== "undefined") for (const r of await (await caches.open("satni-tts")).keys()) {
+      const m = r.url.match(/tts-cache\/[^/]+\/([^?#]+)/); if (m) { try { tts.add(decodeURIComponent(m[1])); } catch (e) { /* rikkinäinen */ } }
+    }
+  } catch (e) { /* ei välimuistia */ }
+  return (text) => { const k = String(text || "").trim(); return tts.has(k) || (keys.size > 0 && keys.has(vpMd5(swEnc.encode(k)).slice(0, 10))); };
+};
 // Asetusten rivit (kuten sanaäänissä): ääni, tasot, tila ja Lataa / Päivitä / Tarkista päivitykset
 async function swRows() {
   if (typeof caches === "undefined") return [];
   if (!swRemote) { try { const r = await (await swCacheOpen()).match(SW_IDX_URL); if (r) swRemote = swClean(await r.json()); } catch (e) { /* ei luetteloa */ } }
+  // Luetteloa ei haeta pelkästä sivun avaamisesta (käyttäjä 19.12.: ei verkkokutsuja ilman pyyntöä; 0c534d18:n taustahaku
+  // poistettu). Uusi taso näkyy luettelon tasoista ensimmäisen valinnan jälkeen; julkaistut tasot ovat SW_TIERSissä.
   const st = swState(), have = await swHave(), out = [];
   out.push(`<div class="vp-sub"><b>${vpEsc(vpT("smeHead"))}</b><span class="muted small">${vpEsc(vpT("smeDesc"))}</span></div>`);
   for (const v of SW_VOICES) {
-    const saved = st[v] || 0, tier = swPend[v] || saved, ti = SW_TIERS.indexOf(tier), n = have[v].size;
-    const seg = `<div class="vp-seg" role="group" aria-label="${vpEsc(SW_NAME[v])}">` + SW_TIERS.slice(1).map((x, i) =>
-      `<button type="button" class="vp-seg-b" data-vp="swtier:${v}:${x}" aria-pressed="${x === tier}"${x === tier && x !== saved ? ' data-pend="1"' : ""}>${vpEsc(vpT("smeTierB")[i])}</button>`).join("") + `</div>`;
+    const saved = st[v] || 0, tier = swPend[v] || saved, tl = tier ? swTierLabel(tier, true) : "", n = have[v].size;
+    const seg = `<div class="vp-seg" role="group" aria-label="${vpEsc(SW_NAME[v])}">` + swTiers().slice(1).map((x) =>
+      `<button type="button" class="vp-seg-b" data-vp="swtier:${v}:${x}" aria-pressed="${x === tier}"${x === tier && x !== saved ? ' data-pend="1"' : ""}>${vpEsc(swTierLabel(x))}</button>`).join("") + `</div>`;
     let stat = swMsg[v] || (n ? vpT("have", n) : vpT("notYet")), act = "";
     if (swAc[v]) { stat = vpT("loadingT"); act = vpBtn("swstop:" + v, vpT("cancel")); }
     else if (tier) {
@@ -763,11 +908,13 @@ async function swRows() {
       else if (need && need.length) {
         const parts = [need.fresh ? vpT("nNew", need.fresh) : "", need.fixed ? vpT("nFixed", need.fixed) : ""].filter(Boolean).join(", ");
         stat = vpSep(stat, parts);
-        act = vpDl("swrun:" + v, n ? vpT("updB") : vpT("load"), vpFmt(need.length * SW_CLIP));
+        act = vpDl("swrun:" + v, n ? vpT("updB") : vpT("load"), vpFmt(need.length * swClip(v, tier)));
       } else if (need) {
-        stat = swTierDone(v, tier) ? `✓ ${vpT("doneTier", vpT("smeTier")[ti] || "", n)}` : vpT("smePartial", n, vpT("smeTier")[ti] || "");
+        stat = swTierDone(v, tier) ? `✓ ${vpT("doneTier", tl, n)}` : vpT("smePartial", n, tl);
         act = swChecked[v] ? `<span class="small vp-ok">✓ ${vpEsc(vpT("upToDate"))}</span>` : vpBtn("swcheck:" + v, vpT("recheck"));
-      } else act = n ? vpBtn("swcheck:" + v, vpT("recheck")) : vpDl("swrun:" + v, vpT("load"));  // ladattu: Tarkista päivitykset, ei Lataa (käyttäjä 13.12.)
+      // Luetteloa ei vielä ole (sitä ei haeta pyytämättä): koko arvioidaan tason koosta, ~ edessä (sovellustesti 19.12.:
+      // "Lataa" ilman kokoa). Arvio on yläkanttiin: kaikilla sanoilla ei ole ääntä.
+      } else act = n ? vpBtn("swcheck:" + v, vpT("recheck")) : vpDl("swrun:" + v, vpT("load"), "~" + vpFmt(SW_EST[tier] || tier * SW_CLIP));  // ladattu: Tarkista päivitykset, ei Lataa (käyttäjä 13.12.)
     }
     out.push(`<div data-sw="${v}" class="vp-wrow vp-item${tier && stat.startsWith("✓") ? " vp-done" : ""}"><div class="vp-row">${vpBadge(SW_NAME[v][0])}<div class="vp-txt"><b>${vpEsc(SW_NAME[v])}</b><span class="muted small vp-stat">${vpEsc(stat)}</span></div>${act ? `<div class="vp-acts">${act}</div>` : ""}</div>${seg}</div>`);
   }
@@ -779,7 +926,7 @@ async function swAct(act, b) {
   if (k === "swstop") { swAc[v]?.abort(); b.disabled = true; const s0 = b.closest(".vp-wrow")?.querySelector(".vp-stat"); if (s0) s0.textContent = vpT("stopping"); return; }
   if (k === "swtier") {
     const n = Number(x);
-    if (!SW_TIERS.includes(n)) return;
+    if (!swTiers().includes(n)) return;
     if (n === (swState()[v] || 0)) delete swPend[v]; else swPend[v] = n;
     swChecked[v] = false;
     if (!swRemote && navigator.onLine !== false) { swStat(v, vpT("checking")); await swFetch(); swStat(v, null); }
@@ -790,8 +937,8 @@ async function swAct(act, b) {
   if (k === "swcheck") {
     if (navigator.onLine === false) { if (typeof toast === "function") toast(vpT("offline")); return; }
     swStat(v, vpT("checking"));
-    const r = await swFetch(); swStat(v, null); swChecked[v] = !!r;
-    if (!r && typeof toast === "function") toast(vpT("offline"));
+    await swFetch(); swStat(v, null); swChecked[v] = !!swFetch.ok;
+    if (!swFetch.ok && typeof toast === "function") toast(swMissing ? vpT("smeNotYet") : vpT("offline"));
     vpRender(); return;
   }
   if (k !== "swrun" || swAc[v]) return;
@@ -806,13 +953,18 @@ async function swAct(act, b) {
   if (need.length) {
     const ac = swAc[v] = new AbortController();
     vpRender();
-    await swDownload(v, need, ac.signal, (a, n) => {
+    vpPend("s", v, true);
+    const res = await swDownload(v, need, ac.signal, (a, n) => {
       const row = document.querySelector(`.vp-wrow[data-sw="${v}"]`);
       const s1 = row?.querySelector(".vp-stat"); if (s1) s1.textContent = vpT("loading", a, n);
       if (row && !row.querySelector(".om-bar")) row.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
       const bar = row?.querySelector(".om-bar > div"); if (bar) bar.style.width = `${Math.round(100 * a / n)}%`;
     });
-    swChecked[v] = !ac.signal.aborted; delete swAc[v];
+    vpPend("s", v, false);
+    // Verkkovirhe: ilmoitus ja Lataa takaisin (äänitesti 18.12.: saamen Top N -lataus epäonnistui hiljaa)
+    const failed = !ac.signal.aborted && res && res.fail > 0;
+    swChecked[v] = !ac.signal.aborted && !failed; delete swAc[v];
+    if (failed && typeof toast === "function") toast(vpT("failed"));
   } else swChecked[v] = true;
   vpRender();
 }
@@ -833,3 +985,132 @@ async function swStartCheck() {
 void swStartCheck;
 window.swCaches = () => [SW_CACHE];
 window.SW_KEY = SW_KEY;
+
+// ===================== Äänten valinta varmuuskopiossa ja keskeneräinen lataus (käyttäjä 17.12.) =====================
+// Varmuuskopio (.satnibackup) muistaa, mitkä äänet laitteelle oli ladattu (ei itse ääniä): palautuksen jälkeen kysytään
+// Lataa / Palauta äänitiedostosta / Ei nyt. Lataus käyttää samoja latauksia kuin Asetukset (sovelluksen ollessa auki;
+// keskeytynyt jatkuu puuttuvista). Jos sovellus suljetaan kesken, seuraava käynnistys kysyy jatketaanko.
+const VP_PEND_KEY = "satni-audio-pending";
+const AW_TEXTS = {
+  fi: {
+    restTitle: "Äänet tässä varmuuskopiossa", restBody: "Varmuuskopiossa ei ole itse ääniä, mutta se muistaa, mitä tälle laitteelle oli ladattu:",
+    pendTitle: "Äänten lataus jäi kesken", pendBody: "Lataus keskeytyi, kun sovellus suljettiin. Puuttuvat äänet:",
+    dl: "Lataa", vx: "Palauta äänitiedostosta", later: "Ei nyt", cont: "Jatka latausta",
+    pack: (n) => `${n} (äänipaketti)`, words: (l, t) => `${l}: ${t}`, sme: (v, t) => `Saame (${v}): ${t}`, size: (s) => `noin ${s}`,
+    laterNote: "Valinta on tallessa: lataa myöhemmin kohdasta Asetukset → Äänet ja lataukset.",
+  },
+  nb: {
+    restTitle: "Lyder i denne sikkerhetskopien", restBody: "Sikkerhetskopien inneholder ikke selve lydene, men husker hva som var lastet ned på enheten:",
+    pendTitle: "Nedlastingen av lyder ble ikke fullført", pendBody: "Nedlastingen stoppet da appen ble lukket. Lyder som mangler:",
+    dl: "Last ned", vx: "Gjenopprett fra lydfil", later: "Ikke nå", cont: "Fortsett nedlastingen",
+    pack: (n) => `${n} (lydpakke)`, words: (l, t) => `${l}: ${t}`, sme: (v, t) => `Samisk (${v}): ${t}`, size: (s) => `omtrent ${s}`,
+    laterNote: "Valget er lagret: last ned senere under Innstillinger → Lyd og nedlastinger.",
+  },
+  en: {
+    restTitle: "Sounds in this backup", restBody: "The backup doesn't contain the sounds themselves, but it remembers what had been downloaded:",
+    pendTitle: "Sound download unfinished", pendBody: "The download stopped when the app was closed. Missing sounds:",
+    dl: "Download", vx: "Restore from voice file", later: "Not now", cont: "Continue download",
+    pack: (n) => `${n} (voice pack)`, words: (l, t) => `${l}: ${t}`, sme: (v, t) => `Sámi (${v}): ${t}`, size: (s) => `about ${s}`,
+    laterNote: "Your choice is saved: download later in Settings → Sounds and downloads.",
+  },
+};
+const awT = (k, ...a) => { const L = AW_TEXTS[vpL()] || AW_TEXTS.fi; const v = L[k] ?? AW_TEXTS.fi[k]; return typeof v === "function" ? v(...a) : v; };
+const vpPendGet = () => { try { const x = JSON.parse(localStorage.getItem(VP_PEND_KEY) || "{}"); return x && typeof x === "object" && !Array.isArray(x) ? x : {}; } catch (e) { return {}; } };
+function vpPend(kind, id, on) {
+  const x = vpPendGet(), m = x[kind] && typeof x[kind] === "object" ? x[kind] : {};
+  if (on) m[id] = 1; else delete m[id];
+  if (Object.keys(m).length) x[kind] = m; else delete x[kind];
+  try { if (Object.keys(x).length) localStorage.setItem(VP_PEND_KEY, JSON.stringify(x)); else localStorage.removeItem(VP_PEND_KEY); } catch (e) { /* ei tallennusta */ }
+}
+// Nykyinen valinta varmuuskopioon: { p: [paketit], w: { kieli: taso }, s: { ääni: taso } }
+window.awCurrent = () => {
+  const w = {}, s = {}, ws = vpWState(), ss = swState();
+  for (const l of vpWLangs) if (VP_TIERS.includes(+ws[l]) && +ws[l] > 0) w[l] = +ws[l];
+  for (const v of SW_VOICES) if (ss[v]) s[v] = ss[v];
+  const p = VP_PACKS.filter((v) => vpState[v]);
+  return p.length || Object.keys(w).length || Object.keys(s).length ? { p, w, s } : null;
+};
+// Mitä valinnasta puuttuu tältä laitteelta: { p: [], w: { kieli: taso }, s: { ääni: taso } } tai null
+function awMissing(x) {
+  if (!x || typeof x !== "object") return null;
+  const p = (Array.isArray(x.p) ? x.p : []).filter((v) => VP_PACKS.includes(v) && !vpState[v]);
+  const w = {}, s = {}, ws = vpWState(), ss = swState();
+  for (const [l, t] of Object.entries(x.w && typeof x.w === "object" ? x.w : {})) if (vpWLangs.includes(l) && VP_TIERS.includes(+t) && +t > (+ws[l] || 0)) w[l] = +t;
+  for (const [v, t] of Object.entries(x.s && typeof x.s === "object" ? x.s : {})) { const n = swTierOf(t); if (SW_VOICES.includes(v) && n > (ss[v] || 0)) s[v] = n; }
+  return p.length || Object.keys(w).length || Object.keys(s).length ? { p, w, s } : null;
+}
+function awLines(m) {
+  const out = [];
+  let bytes = 0;
+  for (const v of m.p) { out.push(awT("pack", VP_NAME[v])); bytes += VP_SIZE[v]; }
+  for (const [l, t] of Object.entries(m.w)) { out.push(awT("words", vpT("lang")[l], vpT("tier")[VP_TIERS.indexOf(t)])); if (t < 1e9) bytes += t * VP_CLIP[l]; }
+  for (const [v, t] of Object.entries(m.s)) { out.push(awT("sme", SW_NAME[v], swTierLabel(t, true))); const mt = swMeta[v]?.t?.[t]; bytes += Array.isArray(mt) && mt[1] > 0 ? mt[1] : t * SW_CLIP; }
+  return { out, bytes };
+}
+// Valinta talteen (sanaäänten ja saamen tasot näkyvät Asetuksissa ladattavina; paketeilla oma Lataa-painike)
+function awSaveChoice(m) {
+  const ws = vpWState(); for (const [l, t] of Object.entries(m.w)) ws[l] = Math.max(+ws[l] || 0, t); vpWSave(ws);
+  const ss = swState(); for (const [v, t] of Object.entries(m.s)) ss[v] = Math.max(ss[v] || 0, t); swSave(ss);
+  vpWordsMemo = null; swMemo = null;
+}
+// Lataukset käyntiin ja Asetukset → Ääni ja lataukset näkyviin (edistyminen riveillä; sovellusta voi käyttää sillä välin)
+async function awStart(m) {
+  awSaveChoice(m);
+  try { if (typeof openSettings === "function") { openSettings(); showSettingsPage("sound"); } } catch (e) { /* asetukset eivät auenneet */ }
+  setTimeout(() => document.getElementById("vp-head")?.scrollIntoView({ block: "start" }), 300);
+  if (navigator.onLine === false) { if (typeof toast === "function") toast(vpT("offline")); return; }
+  // Jatka-reitillä sama ilmoitus kuin tavallisessa latauksessa (Windows-äänikierros 18.12.: ei ilmoitusta)
+  for (const v of m.p) { vpNoticeShown = true; vpStart(v).p.then((r) => { if (r?.done && typeof toast === "function") toast(vpDoneMsg(v, r)); }, () => {}); }
+  // vpWordsRun ei käynnisty, jos Asetusten avaus on vielä tarkistamassa (vpBusy; Samsung-testi 17.12.: lataus jäi aloittamatta)
+  const idle = async () => { for (let i = 0; i < 150 && vpBusy; i++) await new Promise((r) => setTimeout(r, 200)); };
+  for (const l of Object.keys(m.w)) { vpPend("w", l, true); try { await idle(); await vpWordsRun(l); } catch (e) { /* jatkuu seuraavalla */ } }
+  for (const v of Object.keys(m.s)) { vpPend("s", v, true); try { await swAct("swrun:" + v, null); } catch (e) { /* jatkuu seuraavalla */ } }
+}
+// Kysymys: Lataa / (Palauta äänitiedostosta) / Ei nyt
+function awAsk(m, title, body, withVx, onLater) {
+  const { out, bytes } = awLines(m);
+  const d = vpDialog(`<h2>${vpEsc(title)}</h2><p>${vpEsc(body)}</p><ul class="bk-sum">${out.map((x) => `<li>${vpEsc(x)}</li>`).join("")}</ul>` +
+    (bytes ? `<p class="small muted">${vpEsc(awT("size", vpFmt(bytes)))}</p>` : "") +
+    `<div class="dialog-actions">${vpBtn("later", awT("later"))}${withVx ? vpBtn("vx", awT("vx")) : ""}${vpBtn("dl", withVx ? awT("dl") : awT("cont"), "primary")}</div>`);
+  d.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-vp]")?.dataset.vp;
+    if (!a) return;
+    d.close();
+    if (a === "dl") awStart(m);
+    else if (a === "vx") { awSaveChoice(m); if (typeof vxPick === "function") vxPick(); }
+    else onLater?.();
+  });
+}
+// Varmuuskopion palautuksen jälkeen (varmuuskopio.js kutsuu uudelleenlatauksen jälkeen)
+window.awAfterRestore = (x) => {
+  const m = awMissing(x);
+  if (!m) return;
+  if (m.p.length) vpNoticeShown = true;  // ei toista kysymystä valitun äänen paketista
+  const go = () => { if (document.querySelector("dialog[open]")) { setTimeout(go, 1500); return; }
+    awAsk(m, awT("restTitle"), awT("restBody"), true, () => { awSaveChoice(m); if (typeof toast === "function") toast(awT("laterNote"), 6000); }); };
+  go();
+};
+// Käynnistyksessä: edellisellä kerralla kesken jäänyt lataus (sovellus suljettiin)
+setTimeout(function awPendCheck() {
+  const x = vpPendGet();
+  if (!Object.keys(x).length || typeof caches === "undefined") return;
+  if (document.querySelector("dialog[open]")) { setTimeout(awPendCheck, 3000); return; }
+  const m = { p: Object.keys(x.p || {}).filter((v) => VP_PACKS.includes(v) && !vpState[v]), w: {}, s: {} };
+  const ws = vpWState(), ss = swState();
+  for (const l of Object.keys(x.w || {})) if (vpWLangs.includes(l) && +ws[l] > 0) m.w[l] = +ws[l];
+  for (const v of Object.keys(x.s || {})) if (SW_VOICES.includes(v) && ss[v]) m.s[v] = ss[v];
+  // Merkinnät, joita ei enää ole valittuna (esim. taso poistettu), pois
+  try { localStorage.removeItem(VP_PEND_KEY); } catch (e) { /* ei tallennusta */ }
+  for (const v of m.p) vpPend("p", v, true);
+  for (const l of Object.keys(m.w)) vpPend("w", l, true);
+  for (const v of Object.keys(m.s)) vpPend("s", v, true);
+  if (!m.p.length && !Object.keys(m.w).length && !Object.keys(m.s).length) return;
+  if (m.p.length) vpNoticeShown = true;
+  awAsk(m, awT("pendTitle"), awT("pendBody"), false, () => { try { localStorage.removeItem(VP_PEND_KEY); } catch (e) { /* ei tallennusta */ } });
+}, 4000);
+// Laitteelle ladattujen sanaäänien avaimet luetaan valmiiksi taustalla (yötesti 22.12.: Motorolassa 18 513 leikettä,
+// cache.keys() kesti 15 s, ja ensimmäinen kuuntelu odotti sen ennen Divvunin pyyntöä ja sen 15 s aikakatkaisua)
+setTimeout(() => {
+  if (!Object.keys(swState()).length || typeof caches === "undefined") return;
+  (window.requestIdleCallback || ((f) => setTimeout(f, 0)))(() => { swHave(); }, { timeout: 5000 });
+}, 6000);

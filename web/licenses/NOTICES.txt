@@ -299,8 +299,16 @@ and in Finnish film and TV subtitles. The ranking used FrequencyWords
 the lists themselves are not included.
   https://github.com/hermitdave/FrequencyWords
   The animal words are the same as in the Máhtte learning game. The spoken
-  feedback for weekdays, seasons and months is Divvun's and Giellatekno's
-  speech synthesis, voice Biret, with Divvun's permission.
+  feedback for weekdays, seasons, months and question words is Divvun's and
+  Giellatekno's speech synthesis, voices Biret, Máhtte and Sunná (the game
+  plays the voice chosen in the settings), with Divvun's permission.
+
+Clock game and clock times (data/kello.json): the North Sámi time
+expressions come from GiellaLT's clock transducer in lang-sme
+(transcriptor-clock-digit2text, GPL-3.0); the question "Ollugo diibmu lea?"
+is from GiellaLT's dict-spa-sme. The North Sámi audio is Divvun's speech
+synthesis, voices Biret, Máhtte and Sunná, with Divvun's permission; the
+Finnish audio is Chatterbox Finnish (Harri), as above.
 
 Logo: the Sámi flag (designed by Astrid Båhl, 1986) drawn as a drop.
 
@@ -330,6 +338,30 @@ Qt 6.9.3 and Qt for Python (PySide6, Shiboken6) 6.9.3, incl. Qt WebEngine
   under its own licence: https://doc.qt.io/qt-6/qtwebengine-licensing.html
   Qt includes ICU (International Components for Unicode), © Unicode, Inc.,
   under the Unicode License: https://www.unicode.org/license.txt
+
+libsndfile 1.2.2 (via python-soundfile 0.14.0): stores the desktop
+pronunciation cache as Ogg Opus
+  © Erik de Castro Lopo and contributors.
+  Licence: GNU LGPL version 2.1 (LGPL-2.1.txt). Included as a separate,
+  unmodified library file that can be replaced.
+  Source: https://github.com/libsndfile/libsndfile and
+  https://github.com/bastibe/libsndfile-binaries
+  The library includes these codecs, each under its own licence:
+  libopus (© Xiph.Org Foundation, Skype Limited, Octasic, Jean-Marc Valin,
+  Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de
+  Castro Lopo; BSD 3-clause), libogg and libvorbis (© Xiph.Org
+  Foundation; BSD 3-clause), FLAC (© Josh Coalson, Xiph.Org Foundation;
+  BSD 3-clause), mpg123 and LAME (LGPL 2.1).
+  BSD 3-clause: Redistribution and use in source and binary forms, with or
+  without modification, are permitted provided that the copyright notice,
+  this list of conditions and the disclaimer are retained; neither the
+  names of the copyright holders nor of the contributors may be used to
+  endorse products without permission. THIS SOFTWARE IS PROVIDED "AS IS",
+  WITHOUT ANY WARRANTY.
+
+python-soundfile 0.14.0
+  © Bastian Bechtold. Licence: BSD 3-clause (as above).
+  Source: https://github.com/bastibe/python-soundfile
 
 Python 3.12
   © Python Software Foundation.
@@ -363,8 +395,8 @@ Google ML Kit Text Recognition v2 16.0.1 (photo search)
   usage statistics to Google (its datatransport CCT backend) is removed from
   the app, so no statistics are sent.
 
-AndroidX libraries (incl. AndroidX Core 1.13.1) and the Kotlin standard
-library
+AndroidX libraries (incl. AndroidX Core 1.13.1 and AndroidX WebKit 1.18.0) and
+the Kotlin standard library
   © The Android Open Source Project and JetBrains s.r.o.
   Licence: Apache License 2.0 (Apache-2.0.txt)
 
@@ -583,7 +615,8 @@ Norwegian practice audio and verb forms (Harjoittele / Øv in Norwegian)
   https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-110/
 
 Downloadable word audio and voice packs (not part of the app; downloaded on
-request from https://sombyduodji.github.io/satni-audio/)
+request from https://sombyduodji.github.io/satni-audio/ (Finnish, Norwegian
+and English) and https://sombyduodji.github.io/satni-audio-sme/ (North Sámi))
   Finnish, Norwegian and English word clips: Sátni FST word audio, CC BY 4.0
   (CC-BY-4.0.txt). Voices: Chatterbox Finnish (Finnish-NLP, MIT; voice after
   Harri Tapani Ylilammi's LibriVox reading, public domain), Piper

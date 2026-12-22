@@ -560,8 +560,9 @@ def lists():
         L.append(lst_d)
     # Koti ja Ruoka (koti.py, ruoka.py, 1.4.0): vain varmat sanat, rakenne kuten kasvit
     # Verbit, Keho, Vaatteet ja Tunteet (verbit.py, keho.py, tunteet.py, 1.4.0): samoin
-    import koti, ruoka, verbit, keho, tunteet
-    for mod in (koti, ruoka, verbit, keho, tunteet):
+    # Porot ja poronhoito, Koulu (poronhoito.py, koulu.py, 2026-12-15): samoin
+    import koti, ruoka, verbit, keho, tunteet, poronhoito, koulu, sapmi
+    for mod in (koti, ruoka, verbit, keho, tunteet, poronhoito, koulu, sapmi):
         for lst in mod.LISTS:
             rows = [row([fi], [nb], [sme_fi(s_, pos, fi, nb)]) for s_, pos, fi, nb, _en in mod.words(lst)]
             lst_d = {"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows}
@@ -696,7 +697,10 @@ import verbit as _verbit
 import keho as _keho
 import tunteet as _tunteet
 import joulu as _joulu
-for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS:
+import poronhoito as _poronhoito
+import koulu as _koulu
+import sapmi as _sapmi
+for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS + _poronhoito.LISTS + _koulu.LISTS + _sapmi.LISTS:
     SECTIONS[_l[0]] = [(sec[0], sec[1], [w[0] for w in sec[3]]) for sec in _l[3]]
 # Apusanojen osiot samasta tiedostosta (apusanat.py)
 import apusanat as _apu

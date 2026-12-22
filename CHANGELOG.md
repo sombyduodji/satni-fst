@@ -3,6 +3,29 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.0 — 2026-12-22
+
+- **User guide in the app** (*More → User guide*): a quick start and the full guide in Finnish, Norwegian and English, with a table of contents and *Open* buttons that take you straight to the right page.
+- **Lause in English:** sentence translation now also works with the English interface (English → North Sámi and North Sámi → English).
+- **Practice continues where you left off:** *Continue* starts from the same card and round, not from the beginning. A word list's *Practice* button starts practising straight away.
+- **Games:** a word you got wrong comes back a few questions later and has to be answered right twice (also in the three-lives game and the 60-second challenge). Games no longer add words to Practice's review words, so the *Review* switch is gone from the game settings; mark words for review in Practice. Back during the answer feedback now leaves the game at once.
+- **Shared lists:** a new *Open shared link* dialog (paste, open, QR image or file). A received list that you already have, in any word order, opens your own list; if it has more words you can add the missing ones or save it as a new list.
+- **Navigation:** tapping the current tab in the bottom bar again takes you back to that section's main view. The *More* menu has a new layout, and empty history and favourites show a hint.
+- **Android:** links to satni.somby.fi open straight in the app (Android 12 and newer). Tablets and unfolded foldables rotate freely; phones stay in portrait.
+- **99 new Finnish translations** from a native North Sámi speaker (for example *telefončoahkkin* = puhelinkokous, *bálges* = paliskunta).
+- **Backup:** merging keeps your sent *Help with translations* answers. A move link now says that the data comes from a link.
+- **Security:** the desktop app also sends its content security policy as a header, and on Linux keeps Chromium's sandbox on wherever the system allows it.
+- **Word card:** the gradation line shows a strong and a weak sample form for every word (*leat, lean*; *máŋga, máŋgga*). A question-clitic form opens the verb first (*gullogo* → *gullot*, kuuluuko).
+- **Search:** a compound typed with hyphens is found (*boazo-guohtun* → *boazoguohtun*). A shared word link (…/app/#/sana/…) opens the word card in the app.
+- **Lause:** a capitalised *Mun* in the middle of a sentence is translated, a dash between words is kept, and the other meanings offered for a verb are in the same form (*Mii mannat* → *menemme*, *kuljemme*).
+- **User guide:** how to add the web app to the Home Screen on iPhone and iPad.
+- **Downloaded sounds:** large audio downloads (more than about 19,000 clips) work again in Chrome, on Android and in the desktop apps. Sounds are now stored in 16 parts, and earlier downloads are moved over once, automatically. The first word you listen to after starting no longer waits for the list of downloaded sounds, and new Sámi word-audio sizes appear as soon as they are published.
+- **Offline:** update checks say there is no connection instead of *Up to date*, and sound downloads stop at once when the connection drops and offer *Try again*. Divvun speech gives up after 15 seconds with its own message.
+- **Privacy (Android):** the app contacts only its own addresses. The web view's own Google lookups and Safe Browsing checks are off; the privacy page describes this.
+- **Backups and files:** clear messages for files that are too big, unreadable or damaged, and for restores that fail. A failed *Replace* restore is rolled back, so your data stays.
+- **Lause** starts with an empty sentence; *Restore previous sentence* brings the last one back.
+- Fixes: the bottom bar comes back after the keyboard closes in phone browsers; no focus ring on a tab after the Back key; Esc closes help and settings windows first; a double tap on *Next* in Practice no longer skips a card; the listening game offers your own lists whose words have downloaded audio; a list's *Play* button starts the chosen game; the first-run language choice can't be closed without choosing; bottom bar labels fit again after a text size change; a long press removes a word from the menu history on Android; the game statistics say *best score*; the typing game gives no point after a wrong try; the keyboard closes after searching with Enter; settings titles and labels fit at the largest text size; 16 short Sámi pronunciations ending in -s were re-cut so the final *s* is heard.
+
 ## 1.5.3 — 2026-12-17
 
 Web version only (satni.somby.fi); the Android, Windows and Linux apps are unchanged at 1.5.2.

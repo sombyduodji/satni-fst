@@ -595,7 +595,9 @@ def main():
     if os.path.exists(puu):
         ids = {(l, p): i for i, l, p in src.execute("SELECT id, sme_lemma, pos FROM dictionary ORDER BY id DESC")}
         rows = []
-        for line in open(puu, encoding="utf-8"):
+        # Paikat, joiden nimeä ei voitu varmistaa (sapmi.PENDING, puuttuvat_paikat.tsv, käyttäjä 16.12.): piilossa sanastoista
+        extra = os.path.join(SCRIPT_DIR, "puuttuvat_paikat.tsv")
+        for line in [l for f_ in (puu, extra) if os.path.exists(f_) for l in open(f_, encoding="utf-8")]:
             f = line.rstrip("\n").split("\t")
             if line.startswith("#") or len(f) < 4 or (f[0], f[1]) not in ids:
                 continue

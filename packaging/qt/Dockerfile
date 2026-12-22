@@ -20,3 +20,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # PySide6 6.10+ vaatii uudemman glibc:n kuin Debian 11:ssä on; 6.9.3 on viimeisin yhteensopiva
 RUN pip install --no-cache-dir "pyinstaller==6.22.3" "PySide6==6.9.3" "certifi==2026.11.20"
+# Ääntämisten välimuistin pakkaus Ogg Opukseksi (tts.py): soundfile-paketin libsndfile (LGPL-2.1, mukana
+# Opus/Ogg/Vorbis/FLAC, BSD). --no-deps: tts.py käyttää kirjastoa ctypesillä, numpya ja cffi:tä ei tarvita.
+RUN pip install --no-cache-dir --no-deps "soundfile==0.14.0"

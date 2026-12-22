@@ -25,7 +25,7 @@
         android:supportsRtl="false"
         android:theme="@style/AppTheme">
         <!-- Pystyasento koko sovelluksessa (käyttäjä 11.12.: vaakatasossa kirjainrivin kanssa sisällölle jäi ~40 px).
-             Android 16+ voi ohittaa tämän suurilla näytöillä (taulutetut, avatut taittopuhelimet), mikä on hyvä. -->
+             Taulutetuilla (lyhyempi sivu ≥ 600 dp) MainActivity.applyOrientation vapauttaa lukituksen (käyttäjä 14.12.). -->
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|fontScale|uiMode"
@@ -85,8 +85,10 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="sombyduodji.github.io" android:pathPrefix="/satni-fst/app" />
             </intent-filter>
-            <!-- Uusi osoite 1.5.0:sta (käyttäjä 13.12.): https://satni.somby.fi/app/#/… -->
-            <intent-filter>
+            <!-- Uusi osoite 1.5.0:sta (käyttäjä 13.12.): https://satni.somby.fi/app/#/… autoVerify (käyttäjä 14.12.):
+                 satni.somby.fi/.well-known/assetlinks.json (julkaisuavain; vakaa, BETA ja DEV, jotta Android 11:n
+                 kaikki-tai-ei-mitään-vahvistus ei kaada BETA:n linkkejä), Android 12+ avaa linkit suoraan sovelluksessa. -->
+            <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
@@ -122,6 +124,12 @@
         <meta-data
             android:name="android.webkit.WebView.MetricsOptOut"
             android:value="true" />
+        <!-- 3) WebView:n Safe Browsing (verkkotarkastus 19.12.): jokainen käynnistys sitoi Google Play -palveluiden
+                Safe Browsing -palvelun, joka otti yhteyden safebrowsing.googleapis.com:iin. Sovellus lataa vain omia
+                sivujaan (appassets), joten tarkistus ei suojaa mitään; pois, ettei käynnistys ota yhteyttä Googleen. -->
+        <meta-data
+            android:name="android.webkit.WebView.EnableSafeBrowsing"
+            android:value="false" />
         <service
             android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
             tools:node="merge">

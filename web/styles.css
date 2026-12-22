@@ -253,6 +253,7 @@ html.view-open { overflow: hidden; }
 .sw-ico.loading { opacity: .5; }
 .sanasto-row .sub-line { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .sanasto-row .sw { cursor: pointer; border-radius: 4px; -webkit-touch-callout: none; user-select: none; }
+.sw[role=button] { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }  /* myös muut asettelut (AppImage-testi 18.12.) */
 .sanasto-row .sw:active { background: var(--chip); }
 /* Sanastojen sana avaa kuplan: hento pisteviiva vihjeenä, valittu sana korostettuna */
 #sanasto-body .sw { cursor: pointer; border-radius: 4px; text-decoration: underline dotted color-mix(in srgb, var(--muted) 60%, transparent);
@@ -384,9 +385,10 @@ main > * + * { margin-top: 12px; }
   content: ""; position: absolute; top: -6px; left: 14px; width: 12px; height: 12px;
   background: inherit; transform: rotate(45deg);
 }
-.icon-btn.menu-tip-target { outline: 2px solid var(--accent); outline-offset: 2px; animation: menu-tip-pulse 1.4s ease-in-out infinite; }
+.menu-tip.up::before { top: auto; bottom: -6px; left: auto; right: var(--arrow-right, 14px); }
+.menu-tip-target { outline: 2px solid var(--accent); outline-offset: 2px; animation: menu-tip-pulse 1.4s ease-in-out infinite; }
 @keyframes menu-tip-pulse { 50% { outline-offset: 5px; } }
-@media (prefers-reduced-motion: reduce) { .icon-btn.menu-tip-target { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .menu-tip-target { animation: none; } }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button {
   background: var(--chip); color: var(--chip-text); border: 0; border-radius: 8px; padding: 6px 12px;
@@ -728,7 +730,9 @@ table.paradigm.grouped tr.gap-after td { height: 4px; }
 /* Ruudukkotaulukoissa (sijamuodot) laatikon sisällä hento raidoitus, joka auttaa pitkän rivin seuraamisessa */
 table.paradigm.boxed tbody tr:not(.gap):not(.section):nth-child(even) td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
 .form { cursor: pointer; border-radius: 4px; }
-.form:hover { background: var(--select); }
+/* Pitkä painallus ei valitse tekstiä (QoL 18.12.: valintapalkki jäi kellumaan seuraavaan näkymään) */
+.form[role=button], table.paradigm .form-tr, table.paradigm .pron, table.paradigm td.label, table.paradigm th { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+@media (hover: hover) { .form:hover { background: var(--select); } }
 .form.picked { background: var(--select); outline: 2px solid var(--accent); }
 .pron { color: var(--muted); }
 .form-tr { display: block; color: var(--muted); font-size: 12px; font-style: italic; font-weight: 400; line-height: 1.25; margin-top: 1px; }
@@ -856,6 +860,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 /* ✕ ylänurkassa pitkissä ikkunoissa (Tietoa, Osallistu ja tue): pysyy näkyvissä vieritettäessä (UI-katselmus 10.12.) */
 .dlg-x-form { position: sticky; top: 4px; height: 0; display: flex; justify-content: flex-end; margin: -16px -20px 0 0; z-index: 2; }
 .dlg-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.dlg-x-form + h2 { padding-right: 34px; }  /* otsikko ei osu ✕-painikkeeseen (QoL 18.12.: Take part and support, 360 px) */
 .dlg-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Osallistu ja tue -ikkunassa: Buy me a coffee (pyöreä kahvikuppilogo + teksti), sama ulkoasu kuin kotisivulla */
 .coffee-btn {
@@ -893,6 +898,10 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 .lause-clear { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; border: 0; border-radius: 50%;
   background: var(--chip); color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
 .lause-clear[hidden] { display: none; }
+/* Palauta edellinen lause (käyttäjä 19.12.) */
+.lause-prev { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0 0; }
+.lause-prev[hidden] { display: none; }
+.lause-prev-t { color: var(--muted); font-size: 0.9em; overflow-wrap: anywhere; min-width: 0; }
 .lause-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .lause-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 10px; border-radius: 10px;
   border: 1px solid transparent; background: var(--gd-bg); color: var(--text); font: inherit; cursor: pointer; text-align: left; }
@@ -1664,7 +1673,7 @@ body.drawer-layout .topbar > #sidebar-toggle { display: none; }  /* alapalkin Li
 .set-nav:hover { background: var(--surface-alt); }
 .set-nav:disabled { opacity: .5; cursor: default; }
 .set-nav .chev { color: var(--muted); font-size: 20px; flex: none; }
-.set-ico { width: 32px; height: 32px; border-radius: 9px; background: var(--section); display: grid; place-items: center; font-size: 16px; flex: none; }
+.set-ico { width: calc(32px * max(1, min(var(--tz, 1), 1.5))); height: calc(32px * max(1, min(var(--tz, 1), 1.5))); border-radius: 9px; background: var(--section); display: grid; place-items: center; font-size: 16px; flex: none; }
 .set-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .set-txt b { font-weight: 600; font-size: 15.5px; }
 .set-txt small { color: var(--muted); font-size: 13px; line-height: 1.35; }
@@ -1785,8 +1794,10 @@ body.sidebar-open .bottom-nav { z-index: 38; }
 .bottom-nav svg { width: 24px; height: 24px; padding: 2px 14px; box-sizing: content-box; border-radius: 14px; }
 .bottom-nav button.active { color: var(--accent); }
 .bottom-nav button.active svg { background: var(--select); }
-.bottom-nav button:hover:not(.active) svg { background: var(--chip); }
+@media (hover: hover) { .bottom-nav button:hover:not(.active) svg { background: var(--chip); } }  /* kosketus: ei jää harmaaksi (QoL 18.12.) */
 .bottom-nav button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bottom-nav button span.wrap2 { white-space: normal; text-align: center; line-height: 1.02; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-overflow: clip; }  /* suuri fonttikoko: kaksi riviä (20.12.) */
+.bottom-nav:has(span.wrap2) svg { padding-top: 0; padding-bottom: 0; }
 .bottom-nav.many button { font-size: 10px; letter-spacing: -.01em; }
 .bottom-nav.many svg { padding: 2px 10px; }
 .sanasto-view, .lause-view, .ocr-view, .sent-view, .peli-view, .peli-sheet { bottom: var(--nav-h); }
@@ -1830,12 +1841,16 @@ body.sidebar-open .bottom-nav { z-index: 38; }
 /* --- Kokeilu (test-fable): sanastojen ja minipelin asettelu (S1, S2, P1, P2) --- */
 /* S2: edellinen ja seuraava aihe listan lopussa */
 .sanasto-nav { display: flex; align-items: stretch; gap: 8px; margin-top: 14px; }
+/* Nimi ei mahdu kahdelle riville (sanastoFitNav, 17.12.: 130 % 360 dp:llä "‹ Kysymyssa…"): painikkeet allekkain täysleveinä */
+.sanasto-nav.stack { flex-direction: column; }
+.sanasto-nav.stack .sn-btn.none { display: none; }
 .sn-btn { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .sn-btn.next { text-align: right; }
 .sn-btn.none { visibility: hidden; }
-.sn-btn b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sn-btn small { color: var(--muted); font-size: 12px; }
+/* Pitkä listan nimi kahdelle riville, ei katkaisua (yötesti 17.12., käyttäjä: kaksi riviä); pienet otsikot samalle tasolle */
+.sn-btn b { font-size: 14px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: break-word; }
+.sn-btn small { color: var(--muted); font-size: 12px; margin-top: auto; }
 .sn-pos { align-self: center; flex: none; color: var(--muted); font-size: 12.5px; font-weight: 700; }
 /* P1: kesken jäänyt peli valikon yläosassa */
 .peli-resume { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--select); font-size: 14px; }
@@ -1967,7 +1982,7 @@ body.drawer-layout .sidebar { display: flex; flex-direction: column; gap: 10px; 
 .sidebar .menu-acts { order: 1; }
 .sidebar .menu-tabs { order: 2; }
 .sidebar .menu-pane { order: 3; margin: 0 !important; }
-.sidebar .menu-foot { order: 5; margin-top: auto; }
+.sidebar .menu-foot { order: 5; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); }  /* leveällä alarivi sisällön alle, ei paneelin pohjaan (1.6.0) */
 .menu-grab { display: none; }
 .menu-pane { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto !important; }
 .menu-pane[hidden] { display: none; }
@@ -1982,19 +1997,28 @@ body.drawer-layout .sidebar { display: flex; flex-direction: column; gap: 10px; 
 .sidebar .word-list li a { display: flex; align-items: baseline; gap: 10px; padding: 9px 12px; border-radius: 0; font-size: 15px; }
 .wl-w { flex: 0 1 auto; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 .wl-tr { flex: 1 1 0; min-width: 0; text-align: right; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
-.sidebar .word-list .empty { padding: 12px; text-align: center; }
+.sidebar .word-list .empty { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 12px; text-align: center; color: var(--muted); font-size: 13px; }
+.sidebar .word-list .empty b { color: var(--text); font-size: 14px; font-weight: 650; }
+.sidebar .word-list .empty .em-ic { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 4px; border-radius: 50%; background: var(--chip); color: var(--accent); font-size: 18px; }
+.sidebar .word-list .empty .em-ic svg { width: 17px; height: 17px; }
 .sidebar .history-actions { margin-top: 2px; }
 .sidebar .history-actions .link-btn { padding: 8px 2px; }
 .sidebar .history-actions .more { margin-left: auto; color: var(--accent); font-weight: 600; }
-.menu-acts { flex-direction: row !important; gap: 7px; margin: 0 !important; padding: 0 !important; border: 0 !important; }
-.menu-links > .menu-act { flex: 1 1 0; width: auto; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 4px 8px;
-  border-radius: 13px; background: var(--chip); font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.2; }
-.menu-links > .menu-act:hover { background: color-mix(in srgb, var(--accent) 12%, var(--chip)); }
-.menu-act svg { width: 21px; height: 21px; flex: none; }
-.menu-act span { max-width: 100%; text-align: center; line-height: 1.2; }
-.menu-links > .menu-act.pri { background: var(--select); color: var(--accent); }
+/* Valikon toiminnot (1.6.0, käyttäjä 13.12.: "Lisää-valikko tarvitsee UI/UX-parannuksen"): kaksi saraketta vaakarivipainikkeita,
+   kuvake värillisessä ruudussa saamenlipun väreillä, nimi yhdellä rivillä; ei enää valitun näköistä korostusta */
+.menu-acts { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+.menu-links > .menu-act { display: flex; flex-direction: row; align-items: center; gap: 10px; width: auto; min-width: 0; min-height: 52px; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 650; text-align: left; line-height: 1.2; }
+.menu-links > .menu-act:hover { background: var(--chip); }
+.menu-links > .menu-act:active { transform: scale(.98); }
+.menu-act .ma-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 15%, transparent); }
+.menu-act svg { width: 19px; height: 19px; flex: none; }
+.menu-act > span:last-child { min-width: 0; text-align: left; overflow-wrap: break-word; hyphens: auto; }
+@media (min-width: 701px) { .menu-acts { grid-template-columns: 1fr; gap: 6px; } .menu-links > .menu-act { min-height: 46px; padding: 6px 10px; } }
+#settings-btn { --c: #3b7ddd; } #guide-btn { --c: #2f9e4f; } #openlink-btn { --c: #d19a00; } #support-btn { --c: #e0453a; }
 .menu-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.menu-foot .menu-author { padding: 4px 2px; font-size: 12.5px; }
+.menu-foot .menu-author { min-height: 40px; padding: 8px 2px; font-size: 13px; }
 .menu-foot #menu-version { font-size: 12px; }
 @media (max-width: 700px) {
   body.drawer-layout .sidebar { top: auto; left: 0; right: 0; bottom: var(--nav-h); width: auto; max-height: calc(100% - var(--nav-h) - 56px);
@@ -2005,7 +2029,8 @@ body.drawer-layout .sidebar { display: flex; flex-direction: column; gap: 10px; 
   .sidebar .menu-tabs { order: 1; }
   .sidebar .menu-pane { order: 2; }
   .sidebar .menu-acts { order: 4; }
-  .sidebar .menu-foot { margin-top: 0; justify-content: center; }
+  .sidebar .menu-foot { margin-top: 0; justify-content: space-between; align-items: center; padding: 2px 2px 0; border-top: 1px solid var(--border); }
+  .sidebar .menu-acts { padding-top: 4px !important; }
 }
 
 /* Valikon alarivi: tekijä ja selvästi linkiltä näyttävä Tietoa ja lisenssit (avaa Tietoa-ikkunan, jossa lisenssit) */
@@ -2688,23 +2713,14 @@ body.sidebar-open #help-btn, body:has(dialog[open]:not(#help-dlg)) #help-btn { p
   background: transparent; color: var(--accent); cursor: pointer; }
 .pp-say svg { width: 20px; height: 20px; }
 .pp-say:disabled { opacity: .5; }
-/* Kirjanmerkki tuloksissa: sana kerrattaviin (08.12.) */
-.peli-played li.rv { grid-template-columns: 22px minmax(0, auto) minmax(0, 1fr) 36px 36px; }
 /* Ilmoita virheestä -painike joka rivillä (09.12.): yksi sarake lisää */
 .peli-played li { grid-template-columns: 22px minmax(0, auto) minmax(0, 1fr) 36px 32px; }
-.peli-played li.rv { grid-template-columns: 22px minmax(0, auto) minmax(0, 1fr) 36px 36px 32px; }
 .pp-rep { width: 32px; height: 36px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 16px; cursor: pointer; }
 .pp-rep:hover, .pp-rep:focus-visible { color: var(--flag-red); }
 .peli-prev-link { font-size: 13px; color: var(--muted); padding: 0; }
 .peli-prev .peli-sheet-in h3 { margin: 0 0 8px; }
-.pp-rev { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 10px;
-  background: transparent; color: var(--muted); cursor: pointer; }
-.pp-rev svg { width: 20px; height: 20px; }
-.pp-rev[aria-pressed="true"] { color: var(--accent); }
-.pp-rev[aria-pressed="true"] svg path { fill: currentColor; }
 .peli-share { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .peli-share svg { width: 18px; height: 18px; }
-.pm3-revnote { margin: 4px 2px 0; }
 .pm3-set .hj-rsws .hj-awake { margin: 0; }
 
 /* Guldal (kuuntelupeli, 2026-11-26): kolme pelitapaa rinnakkain ja iso kuuntelupainike */
@@ -3494,6 +3510,9 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .hjs-gr h3 small { color: var(--muted); font-weight: 400; }
 .hjs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
 .hjs-row > span { min-width: 0; overflow-wrap: anywhere; }
+.hjs-say { min-width: 0; overflow-wrap: anywhere; text-align: start; background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; cursor: pointer; border-radius: 6px; }
+.hjs-say.loading { opacity: .6; }
+.hjs-go { width: 100%; margin: 4px 0 10px; }
 .hjs-row b { display: block; }
 .hjs-row span span { color: var(--muted); }
 .hjs-row small { color: color-mix(in srgb, var(--flag-red) 70%, var(--text)); white-space: nowrap; }
@@ -3532,6 +3551,10 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .addlist-btn { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0 4px; width: 34px; height: 34px; display: inline-grid; place-items: center; }
 .addlist-btn svg { width: 23px; height: 23px; }
 .addlist-btn:hover { color: var(--text); }
+.addlist-btn.on { color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.chip-btn.lnb-alt[aria-pressed="true"] { background: var(--btn-blue); color: var(--on-flag); border-color: var(--btn-blue); font-weight: 600; }  /* valittu saamen sana (QoL 18.12.) */
+.addlist-btn.on svg path:nth-child(2) { fill: currentColor; fill-opacity: .25; }
 .addlist-btn[hidden] { display: none; }
 .sanasto-actions .om-gear-btn, .sanasto-actions .om-share-btn { flex: none; width: 46px; display: grid; place-items: center; border-radius: 14px; cursor: pointer;
   border: 1.5px solid color-mix(in srgb, var(--tc, var(--accent)) 45%, var(--border)); background: var(--surface); color: var(--tb, var(--accent)); padding: 0; }
@@ -3759,8 +3782,11 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 /* Kapealla näytöllä taulukon vaihtoehtoiset muodot rivittyvät " / "-kohdasta, eikä taulukko leviä ruutua leveämmäksi */
 @media (max-width: 520px) {
   table.paradigm td, table.paradigm.grouped .form, table.paradigm.grouped .form-tr, table.paradigm.grouped .pron, table.paradigm .form { white-space: normal; }
-  table.paradigm .form { overflow-wrap: break-word; }
+  /* anywhere eikä break-word: vain anywhere kaventaa taulukon sarakkeen (puhelintesti 18.12.: oahpahusdepartemeanta,
+     monikkosarake ruudun ulkopuolella 360 px:llä; käyttäjä 18.12.: pitkät muodot rivittyvät) */
+  table.paradigm .form, table.paradigm .form-tr { overflow-wrap: anywhere; }
 }
+@media (max-width: 400px) { table.paradigm td { padding: 6px 8px; } }
 /* Tyhjän haun vihje leipätekstin kokoisena, ei otsikkokokoisena */
 .word .trans-box.plain .translation { font-size: 15.5px; line-height: 1.45; color: var(--muted); overflow-wrap: break-word; }
 /* Sanaperhe-pilleri vasemmalle tasattuna myös rivittyessään */
@@ -3770,7 +3796,8 @@ button.pm3-tile .pt-ico { display: grid; place-items: center; background: color-
 .home-mini .home-rc b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 /* Äänten nimet kokonaan (QoL 11.12.: "Máh…", 130 %:lla "B… / M… / S…"): rivit rivittyvät, kun kolme ei mahdu */
 .settings-view .voice-list { flex-wrap: wrap; }
-.settings-view .voice-row { flex: 1 1 104px; }
+/* Perusleveys em-yksiköissä (1.6.0-puhelintesti 19.12.: suurimmalla fonttikoolla 104 px:n rivit katkaisivat nimet "Máh", "Sunn") */
+.settings-view .voice-row { flex: 1 1 calc(7em * var(--tz, 1)); }
 .settings-view .voice-row .voice-name { overflow: visible; text-overflow: clip; white-space: nowrap; }
 .peli-view .sanasto-head.tight .pm3-chip { display: none; }  /* ahdas otsikkorivi: vain ⚙ (QoL 11.12.) */
 /* Saamen kirjainrivi (QoL 11.12.) */
@@ -3817,7 +3844,9 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
 /* QoL2 11.12.: asetusten otsikot tavutetaan sanan keskeltä katkaisun sijaan (nb "Sikkerhetsko/pi", en "Language and…") */
 .settings-view .sanasto-head h2 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: normal; -webkit-line-clamp: 3; }
 /* QoL2 11.12.: Sanastojen kielivalinnan BETA-merkki rivitetään nimen alle, kun tila ei riitä (360 px / 130 %) */
-.peli-sami .pl-opt { white-space: normal; flex-wrap: wrap; row-gap: 1px; line-height: 1.15; min-width: 0; }
+.peli-sami .pl-opt, .pm3-seg .pl-opt { white-space: normal; flex-wrap: wrap; row-gap: 1px; line-height: 1.15; min-width: 0; }
+/* Suurimmalla fonttikoolla "Davvisámegiella" ei mahdu: rivitys sanan sisällä eikä yli pillerin (puhelintesti 19.12.) */
+.peli-sami .pl-opt, .pm3-seg .pl-opt { overflow-wrap: anywhere; }
 .peli-sami .pl-opt small { white-space: nowrap; }
 /* Puhelintesti 11.12.: kirjainrivi on hakulaatikon sisällä, joten × keskitetään hakukenttään (--sh = kentän korkeus,
    app.js: applyLetterRow) eikä koko laatikkoon, ja Hae/?-painikkeet pysyvät kentän tasalla */
@@ -3891,3 +3920,71 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
   .vp-item .vp-txt { flex: 1 1 110px; }
   .vp-item .vp-acts { margin-left: auto; }
 }
+
+/* Käyttöohje (ohje.js, 1.6.0): pikaopas korttiruudukkona, koko ohje osioittain Avaa-painikkeineen */
+.ohje-body { line-height: 1.5; gap: 0; }
+.ohje-body > * { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; box-sizing: border-box; flex: none; }
+.oh-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--chip); margin-bottom: 14px; }
+.oh-tabs button { flex: 1; min-width: 0; padding: 8px 6px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.oh-tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
+.oh-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
+@media (min-width: 700px) { .oh-grid { grid-template-columns: 1fr 1fr; } }
+.oh-card, .oh-note, .oh-sec, .oh-toc { border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px 8px; background: var(--surface); margin-bottom: 10px; }
+.oh-grid > .oh-card { margin-bottom: 0; }
+.ohje-body h3 { font-size: 16px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+.ohje-body h4 { font-size: 14.5px; margin: 10px 0 3px; }
+.ohje-body p { margin: 0 0 7px; font-size: 14.5px; }
+.oh-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: 13px; flex: none; }
+.oh-r { background: #d52b1e; } .oh-b { background: #1f5fbf; } .oh-g { background: #2a8a3e; } .oh-y { background: #e8b100; color: #3a2c00; }
+.oh-num { color: var(--accent); }
+.oh-note { border: 1.5px solid #d52b1e; background: color-mix(in srgb, #d52b1e 7%, var(--surface)); }
+.oh-note h3 { color: #d52b1e; }
+.oh-ui { font-weight: 700; background: var(--chip); border: 1px solid var(--border); border-radius: 5px; padding: 0 4px; white-space: nowrap; }
+.oh-url { color: var(--accent); white-space: nowrap; }
+.oh-ic { width: 16px; height: 16px; vertical-align: -3px; }
+.oh-intro { font-size: 15px; }
+.oh-toc ol { margin: 0; padding-left: 26px; columns: 2; column-gap: 20px; }
+@media (max-width: 480px) { .oh-toc ol { columns: 1; } }
+.oh-toc li { padding: 1px 0; break-inside: avoid; }
+.oh-toc .link-btn { padding: 3px 0; text-align: left; font-size: 14.5px; }
+.oh-sec { scroll-margin-top: 8px; }
+.oh-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 4px 0 6px; }
+.oh-acts .link-btn { margin-left: auto; font-size: 13px; }
+.oh-credits, .oh-pdf { font-size: 13px !important; color: var(--muted); }
+.oh-pdf { padding-bottom: 18px; }
+/* Avaa jaettu linkki (facelift 13.12.) */
+.ol-dlg .ol-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.ol-dlg .ol-head h2 { margin: 0 0 4px; }
+.ol-dlg .ol-head p { margin: 0; }
+.ol-dlg .ol-hi { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; flex: none; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.ol-dlg .ol-hi svg { width: 22px; height: 22px; }
+.ol-dlg .ol-lab { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+.ol-dlg .ol-field { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); }
+.ol-dlg .ol-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+.ol-dlg .ol-link { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; font-size: 16px; padding: 8px 0; }
+.ol-dlg .ol-paste { flex: none; min-height: 38px; padding: 6px 12px; border-radius: 9px; border: 0; background: var(--surface-alt, var(--surface)); color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.ol-dlg .om-err { margin: 8px 0 0; }
+.ol-dlg .ol-go { display: block; width: 100%; min-height: 46px; margin-top: 10px; border-radius: 12px; font-weight: 700; }
+.ol-dlg .ol-or { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: var(--muted); font-size: 13px; }
+.ol-dlg .ol-or::before, .ol-dlg .ol-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.ol-dlg .ol-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.ol-dlg .ol-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--border);
+  background: var(--surface-alt, var(--surface)); color: var(--text); font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.ol-dlg .ol-opt > span:last-child { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ol-dlg .ol-opt b { font-size: 15px; } .ol-dlg .ol-opt small { color: var(--muted); font-size: 13px; }
+.ol-dlg .ol-oi { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.ol-dlg .ol-oi svg { width: 20px; height: 20px; }
+.ol-dlg .ol-foot { display: flex; justify-content: flex-end; margin-top: 14px; }
+@media (max-width: 340px) { .ol-dlg .ol-alt { grid-template-columns: 1fr; } }
+/* Jaettu lista: lisää puuttuvat sanat olemassa olevaan listaan (13.12.) */
+.om-recv .om-merge { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.om-recv .om-merge p { margin: 0; }
+.om-recv .om-merge .chip-btn { min-height: 44px; font-weight: 700; white-space: normal; }
+/* Escin jälkeen siirretty kohdistus ilman rengasta, kunnes käyttäjä liikkuu näppäimillä (app.js escRestoreFocus, 16.12.) */
+.esc-focus:focus, .esc-focus:focus-visible { outline: none !important; box-shadow: none !important; }
+.vx-busy { display: inline-flex; align-items: center; gap: 8px; }
+.vx-busy .sugg-ring { display: inline-block; }
+
+/* Lause: teksti näyttää toiselta kieleltä -> käännös piiloon, kunnes suunta vaihdetaan (lauseet.js lauseSwitchNote, 18.12.) */
+.lause-wrongdir > #lause-fi, .lause-wrongdir > #lause-smeui { display: none !important; }

@@ -370,8 +370,13 @@ function drawA() {
 // Astevaihtelu näkyy aina (käyttäjä 05.12.), Taivutus vain BETA-kytkimellä (settings.exp.kg), kunnes saamen opettaja on tarkistanut sen
 const langOk = () => ["fi", "nb", "en"].includes(settings.uiLang);
 const available = () => !!settings.exp?.kg && langOk();
-function openKielioppi(part = "T") { if (!langOk()) return; relang(); sec = part === "A" || !available() ? "A" : "T"; open = false; menu = false; path = []; if (typeof closeDrawer === "function") closeDrawer(); stopTts(); $k("kielioppi-view").hidden = false; render(); $k("kg-body").scrollTop = 0; overlayOpened(); }
-function hideKielioppi() { const was = !$k("kielioppi-view").hidden; tapGuard(); if (was && document.activeElement?.closest?.("#sanasto-view")) document.activeElement.blur(); if ($k("kg-dlg").open) $k("kg-dlg").close(); $k("kielioppi-view").hidden = true; grpLayer = 0; open = false; $k("kg-body").textContent = ""; recs.clear(); if (was) overlayClosed(); return was; }
+let opener = null;  // Kielioppi-näkymän avannut painike
+function openKielioppi(part = "T") { if (!langOk()) return; relang(); sec = part === "A" || !available() ? "A" : "T"; open = false; menu = false; path = []; if (typeof closeDrawer === "function") closeDrawer(); stopTts(); if ($k("kielioppi-view").hidden) opener = document.activeElement; $k("kielioppi-view").hidden = false; render(); $k("kg-body").scrollTop = 0; overlayOpened(); }
+function hideKielioppi() { const was = !$k("kielioppi-view").hidden; tapGuard(); if (was && document.activeElement?.closest?.("#sanasto-view")) document.activeElement.blur(); if ($k("kg-dlg").open) $k("kg-dlg").close(); $k("kielioppi-view").hidden = true; grpLayer = 0; open = false; $k("kg-body").textContent = ""; recs.clear(); if (was) overlayClosed();
+  // Kohdistus takaisin avanneeseen ruutuun, jos se ei siirtynyt muualle (AppImage-testi 18.12.)
+  if (was && opener?.isConnected && opener.getClientRects().length && (!document.activeElement || document.activeElement === document.body)) opener.focus({ preventScroll: true });
+  if (was) opener = null;
+  return was; }
 window.openKielioppi = openKielioppi; window.hideKielioppi = hideKielioppi; window.kgAvailable = available;
 // Sanastojen etusivu (asettelu C, käyttäjä 2026-12-03): pikahaku aiheista, sanoista, taivutusryhmistä ja astevaihtelusta,
 // Kielioppi omana aiheryhmänään ja Harjoittele otsikkorivillä. Toistaiseksi vain DEV; muualla entinen Harjoittele-laatta.

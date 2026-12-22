@@ -40,7 +40,7 @@ public class NativeDb {
     // kun ominaisuus niitä tarvitsee, ja suljetaan, kun sovellus vapauttaa ne; kopio jää levylle seuraavaa kertaa varten.
     private static final Map<String, SQLiteDatabase> extra = new ConcurrentHashMap<>();
     private static final Map<String, String> extraState = new ConcurrentHashMap<>();
-    private static final java.util.Set<String> EXTRA_NAMES = new java.util.HashSet<>(java.util.Arrays.asList("smn", "sms", "fin-ngram", "nob-ngram", "px"));
+    private static final java.util.Set<String> EXTRA_NAMES = new java.util.HashSet<>(java.util.Arrays.asList("smn", "sms", "fin-ngram", "nob-ngram", "eng-ngram", "px"));  // eng-ngram 18.12.: englanti avautui sql.js:llä (QoL-testi)
 
     NativeDb(Context ctx) {
         this.ctx = ctx.getApplicationContext();

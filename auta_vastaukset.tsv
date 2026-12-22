@@ -239,3 +239,105 @@ gullandilálašvuohta	N	kuulemistilaisuus
 rumašgiella	N	kehonkieli
 oahppodiibmu	N	opetustunti, oppitunti
 oasseraporta	N	väliraportti, osaraportti
+# 14.12. (1.5.0-beta.3, Android): äidinkielisen puhujan 99 suomennosta Auta käännöksissä -vastauksista (käyttäjä 14.12.).
+# Voikon hylkäämistä: raamatun-käännös ja palkinen pois (epävarmat), luoteissaami -> luoteissaame (kirjoitusasu);
+# historikko ja yliopisto-opinto jätetty (oikeita sanoja, Voikon sanastosta puuttuvat). kveeninkieli ilman sulkeiden selitystä.
+luondduguovlu	N	luonnonalue, luontoalue
+váikkuhusčielggadus	N	vaikutustenarviointi
+kriteria	N	kriteeri
+láhkačálus	N	lakiteksti
+ovttasbarganguoibmi	N	yhteistyökumppani
+jienastanriekti	N	äänioikeus
+álgoálbmotgiella	N	alkuperäiskieli, alkuperäiskansakieli
+dutkanplána	N	tutkimussuunnitelma
+etnisitehta	N	etnisyys
+filbmabuvttadeapmi	N	elokuvatuotanto
+telefončoahkkin	N	puhelinkokous
+doarjjadoaibma	N	tukitoimi
+unnitlogujoavku	N	vähemmistöryhmä
+gielladoarjja	N	kielituki
+kulturdoaba	N	kulttuurikäsite
+vuođđobiire	N	peruspiiri
+rádiosátta	N	radiolähetys
+arkiivabálvalus	N	arkistopalvelu
+lassioahpahus	N	täydennyskoulutus
+dásseárvolávdegoddi	N	tasa-arvovaliokunta, tasa-arvolautakunta
+giellaoahppan	N	kielenoppiminen
+lohkangálga	N	lukutaito
+badjeskuvla	N	yläkoulu
+máilmmiárbelistu	N	maailmanperintöluettelo
+plánaguovlu	N	suunnitelma-alue, kaava-alue
+boasttuáddejupmi	N	väärinkäsitys
+váldovearba	N	pääverbi
+eallinguovlu	N	elinpiiri, elinalue
+ekosystema	N	ekosysteemi
+fuollabálvalus	N	hoivapalvelu, hoitopalvelu, hoitotyön palvelut
+oamastanriekti	N	omistusoikeus
+oahppogirjeráidu	N	oppikirjasarja
+guovllubuohcceviessu	N	aluesairaala
+stuorrudit	V	lisääntyä, kasvattaa
+biibbaljorgaleapmi	N	raamatunkäännös
+ratifieret	V	ratifioida
+ovdaolmmái	N	esimies
+gáiddusoahppu	N	etäopetus
+alkoholageavaheapmi	N	alkoholinkäyttö
+skuvlaoahppi	N	koululainen
+mohtorvuoján	N	moottoriajoneuvo, moottorikulkuneuvo
+muitalanárbevierru	N	kertomaperinne
+temágihpa	N	teemavihko
+bálkábargu	N	palkkatyö
+duogášmateriála	N	taustamateriaali
+bággolotnut	V	pakkolunastaa
+servodatrievdan	N	yhteiskuntakehitys, yhteiskunnan muutos
+girkoservodat	N	kirkkokunta
+biebmokultuvra	N	ruokakulttuuri
+loahppacealkka	N	päätelmä, johtopäätös, päättely
+ovttasbargi	N	yhteistyökumppani
+ráfáiduhttinmearrádus	N	rauhoitusmääräys, rauhoitussäännös
+logistihkka	N	logistiikka
+hypotesa	N	hypoteesi
+pilohtaprošeakta	N	pilottihanke, pilottiprojekti
+sámediggeáigodat	N	saamelaiskäräjäkausi
+sámevuoigatvuođalávdegoddi	N	saamelaisoikeuskomitea, saamelaisoikeuslautakunta
+diehtojuohkinkanála	N	tiedotuskanava
+diehtojuohkinteknologiija	N	informaatioteknologia, tietotekniikka, tietoteknologia, tiedonjakoteknologia
+giellabálvalus	N	kielipalvelu
+bargogiella	N	työkieli
+kompromissa	N	kompromissi
+eamiálbmotkultuvra	N	alkuperäiskansakulttuuri
+smávvamánná	N	pikkulapsi
+arkiivačoavdda	N	arkistoavain
+atlas	N	atlas, kartasto
+diehtojuohkinguovddáš	N	informaatiokeskus, tiedonjakokeskus
+historjádutki	N	historioitsija, historiantutkija, historikko
+inspektevra	N	tarkastaja
+dihtorvuogádat	N	tietokonejärjestelmä, tietojärjestelmä
+biddjot	V	tulla pannuksi tai laitetuksi johonkin, tulla lähetetyksi, tulla myydyksi
+jahkebuhtadus	N	vuosikorvaus
+musihkkaalmmuheapmi	N	musiikkijulkaisu
+mánáidviessu	N	lastentalo
+doarjjavuogádat	N	tukijärjestelmä
+boarrásiidpolitihkka	N	vanhuspolitiikka, vanhustenpolitiikka
+stáhtakonsuleanta	N	valtionkonsulentti
+universitehtaoahppu	N	yliopisto-oppi, yliopisto-opinto
+sámediggevuogádat	N	saamelaiskäräjäjärjestelmä
+skuvlabiire	N	koulupiiri
+bátnedivššohat	N	hammashoitola
+servodatdilli	N	yhteiskuntatila, yhteisön tilanne
+davveoarjesápmi	N	luoteissaame
+ealáhusossodat	N	elinkeino-osasto
+eanavuovdineiseváldi	N	maanmyyntiviranomainen
+dáiddárorganisašuvdna	N	taiteilijaorganisaatio
+bálges	N	paliskunta
+orohatjuohkin	N	paliskuntajako
+mihkke	Pron	mitään
+kveanagiella	N	kveeninkieli
+lullisámiguovlu	N	eteläsaamenalue
+stivrenstruktuvra	N	hallintorakenne, hallintarakenne
+guollebiebman	N	kalanruokinta-allas, kalankasvattamo
+fágaplána	N	opetussuunnitelma
+ovdaskuvlaoahpaheaddjeoahppu	N	esikoulunopettajaopetus
+giellaváttisvuohta	N	kielivaikeus
+ráđđádallančoahkkin	N	neuvottelukokous
+vuotnafanas	N	vuonovene
+árvodássi	N	arvotaso, arvostus
