@@ -3,6 +3,11 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.1 — 2026-12-23
+
+- **Sámi word pronunciations downloaded with 1.5.x** play again right after the app starts. Before, the first listen after starting could stay silent or fall back to the online voice, because the clips are stored under their old address.
+- **About → Sources, licences and privacy** now explains Android's WebView component and Safe Browsing (turned off in the app; nothing is sent to Google) and links to the full privacy policy at satni.somby.fi/privacy.html.
+
 ## 1.6.0 — 2026-12-22
 
 - **User guide in the app** (*More → User guide*): a quick start and the full guide in Finnish, Norwegian and English, with a table of contents and *Open* buttons that take you straight to the right page.

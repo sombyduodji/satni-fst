@@ -872,6 +872,22 @@ window.swBlob = async (voice, text) => {
     if (!u) continue;
     try { const r = await (await swCacheOpen()).match(u); if (r) return await r.blob(); } catch (e) { /* ei välimuistia */ }
   }
+  // Tarkka osoite ei löytänyt, vaikka leikkeen pitäisi olla laitteella (yötesti 23.12.: 1.5.x:llä ladatut leikkeet ja
+  // luettelo ovat vanhassa osoitteessa sombyduodji.github.io/satni-audio/s/, joten tarkka haku ei osu ja ensimmäinen
+  // kuuntelu meni Divvunille tai jäi ilman verkkoa hiljaiseksi): odotetaan avainlista, kun sana on luettelon mukaan
+  // ladatun tason sisällä, tai ilman verkkoa, kun luetteloa ei ole. Verkossa pakettiin kuulumaton sana ohittaa paketit
+  // edelleen heti (Divvun).
+  if (!have) {
+    const inTier = (v) => { const e = swRemote?.[v]?.[key]; return !!e && st[v] != null && e[2] <= st[v]; };
+    if ((!swRemote && navigator.onLine === false) || order.some(inTier)) {
+      const all = await swHave();
+      for (const v of order) {
+        const u = all[v]?.get(f);
+        if (!u) continue;
+        try { const r = await (await swCacheOpen()).match(u); if (r) return await r.blob(); } catch (e) { /* ei välimuistia */ }
+      }
+    }
+  }
   return null;
 };
 // Pelien kuuntelutapa (minipeli.js): synkroninen tarkistin laitteelle ladatuista sanaäänistä (kaikki äänet, kuten

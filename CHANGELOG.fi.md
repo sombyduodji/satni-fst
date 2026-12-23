@@ -3,6 +3,11 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.1 — 2026-12-23
+
+- **1.5.x-versiolla ladatut saamen sanaäänet** soivat taas heti sovelluksen käynnistyttyä. Ennen ensimmäinen kuuntelu käynnistyksen jälkeen saattoi jäädä äänettömäksi tai käyttää verkon puhepalvelua, koska leikkeet on tallennettu vanhalla osoitteella.
+- **Tietoja → Lähteet, lisenssit ja tietosuoja** kertoo nyt Androidin WebView-komponentista ja Safe Browsingista (sovelluksessa pois päältä; Googlelle ei lähetetä mitään) ja linkittää koko tietosuojaselosteeseen osoitteessa satni.somby.fi/privacy.html.
+
 ## 1.6.0 — 2026-12-22
 
 - **Käyttöohje sovelluksessa** (*Lisää → Käyttöohje*): pikaopas ja koko ohje suomeksi, norjaksi ja englanniksi, sisällysluettelo ja *Avaa*-painikkeet, jotka vievät suoraan oikealle sivulle.

@@ -1,6 +1,8 @@
 /* Service worker: sovellus ja sanakirja toimivat ilman verkkoyhteyttä ensimmäisen käynnin jälkeen.
    Kun tiedostoja päivitetään, kasvata VERSION, jolloin selaimet hakevat uudet tiedostot. */
-const VERSION = "satni-v1352";  // v1352: swBlob hakee ladatun saamen sanaäänen tarkalla osoitteella odottamatta koko välimuistin avainlistaa (käyttäjä 22.12.)
+const VERSION = "satni-v1354";  // v1354: Tietoja-sivun tietosuojaosaan Safe Browsing -kappale ja linkki tietosuojasivulle (käyttäjä 23.12.)
+// v1353: swBlob odottaa avainlistan, kun tarkka osoite ei löydä ladatun tason sanaa (vanhalla osoitteella ladatut leikkeet)
+// v1352: swBlob hakee ladatun saamen sanaäänen tarkalla osoitteella odottamatta koko välimuistin avainlistaa (käyttäjä 22.12.)
 // v1351: ladattujen sanaäänien avaimet luetaan taustalla käynnistyksen jälkeen
 // v1350: Divvunin puhepalvelulle 15 s aikakatkaisu ja oma viesti (käyttäjä 21.12.)
 // v1349: asetusalasivun pitkä yksisanainen otsikko pienennetään myös leveyden mukaan
