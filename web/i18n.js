@@ -405,6 +405,8 @@ const UI_TEXTS = {
          Leipzig Corpora Collection (Wortschatz Leipzig, CC BY; vain sanaparien ja sanojen määrät, ei lauseita). Sukulaissanat muissa saamen kielissä: Álgu (Kotimaisten kielten keskus, CC BY 4.0). Paikannimet: Kartverket Stedsnavn (© Kartverket, CC BY 4.0). Korpusfrekvenssit: SIKOR (UiT, CC BY 3.0). Sátni FST on vapaa ohjelma (GPL-3.0).
          Astevaihtelun ryhmät: Oahpa (Giellatekno). Kaikki lähteet, lisenssit ja tehdyt muutokset: Lisenssit-painike alla.
          Lähdekoodi: <a href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">github.com/sombyduodji/satni-fst</a>.</p>
+      <p><b>Androidin selainkomponentti:</b> sovellus näyttää sivunsa Androidin WebView-komponentilla. Kun sovellus avautuu, WebView voi käynnistää puhelimessa Google Play -palveluiden Safe Browsing -palvelun. Sovelluksessa Safe Browsing ja WebView:n käyttötilastot on kytketty pois, eikä sovellus lähetä Googlelle mitään; testeissä tästä ei lähtenyt verkkoliikennettä.</p>
+      <p>Koko tietosuojaseloste: <a href="https://satni.somby.fi/privacy.html" target="_blank" rel="noopener">satni.somby.fi/privacy.html</a>.</p>
       </details>`,
     close: "Sulje", licenses: "Lisenssit", licensesTitle: "Lisenssit ja tekijänoikeudet",
   },
@@ -790,6 +792,8 @@ const UI_TEXTS = {
          for bilder: Leipzig Corpora Collection (Wortschatz Leipzig, CC BY; bare antall ordpar og ord, ingen setninger). Beslektede ord i andre samiske språk: Álgu (Kotus, Institute for the Languages of Finland, CC BY 4.0). Stedsnavn: Kartverket Stedsnavn (© Kartverket, CC BY 4.0). Korpusfrekvenser: SIKOR (UiT, CC BY 3.0). Sátni FST er fri programvare (GPL-3.0).
          Stadievekslingsgrupper: Oahpa (Giellatekno). Alle kilder, lisenser og endringer: Lisenser-knappen nedenfor.
          Kildekode: <a href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">github.com/sombyduodji/satni-fst</a>.</p>
+      <p><b>Androids nettleserkomponent:</b> appen viser sidene sine med Androids WebView-komponent. Når appen åpnes, kan WebView starte Google Play-tjenestenes Safe Browsing-tjeneste på telefonen. I appen er Safe Browsing og WebViews bruksstatistikk slått av, og appen sender ikke noe til Google; i tester gikk det ingen nettverkstrafikk fra dette.</p>
+      <p>Hele personvernerklæringen: <a href="https://satni.somby.fi/privacy.html" target="_blank" rel="noopener">satni.somby.fi/privacy.html</a>.</p>
       </details>`,
     close: "Lukk", licenses: "Lisenser", licensesTitle: "Lisenser og opphavsrett",
   },
@@ -1177,6 +1181,8 @@ UI_TEXTS.en = {
        for photos: Leipzig Corpora Collection (Wortschatz Leipzig, CC BY; only counts of word pairs and words, no sentences). Related words in other Sámi languages: Álgu (Kotus, Institute for the Languages of Finland, CC BY 4.0). Place names: Kartverket Stedsnavn (© Kartverket, CC BY 4.0). Corpus frequencies: SIKOR (UiT, CC BY 3.0). Sátni FST is free software (GPL-3.0).
        Gradation groups: Oahpa (Giellatekno). All sources, licences and changes: the Licences button below.
        Source code: <a href="https://github.com/sombyduodji/satni-fst" target="_blank" rel="noopener">github.com/sombyduodji/satni-fst</a>.</p>
+    <p><b>Android's browser component:</b> the app shows its pages with Android's WebView component. When the app opens, WebView may start the Safe Browsing service of Google Play services on the phone. In the app, Safe Browsing and WebView's usage statistics are turned off, and the app sends nothing to Google; in tests, this caused no network traffic.</p>
+    <p>Full privacy policy: <a href="https://satni.somby.fi/privacy.html" target="_blank" rel="noopener">satni.somby.fi/privacy.html</a>.</p>
     </details>`,
   close: "Close", licenses: "Licences", licensesTitle: "Licences and copyright",
 };

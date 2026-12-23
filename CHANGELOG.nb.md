@@ -3,6 +3,11 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.6.1 — 2026-12-23
+
+- **Samiske orduttaler lastet ned med 1.5.x** spilles igjen rett etter at appen starter. Før kunne første avspilling etter oppstart være stum eller bruke nettstemmen, fordi klippene er lagret under den gamle adressen.
+- **Om → Kilder, lisenser og personvern** forklarer nå Androids WebView-komponent og Safe Browsing (slått av i appen; ingenting sendes til Google) og lenker til hele personvernerklæringen på satni.somby.fi/privacy.html.
+
 ## 1.6.0 — 2026-12-22
 
 - **Brukerveiledning i appen** (*Mer → Brukerveiledning*): hurtigguide og full veiledning på finsk, norsk og engelsk, med innholdsfortegnelse og *Åpne*-knapper som tar deg rett til riktig side.
