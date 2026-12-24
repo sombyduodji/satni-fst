@@ -1,0 +1,27 @@
+{
+    "build_abis": [
+        "armeabi-v7a",
+        "arm64-v8a",
+        "x86_64"
+    ],
+    "android_min_sdk_version": 24,
+    "android_target_sdk_version": 34,
+    "build_params": [
+        "--enable_lto",
+        "--android",
+        "--parallel",
+        "6",
+        "--cmake_generator=Ninja",
+        "--build_java",
+        "--build_shared_lib",
+        "--minimal_build",
+        "--disable_ml_ops",
+        "--disable_rtti",
+        "--include_ops_by_config=/w/required_operators_and_types.config",
+        "--enable_reduced_operator_type_support",
+        "--no_telemetry",
+        "--cmake_extra_defines",
+        "onnxruntime_BUILD_UNIT_TESTS=OFF",
+        "--skip_tests"
+    ]
+}

@@ -3,6 +3,35 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.7.0 — ikke utgitt
+
+- **Bilde (Android):** nord-, enare- og skoltesamisk tekst leses mer nøyaktig. En tredje tekstleser, PaddleOCR, arbeider sammen med de to tidligere, på telefonen og uten nett. De første ordene vises med en gang, og den nøyere lesingen fortsetter i bakgrunnen.
+- **Bilde:** *Vis oversettelse* legger en oversettelse over hvert ord som blir funnet. Hold knappen inne for å se den et øyeblikk, eller trykk for å la oversettelsene bli stående.
+- **Bilde:** et kort med trinn og en linje i bevegelse viser at bildet leses. Ordene som blir funnet, understrekes nå i stedet for å rammes inn. Liker du rammer bedre, kan du velge dem igjen i *Bildeinnstillinger*.
+- **Bilde:** et bilde som er for lite til å leses, får en egen melding, og et mislykket bilde lar ikke lenger ordene fra forrige bilde stå igjen. Bilder med mest finsk tekst får riktig språk raskere.
+- **Lause, finsk → nordsamisk:** mange flere bøyde finske ord gjenkjennes, for eksempel *kaikkien*, *jokaisella*, *monissa* og *saamelaiskäräjien*.
+- **Oversettelser** kuttes ikke lenger ved et komma inne i parentes (ordkort, bilde, spill, egne lister).
+- **Ordbok:** nye ord *mánáidráidu* (barneserie) og *báhtaranlatnja* (escape room), og flere oversettelser av *ráidu* og *prográmmaráidu*.
+- **Engelsk:** bøyningstabellen kan også vise oversettelser av formene på engelsk (*boađán* – I come), og oversettelsene i bildet følger ordformen. Kasusene heter Gen/Acc, Loc og Com på engelsk.
+- **Engelsk ordbok:** omtrent 250 vanlige ord har fått en engelsk oversettelse eller en bedre en, og spillene har nesten like mange ord på engelsk som på finsk og norsk.
+- **Bilde:** bilder med nordsamisk og enaresamisk tekst kan også oversettes til engelsk når appen er på finsk eller norsk.
+- **Bilde:** oversettelsene gjøres klare så snart bildet er lest, så *Vis oversettelse* svarer raskere. Bildet går tilbake på plass når du lukker et ordkort, og appen sier fra hvis teksten ser ut til å være finsk, norsk eller engelsk.
+- **Norsk:** oversettelser av uttrykk som *dan láhkái* og *maŋŋel go*, og ordenstall over 20.
+- **Bilde:** fra panelet for et ord du har trykket på, åpner du ordkortet med den blå knappen ved siden av høyttaleren, som i ordlistene, eller fra den understrekede grunnformen.
+- Alle rettelsene i 1.6.1 og 1.6.2 er med.
+
+## 1.6.2 — 2026-12-24
+
+- **Bilde:** oppslag av ordene i et bilde fryser ikke lenger appen. Et finsk bilde med mye tekst kunne fryse skjermen i et minutt eller mer på Android; nå sjekkes ordene i små deler, og skjermen svarer hele tiden. Ordoppslaget er også raskere.
+- **Bilde:** et bilde med gjennomsiktig bakgrunn (for eksempel et PNG-skjermbilde med svart tekst) leses igjen; før ga det «Fant ingen tekst i bildet».
+- **Bilde:** et raskt dobbelt- eller trippeltrykk på *Velg bilde* åpner bare én bildevelger.
+- **Árvit:** å svare i et spill som allerede er stoppet, viser ikke lenger en feil og lagrer ikke gjetningen.
+
+## 1.6.1 — 2026-12-23
+
+- **Samiske orduttaler lastet ned med 1.5.x** spilles igjen rett etter at appen starter. Før kunne første avspilling etter oppstart være stum eller bruke nettstemmen, fordi klippene er lagret under den gamle adressen.
+- **Om → Kilder, lisenser og personvern** forklarer nå Androids WebView-komponent og Safe Browsing (slått av i appen; ingenting sendes til Google) og lenker til hele personvernerklæringen på satni.somby.fi/privacy.html.
+
 ## 1.6.0 — 2026-12-22
 
 - **Brukerveiledning i appen** (*Mer → Brukerveiledning*): hurtigguide og full veiledning på finsk, norsk og engelsk, med innholdsfortegnelse og *Åpne*-knapper som tar deg rett til riktig side.

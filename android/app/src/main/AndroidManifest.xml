@@ -137,6 +137,17 @@
                 android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
                 tools:node="remove" />
         </service>
+        <!-- 4) ONNX Runtime (PaddleOCR, Ocr.java) 1.32: kirjaston oma ContentProvider käynnistää jokaisella
+                käynnistyksellä Microsoftin 1DS-tilastojen lähettäjän (mobile.events.data.microsoft.com). Rekisteröinti
+                poistetaan, jolloin natiivikirjastolla ei ole lähetyskanavaa ("1DS Java HttpClient was not initialized"),
+                ja PaddleOcr kytkee tilastot lisäksi pois (setTelemetry(false)). ACCESS_NETWORK_STATE-lupa
+                jää: se oli sovelluksessa jo ennen (muut kirjastot). 23.12. alkaen kevennetty oma käännös
+                (packaging/onnxruntime-slim, no_telemetry) ei sisällä lähettäjää eikä provideria lainkaan; poisto
+                pidetään varmuuden vuoksi, jos Mavenin kirjasto joskus palaa. -->
+        <provider
+            android:name="ai.onnxruntime.TelemetryInitializer"
+            android:authorities="${applicationId}.onnxruntime_telemetry_initializer"
+            tools:node="remove" />
     </application>
 
     <!-- Android 11+: kamerasovelluksen löytäminen (pakettien näkyvyys) -->

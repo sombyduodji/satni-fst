@@ -216,6 +216,8 @@ const BK_MERGE = {
     const c = bkJson(cur, {}), n = bkJson(b, {});
     if (!bkObj(n)) return cur;
     const out = { ...(bkObj(c) ? c : {}), ...n };
+    // Vanhan varmuuskopion merkintätapa on vanha oletus, ei valinta (app.js: ocrStyleV): laitteen oma jää
+    if (n.ocrStyleV == null && bkObj(c) && c.ocrStyle) out.ocrStyle = c.ocrStyle;
     for (const k of ["favourites", "history"]) out[k] = bkUnion(c && c[k], n[k], k === "history" ? 200 : 0).filter((w) => typeof w === "string");
     return JSON.stringify(out);
   },

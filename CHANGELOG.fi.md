@@ -3,6 +3,35 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.7.0 — julkaisematta
+
+- **Kuva (Android):** pohjois-, inarin- ja koltansaamen teksti luetaan tarkemmin. Kahden aiemman lukijan rinnalla toimii kolmas, PaddleOCR, puhelimessa ja ilman verkkoa. Ensimmäiset sanat näkyvät heti, ja tarkempi luku jatkuu taustalla.
+- **Kuva:** *Näytä käännös* tuo käännöksen jokaisen löydetyn sanan päälle. Pidä painiketta pohjassa, kun haluat vain vilkaista, tai napauta, niin käännökset jäävät näkyviin.
+- **Kuva:** vaiheet näyttävä kortti ja liikkuva viiva kertovat, että kuvaa luetaan. Löydetyt sanat alleviivataan nyt kehysten sijaan. Jos pidät enemmän kehyksistä, valitse ne uudelleen *Kuva-asetuksista*.
+- **Kuva:** liian pienestä kuvasta tulee oma viesti, eikä epäonnistunut kuva enää jätä edellisen kuvan sanoja näkyviin. Enimmäkseen suomenkielinen kuva saa oikean kielen nopeammin.
+- **Lause, suomi → pohjoissaame:** tunnistaa paljon enemmän taivutettuja suomen sanoja, esimerkiksi *kaikkien*, *jokaisella*, *monissa* ja *saamelaiskäräjien*.
+- **Käännökset** eivät enää katkea sulkeiden sisällä olevaan pilkkuun (sanakortti, kuva, pelit, omat listat).
+- **Sanakirja:** uudet sanat *mánáidráidu* (lastensarja) ja *báhtaranlatnja* (pakohuone) sekä lisää käännöksiä sanoille *ráidu* ja *prográmmaráidu*.
+- **Englanti:** taivutustaulukko voi näyttää muotojen käännökset myös englanniksi (*boađán* – I come), ja kuvan käännökset seuraavat sanan muotoa. Sijojen nimet ovat englanniksi Gen/Acc, Loc ja Com.
+- **Englannin sanakirja:** noin 250 yleistä sanaa sai englanninnoksen tai paremman englanninnoksen, ja peleissä on englanniksi lähes yhtä paljon sanoja kuin suomeksi ja norjaksi.
+- **Kuva:** pohjois- ja inarinsaamenkielisen kuvan voi kääntää englanniksi myös suomen- ja norjankielisessä sovelluksessa.
+- **Kuva:** käännökset valmistellaan heti, kun kuva on luettu, joten *Näytä käännös* vastaa nopeammin. Kuva palaa paikalleen, kun sanakortti suljetaan, ja sovellus kertoo, jos teksti näyttää suomelta, norjalta tai englannilta.
+- **Norja:** käännökset ilmauksille kuten *dan láhkái* ja *maŋŋel go* sekä järjestysluvut yli 20:n.
+- **Kuva:** napautetun sanan paneelista pääsee sanakorttiin kaiuttimen vieressä olevasta sinisestä painikkeesta, kuten sanastoissa, tai alleviivatusta perusmuodosta.
+- Mukana ovat kaikki 1.6.1:n ja 1.6.2:n korjaukset.
+
+## 1.6.2 — 2026-12-24
+
+- **Kuva:** kuvan sanojen haku ei enää jumita sovellusta. Runsassanainen suomenkielinen kuva saattoi Androidilla jähmettää näkymän jopa minuutiksi tai pidemmäksikin ajaksi; nyt sanat tarkistetaan pienissä osissa ja näkymä vastaa koko ajan. Sanojen haku on myös nopeampi.
+- **Kuva:** kuva, jossa on läpinäkyvä tausta (esimerkiksi PNG-kuvakaappaus mustalla tekstillä), luetaan taas; ennen se antoi ilmoituksen ”Kuvasta ei löytynyt tekstiä”.
+- **Kuva:** nopea kaksois- tai kolmoisnapautus *Valitse kuva* -painikkeeseen avaa vain yhden kuvavalitsimen.
+- **Árvit:** vastaaminen jo pysäytetyssä pelissä ei enää näytä virhettä eikä tallenna arvausta.
+
+## 1.6.1 — 2026-12-23
+
+- **1.5.x-versiolla ladatut saamen sanaäänet** soivat taas heti sovelluksen käynnistyttyä. Ennen ensimmäinen kuuntelu käynnistyksen jälkeen saattoi jäädä äänettömäksi tai käyttää verkon puhepalvelua, koska leikkeet on tallennettu vanhalla osoitteella.
+- **Tietoja → Lähteet, lisenssit ja tietosuoja** kertoo nyt Androidin WebView-komponentista ja Safe Browsingista (sovelluksessa pois päältä; Googlelle ei lähetetä mitään) ja linkittää koko tietosuojaselosteeseen osoitteessa satni.somby.fi/privacy.html.
+
 ## 1.6.0 — 2026-12-22
 
 - **Käyttöohje sovelluksessa** (*Lisää → Käyttöohje*): pikaopas ja koko ohje suomeksi, norjaksi ja englanniksi, sisällysluettelo ja *Avaa*-painikkeet, jotka vievät suoraan oikealle sivulle.

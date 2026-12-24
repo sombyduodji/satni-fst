@@ -25,5 +25,7 @@
 # 1.6.0-beta.9: same data as beta.7, re-attached to the beta.9 release (beta.8 was never published).
 # 1.6.0-beta.10: same data as beta.7, re-attached to the beta.10 release (beta.8 and beta.9 were not published).
 # 1.6.0: same data as beta.7, attached to the 1.6.0 release.
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.6.0/satni-fst-web-data-1.6.0.tar
-sha256=93715e66c3b592f9bd37c3ed979530cb2e62b3f20a516c7af205b92839b7170c
+# 1.7.0-beta.1 (never published): ráidu, mánáidráidu, prográmmaráidu, báhtaranlatnja; more Finnish inflected forms for Lause.
+# 1.7.0-beta.2: English inflected forms, 259 English and 14 Norwegian translations, more English game words.
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.7.0-beta.2/satni-fst-web-data-1.7.0-beta.2.tar
+sha256=6c8ffe935862a7b7be768be8dc4e0fc358d60b950193d7eb721d5384ad6b2867

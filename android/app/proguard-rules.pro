@@ -15,3 +15,7 @@
 # Tesseract4Android: natiivikoodi kutsuu Java-luokkia ja -kenttiä nimellä (JNI)
 -keep class com.googlecode.tesseract.android.** { *; }
 -keep class com.googlecode.leptonica.android.** { *; }
+
+# ONNX Runtime (PaddleOCR): libonnxruntime4j_jni.so hakee Java-luokat, konstruktorit ja kentät nimellä (FindClass).
+# Oma kevennetty AAR ei tuo sääntöä mukanaan; debug-koonnissa ei ole R8:aa, joten puute näkyisi vasta BETAssa ja julkaisussa.
+-keep class ai.onnxruntime.** { *; }

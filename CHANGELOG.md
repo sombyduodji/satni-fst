@@ -3,6 +3,35 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.7.0 — unreleased
+
+- **Photo (Android):** North, Inari and Skolt Sámi text is read more accurately. A third text reader, PaddleOCR, works alongside the two earlier ones, on the phone and offline. The first words show right away, and the closer reading continues in the background.
+- **Photo:** *Show translation* puts a translation on top of each word it finds. Hold the button to look for a moment, or tap it to keep the translations on.
+- **Photo:** a card with steps and a moving line shows that the photo is being read. Found words are now underlined instead of framed. If you prefer frames, choose them again in *Photo settings*.
+- **Photo:** a photo that is too small to read says so, and a failed photo no longer leaves the previous photo's words on the screen. Photos with mostly Finnish text get the right language faster.
+- **Lause, Finnish → North Sámi:** many more inflected Finnish words are recognised, for example *kaikkien*, *jokaisella*, *monissa* and *saamelaiskäräjien*.
+- **Translations** are no longer cut off at a comma inside brackets (word card, photo, games, own lists).
+- **Dictionary:** new words *mánáidráidu* (children's series) and *báhtaranlatnja* (escape room), and more translations for *ráidu* and *prográmmaráidu*.
+- **English:** the inflection table can show translations of the forms in English too (*boađán* – I come), and photo translations follow the word form. The cases are named Gen/Acc, Loc and Com.
+- **English dictionary:** about 250 common words got an English translation or a better one, and the games have almost as many words in English as in Finnish and Norwegian.
+- **Photo:** North and Inari Sámi photos can be translated into English in the Finnish and Norwegian app too.
+- **Photo:** translations are prepared as soon as the photo has been read, so *Show translation* responds faster. The photo returns to its place when you close a word card, and the app tells you if the text looks like Finnish, Norwegian or English.
+- **Norwegian:** translations for expressions such as *dan láhkái* and *maŋŋel go*, and ordinal numbers above 20.
+- **Photo:** the panel for a tapped word opens its word card with the blue button next to the speaker, as in the word lists, or from the underlined base form.
+- All fixes in 1.6.1 and 1.6.2 are included.
+
+## 1.6.2 — 2026-12-24
+
+- **Photo:** looking up the words of a photo no longer freezes the app. A busy Finnish photo could freeze the screen for up to a minute or more on Android; the words are now checked in small parts and the screen keeps responding. The word lookup is also faster.
+- **Photo:** a photo with a transparent background (for example a PNG screenshot with black text) is read again; before, it said “No text was found in the photo”.
+- **Photo:** a quick double or triple tap on *Choose a photo* opens only one photo picker.
+- **Árvit:** answering on a game that was already stopped no longer shows an error or saves the guess.
+
+## 1.6.1 — 2026-12-23
+
+- **Sámi word pronunciations downloaded with 1.5.x** play again right after the app starts. Before, the first listen after starting could stay silent or fall back to the online voice, because the clips are stored under their old address.
+- **About → Sources, licences and privacy** now explains Android's WebView component and Safe Browsing (turned off in the app; nothing is sent to Google) and links to the full privacy policy at satni.somby.fi/privacy.html.
+
 ## 1.6.0 — 2026-12-22
 
 - **User guide in the app** (*More → User guide*): a quick start and the full guide in Finnish, Norwegian and English, with a table of contents and *Open* buttons that take you straight to the right page.

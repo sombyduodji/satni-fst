@@ -289,11 +289,11 @@ function omLookup(w) {
     return rows[0] || (w.p ? null : all(q + " ORDER BY id LIMIT 1", [w.l])[0]) || null;
   } catch (e) { return null; }
 }
-const omFirst = (x) => omTr(x || "").split(/,\s*/)[0].replace(/\s*\([^)]*\)/g, "").trim().toLowerCase();
+const omFirst = (x) => om1(omTr(x || "")).replace(/\s*\([^)]*\)/g, "").trim().toLowerCase();
 function omHomPick(rows, w) {
   const hints = [w.h, w.fi, w.nb, w.en].map(omFirst).filter(Boolean);
   for (const h of hints) {
-    const r = rows.find((r) => [r.f, r.n, r.e].some((t) => omTr(t || "").toLowerCase().split(/,\s*/).map((x) => x.replace(/\s*\([^)]*\)/g, "").trim()).includes(h)));
+    const r = rows.find((r) => [r.f, r.n, r.e].some((t) => splitList(omTr(t || "").toLowerCase()).map((x) => x.replace(/\s*\([^)]*\)/g, "").trim()).includes(h)));
     if (r) return r;
   }
   return rows[0];
@@ -389,7 +389,7 @@ function omSync() {
 
 // Pelin ja harjoituksen sanat: vain ensimmäinen merkitys (kynttilä, ei "kynttilä, vahakynttilä"), jolloin myös valmiit
 // harjoitusäänet löytyvät useammin
-const om1 = (s) => String(s || "").split(", ")[0];
+const om1 = (s) => splitList(String(s || ""))[0] || "";
 // Pelin englanti kuten pelin omissa sanoissa (testi 10.12.: "to come" ja "sleep" sekaisin, "ptarmigan (Lagopus lagopus)"
 // erottui vaihtoehdoista): to-infinitiivin merkki ja tieteellinen nimi pois
 const omEn1 = (s) => om1(s).replace(/\s*\((?:[A-Z][a-z]+ [a-z]+(?: [a-z]+)?|[A-Z][a-z]+ sp\.?)\)/g, "").replace(/^to (?=\S)/, "").trim();

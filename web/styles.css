@@ -1016,11 +1016,19 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 .sh-word { font-size: 26px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
 .sh-base { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
 .sh-base b { color: var(--text); font-weight: 600; }
+/* Sanakortin linkki: sama väri ja alleviivaus kuin sovelluksen muissa sanalinkeissä; isompi napautusala */
+.sh-link { display: inline; margin: -10px -6px; padding: 10px 6px; border: 0; border-radius: 8px; background: none; font: inherit; text-align: left;
+  text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; cursor: pointer; }
+.sh-base .sh-link, .sh-note .sh-link { font-weight: 600; }
 .sh-lab { font-size: 13px; color: var(--muted); }
 .sh-speak { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
   background: var(--speak-bg); color: var(--speak); position: relative; padding: 0; }
 .sh-speak svg { width: 22px; height: 22px; }
 .sh-speak[hidden] { display: none; }
+/* Sanakortti: sama sininen painike kuin sanastojen kuplassa (.ocr-bubble .b-open) */
+.sh-open { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; padding: 0;
+  background: var(--accent-bg); color: var(--accent-text); }
+.sh-open svg { width: 22px; height: 22px; }
 .sh-tr { font-size: 20px; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; }
 .sh-tr .b-more, .ocr-sheet .b-more { color: var(--muted); }
 .sh-note { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
@@ -1108,6 +1116,8 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 }
 /* Tuntematon sana: himmeä katkoviiva, napautus näyttää lähimmät sanat */
 .ocr-photo .ocr-word.unknown { background: transparent; box-shadow: none; border: 1.5px dashed color-mix(in srgb, var(--mark) 45%, transparent); border-radius: 6px; }
+/* Alleviivaus (oletus 24.12., mock-up B): tuntematon sana vain katkoviiva alla */
+.style-underline .ocr-word.unknown { border: 0; border-bottom: 2px dashed color-mix(in srgb, #f59e0b 80%, transparent); border-radius: 0; }
 .ocr-photo .ocr-word.unknown.cap { border-style: dotted; border-color: color-mix(in srgb, var(--mark) 28%, transparent); }
 .ocr-photo .ocr-word.unknown.picked { background: color-mix(in srgb, var(--mark) 14%, transparent); border-color: var(--mark); }
 /* Tuntemattoman sanan otsikko koko kuplan levyinen (pitkä yhdyssana ei kavenna käännössaraketta), selite alle */
@@ -1246,11 +1256,50 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 
 .ocr-bubble svg { width: 18px; height: 18px; }
 
-/* Tekstin tunnistus ja sanojen haku: pyörivä kehä kuvan keskellä (sama kehä kuin kuuntelussa) */
+/* Lukemisen animaatio (mock-up A, 24.12.): kuva himmenee, valojuova kulkee sen yli ja kortti näyttää vaiheet */
 .ocr-busy {
-  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none;
-  background: rgba(0, 0, 0, .18);
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden;
 }
+.ocr-view.busy .ocr-photo img { filter: brightness(.45); transition: filter .25s; }
+.ocr-view.busy .ocr-word, .ocr-view.busy .ocr-tr, .ocr-view.busy .ocr-empty, .ocr-view.busy .ocr-status { visibility: hidden; }
+.ocr-view.busy .ocr-trans { display: none; }
+.ocr-scan { position: absolute; left: 6%; right: 6%; top: 0; height: 3px; border-radius: 2px; will-change: transform;
+  background: linear-gradient(90deg, transparent, #8fb4ff, transparent); box-shadow: 0 0 18px 6px rgba(120, 160, 255, .45);
+  animation: ocrScan 2.2s ease-in-out infinite alternate; }
+@keyframes ocrScan { from { transform: translateY(18vh); } to { transform: translateY(62vh); } }
+@media (prefers-reduced-motion: reduce) { .ocr-scan { animation: none; transform: translateY(40vh); } }
+.ocr-steps { position: absolute; left: 50%; bottom: 140px; transform: translateX(-50%); width: min(340px, calc(100% - 40px)); margin: 0;
+  list-style: none; padding: 14px 18px; border-radius: 18px; background: var(--surface); color: var(--muted, #6b7488);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .45); font-size: 15px; line-height: 1.3; }
+.ocr-steps li { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.ocr-steps li.done { color: var(--text); }
+.ocr-steps li.now { color: var(--text); font-weight: 600; }
+.ocr-steps .st-ic { flex: none; width: 20px; display: grid; place-items: center; color: var(--accent); font-weight: 700; }
+.ocr-steps li.next .st-ic::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .5; }
+.ocr-mini-spin { display: inline-block; width: 14px; height: 14px; border-radius: 50%; will-change: transform;
+  border: 2px solid color-mix(in srgb, var(--accent) 25%, transparent); border-top-color: var(--accent); animation: speak-spin .8s linear infinite; }
+/* Tarkempi luku taustalla (mock-up B): pieni pilleri tilarivin alla */
+.ocr-refine { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--ov);
+  color: #cbd5e1; font-size: 12.5px; }
+.ocr-refine[hidden] { display: none; }
+.ocr-refine .ocr-mini-spin { width: 12px; height: 12px; border-color: rgba(255, 255, 255, .25); border-top-color: #8fb4ff; }
+/* Käännös kuvan päällä: lappu peittää sanan (app.js: placeOcrTr), painike alapalkin yläpuolella */
+.ocr-tr { position: absolute; z-index: 1; pointer-events: none; visibility: hidden; box-sizing: border-box; overflow: hidden; white-space: nowrap; line-height: 1.2;
+  display: flex; align-items: center; justify-content: center; padding: 0 1px; border-radius: 3px; background: #ffec96; color: #14213d; font-weight: 600; }
+.ocr-tr span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ocr-view.tr-on:not(.busy) .ocr-tr { visibility: visible; }
+/* Valittu ja väläytetty sana näkyy lapun päällä; sanoja valittaessa ja lausetta poimittaessa alkuperäinen teksti esiin */
+.ocr-view.tr-on .ocr-word.picked { z-index: 2; background: transparent; box-shadow: none; outline: 2.5px solid #f59e0b; border-radius: 4px; }
+.ocr-view.tr-on .ocr-word.sent-flash { z-index: 2; }
+.ocr-view.selecting .ocr-tr, .ocr-view .ocr-photo.picking .ocr-tr { visibility: hidden !important; }
+.ocr-view:has(.ocr-photo.picking) .ocr-trans { display: none !important; }
+.ocr-trans { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: -14px; display: none; align-items: center; gap: 8px;
+  padding: 11px 20px; border: 0; border-radius: 999px; background: var(--accent, #3b82f6); color: #fff; font: inherit; font-size: 15px; font-weight: 600;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .4); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; white-space: nowrap; }
+.ocr-trans svg { width: 20px; height: 20px; }
+.ocr-trans > * { pointer-events: none; }
+.ocr-view.has-known:not(.empty):not(.busy) .ocr-trans { display: inline-flex; }
+.ocr-view.tr-on .ocr-trans { background: #fff; color: #14213d; outline: 3px solid rgba(110, 160, 255, .7); }
 .ocr-busy[hidden] { display: none; }
 .ocr-spinner {
   width: 56px; height: 56px; border-radius: 50%; background: var(--surface); box-shadow: 0 6px 20px rgba(0, 0, 0, .35);

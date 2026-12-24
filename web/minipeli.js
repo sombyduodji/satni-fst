@@ -406,7 +406,7 @@ function peliQuestion(run) {
   if (run.write) {
     // Täysin oikein: sana, jonka käännökset kattavat kaikki kysymyksen merkitykset (ajatella: jurddašit ja smiehttat;
     // tuuli: biegga ja miella). Lähellä (-1 p): sana, jolla on vain osa merkityksistä (mieli, tuuli → biegga).
-    const terms = (w) => w[ui].split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+    const terms = (w) => splitList(w[ui].toLowerCase());
     const itemTerms = terms(item);
     const all = pool.concat(peliLangWords(peliSet(sami).words, peliSet(sami)));
     // Kirjoitusasut (sihkkar = sihkar) kelpaavat kuten sana itse (minipeli.json: sanan 6. kenttä)
@@ -422,7 +422,7 @@ function peliQuestion(run) {
   const shown = (w) => (toSme ? w[0] : w[ui]);
   // Väärät vaihtoehdot samasta ryhmästä (sanaluokka tai aihe), ei samaa näkyvää tekstiä kahdesti eikä sanaa, jolla on
   // yhteinen käännös oikean kanssa (ajatella: jurddašit ja smiehttat "miettiä, ajatella" olisivat molemmat oikein)
-  const terms = (w) => w[ui].split(",").map((x) => x.trim());
+  const terms = (w) => splitList(w[ui]);
   const itemTerms = terms(item);
   let same = shuffle(pool.filter((w) => w[3] === item[3] && w[0] !== item[0]));
   // Oma lista (käyttäjä 09.12.): väärät vaihtoehdot myös pelin sanakirjasanoista samasta sanaluokasta, ettei pieni lista

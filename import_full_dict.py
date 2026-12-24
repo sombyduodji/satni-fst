@@ -38,6 +38,7 @@ import sme_extra
 import sme_variant
 import termikorjaukset
 import sme_dominant
+import eng_forms
 import nob_forms
 import spa_data
 import wiktionary_eng
@@ -1379,6 +1380,7 @@ def main():
     algu_related.apply(cursor)
     kartverket_names.apply(cursor)
     nob_forms.add_nob_forms(cursor)
+    eng_forms.add_eng_forms(cursor)
     auta_vastaukset.apply(cursor)  # Auta käännöksissä -vastaukset (2026-12-05), ennen suomen muotoja
     # Termikorjaukset ennen suomen muotoja: muuten fin_forms taivuttaa lapinpuvun eikä saamenpukua (12.12. tarkistus)
     termikorjaukset.apply(cursor)  # Lapp -> Sámi (käyttäjätesti 2026-11-30)

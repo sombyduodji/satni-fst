@@ -170,7 +170,7 @@ function rec(id) {
 const agr = (d) => (d.w === "buorre" ? "Aagr" : !d.at ? "" : d.at === d.w ? "Asame" : /s$/.test(d.at) ? "As" : "Aa");
 const gid = (d) => (d.p === "A" ? agr(d) : /^N[01]/.test(d.g) ? d.g.slice(0, 2) : d.g);
 const gname = (k) => { const q = G.find((x) => x[1] === k); return q ? TOP.find((x) => x[0] === q[0])[1].toLowerCase() + ", " + q[2] : ""; };
-const fiOf = (d, t) => (d.fi && !d.fi.startsWith("≈") ? translationOfForm(d.word, [t], null, [d.fi]).split(" / ").slice(0, 2).join(" / ") : "").replace(/^\((ei|ikke)\) /, "");
+const fiOf = (d, t) => (d.fi && !d.fi.startsWith("≈") ? translationOfForm(d.word, [t], null, [d.fi]).split(" / ").slice(0, 2).join(" / ") : "").replace(/^\((ei|ikke|not|do not|did not)\) /, "");
 const byLemma = (w, p) => all(`SELECT id, sme_lemma FROM dictionary WHERE lemma_fold = ? AND pos IN ('V','N','A') ORDER BY (sme_lemma = ?) DESC, (pos = ?) DESC, COALESCE(freq, 0) DESC LIMIT 6`, [fold(w), w, p]).map((r) => rec(r.id));
 // Kirjoitettu sana: hakusana, ilman saamen kirjaimia, taivutettu muoto (beatnaga -> beana) tai suomen sana (käsi)
 function findWords(x, p) {
@@ -197,9 +197,9 @@ function formTable(w, pos, sub, title) {
   const r = all(`SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? ${sub ? "AND subtype = ?" : ""} AND EXISTS (SELECT 1 FROM paradigms q WHERE q.word_id = dictionary.id) ORDER BY id LIMIT 1`, sub ? [w, pos, sub] : [w, pos])[0];
   if (!r) return "";
   const d = rec(r.id), pl = d.F.has("Pl+Nom") && !d.F.has("Sg+Nom"), tags = d.F.has("Nom") ? ST_CASES : CASES.map((c) => c[0]), one = (t) => translationOfForm(d.word, [t], null, splitList(d.word[trCol()] || "").slice(0, 1));
-  const line = (t, l) => `<tr><th scope="row">${l}</th><td lang="se"><b>${esc((d.F.get(t) || ["–"]).slice(0, 3).join("/"))}</b></td>${lng() === "en" || pl ? "" : `<td>${esc(one(t))}</td>`}</tr>`;
+  const line = (t, l) => `<tr><th scope="row">${l}</th><td lang="se"><b>${esc((d.F.get(t) || ["–"]).slice(0, 3).join("/"))}</b></td>${pl ? "" : `<td>${esc(one(t))}</td>`}</tr>`;
   const lab = (i) => (i < 7 ? CASES[i][1] : CASES[i][1]);
-  return fold_([`<span lang="se">${esc(w)}</span>`, esc(title || (!pl && one(tags[0])) || d.fi)].filter(Boolean).join(" · "), `<div class="kg-tw"><table><thead><tr><th>${L("Muoto")}</th><th>${L("Saameksi")}</th>${lng() === "en" || pl ? "" : `<th>${L("Suomeksi")}</th>`}</tr></thead><tbody>${tags.map((t, i) => (pl ? (i < 7 ? "" : line(t, lab(i)) + (i === tags.length - 1 ? line("Ess", lab(6)) : "")) : (tags.length > 7 && i === 0 ? sep(L("Yksikkö"), 3) : "") + (i === 7 ? sep(L("Monikko"), 3) : "") + line(t, lab(i)))).join("")}</tbody></table></div>`);
+  return fold_([`<span lang="se">${esc(w)}</span>`, esc(title || (!pl && one(tags[0])) || d.fi)].filter(Boolean).join(" · "), `<div class="kg-tw"><table><thead><tr><th>${L("Muoto")}</th><th>${L("Saameksi")}</th>${pl ? "" : `<th>${L("Suomeksi")}</th>`}</tr></thead><tbody>${tags.map((t, i) => (pl ? (i < 7 ? "" : line(t, lab(i)) + (i === tags.length - 1 ? line("Ess", lab(6)) : "")) : (tags.length > 7 && i === 0 ? sep(L("Yksikkö"), 3) : "") + (i === 7 ? sep(L("Monikko"), 3) : "") + line(t, lab(i)))).join("")}</tbody></table></div>`);
 }
 const many = (ws, pos, sub) => ws.map((w) => formTable(w, pos, sub)).join("");
 function leatTables() {

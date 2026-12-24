@@ -40,6 +40,8 @@ const NEG_AUX = { Sg1: "in", Sg2: "it", Sg3: "ii", Du1: "ean", Du2: "eahppi", Du
 const NEG_AUX_IMPRT = { Sg1: "allon", Sg2: "ale", Sg3: "allos", Du1: "allu", Du2: "alli", Du3: "alloska", Pl1: "allot", Pl2: "allet", Pl3: "alloset" };
 // Saamen koulukieliopin sijataulukko: genetiivi ja akkusatiivi samalla rivillä
 const CASE_ROWS = [["Nom", ["Nom"]], ["Gen/Akk", ["Acc", "Gen"]], ["Ill", ["Ill"]], ["Lok", ["Loc"]], ["Kom", ["Com"]]];
+// Englanniksi englannin lyhenteet (Acc, Loc, Com), suomeksi ja norjaksi Akk, Lok, Kom
+const caseRows = () => (settings.uiLang === "en" ? CASE_ROWS.map(([n, c]) => [{ "Gen/Akk": "Gen/Acc", Lok: "Loc", Kom: "Com" }[n] || n, c]) : CASE_ROWS);
 // Nimet: i18n.js nonFiniteRows samassa järjestyksessä
 const VERB_NONFINITE_TAGS = ["Inf", "PrfPrc", "PrsPrc", "Ger", "VGen", "VAbess", "Sup",
                              "Actio+Nom", "Actio+Loc", "Actio+Com", "Actio+Ess"];
@@ -68,9 +70,9 @@ const DEFAULT_SETTINGS = {
   // tableTr = muotojen käännökset taivutustaulukossa, apertium = Apertiumin norjan käännökset, pivotFin = suomennosehdotukset. experimental: vanha yhteinen kytkin (= ocr), siirretään exp.ocr:ään.
   exp: { ocr: true, lause: true, tableTr: false, apertium: false, pivotFin: false, engMt: false, spaMt: false, deuMt: false, pair: true, kg: false },
   // Kuvasta haku: suunta ("sme" = saamen teksti, "ui" = käyttöliittymän kielen teksti), merkintätapa ja väri
-  ocrFrom: "sme", ocrTo: "", ocrStyle: "frame",
+  ocrFrom: "sme", ocrTo: "", ocrStyle: "underline", ocrStyleV: 2,  // ocrStyleV: loadSettings
   // Valokuvahaun omat kielet (asetukset → Työkalut → Valokuvahaku): kuvan lisäkielet (inari, koltta) ja käännöskielet
-  ocrLangs: [], ocrTargets: ["fin", "nob", "sme"], ocrColor: "#2563eb",
+  ocrLangs: [], ocrTargets: ["fin", "nob", "eng", "sme"], ocrTargetsV: 2, ocrColor: "#2563eb",
   // Tekstin koko (Asetukset → Kieli ja ulkoasu): "system" = laitteen tekstikoko (Android: fontScale), muuten prosentti
   textSize: "system",
   // Astevaihtelun merkintä: värit (GRADE_COLORS) ja alleviivaus (vahva yhtenäinen, heikko katkoviiva)
@@ -168,6 +170,12 @@ function loadSettings() {
     const raw = JSON.parse(localStorage.getItem("satni-settings") || "{}");
     const s = Object.assign({}, DEFAULT_SETTINGS, Object.fromEntries(Object.entries(raw && typeof raw === "object" ? raw : {})
       .filter(([k]) => k !== "__proto__" && k !== "constructor" && k !== "prototype")));
+    // Alleviivaus kerran kaikille (käyttäjä 24.12.): asetukset tallentuvat kokonaan, joten vanha oletus "frame" jäi voimaan
+    // päivitetyissä asennuksissa. Merkki ocrStyleV on asetuksissa itsessään: myöhemmin valittu kehys pysyy, ja vanhasta
+    // varmuuskopiosta korvatut asetukset siirtyvät samoin.
+    // Englanti kuvan käännöskieleksi kaikissa käyttöliittymän kielissä (24.12.): kerran lisää vanhoihin asetuksiin
+    if (raw?.ocrTargetsV !== 2) { s.ocrTargets = [...new Set([...(Array.isArray(s.ocrTargets) ? s.ocrTargets : []), "eng"])]; s.ocrTargetsV = 2; }
+    if (raw?.ocrStyleV !== 2) { s.ocrStyle = DEFAULT_SETTINGS.ocrStyle; s.ocrStyleV = 2; }
     // Vioittunut lista tai valintajoukko (exp: null) oletukseksi: muuten sovellus kaatuisi jokaisessa käynnistyksessä
     for (const [k, d] of Object.entries(DEFAULT_SETTINGS)) {
       if (d && typeof d === "object" && (!s[k] || typeof s[k] !== "object" || Array.isArray(s[k]) !== Array.isArray(d))) s[k] = d;
@@ -901,7 +909,8 @@ const cleanQuery = (s) => (s || "").normalize("NFC").replace(/[\u0000-\u0008\u00
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const nordic = (s) => s.replace(/ä/g, "æ").replace(/ö/g, "ø");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const splitList = (s) => (s || "").split(",").map((p) => p.trim()).filter(Boolean);
+// Pilkku sulkeiden sisällä ei erota käännöksiä: "nykäistä (jkta esim. hihasta, huomaamatta)" on yksi (B170-010)
+const splitList = (s) => (s || "").split(/,(?![^()]*\))/).map((p) => p.trim()).filter(Boolean);
 
 // Loukkaavat, halventavat ja alatyyliset käännössanat (taulu register, Wiktionaryn merkinnät käsin tarkistettuina,
 // wiktionary_eng.py: register_rows): sanakortissa ja merkityksissä sanan perään merkintä, esim. "vittu (alatyylinen)"
@@ -1425,7 +1434,7 @@ const CHANNEL_SPECIAL = {
     settings.extraLangs = [...new Set([...settings.extraLangs, ...Object.keys(LANGUAGES).filter((l) => !LANGUAGES[l].main)])];
     settings.skolt = true; settings.skoltViaSme = true; settings.gameSmn = true;
     settings.ocrLangs = [...new Set([...settings.ocrLangs, "smn", "sms"])];
-    settings.ocrTargets = [...new Set([...settings.ocrTargets, "fin", "nob", "sme", "smn"])];
+    settings.ocrTargets = [...new Set([...settings.ocrTargets, "fin", "nob", "eng", "sme", "smn"])];
   },
 };
 function applyChannelFeatures(tag) {
@@ -1438,7 +1447,10 @@ function applyChannelFeatures(tag) {
     if (CHANNEL_SPECIAL[f]) CHANNEL_SPECIAL[f]();
     else settings.exp = { ...settings.exp, [f]: true };
   }
-  try { localStorage.setItem("satni-channel-features", JSON.stringify([...seen, ...add])); } catch (e) { /* yksityinen tila */ }
+  try {
+    localStorage.setItem("satni-channel-features", JSON.stringify([...seen, ...add]));
+    if (tag === "BETA") localStorage.setItem("satni-channel-notice", "1");  // odottaa näyttämistä uudelleenlatauksen yli
+  } catch (e) { /* yksityinen tila */ }
   saveSettings();
   return tag === "BETA";
 }
@@ -1531,6 +1543,31 @@ function queryDatabase(query) {
 // jumitti Androidissa 5–9 s, koska jokainen enintään 16 muunnelmasta teki ~14 natiivikyselyä). Kaikki muunnelmat
 // tarkistetaan yhdellä käännöskyselyllä ja yhdellä muotokyselyllä; vain mahdolliset haetaan kokonaan. Saamen sanat
 // (lemma, muodot) eivät sisällä ä/ö/å/æ/ø-muunnelmia, ja omistusliitteen tulkinta (aitini -> äitini) jää pois.
+// Kuvan sanoissa (uiRows, B170-004): sama käännöstarkistus muistista. Yksi kysely hakee kielen kaikki fold-arvot, ja
+// joukkoon tulee jokainen v, jolle ehto f === v || f.startsWith(v + ",") || f.includes(", " + v + ",") ||
+// f.endsWith(", " + v) pätee jollain rivillä: koko f, f:n alku jokaiseen pilkkuun asti, ja jokaisen ", "-kohdan jälkeinen
+// osa loppuun ja jokaiseen seuraavaan pilkkuun asti. Tulos sama kuin LIKE-kyselyllä, joka kävi koko kielen rivit läpi
+// jokaisella sanalla (suomenkielinen Yle-kuva: 484 kyselyä, puhelimissa 50–240 s jumissa).
+let tsKeysOn = false, tsKeysDb = null;
+const tsKeysCache = new Map();
+function tsKeys(lang) {
+  if (tsKeysDb !== db) { tsKeysCache.clear(); tsKeysDb = db; }
+  if (!tsKeysCache.has(lang)) {
+    const keys = new Set();
+    for (const { fold: f } of allRaw("SELECT t.fold FROM trans_search t WHERE t.lang = ? AND t.rowid BETWEEN ? AND ?", [lang, ...tsRange(lang)])) {
+      if (!f) continue;
+      keys.add(f);
+      for (let i = f.indexOf(","); i >= 0; i = f.indexOf(",", i + 1)) keys.add(f.slice(0, i));
+      for (let p = f.indexOf(", "); p >= 0; p = f.indexOf(", ", p + 1)) {
+        const st = p + 2;
+        keys.add(f.slice(st));
+        for (let j = f.indexOf(",", st); j >= 0; j = f.indexOf(",", j + 1)) keys.add(f.slice(st, j));
+      }
+    }
+    tsKeysCache.set(lang, keys);
+  }
+  return tsKeysCache.get(lang);
+}
 function letterVariantsWithHits(vs, lang) {
   if (!vs.length || !["fin", "nob"].includes(lang)) return vs;
   // Ehdokkaat: muunnelma ja suomessa myös ilman omistusliitettä (aitini -> äitini -> äiti, kodissani -> kodissa)
@@ -1542,22 +1579,30 @@ function letterVariantsWithHits(vs, lang) {
     if (st && st !== w && st.length > 1) cand.push([i, st]);
   });
   const hit = new Set();
-  try {
+  // Vain saamen osumat (kuvan sanat, qdbSamiOnly): käännös- ja muoto-osumat hylättäisiin kuitenkin, ja ne käyvät koko
+  // kielen rivit läpi (yhdyssanan osa duolba-: 0,8 s hidastetussa Chromessa, laput 2-4 kertaa hitaammin; B170-008)
+  if (!qdbSamiOnly) try {
     const fv = cand.map(([, w]) => fold(w));
+    const keys = tsKeysOn ? tsKeys(lang) : null;
+    if (keys) fv.forEach((v, k) => { if (keys.has(v)) hit.add(cand[k][0]); });
+    else {
     const conds = fv.map(() => "(t.fold = ? OR t.fold LIKE ? ESCAPE '\\' OR t.fold LIKE ? ESCAPE '\\' OR t.fold LIKE ? ESCAPE '\\')");
     const rows = all(`SELECT DISTINCT t.fold FROM trans_search t WHERE t.lang = ? AND t.rowid BETWEEN ? AND ? AND (${conds.join(" OR ")})`,
       [lang, ...tsRange(lang), ...fv.flatMap((v) => [v, `${likeEsc(v)},%`, `%, ${likeEsc(v)},%`, `%, ${likeEsc(v)}`])]);
     for (const { fold: f } of rows) fv.forEach((v, k) => {
       if (f === v || f.startsWith(v + ",") || f.includes(", " + v + ",") || f.endsWith(", " + v)) hit.add(cand[k][0]);
     });
+    }
+  } catch (e) { return vs; }
+  try {
     // Saamen hakusana tai sen alku (päiv -> Päivi): indeksoitu väli
     const lv = vs.map((v) => fold(v.trim()));
     const lrows = all(`SELECT lemma_fold FROM dictionary WHERE ${lv.map(() => "(lemma_fold >= ? AND lemma_fold < ?)").join(" OR ")} LIMIT 200`,
       lv.flatMap((v) => [v, v + "\uffff"]));
     for (const { lemma_fold: f } of lrows) lv.forEach((v, i) => { if (f && f.startsWith(v)) hit.add(i); });
   } catch (e) { return vs; }
-  try {
-    if (FORM_PHRASES[lang]) {
+  if (!qdbSamiOnly) try {
+    if (FORM_PHRASES[lang] && lang !== "eng") {
       const words = cand.map(([, w]) => w);
       const caps = words.map((w) => w.charAt(0).toUpperCase() + w.slice(1));
       const alt = hasTable(`${lang}_form_alt`);
@@ -2052,6 +2097,8 @@ function extraSearchLangs() {
 function engMtOf(id) {
   if (!hasTable("eng_mt")) return null;
   const mt = all("SELECT eng, level FROM eng_mt WHERE word_id = ?", [id])[0];
+  // Pronominit ja konjunktiot lyhenteen asussa (dat = "IT", geat = "WHO"): pienellä
+  if (mt && /^(IT|OR|WHO|US|ME)$/.test(mt.eng)) mt.eng = mt.eng.toLowerCase();
   return mt && (mt.level >= 3 || settings.exp.engMt) ? mt : null;
 }
 // Konekäännetty suomennosehdotus (Suomennosehdotukset-asetus, taulu fin_mt, fin_mt.py): kaksi tai useampi riippumaton
@@ -2129,7 +2176,7 @@ const SAMI_HIT_RANKS = [1, 1.2, 5, 5.5, 6];
 // Taivutettu suomen- tai norjankielinen sana -> [{base, cell, pos}] (juon -> juoda, Prs+Sg1, V). forms-sarake on
 // muotoa "Prs+Sg1=juon;Prs+Sg2=juot;..." ja vaihtoehdot /-merkillä (husene/husa). SQL rajaa rivit nopeasti, tarkka osuma alla.
 function translationFormsOf(word, lang) {
-  if (!word || word.includes(" ") || !FORM_PHRASES[lang]) return [];
+  if (!word || word.includes(" ") || lang === "eng" || !FORM_PHRASES[lang]) return [];  // englanti: engBasesOf
   // Suomen taivutusmuodoissa heittomerkki on ’ (raa’an), haussa ' (cleanQuery)
   if (lang === "fin" && word.includes("'")) return translationFormsOf(word.replace(/'/g, "\u2019"), lang);
   const out = [];
@@ -3931,13 +3978,16 @@ const nobPronoun = (Nom, obj, Gen) => ({ Nom, Acc: obj, Gen, Ill: `til ${obj}`, 
                                          Com: `med ${obj}`, Ess: `som ${obj}` });
 const NOB_MEG = nobPronoun("jeg", "meg", "min"), NOB_DEG = nobPronoun("du", "deg", "din");
 const NOB_HAM = nobPronoun("han/hun", "ham/henne", "hans/hennes"), NOB_OSS = nobPronoun("vi", "oss", "vår");
+const engPronoun = (Nom, obj, Gen) => ({ Nom, Acc: obj, Gen, Ill: `to ${obj}`, Loc: `with ${obj} / from ${obj}`, Com: `with ${obj}`, Ess: `as ${obj}` });
+const ENG_ME = engPronoun("I", "me", "my"), ENG_YOU = engPronoun("you", "you", "your"), ENG_HIM = engPronoun("he/she", "him/her", "his/her"),
+      ENG_US = engPronoun("we", "us", "our"), ENG_THEM = engPronoun("they", "them", "their");
 const NOB_DERE = nobPronoun("dere", "dere", "deres"), NOB_DEM = nobPronoun("de", "dem", "deres");
 // Saamen persoonapronomini -> muodot; dual: näytetään muodossa "meille (2)"
 const PERS_PRONOUNS = {
-  mun: { fin: FIN_MINA, nob: NOB_MEG }, don: { fin: FIN_SINA, nob: NOB_DEG }, son: { fin: FIN_HAN, nob: NOB_HAM },
-  moai: { fin: FIN_ME, nob: NOB_OSS, dual: true }, doai: { fin: FIN_TE, nob: NOB_DERE, dual: true },
-  soai: { fin: FIN_HE, nob: NOB_DEM, dual: true }, mii: { fin: FIN_ME, nob: NOB_OSS },
-  dii: { fin: FIN_TE, nob: NOB_DERE }, sii: { fin: FIN_HE, nob: NOB_DEM },
+  mun: { fin: FIN_MINA, nob: NOB_MEG, eng: ENG_ME }, don: { fin: FIN_SINA, nob: NOB_DEG, eng: ENG_YOU }, son: { fin: FIN_HAN, nob: NOB_HAM, eng: ENG_HIM },
+  moai: { fin: FIN_ME, nob: NOB_OSS, eng: ENG_US, dual: true }, doai: { fin: FIN_TE, nob: NOB_DERE, eng: ENG_YOU, dual: true },
+  soai: { fin: FIN_HE, nob: NOB_DEM, eng: ENG_THEM, dual: true }, mii: { fin: FIN_ME, nob: NOB_OSS, eng: ENG_US },
+  dii: { fin: FIN_TE, nob: NOB_DERE, eng: ENG_YOU }, sii: { fin: FIN_HE, nob: NOB_DEM, eng: ENG_THEM },
 };
 // Suomen pronominin sija -> saamen sija (minulle = munnje, minulla = mus)
 const SAMI_CASE_OF_FIN_PRONOUN = { Acc: "Acc", Gen: "Gen", Par: "Acc", Ine: "Loc", Ela: "Loc", Ill: "Ill", Ade: "Loc",
@@ -3945,7 +3995,7 @@ const SAMI_CASE_OF_FIN_PRONOUN = { Acc: "Acc", Gen: "Gen", Par: "Acc", Ine: "Loc
 
 // Saamen sija -> persoonapronominin muodot käännöskielellä, yleisin ensin (mus = minulla / minulta / minussa / minusta)
 function pronounPhrase(tag, forms, lang) {
-  if (lang === "nob") return forms[tag] || null;
+  if (lang !== "fin") return forms[tag] || null;
   const cells = { Nom: ["Nom"], Acc: ["Acc", "Par"], Gen: ["Gen"], Ill: ["All", "Ill"], Loc: ["Ade", "Abl", "Ine", "Ela"],
                   Com: ["Com"], Ess: ["Ess"] }[tag];
   return cells ? cells.map((c) => forms[c]).join(" / ") : null;
@@ -3959,6 +4009,7 @@ const FIN_PLACEHOLDER = /^(jo[a-zäö]*(kin|kulle|kusta|kuta)|jotain|jonkun|joku
 // "Sg+Indef=hus;Sg+Def=huset;..." -> {"Sg+Indef": "hus", ...}; vaihtoehdoista (husene/husa) ensimmäinen
 function translationForms(lang, word, pos) {
   if (lang === "nob" && pos === "Num") return word ? { word, __back: null } : null;
+  if (lang === "eng") { try { return engTranslationForms(word, pos); } catch (e) { return null; } }  // vanha tietokanta ilman taulua
   try {
     const row = all(`SELECT * FROM ${lang}_forms WHERE word = ? AND pos = ?`, [word, pos])[0];
     // Käännös on jo vertailuaste (čábbámus = kaunein): taivutus perusmuodon vertailuasteen soluista (kauneimpia)
@@ -4420,7 +4471,140 @@ function finPhrase(tag, pos, f, human = false) {
   return null;
 }
 
-const FORM_PHRASES = { fin: finPhrase, nob: nobPhrase };
+// Englanniksi samoin (käyttäjä 24.12.: kaikki kielet samalla tasolla): eng_forms (Wiktionary, eng_forms.py). Sanakirjan englanti
+// on usein selitys (one who talks a lot), joten taivutetaan vain lyhyt ilmaus, jonka pääsana on varma; muuten null ja
+// näytetään perusmuodon käännös kuten ennen.
+const ENG_PRONOUNS = { Sg1: "I", Sg2: "you", Sg3: "he/she", Du1: "we (2)", Du2: "you (2)", Du3: "they (2)", Pl1: "we", Pl2: "you", Pl3: "they" };
+const ENG_REFL = { Sg1: ["myself", "my"], Sg2: ["yourself", "your"], Sg3: ["himself/herself", "his/her"], Du1: ["ourselves", "our"], Pl1: ["ourselves", "our"],
+                   Du2: ["yourselves", "your"], Pl2: ["yourselves", "your"], Du3: ["themselves", "their"], Pl3: ["themselves", "their"] };
+const ENG_NO_INFLECT = /[,;/()"\d]|\b(or|and|who|which|that|where|when|whose|name of)\b/;
+const engForms = (word, pos) => { const r = all("SELECT forms FROM eng_forms WHERE word = ? AND pos = ?", [word, pos])[0]; return r ? Object.fromEntries(r.forms.split(";").map((c) => c.split("="))) : null; };
+function engTranslationForms(word, pos) {
+  const text = String(word || "").trim().replace(/ v\.$/, ""), g = text.replace(/^(to|an?|the) (?=.)/i, ""), ws = g.split(" ");
+  if (!g || ws.length > 5 || ENG_NO_INFLECT.test(g)) return null;
+  const wrap = (f, pre, post) => { const o = { __back: null, __word: text }; for (const k in f) o[k] = k === "Mod" || k === "Art" ? f[k] : pre + f[k] + post; return o; };
+  if (pos === "V") {
+    // Tapaa kuvaava adverbi ensin (suddenly move), paikkamerkkiobjekti pois lopusta (use something)
+    const k = ws.length > 1 && /ly$/.test(ws[0]) ? 1 : 0, f = engForms(ws[k], "V");
+    if (!f) return null;
+    let rest = ws.slice(k + 1);
+    if (rest.length === 1 && /^(something|somebody|someone)$/.test(rest[0])) rest = [];
+    const o = wrap(f, k ? ws[0] + " " : "", rest.length ? " " + rest.join(" ") : "");
+    if (rest.length) o.__rest = rest.join(" ");
+    if (ws[k] === "be") o.__be = true;
+    return o;
+  }
+  if (pos === "A") { const f = ws.length === 1 && engForms(g, "A"); return f ? wrap(f, "", "") : null; }
+  if (pos === "Num") return { word: g, __back: null };
+  if (pos !== "N") return null;
+  // Isolla kirjoitettu (Norway, Finnish, Sunday): artikkeli ja monikko sanan lajin mukaan (engContext)
+  if (/^\p{Lu}/u.test(ws[ws.length - 1])) return { Sg: text, __cap: true, __back: null, __word: text };
+  if (/^\p{Lu}/u.test(ws[0]) && ws.length > 3) return null;
+  // Pääsana: ennen of-sanaa (piece of wood) tai viimeinen; sen edessä vain määritteitä
+  const of = ws.indexOf("of"), h = of > 0 ? of - 1 : ws.length - 1;
+  if (ws.slice(0, h).some((x) => /^(of|in|on|at|for|from|with|without|by|to|into|like|as|not|be|get|become|make|have|is|are|one|each|every|something|someone|very|too|so)$/.test(x))) return null;
+  if (of < 0 && ws.some((x) => /^(in|on|at|for|from|with|without|by|to)$/.test(x))) return null;
+  let f = engForms(ws[h], "N"), hy = "";
+  if (!f && ws[h].includes("-")) { const i = ws[h].lastIndexOf("-") + 1; hy = ws[h].slice(0, i); f = engForms(ws[h].slice(i), "N"); }
+  if (!f) return null;
+  const pre = ws.slice(0, h).map((x) => x + " ").join("") + hy, o = wrap(f, pre, ws.slice(h + 1).map((x) => " " + x).join(""));
+  if (pre && f.Art && f.Art !== "-") { if (/^(u|eu|one)|^h/.test(pre)) delete o.Art; else o.Art = /^[aeio]/.test(pre) ? "an" : "a"; }
+  return o;
+}
+// Sanan laji muotoihin: erisnimi ja kielen nimi ilman artikkelia (in Norway, into Finnish), viikonpäivä ilman lokatiivia
+function engContext(f, w) {
+  if (!f || !w) return f;
+  const o = { ...f, __prop: w.subtype === "Prop", __langname: /.giella$/.test(w.sme_lemma || "") && !!f.__cap,
+    __into: /.giella$/.test(w.sme_lemma || "") && /^\p{Lu}/u.test(f.Sg || "") };
+  if (f.__cap && w.human && !o.__prop && !/(s|sh|ch|ese|[^a-z])$/.test(f.Sg)) o.Pl = /man$/.test(f.Sg) ? f.Sg.slice(0, -3) + "men" : f.Sg + "s";
+  if (f.__cap && !o.__prop && !o.__langname) o.Art = /^[AEIO]/.test(f.Sg) ? "an" : "a";
+  return o;
+}
+function engVerb(f, tense, person) {
+  if (f.__be) {
+    const v = tense === "Prt" ? (/^Sg[13]$/.test(person) ? "was" : "were") : person === "Sg1" ? "am" : person === "Sg3" ? "is" : "are";
+    return (tense === "Prt" ? f.Prt : f.Prs).replace(/\b(is|was)\b/, v);
+  }
+  return tense === "Prt" ? f.Prt : person === "Sg3" || f.Mod ? f.Prs : f.Inf;
+}
+// one's, oneself persoonan mukaan (I wash myself, he/she loses his/her way)
+const engRefl = (ph, person) => (ph && ENG_REFL[person] ? ph.replace(/\boneself\b/g, ENG_REFL[person][0]).replace(/\bone's\b/g, ENG_REFL[person][1]) : ph);
+function engPhrase(tag, pos, f, human = false) {
+  const parts = tag.split("+"), last = parts[parts.length - 1];
+  if (pos === "Num") return { Nom: f.word, Acc: f.word, Ill: `to ${f.word}`, Loc: `in ${f.word} / from ${f.word}`, Com: `with ${f.word}`, Ess: `as ${f.word}` }[last] || null;
+  if (pos === "V") {
+    const person = parts.map((p) => p.replace(/^Px/, "")).find((p) => ENG_PRONOUNS[p]);
+    return engRefl(engVerbPhrase(tag, parts, person, f), person);
+  }
+  if (pos === "A") {
+    if (parts.some((p) => /^Px/.test(p))) return null;
+    return parts[0] === "Comp" ? f.Comp || null : parts[0] === "Superl" ? f.Superl || null : f.Pos;
+  }
+  const px = parts.find((p) => /^Px/.test(p)), rest = parts.filter((p) => p !== px), cs = rest[rest.length - 1];
+  const w = rest[0] === "Pl" ? f.Pl : f.Sg;
+  if (cs === "Ess" && !px) return f.__langname || f.__prop || f.Art === "-" ? `as ${f.Sg}` : f.Art ? `as ${f.Art} ${f.Sg}` : null;
+  if (!w || f.__prop && /^[a-z]/.test(w)) return null;
+  const own = px && ENG_REFL[px.slice(2)]?.[1];
+  if (px && !own) return null;
+  const np = own ? `${own} ${w}` : f.__prop || f.__langname ? w : `the ${w}`;
+  switch (cs) {
+    case "Nom": case "Acc": return own ? np : w;
+    case "Gen": return own ? np : / of /.test(w) ? null : np + (/s$/.test(w) && rest[0] === "Pl" ? "'" : "'s");
+    case "Ill": return `${f.__into ? "into" : "to"} ${np}`;
+    case "Loc": return f.__cap && /(day|uary|March|April|May|June|July|August|ember|October)$/.test(w) ? null : `${human ? "with" : "in"} ${np} / from ${np}`;
+    case "Com": return `with ${np}`;
+    case "Ess": return `as ${np}`;
+  }
+  return null;
+}
+function engVerbPhrase(tag, parts, person, f) {
+  if (tag === "Inf") return `to ${f.Inf}`;
+  if (tag === "PrfPrc") return `has ${f.PrfPrc}`;
+  if (tag === "Ind+Prs+ConNeg") return f.__be || f.Mod ? `(not) ${f.Inf}` : `(do not) ${f.Inf}`;
+  if (tag === "Ind+Prt+ConNeg") return f.__be || f.Mod && f.Prt !== "had to" ? `(not) ${f.PrfPrc}` : `(did not) ${f.Inf}`;
+  if (tag === "Imprt+ConNeg") return f.Mod ? null : `do not ${f.Inf}!`;
+  if (tag === "Geahtes" || tag === "VAbess") return `without ${f.Ing}`;
+  if (tag === "Actio+Ess") return f.Mod || f.__be ? null : `(is) ${f.Ing}`;
+  if (parts[0] === "NomAct") return { Ill: `to ${f.Ing}`, Loc: `by ${f.Ing}`, Com: `with ${f.Ing}`, Ess: `as ${f.Ing}` }[parts[parts.length - 1]] || f.Ing;
+  if (parts[0] === "Inch") {
+    if (f.Mod) return null;
+    const ph = engPhrase(parts.slice(1).join("+"), "V", engForms("begin", "V") || { Inf: "begin", Prs: "begins", Prt: "began", PrfPrc: "begun", Ing: "beginning" });
+    return ph && !/!$/.test(ph) ? `${ph} to ${f.Inf}` : null;
+  }
+  if (parts[0] === "Pass") {
+    if (f.__rest || f.__be || f.Mod) return null;
+    const pp = f.PrfPrc, prt = parts[2] === "Prt";
+    if (parts[1] === "PrfPrc") return `has been ${pp}`;
+    if (parts[1] === "Inf") return `to be ${pp}`;
+    if (parts[3] === "ConNeg") return `(not) ${prt ? "was" : "is"} ${pp}`;
+    if (parts[1] === "Ind") return `${engVerb({ __be: true, Prs: "is", Prt: "was" }, prt ? "Prt" : "Prs", person || "Sg3")} ${pp}`;
+    if (parts[1] === "Cond") return `would be ${pp}`;
+    return null;
+  }
+  if (parts[0] === "Ger") return person ? `while ${ENG_PRONOUNS[person]} ${engVerb(f, "Prs", person)}` : `while ${f.Ing}`;
+  if (!person) return null;
+  const who = ENG_PRONOUNS[person];
+  if (parts[parts.length - 1] === "ConNeg") return null;
+  if (parts[0] === "Ind") return `${who} ${engVerb(f, parts[1], person)}`;
+  if (parts[0] === "Cond") return `${who} would ${f.Inf}`;
+  if (parts[0] === "Pot") return `${who} may ${f.Inf}`;
+  if (parts[0] === "Imprt") return f.Mod ? null : ["Sg2", "Du2", "Pl2"].includes(person) ? `${f.Inf}!` : `let ${{ Sg1: "me", Sg3: "him/her", Du1: "us (2)", Pl1: "us", Du3: "them (2)", Pl3: "them" }[person]} ${f.Inf}`;
+  return null;
+}
+function engNegVerbPhrase(tag, person, f) {
+  const who = ENG_PRONOUNS[person], s3 = person === "Sg3", can = f.Mod && f.Prs === "can";
+  const aux = (tense) => {
+    if (f.__be) return engVerb(f, tense, person).replace(/\b(am|is|are|was|were)\b/, "$1 not");
+    // can: cannot, could not; must (fertet): does not have to, ei "must not", joka olisi kielto
+    if (can) return engVerb(f, tense, person).replace(/^can\b/, "cannot").replace(/^could\b/, "could not");
+    return `${tense === "Prt" ? "did" : s3 ? "does" : "do"} not ${f.Inf}`;
+  };
+  const ph = { "Ind+Prs+ConNeg": () => `${who} ${aux("Prs")}`, "Ind+Prt+ConNeg": () => `${who} ${aux("Prt")}`,
+    "Cond+Prs+ConNeg": () => `${who} would not ${f.Inf}`, "Pot+Prs+ConNeg": () => `${who} may not ${f.Inf}`,
+    "Imprt+ConNeg": () => (!f.Mod && ["Sg2", "Du2", "Pl2"].includes(person) ? `do not ${f.Inf}!${person === "Du2" ? " (2)" : ""}` : null) }[tag]?.();
+  return engRefl(ph || null, person);
+}
+const FORM_PHRASES = { fin: finPhrase, nob: nobPhrase, eng: engPhrase };
 // Sanaluokat, joiden käännökset taipuvat (taulukoissa fin_forms ja nob_forms sanaluokka on kirjoitettu näin)
 const FORM_POS = { N: "N", V: "V", A: "A", NUM: "Num", PRON: "Pron" };
 
@@ -4556,7 +4740,8 @@ function translationOfForm(w, tags, finClitics = null, transWords = state.transW
   for (const word of transWords || []) {
     // Vain yksikkö (monikko "tanskoiksi" olisi outo; säilyy ennallaan)
     const tg = lang2tra && !/kieli$/.test(word.trim()) ? tags.map((tag) => (/\bSg\b/.test(tag) ? tag.replace(/\bIll\b/, "Tra") : tag)) : tags;
-    const forms = translationForms(settings.lang, word.replace(/\(.*?\)/g, "").trim(), pos);
+    let forms = translationForms(settings.lang, word.replace(/\(.*?\)/g, "").trim(), pos);
+    if (settings.lang === "eng") forms = engContext(forms, w);
     if (!forms) continue;
     let phrases = [...new Set(tg.map((tag) => FORM_PHRASES[settings.lang](tag, pos, forms, w.human)).filter(Boolean))];
     if (finClitics) phrases = phrases.map((p) => finWithClitics(p, finClitics, forms.__back, forms.__rest));
@@ -4717,7 +4902,7 @@ function formTranslator(w) {
     if (forms) break;
   }
   if (!forms) return () => "";
-  const f = forms;
+  const f = lang === "eng" ? engContext(forms, w) : forms;
   return Object.assign((tags, neg = null) => {
     const phrases = tags.map((tag) => (neg ? negVerbPhrase(lang, tag, neg, f) : positivePhrase(lang, tag, pos, f, w.human))).filter(Boolean);
     return [...new Set(phrases.flatMap((p) => p.split(" / ")))].join(" / ");
@@ -4729,7 +4914,7 @@ function positivePhrase(lang, tag, pos, f, human = false) {
   if (!phrase || pos !== "V") return phrase;
   const person = tag.split("+").pop();
   if (lang !== "fin" || !FIN_PRONOUNS[person]) {
-    return lang === "nob" && tag === `Imprt+Du2` ? `${phrase} (2)` : phrase;
+    return lang !== "fin" && tag === `Imprt+Du2` ? `${phrase} (2)` : phrase;
   }
   if (tag.startsWith("Imprt")) return person.startsWith("Du") ? `${phrase} (2)` : phrase;
   // Persoonaton täytyä (fertet): minun täytyy, meidän täytyi (ei *minä täydyn; kieliajo 2026-11-28)
@@ -4774,6 +4959,7 @@ function negVerbPhrase(lang, tag, person, f) {
     }
     return main && `${who} ${aux} ${main}`;
   }
+  if (lang === "eng") return engNegVerbPhrase(tag, person, f);
   const who = NOB_PRONOUNS[person];
   switch (tag) {
     case "Ind+Prs+ConNeg": return f.Prs && `${who} ${f.Prs} ikke`;
@@ -4925,12 +5111,12 @@ function renderTable() {
   } else if (!p.has("Sg+Nom") && !p.has("Pl+Nom") && p.has("Nom")) {
     // Persoona- ja refleksiivipronominit: luku ja persoona kuuluvat jo perusmuotoon
     let rows = "";
-    for (const [name, cases] of [...CASE_ROWS, ["Ess", ["Ess"]]]) rows += `<tr>${label(name)}${cell(pairs(...cases), "", cases)}</tr>`;
+    for (const [name, cases] of [...caseRows(), ["Ess", ["Ess"]]]) rows += `<tr>${label(name)}${cell(pairs(...cases), "", cases)}</tr>`;
     html = table([t("caseCol"), t("formCol")], rows);
   } else {
     // ol. = ovttaidlohku (yksikkö), ml. = máŋggaidlohku (monikko)
     let rows = p.has("Attr") ? `<tr>${label("Attr")}${cell(pairs("Attr"))}<td></td></tr>` : "";
-    for (const [name, cases] of CASE_ROWS) {
+    for (const [name, cases] of caseRows()) {
       const sg = cases.map((c) => "Sg+" + c), pl = cases.map((c) => "Pl+" + c);
       rows += `<tr>${label(name)}${cell(pairs(...sg), "", sg)}${cell(pairs(...pl), "", pl)}</tr>`;
     }
@@ -4980,7 +5166,7 @@ function renderTable() {
     const deg = degs.includes(state.tablePxDeg) ? state.tablePxDeg : "";
     const d = deg ? deg + "+" : "";
     let rows = "";
-    for (const [name, cases] of CASE_ROWS) {
+    for (const [name, cases] of caseRows()) {
       const sg = cases.map((c) => `${d}Sg+${c}+${px}`), pl = cases.map((c) => `${d}Pl+${c}+${px}`);
       rows += `<tr>${label(name)}${cell(pairs(...sg), "", sg)}${cell(pairs(...pl), "", pl)}</tr>`;
     }
@@ -5003,7 +5189,7 @@ function renderTable() {
     for (const deg of ["Comp", "Superl"]) {
       if (!p.has(`${deg}+Sg+Gen`)) continue;
       rows += section(t(deg === "Comp" ? "comparative" : "superlative"), t("singular"), t("plural"));
-      for (const [name, cases] of CASE_ROWS) {
+      for (const [name, cases] of caseRows()) {
         const sg = cases.map((c) => `${deg}+Sg+${c}`), pl = cases.map((c) => `${deg}+Pl+${c}`);
         rows += `<tr>${label(name)}${cell(pairs(...sg), "", sg)}${cell(pairs(...pl), "", pl)}</tr>`;
       }
@@ -5575,7 +5761,7 @@ function menuGloss(lemma) {
     try {
       const col = (LANGUAGES[settings.lang] || LANGUAGES.fin).col;
       const r = all(`SELECT ${col} AS tr FROM dictionary WHERE sme_lemma = ? AND ${col} <> '' ORDER BY freq DESC LIMIT 1`, [lemma])[0];
-      if (r) g = r.tr.split(/[,;]/).slice(0, 2).map((x) => x.trim()).filter(Boolean).join(", ");  // kaksi ensimmäistä merkitystä (giella: ansa, kieli)
+      if (r) g = r.tr.split(/[,;](?![^()]*\))/).slice(0, 2).map((x) => x.trim()).filter(Boolean).join(", ");  // kaksi ensimmäistä merkitystä (giella: ansa, kieli)
     } catch (e) { /* ei käännöstä riville */ }
     glossCache.set(key, g);
   }
@@ -6127,7 +6313,7 @@ function renderSettingsSummary() {
   set("sum-sound", [settings.voice, t("sumPacks")].join(" · "));  // QoL 11.12.: äänet omalla sivullaan  // äänipaketit tällä sivulla (käyttäjä 10.12.)
   const langs = [...activeExtraLangs().map((l) => capitalize(langName(l))), ...(settings.skolt ? [capitalize(langName("sms"))] : [])];
   // Kokeelliset käännökset ovat Käännöskielet-sivulla (2026-11-21): päällä olevien määrä yhteenvetoon
-  const expOn = [...({ fi: ["tableTr", "pivotFin"], nb: ["tableTr", "apertium"], en: ["engMt"] }[settings.uiLang] || []),
+  const expOn = [...({ fi: ["tableTr", "pivotFin"], nb: ["tableTr", "apertium"], en: ["tableTr", "engMt"] }[settings.uiLang] || []),
     ...(activeExtraLangs().includes("spa") ? ["spaMt"] : []), "deuMt", "pair",
     // Englannin konekäännökset näkyvät ja vaikuttavat myös, kun englanti on muissa kielissä (exp-engmt-row)
     ...(settings.uiLang !== "en" && activeExtraLangs().includes("eng") ? ["engMt"] : [])].filter((k) => settings.exp[k]).length
@@ -6649,6 +6835,19 @@ function minorFuzzySearch(lang) {
   const memo = new Map();
   const cached = (k, fn) => { if (!memo.has(k)) memo.set(k, fn()); return memo.get(k); };
   const has = (s) => cached("p" + s, () => { pre.bind([s, s + "\uffff"]); const f = pre.step(); pre.reset(); return f; });
+  // Polun etuliitteet erissä kuten ocrFuzzySearch: suora jatko kuvan kirjaimin yhdellä kyselyllä, samat vastaukset
+  const chainStmts = [];
+  const chainStmt = (k) => chainStmts[k] ||= minorDb[lang].prepare("SELECT " + Array.from({ length: k }, (_, j) =>
+    `EXISTS (SELECT 1 FROM ${lang}_forms WHERE fold >= ?${2 * j + 1} AND fold < ?${2 * j + 2})`).join(", "));
+  const prefetch = (probes, w, from) => {
+    const need = fuzzyChainList(probes, w, from, (x) => memo.has("p" + x));
+    if (!need.length) return;
+    const st = chainStmt(need.length);
+    st.bind(need.flatMap((x) => [x, x + "\uffff"]));
+    const row = st.step() ? st.get() : [];
+    st.reset();
+    need.forEach((x, j) => memo.set("p" + x, !!row[j]));
+  };
   const rows = (s) => cached("w" + s, () => { const out = []; ex.bind([s]); while (ex.step()) out.push(ex.get()); ex.reset(); return out; });
   const isLeft = (s) => cached("l" + s, () => { if (minorCmp(lang).has(s)) return true; lf.bind([s]); const f = lf.step(); lf.reset(); return f; });
   // Lähin oikea asu kuvan kirjaimista (fáddáid / faddâ)
@@ -6680,6 +6879,8 @@ function minorFuzzySearch(lang) {
         continue;
       }
       const ch = w[i];
+      const dbl = /\p{L}/u.test(ch) && i < w.length - 1 && w[i + 1] !== ch && seg.slice(-1) !== ch;
+      prefetch(dbl && cost + (/[ij]/.test(ch) ? 0.5 : 0.8) <= maxCost ? [seg + ch, seg + ch + ch] : [seg + ch], w, i + 1);
       if (has(seg + ch)) queue.push([cost, i + 1, parts, from, seg + ch]);
       // Ei sanan viimeistä kirjainta (vueiʹnet -> vueinett oli väärä korjaus, koltan testikuvat 2026-11-18)
       if (/\p{L}/u.test(ch) && i < w.length - 1 && w[i + 1] !== ch && seg.slice(-1) !== ch) {
@@ -6695,7 +6896,7 @@ function minorFuzzySearch(lang) {
     if (out.length === 1 && best.cost > 1.0) return null;
     return { word: out.map((x) => x.stem).join(""), parts: out.length > 1 ? out : null, cost: best.cost };
   };
-  return { search, free: () => { pre.free(); ex.free(); lf.free(); } };
+  return { search, free: () => { pre.free(); ex.free(); lf.free(); chainStmts.forEach((st) => st?.free()); } };
 }
 
 // Kielen sanan rivit (perusmuoto, sanaluokka, käännökset) kuvan muodolle; perusmuoto ensin
@@ -6712,8 +6913,8 @@ function minorTransInfo(lang, row, to) {
   const uniq = (xs) => [...new Map(xs.map((x) => [x.normalize("NFC").toLowerCase(), x.normalize("NFC")])).values()];
   const direct = uniq(splitList(row[to] || "")).slice(0, 3);
   if (direct.length) return { text: direct.join(", "), via: null };
-  if (lang === "smn" && (to === "nob" || to === "fin")) {
-    const col = to === "nob" ? "nob_translation" : "finnish_translation", out = [], via = [];
+  if (lang === "smn" && ["nob", "fin", "eng"].includes(to)) {
+    const col = { nob: "nob_translation", fin: "finnish_translation", eng: "eng_translation" }[to], out = [], via = [];
     for (const sme of uniq(splitList(row.sme || "")).slice(0, 2)) {
       const r = all(`SELECT sme_lemma AS l, ${col} AS t FROM dictionary WHERE lemma_fold = ? AND ${col} != '' ORDER BY freq DESC LIMIT 1`, [fold(sme)])[0];
       if (!r) continue;
@@ -6920,15 +7121,43 @@ const FUZZY_COST = { a: 1.2, c: 0.9, d: 0.4, n: 0.5, s: 0.9, t: 0.9, z: 0.9, å:
 let ocrVisualOn = true;  // pois kirjoitetussa lauseessa (lauseSmeBuild): kirjoitusvirheet eivät ole kuvan lukuvirheitä
 const FUZZY_VISUAL = { v: [["u", 0.9]], u: [["v", 1.1]], š: [["ž", 0.9]], ž: [["š", 0.9]], f: [["k", 1.1]],
   e: [["c", 1.2]], c: [["e", 1.2]], ï: [["i", 0.3]], î: [["i", 0.4]] };
+const FUZZY_CHAIN = 12;
+// Sumean haun yhden askeleen kokeilut yhdellä kyselyllä: kaikki tämän kohdan vaihtoehdot (sama kirjain, tarke,
+// samannäköinen, kaksoiskirjain) ja ensimmäisen (kuvan kirjain) suora jatko enintään FUZZY_CHAIN etuliitteeseen.
+// Useimmat vaihtoehdot eivät jatku, ja jokainen maksoi ennen oman sillan kutsunsa. known(x): vastaus jo muistissa.
+function fuzzyChainList(probes, w, from, known) {
+  const out = [], seen = new Set();
+  const add = (x) => { if (!seen.has(x)) { seen.add(x); if (!known(x)) out.push(x); } };
+  probes.forEach(add);
+  // Kaikki tämän askeleen kokeilut jo muistissa: ei kyselyä (jatkon puuttuvat etuliitteet haetaan vasta tarvittaessa)
+  if (!out.length) return out;
+  if (probes.length) {
+    let x = probes[0];
+    for (let j = from; j < w.length && j - from < FUZZY_CHAIN - 1; j++) { x += w[j]; add(x); }
+  }
+  return out;
+}
 function ocrFuzzySearch() {
   const tables = [["paradigms", "surface"], ["dictionary", "sme_lemma"], ["sme_passive", "surface"], ["sme_extra", "surface"], ["sme_cmp", "stem"]];
-  const pre = [], exact = [];
+  // Kaikki taulut yhdellä kyselyllä (EXISTS … OR EXISTS …): sama tulos kuin taulu kerrallaan, mutta puuttuva alku
+  // maksoi viisi sillan kutsua. Natiivissa SQLitessä kutsu maksaa ~0,9 ms (Samsung, Paddle käynnissä), ja runsassanainen
+  // kuva teki tuhansia (yötesti 23.12.: 3 840 kutsua, 3,5 s pääsäikeessä).
+  const preParts = [], exactParts = [];
   for (const [tb, col] of tables) {
     try {
-      pre.push(db.prepare(`SELECT 1 FROM ${tb} WHERE ${col} >= ? AND ${col} < ? LIMIT 1`));
-      if (tb !== "sme_cmp") exact.push(db.prepare(`SELECT 1 FROM ${tb} WHERE ${col} = ? LIMIT 1`));
+      db.prepare(`SELECT 1 FROM ${tb} WHERE ${col} >= ? AND ${col} < ? LIMIT 1`).free();
+      preParts.push(`EXISTS (SELECT 1 FROM ${tb} WHERE ${col} >= ?1 AND ${col} < ?2)`);
+      if (tb !== "sme_cmp") exactParts.push(`EXISTS (SELECT 1 FROM ${tb} WHERE ${col} = ?1)`);
     } catch (e) { /* vanha aineisto */ }
   }
+  const pre = preParts.length ? [db.prepare(`SELECT 1 WHERE ${preParts.join(" OR ")}`)] : [];
+  // Polun etuliitteet erissä: haaran ensimmäisellä tarkistuksella myös sen suora jatko kuvan kirjaimin (enintään
+  // FUZZY_CHAIN etuliitettä) yhdellä kyselyllä. Vastaukset ovat samat kuin yksitellen haettuina (sama EXISTS), mutta
+  // kirjain kerrallaan eteneminen ei enää maksa kutsua kirjainta kohden.
+  const chainStmts = [];
+  const chainStmt = (k) => chainStmts[k] ||= db.prepare("SELECT " + Array.from({ length: k }, (_, j) =>
+    `(${preParts.map((x) => x.replace(/\?([12])\b/g, (_m, n) => `?${2 * j + Number(n)}`)).join(" OR ")})`).join(", "));
+  const exact = exactParts.length ? [db.prepare(`SELECT 1 WHERE ${exactParts.join(" OR ")}`)] : [];
   let cmpStmt = null;
   // Yhdyssanan alkuosa kuten splitCompound: substantiivin tai adjektiivin perusmuoto, substantiivin genetiivi,
   // adjektiivin attribuutti- tai genetiivimuoto tai sme_cmp-taulun alkumuoto
@@ -6956,6 +7185,15 @@ function ocrFuzzySearch() {
       memo.set(k, kind === "p" ? pre.some((st) => run(st, [s, s + "\uffff"])) : kind === "w" ? exact.some((st) => run(st, [s])) : !!cmpStmt && run(cmpStmt, [s]));
     }
     return memo.get(k);
+  };
+  const prefetch = (probes, w, from) => {
+    const need = fuzzyChainList(probes, w, from, (x) => memo.has("p" + x));
+    if (!preParts.length || !need.length) return;
+    const st = chainStmt(need.length);
+    st.bind(need.flatMap((x) => [x, x + "\uffff"]));
+    const row = st.step() ? st.get() : [];
+    st.reset();
+    need.forEach((x, j) => memo.set("p" + x, !!row[j]));
   };
   const search = (word, maxCost = 4, minLen = 5) => {
     const w = [...word.toLowerCase()].map((c) => OCR_LOOKALIKES[c] || c);
@@ -6985,13 +7223,21 @@ function ocrFuzzySearch() {
       }
       const push = (c, s) => { if (c <= maxCost && has("p", s)) queue.push([c, i + 1, parts, s]); };
       const ch = w[i];
+      const dbl = /\p{L}/u.test(ch) && w[i + 1] !== ch && seg.slice(-1) !== ch;
+      // Vain ne vaihtoehdot, jotka mahtuvat hintarajaan (samat ehdot kuin alla)
+      const probes = [[cost, seg + ch]];
+      if (FUZZY_ALTS[ch]) probes.push([cost + FUZZY_COST[ch], seg + FUZZY_ALTS[ch]]);
+      if (ocrVisualOn && w.length >= 6 && FUZZY_VISUAL[ch]) for (const [d, c] of FUZZY_VISUAL[ch]) probes.push([cost + c, seg + d]);
+      if (ch === "w") probes.push([cost + 0.4, seg + "vv"], [cost + 0.6, seg + "v"]);
+      if (dbl) for (const d of [ch, FUZZY_ALTS[ch]].filter(Boolean)) probes.push([cost + 1 + (d !== ch ? FUZZY_COST[ch] : 0) + (/[ij]/.test(ch) ? -0.4 : 0), seg + d + d]);
+      prefetch(probes.filter(([c]) => c <= maxCost).map(([, x]) => x), w, i + 1);
       push(cost, seg + ch);
       if (FUZZY_ALTS[ch]) push(cost + FUZZY_COST[ch], seg + FUZZY_ALTS[ch]);
       if (ocrVisualOn && w.length >= 6 && FUZZY_VISUAL[ch]) for (const [d, c] of FUZZY_VISUAL[ch]) push(cost + c, seg + d);
       // w = vv (govva -> govwa, árvvoštallat -> árvwoštallat): saamessa ei ole w:tä
       if (ch === "w") { push(cost + 0.4, seg + "vv"); push(cost + 0.6, seg + "v"); }
       // Kaksoiskirjain: luettu yksi, oikeassa kaksi (sámid -> sámiid)
-      if (/\p{L}/u.test(ch) && w[i + 1] !== ch && seg.slice(-1) !== ch) {
+      if (dbl) {
         for (const d of [ch, FUZZY_ALTS[ch]].filter(Boolean)) {
           const c2 = cost + 1 + (d !== ch ? FUZZY_COST[ch] : 0) + (/[ij]/.test(ch) ? -0.4 : 0);
           if (c2 <= maxCost && has("p", seg + d + d)) queue.push([c2, i + 1, parts, seg + d + d]);
@@ -7002,21 +7248,22 @@ function ocrFuzzySearch() {
     }
     return best;
   };
-  return { search, free: () => { pre.forEach((st) => st.free()); exact.forEach((st) => st.free()); cmpStmt?.free(); freqStmt?.free(); } };
+  return { search, free: () => { pre.forEach((st) => st.free()); exact.forEach((st) => st.free()); chainStmts.forEach((st) => st?.free()); cmpStmt?.free(); freqStmt?.free(); } };
 }
 
 // Viimeisin kuva säilyy: 📷 palaa samaan kuvaan samassa zoomauksessa
 let ocr = null;  // { r: Ocr.java:n tulos, words, status, base: sovitettu koko, view: { s, x, y }, picked: sanan nro }
 let ocrReturnHash = null;  // kuvasta avatun sanan osoite: takaisin-ele palaa siitä kuvaan
 
-async function openOcr() {
+function openOcr() {
   $("ocr-view").hidden = false;
-  if (photoDataMissing()) {
-    $("ocr-busy").hidden = false;
-    await ensurePhotoData();
-    $("ocr-busy").hidden = true;
-    if ($("ocr-view").hidden) return;  // suljettiin latauksen aikana
-  } else ensurePhotoData();
+  // Inarin- ja koltansaamen sanasto ladataan taustalla: lukemisen valojuova tyhjässä näkymässä näytti siltä kuin kuvaa
+  // luettaisiin jo (käyttäjä 24.12.). Jos kuva ehtii ensin, findOcrWords odottaa sanastoa ja kertoo sen.
+  const missing = photoDataMissing(), ready = ensurePhotoData();
+  showOcrView();
+  if (missing) Promise.resolve(ready).then(() => { if (!$("ocr-view").hidden) showOcrView(); });
+}
+function showOcrView() {
   applyOcrLook();
   $("ocr-view").classList.toggle("empty", !ocr);
   fitOcrPill();
@@ -7024,10 +7271,29 @@ async function openOcr() {
     layoutOcr(false);
     // Kuvan kieliä muutettu asetuksista (esim. vihjeen kautta): sanat uudelleen, kielen tunnistus mukaan lukien
     if (ocr.r && ocr.langsKey !== undefined && ocr.langsKey !== settings.ocrLangs.join() && settings.ocrLangs.every(hasMinor)) { ocr.autoDir = true; findOcrWords(); }
-  } else $("ocr-status").textContent = "";
+  } else if (!$("ocr-view").classList.contains("busy")) $("ocr-status").textContent = "";
 }
 
 // Takaisin-ele (MainActivity.goBackOrFinish): ensin suljetaan sanan kupla, sitten kuva
+// Näkyvä kuva ja sen sanat pois (uuden kuvan luku epäonnistui); kesken oleva sanojen haku, Paddle ja toinen luku
+// huomaavat vaihdon (ocr !== o tai ocr?.r) ja lopettavat
+function clearOcrResult() {
+  if (!ocr) return;
+  if (ocr.select) endWordSelect(false);
+  if (ocr.pickMode) setPickMode(false);
+  if (ocr.picked != null) pickOcrWord(null);
+  if (ocr.r) ocrWarmFree(ocr.r);
+  ocr = null;
+  ocrReturnHash = null;
+  showOcrHint(null);
+  $("ocr-bubble").hidden = true;
+  $("ocr-photo").innerHTML = "";
+  $("ocr-photo").dataset.serial = "";
+  $("ocr-view").classList.add("empty");
+  resetOcrTr();
+  syncOcrRefine();
+}
+
 function closeOcr() {
   if (closeSentView()) return true;
   if ($("ocr-view").hidden) return false;
@@ -7047,12 +7313,33 @@ function backToOcr() {
   return true;
 }
 
-// Pyörivä kehä kuvan päällä, kun tekstiä tunnistetaan tai sanoja haetaan. Sanojen haku on yksi pitkä synkroninen
-// laskenta, joten ennen sitä annetaan sivun piirtyä kerran (nextPaint); kehä pyörii transformilla, jonka selain
-// animoi pääsäikeestä riippumatta, joten se ei pysähdy laskennan ajaksi.
-function setOcrBusy(text) {
-  $("ocr-busy").hidden = !text;
-  if (text) $("ocr-status").textContent = text;
+// Lukemisen animaatio (käyttäjä 24.12.: jokaiselle odotukselle; mock-up A): kuva himmenee, sen yli kulkee valojuova ja
+// kortti näyttää vaiheet (tunnistus, sanojen haku, tarkempi luku taustalla). stage: "load" (sanakirjan lataus), "scan"
+// (tekstin tunnistus), "find" (sanojen haku) tai null. Juova ja kehät pyörivät transformilla, jonka selain animoi
+// pääsäikeestä riippumatta, joten ne eivät pysähdy laskennan ajaksi; ennen laskentaa annetaan sivun piirtyä (nextPaint).
+function setOcrBusy(stage) {
+  const view = $("ocr-view");
+  $("ocr-busy").hidden = !stage;
+  view.classList.toggle("busy", !!stage);
+  if (stage) {
+    const row = (state, text) => `<li class="${state}"><span class="st-ic">${state === "done" ? "✓" : state === "now" ? `<span class="ocr-mini-spin"></span>` : ""}</span>${esc(text)}</li>`;
+    const steps = stage === "load" ? [row("now", t("ocrStepLoad"))]
+      : stage === "scan" ? [row("now", t("ocrWorking")), row("next", t("ocrFinding"))]
+      : [row("done", t("ocrStepRead")), row("now", t("ocrFinding")), ...(ocr?.r?.paddle === "pending" ? [row("next", t("ocrStepMore"))] : [])];
+    $("ocr-steps").innerHTML = steps.join("");
+    $("ocr-status").textContent = stage === "load" ? t("ocrStepLoad") : t(stage === "scan" ? "ocrWorking" : "ocrFinding");
+  }
+  syncOcrRefine();
+}
+// Tarkempi luku (Paddle) ja epävarmojen sanojen tarkistus jatkuvat taustalla, kun sanoja voi jo napauttaa: pieni
+// pyörivä merkki tilarivin alla (mock-up B), ei enää tilarivin perään lisättyä tekstiä
+function syncOcrRefine() {
+  const r = ocr?.r, el = $("ocr-refine");
+  if (!el) return;
+  const key = !r || $("ocr-view").classList.contains("busy") ? "" : ocrTrBusy && ocrTrShown() ? "ocrTrBuilding" : r.paddle === "pending" ? "ocrPaddle"
+    : Object.values(r.second || {}).includes("running") ? "ocrSecond" : "";
+  el.hidden = !key;
+  if (key) { const x = t(key); el.lastElementChild.textContent = x.charAt(0).toUpperCase() + x.slice(1); }
 }
 // (requestAnimationFrame ei aja piilossa olevalla sivulla, joten varalla ajastin)
 const nextPaint = () => new Promise((resolve) => {
@@ -7060,10 +7347,9 @@ const nextPaint = () => new Promise((resolve) => {
   setTimeout(resolve, 100);
 });
 
-function scanPhoto(source) {
-  setOcrBusy(t("ocrWorking"));
-  window.SatniOcr.scan(source);
-}
+function scanPhoto(source) { window.SatniOcr.scan(source); }
+// Ocr.java: kuva on otettu tai valittu. Animaatio ei ala vielä napautuksesta: se vilahti valitsimen takana (käyttäjä 24.12.)
+function ocrPicked() { setOcrBusy("scan"); }
 
 // Saamen tekstissä sana on saamen perusmuoto tai taivutusmuoto (korjattu tarkkeet, ocrCorrector); suomen- tai
 // norjankielisessä tekstissä sana löytyy käännöksistä, myös taivutettuna (taloon -> talo -> viessu).
@@ -7072,14 +7358,35 @@ const SAMI_RANKS = [1, 1.2, 5, 5.5, 6];
 // Saamen hakusanaosuma pidetään, jos sen käännös käyttöliittymän kielellä on sama sana (fi ja = ja: saamen ja-sana
 // peitti suomen osuman, kuvan "ja" jäi ilman käännöstä; yötyö 10.12.). Englannin artikkeleilla ei ole saamessa vastinetta.
 const UI_NO_GLOSS = new Set(["the", "a", "an"]);
+// Onko kuvan suomen/norjan sanalla osumia (uiRows): sanan tarkistus (ocrMatches) ja lukijoiden yhdistäminen
+// (mergeOcrWords) kysyivät samoja sanoja uudelleen (B170-004). Muisti tyhjenee joka kuvalla, tietokannan tai kielen
+// vaihtuessa.
+const uiHasCache = new Map();
+let uiHasDb = null, uiHasLang = null;
+const uiSplitCache = new Map();  // suomen/norjan yhdyssanan osat (splitFinCompound/splitNbCompound), sama elinkaari
+function uiHasCheck() {
+  if (uiHasDb !== db || uiHasLang !== settings.lang || uiHasCache.size > 20000 || uiSplitCache.size > 5000) { uiHasCache.clear(); uiSplitCache.clear(); uiHasDb = db; uiHasLang = settings.lang; }
+}
+// Kuvan tuntematon suomen/norjan sana yhdyssanan osiksi; muistissa, koska ocrWarm laskee sen ennen analyzeOcr:ää (B170-004)
+function uiSplitCompound(word) {
+  uiHasCheck();
+  if (!uiSplitCache.has(word)) uiSplitCache.set(word, settings.lang === "nob" ? splitNbCompound(word) : splitFinCompound(word));
+  return uiSplitCache.get(word);
+}
+function uiHas(v) {
+  uiHasCheck();
+  if (!uiHasCache.has(v)) uiHasCache.set(v, uiRows(v).length > 0);
+  return uiHasCache.get(v);
+}
 const uiRows = (word) => {
   skipExtraSearch = true;
+  tsKeysOn = true;
   try {
     const col = LANGUAGES[settings.lang]?.col, lw = String(word).toLowerCase();
     return queryDatabase(word).filter((r) => r.rank < PREFIX_RANK && !r.extraLang && (!SAMI_RANKS.includes(r.rank)
       || col && splitList(r[col] || "").some((x) => x.toLowerCase() === lw)));
   }
-  finally { skipExtraSearch = false; }
+  finally { skipExtraSearch = false; tsKeysOn = false; }
 };
 
 // Kuplan teksti. Saamesta: perusmuoto ja käännös käyttöliittymän kielellä; kuuntele lausuu kuvan sanan.
@@ -7149,10 +7456,12 @@ function ocrGlossRaw0(word, original = "", pick = null) {
   let query = word, rows = sami(word);
   if (/^\p{Lu}/u.test(part)) {
     const names = sami(capitalize(word)).filter((r) => r.subtype === "Prop");
-    if (names.length && (!rows.length || names[0].rank <= rows[0].rank)) { query = capitalize(word); rows = names; }
+    // Henkilönnimi ilman englannin selitettä (Lea, sija 5.5) ei häviä muodolle lea = leat (5); B170-009
+    const person = names.length && !names[0].eng_translation && settings.lang === "eng" && /(nimi|navn)\b/i.test(`${names[0].finnish_translation || ""} ${names[0].nob_translation || ""}`);
+    if (names.length && (!rows.length || names[0].rank <= rows[0].rank || person)) { query = capitalize(word); rows = names; }
   }
   // Käännöskieli: suomi/norja tai inarinsaame (dict-sme-smn)
-  const tl = ["fin", "nob", "smn"].includes(ocrTo()) ? ocrTo() : settings.lang;
+  const tl = ["fin", "nob", "eng", "smn"].includes(ocrTo()) ? ocrTo() : settings.lang;
   const col = LANGUAGES[tl].col;
   const translated = rows.filter((r) => r[col]);
   let row = translated[0] || rows[0];
@@ -7189,8 +7498,13 @@ function ocrGlossRaw0(word, original = "", pick = null) {
   // Lauseyhteys valitsee rivin (leat + partisiippi: ráđđádallan = neuvotellut, ei neuvottelu)
   if (pick) { const p = pick(translated); if (p) row = p; }
   const lemma = fold(row.sme_lemma) !== fold(word) ? row.sme_lemma : "";
-  const gloss = { lemma, form: lemma && tl === settings.lang ? ocrFormTranslation(row, word) : "", trans: translationOf(row, 2, tl) || (mtOf(row.id, tl) ? "≈ " + splitList(Object.values(mtOf(row.id, tl))[0]).slice(0, 2).join(", ") : ""), say: word, query, id: row.id,
+  const gloss = { lemma, form: "", trans: translationOf(row, 2, tl) || (mtOf(row.id, tl) ? "≈ " + splitList(Object.values(mtOf(row.id, tl))[0]).slice(0, 2).join(", ") : ""), say: word, query, id: row.id,
     prop: row.subtype === "Prop", pos: row.pos };
+  // Englanniksi muoto omassa kentässään: vain näytettäväksi (kuvan käännös, sanan paneeli); lauseen englanti rakennetaan
+  // perusmuodoista (smeEngRealize), eikä valmis muoto saa sotkea sitä
+  // Samoin, kun käännöskieli on eri kuin sovelluksen kieli
+  if (lemma && tl === settings.lang && tl !== "eng") gloss.form = ocrFormTranslation(row, word);
+  if (lemma && FORM_PHRASES[tl] && (gloss.form ? tl === "nob" && row.pos === "N" && /s\b/.test(gloss.form) : tl !== settings.lang || tl === "eng")) gloss.formTo = ocrFormTranslation(row, word, tl, true);
   // Ei suomennosta: johdettu (der_fin.py, váralašvuohta ≈ vaarallisuus), merkitty ≈:llä
   if (!gloss.trans && tl === "fin" && !window.NO_DER_BASES) { const d = derFinOf(row.id) || cmpFinOf(row.id); if (d) gloss.trans = "≈ " + d.fin; }
   // Paikannimi ilman suomennosta (Deanuleahki, Ohcejohnjálbmi; käyttäjä 2026-11-29): osista nimen genetiivi + loppuosa
@@ -7213,9 +7527,9 @@ function ocrGlossRaw0(word, original = "", pick = null) {
     && ((r.freq || 0) >= Math.max(1000, (row.freq || 0) * 0.1) || (r.sme_lemma === row.sme_lemma && r.freq === row.freq && r.freq))
     && !overlaps(r) && usualForm(r));
   if (alt) {
-    const altForm = !isHead(alt) && tl === settings.lang ? ocrFormTranslation(alt, word) : "";
+    const altForm = !isHead(alt) && FORM_PHRASES[tl] ? ocrFormTranslation(alt, word, tl, true) : "";
     const text = (altForm || translationOf(alt, 1, tl)).split(" / ")[0];
-    if (text && !mine.has(text.toLowerCase())) gloss.alt = { text, lemma: isHead(alt) ? "" : alt.sme_lemma };
+    if (text && !mine.has(text.toLowerCase())) gloss.alt = { text, lemma: isHead(alt) ? "" : alt.sme_lemma, id: alt.id };
   }
   return gloss;
 }
@@ -7266,7 +7580,15 @@ function nameCompoundFinIn(row, word) {
 // Vain ensimmäinen käännös, jotta kupla pysyy lyhyenä. Tekstissä muoto, joka voi olla myös indikatiivi, on lähes
 // aina indikatiivi: imperatiivit pois, jos indikatiivi on (áigu = aikoo, ei aikokaamme / aikokaa).
 // Tyhjä, jos muotoa ei voi kääntää varmasti (esim. partitiivi): silloin kuplassa on vain perusmuodon käännös.
-function ocrFormTranslation(row, word) {
+// Näytettävä käännös: taivutettu muoto, jos sellainen on, muuten sanan käännös
+const glossText = (g) => (g.lemma ? g.formTo || g.form || g.trans : g.trans) || "";
+function ocrFormTranslation(row, word, lang = settings.lang, label = false) {
+  // Kuvan käännöskieli eri kuin sovelluksen: muoto sillä kielellä (mun lean -> am myös suomenkielisessä sovelluksessa)
+  if (lang !== settings.lang) {
+    const was = settings.lang;
+    settings.lang = lang;
+    try { return ocrFormTranslation(row, word, lang, label); } finally { settings.lang = was; }
+  }
   if (!FORM_PHRASES[settings.lang]) return "";
   const data = loadWord(row.id);
   const stem = fold(row.clitics ? row.cliticStem : word);
@@ -7277,6 +7599,11 @@ function ocrFormTranslation(row, word) {
   // Samoin omistusliite: sama asu tavallisena sijamuotona ensin (biilabárttis = auto-onnettomuudessa, ei -onnettomuutensa;
   // poliisat = poliisit, ei poliisisi; kuvatesti 30.11.)
   if (tags.some((tag) => !/Px/.test(tag))) tags = tags.filter((tag) => !/Px/.test(tag));
+  // Näytettävä sana norjaksi ja englanniksi: genetiivi ja akkusatiivi ovat saamessa samannäköiset, ja genetiivin -s
+  // (guoli = the fish's, fiskens) on useimmiten väärä; perusmuoto sopii molempiin
+  if (label && lang !== "fin" && row.pos === "N") tags = tags.filter((tag) => !/^(Sg|Pl)\+Gen$/.test(tag) || !tags.includes(tag.replace("Gen", "Acc")));
+  // Englannin partisiippi: álgán = begun, ei kieltomuodon "(did not) begin"
+  if (label && lang === "eng" && tags.includes("PrfPrc")) tags = tags.filter((tag) => !/ConNeg$/.test(tag));
   if (!tags.length) return "";
   const own = data.meanings.find((m) => m.lang === settings.lang && m.translations);
   let base = (own ? splitList(own.translations) : splitList(data.word[LANGUAGES[settings.lang].col]))[0];
@@ -7289,13 +7616,38 @@ function ocrFormTranslation(row, word) {
 }
 
 function ocrResult(r) {
+  if (!r) return;  // kuvan otto peruttiin: mikään ei ehtinyt muuttua
   setOcrBusy(null);
-  if (!r) { $("ocr-status").textContent = ocr ? ocr.status : ""; return; }  // kuvan otto peruttiin
-  if (r.error) { $("ocr-status").textContent = t(r.error === "noApp" ? "ocrNoApp" : "ocrError"); return; }
+  if (r.error) {
+    // Uusi kuva epäonnistui: edellisen kuvan sanat pois näkyvistä virheen alta (yötesti 24.12.). Kamerasovelluksen
+    // puuttuminen ei koske näkyvää kuvaa, joten se jää.
+    if (r.error !== "noApp") clearOcrResult();
+    $("ocr-status").textContent = t(r.error === "noApp" ? "ocrNoApp" : r.error === "tooSmall" ? "ocrTooSmall" : "ocrError");
+    return;
+  }
+  // Paddle (Ocr.java, 23.12.2026) lukee saman kuvan perään: ML Kitin raaka tulos talteen yhdistämistä varten
+  r.raw = r.words.map((w) => ({ ...w }));
+  uiHasCache.clear(); uiSplitCache.clear();
+  r.words = prepOcrWords(r.words);
+  joinHyphenated(r.words);
+  r.paddle = r.paddle ? "pending" : null;
+  ocr = { r, view: null, words: [], status: t("ocrFinding"), autoDir: true };
+  resetOcrTr();
+  $("ocr-photo").classList.remove("picking"); $("ocr-pick").classList.remove("active"); $("ocr-pick-hint").hidden = true;
+  ocrReturnHash = null;
+  // Kuva näkyviin heti; merkinnät tulevat sanojen haun jälkeen
+  $("ocr-photo").innerHTML = `<img src="${r.image}" alt="">`;
+  $("ocr-photo").dataset.serial = r.serial ?? "";
+  layoutOcr(true);
+  findOcrWords();
+}
+
+// Lukijan sanat haettaviksi: välilyönnillä erotetut kahdeksi, pisteetön ı, li -> ii (ML Kitin ja Paddlen tulokselle)
+function prepOcrWords(words) {
   // Välilyönnin sisältävä "sana" (ML Kit: "lágidit juohke" yhtenä; käyttäjän kuva 2026-11-26) kahdeksi sanaksi:
   // leveys ja keskikohta jaetaan merkkien määrän mukaan kallistus huomioiden
   // Myös virkeraja ilman välilyöntiä (sámegillii.Sámegielat; vino kuvakaappaus 2026-11-26): pieni kirjain, välimerkki, iso
-  r.words = r.words.flatMap((w) => {
+  words = words.flatMap((w) => {
     const parts = (w.t || "").trim().replace(/(\p{Ll})([.,;:!?])(\p{Lu})/gu, "$1$2 $3").split(/\s+/);
     if (parts.length < 2) return [w];
     const total = parts.reduce((n, p) => n + p.length, 0) + parts.length - 1, rad = ((w.a || 0) * Math.PI) / 180;
@@ -7308,23 +7660,105 @@ function ocrResult(r) {
     });
   });
   // Pisteetön ı (Prográmmafıtnodat): ei saamessa, suomessa eikä norjassa, aina i
-  for (const w of r.words) { w.t = w.t.replace(/ı/g, "i"); w.clean = w.t.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ""); }
+  for (const w of words) { w.t = w.t.replace(/ı/g, "i"); w.clean = w.t.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ""); }
   // Iso I ja pieni l näyttävät samalta: kieltoverbi Ii luettiin "li" (sanakirjassa li = huudahdus, käännös "opinto-ohjaaja";
   // käyttäjän kuva 2026-11-20). Saamessa li, Il, lI ja II ovat lähes aina ii; lauseen alussa Ii. Ei norjankielisessä kuvassa (li = rinne).
-  if (!(settings.ocrFrom === "ui" && settings.lang === "nob")) r.words.forEach((w, i) => {
+  if (!(settings.ocrFrom === "ui" && settings.lang === "nob")) words.forEach((w) => {
     if (!/^(li|lI|Il|II)$/.test(w.clean)) return;
     const fixed = w.clean[0] === "I" ? "Ii" : "ii";  // kirjainkoko kuten kuvassa: li -> ii, Il -> Ii
     w.t = w.t.replace(w.clean, fixed); w.clean = fixed;
   });
-  joinHyphenated(r.words);
-  ocr = { r, view: null, words: [], status: t("ocrFinding"), autoDir: true };
-  $("ocr-photo").classList.remove("picking"); $("ocr-pick").classList.remove("active"); $("ocr-pick-hint").hidden = true;
-  ocrReturnHash = null;
-  // Kuva näkyviin heti; merkinnät tulevat sanojen haun jälkeen
-  $("ocr-photo").innerHTML = `<img src="${r.image}" alt="">`;
-  $("ocr-photo").dataset.serial = r.serial ?? "";
-  layoutOcr(true);
-  findOcrWords();
+  return words;
+}
+
+// Paddlen tulos (Ocr.java: ocrPaddleResult, PaddleOCR PP-OCRv6 small): {serial, words: [{t, cx, cy, w, h, a, l}]}.
+// Lukijat yhdistetään (ocr-tutkimus 23.12.2026, testipenkki): saamessa Paddle ensin ja ML Kit varalla, suomessa ja
+// norjassa ML Kit ensin ja Paddle varalla. Ensisijaisen lukijan sana jää, jos se on sanakirjassa tai toinen lukija ei
+// tarjoa parempaa; muuten tilalle tulee samassa kohdassa oleva toisen lukijan sana (tai sanat), jos yksikin niistä
+// on sellaisenaan sanakirjassa. Toisen lukijan sana kohdassa, josta ensisijainen ei löytänyt tekstiä, otetaan
+// sanakirjan sanana, tai mikä tahansa sana, jos ensisijaisella ei ole lähellä yhtään sanaa (B170-003). Sen jälkeen Tesseract lukee yhä tuntemattomat (ocrSecondPass odottaa tätä).
+const PADDLE_FIRST = ["sme", "smn", "sms"];
+function ocrKnownChecker(lang) {
+  if (lang === "sme" || isMinor(lang)) {
+    if (lang !== "sme" && !hasMinor(lang)) return null;
+    const corrector = lang === "sme" ? ocrCorrector() : minorMatcher(lang);
+    const looks = lang === "sme" ? OCR_LOOKALIKES : MINOR_LOOKALIKES[lang];
+    return { known: (c) => [...c].length >= 2 && corrector.correct(c) === [...c.toLowerCase()].map((ch) => looks[ch] || ch).join(""), free: () => corrector.free?.() };
+  }
+  return { known: (c) => [...c].length >= 2 && [c, ...uiOcrVariants(c)].some(uiHas), free: () => {} };
+}
+function ocrInBox(p, w) {
+  const rad = ((w.a || 0) * Math.PI) / 180, dx = p.cx - w.cx, dy = p.cy - w.cy;
+  return Math.abs(dx * Math.cos(rad) + dy * Math.sin(rad)) <= (w.w || 0) / 2 && Math.abs(-dx * Math.sin(rad) + dy * Math.cos(rad)) <= (w.h || 0) / 2;
+}
+function mergeOcrWords(primary, alt, known) {
+  const used = new Set(), out = [], taken = new Set();
+  for (const p of primary) {
+    const over = alt.filter((a) => ocrInBox(a, p) || ocrInBox(p, a));
+    over.forEach((a) => used.add(a));
+    if (!p.clean || known(p.clean) || !over.length) { out.push(p); continue; }
+    // Tuntematon ensisijainen sana: jos yksikin päällekkäisistä toisen lukijan sanoista on sanakirjassa, tilalle tulevat
+    // kaikki ne (kerran kukin). Ennen vaadittiin kaikkien olevan sanakirjassa, ja yksi tuntematon pala piti koko
+    // tuntemattoman rivin (käyttäjän kuvat 23.12.: sanakirjan sanoja 1 325 -> 1 507; testipenkin osumat ennallaan tai paremmat)
+    const good = over.filter((a) => a.clean && known(a.clean));
+    if (good.length) { for (const a of over) if (!taken.has(a)) { taken.add(a); out.push(a); } }
+    else out.push(p);
+  }
+  // Toisen lukijan sana kohdassa, jonka lähellä ensisijaisella ei ole yhtään sanaa (se ei löytänyt sieltä tekstiä:
+  // pieni tai epätarkka teksti, B170-003), otetaan sellaisenaan, vaikkei se ole sanakirjassa; muuten vain sanakirjan sana
+  const near = (a) => primary.some((p) => {
+    const m = Math.max(a.h || 10, p.h || 10);
+    return ocrInBox(a, { ...p, w: (p.w || 0) + 2 * m, h: (p.h || 0) + 2 * m }) || ocrInBox(p, { ...a, w: (a.w || 0) + 2 * m, h: (a.h || 0) + 2 * m });
+  });
+  for (const a of alt) {
+    if (used.has(a) || !a.clean || (!known(a.clean) && near(a))) continue;
+    let at = -1;
+    out.forEach((w, k) => { if (Math.abs(w.cy - a.cy) < (a.h || 10) * 0.5 && w.cx < a.cx && (at < 0 || w.cx > out[at].cx)) at = k; });
+    if (at < 0) out.push(a); else out.splice(at + 1, 0, a);
+  }
+  return out;
+}
+async function ocrPaddleResult(res) {
+  if (!ocr?.r || !res || res.serial !== ocr.r.serial || ocr.r.paddle !== "pending" || ocr.paddleWaiting) return;
+  const o = ocr;
+  // Sanojen haku (findOcrWords, nyt paloissa) ensin kuten ennen; sitten Paddlen sanat muistiin paloissa (B170-004)
+  o.paddleWaiting = true;
+  try {
+    for (let f = o.found; f; f = o.found === f ? null : o.found) await f;
+    const lang = settings.ocrFrom, stale = () => ocr !== o || o.r.paddle !== "pending";
+    if (!stale() && Array.isArray(res.words) && (lang === "sme" || lang === "ui")) await ocrWarm(prepOcrWords(res.words.map((w) => ({ ...w }))), [lang], stale);
+    if (stale()) return;
+  } finally { o.paddleWaiting = false; }
+  const r = ocr.r;
+  r.paddle = "done";
+  r.paddleMs = res.ms;
+  syncOcrRefine();
+  const lang = settings.ocrFrom;
+  const checker = Array.isArray(res.words) && res.words.length ? ocrKnownChecker(lang) : null;
+  if (checker) {
+    try {
+      const mk = prepOcrWords(r.raw.map((w) => ({ ...w }))), pd = prepOcrWords(res.words.map((w) => ({ ...w })));
+      const words = PADDLE_FIRST.includes(lang) ? mergeOcrWords(pd, mk, checker.known) : mergeOcrWords(mk, pd, checker.known);
+      joinHyphenated(words);
+      r.words = words;
+      r.joinsBy = {};
+      r.second = {};
+    } finally { checker.free(); }
+  }
+  // Yhdistetyt sanat muistiin kaikille kielille, joita automaattinen suunta kokeilee (B170-004: ensimmäisessä kuvassa
+  // Paddlen omat sanat tarkistettiin pohjoissaamen korjaimella yhtäjaksoisesti, 11–16 s). Suunnan vaihto tai uusi kuva
+  // kesken: findOcrWords hakee yhdistetyistä sanoista itse.
+  const run = o.findRun;
+  try {
+    await ocrWarm(r.words, ocrWarmLangs(o), () => ocr !== o || o.findRun !== run, r);
+    if (ocr !== o || o.findRun !== run) return;
+    const picked = ocr.picked != null ? ocr.words[ocr.picked] : null;
+    analyzeOcr();
+    if (picked) {
+      const i = ocr.words.findIndex((w) => Math.abs(w.cx - picked.cx) < (picked.h || 10) * 0.5 && Math.abs(w.cy - picked.cy) < (picked.h || 10) * 0.5);
+      if (i >= 0) pickOcrWord(i);
+    }
+  } finally { if (ocr !== o || o.findRun === run) ocrWarmFree(r); }
 }
 
 // Rivin lopussa tavutettu sana (sympo- / siumist, oovdân- / puohtui; uutiskoe 2026-11-18): molemmat palat haetaan
@@ -7354,10 +7788,110 @@ function joinHyphenated(words) {
 
 // Sanojen haku kehän kanssa (uusi kuva tai suunnan vaihto)
 async function findOcrWords() {
-  setOcrBusy(t("ocrFinding"));
-  await nextPaint();
-  if (photoDataMissing()) await ensurePhotoData();  // tulos tuli ennen tiedostojen latausta
-  try { analyzeOcr(); } finally { setOcrBusy(null); }
+  const o = ocr, run = o.findRun = (o.findRun || 0) + 1;
+  let done;
+  o.found = new Promise((res) => (done = res));
+  setOcrBusy("find");
+  try {
+    await nextPaint();
+    const stale = () => ocr !== o || o.findRun !== run;
+    if (stale()) return;
+    if (photoDataMissing()) {  // tulos tuli ennen tiedostojen latausta
+      setOcrBusy("load");
+      await ensurePhotoData();
+      if (stale()) return;
+      setOcrBusy("find");
+    }
+    if (stale()) return;
+    // Nopea suunnan arvaus (24.12.): selvästi suomenkielinen kuva ei aja pohjoissaamen tarkistusta kaikille sanoille
+    o.quickDir = o.autoDir ? await ocrQuickDir(o, stale) : null;
+    if (stale()) return;
+    // Sanojen tarkistus muistiin paloissa ennen analyzeOcr:ää (B170-004): suomenkielinen kuva jumitti näkymän puhelimissa
+    // 35 s yhtäjaksoisesti. analyzeOcr tekee saman tarkistuksen samoilla funktioilla, ja tulokset löytyvät nyt muistista.
+    await ocrWarm(o.r.words, ocrWarmLangs(o), stale, o.r);
+    if (stale()) return;
+    analyzeOcr();
+  } finally {
+    if (ocr !== o || o.findRun === run) ocrWarmFree(o.r);  // vanhentunut haku ei vapauta uudemman tarkistimia
+    if (ocr === o && o.findRun === run) setOcrBusy(null);
+    done();
+  }
+}
+// Kielet, joiden sanatarkistuksen analyzeOcr tekee: valittu kieli ja automaattisessa suunnassa muut ehdokkaat (sama ehto
+// kuin analyzeOcr:ssa: suomea/norjaa ei kokeilla, kun saamen kirjaimia on selvästi). Vain pohjoissaame ja suomi/norja:
+// inarin ja koltan tarkistimet pitävät muistinsa omana olionaan.
+function ocrWarmLangs(o) {
+  if (o.autoDir && o.quickDir) return [o.quickDir];
+  const langs = [settings.ocrFrom];
+  if (o.autoDir) {
+    const letterWords = o.r.words.filter((w) => /\p{L}{2}/u.test(w.clean));
+    const samiShare = letterWords.filter((w) => /[áčđŋšŧžÁČĐŊŠŦŽ]/u.test(w.t)).length / Math.max(1, letterWords.length);
+    langs.push(...ocrSources().filter((l) => l !== settings.ocrFrom && !(l === "ui" && settings.ocrFrom !== "ui" && samiShare >= 0.08)));
+  }
+  return langs.filter((l) => l === "sme" || l === "ui" || (isMinor(l) && hasMinor(l)));
+}
+// Nopea suunnan arvaus (käyttäjä 24.12.): kuvan kieli pohjoissaame, kuvassa ei saamen kirjaimia ja paljon sanoja ->
+// kolme 20 sanan näytettä (alku, keskikohta, loppu). Jos käyttöliittymän kieli (suomi/norja/englanti) löytää näytteistä
+// vähintään 10 sanaa ja nelinkertaisesti pohjoissaameen verrattuna, suunta vaihtuu siihen ilman pohjoissaamen tarkistusta
+// kaikille sanoille (OnePlus: Ylen suomenkielinen kuva ~16 s pohjoissaamen korjaimessa). Muuten tavallinen vertailu
+// (analyzeOcr: kolminkertainen ero koko kuvassa). null = ei arvausta.
+async function ocrQuickDir(o, stale) {
+  if (settings.ocrFrom !== "sme" || !ocrSources().includes("ui") || o.r.words.length < 90) return null;
+  const letterWords = o.r.words.filter((w) => /\p{L}{2}/u.test(w.clean));
+  const samiShare = letterWords.filter((w) => /[áčđŋšŧžÁČĐŊŠŦŽ]/u.test(w.t)).length / Math.max(1, letterWords.length);
+  if (samiShare >= 0.03) return null;
+  const n = o.r.words.length, at = [0, Math.floor(n / 2) - 10, n - 20];
+  const rs = { words: at.flatMap((k) => o.r.words.slice(k, k + 20)) };
+  try {
+    await ocrWarm(rs.words, ["sme", "ui"], stale, rs);
+    if (stale()) return null;
+    const count = (ws) => new Set(ws.map((w) => w.word)).size;
+    const sme = count(ocrMatches(rs, "sme")), ui = count(ocrMatches(rs, "ui"));
+    o.quickCounts = { sme, ui };
+    return ui >= 10 && ui >= 4 * sme ? "ui" : null;
+  } finally { ocrWarmFree(rs); }
+}
+// Käyttämättä jääneet inarin ja koltan tarkistimet pois (tietokantalauseet)
+function ocrWarmFree(r) {
+  for (const m of Object.values(r.minorWarm || {})) m.free();
+  r.minorWarm = {};
+}
+// Kuvan sanojen tarkistus muistiin noin 40 ms:n paloissa, joiden välissä näkymä vastaa: suomi/norja uiHas-muistiin,
+// pohjoissaame korjaimen yhteiseen muistiin (ocrCorrectCache). Samat kutsut kuin ocrMatchesin match ja
+// ocrKnownCheckerin known, joten tulos on sama kuin ennen.
+async function ocrWarm(words, langs, stale, r = null) {
+  const cleans = [...new Set(words.map((w) => w.clean).filter((c) => c && c.length >= 2))];
+  let t0 = performance.now();
+  for (const lang of langs) {
+    const minor = isMinor(lang) && r && !r.minorWarm?.[lang] ? minorMatcher(lang) : null;
+    if (isMinor(lang) && !minor) continue;
+    const corrector = lang === "sme" ? ocrCorrector() : minor;
+    let keep = false;
+    try {
+      minor?.prefetchWords?.(cleans);
+      for (const c of cleans) {
+        if (stale()) return;
+        if (minor) minor.correct(c);
+        else if (corrector) { if (!corrector.correct(c)) { const n = smeSpellNormal(c); if (n !== c) corrector.correct(n); } }
+        else if (![c, ...uiOcrVariants(c)].find(uiHas) && ["fin", "nob"].includes(settings.lang) && /^\p{L}{7,}$/u.test(c)) uiSplitCompound(c);
+        if (performance.now() - t0 > 40) { await new Promise((res) => setTimeout(res, 0)); t0 = performance.now(); }
+      }
+      // Kahdeksi luetut sanat (ocrMatchesin liitos): palat, joista kumpikaan ei ole sana, yhdessä (B170-004: suomenkielisessä
+      // kuvassa lähes joka pari, ja jokainen ajaa sumean haun; dev.11 ensimmäinen kuva 11 s)
+      if (corrector) {
+        const isWord = (x) => { const m = corrector.correct(x) || (lang === "sme" ? corrector.correct(smeSpellNormal(x)) : null); return !!m && (m === x.toLowerCase() || [...x].length >= 4); };
+        for (let i = 0; i + 1 < words.length; i++) {
+          const a = words[i], b = words[i + 1];
+          if (!ocrJoinCandidate(a, b) || isWord(a.clean) || isWord(b.clean)) continue;
+          if (stale()) return;
+          const j = a.clean + b.clean;
+          if (!corrector.correct(j) && lang === "sme") { const n = smeSpellNormal(j); if (n !== j) corrector.correct(n); }
+          if (performance.now() - t0 > 40) { await new Promise((res) => setTimeout(res, 0)); t0 = performance.now(); }
+        }
+      }
+      if (minor) { (r.minorWarm ||= {})[lang] = minor; keep = true; }
+    } finally { if (!keep) corrector?.free(); }
+  }
 }
 
 // Suomen- tai norjankielisen kuvan tunnistusvirheet: tekstintunnistus lukee ä:n usein á:ksi tai ă:ksi (Näytä -> Näytá,
@@ -7372,10 +7906,24 @@ function uiOcrVariants(word) {
 
 let ocrFixedCompoundsBy = {};  // kieli -> Map(kuvan sana -> korjattu yhdyssana)
 const ocrFixedCompound = (w) => ocrFixedCompoundsBy[settings.ocrFrom]?.get(w) || null;
+// Kahdeksi luetun sanan palat (ocrMatches): sanan sisäiset ehdot ilman sanakirjaa; myös ocrWarm käyttää
+function ocrJoinCandidate(a, b) {
+  if (a.joined || b.joined || !a.clean || !b.clean || a.clean === b.clean || !/^\p{Ll}\p{L}*$/u.test(a.clean) || !/^\p{Ll}\p{L}*$/u.test(b.clean)) return false;
+  // Seuraavalla rivillä vasemmalla, tai samalla rivillä kapealla välillä (otsikon iso fontti: buresveadj inguovllu)
+  const nextLine = b.cy > a.cy + (a.h || 10) * 0.6 && b.cx < a.cx;
+  const sameLine = Math.abs(b.cy - a.cy) < (a.h || 10) * 0.4 && a.w && b.w && b.cx > a.cx && (b.cx - b.w / 2) - (a.cx + a.w / 2) < (a.h || 10) * 0.6;
+  if (!(nextLine || sameLine) || a.clean.length < 3 || b.clean.length < 3) return false;
+  // Välimerkki palojen välissä (pilkku, piste, lainausmerkki) erottaa aina kaksi sanaa: buggeluossabuođus, iige
+  // liitettiin yhdeksi (buggeluossa + buođu + siige; käyttäjän kuva 2026-11-26)
+  return !(/[^\p{L}]$/u.test(a.t) || /^[^\p{L}]/u.test(b.t));
+}
 // Kuvan sanat valitun suunnan mukaan; suunnan vaihto laskee ne uudelleen samasta kuvasta
 function ocrMatches(r, from) {
   if (isMinor(from) && !hasMinor(from)) return [];
-  const corrector = from === "sme" ? ocrCorrector() : isMinor(from) ? minorMatcher(from) : null;
+  // Inarin ja koltan tarkistin ocrWarmista (B170-004): sama olio, jonka muistissa kuvan sanat jo ovat; vain kerran
+  const warmed = r.minorWarm?.[from];
+  if (warmed) delete r.minorWarm[from];
+  const corrector = from === "sme" ? ocrCorrector() : isMinor(from) ? warmed || minorMatcher(from) : null;
   const cache = new Map();
   // Tämän suunnan yhdistämät palat (buresveadj + inguovllu). Ei muuteta kuvan sanoja (r.words): automaattinen suunnan
   // valinta kokeilee useaa kieltä, ja pohjoissaamen yhdistämä ain + tuájáreh jäi muuten inarin sanoiksi (oikea kuva
@@ -7386,7 +7934,7 @@ function ocrMatches(r, from) {
     if (clean.length < 2) return null;
     // Epänormatiivinen asu (komiššuvdna -> kommišuvdna, 12.12.): normatiivisella, jos sellaisenaan ei tunnisteta
     if (corrector) { const c = corrector.correct(clean), n = from === "sme" && !c ? smeSpellNormal(clean) : clean; return c || (n !== clean ? corrector.correct(n) : c); }
-    if (!cache.has(clean)) cache.set(clean, [clean, ...uiOcrVariants(clean)].find((v) => uiRows(v).length)?.toLowerCase() || null);
+    if (!cache.has(clean)) cache.set(clean, [clean, ...uiOcrVariants(clean)].find(uiHas)?.toLowerCase() || null);
     return cache.get(clean);
   };
   // Kahdeksi luettu sana (buresveadj / inguovllu: otsikossa tai rivin lopussa ilman tavuviivaa; OnePlus
@@ -7397,14 +7945,7 @@ function ocrMatches(r, from) {
       // Vain pienellä alkavat palat: isolla alkava on yleensä nimi, ja jokainen kokeilu ajaa sumean haun (hidas)
       // Jo yhdistettyä palaa ei yhdistetä uudelleen: sanat haetaan samasta kuvasta uudestaan (suunnan vaihto, toinen
       // luku), ja muuten buresveadj + inguovllu + guovlostivra kasvoi yhdeksi sanaksi (testipenkki 2026-11-20)
-      if (a.joined || b.joined || joins.has(a) || joins.has(b) || !a.clean || !b.clean || a.clean === b.clean || !/^\p{Ll}\p{L}*$/u.test(a.clean) || !/^\p{Ll}\p{L}*$/u.test(b.clean)) continue;
-      // Seuraavalla rivillä vasemmalla, tai samalla rivillä kapealla välillä (otsikon iso fontti: buresveadj inguovllu)
-      const nextLine = b.cy > a.cy + (a.h || 10) * 0.6 && b.cx < a.cx;
-      const sameLine = Math.abs(b.cy - a.cy) < (a.h || 10) * 0.4 && a.w && b.w && b.cx > a.cx && (b.cx - b.w / 2) - (a.cx + a.w / 2) < (a.h || 10) * 0.6;
-      if (!(nextLine || sameLine) || a.clean.length < 3 || b.clean.length < 3) continue;
-      // Välimerkki palojen välissä (pilkku, piste, lainausmerkki) erottaa aina kaksi sanaa: buggeluossabuođus, iige
-      // liitettiin yhdeksi (buggeluossa + buođu + siige; käyttäjän kuva 2026-11-26)
-      if (/[^\p{L}]$/u.test(a.t) || /^[^\p{L}]/u.test(b.t)) continue;
+      if (joins.has(a) || joins.has(b) || !ocrJoinCandidate(a, b)) continue;
       // Pala, joka on sana sellaisenaan tai korjattuna, jää omaksi sanakseen; paitsi kolmikirjaiminen vain korjattuna
       // löytyvä (eandal + ige: ige -> iige olisi sana, mutta oikea on eandaliige)
       const isWord = (x) => { const m = match(x); return !!m && (m === x.toLowerCase() || [...x].length >= 4); };
@@ -7432,13 +7973,17 @@ function ocrLangChanged() {
   ocrLangDirty = false;
   ocr.status = ocr.statusOf();
   $("ocr-bubble").hidden = true;
+  for (const w of ocr.words) w.gloss = null;  // käännöslaput uudella kielellä
+  ocrTrBuilt = null;
   layoutOcr(false);
+  buildOcrTr();
+  showOcrTr();
 }
 if ($("ocr-view")) new MutationObserver(() => { if (ocrLangDirty && !$("ocr-view").hidden) ocrLangChanged(); })
   .observe($("ocr-view"), { attributes: true, attributeFilter: ["hidden"] });
 function analyzeOcr() {
   const { r } = ocr;
-  let words = ocrMatches(r, settings.ocrFrom), switched = false;
+  let words = null, switched = false;
   // Uusi kuva: kokeillaan myös toista suuntaa ja vaihdetaan siihen, jos se löytää selvästi enemmän sanoja (vähintään 3
   // ja kolminkertaisesti): saamenkielinen kirja, kun suunta on Suomi -> Saame (sattumaosuma "varas" ei riitä).
   // Käyttäjän oma suunnan vaihto ei käännä takaisin.
@@ -7452,7 +7997,15 @@ function analyzeOcr() {
   const isSkolt = skolt >= 3 && skolt >= letterWords.length * 0.08;
   // Koltan aineisto mukana: koltta on yksi tunnistettavista kielistä; muuten vain ilmoitus
   const skoltUnsupported = isSkolt && !minorOn("sms");
-  if (ocr.autoDir && r.words.length && !skoltUnsupported) {
+  const quick = ocr.autoDir && ocr.quickDir && !skoltUnsupported ? ocr.quickDir : null;
+  ocr.quickDir = null;
+  if (quick) {
+    settings.ocrFrom = quick;
+    saveSettings();
+    switched = true;
+  }
+  words = ocrMatches(r, settings.ocrFrom);
+  if (ocr.autoDir && !quick && r.words.length && !skoltUnsupported) {
     let best = null;
     const candidates = ocrSources();
     // Saamen kirjaimia (á č đ ŋ š ŧ ž) selvästi: suomeksi lukemista ei kokeilla (OnePlus: 1,7 s turhaan)
@@ -7479,7 +8032,8 @@ function analyzeOcr() {
   // kuvan kieleksi -> linkki asetuksiin. Ei vaihdeta eikä oteta mitään käyttöön automaattisesti.
   const share = (re) => letterWords.filter((w) => re.test(w.t)).length / Math.max(1, letterWords.length);
   const hint = isSkolt && !minorOn("sms") ? "sms" : settings.ocrFrom !== "smn" && !minorOn("smn") && share(/â/iu) >= 0.08 ? "smn" : null;
-  showOcrHint(hint && !hintDismissed[hint] ? hint : null);
+  const foreign = hint || ocrSamiShare(letterWords) >= 0.03 ? null : ocrForeignLang(letterWords);
+  showOcrHint([hint, foreign].find((x) => x && !hintDismissed[x]) || null);
   ocr.langsKey = settings.ocrLangs.join();
   applyOcrLook();
   const found = new Set(words.map((w) => w.word)).size;
@@ -7493,7 +8047,7 @@ function analyzeOcr() {
   // näyttää osat saamennoksineen. Muut tuntemattomat suomen sanat jäävät merkitsemättä.
   const finCompounds = settings.ocrFrom === "ui" && ["fin", "nob"].includes(settings.lang)
     ? r.words.filter((w) => !at.has(`${w.cx},${w.cy}`) && /^\p{L}{7,}$/u.test(w.clean))
-      .map((w) => { const finParts = settings.lang === "nob" ? splitNbCompound(w.clean) : splitFinCompound(w.clean); return finParts && { ...w, word: w.clean.toLowerCase(), unknown: true, finParts }; })
+      .map((w) => { const finParts = uiSplitCompound(w.clean); return finParts && { ...w, word: w.clean.toLowerCase(), unknown: true, finParts }; })
       .filter(Boolean)
     : [];
   // Isolla alkava tuntematon sana keskellä virkettä on yleensä nimi tai vieras sana (Microsoft, Riestola, Toppari):
@@ -7520,8 +8074,10 @@ function analyzeOcr() {
   // uudelleen dekoodasi sen joka kerta (puhelimen grafiikkamuisti +45 Mt, Samsung 2026-11-20) ja välähti.
   const photo = $("ocr-photo"), img = photo.querySelector("img");
   const marks = ocr.words.map((w, i) => `<div class="ocr-word${w.unknown ? " unknown" : ""}${w.cap ? " cap" : ""}" data-i="${i}"></div>`).join("");
+  $("ocr-view").classList.toggle("has-known", ocr.words.some((w) => !w.unknown));
+  ocrTrBuilt = null;
   if (img && r.serial != null && photo.dataset.serial === String(r.serial)) {
-    photo.querySelectorAll(".ocr-word").forEach((el) => el.remove());
+    photo.querySelectorAll(".ocr-word, .ocr-tr").forEach((el) => el.remove());
     img.insertAdjacentHTML("afterend", marks);
   } else {
     photo.innerHTML = `<img src="${r.image}" alt="">` + marks;
@@ -7529,7 +8085,9 @@ function analyzeOcr() {
   }
   $("ocr-view").classList.remove("empty");
   layoutOcr(!ocr.view);
+  buildOcrTr();
   ocrSecondPass();
+  syncOcrRefine();
 }
 
 // Toinen luku (2026-11-20): pohjois- ja inarinsaamen sanat, joita ei löytynyt sanakirjasta, luetaan uudelleen
@@ -7539,9 +8097,22 @@ function analyzeOcr() {
 // Koltta ja suomi jäävät ML Kitille (Tesseract-malli lukee niitä huonommin).
 const SECOND_LANGS = ["sme", "smn"];
 const SECOND_SHORT = { sme: ["ja", "jo", "ii", "de", "go", "ge", "mu", "du", "su", "ná", "dá", "ma"], smn: ["ja", "jo", "ij", "le", "ko", "mo"] };
+// Kaikki kolme lukijaa (ML Kit, Paddle, Tesseract) pois muistista heti, kun kuva on luettu loppuun (käyttäjä 23.12.):
+// Paddle vie lukiessaan satoja megatavuja, eikä sitä pidetä ladattuna seuraavaa kuvaa odottamassa. Seuraava kuva,
+// kääntö tai kielen vaihto lataa tarvittavan lukijan uudelleen (Ocr.java: release).
+function ocrRelease() {
+  const r = ocr?.r;
+  if (!r || r.serial == null || r.paddle === "pending" || Object.values(r.second || {}).includes("running")) return;
+  window.SatniOcr?.release?.(r.serial);
+}
 function ocrSecondPass() {
+  ocrSecondStart();
+  ocrRelease();
+}
+function ocrSecondStart() {
   const api = window.SatniOcr, r = ocr?.r, lang = settings.ocrFrom;
   if (!api?.second || !r || r.serial == null || !SECOND_LANGS.includes(lang) || (lang !== "sme" && !hasMinor(lang))) return;
+  if (r.paddle === "pending") return;  // Paddlen tulos ensin (ocrPaddleResult), sitten tuntemattomat Tesseractille
   r.second ||= {};
   if (r.second[lang]) return;
   // Löydetyt sanat ja yhdyssanaksi selitetyt (válmmaštallanmuttu: osat näkyvät jo kuplassa) jäävät ennalleen
@@ -7551,9 +8122,7 @@ function ocrSecondPass() {
     && !w.joined && !r.joinsBy?.[lang]?.has(w) && /^[\p{L}ʹ'-]+$/u.test(w.clean) && /\p{L}{3}/u.test(w.clean) && w.t.includes(w.clean)).slice(0, 80);
   if (!list.length) { r.second[lang] = "done"; return; }
   r.second[lang] = "running";
-  ocr.secondNote = ` · ${t("ocrSecond")}`;
-  ocr.status += ocr.secondNote;
-  $("ocr-status").textContent = ocr.status;
+  syncOcrRefine();
   api.second(JSON.stringify({ serial: r.serial, lang, words: list.map(({ w, i }) => ({ i, cx: w.cx, cy: w.cy, w: w.w, h: w.h, a: w.a || 0 })) }));
 }
 // Tesseractin tulos: {serial, lang, words: [{i, t}]}. Kuva tai suunta on voinut vaihtua odottaessa.
@@ -7577,9 +8146,8 @@ function ocrSecondResult(res) {
   const r = ocr.r, lang = res.lang;
   if (!r.second || r.second[lang] !== "running") return;
   r.second[lang] = "done";
-  const note = ocr.secondNote || "";
-  ocr.secondNote = "";
-  if (note) ocr.status = ocr.status.replace(note, "");
+  ocrRelease();
+  syncOcrRefine();
   let changed = 0;
   if ((lang === "sme" || hasMinor(lang)) && Array.isArray(res.words)) {
     const corrector = lang === "sme" ? ocrCorrector() : minorMatcher(lang);
@@ -7662,8 +8230,163 @@ function layoutOcr(reset) {
       transform: `translate(-50%, -50%) rotate(${w.a || 0}deg)`,
     });
   }
+  layoutOcrTr(k);
   if (reset || !ocr.view) ocr.view = { s: 1, x: 0, y: 0 };
   applyOcrView();
+  syncOcrRefine();
+}
+
+// Käännös kuvan päällä (käyttäjä 24.12.): painike "Näytä käännös" näyttää jokaisen löydetyn sanan ensimmäisen
+// käännöksen lappuna sanan päällä (placeOcrTr); alkuperäinen näkyy, kun käännös on pois. Pohjassa pitäminen näyttää
+// käännökset siksi aikaa, napautus jättää ne näkyviin (toinen napautus piilottaa). Sana sanalta, ei lauseen käännös:
+// lauseet kääntää edelleen Poimi lause. Laput eivät ota kosketuksia vastaan, joten sanaa voi napauttaa niiden läpi.
+let ocrTrSticky = false, ocrTrHeld = false, ocrTrBuilt = null, ocrTrRun = 0;
+const ocrTrShown = () => ocrTrSticky || ocrTrHeld;
+function resetOcrTr() {
+  ocrTrSticky = ocrTrHeld = false;
+  ocrTrBuilt = null;
+  $("ocr-photo")?.querySelectorAll(".ocr-tr").forEach((el) => el.remove());
+  showOcrTr();
+}
+function showOcrTr() {
+  const on = ocrTrShown(), b = $("ocr-trans");
+  $("ocr-view").classList.toggle("tr-on", on);
+  if (!b) return;
+  b.setAttribute("aria-pressed", ocrTrSticky);
+  // Teksti vaihtuu vain tarvittaessa: Firefox hylkäsi kosketuksen loput tapahtumat, kun sormen alla oleva teksti vaihtui
+  const label = b.querySelector("b"), text = t(ocrTrSticky ? "ocrTrHide" : "ocrTrShow");
+  if (label.textContent !== text) label.textContent = text;
+  if (on) {
+    // Zoomattu, kun laput olivat piilossa: koot nyt
+    if (ocrTrBuilt && ocr?.base && ocr.r && (ocr.view?.s || 1) !== ocrTrScale) layoutOcrTr(ocr.base.w / ocr.r.width);
+    buildOcrTr();
+  }
+  syncOcrRefine();
+}
+// Kuvan sanan käännös: virkkeen alussa iso kirjain ei tee tavallisesta sanasta nimeä (– Lea somá = On hauska), kuten
+// lausenäkymässä. Sama glossi sanan paneelissa ja lapussa.
+function ocrWordGloss(w) {
+  if (w.gloss) return w.gloss;
+  w.gloss = ocrGloss(w.word, ocrOrig(w));
+  if (settings.ocrFrom === "sme" && w.gloss.prop && ocr?.r) {
+    const ws = ocr.r.words, i = ws.findIndex((x) => x.cx === w.cx && x.cy === w.cy);
+    if (i === 0 || i > 0 && (/[.!?;–—]["”»)]*$|^-+$/.test(ws[i - 1].t || "") || /^[–—-]/.test(ws[i].t || ""))) w.gloss = sentStartGloss(w.word, w.gloss) || w.gloss;
+  }
+  return w.gloss;
+}
+// Lapun teksti on sama käännös kuin sanan paneelissa: kuvan muoto (lea = on, ei "olla"), ensimmäinen vaihtoehto ilman
+// sulkeita. Yhdyssana, jota ei ole sanakirjassa (juovladoaibma), osistaan ≈-merkillä kuten paneelissa ja lausenäkymässä:
+// korpuksesta vahvistettu yhtenä sanana, muuten osat erikseen (≈ joulu + toimi). Nimet ja kieliopin selitteet
+// ("3rd pers. sing. …") ilman lappua.
+function ocrLabelText(w) {
+  const clean = (x) => (x || "").split(/ \/ (?![^()]*\))/).flatMap((y) => y.split(/[,;]\s*(?![^()]*\))/)).map((y) => y.replace(/\s*\([^)]*\)\s*/g, " ").trim())
+    .find((y) => y && !/^-|-$/.test(y) && !/\bneg\. verb|\b(p|pers)\. (sing|pl)/i.test(y)) || "";
+  const fromParts = (parts) => {
+    const info = parts ? compoundPartsInfo(parts, { named: capWord(w.clean || "") && !!w.cap }) : null;
+    return info?.trans && !/\[/.test(info.trans) ? `≈ ${info.trans.trim()}` : "";
+  };
+  if (w.finParts) {
+    const tr = w.finParts.map((p) => clean(ocrGloss(p.word).trans));
+    return tr.every(Boolean) ? `≈ ${tr.join(" + ")}` : "";
+  }
+  const lang = settings.ocrFrom, split = () => (!sentCanSplit() || [...w.word].length < 6 ? null
+    : isMinor(lang) ? splitMinorCompound(lang, w.word)?.map((x) => x.stem) : splitCompound(w.word));
+  if (w.unknown) return w.cap ? "" : fromParts(w.fuzzyParts || split());
+  const g = ocrWordGloss(w);
+  if (isPersonGloss(g)) return "";
+  let text = clean(glossText(g));
+  // Norjan verbimuodon persoona pois: tekijä on kuvassa omana sananaan (son lea = han er, ei "han han/hun er")
+  if (g.pos === "V") text = text.replace(/^(jeg|du|han\/hun|vi|dere|de|I|you|he\/she|we|they)( \(2\))? (?=\S)/, "");
+  // Englannin sanakirjamuodon alku pois: to speak, a language
+  if (ocrTo() === "eng") text = text.replace(g.pos === "V" ? /^(to|has) (?=\S)/i : /^(to|an?) (?=\S)/i, "");
+  return text || (g.trans ? "" : fromParts(split()));
+}
+// Laput rakennetaan heti, kun kuva on luettu, taustalla pienissä paloissa (käännöshaku on sanaa kohden muutama
+// tietokantakysely), jotta Näytä käännös vastaa heti: OnePlussalla kolmen sekunnin pito näytti vain kolme ensimmäistä riviä
+// (puhelintesti 24.12.). Taustalla vuoro on lyhyt ja odottaa, kun kuvaa siirretään; painettaessa täysi vauhti ja
+// "Käännetään sanoja…" (syncOcrRefine).
+let ocrTrBusy = false;
+async function buildOcrTr() {
+  if (!ocr?.words?.length || ocrTrBuilt === ocr.words) return;
+  const o = ocr, words = o.words, photo = $("ocr-photo"), run = ++ocrTrRun;
+  const stale = () => ocr !== o || ocrTrBuilt !== words || ocrTrRun !== run;
+  ocrTrBuilt = words;
+  ocrTrBusy = true;
+  syncOcrRefine();
+  ocrTrProbe();
+  ocrTrScale = o.view?.s || 1;
+  photo.querySelectorAll(".ocr-tr").forEach((el) => el.remove());
+  try {
+    // Tauko jo ennen ensimmäistä palaa ja sitten ajan mukaan: painallus vastaa heti myös hitaassa puhelimessa (B170-006)
+    let until = 0;
+    for (let i = 0; i < words.length; i++) {
+      if (performance.now() >= until) {
+        if (ocrTrShown()) await nextPaint();
+        else do {
+          await new Promise((res) => setTimeout(res, 25));
+          // Kuva suljettu tai lause auki: jatketaan, kun käännös pyydetään (showOcrTr) tai kuva luetaan uudelleen
+          if (!stale() && !ocrTrShown() && ($("ocr-view").hidden || document.hidden)) { ocrTrBuilt = null; return; }
+        } while (!stale() && !ocrTrShown() && o.touching);
+        // Uusi kuva, uudet sanat tai kielen vaihto kesken: vanha rakennus loppuu, ettei lappuja tule kahteen kertaan
+        if (stale()) return;
+        until = performance.now() + (ocrTrShown() ? 30 : 12);
+      }
+      const w = words[i], k = o.base ? o.base.w / o.r.width : 1, first = ocrLabelText(w);
+      if (!first) continue;
+      const el = document.createElement("div");
+      el.className = "ocr-tr";
+      el.dataset.i = i;
+      el.append(Object.assign(document.createElement("span"), { textContent: first }));
+      photo.append(el);
+      placeOcrTr(el, w, k);
+    }
+  } finally { if (ocrTrRun === run) { ocrTrBusy = false; syncOcrRefine(); } }
+}
+// Lappu peittää oman sanansa (käyttäjä 24.12.: "Cover the words"; sanan alla laput peittivät tiheässä tekstissä seuraavan
+// rivin ja toisensa) eikä ulotu naapurisanan päälle. Pitkä käännös pienenee sanan levyiseksi, mutta näytöllä enintään
+// OCR_TR_MIN pikseliin; loppu katkeaa (…). Zoomatessa rajaa verrataan näkyvään kokoon, joten lähempää koko käännös mahtuu.
+// Teksti mitataan canvasilla, jotta laput eivät pakota asettelua jokaisen sanan kohdalla.
+// Kirjasin on aina 20 px, ja koko lappu skaalataan: Androidin WebView ei piirrä alle 6 px:n tekstiä ja kertoo koon
+// laitteen fonttikoolla (textZoom, MainActivity), jolloin pieni lappu ei mahtuisi. ocrTrZoom = mitattu kerroin.
+const OCR_TR_MIN = 7, OCR_TR_FONT = 20;
+let ocrTrCtx = null, ocrTrScale = 1, ocrTrTimer = 0, ocrTrZoom = 1;
+function ocrTrProbe() {
+  const el = document.createElement("div"), text = "Käännösnäyte sana";
+  el.className = "ocr-tr";
+  el.style.cssText = `width:auto;padding:0;left:0;top:0;overflow:visible;font-size:${OCR_TR_FONT}px`;
+  el.textContent = text;
+  $("ocr-view").append(el);
+  const z = el.offsetWidth / (ocrTrWidth(text) * OCR_TR_FONT);
+  el.remove();
+  ocrTrZoom = z > 0.3 && z < 5 ? z : 1;
+}
+function ocrTrWidth(text) {  // leveys fonttikoon kerrannaisena
+  if (!ocrTrCtx) {
+    ocrTrCtx = document.createElement("canvas").getContext("2d");
+    ocrTrCtx.font = `600 100px ${getComputedStyle($("ocr-view")).fontFamily}`;
+  }
+  return ocrTrCtx.measureText(text).width / 100;
+}
+function placeOcrTr(el, w, k) {
+  // Vasemmalle hieman yli sanan reunan: tunnistuksen laatikko alkaa usein ensimmäisen kirjaimen kohdalta, ja sen reuna jäi
+  // näkyviin ("Iminä"; puhelintesti 24.12.). Alle puolet sanavälistä, joten edellinen sana ei peity.
+  const h = w.h * k * 1.15, pad = Math.min(5, w.h * k * 0.14), W = w.w * k + 2 + pad, s = ocr.view?.s || 1;
+  const fit = (W - 3) / (ocrTrWidth(el.textContent) * 1.02);
+  const fs = Math.min(20, h * 0.66, Math.max(OCR_TR_MIN / s, fit)), q = fs / (OCR_TR_FONT * ocrTrZoom);
+  Object.assign(el.style, { left: `${w.cx * k}px`, top: `${w.cy * k}px`, width: `${W / q}px`, height: `${h / q}px`, fontSize: `${OCR_TR_FONT}px`,
+    transform: `translate(-50%, -50%) rotate(${w.a || 0}deg) translateX(${-pad / 2}px) scale(${q})` });
+}
+// Zoomaus: kirjasinkoot uudelleen vasta eleen tauottua
+function ocrTrZoomed() {
+  if ((ocr.view?.s || 1) === ocrTrScale || !ocrTrBuilt || !ocrTrShown()) return;
+  clearTimeout(ocrTrTimer);
+  ocrTrTimer = setTimeout(() => { if (ocr?.base && ocr.r) layoutOcrTr(ocr.base.w / ocr.r.width); }, 120);
+}
+function layoutOcrTr(k) {
+  if (!ocr?.words) return;
+  ocrTrScale = ocr.view?.s || 1;
+  if (ocrTrBuilt) ocrTrProbe();
+  for (const el of $("ocr-photo").querySelectorAll(".ocr-tr")) { const w = ocr.words[el.dataset.i]; if (w) placeOcrTr(el, w, k); }
 }
 
 // Suuntapainike (Saame → Suomi), merkintätapa ja väri asetuksista
@@ -7672,7 +8395,7 @@ const OCR_COLORS = ["#e11d48", "#facc15", "#2563eb", "#16a34a"];
 // ⋯-paneeli (ja kielipainike): kuvan kieli ja käännöskieli siruina, norjan kohdalla "pohjoissaamen kautta"
 function renderOcrSettings() {
   const chips = (kind, codes, cur) => codes.map((c) => {
-    const note = kind === "to" && settings.ocrFrom === "smn" && c === "nob" ? t("ocrViaSmeShort")
+    const note = kind === "to" && settings.ocrFrom === "smn" && (c === "nob" || c === "eng") ? t("ocrViaSmeShort")
       : kind === "to" && settings.ocrFrom === "sms" && c === "sme" ? t("ocrViaFinShort") : "";
     return `<button role="radio" aria-checked="${c === cur}" data-${kind}="${c}" class="os-chip${c === cur ? " on" : ""}">` +
       `<span>${esc(ocrLangName(c))}</span>${note ? `<small>${esc(note)}</small>` : ""}</button>`;
@@ -7709,6 +8432,8 @@ function setOcrLangs(from, to) {
   if (!ocr) return;
   if (fromChanged) { ocr.autoDir = false; showOcrHint(null); findOcrWords(); return; }
   for (const w of ocr.words) { w.gloss = null; w.cands = null; }
+  ocrTrBuilt = null;
+  buildOcrTr();
   if (ocr.picked != null) pickOcrWord(ocr.picked);
 }
 // ⇄: pohjoissaame -> suomi/norja vaihtuu suomi/norja -> pohjoissaame ja päinvastoin; pohjoissaame <-> inari
@@ -7730,10 +8455,24 @@ async function swapOcrLangs() {
     }
     return setOcrLangs("smn", "sme");
   }
-  if (settings.lang === "eng" && from === "sme") return to === "smn" ? setOcrLangs("smn", "sme") : undefined;
   if (from === "sme") return to === "smn" ? setOcrLangs("smn", "sme") : setOcrLangs("ui", "sme");
   if (from === "ui") return setOcrLangs("sme", settings.lang);
   return to === "sme" ? setOcrLangs("sme", from === "smn" ? "smn" : settings.lang) : setOcrLangs("ui", "sme");
+}
+// Suomen-, norjan- tai englanninkielinen kuva, kun sovelluksen kieli on toinen: lähes kaikki sanat jäivät tuntemattomiksi
+// ilman selitystä (puhelintesti 24.12.). Tunnistus yleisistä pikkusanoista, joita ei ole saamessa eikä toisissa näistä.
+const FOREIGN_WORDS = {
+  fin: "että on ei oli ovat myös mutta kun joka mukaan sekä tai kuin hän jos niin vain se ole tämä olla voi mitä eivät jo sen",
+  nob: "og er det på som av ikke jeg har til med den vi han hun ble var skal fra også eller når vil seg om",
+  eng: "the and of is was are with this that have from not you which has were they their been will would",
+};
+const ocrSamiShare = (ws) => ws.filter((w) => /[áčđŋšŧžÁČĐŊŠŦŽ]/u.test(w.t)).length / Math.max(1, ws.length);
+function ocrForeignLang(letterWords) {
+  if (letterWords.length < 8) return null;
+  const ws = letterWords.map((w) => (w.clean || "").toLowerCase()), n = {};
+  for (const [l, list] of Object.entries(FOREIGN_WORDS)) { const set = new Set(list.split(" ")), hits = ws.filter((w) => set.has(w)); n[l] = new Set(hits).size >= 3 && hits.length >= ws.length * 0.08 ? hits.length : 0; }
+  const best = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+  return n[best] && best !== settings.lang && n[best] >= 3 * Math.max(...Object.keys(n).filter((l) => l !== best).map((l) => n[l])) ? best : null;
 }
 // Vihje kuvan yläpuolella: kieli näyttää olevan inarin- tai koltansaamea, mutta sitä ei ole valittu kuvan kieleksi.
 // Asetukset avaa Työkalut-sivun valokuvahaun kielet; × piilottaa vihjeen tämän käynnistyksen ajaksi.
@@ -7767,14 +8506,14 @@ const smnOn = () => minorOn("smn");
 const ocrSources = () => ["sme", ...MINOR.filter(minorOn), "ui"];  // 09.12.: myös englanniksi (englanninkielinen kuva -> saame)
 const targetOn = (c) => c === settings.lang || settings.ocrTargets.includes(c);
 function ocrTargets(from) {
-  const all = from === "sme" ? [...(settings.lang === "eng" ? ["eng"] : []), "fin", "nob", "smn"] : from === "smn" ? ["fin", "sme", "nob"] : from === "sms" ? ["fin", "nob", "sme"] : ["sme"];
+  const all = from === "sme" ? ["fin", "nob", "eng", "smn"] : from === "smn" ? ["fin", "sme", "nob", "eng"] : from === "sms" ? ["fin", "nob", "sme"] : ["sme"];
   const ts = all.filter(targetOn).sort((a, b) => (b === settings.lang) - (a === settings.lang));
   return ts.length ? ts : [all[0]];
 }
 function ocrTo() {
   const ts = ocrTargets(settings.ocrFrom);
   if (ts.includes(settings.ocrTo)) return settings.ocrTo;
-  return isMinor(settings.ocrFrom) ? (settings.lang === "nob" ? "nob" : "fin") : ts[0];
+  return isMinor(settings.ocrFrom) ? (ts.includes(settings.lang) ? settings.lang : "fin") : ts[0];
 }
 const ocrLangName = (code) => (code === "ui" ? t("ocrLangs")[settings.lang] : t("ocrLangs")[code]);
 function applyOcrLook() {
@@ -7812,7 +8551,7 @@ function ocrReport() {
   openCtxReport({ place: "photo", word: w.word, lines: [
     ["lang", `${ocrLangName(settings.ocrFrom)} → ${ocrLangName(ocrTo())}`],
     ["base", g?.lemma || ""],
-    ["shown", g ? [g.form, g.trans, g.alt?.text].filter(Boolean).join(" · ") : parts || t("ocrUnknown")],
+    ["shown", g ? [g.formTo || g.form, g.trans, g.alt?.text].filter(Boolean).join(" · ") : parts || t("ocrUnknown")],
     ["via", via ? viaText(via) : ""],
     // Toinen luku vaihtoi sanan: ML Kitin alkuperäinen luku mukaan (sekin voi olla oikein)
     ["read", w.mlkit ? `ML Kit: ${w.mlkit} → Tesseract: ${w.clean}` : ""],
@@ -7850,10 +8589,10 @@ function pickOcrWord(i) {
   photo.querySelector(".picked")?.classList.remove("picked");
   ocr.picked = i;
   const w = i == null ? null : ocr.words[i];
-  if (!w) { ocr.picked = null; bubble.hidden = true; return; }
+  if (!w) { if (ocr) { ocr.picked = null; restoreOcrView(); } bubble.hidden = true; return; }
   photo.querySelector(`[data-i="${i}"]`)?.classList.add("picked");
   if (w.unknown) { pickUnknownOcrWord(w); return; }
-  if (!w.gloss) w.gloss = ocrGloss(w.word, ocrOrig(w));
+  ocrWordGloss(w);
   // Rivi = saamen sana ja sen käännös: ensin kuvan muoto (beavddis  pöydässä / pöydästä), alla himmeämpänä perusmuoto
   // (beavdi  pöytä). Perusmuotoinen sana yhdellä rivillä; jos muotoa ei voi kääntää, ylärivillä on vain saamen sana.
   // Enintään kaksi muotoa (mus = minulla / minulta …): loput näkyvät sanakortilla
@@ -7865,7 +8604,7 @@ function pickOcrWord(i) {
     return parts.slice(0, 3).map(esc).join(" /<wbr> ") + (parts.length > 3 ? ` <span class="b-more">…</span>` : "");
   };
   const g = w.gloss;
-  let big = g.lemma ? g.form || g.trans : g.trans;
+  let big = glossText(g);
   // Kaksiosainen nimi (Elli-Marja, Biret-Iŋgá): koko nimi ja "nimi" kuten lausenäkymässä, ei loppuosaa "marja – naisen
   // nimi" (yötesti 2026-11-21, Samsung)
   const twoPartName = /^\p{Lu}\p{L}*-\p{Lu}\p{L}+$/u.test(w.clean || "") && g.prop && (!g.trans || /(nimi|navn|name)\b/i.test(g.trans));
@@ -7876,20 +8615,23 @@ function pickOcrWord(i) {
     const info = parts ? compoundPartsInfo(parts) : null;
     if (info?.trans) big = `≈ ${info.trans}`;
   }
-  const base = g.lemma ? `<div class="sh-base"><span class="sh-lab">${esc(t("ocrBaseForm"))}</span> <b>${esc(g.lemma)}</b>${g.form ? ` · ${short(g.trans)}` : ""}</div>` : "";
-  const alt = g.alt ? `<div class="sh-note">${esc(t("ocrAlso"))}: ${esc(g.alt.text)}${g.alt.lemma ? ` (${esc(g.alt.lemma)})` : ""}</div>` : "";
+  // Sanakortin linkki näkyy linkkinä kuten muualla sovelluksessa (käyttäjä 24.12.): perusmuoto, tai sana itse, kun se on
+  // jo perusmuoto; myös toisen merkityksen perusmuoto avaa korttinsa
+  const link = (attr, text) => `<button type="button" class="sh-link base-link" ${attr} title="${esc(t("sentOpen"))}">${esc(text)}</button>`;
+  const base = g.lemma ? `<div class="sh-base"><span class="sh-lab">${esc(t("ocrBaseForm"))}</span> ${link(`data-open="1"`, g.lemma)}${g.formTo || g.form ? ` · ${short(g.trans)}` : ""}</div>` : "";
+  const alt = g.alt ? `<div class="sh-note">${esc(t("ocrAlso"))}: ${esc(g.alt.text)}${g.alt.lemma ? ` (${link(`data-alt="1"`, g.alt.lemma)})` : ""}</div>` : "";
   const via = g.via ? `<div class="sh-note">${esc(viaText(g.via))}</div>` : "";
   bubble.innerHTML = `<div class="sh-handle"></div><div class="sh-body">` +
-    `<div class="sh-head"><div class="sh-title" data-open="1"><div class="sh-word">${esc(twoPartName ? w.clean : w.word)}</div>${twoPartName ? "" : base}</div>` +
-    `<button type="button" class="b-speak sh-speak" aria-label="${esc(t("listen"))}" ${g.say ? "" : "hidden"}>${SPEAK_ICON}</button></div>` +
+    `<div class="sh-head"><div class="sh-title" data-open="1"><div class="sh-word">${base && !twoPartName ? esc(w.word) : link(`data-open="1"`, twoPartName ? w.clean : w.word)}</div>${twoPartName ? "" : base}</div>` +
+    `<button type="button" class="b-speak sh-speak" aria-label="${esc(t("listen"))}" ${g.say ? "" : "hidden"}>${SPEAK_ICON}</button>` +
+    `<button type="button" class="sh-open" data-open="1" aria-label="${esc(t("sanastoCard"))}" title="${esc(t("sanastoCard"))}">${OPEN_ICON}</button></div>` +
     `<div class="sh-tr" data-open="1">${big ? short(big) : "–"}</div>${alt}${via}</div>` + ocrSheetActions(true);
   bubble.setAttribute("aria-label", twoPartName ? w.clean : w.word);
   bubble.hidden = false;
   revealOcrWord();
 }
-// Paneelin alarivi: Sanakirja (tunnettu sana), Poimi lause, Korjaa (pohjois- ja inarinsaame), Ilmoita virheestä
+// Paneelin alarivi (sanakortti aukeaa ylärivin sinisestä painikkeesta kuten sanastoissa, käyttäjä 24.12.): Poimi lause, Korjaa (pohjois- ja inarinsaame), Ilmoita virheestä
 const SH_ICONS = {
-  open: `<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h12"/>`,
   pick: `<path d="M4 7h16M4 12h16M4 17h10"/>`,
   fix: `<path d="M4 20h4L19 9l-4-4L4 16v4z"/>`,
   split: `<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>`,
@@ -7899,7 +8641,7 @@ const SH_ICONS = {
 const shIcon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SH_ICONS[k]}</svg>`;
 function ocrSheetActions(known) {
   const b = (attr, icon, label) => `<button type="button" ${attr}>${shIcon(icon)}<span>${esc(label)}</span></button>`;
-  return `<div class="sh-actions">` + (known ? b(`data-open="1"`, "open", t("sentOpen")) : "") + b(`data-act="pick"`, "pick", t("sentPick")) +
+  return `<div class="sh-actions">` + b(`data-act="pick"`, "pick", t("sentPick")) +
     (known && sentCanSplit() ? b(`data-act="fix"`, "fix", t("ocrFix")) : "") + b(`data-report="1"`, "report", t("ocrReportShort")) + `</div>`;
 }
 // Valittu sana näkyviin paneelin ja yläpalkin väliin: kuvaa siirretään vain, jos sana jäisi paneelin alle
@@ -7910,9 +8652,20 @@ function revealOcrWord() {
   const top = s.top + ($(".ocr-top")?.offsetHeight || 0) + 8, bottom = sheet.getBoundingClientRect().top - 12;
   if (b.top >= top && b.bottom <= bottom) return;
   const want = bottom > top ? (top + bottom) / 2 : top;
+  if (!ocr.reveal || ocr.reveal.y1 !== ocr.view.y) ocr.reveal = { x: ocr.view.x, y: ocr.view.y, s: ocr.view.s };
   ocr.view.y += want - (b.top + b.bottom) / 2;
   // Kuvan reunat eivät rajoita tätä siirtoa (alin rivi saa nousta paneelin yläpuolelle)
+  Object.assign(ocr.reveal, { x1: ocr.view.x, y1: ocr.view.y });
   $("ocr-photo").style.transform = `translate(${ocr.view.x}px, ${ocr.view.y}px) scale(${ocr.view.s})`;
+}
+// Paneeli kiinni: kuva takaisin siihen, mistä se siirtyi paneelin tieltä (puhelintesti 24.12.: yläreuna jäi yläpalkin alle),
+// ellei käyttäjä ole sillä välin siirtänyt tai zoomannut kuvaa
+function restoreOcrView() {
+  const v = ocr.view, r = ocr.reveal;
+  ocr.reveal = null;
+  if (!r || !v || !ocr.base || v.x !== r.x1 || v.y !== r.y1 || v.s !== r.s) return;
+  v.x = r.x; v.y = r.y;
+  applyOcrView();
 }
 
 // Tuntematon sana: enintään kolme lähintä saamen sanaa (yksi kirjain eri, puuttuu tai liikaa) ja muokkaa-painike,
@@ -7942,10 +8695,11 @@ function pickUnknownOcrWord(w) {
     w.cands = settings.ocrFrom === "sme" ? ocrRepairs(w.word, capWord(w.clean)) : [];
     // Yhdyssana, jota ei ole sanakirjassa: osat omille riveilleen (almmustahttin + ortnega)
     w.parts = settings.ocrFrom === "sme" ? w.fuzzyParts || splitCompound(w.word) : null;
-    if (w.parts) w.cands = [...w.cands.slice(0, 1), ...w.parts.map((part) => {
+    const partInfo = w.parts ? compoundPartsInfo(w.parts, { named: capWord(w.clean || "") }).parts : [];
+    if (w.parts) w.cands = [...w.cands.slice(0, 1), ...w.parts.map((part, k) => {
       // Yhdysmuoto (geaidno): käännös ja haku perusmuodolla (geaidnu)
       const base = cmpLemma.get(part), g = ocrGloss(base || part);
-      return { word: part, open: base, trans: (g.lemma ? g.form || g.trans : g.trans).split(" / ").slice(0, 2).join(" / "),
+      return { word: part, open: base, trans: glossText(g).split(" / ").slice(0, 2).join(" / ") || partInfo[k]?.trans || "",
         lemma: base || g.lemma || "", part: true };
     })];
   }
@@ -8128,7 +8882,7 @@ function ocrRepairs(word, capital = false) {
     if (fold(v) === fold(w) || v.length < 2 || (!capital && /^\p{Lu}/u.test(v))) continue;
     const g = ocrGloss(v);
     if (!g.trans) continue;
-    const trans = (g.lemma ? g.form || g.trans : g.trans).split(" / ").slice(0, 2).join(" / ");
+    const trans = glossText(g).split(" / ").slice(0, 2).join(" / ");
     out.push({ word: v, trans, lemma: g.lemma || "" });
     if (out.length >= 3) break;
   }
@@ -8235,6 +8989,25 @@ function ocrSentenceAround(rIndex) {
 // Lauseesta puuttuu verbi (käyttäjä 2026-11-30: Nieida lávlu = "Tyttö laulu", guoddá = "patja"): sana, joka on myös
 // subjektin kanssa kongruoiva finiittinen verbimuoto, luetaan verbiksi. Subjekti on lauseen ensimmäinen persoonapronomini
 // tai nominatiivissa oleva substantiivi, ja verbi tulee sen jälkeen. Ilman subjektia ei arvata. Vain pohjoissaame.
+// (sentStartGloss: virkkeen ensimmäinen sana isolla ei ole nimi, jos sillä on tavallinen käännetty lukutapa; käyttäjätesti
+// 2026-11-30: Soffá guoras = "Soffá äärellä", Lea mihá = "Lea melko". Paikannimi omalla käännöksellään (Háldi = Halti)
+// säilyy yleensä; ensisijaisesti henkilönnimi (selite "naisen nimi") tai käännöksetön.) Palauttaa korvaavan glossin tai null.
+const isPersonGloss = (g) => !!g.prop && (!g.trans || /(nimi|navn|name)\b/i.test(g.trans));
+function sentStartGloss(word, g) {
+  if (!g.prop) return null;
+  const lw = (word || "").toLowerCase(), g2 = ocrGloss(lw, lw);
+  if (!g2.id || g2.prop || !g2.trans) return null;
+  const place = !isPersonGloss(g);
+  // Vain kun pieni asu on itse hakusana (soffá) tai hyvin yleisen sanan muoto (lea = leat); ei nimiä, jotka ovat
+  // harvinaisen sanan muotoja (Máhtte ei "osasivat", Elle ei "elivät")
+  const freq = (id) => (id ? all("SELECT freq FROM dictionary WHERE id = ?", [id])[0]?.freq || 0 : 0), f2 = freq(g2.id);
+  // Käännetty paikannimi (Háldi = Halti) väistyy vain yli 20 kertaa yleisemmälle sanalle (norjaksi Gielda = kommune, ei
+  // Kildin; Juovllain = jul, ei Juladalen; Jávri = innsjø, ei Horsnesvatnet; kaikki 86 muotoa katsottu 24.12.)
+  if (place) return f2 >= 1000 && f2 > 20 * freq(g.id) ? g2 : null;
+  if (!g2.lemma || f2 >= COMMON_WORD) return g2;
+  // Käännöksetön paikannimi väistyy selvästi yleisemmän sanan muodolle (Juovllain = jouluina, ei Juovla; käyttäjän kuva 24.12.)
+  return !g.trans && f2 >= 1000 && f2 > 5 * freq(g.id) ? g2 : null;
+}
 const SENT_FINITE = /^(Ind|Cond|Pot)\+/;  // ei imperatiivia (johtalus = "kulkekoon")
 function sentVerbPass(rows) {
   if (settings.ocrFrom !== "sme") return;
@@ -8247,16 +9020,8 @@ function sentVerbPass(rows) {
     start = i + 1;
     if (clause.length < 2) continue;
     const gl = clause.map((x) => glossOf(x.w));
-    // Virkkeen ensimmäinen sana isolla ei ole nimi, jos sillä on tavallinen käännetty lukutapa (käyttäjätesti 2026-11-30:
-    // Soffá guoras = "Soffá äärellä", Lea mihá = "Lea melko")
-    // Paikannimi omalla käännöksellään (Háldi = Halti) säilyy; vain henkilönnimi (selite "naisen nimi") tai käännöksetön
-    if (gl[0].prop && (!gl[0].trans || /(nimi|navn|name)\b/i.test(gl[0].trans))) {
-      const lw = (clause[0].w.word || "").toLowerCase(), g2 = ocrGloss(lw, lw);
-      // Vain kun pieni asu on itse hakusana (soffá) tai hyvin yleisen sanan muoto (lea = leat); ei nimiä, jotka ovat
-      // harvinaisen sanan muotoja (Máhtte ei "osasivat", Elle ei "elivät")
-      const f2 = g2.id ? (all("SELECT freq FROM dictionary WHERE id = ?", [g2.id])[0]?.freq || 0) : 0;
-      if (g2.id && !g2.prop && g2.trans && (!g2.lemma || f2 >= COMMON_WORD)) { clause[0].w.gloss = g2; gl[0] = g2; }
-    }
+    // Virkkeen ensimmäinen sana isolla ei ole nimi, jos sillä on tavallinen käännetty lukutapa (sentStartGloss)
+    { const g2 = sentStartGloss(clause[0].w.word, gl[0]); if (g2) { clause[0].w.gloss = g2; gl[0] = g2; } }
     // Adjektiivi ilman perässä tulevaa nominia ja ilman leat-verbiä ei ole predikatiivi: jos sama asu on substantiivin
     // paikallissija, illatiivi, komitatiivi tai essiivi, substantiivina (Mii mannat ihttin vuovdái = metsään, ei "metsäinen")
     const lem = (g, x) => g.lemma || (x.w.word || "").toLowerCase();
@@ -8540,7 +9305,7 @@ function sentTokensInner(raw) {
           if (lg.id) {
             tok.ctx = sentWordCtx(lg, lastPart);
             tok.ctx.nobPrefix = info.prefix != null ? info.prefix.trim() : info.trans.split(" + ").slice(0, -1).join(" + ");
-            tok.cmpJoin = false; tok.opts = [lg.trans ? String(lg.form || lg.trans).split(" / ")[0].split(", ")[0] : info.trans.split(" + ").pop()];
+            tok.cmpJoin = false; tok.opts = [lg.trans ? String(lg.form || lg.trans).split(" / ")[0].split(/,\s*(?![^()]*\))/)[0] : info.trans.split(" + ").pop()];
           }
         }
       }
@@ -10459,7 +11224,8 @@ function nobPref(w, word = "") {
 // oikeuteen: ihmisten käännökset; suomen voi on myös imperfekti)
 const SENT_FIN_VERB_PREF = { "sáhttit": "voida" };
 function sentVerbForms(g, word, prev, prevLemma, negFar = false) {
-  if (!g.id || !FORM_PHRASES[settings.lang]) return null;
+  // Englanniksi lauseen muodot tekee smeEngRealize (lauseet-en.js) perusmuodoista
+  if (!g.id || settings.lang === "eng" || !FORM_PHRASES[settings.lang]) return null;
   const data = loadWord(g.id);
   if (data.word.pos !== "V") return null;
   const stem = fold(word);
@@ -11153,7 +11919,7 @@ function minorPartInfo(lang, raw, fz) {
 function lastNoun(g, word, last) {
   if (!g.id) return g;
   // Käännöskielen sarake (ennen aina suomi: norjan lauseeseen tuli "pukkellaks patoutuma"; 2026-11-26)
-  const tl = ["fin", "nob"].includes(ocrTo()) ? ocrTo() : settings.lang, col = (LANGUAGES[tl] || LANGUAGES.fin).col;
+  const tl = ["fin", "nob", "eng"].includes(ocrTo()) ? ocrTo() : settings.lang, col = (LANGUAGES[tl] || LANGUAGES.fin).col;
   // Viimeinen osa, joka on itse substantiivin perusmuoto (dikšun = hoito), ennen toisen sanan taivutusmuotoa
   // (dikšu + essiivi = hoitona -> potilaan hoitona)
   if (last && g.lemma) {
@@ -11207,7 +11973,7 @@ function compoundPartsInfo(parts, opts = {}) {
     // Englanniksi osa ilman sanakirjan englantia: Wiktionaryn taulukot takaperin norjan/suomen merkityksen kautta
     // (hoteallabargit = hotel + worker; ihmisten tekemiä, ei konekäännöstä; yötyö 09.12.)
     if (!g.trans && settings.lang === "eng" && typeof senRevGloss === "function") { const rg = senRevGloss(g.lemma || base || p) || (typeof senSurfaceGloss === "function" ? senSurfaceGloss(p) : null); if (rg) g = { ...g, trans: rg.replace(/^to /, ""), form: "" }; }
-    let trans = ((last && g.form ? g.form.split(" / ").pop() : g.trans) || "").split(", ")[0].replace(/\s*\([^)]*\)/g, "").replace(/^≈\s*/, "").trim();
+    let trans = ((last && g.form ? g.form.split(" / ").pop() : g.trans) || "").split(/,\s*(?![^()]*\))/)[0].replace(/\s*\([^)]*\)/g, "").replace(/^≈\s*/, "").trim();
     let cands = splitList(g.trans || "").map((x) => x.replace(/\s*\([^)]*\)/g, "").replace(/^≈\s*/, "").trim()).filter(Boolean).slice(0, 3);
     // Alkuosan pohjasanat (der_base): váralašvuođa -> váralaš (vaarallinen), várra (vaara); valinta korpuksen mukaan
     // (vaara + tiedote = vaaratiedote). Vain, jos osalla ei ole omaa suomennosta: vertailussa sanakirjan 10 624
@@ -11254,7 +12020,7 @@ function compoundPartsInfo(parts, opts = {}) {
     return ps.length > 0 && ps.every((pp) => pp === "Num" || pp === "Pron") && !own.some((pp) => pp === "N" || pp === "A");
   })();
   if (sep) {
-    const words = out.map((x) => { const g = ocrGloss(x.word); return ((g.lemma ? g.form || g.trans : g.trans) || x.trans || `[${x.word}]`).split(" / ")[0].split(", ")[0].trim(); });
+    const words = out.map((x) => { const g = ocrGloss(x.word); return ((g.lemma ? g.form || g.trans : g.trans) || x.trans || `[${x.word}]`).split(" / ")[0].split(/,\s*(?![^()]*\))/)[0].trim(); });
     return { parts: out.map((x, k) => ({ ...x, trans: words[k] })), word: out.map((x) => x.word).join(" "), trans: words.join(" "), separate: true };
   }
   // Suomeksi: osien merkitys ja liitos sen mukaan, mikä on suomea; viimeinen osa saman muodon mukaan kuin ennen
@@ -11468,7 +12234,7 @@ function sentTranslationInner() {
   let words = sent.toks.map((tok) => [sentWordText(tok), tok.punct]);
   // Saame -> englanti (Lause): verbin persoona, kielto, pronominien sijat, omistus (lauseet-en.js)
   // 09.12.: myös kuvan lauseessa (Poimi lause englanniksi; ilman kerrosta Tatoeba 32.7, sen kanssa 64.6)
-  if (settings.lang === "eng" && (sent?.lause || settings.ocrFrom === "sme") && typeof smeEngRealize === "function") { try { words = smeEngRealize(sent.toks, words); } catch (e) { /* sanoittain */ } }
+  if ((sent?.lause ? settings.lang === "eng" : settings.ocrFrom === "sme" && ocrTo() === "eng") && typeof smeEngRealize === "function") { try { words = smeEngRealize(sent.toks, words); } catch (e) { /* sanoittain */ } }
   // Sanan edessä ollut avaava merkki (sulku, lainausmerkki) seuraavan näkyvän sanan eteen (Son boahtá (gč. govva 2) = (ks. kuva 2))
   if (words.length === sent.toks.length) sent.toks.forEach((tok, i) => {
     if (!tok.lead) return;
@@ -11804,7 +12570,7 @@ function renderSentSugs(text) {
       if (hits == null || run !== sentWildRun || !$("sent-sugs")) return;
       const list = hits.map((h) => {
         if (isMinor(lang)) { const row = minorRows(lang, h)[0]; return { word: h, trans: row ? (splitList(minorTranslation(lang, row, ocrTo()))[0] || "") : "" }; }
-        const g = ocrGloss(h); return { word: h, trans: ((g.lemma ? g.form || g.trans : g.trans) || "").split(" / ")[0].split(", ")[0] };
+        const g = ocrGloss(h); return { word: h, trans: ((g.lemma ? g.form || g.trans : g.trans) || "").split(" / ")[0].split(/,\s*(?![^()]*\))/)[0] };
       });
       show(list.length ? list : [{ word: raw, trans: "", keep: true }]);
     });
@@ -11823,7 +12589,7 @@ function renderSentSugs(text) {
   const hy = raw.match(/^(.+-)([^-]+)$/u), pre = hy ? hy[1] : "", w = (hy ? hy[2] : raw).toLowerCase();
   if (w) {
     const g = lang === "ui" ? null : ocrGloss(w);
-    if (g?.trans) out.push({ word: w, trans: (g.lemma ? g.form || g.trans : g.trans).split(" / ")[0].split(", ")[0] });
+    if (g?.trans) out.push({ word: w, trans: (g.lemma ? g.form || g.trans : g.trans).split(" / ")[0].split(/,\s*(?![^()]*\))/)[0] });
     if (lang === "sme") {
       // Järjestys: sanakirjan sana, sumea haku (sleađgapoasttat -> šleađgapoasttat, coahkkinbalvalusa -> čoahkkin +
       // bálvalusa), lähimmät sanat, viimeisenä kuvan kirjaimin jaettu (coahkkin + balva + lusa oli ennen ensimmäisenä
@@ -11833,13 +12599,13 @@ function renderSentSugs(text) {
       if (f && !out.some((o) => o.word === f.word)) {
         const fg = f.parts ? null : ocrGloss(f.word);
         out.push(f.parts
-          ? { word: f.word, parts: f.parts.join(" + "), trans: f.parts.map((x) => (ocrGloss(cmpLemma.get(x) || x).trans || x).split(", ")[0]).join(" + ") }
-          : { word: f.word, trans: ((fg.lemma ? fg.form || fg.trans : fg.trans) || "").split(" / ")[0].split(", ")[0] });
+          ? { word: f.word, parts: f.parts.join(" + "), trans: f.parts.map((x) => (ocrGloss(cmpLemma.get(x) || x).trans || x).split(/,\s*(?![^()]*\))/)[0]).join(" + ") }
+          : { word: f.word, trans: ((fg.lemma ? fg.form || fg.trans : fg.trans) || "").split(" / ")[0].split(/,\s*(?![^()]*\))/)[0] });
       }
       for (const c of ocrRepairs(w, false)) if (!out.some((o) => o.word === c.word)) out.push({ word: c.word, trans: c.trans.split(" / ")[0] });
       const parts = splitCompound(w);
       if (parts && !(f?.parts && f.parts.join("+") === parts.join("+")))
-        out.push({ word: w, trans: parts.map((x) => (ocrGloss(cmpLemma.get(x) || x).trans || x).split(", ")[0]).join(" + "), parts: parts.join(" + ") });
+        out.push({ word: w, trans: parts.map((x) => (ocrGloss(cmpLemma.get(x) || x).trans || x).split(/,\s*(?![^()]*\))/)[0]).join(" + "), parts: parts.join(" + ") });
     } else if (isMinor(lang) && hasMinor(lang)) {
       // Sumea haku ensin (kaksoiskirjain, väärin luettu yhdyssana), sitten kuvan kirjaimin jaettu
       const fz = minorFuzzySearch(lang), f = fz.search(w);
@@ -12043,7 +12809,7 @@ document.addEventListener("click", (e) => {
     if (suppressClickAt) suppressClickUntil = 0;
   }
 }, true);
-function openOcrWord(cand = null) {
+function openOcrWord(cand = null, alt = null) {
   const w = ocr.words[ocr.picked];
   suppressClickUntil = Date.now() + 700; suppressClickAt = null;
   $("ocr-view").hidden = true;
@@ -12055,8 +12821,8 @@ function openOcrWord(cand = null) {
     return;
   }
   // Sama sana kuin kuplassa (Máhte avaa nimen, ei verbiä máhttit)
-  const q = w.gloss?.query || w.word;
-  const index = w.gloss?.id ? queryDatabase(q).findIndex((r) => r.id === w.gloss.id) : 0;
+  const q = alt?.lemma || w.gloss?.query || w.word, id = alt ? alt.id : w.gloss?.id;
+  const index = id ? queryDatabase(q).findIndex((r) => r.id === id) : 0;
   search(q, Math.max(index, 0));
   ocrReturnHash = location.hash;
 }
@@ -12078,6 +12844,7 @@ function applyOcrView() {
   v.x = clamp(v.x, ocr.base.w * v.s, stage.clientWidth);
   v.y = top + clamp(v.y - top, ocr.base.h * v.s, stage.clientHeight - top);
   $("ocr-photo").style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.s})`;
+  ocrTrZoomed();
 }
 
 // Kosketus: yksi sormi siirtää, kaksi zoomaa sormien välistä kohtaa. Napautus sanaan avaa kuplan, kuplan
@@ -12095,6 +12862,7 @@ function ocrSheetTap(target) {
   else if (act === "pick") pickSentence();
   else if (act === "search") openOcrWord(null);
   else if (target.closest("[data-cand]")) openOcrWord(target.closest("[data-cand]").dataset.cand);
+  else if (target.closest("[data-alt]")) openOcrWord(null, ocr.words[ocr.picked].gloss.alt);
   else if (target.closest("[data-open]")) openOcrWord();
 }
 function bindOcrGestures() {
@@ -12164,6 +12932,7 @@ function bindOcrGestures() {
     if (!ocr) return;
     stage.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, local(e));
+    if (ocr) ocr.touching = true;
     if (ocr.select) {
       if (pointers.size === 1) {
         const lp = local(e);
@@ -12219,6 +12988,7 @@ function bindOcrGestures() {
   });
   const end = (e) => {
     pointers.delete(e.pointerId);
+    if (ocr) ocr.touching = pointers.size > 0;
     if (!pointers.size) { scrollBox = null; inSheet = false; }
     prev = pointers.size === 2 ? pinch() : null;
     press(null);
@@ -12268,7 +13038,7 @@ function bindOcrGestures() {
 // --- Lisenssit ---
 // Kaikissa versioissa samat tiedostot (web/licenses/); työpöytäversion build lisää Pythonin ja Debian-kirjastojen
 // lisenssit kansioon licenses/desktop/ ja niiden luettelon tiedostoon files.txt
-const LICENSE_FILES = ["NOTICES.txt", "GPL-3.0.txt", "LGPL-3.0.txt", "LGPL-2.1.txt", "CC-BY-4.0.txt", "CC-BY-SA-4.0.txt", "CC-BY-3.0.txt", "MPL-2.0.txt", "Apache-2.0.txt",
+const LICENSE_FILES = ["NOTICES.txt", "GPL-3.0.txt", "LGPL-3.0.txt", "LGPL-2.1.txt", "CC-BY-4.0.txt", "CC-BY-SA-4.0.txt", "CC-BY-3.0.txt", "MPL-2.0.txt", "Apache-2.0.txt", "ONNXRuntime-ThirdPartyNotices.txt",
   "../vendor/LICENSE-sql.js.txt"];
 // Kiitos auttajille (ei lahjoittajia, käyttäjä 2026-12-02): yleiset ryhmät ilman nimiä ja erityismaininnat, joissa vain
 // ihmisiä, jotka ovat antaneet luvan nimeensä. n = nimi, r = rooli kielittäin (valinnainen). Tyhjä lista ei näy.
@@ -12360,7 +13130,7 @@ function renderOcrOpts() {
     `${box("data-ocr-lang", "smn", settings.ocrLangs.includes("smn"))}${box("data-ocr-lang", "sms", settings.ocrLangs.includes("sms"), unchecked)}</div>` +
     `<p class="muted small">${esc(t("ocrLangsNote"))}</p>` +
     `<div class="ocr-opts-head">${esc(t("ocrTargetsTitle"))}</div>` +
-    `<div class="ocr-opts-row">${["fin", "nob", "sme", "smn"].map((c) => box("data-ocr-target", c, targetOn(c), "", c === settings.lang)).join("")}</div>`;
+    `<div class="ocr-opts-row">${["fin", "nob", "eng", "sme", "smn"].map((c) => box("data-ocr-target", c, targetOn(c), "", c === settings.lang)).join("")}</div>`;
 }
 // Nopeustesti (käyttäjä 11.12.): käännetään oma saamenkielinen näyteteksti tyhjällä sanavälimuistilla ja arvioidaan
 // jokaisen rajan kesto tällä laitteella (aika merkkiä kohden x raja). Välimuisti tyhjennetään vain mittauksen ajaksi.
@@ -12429,8 +13199,7 @@ function applyExperimental() {
   if (!settings.exp.ocr) $("ocr-view").hidden = true;
   // Lausekääntäjä (lauseet.js): painike yläpalkkiin kameran ja sanastojen viereen. Toimii vain suomeksi, joten
   // norjankielisessä käyttöliittymässä se piilotetaan kokonaan (asetus säilyy, palaa suomeksi vaihdettaessa).
-  // Englanniksi (2026-11-21): taivutusmuotojen käännöksiä ei ole (FORM_PHRASES vain suomi ja norja); englannin
-  // konekäännökset näkyvät englanniksi tai kun englanti on Muut kielet -kohdassa
+  // Englannin konekäännökset näkyvät englanniksi tai kun englanti on Muut kielet -kohdassa
   if ($("exp-tabletr-row")) $("exp-tabletr-row").hidden = !FORM_PHRASES[settings.lang];
   if ($("exp-engmt-row")) $("exp-engmt-row").hidden = settings.lang !== "eng";  // muuten alakohtana englannin alla
   if ($("lause-btn")) {
@@ -12488,10 +13257,32 @@ function bindOcr() {
   $("ocr-btn").onclick = openOcr;
   $("ocr-camera").onclick = () => scanPhoto("camera");
   $("ocr-gallery").onclick = () => scanPhoto("gallery");
+  // Näytä käännös: pohjassa = näkyy siksi aikaa, napautus = jää päälle / pois (showOcrTr)
+  {
+    const b = $("ocr-trans");
+    let t0 = 0, wasSticky = false;
+    // Kesto tapahtumien omista aikaleimoista: pääsäikeen viive ei tee napautuksesta pitoa (B170-006). Peruuntunut
+    // kosketus (pointercancel) ei ole napautus.
+    const up = (e) => {
+      if (!ocrTrHeld) return;
+      ocrTrHeld = false;
+      if (e.type === "pointerup" && e.timeStamp - t0 < 350) ocrTrSticky = !wasSticky;
+      showOcrTr();
+    };
+    b.onpointerdown = (e) => {
+      if (e.button) return;
+      t0 = e.timeStamp; wasSticky = ocrTrSticky; ocrTrHeld = true;
+      try { b.setPointerCapture(e.pointerId); } catch (err) { /* ei kaappausta */ }
+      showOcrTr();
+    };
+    b.onpointerup = b.onpointercancel = up;
+    b.oncontextmenu = (e) => e.preventDefault();
+    b.onclick = (e) => { if (e.detail === 0) { ocrTrSticky = !ocrTrSticky; showOcrTr(); } };  // näppäimistö
+  }
   // Kääntö 90 astetta (Ocr.java: rotate): kuva tunnistetaan uudelleen. Sivuttain oleva teksti käännetään myös
   // automaattisesti, joten painikkeita tarvitaan vain, jos automaattinen kääntö ei osu.
   for (const [id, deg] of [["ocr-rotate-left", -90], ["ocr-rotate-right", 90]]) {
-    $(id).onclick = () => { if (!ocr || !window.SatniOcr.rotate) return; $("ocr-settings").hidden = true; setOcrBusy(t("ocrWorking")); window.SatniOcr.rotate(deg); };
+    $(id).onclick = () => { if (!ocr || !window.SatniOcr.rotate) return; $("ocr-settings").hidden = true; resetOcrTr(); setOcrBusy("scan"); window.SatniOcr.rotate(deg); };
   }
   // Valintatilassa Androidin reunan Takaisin-ele pois (Ocr.edgeGuard); yksi tarkkailija kattaa kaikki tavat sulkea kuva
   let edgeGuardOn = false;
@@ -12549,7 +13340,7 @@ function bindOcr() {
   $("ocr-offer").onclick = (e) => {
     const b = e.target.closest("[data-hint]");
     if (!b) return;
-    if (b.dataset.hint === "settings") openOcrSettings();
+    if (b.dataset.hint === "settings") { if (FOREIGN_WORDS[$("ocr-offer").dataset.lang]) { $("ocr-view").hidden = true; openSettings(); } else openOcrSettings(); }
     else { hintDismissed[$("ocr-offer").dataset.lang] = true; showOcrHint(null); }
   };
   $("ocr-style-seg").onclick = (e) => {
@@ -13342,11 +14133,6 @@ async function main() {
   bindOcr();
   renderSidebar();
   if (FIRST_RUN) showFirstRun();
-  if (channelNotice) {  // BETA: kerran ilmoitus päälle kytketyistä; ensikäynnistyksellä kielen valinnan jälkeen
-    // Viive: jaetun linkin ikkuna ehtii auki ensin, ja ilmoitus odottaa sen sulkemista
-    if ($("first-run").open) $("first-run").addEventListener("close", () => setTimeout(showChannelNotice, 1200), { once: true });
-    else setTimeout(showChannelNotice, 1200);
-  }
 
   // Service worker vain verkkosivuna (PWA); työpöytä- ja Android-sovellus lukevat tiedostot omasta paketistaan
   if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !IS_ANDROID) {
@@ -13401,6 +14187,13 @@ async function main() {
   if (!(pendingShared && openShared(pendingShared))) routeFromHash();
   if (!location.hash) $("search").focus();
   showMenuTip();
+  if (channelNotice) {  // BETA: kerran ilmoitus päälle kytketyistä; ensikäynnistyksellä kielen valinnan jälkeen
+    // Vasta kun sanakirja on auki (käyttäjä 24.12.): ilmoitus peitti latausvirheen Yritä uudelleen -painikkeen. Epäonnistunut
+    // lataus jättää merkinnän (satni-channel-notice) odottamaan. Viive: jaetun linkin ikkuna ehtii auki ensin, ja ilmoitus
+    // odottaa sen sulkemista
+    if ($("first-run").open) $("first-run").addEventListener("close", () => setTimeout(showChannelNotice, 1200), { once: true });
+    else setTimeout(showChannelNotice, 1200);
+  }
   if (typeof puuMigrate === "function") setTimeout(puuMigrate, 1000);
   setTimeout(typoPreload, 4000);  // kirjoitusvirhe-ehdotusten sanalistat taustalla
   // Omistusliitemuodot taustalla (Android natiivisti, työpöydällä sql.js); verkossa vasta tarvittaessa (pxRetry)

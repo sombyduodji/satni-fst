@@ -179,8 +179,19 @@ ORD_TENS = {1: "logát", 2: "guoktelogát", 3: "golbmalogát", 4: "njealljelogá
             7: "čiežalogát", 8: "gávccilogát", 9: "ovccilogát"}
 FI_UNITS = ["", "ensimmäinen", "toinen", "kolmas", "neljäs", "viides", "kuudes", "seitsemäs", "kahdeksas", "yhdeksäs"]
 FI_UNITS_C = ["", "yhdes", "kahdes", "kolmas", "neljäs", "viides", "kuudes", "seitsemäs", "kahdeksas", "yhdeksäs"]
-NB_ORD = ["", "første", "andre", "tredje", "fjerde", "femte", "sjette", "sjuende", "åttende", "niende", "tiende", "ellevte",
-          "tolvte", "trettende", "fjortende", "femtende", "sekstende", "syttende", "attende", "nittende", "tjuende"]
+NB_UNITS = ["", "første", "andre", "tredje", "fjerde", "femte", "sjette", "sjuende", "åttende", "niende", "tiende", "ellevte",
+            "tolvte", "trettende", "fjortende", "femtende", "sekstende", "syttende", "attende", "nittende"]
+NB_TENS = ["", "", "tjue", "tretti", "førti", "femti", "seksti", "sytti", "åtti", "nitti"]
+
+
+def nb_ord(n):
+    if n < 20:
+        return NB_UNITS[n]
+    if n < 100:
+        return ("tjuende" if n == 20 else NB_TENS[n // 10] + "ende") if n % 10 == 0 else NB_TENS[n // 10] + NB_UNITS[n % 10]
+    if n < 200:
+        return "hundrede" if n == 100 else "hundreog" + nb_ord(n - 100)
+    return "tusende"
 
 
 def card(n):
@@ -247,7 +258,7 @@ def numbers():
             problems.append(f"järjestysluku {n}: {cands[n]} ei vahvistunut")
         e, oe = entry(c, "Num"), entry(o, "A") if o else None
         rows.append({"n": n, "card": c, "card_id": e[0] if e else None, "ord": o, "ord_id": oe[0] if oe else None,
-                     "fi_ord": fi_ord(n), "nb_ord": NB_ORD[n] if n < len(NB_ORD) else ""})
+                     "fi_ord": fi_ord(n), "nb_ord": nb_ord(n)})
     return rows
 
 

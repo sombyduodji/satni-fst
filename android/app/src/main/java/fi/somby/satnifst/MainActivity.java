@@ -493,6 +493,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (ocr != null) ocr.resumed();  // B170-005
         DrillService.resend();  // näyttö takaisin päälle: harjoituskortti vastaamaan soittoa
     }
 
@@ -668,6 +669,16 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
         goBackOrFinish();  // Android 12 ja vanhemmat
+    }
+
+    /** Sovellus taustalle (TRIM_MEMORY_UI_HIDDEN) tai muisti vähissä (RUNNING_LOW, RUNNING_CRITICAL): tekstintunnistuksen lukijat pois muistista
+     *  (käyttäjä 23.12.), jottei Android sulje sovellusta taustalla. Seuraava kuva lataa ne uudelleen. */
+    @Override
+    public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level >= TRIM_MEMORY_RUNNING_LOW && ocr != null) {
+            ocr.trim();
+        }
     }
 
     @Override

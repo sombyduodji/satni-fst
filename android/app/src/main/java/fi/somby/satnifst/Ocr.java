@@ -62,6 +62,13 @@ import java.util.concurrent.Executors;
  * (CC BY 4.0, Enstad ym. 2025) kokonaislukumuotoon pakattuna (assets/tessdata/smi.traineddata, 1,7 Mt). Testipenkki:
  * oikein luettuja sanoja 95,0 -> 98,6 % (pohjoissaame) ja 89,7 -> 95,9 % (inari), 972 korjattua, 7 huononnettua sanaa.
  *
+ * Paddle (2026-12-23): ML Kitin tuloksen jälkeen sama kuva luetaan PaddleOCR PP-OCRv6 small -mallilla (PaddleOcr,
+ * Apache-2.0; ONNX Runtime, MIT) omassa säikeessään, ja tulos palaa funktiolle ocrPaddleResult({serial, words}) samassa
+ * muodossa kuin ML Kitin sanat. Web-näkymä yhdistää lukijat: saamessa Paddle ensin ja ML Kit varalla, suomessa ja
+ * norjassa päinvastoin; sen jälkeen Tesseract lukee yhä tuntemattomat (ocr-tutkimus 23.12.: Yle pohjoissaame
+ * 87,0 -> 89,0 %, koltta 53,6 -> 56,6 %, suomi 78,2 -> 81,3 %). Mallit assets/paddle (31 Mt), ladataan ensimmäisellä
+ * kerralla ja vapautetaan minuutin käyttämättömyyden jälkeen.
+ *
  * Lupia ei tarvita: kuvan ottaa järjestelmän kamerasovellus (tallentaa sen FileProviderin kautta
  * välimuistiin), ja kuvan valinta tehdään järjestelmän kuvanvalitsimella (Android 13+) tai tiedostovalitsimella.
  */
@@ -82,6 +89,18 @@ final class Ocr {
     private final ExecutorService[] lanes = new ExecutorService[LANES];
     private final TessBaseAPI[] apis = new TessBaseAPI[LANES];
     private TextRecognizer recognizer;
+    /** Paddle omassa säikeessään (malli ei ole säieturvallinen; vain tässä säikeessä). */
+    private final ExecutorService paddleWorker = Executors.newSingleThreadExecutor();
+    private PaddleOcr paddle;
+    private volatile boolean paddleFailed;
+    private volatile long paddleUse;
+    /** Varmistus: web-näkymä vapauttaa lukijat heti kuvan jälkeen (release); jos sitä ei tule, 30 s kuluttua. */
+    private static final long PADDLE_IDLE_MS = 30_000;
+    /** ML Kit kesken (tunnistin suljetaan vasta, kun lukua ei ole menossa). */
+    private volatile boolean recognizing;
+    /** Testejä varten: mallit muistiin kuvattuina (true) vai kopioina. */
+    private volatile boolean paddleMapped;
+    private final Runnable paddleRelease = this::releasePaddleIfIdle;
     /** Viimeisin tunnistettu kuva kääntöpainikkeita ja toista lukua varten. */
     private volatile Bitmap last;
     /** Kuvan järjestysnumero: toisen luvun pyyntö ja tulos koskevat aina tiettyä kuvaa (vanha tulos hylätään). */
@@ -115,7 +134,20 @@ final class Ocr {
         return new File(dir, "photo.jpg");
     }
 
+    /** Kamera tai kuvavalitsin jo avautumassa (B170-005: nopea kaksois- tai kolmoisnapautus avasi 2–3 valitsinta
+     *  päällekkäin). Vain pääsäikeessä; nollautuu tuloksesta ja kun sovellus palaa näkyviin (onResume). */
+    private boolean picking;
+
+    /** MainActivity.onResume: valitsin tai kamera on suljettu (myös jos tulosta ei tullut). */
+    void resumed() {
+        picking = false;
+    }
+
     private void start(boolean camera) {
+        if (picking) {
+            return;
+        }
+        picking = true;
         Intent intent;
         if (camera) {
             Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".files", photoFile());
@@ -130,6 +162,7 @@ final class Ocr {
         try {
             activity.startActivityForResult(intent, camera ? REQUEST_CAMERA : REQUEST_GALLERY);
         } catch (ActivityNotFoundException e) {
+            picking = false;
             sendError("noApp");
         }
     }
@@ -139,16 +172,20 @@ final class Ocr {
         if (requestCode != REQUEST_CAMERA && requestCode != REQUEST_GALLERY) {
             return false;
         }
+        picking = false;
         Uri uri = requestCode == REQUEST_CAMERA ? Uri.fromFile(photoFile()) : data == null ? null : data.getData();
         if (resultCode != Activity.RESULT_OK || uri == null) {
             send("null");
             return true;
         }
+        // Kuva valittu: lukemisen animaatio alkaa vasta nyt, ei valitsimen takana (käyttäjä 24.12.)
+        send("null", "ocrPicked");
         worker.execute(() -> {
             Bitmap bitmap;
             try {
                 bitmap = load(uri);
             } catch (IOException | RuntimeException e) {
+                last = null;
                 sendError("image");
                 return;
             }
@@ -227,20 +264,37 @@ final class Ocr {
 
     /** Tunnistus; autoRotate: sivuttain tai ylösalaisin oleva teksti käännetään kerran oikein päin. */
     private void recognize(Bitmap bitmap, boolean autoRotate) {
+        // ML Kit vaatii vähintään 32 × 32 pikseliä; pienempi kuva (yötesti 24.12.: 16 × 16) antoi yleisen virheen.
+        // Oma viesti, eikä kääntöpainike lue enää edellistä kuvaa.
+        if (bitmap.getWidth() < 32 || bitmap.getHeight() < 32) {
+            last = null;
+            sendError("tooSmall");
+            return;
+        }
         if (recognizer == null) {
             recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
         }
+        recognizing = true;
         recognizer.process(InputImage.fromBitmap(bitmap, 0))
                 .addOnSuccessListener(worker, text -> {
+                    recognizing = false;
                     int turn = autoRotate ? uprightTurn(text) : 0;
                     if (turn != 0) {
                         recognize(rotated(bitmap, turn), false);
                         return;
                     }
                     last = bitmap;
-                    send(toJson(bitmap, text, ++serial));
+                    int id = ++serial;
+                    boolean usePaddle = !paddleFailed && !paddleWorker.isShutdown();
+                    send(toJson(bitmap, text, id, usePaddle));
+                    if (usePaddle) {
+                        paddleRead(bitmap, id);
+                    }
                 })
-                .addOnFailureListener(worker, e -> sendError("ocr"));
+                .addOnFailureListener(worker, e -> {
+                    recognizing = false;
+                    sendError("ocr");
+                });
     }
 
     /** Kääntö, jolla teksti on vaakasuorassa: sanojen kulmat pyöristettyinä 90 asteeseen, yleisin kulma (vähintään
@@ -296,6 +350,15 @@ final class Ocr {
         if (bitmap == null) {
             throw new IOException("decode");
         }
+        // Läpinäkyvä tausta (PNG/WebP/GIF) valkoiseksi: muuten lukijat näkevät sen mustana, eikä musta teksti
+        // läpinäkyvällä taustalla löydy lainkaan (yötesti 24.12.: 0 sanaa, sama teksti valkoisella luettiin oikein)
+        if (bitmap.hasAlpha()) {
+            Bitmap flat = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            flat.eraseColor(Color.WHITE);
+            new Canvas(flat).drawBitmap(bitmap, 0, 0, null);
+            bitmap.recycle();
+            bitmap = flat;
+        }
         int rotation = 0;
         try (InputStream in = open(uri)) {
             switch (new ExifInterface(in).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
@@ -328,7 +391,7 @@ final class Ocr {
     /** Sanat lukujärjestyksessä (tekstilohko, rivi, sana) sijainteineen kuvan pikseleinä. Vino teksti: kulmapisteistä
      *  (vasen ylä, oikea ylä, oikea ala, vasen ala) sanan oma leveys, korkeus ja kulma, jotta sanan päälle piirretty
      *  teksti kääntyy samaan asentoon. */
-    private static String toJson(Bitmap bitmap, Text text, int serial) {
+    private static String toJson(Bitmap bitmap, Text text, int serial, boolean paddle) {
         try {
             JSONArray words = new JSONArray();
             for (Text.TextBlock block : text.getTextBlocks()) {
@@ -356,12 +419,237 @@ final class Ocr {
             ByteArrayOutputStream jpeg = new ByteArrayOutputStream();
             bitmap.compress(Bitmap.CompressFormat.JPEG, 80, jpeg);
             return new JSONObject()
-                    .put("width", bitmap.getWidth()).put("height", bitmap.getHeight()).put("serial", serial)
+                    .put("width", bitmap.getWidth()).put("height", bitmap.getHeight()).put("serial", serial).put("paddle", paddle)
                     .put("image", "data:image/jpeg;base64," + Base64.encodeToString(jpeg.toByteArray(), Base64.NO_WRAP))
                     .put("words", words).toString();
         } catch (JSONException e) {
             return "{\"error\":\"ocr\"}";
         }
+    }
+
+    /** Paddlen luku samasta kuvasta; tulos ocrPaddleResult({serial, words: [{t, cx, cy, w, h, a, l}]}) (l = rivi).
+     *  Virheessä tyhjä sanalista ja error, jotta web-näkymä jatkaa ML Kitin sanoilla. Uusi kuva ohittaa vanhan. */
+    private void paddleRead(Bitmap bitmap, int id) {
+        paddleWorker.execute(() -> {
+            if (id != serial) {
+                return;
+            }
+            JSONObject out = new JSONObject();
+            try {
+                out.put("serial", id);
+                long l0 = System.currentTimeMillis();
+                PaddleOcr p = paddle();
+                out.put("loadMs", System.currentTimeMillis() - l0).put("mapped", paddleMapped);
+                if (p == null) {
+                    out.put("words", new JSONArray()).put("error", "model");
+                } else {
+                    int w = bitmap.getWidth(), h = bitmap.getHeight();
+                    int[] px = new int[w * h];
+                    bitmap.getPixels(px, 0, w, 0, 0, w, h);
+                    long t0 = System.currentTimeMillis();
+                    List<PaddleOcr.Word> words = p.read(px, w, h);
+                    px = null;
+                    if (id != serial) {
+                        return;
+                    }
+                    JSONArray arr = new JSONArray();
+                    for (PaddleOcr.Word x : words) {
+                        arr.put(new JSONObject().put("t", x.t).put("cx", x.cx).put("cy", x.cy).put("w", x.w).put("h", x.h)
+                                .put("a", x.a).put("l", x.line));
+                    }
+                    out.put("words", arr).put("ms", System.currentTimeMillis() - t0).put("detMs", p.lastDetMs).put("recMs", p.lastRecMs);
+                }
+            } catch (JSONException e) {
+                return;
+            } catch (Throwable e) {  // OrtException, OutOfMemoryError: jatketaan ML Kitin sanoilla
+                try {
+                    out.put("words", new JSONArray()).put("error", e.getClass().getSimpleName());
+                } catch (JSONException ignored) {
+                    return;
+                }
+            } finally {
+                paddleUse = System.currentTimeMillis();
+                main.removeCallbacks(paddleRelease);
+                main.postDelayed(paddleRelease, PADDLE_IDLE_MS);
+            }
+            send(out.toString(), "ocrPaddleResult");
+        });
+    }
+
+    /** Mallit APK:sta muistiin ensimmäisellä käytöllä (vain paddleWorker-säikeessä); epäonnistuminen muistetaan. */
+    private PaddleOcr paddle() {
+        if (paddle != null || paddleFailed) {
+            return paddle;
+        }
+        try {
+            List<String> keys = new ArrayList<>();
+            try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(
+                    activity.getAssets().open("paddle/keys.txt"), java.nio.charset.StandardCharsets.UTF_8))) {
+                for (String line; (line = r.readLine()) != null; ) {
+                    keys.add(line);
+                }
+            }
+            int threads = tuneThreads > 0 ? tuneThreads : paddleThreads();
+            // Mallit kuvataan muistiin suoraan APK:sta (pakkaamattomia, noCompress "ort"): ei 31 Mt:n kopiota Javan
+            // muistiin eikä ONNX Runtimen omaa kopiota, ja lataus nopeutuu (malli ladataan nyt joka kuvalle). Jos
+            // kuvaus ei onnistu, tavut luetaan suoraan puskuriin kuten ennen.
+            java.nio.ByteBuffer det = tuneCopy ? null : mapped("paddle/det.ort"), rec = tuneCopy ? null : mapped("paddle/rec.ort");
+            paddle = null;
+            if (det != null && rec != null) {
+                try {
+                    paddle = new PaddleOcr(det, rec, keys, threads, true);
+                } catch (Throwable e) {
+                    paddle = null;  // kuvattuja tavuja ei hyväksytty: kopio alla
+                }
+            }
+            paddleMapped = paddle != null;
+            if (paddle == null) {
+                paddle = new PaddleOcr(directCopy("paddle/det.ort"), directCopy("paddle/rec.ort"), keys, threads, false);
+            }
+        } catch (Throwable e) {
+            paddleFailed = true;
+            paddle = null;
+        }
+        return paddle;
+    }
+
+    /** Pakkaamaton asset muistiin kuvattuna (FileChannel.map APK:n kohdasta); null, jos ei onnistu (pakattu tms.). */
+    private java.nio.ByteBuffer mapped(String name) {
+        try (android.content.res.AssetFileDescriptor fd = activity.getAssets().openFd(name);
+             java.io.FileInputStream in = fd.createInputStream()) {
+            return in.getChannel().map(java.nio.channels.FileChannel.MapMode.READ_ONLY, fd.getStartOffset(), fd.getLength());
+        } catch (IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    private java.nio.ByteBuffer directCopy(String name) throws IOException {
+        byte[] b = asset(name);
+        java.nio.ByteBuffer buf = java.nio.ByteBuffer.allocateDirect(b.length);
+        buf.put(b).flip();
+        return buf;
+    }
+
+    private byte[] asset(String name) throws IOException {
+        try (InputStream in = activity.getAssets().open(name)) {
+            ByteArrayOutputStream o = new ByteArrayOutputStream(1 << 20);
+            byte[] buf = new byte[65536];
+            for (int n; (n = in.read(buf)) > 0; ) {
+                o.write(buf, 0, n);
+            }
+            return o.toByteArray();
+        }
+    }
+
+    /** Paddlen säikeet = suurten ytimien määrä (ytimet, joiden huippukellotaajuus on pienintä suurempi), 2–4.
+     *  Puhelimissa, joissa on 2 suurta ja 6 pientä ydintä (Motorola g73, OnePlus Nord N10, Nothing Phone 2a), 4 säiettä
+     *  oli hitaampi kuin 2: pienet ytimet jarruttavat koko laskua ja vievät suorittimen sivun muulta työltä (testi
+     *  23.12.: Motorola 20 -> 10,5 s, OnePlus 10 -> 8,8 s, koko kuva 28–36 -> 17 s). Samsung Z Flip5 (5 suurta): 4. */
+    static int paddleThreads() {
+        int n = Runtime.getRuntime().availableProcessors();
+        long[] f = new long[n];
+        long min = Long.MAX_VALUE;
+        try {
+            for (int i = 0; i < n; i++) {
+                java.io.File file = new java.io.File("/sys/devices/system/cpu/cpu" + i + "/cpufreq/cpuinfo_max_freq");
+                try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.FileReader(file))) {
+                    f[i] = Long.parseLong(r.readLine().trim());
+                }
+                min = Math.min(min, f[i]);
+            }
+        } catch (Throwable e) {
+            return Math.max(1, Math.min(2, n));
+        }
+        int big = 0;
+        for (long v : f) if (v > min) big++;
+        if (big == 0) big = n / 2;  // kaikki samanlaisia
+        return Math.max(Math.min(2, n), Math.min(4, big));
+    }
+
+    /** Vain kehitysversiossa (debuggable): Paddlen asetukset testejä varten, {tile, batch, mapped, threads}. */
+    private volatile int tuneThreads;
+    private volatile boolean tuneCopy;
+
+    @JavascriptInterface
+    public String tune(String json) {
+        if ((activity.getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) {
+            return "";
+        }
+        try {
+            JSONObject j = new JSONObject(json);
+            if (j.has("tile")) PaddleOcr.TILE = j.getInt("tile");
+            if (j.has("batch")) PaddleOcr.REC_BATCH = j.getInt("batch");
+            if (j.has("threads")) tuneThreads = j.getInt("threads");
+            if (j.has("mapped")) tuneCopy = !j.getBoolean("mapped");
+        } catch (JSONException e) {
+            // ennallaan
+        }
+        paddleWorker.execute(() -> {
+            if (paddle != null) {
+                paddle.close();
+                paddle = null;
+            }
+        });
+        return "tile=" + PaddleOcr.TILE + " batch=" + PaddleOcr.REC_BATCH + " threads=" + tuneThreads + "/" + paddleThreads() + " copy=" + tuneCopy + " cores=" + Runtime.getRuntime().availableProcessors();
+    }
+
+    /** Web-näkymästä, kun kuva on luettu loppuun (käyttäjä 23.12.: kaikki lukijat pois muistista heti käännöksen
+     *  jälkeen). Vapautus jonotetaan kunkin lukijan omaan säikeeseen, joten se ei osu kesken lukua; jos uusi kuva on jo
+     *  tullut (serial vaihtunut), mitään ei vapauteta. Viimeisin kuva (last) jää kääntöpainikkeita varten. */
+    @JavascriptInterface
+    public void release(int id) {
+        main.post(() -> releaseAll(id));
+    }
+
+    /** MainActivity.onTrimMemory: sovellus taustalle tai muisti vähissä -> kaikki lukijat pois (id -1 = mikä tahansa). */
+    void trim() {
+        main.post(() -> releaseAll(-1));
+    }
+
+    private void releaseAll(int id) {
+        if (worker.isShutdown() || paddleWorker.isShutdown() || tessWorker.isShutdown()) {
+            return;
+        }
+        main.removeCallbacks(paddleRelease);
+        main.removeCallbacks(idleRelease);
+        paddleWorker.execute(() -> {
+            if (paddle != null && (id < 0 || id == serial)) {
+                paddle.close();
+                paddle = null;
+            }
+        });
+        tessWorker.execute(() -> {
+            if (id >= 0 && id != serial) {
+                return;
+            }
+            for (int i = 0; i < LANES; i++) {
+                final int ln = i;
+                lanes[ln].execute(() -> {
+                    if (apis[ln] != null) {
+                        apis[ln].recycle();
+                        apis[ln] = null;
+                    }
+                });
+            }
+        });
+        worker.execute(() -> {
+            if (recognizer != null && !recognizing && (id < 0 || id == serial)) {
+                recognizer.close();
+                recognizer = null;
+            }
+        });
+    }
+
+    private void releasePaddleIfIdle() {
+        if (paddleWorker.isShutdown()) {
+            return;
+        }
+        paddleWorker.execute(() -> {
+            if (paddle != null && System.currentTimeMillis() - paddleUse >= PADDLE_IDLE_MS - 500) {
+                paddle.close();
+                paddle = null;
+            }
+        });
     }
 
     /** Toinen luku: {serial, lang, words: [{i, cx, cy, w, h, a}]} (kuvan pikseleinä kuten ocrResultissa). Tulos
@@ -602,6 +890,14 @@ final class Ocr {
         worker.shutdown();
         serial++;  // keskeneräinen toinen luku lopettaa
         main.removeCallbacks(idleRelease);
+        main.removeCallbacks(paddleRelease);
+        paddleWorker.execute(() -> {
+            if (paddle != null) {
+                paddle.close();
+                paddle = null;
+            }
+        });
+        paddleWorker.shutdown();
         tessWorker.shutdown();
         for (int i = 0; i < LANES; i++) {
             final int ln = i;

@@ -965,6 +965,10 @@ function lauseUsage(tokens) {
     if (base === "kuusi" && cellOf(t) === "Sg+Nom" && (before.some((x) => x.word === "kello") || /Sg\+Par$/.test(cellOf(next)))) lauseUse(t, "guhtta", "Num");
     // Luvun genetiivi: viiden minuutin = viđa minuhta, kuuden kuukauden = guđa mánu (sanakirjan esimerkit)
     if (["viiden", "kuuden"].includes(t.word) && next?.pick?.pos === "N" && /Gen$/.test(cellOf(next)) && lauseUse(t, t.word === "viiden" ? "vihtta" : "guhtta", "Num")) fix(t, t.word === "viiden" ? "viđa" : "guđa");
+    // moni substantiivin edellä samassa sijassa: lukusana máŋga genetiivissä (monessa paikassa = máŋgga sajis,
+    // monesta kunnasta = máŋgga gielddas); yksinään pronominina máŋggas (moni lähti, monella on)
+    if (base === "moni" && next?.pick?.pos === "N" && /^Sg\+(Gen|Ine|Ela|Ill|Ade|Abl|All|Ess|Tra)$/.test(cellOf(t)) && cellOf(next) === cellOf(t)
+      && lauseUse(t, "máŋga", "Num")) fix(t, "máŋgga");
     // sataa lunta = muohttit, sataa vettä = arvit
     if (base === "sataa" && t.pick.pos === "V") {
       const w = [next, prev].find((x) => x && ["lunta", "vettä"].includes(x.word));

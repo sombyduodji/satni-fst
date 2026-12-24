@@ -76,7 +76,7 @@ function enlIndex() {
   let rows = [];
   try { rows = all("SELECT word_id, nr, translations FROM meanings WHERE lang = 'eng'"); } catch (e) { return ENL_INDEX; }
   for (const r of rows) {
-    String(r.translations || "").split(/[,;]/).forEach((it, k) => {
+    String(r.translations || "").split(/[,;](?![^()]*\))/).forEach((it, k) => {
       let x = it.replace(/\([^)]*\)/g, " ").replace(/\[[^\]]*\]/g, " ").toLowerCase().replace(/\s+/g, " ").trim();
       x = x.replace(/^(to|a|an|the) /, "").replace(/[.!?]+$/, "").trim();
       if (!x || x.length > 40) return;

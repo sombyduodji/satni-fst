@@ -314,8 +314,8 @@ function p2PairModes(sami = p2Sami()) {
 // Sanat, joiden saame ja merkitys ovat aiheessa ainutkertaisia (muuten kaksi korttia kävisi samaan pariin)
 function p2PairPool(mode, sami = p2Sami()) {
   const ui = peliUi(), seenS = new Set(), seenM = new Set();
-  return peliPool(mode, sami).filter((w) => { const m = String(w[ui] || "").split(",")[0].trim(); if (!m || seenS.has(w[0]) || seenM.has(m)) return false; seenS.add(w[0]); seenM.add(m); return true; })
-    .map((w) => [w[0], String(w[ui]).split(",")[0].trim()]);
+  return peliPool(mode, sami).filter((w) => { const m = (splitList(w[ui])[0] || ""); if (!m || seenS.has(w[0]) || seenM.has(m)) return false; seenS.add(w[0]); seenM.add(m); return true; })
+    .map((w) => [w[0], splitList(w[ui])[0]]);
 }
 function p2PairsMenu() {
   p2Stop();
@@ -515,7 +515,8 @@ function arvEndHtml(st) {
 }
 function arvSubmit() {
   const T = p2t(), st = arvState(), inp = $("peli-body").querySelector(".arv-in");
-  if (!st || st.done || !inp) return;
+  // Pysäytetyn pelin (p2Stop: hidePeli, valikko) näkyviin jäänyt lomake: ei arvausta (monkey 24.12.: p2.msg null)
+  if (!p2 || !st || st.done || !inp) return;
   const g = arvLetters(inp.value.trim()).join("");
   const say = (m) => { p2.msg = m; const x = $("peli-body").querySelector(".arv-msg"); if (x) x.textContent = m; inp.focus({ preventScroll: true }); };
   if (arvLetters(g).length !== 5) return say(T.wTooShort);

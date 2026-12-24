@@ -161,6 +161,9 @@ English translations from Wiktionary (where GiellaLT has no English)
   translation. Where the Finnish and the Norwegian translation give the
   same English in Wiktionary, it is shown as an unchecked suggestion.
   Notes in brackets and "synonym of"-type explanations are left out.
+  English word forms (plurals, verb and adjective forms) for the
+  inflection table and photo labels are also from Wiktionary, with a few
+  corrected by hand (eng_forms.tsv).
 
 English machine translations (experimental, off by default; eng_mt.py, eng_mt.tsv)
   For words with no English in the dictionaries, shown only when at least
@@ -597,6 +600,49 @@ Sámi Tesseract model synth_base (photo search, second reading)
   optical character recognition methods for Sámi texts from the National
   Library of Norway. Proceedings of the 25th Nordic Conference on
   Computational Linguistics (NoDaLiDa) 2025. https://arxiv.org/abs/2501.07300
+
+PaddleOCR PP-OCRv6 small models (photo search, main reader for Sámi)
+  © PaddlePaddle Authors
+  Licence: Apache License 2.0 (Apache-2.0.txt)
+  Source: https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det_onnx and
+  https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx (inference.onnx;
+  keys.txt = the character list of the recognition model)
+  Changes: converted from ONNX to ONNX Runtime's ORT format (det.ort, rec.ort)
+  with onnxruntime 1.32.0; the weights are not changed.
+
+ONNX Runtime 1.32.0 for Android (runs the PaddleOCR models), built from source
+with only the operators these models use and without telemetry
+(packaging/onnxruntime-slim in the source code)
+  © Microsoft Corporation
+  Licence: MIT License:
+
+    MIT License
+
+    Copyright (c) Microsoft Corporation
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+  The native library includes third-party components; their notices are in
+  ONNXRuntime-ThirdPartyNotices.txt. It is built without the usage
+  statistics sender (--no_telemetry), so no statistics are sent. Eigen
+  (MPL-2.0, MPL-2.0.txt) is used unchanged; its source code:
+  https://github.com/eigen-mirror/eigen/archive/bc3b39870ecb690a623a3f49149a358b95c5781d.zip
 
 Google Play badge (game and Árvit share images)
   icons/play/fi.png, no.png, en.png: the official "Get it on Google Play"
