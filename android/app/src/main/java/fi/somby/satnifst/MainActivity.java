@@ -493,6 +493,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (ocr != null) ocr.resumed();  // B170-005
         DrillService.resend();  // näyttö takaisin päälle: harjoituskortti vastaamaan soittoa
     }
 

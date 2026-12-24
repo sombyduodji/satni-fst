@@ -3,6 +3,13 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.6.2 — 2026-12-24
+
+- **Bilde:** oppslag av ordene i et bilde fryser ikke lenger appen. Et finsk bilde med mye tekst kunne fryse skjermen i et minutt eller mer på Android; nå sjekkes ordene i små deler, og skjermen svarer hele tiden. Ordoppslaget er også raskere.
+- **Bilde:** et bilde med gjennomsiktig bakgrunn (for eksempel et PNG-skjermbilde med svart tekst) leses igjen; før ga det «Fant ingen tekst i bildet».
+- **Bilde:** et raskt dobbelt- eller trippeltrykk på *Velg bilde* åpner bare én bildevelger.
+- **Árvit:** å svare i et spill som allerede er stoppet, viser ikke lenger en feil og lagrer ikke gjetningen.
+
 ## 1.6.1 — 2026-12-23
 
 - **Samiske orduttaler lastet ned med 1.5.x** spilles igjen rett etter at appen starter. Før kunne første avspilling etter oppstart være stum eller bruke nettstemmen, fordi klippene er lagret under den gamle adressen.

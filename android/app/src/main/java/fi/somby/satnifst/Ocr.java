@@ -115,7 +115,20 @@ final class Ocr {
         return new File(dir, "photo.jpg");
     }
 
+    /** Kamera tai kuvavalitsin jo avautumassa (B170-005: nopea kaksois- tai kolmoisnapautus avasi 2–3 valitsinta
+     *  päällekkäin). Vain pääsäikeessä; nollautuu tuloksesta ja kun sovellus palaa näkyviin (onResume). */
+    private boolean picking;
+
+    /** MainActivity.onResume: valitsin tai kamera on suljettu (myös jos tulosta ei tullut). */
+    void resumed() {
+        picking = false;
+    }
+
     private void start(boolean camera) {
+        if (picking) {
+            return;
+        }
+        picking = true;
         Intent intent;
         if (camera) {
             Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".files", photoFile());
@@ -130,6 +143,7 @@ final class Ocr {
         try {
             activity.startActivityForResult(intent, camera ? REQUEST_CAMERA : REQUEST_GALLERY);
         } catch (ActivityNotFoundException e) {
+            picking = false;
             sendError("noApp");
         }
     }
@@ -139,6 +153,7 @@ final class Ocr {
         if (requestCode != REQUEST_CAMERA && requestCode != REQUEST_GALLERY) {
             return false;
         }
+        picking = false;
         Uri uri = requestCode == REQUEST_CAMERA ? Uri.fromFile(photoFile()) : data == null ? null : data.getData();
         if (resultCode != Activity.RESULT_OK || uri == null) {
             send("null");
@@ -295,6 +310,15 @@ final class Ocr {
         }
         if (bitmap == null) {
             throw new IOException("decode");
+        }
+        // Läpinäkyvä tausta (PNG/WebP/GIF) valkoiseksi: muuten lukijat näkevät sen mustana, eikä musta teksti
+        // läpinäkyvällä taustalla löydy lainkaan (yötesti 24.12.: 0 sanaa, sama teksti valkoisella luettiin oikein)
+        if (bitmap.hasAlpha()) {
+            Bitmap flat = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            flat.eraseColor(Color.WHITE);
+            new Canvas(flat).drawBitmap(bitmap, 0, 0, null);
+            bitmap.recycle();
+            bitmap = flat;
         }
         int rotation = 0;
         try (InputStream in = open(uri)) {

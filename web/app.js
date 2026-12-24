@@ -1531,6 +1531,31 @@ function queryDatabase(query) {
 // jumitti Androidissa 5–9 s, koska jokainen enintään 16 muunnelmasta teki ~14 natiivikyselyä). Kaikki muunnelmat
 // tarkistetaan yhdellä käännöskyselyllä ja yhdellä muotokyselyllä; vain mahdolliset haetaan kokonaan. Saamen sanat
 // (lemma, muodot) eivät sisällä ä/ö/å/æ/ø-muunnelmia, ja omistusliitteen tulkinta (aitini -> äitini) jää pois.
+// Kuvan sanoissa (uiRows, B170-004): sama käännöstarkistus muistista. Yksi kysely hakee kielen kaikki fold-arvot, ja
+// joukkoon tulee jokainen v, jolle ehto f === v || f.startsWith(v + ",") || f.includes(", " + v + ",") ||
+// f.endsWith(", " + v) pätee jollain rivillä: koko f, f:n alku jokaiseen pilkkuun asti, ja jokaisen ", "-kohdan jälkeinen
+// osa loppuun ja jokaiseen seuraavaan pilkkuun asti. Tulos sama kuin LIKE-kyselyllä, joka kävi koko kielen rivit läpi
+// jokaisella sanalla (suomenkielinen Yle-kuva: 484 kyselyä, puhelimissa 50–240 s jumissa).
+let tsKeysOn = false, tsKeysDb = null;
+const tsKeysCache = new Map();
+function tsKeys(lang) {
+  if (tsKeysDb !== db) { tsKeysCache.clear(); tsKeysDb = db; }
+  if (!tsKeysCache.has(lang)) {
+    const keys = new Set();
+    for (const { fold: f } of allRaw("SELECT t.fold FROM trans_search t WHERE t.lang = ? AND t.rowid BETWEEN ? AND ?", [lang, ...tsRange(lang)])) {
+      if (!f) continue;
+      keys.add(f);
+      for (let i = f.indexOf(","); i >= 0; i = f.indexOf(",", i + 1)) keys.add(f.slice(0, i));
+      for (let p = f.indexOf(", "); p >= 0; p = f.indexOf(", ", p + 1)) {
+        const st = p + 2;
+        keys.add(f.slice(st));
+        for (let j = f.indexOf(",", st); j >= 0; j = f.indexOf(",", j + 1)) keys.add(f.slice(st, j));
+      }
+    }
+    tsKeysCache.set(lang, keys);
+  }
+  return tsKeysCache.get(lang);
+}
 function letterVariantsWithHits(vs, lang) {
   if (!vs.length || !["fin", "nob"].includes(lang)) return vs;
   // Ehdokkaat: muunnelma ja suomessa myös ilman omistusliitettä (aitini -> äitini -> äiti, kodissani -> kodissa)
@@ -1544,12 +1569,16 @@ function letterVariantsWithHits(vs, lang) {
   const hit = new Set();
   try {
     const fv = cand.map(([, w]) => fold(w));
+    const keys = tsKeysOn ? tsKeys(lang) : null;
+    if (keys) fv.forEach((v, k) => { if (keys.has(v)) hit.add(cand[k][0]); });
+    else {
     const conds = fv.map(() => "(t.fold = ? OR t.fold LIKE ? ESCAPE '\\' OR t.fold LIKE ? ESCAPE '\\' OR t.fold LIKE ? ESCAPE '\\')");
     const rows = all(`SELECT DISTINCT t.fold FROM trans_search t WHERE t.lang = ? AND t.rowid BETWEEN ? AND ? AND (${conds.join(" OR ")})`,
       [lang, ...tsRange(lang), ...fv.flatMap((v) => [v, `${likeEsc(v)},%`, `%, ${likeEsc(v)},%`, `%, ${likeEsc(v)}`])]);
     for (const { fold: f } of rows) fv.forEach((v, k) => {
       if (f === v || f.startsWith(v + ",") || f.includes(", " + v + ",") || f.endsWith(", " + v)) hit.add(cand[k][0]);
     });
+    }
     // Saamen hakusana tai sen alku (päiv -> Päivi): indeksoitu väli
     const lv = vs.map((v) => fold(v.trim()));
     const lrows = all(`SELECT lemma_fold FROM dictionary WHERE ${lv.map(() => "(lemma_fold >= ? AND lemma_fold < ?)").join(" OR ")} LIMIT 200`,
@@ -6649,6 +6678,19 @@ function minorFuzzySearch(lang) {
   const memo = new Map();
   const cached = (k, fn) => { if (!memo.has(k)) memo.set(k, fn()); return memo.get(k); };
   const has = (s) => cached("p" + s, () => { pre.bind([s, s + "\uffff"]); const f = pre.step(); pre.reset(); return f; });
+  // Polun etuliitteet erissä kuten ocrFuzzySearch: suora jatko kuvan kirjaimin yhdellä kyselyllä, samat vastaukset
+  const chainStmts = [];
+  const chainStmt = (k) => chainStmts[k] ||= minorDb[lang].prepare("SELECT " + Array.from({ length: k }, (_, j) =>
+    `EXISTS (SELECT 1 FROM ${lang}_forms WHERE fold >= ?${2 * j + 1} AND fold < ?${2 * j + 2})`).join(", "));
+  const prefetch = (probes, w, from) => {
+    const need = fuzzyChainList(probes, w, from, (x) => memo.has("p" + x));
+    if (!need.length) return;
+    const st = chainStmt(need.length);
+    st.bind(need.flatMap((x) => [x, x + "\uffff"]));
+    const row = st.step() ? st.get() : [];
+    st.reset();
+    need.forEach((x, j) => memo.set("p" + x, !!row[j]));
+  };
   const rows = (s) => cached("w" + s, () => { const out = []; ex.bind([s]); while (ex.step()) out.push(ex.get()); ex.reset(); return out; });
   const isLeft = (s) => cached("l" + s, () => { if (minorCmp(lang).has(s)) return true; lf.bind([s]); const f = lf.step(); lf.reset(); return f; });
   // Lähin oikea asu kuvan kirjaimista (fáddáid / faddâ)
@@ -6680,6 +6722,8 @@ function minorFuzzySearch(lang) {
         continue;
       }
       const ch = w[i];
+      const dbl = /\p{L}/u.test(ch) && i < w.length - 1 && w[i + 1] !== ch && seg.slice(-1) !== ch;
+      prefetch(dbl && cost + (/[ij]/.test(ch) ? 0.5 : 0.8) <= maxCost ? [seg + ch, seg + ch + ch] : [seg + ch], w, i + 1);
       if (has(seg + ch)) queue.push([cost, i + 1, parts, from, seg + ch]);
       // Ei sanan viimeistä kirjainta (vueiʹnet -> vueinett oli väärä korjaus, koltan testikuvat 2026-11-18)
       if (/\p{L}/u.test(ch) && i < w.length - 1 && w[i + 1] !== ch && seg.slice(-1) !== ch) {
@@ -6695,7 +6739,7 @@ function minorFuzzySearch(lang) {
     if (out.length === 1 && best.cost > 1.0) return null;
     return { word: out.map((x) => x.stem).join(""), parts: out.length > 1 ? out : null, cost: best.cost };
   };
-  return { search, free: () => { pre.free(); ex.free(); lf.free(); } };
+  return { search, free: () => { pre.free(); ex.free(); lf.free(); chainStmts.forEach((st) => st?.free()); } };
 }
 
 // Kielen sanan rivit (perusmuoto, sanaluokka, käännökset) kuvan muodolle; perusmuoto ensin
@@ -6920,15 +6964,43 @@ const FUZZY_COST = { a: 1.2, c: 0.9, d: 0.4, n: 0.5, s: 0.9, t: 0.9, z: 0.9, å:
 let ocrVisualOn = true;  // pois kirjoitetussa lauseessa (lauseSmeBuild): kirjoitusvirheet eivät ole kuvan lukuvirheitä
 const FUZZY_VISUAL = { v: [["u", 0.9]], u: [["v", 1.1]], š: [["ž", 0.9]], ž: [["š", 0.9]], f: [["k", 1.1]],
   e: [["c", 1.2]], c: [["e", 1.2]], ï: [["i", 0.3]], î: [["i", 0.4]] };
+const FUZZY_CHAIN = 12;
+// Sumean haun yhden askeleen kokeilut yhdellä kyselyllä: kaikki tämän kohdan vaihtoehdot (sama kirjain, tarke,
+// samannäköinen, kaksoiskirjain) ja ensimmäisen (kuvan kirjain) suora jatko enintään FUZZY_CHAIN etuliitteeseen.
+// Useimmat vaihtoehdot eivät jatku, ja jokainen maksoi ennen oman sillan kutsunsa. known(x): vastaus jo muistissa.
+function fuzzyChainList(probes, w, from, known) {
+  const out = [], seen = new Set();
+  const add = (x) => { if (!seen.has(x)) { seen.add(x); if (!known(x)) out.push(x); } };
+  probes.forEach(add);
+  // Kaikki tämän askeleen kokeilut jo muistissa: ei kyselyä (jatkon puuttuvat etuliitteet haetaan vasta tarvittaessa)
+  if (!out.length) return out;
+  if (probes.length) {
+    let x = probes[0];
+    for (let j = from; j < w.length && j - from < FUZZY_CHAIN - 1; j++) { x += w[j]; add(x); }
+  }
+  return out;
+}
 function ocrFuzzySearch() {
   const tables = [["paradigms", "surface"], ["dictionary", "sme_lemma"], ["sme_passive", "surface"], ["sme_extra", "surface"], ["sme_cmp", "stem"]];
-  const pre = [], exact = [];
+  // Kaikki taulut yhdellä kyselyllä (EXISTS … OR EXISTS …): sama tulos kuin taulu kerrallaan, mutta puuttuva alku
+  // maksoi viisi sillan kutsua. Natiivissa SQLitessä kutsu maksaa ~0,9 ms (Samsung, Paddle käynnissä), ja runsassanainen
+  // kuva teki tuhansia (yötesti 23.12.: 3 840 kutsua, 3,5 s pääsäikeessä).
+  const preParts = [], exactParts = [];
   for (const [tb, col] of tables) {
     try {
-      pre.push(db.prepare(`SELECT 1 FROM ${tb} WHERE ${col} >= ? AND ${col} < ? LIMIT 1`));
-      if (tb !== "sme_cmp") exact.push(db.prepare(`SELECT 1 FROM ${tb} WHERE ${col} = ? LIMIT 1`));
+      db.prepare(`SELECT 1 FROM ${tb} WHERE ${col} >= ? AND ${col} < ? LIMIT 1`).free();
+      preParts.push(`EXISTS (SELECT 1 FROM ${tb} WHERE ${col} >= ?1 AND ${col} < ?2)`);
+      if (tb !== "sme_cmp") exactParts.push(`EXISTS (SELECT 1 FROM ${tb} WHERE ${col} = ?1)`);
     } catch (e) { /* vanha aineisto */ }
   }
+  const pre = preParts.length ? [db.prepare(`SELECT 1 WHERE ${preParts.join(" OR ")}`)] : [];
+  // Polun etuliitteet erissä: haaran ensimmäisellä tarkistuksella myös sen suora jatko kuvan kirjaimin (enintään
+  // FUZZY_CHAIN etuliitettä) yhdellä kyselyllä. Vastaukset ovat samat kuin yksitellen haettuina (sama EXISTS), mutta
+  // kirjain kerrallaan eteneminen ei enää maksa kutsua kirjainta kohden.
+  const chainStmts = [];
+  const chainStmt = (k) => chainStmts[k] ||= db.prepare("SELECT " + Array.from({ length: k }, (_, j) =>
+    `(${preParts.map((x) => x.replace(/\?([12])\b/g, (_m, n) => `?${2 * j + Number(n)}`)).join(" OR ")})`).join(", "));
+  const exact = exactParts.length ? [db.prepare(`SELECT 1 WHERE ${exactParts.join(" OR ")}`)] : [];
   let cmpStmt = null;
   // Yhdyssanan alkuosa kuten splitCompound: substantiivin tai adjektiivin perusmuoto, substantiivin genetiivi,
   // adjektiivin attribuutti- tai genetiivimuoto tai sme_cmp-taulun alkumuoto
@@ -6956,6 +7028,15 @@ function ocrFuzzySearch() {
       memo.set(k, kind === "p" ? pre.some((st) => run(st, [s, s + "\uffff"])) : kind === "w" ? exact.some((st) => run(st, [s])) : !!cmpStmt && run(cmpStmt, [s]));
     }
     return memo.get(k);
+  };
+  const prefetch = (probes, w, from) => {
+    const need = fuzzyChainList(probes, w, from, (x) => memo.has("p" + x));
+    if (!preParts.length || !need.length) return;
+    const st = chainStmt(need.length);
+    st.bind(need.flatMap((x) => [x, x + "\uffff"]));
+    const row = st.step() ? st.get() : [];
+    st.reset();
+    need.forEach((x, j) => memo.set("p" + x, !!row[j]));
   };
   const search = (word, maxCost = 4, minLen = 5) => {
     const w = [...word.toLowerCase()].map((c) => OCR_LOOKALIKES[c] || c);
@@ -6985,13 +7066,21 @@ function ocrFuzzySearch() {
       }
       const push = (c, s) => { if (c <= maxCost && has("p", s)) queue.push([c, i + 1, parts, s]); };
       const ch = w[i];
+      const dbl = /\p{L}/u.test(ch) && w[i + 1] !== ch && seg.slice(-1) !== ch;
+      // Vain ne vaihtoehdot, jotka mahtuvat hintarajaan (samat ehdot kuin alla)
+      const probes = [[cost, seg + ch]];
+      if (FUZZY_ALTS[ch]) probes.push([cost + FUZZY_COST[ch], seg + FUZZY_ALTS[ch]]);
+      if (ocrVisualOn && w.length >= 6 && FUZZY_VISUAL[ch]) for (const [d, c] of FUZZY_VISUAL[ch]) probes.push([cost + c, seg + d]);
+      if (ch === "w") probes.push([cost + 0.4, seg + "vv"], [cost + 0.6, seg + "v"]);
+      if (dbl) for (const d of [ch, FUZZY_ALTS[ch]].filter(Boolean)) probes.push([cost + 1 + (d !== ch ? FUZZY_COST[ch] : 0) + (/[ij]/.test(ch) ? -0.4 : 0), seg + d + d]);
+      prefetch(probes.filter(([c]) => c <= maxCost).map(([, x]) => x), w, i + 1);
       push(cost, seg + ch);
       if (FUZZY_ALTS[ch]) push(cost + FUZZY_COST[ch], seg + FUZZY_ALTS[ch]);
       if (ocrVisualOn && w.length >= 6 && FUZZY_VISUAL[ch]) for (const [d, c] of FUZZY_VISUAL[ch]) push(cost + c, seg + d);
       // w = vv (govva -> govwa, árvvoštallat -> árvwoštallat): saamessa ei ole w:tä
       if (ch === "w") { push(cost + 0.4, seg + "vv"); push(cost + 0.6, seg + "v"); }
       // Kaksoiskirjain: luettu yksi, oikeassa kaksi (sámid -> sámiid)
-      if (/\p{L}/u.test(ch) && w[i + 1] !== ch && seg.slice(-1) !== ch) {
+      if (dbl) {
         for (const d of [ch, FUZZY_ALTS[ch]].filter(Boolean)) {
           const c2 = cost + 1 + (d !== ch ? FUZZY_COST[ch] : 0) + (/[ij]/.test(ch) ? -0.4 : 0);
           if (c2 <= maxCost && has("p", seg + d + d)) queue.push([c2, i + 1, parts, seg + d + d]);
@@ -7002,7 +7091,7 @@ function ocrFuzzySearch() {
     }
     return best;
   };
-  return { search, free: () => { pre.forEach((st) => st.free()); exact.forEach((st) => st.free()); cmpStmt?.free(); freqStmt?.free(); } };
+  return { search, free: () => { pre.forEach((st) => st.free()); exact.forEach((st) => st.free()); chainStmts.forEach((st) => st?.free()); cmpStmt?.free(); freqStmt?.free(); } };
 }
 
 // Viimeisin kuva säilyy: 📷 palaa samaan kuvaan samassa zoomauksessa
@@ -7072,14 +7161,35 @@ const SAMI_RANKS = [1, 1.2, 5, 5.5, 6];
 // Saamen hakusanaosuma pidetään, jos sen käännös käyttöliittymän kielellä on sama sana (fi ja = ja: saamen ja-sana
 // peitti suomen osuman, kuvan "ja" jäi ilman käännöstä; yötyö 10.12.). Englannin artikkeleilla ei ole saamessa vastinetta.
 const UI_NO_GLOSS = new Set(["the", "a", "an"]);
+// Onko kuvan suomen/norjan sanalla osumia (uiRows): sanan tarkistus (ocrMatches) ja lukijoiden yhdistäminen
+// (mergeOcrWords) kysyivät samoja sanoja uudelleen (B170-004). Muisti tyhjenee joka kuvalla, tietokannan tai kielen
+// vaihtuessa.
+const uiHasCache = new Map();
+let uiHasDb = null, uiHasLang = null;
+const uiSplitCache = new Map();  // suomen/norjan yhdyssanan osat (splitFinCompound/splitNbCompound), sama elinkaari
+function uiHasCheck() {
+  if (uiHasDb !== db || uiHasLang !== settings.lang || uiHasCache.size > 20000 || uiSplitCache.size > 5000) { uiHasCache.clear(); uiSplitCache.clear(); uiHasDb = db; uiHasLang = settings.lang; }
+}
+// Kuvan tuntematon suomen/norjan sana yhdyssanan osiksi; muistissa, koska ocrWarm laskee sen ennen analyzeOcr:ää (B170-004)
+function uiSplitCompound(word) {
+  uiHasCheck();
+  if (!uiSplitCache.has(word)) uiSplitCache.set(word, settings.lang === "nob" ? splitNbCompound(word) : splitFinCompound(word));
+  return uiSplitCache.get(word);
+}
+function uiHas(v) {
+  uiHasCheck();
+  if (!uiHasCache.has(v)) uiHasCache.set(v, uiRows(v).length > 0);
+  return uiHasCache.get(v);
+}
 const uiRows = (word) => {
   skipExtraSearch = true;
+  tsKeysOn = true;
   try {
     const col = LANGUAGES[settings.lang]?.col, lw = String(word).toLowerCase();
     return queryDatabase(word).filter((r) => r.rank < PREFIX_RANK && !r.extraLang && (!SAMI_RANKS.includes(r.rank)
       || col && splitList(r[col] || "").some((x) => x.toLowerCase() === lw)));
   }
-  finally { skipExtraSearch = false; }
+  finally { skipExtraSearch = false; tsKeysOn = false; }
 };
 
 // Kuplan teksti. Saamesta: perusmuoto ja käännös käyttöliittymän kielellä; kuuntele lausuu kuvan sanan.
@@ -7316,6 +7426,7 @@ function ocrResult(r) {
     const fixed = w.clean[0] === "I" ? "Ii" : "ii";  // kirjainkoko kuten kuvassa: li -> ii, Il -> Ii
     w.t = w.t.replace(w.clean, fixed); w.clean = fixed;
   });
+  uiHasCache.clear(); uiSplitCache.clear();
   joinHyphenated(r.words);
   ocr = { r, view: null, words: [], status: t("ocrFinding"), autoDir: true };
   $("ocr-photo").classList.remove("picking"); $("ocr-pick").classList.remove("active"); $("ocr-pick-hint").hidden = true;
@@ -7354,10 +7465,79 @@ function joinHyphenated(words) {
 
 // Sanojen haku kehän kanssa (uusi kuva tai suunnan vaihto)
 async function findOcrWords() {
+  const o = ocr, run = o.findRun = (o.findRun || 0) + 1;
+  let done;
+  o.found = new Promise((res) => (done = res));
   setOcrBusy(t("ocrFinding"));
-  await nextPaint();
-  if (photoDataMissing()) await ensurePhotoData();  // tulos tuli ennen tiedostojen latausta
-  try { analyzeOcr(); } finally { setOcrBusy(null); }
+  try {
+    await nextPaint();
+    if (photoDataMissing()) await ensurePhotoData();  // tulos tuli ennen tiedostojen latausta
+    const stale = () => ocr !== o || o.findRun !== run;
+    if (stale()) return;
+    // Sanojen tarkistus muistiin paloissa ennen analyzeOcr:ää (B170-004): suomenkielinen kuva jumitti näkymän puhelimissa
+    // 35 s yhtäjaksoisesti. analyzeOcr tekee saman tarkistuksen samoilla funktioilla, ja tulokset löytyvät nyt muistista.
+    await ocrWarm(o.r.words, ocrWarmLangs(o), stale, o.r);
+    if (stale()) return;
+    analyzeOcr();
+  } finally {
+    if (ocr !== o || o.findRun === run) ocrWarmFree(o.r);  // vanhentunut haku ei vapauta uudemman tarkistimia
+    if (ocr === o && o.findRun === run) setOcrBusy(null);
+    done();
+  }
+}
+// Kielet, joiden sanatarkistuksen analyzeOcr tekee: valittu kieli ja automaattisessa suunnassa muut ehdokkaat (sama ehto
+// kuin analyzeOcr:ssa: suomea/norjaa ei kokeilla, kun saamen kirjaimia on selvästi). Vain pohjoissaame ja suomi/norja:
+// inarin ja koltan tarkistimet pitävät muistinsa omana olionaan.
+function ocrWarmLangs(o) {
+  const langs = [settings.ocrFrom];
+  if (o.autoDir) {
+    const letterWords = o.r.words.filter((w) => /\p{L}{2}/u.test(w.clean));
+    const samiShare = letterWords.filter((w) => /[áčđŋšŧžÁČĐŊŠŦŽ]/u.test(w.t)).length / Math.max(1, letterWords.length);
+    langs.push(...ocrSources().filter((l) => l !== settings.ocrFrom && !(l === "ui" && settings.ocrFrom !== "ui" && samiShare >= 0.08)));
+  }
+  return langs.filter((l) => l === "sme" || l === "ui" || (isMinor(l) && hasMinor(l)));
+}
+// Käyttämättä jääneet inarin ja koltan tarkistimet pois (tietokantalauseet)
+function ocrWarmFree(r) {
+  for (const m of Object.values(r.minorWarm || {})) m.free();
+  r.minorWarm = {};
+}
+// Kuvan sanojen tarkistus muistiin noin 40 ms:n paloissa, joiden välissä näkymä vastaa: suomi/norja uiHas-muistiin,
+// pohjoissaame korjaimen yhteiseen muistiin (ocrCorrectCache). Samat kutsut kuin ocrMatchesin match ja
+// ocrKnownCheckerin known, joten tulos on sama kuin ennen.
+async function ocrWarm(words, langs, stale, r = null) {
+  const cleans = [...new Set(words.map((w) => w.clean).filter((c) => c && c.length >= 2))];
+  let t0 = performance.now();
+  for (const lang of langs) {
+    const minor = isMinor(lang) && r && !r.minorWarm?.[lang] ? minorMatcher(lang) : null;
+    if (isMinor(lang) && !minor) continue;
+    const corrector = lang === "sme" ? ocrCorrector() : minor;
+    let keep = false;
+    try {
+      minor?.prefetchWords?.(cleans);
+      for (const c of cleans) {
+        if (stale()) return;
+        if (minor) minor.correct(c);
+        else if (corrector) { if (!corrector.correct(c)) { const n = smeSpellNormal(c); if (n !== c) corrector.correct(n); } }
+        else if (![c, ...uiOcrVariants(c)].find(uiHas) && ["fin", "nob"].includes(settings.lang) && /^\p{L}{7,}$/u.test(c)) uiSplitCompound(c);
+        if (performance.now() - t0 > 40) { await new Promise((res) => setTimeout(res, 0)); t0 = performance.now(); }
+      }
+      // Kahdeksi luetut sanat (ocrMatchesin liitos): palat, joista kumpikaan ei ole sana, yhdessä (B170-004: suomenkielisessä
+      // kuvassa lähes joka pari, ja jokainen ajaa sumean haun; dev.11 ensimmäinen kuva 11 s)
+      if (corrector) {
+        const isWord = (x) => { const m = corrector.correct(x) || (lang === "sme" ? corrector.correct(smeSpellNormal(x)) : null); return !!m && (m === x.toLowerCase() || [...x].length >= 4); };
+        for (let i = 0; i + 1 < words.length; i++) {
+          const a = words[i], b = words[i + 1];
+          if (!ocrJoinCandidate(a, b) || isWord(a.clean) || isWord(b.clean)) continue;
+          if (stale()) return;
+          const j = a.clean + b.clean;
+          if (!corrector.correct(j) && lang === "sme") { const n = smeSpellNormal(j); if (n !== j) corrector.correct(n); }
+          if (performance.now() - t0 > 40) { await new Promise((res) => setTimeout(res, 0)); t0 = performance.now(); }
+        }
+      }
+      if (minor) { (r.minorWarm ||= {})[lang] = minor; keep = true; }
+    } finally { if (!keep) corrector?.free(); }
+  }
 }
 
 // Suomen- tai norjankielisen kuvan tunnistusvirheet: tekstintunnistus lukee ä:n usein á:ksi tai ă:ksi (Näytä -> Näytá,
@@ -7372,10 +7552,24 @@ function uiOcrVariants(word) {
 
 let ocrFixedCompoundsBy = {};  // kieli -> Map(kuvan sana -> korjattu yhdyssana)
 const ocrFixedCompound = (w) => ocrFixedCompoundsBy[settings.ocrFrom]?.get(w) || null;
+// Kahdeksi luetun sanan palat (ocrMatches): sanan sisäiset ehdot ilman sanakirjaa; myös ocrWarm käyttää
+function ocrJoinCandidate(a, b) {
+  if (a.joined || b.joined || !a.clean || !b.clean || a.clean === b.clean || !/^\p{Ll}\p{L}*$/u.test(a.clean) || !/^\p{Ll}\p{L}*$/u.test(b.clean)) return false;
+  // Seuraavalla rivillä vasemmalla, tai samalla rivillä kapealla välillä (otsikon iso fontti: buresveadj inguovllu)
+  const nextLine = b.cy > a.cy + (a.h || 10) * 0.6 && b.cx < a.cx;
+  const sameLine = Math.abs(b.cy - a.cy) < (a.h || 10) * 0.4 && a.w && b.w && b.cx > a.cx && (b.cx - b.w / 2) - (a.cx + a.w / 2) < (a.h || 10) * 0.6;
+  if (!(nextLine || sameLine) || a.clean.length < 3 || b.clean.length < 3) return false;
+  // Välimerkki palojen välissä (pilkku, piste, lainausmerkki) erottaa aina kaksi sanaa: buggeluossabuođus, iige
+  // liitettiin yhdeksi (buggeluossa + buođu + siige; käyttäjän kuva 2026-11-26)
+  return !(/[^\p{L}]$/u.test(a.t) || /^[^\p{L}]/u.test(b.t));
+}
 // Kuvan sanat valitun suunnan mukaan; suunnan vaihto laskee ne uudelleen samasta kuvasta
 function ocrMatches(r, from) {
   if (isMinor(from) && !hasMinor(from)) return [];
-  const corrector = from === "sme" ? ocrCorrector() : isMinor(from) ? minorMatcher(from) : null;
+  // Inarin ja koltan tarkistin ocrWarmista (B170-004): sama olio, jonka muistissa kuvan sanat jo ovat; vain kerran
+  const warmed = r.minorWarm?.[from];
+  if (warmed) delete r.minorWarm[from];
+  const corrector = from === "sme" ? ocrCorrector() : isMinor(from) ? warmed || minorMatcher(from) : null;
   const cache = new Map();
   // Tämän suunnan yhdistämät palat (buresveadj + inguovllu). Ei muuteta kuvan sanoja (r.words): automaattinen suunnan
   // valinta kokeilee useaa kieltä, ja pohjoissaamen yhdistämä ain + tuájáreh jäi muuten inarin sanoiksi (oikea kuva
@@ -7386,7 +7580,7 @@ function ocrMatches(r, from) {
     if (clean.length < 2) return null;
     // Epänormatiivinen asu (komiššuvdna -> kommišuvdna, 12.12.): normatiivisella, jos sellaisenaan ei tunnisteta
     if (corrector) { const c = corrector.correct(clean), n = from === "sme" && !c ? smeSpellNormal(clean) : clean; return c || (n !== clean ? corrector.correct(n) : c); }
-    if (!cache.has(clean)) cache.set(clean, [clean, ...uiOcrVariants(clean)].find((v) => uiRows(v).length)?.toLowerCase() || null);
+    if (!cache.has(clean)) cache.set(clean, [clean, ...uiOcrVariants(clean)].find(uiHas)?.toLowerCase() || null);
     return cache.get(clean);
   };
   // Kahdeksi luettu sana (buresveadj / inguovllu: otsikossa tai rivin lopussa ilman tavuviivaa; OnePlus
@@ -7397,14 +7591,7 @@ function ocrMatches(r, from) {
       // Vain pienellä alkavat palat: isolla alkava on yleensä nimi, ja jokainen kokeilu ajaa sumean haun (hidas)
       // Jo yhdistettyä palaa ei yhdistetä uudelleen: sanat haetaan samasta kuvasta uudestaan (suunnan vaihto, toinen
       // luku), ja muuten buresveadj + inguovllu + guovlostivra kasvoi yhdeksi sanaksi (testipenkki 2026-11-20)
-      if (a.joined || b.joined || joins.has(a) || joins.has(b) || !a.clean || !b.clean || a.clean === b.clean || !/^\p{Ll}\p{L}*$/u.test(a.clean) || !/^\p{Ll}\p{L}*$/u.test(b.clean)) continue;
-      // Seuraavalla rivillä vasemmalla, tai samalla rivillä kapealla välillä (otsikon iso fontti: buresveadj inguovllu)
-      const nextLine = b.cy > a.cy + (a.h || 10) * 0.6 && b.cx < a.cx;
-      const sameLine = Math.abs(b.cy - a.cy) < (a.h || 10) * 0.4 && a.w && b.w && b.cx > a.cx && (b.cx - b.w / 2) - (a.cx + a.w / 2) < (a.h || 10) * 0.6;
-      if (!(nextLine || sameLine) || a.clean.length < 3 || b.clean.length < 3) continue;
-      // Välimerkki palojen välissä (pilkku, piste, lainausmerkki) erottaa aina kaksi sanaa: buggeluossabuođus, iige
-      // liitettiin yhdeksi (buggeluossa + buođu + siige; käyttäjän kuva 2026-11-26)
-      if (/[^\p{L}]$/u.test(a.t) || /^[^\p{L}]/u.test(b.t)) continue;
+      if (joins.has(a) || joins.has(b) || !ocrJoinCandidate(a, b)) continue;
       // Pala, joka on sana sellaisenaan tai korjattuna, jää omaksi sanakseen; paitsi kolmikirjaiminen vain korjattuna
       // löytyvä (eandal + ige: ige -> iige olisi sana, mutta oikea on eandaliige)
       const isWord = (x) => { const m = match(x); return !!m && (m === x.toLowerCase() || [...x].length >= 4); };
@@ -7493,7 +7680,7 @@ function analyzeOcr() {
   // näyttää osat saamennoksineen. Muut tuntemattomat suomen sanat jäävät merkitsemättä.
   const finCompounds = settings.ocrFrom === "ui" && ["fin", "nob"].includes(settings.lang)
     ? r.words.filter((w) => !at.has(`${w.cx},${w.cy}`) && /^\p{L}{7,}$/u.test(w.clean))
-      .map((w) => { const finParts = settings.lang === "nob" ? splitNbCompound(w.clean) : splitFinCompound(w.clean); return finParts && { ...w, word: w.clean.toLowerCase(), unknown: true, finParts }; })
+      .map((w) => { const finParts = uiSplitCompound(w.clean); return finParts && { ...w, word: w.clean.toLowerCase(), unknown: true, finParts }; })
       .filter(Boolean)
     : [];
   // Isolla alkava tuntematon sana keskellä virkettä on yleensä nimi tai vieras sana (Microsoft, Riestola, Toppari):

@@ -515,7 +515,8 @@ function arvEndHtml(st) {
 }
 function arvSubmit() {
   const T = p2t(), st = arvState(), inp = $("peli-body").querySelector(".arv-in");
-  if (!st || st.done || !inp) return;
+  // Pysäytetyn pelin (p2Stop: hidePeli, valikko) näkyviin jäänyt lomake: ei arvausta (monkey 24.12.: p2.msg null)
+  if (!p2 || !st || st.done || !inp) return;
   const g = arvLetters(inp.value.trim()).join("");
   const say = (m) => { p2.msg = m; const x = $("peli-body").querySelector(".arv-msg"); if (x) x.textContent = m; inp.focus({ preventScroll: true }); };
   if (arvLetters(g).length !== 5) return say(T.wTooShort);

@@ -3,6 +3,13 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.2 — 2026-12-24
+
+- **Photo:** looking up the words of a photo no longer freezes the app. A busy Finnish photo could freeze the screen for up to a minute or more on Android; the words are now checked in small parts and the screen keeps responding. The word lookup is also faster.
+- **Photo:** a photo with a transparent background (for example a PNG screenshot with black text) is read again; before, it said “No text was found in the photo”.
+- **Photo:** a quick double or triple tap on *Choose a photo* opens only one photo picker.
+- **Árvit:** answering on a game that was already stopped no longer shows an error or saves the guess.
+
 ## 1.6.1 — 2026-12-23
 
 - **Sámi word pronunciations downloaded with 1.5.x** play again right after the app starts. Before, the first listen after starting could stay silent or fall back to the online voice, because the clips are stored under their old address.
