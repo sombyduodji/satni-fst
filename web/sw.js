@@ -1,6 +1,7 @@
 /* Service worker: sovellus ja sanakirja toimivat ilman verkkoyhteyttä ensimmäisen käynnin jälkeen.
    Kun tiedostoja päivitetään, kasvata VERSION, jolloin selaimet hakevat uudet tiedostot. */
-const VERSION = "satni-v1354";  // v1354: Tietoja-sivun tietosuojaosaan Safe Browsing -kappale ja linkki tietosuojasivulle (käyttäjä 23.12.)
+const VERSION = "satni-v1362";  // v1362: 1.6.2: Kuva ei jumita suomenkielisellä kuvalla (B170-004), Árvitin pysäytetty lomake ei kaada (24.12.)
+// v1354: Tietoja-sivun tietosuojaosaan Safe Browsing -kappale ja linkki tietosuojasivulle (käyttäjä 23.12.)
 // v1353: swBlob odottaa avainlistan, kun tarkka osoite ei löydä ladatun tason sanaa (vanhalla osoitteella ladatut leikkeet)
 // v1352: swBlob hakee ladatun saamen sanaäänen tarkalla osoitteella odottamatta koko välimuistin avainlistaa (käyttäjä 22.12.)
 // v1351: ladattujen sanaäänien avaimet luetaan taustalla käynnistyksen jälkeen

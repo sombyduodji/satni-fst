@@ -3,6 +3,13 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.2 — 2026-12-24
+
+- **Kuva:** kuvan sanojen haku ei enää jumita sovellusta. Runsassanainen suomenkielinen kuva saattoi Androidilla jähmettää näkymän jopa minuutiksi tai pidemmäksikin ajaksi; nyt sanat tarkistetaan pienissä osissa ja näkymä vastaa koko ajan. Sanojen haku on myös nopeampi.
+- **Kuva:** kuva, jossa on läpinäkyvä tausta (esimerkiksi PNG-kuvakaappaus mustalla tekstillä), luetaan taas; ennen se antoi ilmoituksen ”Kuvasta ei löytynyt tekstiä”.
+- **Kuva:** nopea kaksois- tai kolmoisnapautus *Valitse kuva* -painikkeeseen avaa vain yhden kuvavalitsimen.
+- **Árvit:** vastaaminen jo pysäytetyssä pelissä ei enää näytä virhettä eikä tallenna arvausta.
+
 ## 1.6.1 — 2026-12-23
 
 - **1.5.x-versiolla ladatut saamen sanaäänet** soivat taas heti sovelluksen käynnistyttyä. Ennen ensimmäinen kuuntelu käynnistyksen jälkeen saattoi jäädä äänettömäksi tai käyttää verkon puhepalvelua, koska leikkeet on tallennettu vanhalla osoitteella.
