@@ -48,20 +48,20 @@ lávvordatiđit	N	lauantaiaamu	lørdagsmorgen	Saturday morning				iđit
 lávvordatiđđes	Adv	lauantaiaamuna	lørdag morgen	on Saturday morning				
 lávvordatidja	N	lauantaiyö	lørdagsnatt	Saturday night				idja
 # Monisanaiset ilmaukset, joita sanakirjassa ei ollut (SIKOR; suomennos ja esimerkki: äidinkielinen tarkistaja 30.11.2026)
-dalle go	CS	silloin kun, kun			Muhto dalle go báhcá, liikon valáštallat ja leat lagašolbmuiguin.	Mutta silloin kun (aikaa) jää, tykkään urheilla ja viettää aikaa läheisten kanssa.		
-maŋŋá go	CS	sen jälkeen kun			Sámi-suoma-sámi sátnegirji lea jerrojuvvon olu dan maŋŋá go ovddit preanttus nogai.	Saamelais-suomalais-saamelaista sanakirjaa on kysytty paljon sen jälkeen kun edellinen painos loppui.		
-maŋŋel go	CS	sen jälkeen kun			Veadjá heajuid ja oažžu áŧestusa maŋŋel go lea juhkan.	Voi huonosti ja saa ahdistusta sen jälkeen kun on juonut.		
+dalle go	CS	silloin kun, kun	når, da	when	Muhto dalle go báhcá, liikon valáštallat ja leat lagašolbmuiguin.	Mutta silloin kun (aikaa) jää, tykkään urheilla ja viettää aikaa läheisten kanssa.		
+maŋŋá go	CS	sen jälkeen kun	etter at	after	Sámi-suoma-sámi sátnegirji lea jerrojuvvon olu dan maŋŋá go ovddit preanttus nogai.	Saamelais-suomalais-saamelaista sanakirjaa on kysytty paljon sen jälkeen kun edellinen painos loppui.		
+maŋŋel go	CS	sen jälkeen kun	etter at	after	Veadjá heajuid ja oažžu áŧestusa maŋŋel go lea juhkan.	Voi huonosti ja saa ahdistusta sen jälkeen kun on juonut.		
 dakko bokte	Adv	sitä kautta, siten että			Logu roasut ledje dakko bokte earáláganat ahte dáid jagiid ledje ee. máŋga čoaska geasi maŋŋálagaid.	Vuosikymmenen tuhot olivat sitä kautta erilaiset, että näinä vuosina oli mm. monta kylmää kesää peräjälkeen.		
-nugo mat	CS	kuten (esimerkiksi)						
+nugo mat	CS	kuten (esimerkiksi)	slik som, for eksempel	such as, for example				
 dákko bokte	Adv	tällä, tämän kautta						
-dan láhkái	Adv	sillä tavalla, näin			Dan láhkái sáhttit mii buohkat leat mielde nanneme diehtovuođu ja ollislaš gova sámegielgelbbolašvuođas norggabeale.	Sillä tavalla voimme kaikki olla vahvistamassa tietopohjaa ja kokonaiskuvaa saamen kielen taidoista Norjan puolella.		
-nuorttas guvlui	Adv	idän suuntaan, itään päin (Ruotsissa: pohjoisen suuntaan)						
-olggos guvlui	Adv	ulospäin						
-davás guvlui	Adv	pohjoiseen päin						
-seamma láhkái	Adv	samalla tavalla, samoin						
-seammá ládje	Adv	samalla tavalla, samoin						
+dan láhkái	Adv	sillä tavalla, näin	på den måten, slik	in that way, like that	Dan láhkái sáhttit mii buohkat leat mielde nanneme diehtovuođu ja ollislaš gova sámegielgelbbolašvuođas norggabeale.	Sillä tavalla voimme kaikki olla vahvistamassa tietopohjaa ja kokonaiskuvaa saamen kielen taidoista Norjan puolella.		
+nuorttas guvlui	Adv	idän suuntaan, itään päin (Ruotsissa: pohjoisen suuntaan)	østover (i Sverige: nordover)	eastwards				
+olggos guvlui	Adv	ulospäin	utover	outwards				
+davás guvlui	Adv	pohjoiseen päin	nordover	northwards				
+seamma láhkái	Adv	samalla tavalla, samoin	på samme måte	in the same way, likewise				
+seammá ládje	Adv	samalla tavalla, samoin	på samme måte	in the same way, likewise				
 # 2026-12-05: Auta käännöksissä -vastaus (äidinkielinen puhuja): dassá go erikseen kirjoitettuna (vrt. dasságo, dassážii go)
-dassá go	CS	kunnes, siitä asti kun, siihen kun						
+dassá go	CS	kunnes, siitä asti kun, siihen kun	inntil, til	until				
 # 2026-12-09: opettajan sanalista Juovlasánit – Joulusanoja (Ellen Pautamo, pohja Anita Nehrenheim; joulu.py), käyttäjä pyysi lisäämään puuttuvat. Norja ja englanti omia, tarkistettavia.
 juovlaliegga	N	glögi	gløgg	mulled wine				
 ruoktovuola	N	kotikalja	hjemmebrygget øl	home-brewed small beer				vuola
@@ -107,8 +107,248 @@ juovlabuvru	N		julegrøt	Christmas porridge
 vuodjadáigi	N		butterdeig	puff pastry				
 divga	N	kulkunen		sleigh bell				
 juovlačuovga	N	jouluvalo		Christmas light				
-eahpeortnet	N		uorden		Heaisa lea eahpeortnegis.		Heisen er i uorden.	
+eahpeortnet	N		uorden	disorder	Heaisa lea eahpeortnegis.		Heisen er i uorden.	
 # 2026-12-10: eduskunnan oikeusasiamiehen virallinen pohjoissaamenkielinen nimitys (oikeusasiamies.fi, Kela: Riikkabeivviid vuoigatvuođaáššeolbmo); sanakirjassa ennestään -olmmái/-almmái
-vuoigatvuođaáššeolmmoš	N	oikeusasiamies		ombudsman				olmmoš
+vuoigatvuođaáššeolmmoš	N	oikeusasiamies	ombudsmann	ombudsman				olmmoš
 # 2026-12-15: käyttäjä (pohjoissaamen äidinkielinen) hyväksyi; váralašvuohta oli vain norjaksi (risiko); váralaš on jo várálaš-sanan kirjoitusasu (kirjoitusasut.tsv)
 váralašvuohta	N	vaarallisuus, riski		danger, risk				
+# 2026-12-24: käyttäjän kuva (Yle Sápmi 21.12.: AINO báhtaranlatnja, SVT:n Ainos escape room), käyttäjä hyväksyi suomennokset. mánáidráidu on
+# analysaattorin sana; prográmmaráidu oli vain norjaksi (programserie); ráidu = sarja on korjaukset.tsv:ssä
+mánáidráidu	N	lastensarja	barneserie	children's series				ráidu
+prográmmaráidu	N	ohjelmasarja		programme series				
+báhtaranlatnja	N	pakohuone	escape room	escape room				latnja
+# 2026-12-24 (käyttäjä: kaikki kielet tasa-arvoisina): pelien sanat, joilla ei ollut englantia, sekä sáddu ja seaŋáš. Englanti
+# vain, kun suomennos ja norjannos tarkoittavat samaa ja sana löytyy suomen tai norjan sanan englanninnoksista (Wiktionary)
+somá	A			fun, amusing				
+oba	Adv			quite, rather				
+ovddeš	A			former				
+iešguđetlágan	A			various				
+ságastallat	V			to chat, to talk				
+olahit	V			to reach				
+bivttas	N			garment, piece of clothing				
+čuoččuhit	V			to claim, to assert				
+dohkálaš	A			suitable				
+gillet	V			to bother (to do)				
+dienas	N			income, earnings				
+bálkestit	V			to throw, to toss				
+heahti	N			distress, emergency				
+eiseváldi	N			authority				
+gieđahallat	V			to handle, to process				
+čilgehus	N			explanation				
+várret	V			to reserve, to warn				
+billistit	V			to spoil, to ruin				
+biehttalit	V			to deny, to refuse				
+čađaheapmi	N			implementation				
+mávssolaš	A			valuable, important				
+lagabui	Adv			closer, nearer				
+fuollat	V			to care, to mind				
+ossodat	N			department, section				
+mearrádus	N			regulation, decision				
+oaffar	N			victim, sacrifice				
+hirbmat	A			terrible				
+nákca	N			ability				
+ávnnas	N			material, substance				
+dákkáraš	A			this kind of, such				
+bisuhit	V			to preserve, to keep				
+priváhta	A			private				
+hárjánit	V			to get used to				
+vuoiggalaš	A			honest				
+vuolgga	N			departure, start				
+áddjái	A			slow, time-consuming				
+dohkket	V			to be good enough				
+stáhtaráđđi	N			minister				
+skearru	N			disc				
+kapihttal	N			chapter				
+ságadoalli	N			chairperson, chairman				
+siivui	A			kind, well-behaved				
+lobálaš	A			permitted, legal				
+dearvuohta	N			greeting				
+doahttalit	V			to obey, to respect				
+duššadit	V			to destroy				
+suodjalus	N			protection				
+sihkarvuohta	N			safety, security				
+illudit	V			to rejoice, to be glad				
+geiget	V			to hand, to reach out				
+njeaidit	V			to fell, to knock down				
+earránit	V			to separate, to differ				
+bearráigeahččat	V			to supervise, to monitor				
+fágaolmmoš	N			professional				
+suorggahahtti	A			frightening, scary				
+gozihit	V			to guard, to watch over				
+dubmet	V			to sentence, to judge				
+lahkosat	N			vicinity, neighbourhood				
+bagadus	N			instruction				
+vástideaddji	A			corresponding				
+vuolggahit	V			to start				
+muosehuhttit	V			to disturb				
+gárvet	V			to finish, to complete				
+buotlágán	A			all kinds of				
+olmmošlaš	A			polite				
+lohpádus	N			promise				
+fillet	V			to deceive, to trick				
+mojohallat	V			to smile				
+ollašuvvat	V			to come true				
+eahpesihkar	A			uncertain, unsure				
+cuiggodeapmi	N			criticism				
+šládja	N			kind, sort				
+leaikkastallat	V			to joke				
+massin	N			loss				
+rohttet	V			to pull, to yank				
+čikŋa	N			ornament, piece of jewellery				
+bártnáš	N			little boy				
+juovlastállu	N			Santa Claus				
+buhtadit	V			to compensate				
+guorrat	V			to follow				
+ruska	N			rubbish, litter				
+čanastat	N			band				
+ovttastallat	V			to be together				
+ráđđeaddi	A			advisory				
+bearráigeahččan	N			supervision, control				
+váldoášši	N			main point, main thing				
+gullát	V			to begin to hear, to wake up				
+sáddu	N		sand	sand				
+seaŋáš	N		sukkersnø					
+# 2026-12-24: yleisimmät sanat, joilla oli suomennos ja norjannos mutta ei englantia (tarkistettu samoin)
+dat	Pron			it, that, he, she				
+ahte	CS			that				
+go	CS			when, than				
+eará	Pron			other, another				
+birra	Po			around, about				
+sámediggi	N			Sámi Parliament				
+buot	Pron			all, everything				
+oktavuohta	N			connection, contact				
+gal	Adv			certainly, indeed				
+ollu	A			much, many				
+mielde	Adv			along, with				
+boazodoallu	N			reindeer husbandry				
+vuoigatvuohta	N			right				
+ektui	Po			in relation to, compared with				
+joavku	N			group				
+stáda	N			state				
+mearridit	V			to decide, to determine				
+nubbi	Pron			another, other				
+dakkár	Pron			such, that kind of				
+makkár	Pron			what kind of				
+bokte	Po			through, via				
+máŋga	Pron			many				
+mielas	Po			in the opinion of				
+eanet	A			more				
+juohke	Pron			every, each				
+njuolggadus	N			rule, regulation				
+servodat	N			society				
+ovddidit	V			to develop, to promote				
+vaikko	CS			although, even though				
+muhtun	Pron			someone, some				
+ulbmil	N			goal, purpose				
+oahpahus	N			teaching, instruction				
+muhtin	Pron			some, a certain				
+ruvdnu	N			crown				
+ráđđehus	N			government				
+vuođul	Po			on the basis of				
+eanan	N			land, earth				
+čoahkkin	N			meeting				
+sierra	A			separate				
+dákkár	Pron			this kind of, such				
+ovddasvástádus	N			responsibility				
+mihkke	Pron			anything				
+man	Adv			how				
+earenomáš	A			special				
+erenomáš	A			special				
+ovttasbargu	N			cooperation				
+lávdegoddi	N			committee, board				
+gáibidit	V			to demand, to require				
+guhte	Pron			who, which				
+deattuhit	V			to emphasize, to stress				
+báikkálaš	A			local				
+váikkuhit	V			to influence, to affect				
+bargi	N			worker, employee				
+árvvoštallat	V			to evaluate, to assess				
+eambbo	A			more				
+álgoálbmot	N			indigenous people				
+erenoamážit	Adv			especially, particularly				
+muđui	Adv			otherwise				
+ovdan	Adv			forward				
+dasto	Adv			then, after that				
+dohkkehit	V			to approve, to accept				
+geavaheapmi	N			use				
+válljet	V			to choose, to select				
+árbevirolaš	A			traditional				
+eanet	Adv			more				
+lágidit	V			to arrange, to organize				
+ásahus	N			institution				
+politihkalaš	A			political				
+ráđđi	N			council, advice				
+guovddáš	N			centre				
+várás	Po			for				
+oktasaš	A			common, joint				
+čađahit	V			to carry out, to implement				
+doaibmabidju	N			measure				
+fitnodat	N			company, firm				
+čujuhit	V			to point out, to refer				
+áirras	N			representative				
+váttisvuohta	N			problem, difficulty				
+oaidnu	N			opinion, view				
+iešguhtet	Pron			each				
+departemeanta	N			ministry				
+fálaldat	N			offer				
+stivra	N			board				
+nagodit	V			to manage				
+eambu	Adv			more				
+beare	Adv			only, too				
+mearkkašupmi	N			meaning, significance				
+sivva	N			reason, cause				
+vásihit	V			to experience				
+festivála	N			festival				
+moadde	Pron			a few, a couple of				
+guovddáš	A			central				
+gáibádus	N			requirement, demand				
+ovdáneapmi	N			development, progress				
+oktiibuot	Adv			in total, altogether				
+proseanta	N			percent				
+omd.	Adv			e.g.				
+eamiálbmot	N			indigenous people				
+seammás	Adv			at the same time				
+gáldu	N			source				
+politiija	N			police				
+riikkaidgaskasaš	A			international				
+prográmma	N			programme				
+dutkan	N			research, study				
+ohcan	N			application, search				
+máhttu	N			skill, knowledge				
+dearvvašvuohta	N			health				
+boazodoalli	N			reindeer herder				
+gelbbolašvuohta	N			competence				
+bálvalus	N			service				
+láhki	N			way, manner				
+hálddašit	V			to administer, to manage				
+eanadoallu	N			agriculture, farming				
+eanandoallu	N			agriculture, farming				
+eatnandoallu	N			agriculture, farming				
+dieđusge	Adv			of course				
+raporta	N			report				
+duođaštit	V			to confirm				
+hálddašeapmi	N			administration				
+riekta	A			right, correct				
+dihtii	Po			because of				
+ekonomalaš	A			economic				
+čuovvovaš	A			following				
+veaháš	Adv			a little				
+presideanta	N			president				
+mihttomearri	N			goal, objective				
+váikkuhus	N			effect, influence				
+dattetge	Adv			however, nevertheless				
+oahpponeavvu	N			teaching material				
+heivet	V			to suit, to fit				
+vuoruhit	V			to prioritize				
+fága	N			subject				
+guorahallat	V			to examine, to study				
+juolludit	V			to grant				
+ovddideapmi	N			development, promotion				
+dilálašvuohta	N			situation, occasion				
+listu	N			list				
+dievasčoahkkin	N			plenary session				
+lasihit	V			to add				
+resursa	N			resource				
+politihkka	N			politics, policy				
+politihkar	N			politician				
+čoavddus	N			solution				

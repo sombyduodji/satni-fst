@@ -346,6 +346,8 @@ def main():
         -- Käännösten taivutus: norja (Norsk ordbank, nob_forms.py) ja suomi (GiellaLT lang-fin, fin_forms.py).
         -- WITHOUT ROWID: avain toimii hakemistona, eikä erillistä indeksiä (sanojen kopiota) tarvita
         CREATE TABLE nob_forms (word TEXT, pos TEXT, forms TEXT, PRIMARY KEY (word, pos)) WITHOUT ROWID;
+        -- Englanti (Wiktionary, eng_forms.py), 24.12.
+        CREATE TABLE eng_forms (word TEXT, pos TEXT, forms TEXT, PRIMARY KEY (word, pos)) WITHOUT ROWID;
         -- back: vokaalisointu liitepartikkelia varten (1 = tuletko, talossako; 0 = menetkö, postimerkillekö), ks. fin_harmony
         CREATE TABLE fin_forms (word TEXT, pos TEXT, forms TEXT, back INTEGER, PRIMARY KEY (word, pos)) WITHOUT ROWID;
         -- Suomen yhdyssanan alkuosat (viranomais -> viranomainen, kansan -> kansa), Voikolla tarkistetut (fin_compound.py):
@@ -558,6 +560,9 @@ def main():
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'nob_forms'").fetchone():
         dst.executemany("INSERT INTO nob_forms VALUES (?,?,?)",
                         src.execute("SELECT word, pos, forms FROM nob_forms ORDER BY word, pos"))
+    if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'eng_forms'").fetchone():
+        dst.executemany("INSERT INTO eng_forms VALUES (?,?,?)",
+                        src.execute("SELECT word, pos, forms FROM eng_forms ORDER BY word, pos"))
     if src.execute("SELECT 1 FROM sqlite_master WHERE name = 'fin_forms'").fetchone():
         rows = src.execute("SELECT word, pos, forms FROM fin_forms ORDER BY word, pos").fetchall()
         back = fin_harmony({r[0] for r in rows})

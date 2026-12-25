@@ -33,6 +33,10 @@ PUOLI = {20: "kymmentä vaille", 25: "viittä vaille", 35: "viisi yli", 40: "kym
 NB = ["", "ett", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti", "elleve", "tolv"]
 NBM = {0: "{h}", 5: "fem over {h}", 10: "ti over {h}", 15: "kvart over {h}", 20: "ti på halv {n}", 25: "fem på halv {n}", 30: "halv {n}",
        35: "fem over halv {n}", 40: "ti over halv {n}", 45: "kvart på {n}", 50: "ti på {n}", 55: "fem på {n}"}
+# Englanti (25.12.: sama harjoitus kaikilla kielillä); äänet clock/en-koonnista (de)
+EN = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+ENM = {0: "{h} o'clock", 5: "five past {h}", 10: "ten past {h}", 15: "quarter past {h}", 20: "twenty past {h}", 25: "twenty-five past {h}",
+       30: "half past {h}", 35: "twenty-five to {n}", 40: "twenty to {n}", 45: "quarter to {n}", 50: "ten to {n}", 55: "five to {n}"}
 
 
 def texts():
@@ -55,7 +59,8 @@ def texts():
         s = sme[f"{h}.{m:02d}"]
         rows.append({"h": h, "m": m, "level": 0 if m == 0 else 1 if m == 30 else 2 if m in (15, 45) else 3,
                      "sme": s, "smeFull": f"Diibmu lea {s}.", "fiShort": fi, "fi": f"Kello on {fi}.",
-                     "nb": f"Klokka er {NBM[m].format(h=NB[h], n=NB[n])}."})
+                     "nb": f"Klokka er {NBM[m].format(h=NB[h], n=NB[n])}.",
+                     "en": f"It's {ENM[m].format(h=EN[h], n=EN[n])}."})
     return rows
 
 
@@ -103,6 +108,8 @@ if __name__ == "__main__":
         for r in rows:
             o = old.get((r["h"], r["m"]), {})
             if o.get("dn") and o.get("nb") == r["nb"]: r["dn"] = o["dn"]
+            if o.get("de") and o.get("en") == r["en"]: r["de"] = o["de"]  # englannin äänten kestot samoin
+            if o.get("v"): r["v"] = o["v"]  # Máhtte ja Sunná
             if "d" not in r and "d" in o: r["d"] = o["d"]
     except (OSError, ValueError, KeyError): pass
     if "--texts-only" not in sys.argv:

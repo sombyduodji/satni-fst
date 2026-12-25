@@ -25,5 +25,6 @@
 # 1.6.0-beta.9: same data as beta.7, re-attached to the beta.9 release (beta.8 was never published).
 # 1.6.0-beta.10: same data as beta.7, re-attached to the beta.10 release (beta.8 and beta.9 were not published).
 # 1.6.0: same data as beta.7, attached to the 1.6.0 release.
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.6.0/satni-fst-web-data-1.6.0.tar
-sha256=93715e66c3b592f9bd37c3ed979530cb2e62b3f20a516c7af205b92839b7170c
+# 1.6.3: about 230 English translations added, English clock practice, form translations in English; attached to the 1.6.3 release.
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.6.3/satni-fst-web-data-1.6.3.tar
+sha256=b67b55b8ae99fb7ebd08dee830a74ed9831f67bab0c58d2ea3479ff057541df3

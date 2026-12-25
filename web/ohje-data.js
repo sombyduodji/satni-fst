@@ -170,7 +170,9 @@ const OHJE_TEXTS = {
      "{ui:Lause} kääntää lyhyen lauseen suomesta saameksi tai saamesta suomeksi. Valitse suunta ylhäältä ja kirjoita lause.",
      "Käännös kootaan sanakirjan sanoista ja taivutuksista. Se on {b:suuntaa antava}: tarkista sanat. Napauta sanaa nähdäksesi merkitykset tai vaihtaaksesi sen toiseen.",
      "{h:Kuva (vain Android)}",
-     "{ui:Kuva}-välilehdellä voit ottaa kuvan saamen- tai suomenkielisestä tekstistä tai valita kuvan galleriasta. Napauta tunnistettua sanaa: sanakortti aukeaa. Teksti tunnistetaan puhelimessa, eikä kuva lähde laitteelta."
+     "{ui:Kuva}-välilehdellä voit ottaa kuvan saamen- tai suomenkielisestä tekstistä tai valita kuvan galleriasta. Kuvan kielen ja käännöskielen valitset yläreunan kielipainikkeesta. Teksti tunnistetaan puhelimessa, eikä kuva lähde laitteelta.",
+     "{b:Napauta sanaa:} näet sanan perusmuodon ja käännöksen. {ui:Sanakirja} avaa sanakortin ja {ui:Korjaa} korjaa väärin luetun sanan.",
+     "{ui:Poimi lause} kääntää lauseen: napauta sen ensimmäistä ja viimeistä sanaa. {ui:Valitse itse} -painikkeella valitset sanat yksitellen."
     ]
    },
    {
@@ -429,7 +431,9 @@ const OHJE_TEXTS = {
      "{ui:Setning} oversetter en kort setning fra norsk til samisk eller fra samisk til norsk. Velg retning øverst og skriv setningen.",
      "Oversettelsen settes sammen av ordbokas ord og bøyninger. Den er {b:veiledende}: sjekk ordene. Trykk på et ord for å se betydningene eller bytte det ut.",
      "{h:Bilde (bare Android)}",
-     "I fanen {ui:Bilde} kan du ta bilde av samisk eller finsk tekst eller velge et bilde fra galleriet. Trykk på et gjenkjent ord: ordkortet åpnes. Teksten gjenkjennes på telefonen, og bildet forlater ikke enheten."
+     "I fanen {ui:Bilde} kan du ta bilde av samisk eller norsk tekst eller velge et bilde fra galleriet. Språket i bildet og oversettelsesspråket velger du med språkknappen øverst. Teksten gjenkjennes på telefonen, og bildet forlater ikke enheten.",
+     "{b:Trykk på et ord:} du ser grunnformen og oversettelsen. {ui:Ordbok} åpner ordkortet, og {ui:Rett} retter et ord som er lest feil.",
+     "{ui:Hent setning} oversetter en setning: trykk på det første og det siste ordet. Med {ui:Velg selv} velger du ordene ett for ett."
     ]
    },
    {
@@ -688,7 +692,9 @@ const OHJE_TEXTS = {
      "{ui:Sentence} translates a short sentence from English into Sámi or from Sámi into English. Choose the direction at the top and type the sentence.",
      "The translation is built from the dictionary's words and inflected forms. It is a {b:rough guide}: check the words. Tap a word to see its meanings or swap it for another.",
      "{h:Photo (Android only)}",
-     "In the {ui:Photo} tab you can take a photo of Sámi or Finnish text or pick one from the gallery. Tap a recognised word to open its word card. The text is recognised on the phone, and the photo never leaves the device."
+     "In the {ui:Photo} tab you can take a photo of Sámi or English text or pick one from the gallery. Choose the photo's language and the translation language with the language button at the top. The text is recognised on the phone, and the photo never leaves the device.",
+     "{b:Tap a word} to see its base form and translation. {ui:Dictionary} opens the word card, and {ui:Fix} corrects a word that was read wrong.",
+     "{ui:Pick sentence} translates a sentence: tap its first and last word. With {ui:Choose words} you pick the words one by one."
     ]
    },
    {

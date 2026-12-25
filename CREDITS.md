@@ -53,7 +53,8 @@ uses English Wiktionary (© Wiktionary contributors, [CC BY-SA 4.0](https://crea
 read from the machine-readable extract at [kaikki.org](https://kaikki.org) (wiktextract by Tatu Ylönen). Only two
 direct sources become translations: Wiktionary's own North Sámi entries, and English entries whose translation table
 lists the North Sámi word. When the Wiktionary explanations of a word's first Finnish and first Norwegian translation
-give the same English, it is shown as an unchecked suggestion. The adapted data is licensed under GPL-3.0 with the rest of
+give the same English, it is shown as an unchecked suggestion. The English word forms (went, books, better) in the
+inflection table and in photo lookups also come from English Wiktionary ([`eng_forms.py`](eng_forms.py), `eng_forms.tsv`). The adapted data is licensed under GPL-3.0 with the rest of
 the app, which CC BY-SA 4.0 allows as a compatible licence.
 
 **English machine translations (experimental):** for words with no English in the dictionaries, [`eng_mt.py`](eng_mt.py)
@@ -218,8 +219,13 @@ Downloaded by [`hae_lahteet.sh`](hae_lahteet.sh) from the publishers' own addres
   parsed free texts of GiellaLT's [corpus-sme](https://github.com/giellalt/corpus-sme) ([`verbiobjekti.tsv`](verbiobjekti.tsv),
   pairs seen at least twice). Lause uses the counts to choose between translations of a verb and its object
   (*sulkea ovi* = *giddet uksa*). Only counts are used; no text is included.
-- **Words checked by the author:** [`omat_sanat.tsv`](omat_sanat.tsv) adds words confirmed by the author, a native
-  North Sámi speaker (guovtteolbmobeavdi = kahden hengen pöytä, bord for to).
+- **Sentence grammar rules (Lause):** the verb and case lists in `web/lauseet-se.js` use counts from North Sámi web texts
+  ([ltg/saami-web](https://huggingface.co/datasets/ltg/saami-web), Language Technology Group, University of Oslo, CC0 1.0),
+  analysed with GiellaLT lang-sme. No sentences are included.
+- **Added words:** [`omat_sanat.tsv`](omat_sanat.tsv) adds words confirmed by the author, a native North Sámi speaker
+  (guovtteolbmobeavdi = kahden hengen pöytä, bord for to). The groups dated 2026-12-24 also give English for about 230
+  words. A speaker has not checked these: they were added with an AI assistant from the dictionary's Finnish and Norwegian
+  meanings, and nearly all are also in Wiktionary or FinnWordNet.
 - **Related words in other Sámi languages:** [Álgu](https://kaino.kotus.fi/algu), the Etymological Database of the Saami
   Languages (XML 16.3.2023), © Kotimaisten kielten keskus, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   [`algu_related.py`](algu_related.py) uses only the links between related words and shows a word only when it is in the

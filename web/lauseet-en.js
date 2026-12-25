@@ -12,7 +12,7 @@ const ENL_FW = {
   have: "har", has: "har", had: "hadde",
   can: "kan", could: "kunne", must: "må", should: "bør", shall: "skal", may: "kan", might: "kunne", would: "ville", will: "vil",
   not: "ikke", never: "aldri",
-  and: "og", or: "eller", but: "men", if: "hvis", when: "når", because: "fordi", while: "mens", although: "selv om", though: "selv om", so: "så", than: "enn", as: "som",
+  and: "og", or: "eller", but: "men", if: "hvis", when: "når", because: "fordi", while: "mens", although: "skjønt", though: "skjønt", so: "så", than: "enn", as: "som",
   what: "hva", where: "hvor", why: "hvorfor", how: "hvordan",
   in: "i", on: "på", at: "på", from: "fra", with: "med", without: "uten", about: "om", for: "for", of: "av", under: "under", over: "over", after: "etter",
   before: "før", between: "mellom", among: "blant", through: "gjennom", behind: "bak", near: "ved", around: "rundt", into: "til", across: "over", against: "imot",
@@ -28,19 +28,19 @@ const ENL_FW = {
   twenty: "tjue", hundred: "hundre", thousand: "tusen", first: "første", last: "siste", next: "neste",
   nothing: "ingenting", something: "noe", someone: "noen", somebody: "noen", everyone: "alle", everybody: "alle", everything: "alt", nobody: "ingen",
   // esikäsittelyn merkit (enlPrep)
-  xxhvem: "hvem", xxsin: "sin", xxgitta: "xxgitta", xxi: "i", xxettermiddag: "ettermiddag", xxtil: "til", xxklokka: "klokka", xxtidlig: "tidlig", xxkveld: "kveld", xxmorges: "morges", xxhjemme: "hjemme", xxhvor: "hvor", xxble: "ble", xxfodt: "født", xxute: "ute", xxinne: "inne", xxhit: "hit", xxdit: "dit", xxlitt: "litt", xxvelkommen: "velkommen", xxforrige: "forrige", xxdeg: "deg", xxdere: "dere", xxjeg: "jeg", 
-  xxinf: "å", xxtil: "til", xxskulle: "skulle", xxmaatte: "måtte", xxdet: "det", xxden: "den", xxat: "at", xxsom: "som", xxhvem: "hvem", xxhvilken: "hvilken", xxingen: "ingen", xxnei: "nei",
+  xxsovne: "sovne", xxsovner: "sovner", xxsovnet: "sovnet", xxhvem: "hvem", xxsin: "sin", xxslik: "slik", xxjakte: "jakte", xxarbeide: "arbeide", xxat: "at", xxgitta: "xxgitta", xxi: "i", xxettermiddag: "ettermiddag", xxtil: "til", xxklokka: "klokka", xxtidlig: "tidlig", xxkveld: "kveld", xxmorges: "morges", xxhjemme: "hjemme", xxhvor: "hvor", xxble: "ble", xxfodt: "født", xxute: "ute", xxinne: "inne", xxhit: "hit", xxdit: "dit", xxlitt: "litt", xxvelkommen: "velkommen", xxforrige: "forrige", xxdeg: "deg", xxdere: "dere", xxjeg: "jeg", 
+  xxinf: "å", xxtil: "til", xxskulle: "skulle", xxmaatte: "måtte", xxdet: "det", xxden: "den", xxat: "at", xxsom: "som", xxhvem: "hvem", xxhvilken: "hvilken", xxingen: "ingen", xxvokste: "vokste", xxom: "om", xxopp: "opp", xxnei: "nei", xxlest: "lest", xxsatt: "satt", xxkuttet: "kuttet", xxhaaper: "håper", xxsamenes: "samenes",
 };
 // Kokonaiset ilmaukset (ihmisen käännöksinä tunnetut tervehdykset)
-const ENL_PHRASE = { "keep quiet": "jaska", "see you this afternoon": "oaidnaleapmái maŋŋelgaskabeaivvi", "see you tonight": "oaidnaleapmái odne eahkes", "quiet": "jaska", "quiet please": "jaska, giitu", "quiet, please": "jaska, giitu", "be quiet": "jaska", "open": "rabas", "closed": "giddejuvvon", "exit": "olgouksa", "emergency exit": "heahteuksa", "no smoking": "borgguheapmi buorggos", "smoking prohibited": "borgguheapmi buorggos",
+const ENL_PHRASE = { "no problem": "ii leat váttisvuohta", "good morning, how are you": "buorre iđit, mo manná", "what does this mean": "maid dát mearkkaša", "what does that mean": "maid dat mearkkaša", "what does it mean": "maid dat mearkkaša", "go straight ahead": "mana njuolga ovddosguvlui", "how far is it": "man guhkkin dat lea", "how far away is it": "man guhkkin dat lea", "turn off the light": "jáddat čuovgga", "turn off the lights": "jáddat čuovggaid", "i agree": "mun lean ovtta oaivilis", "i agree with you": "mun lean ovtta oaivilis duinna", "take off your shoes": "nuola gápmagiid", "how do you say this in sámi": "mo dán dadjá sámegillii", "how do you say this in sami": "mo dán dadjá sámegillii", "how do you say that in sámi": "mo dan dadjá sámegillii", "what is the weather like today": "makkár dálki lea odne", "what is the weather like": "makkár dálki lea", "i am full": "mun lean gallás", "i am going to bed": "mun manan oađđit", "speak more slowly, please": "hála njoazebut", "speak more slowly": "hála njoazebut", "speak slower": "hála njoazebut", "i am retired": "mun lean pensionista", "the bill, please": "rehket, giitu", "keep quiet": "jaska", "see you this afternoon": "oaidnaleapmái maŋŋelgaskabeaivvi", "see you tonight": "oaidnaleapmái odne eahkes", "have a good trip": "buorre mátki", "have a nice trip": "buorre mátki", "good trip": "buorre mátki", "can you swim": "máhtátgo don vuodjat", "are you hungry": "leatgo don nelgon", "quiet": "jaska", "quiet please": "jaska, giitu", "quiet, please": "jaska, giitu", "be quiet": "jaska", "open": "rabas", "closed": "giddejuvvon", "exit": "olgouksa", "emergency exit": "heahteuksa", "no smoking": "borgguheapmi buorggos", "smoking prohibited": "borgguheapmi buorggos",
   "no parking": "parkeren buorggos", "parking prohibited": "parkeren buorggos", "see you": "oaidnaleapmái", "see you later": "oaidnaleapmái", "see you tomorrow": "oaidnaleapmái ihttin", "welcome home": "buresboahtin ruoktot", "thank you for the help": "giitu veahkis", "thank you for your help": "giitu veahkis", "thanks for the help": "giitu veahkis", "thanks for your help": "giitu veahkis",
-  "thank you very much for the help": "ollu giitu veahkis", "thank you very much for your help": "ollu giitu veahkis", "what is the time": "ollu lea diibmu", "no": "ii", "yes": "juo", "are you tired": "leat go váiban", "i am tired": "mun lean váiban", "i am hungry": "mun lean nelgon", "are you hungry": "leat go nelgon", "i am cold": "mun galbmon", "thank you for the food": "giitu biepmus", "thanks for the food": "giitu biepmus", "thank you for the meal": "giitu biepmus", "get well soon": "buorrán fargga", "merry christmas": "buorit juovllat", "happy new year": "buorre ođđa jahki", "merry christmas and happy new year": "buorit juovllat ja buorre ođđa jahki", "i feel sick": "mun lean buohcci", "i am sick": "mun lean buohcci", "see you soon": "oaidnaleapmái fargga", "see you tomorrow": "oaidnaleapmái ihttin", "see you next week": "oaidnaleapmái boahtte vahkus", "see you later": "oaidnaleapmái", "don't be afraid": "ale bala", "do not be afraid": "ale bala", "be careful": "leage várrogas", "sit down": "čohkkedala", "please sit down": "čohkkedala", "nice to meet you": "somá deaivvadit", "how much does it cost": "man ollu dat máksá", "how much is it": "man ollu dat máksá", "how much does this cost": "man ollu dát máksá", "i am lost": "mun lean láhppon", "i'm lost": "mun lean láhppon", "we are lost": "mii leat láhppon", "have a nice day": "buorre beaivvi", "have a good day": "buorre beaivvi", "take care": "váldde vára", "what time is it": "ollu lea diibmu", "what's the time": "ollu lea diibmu", "let's go": "mannot", "let us go": "mannot", "you are welcome": "leage buorre", "you're welcome": "leage buorre", "no worries": "ii leat heahti", "how is it going": "mo manná", "how are you": "mo manná", "how are you doing": "mo manná", "what is your name": "mii du namma lea", "what's your name": "mii du namma lea", "see you": "oaidnaleapmái", "see you later": "oaidnaleapmái", "see you tomorrow": "oaidnaleapmái ihttin", "good morning": "buorre iđit", "good evening": "buorre eahket", "good night": "buorre idja", "good day": "buorre beaivi", "thank you very much": "ollu giitu", "thanks very much": "ollu giitu", "thanks a lot": "ollu giitu", "goodbye": "báze dearvan", "bye": "báze dearvan", "excuse me": "ándagassii", "sorry": "ándagassii", "i am sorry": "ándagassii", "i'm sorry": "ándagassii", "happy birthday": "lihkku riegádanbeaivvi", "merry christmas": "buorre juovllat", "happy new year": "buorre ođđa jahki", "good luck": "lihkku" };
+  "thank you very much for the help": "ollu giitu veahkis", "thank you very much for your help": "ollu giitu veahkis", "what is the time": "ollu lea diibmu", "no": "ii", "yes": "juo", "are you tired": "leat go váiban", "i am tired": "mun lean váiban", "i am hungry": "mun lean nelgon", "are you hungry": "leat go nelgon", "i am thirsty": "mus lea goiku", "you are thirsty": "dus lea goiku", "he is thirsty": "sus lea goiku", "she is thirsty": "sus lea goiku", "we are thirsty": "mis lea goiku", "they are thirsty": "sis lea goiku", "are you thirsty": "leago dus goiku", "is he thirsty": "leago sus goiku", "is she thirsty": "leago sus goiku", "are they thirsty": "leago sis goiku", "i am not thirsty": "mus ii leat goiku", "i was thirsty": "mus lei goiku", "i am cold": "mun galbmon", "thank you for the food": "giitu biepmus", "thanks for the food": "giitu biepmus", "thank you for the meal": "giitu biepmus", "get well soon": "buorrán fargga", "merry christmas": "buorit juovllat", "happy new year": "buorre ođđa jahki", "merry christmas and happy new year": "buorit juovllat ja buorre ođđa jahki", "i feel sick": "mun lean buohcci", "i am sick": "mun lean buohcci", "see you soon": "oaidnaleapmái fargga", "see you tomorrow": "oaidnaleapmái ihttin", "see you next week": "oaidnaleapmái boahtte vahkus", "see you later": "oaidnaleapmái", "don't be afraid": "ale bala", "do not be afraid": "ale bala", "be careful": "leage várrogas", "sit down": "čohkkedala", "please sit down": "čohkkedala", "nice to meet you": "somá deaivvadit", "how much does it cost": "man ollu dat máksá", "how much is it": "man ollu dat máksá", "how much does this cost": "man ollu dát máksá", "i am lost": "mun lean láhppon", "i'm lost": "mun lean láhppon", "we are lost": "mii leat láhppon", "have a nice day": "buorre beaivvi", "have a good day": "buorre beaivvi", "take care": "váldde vára", "what time is it": "ollu lea diibmu", "what's the time": "ollu lea diibmu", "let's go": "mannot", "let us go": "mannot", "you are welcome": "leage buorre", "you're welcome": "leage buorre", "no worries": "ii leat heahti", "how is it going": "mo manná", "how are you": "mo manná", "how are you doing": "mo manná", "what is your name": "mii du namma lea", "what's your name": "mii du namma lea", "see you": "oaidnaleapmái", "see you later": "oaidnaleapmái", "see you tomorrow": "oaidnaleapmái ihttin", "good morning": "buorre iđit", "good evening": "buorre eahket", "good night": "buorre idja", "good day": "buorre beaivi", "thank you very much": "ollu giitu", "thanks very much": "ollu giitu", "thanks a lot": "ollu giitu", "goodbye": "báze dearvan", "bye": "báze dearvan", "excuse me": "ándagassii", "sorry": "ándagassii", "i am sorry": "ándagassii", "i'm sorry": "ándagassii", "happy birthday": "lihkku beivviin", "merry christmas": "buorre juovllat", "happy new year": "buorre ođđa jahki", "good luck": "lihkku" };
 // Saamelaisyhteiskunnan termit, joita englannin sanakirjassa ei ole: englanti -> norjan sana (norjan sanakirjasta saameksi)
 const ENL_NB_TERMS = { "lavvu": "lavvo", "lavvo": "lavvo", "gákti": "kofte", "gakti": "kofte", "sámi parliament": "sametinget", "sami parliament": "sametinget", "saami parliament": "sametinget", "sámediggi": "sametinget", "reindeer herding": "reindrift", "reindeer husbandry": "reindrift", "reindeer herder": "reindriftsutøver", "reindeer herders": "reindriftsutøvere", "young people": "ungdom", "government": "regjeringen", "indigenous people": "urfolk", "indigenous peoples": "urfolk", "sámi language": "samisk", "north sámi": "nordsamisk", "inari sami": "enaresamisk", "inari sámi": "enaresamisk", "inari saami": "enaresamisk", "lule sami": "lulesamisk", "lule sámi": "lulesamisk", "lule saami": "lulesamisk", "south sami": "sørsamisk", "south sámi": "sørsamisk", "south saami": "sørsamisk", "skolt sami": "skoltesamisk", "skolt sámi": "skoltesamisk", "skolt saami": "skoltesamisk", "north sami": "nordsamisk" };
 // Englannin sanan ensisijainen saamen vastine, kun sanakirjan järjestys antaa harvinaisemman merkityksen
 const ENL_PRFPRC = new Set(["closed", "frozen", "broken", "finished"]);
 const ENL_CTX = {}; for (const p of ["ham", "henne", "meg", "deg", "dem", "oss", "dere", "seg"]) { ENL_CTX[`know|>${p}`] = "dovdat"; ENL_CTX[`ring|>${p}`] = "riŋget"; }  // Do you know him = Dovdatgo don su
-const ENL_PREF = { sick: "buohcci", ill: "buohcci", queen: "dronnet", hat: "gahpir", abandon: "guođđit", bear: "guovža", release: "almmuhit", terrible: "issoras", noen: "muhtun", fish: "guolástit", dark: "seavdnjat", become: "šaddat", listen: "guldalit", phone: "telefovdna", ring: "čuodjat", start: "álgit", "wake up": "lihkkat", window: "láse", tall: "allat", happy: "ilolaš", cook: "vuoššat", freeze: "jiekŋut", close: "dahppat", miss: "váillahit", call: "riŋget", card: "goarta", police: "politiija", decide: "mearridit", fine: "buorre", search: "ohcat", invite: "bovdet", government: "ráđđehus", protect: "suodjalit", stay: "báhcit", need: "dárbbašit", support: "doarjut", tired: "váiban", cold: "galmmas", warm: "liekkas", hot: "báhkas", do: "dahkat", make: "dahkat", play: "stoahkat", work: "bargat", think: "jáhkkit", speak: "hupmat", talk: "hállat", like: "liikot", want: "háliidit", go: "mannat", come: "boahtit", live: "orrut", say: "dadjat", know: "diehtit", see: "oaidnit", look: "geahččat", eat: "borrat", drink: "juhkat", sleep: "oađđit", buy: "oastit", read: "lohkat", write: "čállit", cost: "máksit", shine: "báitit", rain: "arvit", snow: "muohttit" };
+const ENL_PREF = { convey: "doalvut", plane: "girdi", delicious: "njálggat", function: "doaibmat", love: "ráhkistit", order: "diŋgot", descend: "njiedjat", yard: "šillju", table: "beavdi", shop: "gávpi",  point: "čujuhit", hope: "doaivut", whisper: "savkalit", slaughter: "njuovvat", wake: "morihit", watch: "geahččat", bake: "láibut", weekend: "vahkkoloahppa", slower: "njoazebut", faster: "johtileappot", put: "bidjat", repeat: "geardduhit", borrow: "luoikat", graze: "guohtut", lay: "bidjat", sick: "buohcci", ill: "buohcci", queen: "dronnet", hat: "gahpir", abandon: "guođđit", bear: "guovža", release: "almmuhit", terrible: "issoras", noen: "muhtun", fish: "guolástit", dark: "seavdnjat", become: "šaddat", listen: "guldalit", phone: "telefovdna", ring: "čuodjat", start: "álgit", "wake up": "lihkkat", window: "láse", tall: "allat", happy: "ilolaš", cook: "vuoššat", freeze: "jiekŋut", close: "dahppat", miss: "váillahit", call: "riŋget", card: "goarta", police: "politiija", decide: "mearridit", fine: "buorre", search: "ohcat", invite: "bovdet", government: "ráđđehus", protect: "suodjalit", stay: "báhcit", need: "dárbbašit", support: "doarjut", tired: "váiban", cold: "galmmas", warm: "liekkas", hot: "báhkas", do: "dahkat", make: "dahkat", play: "stoahkat", work: "bargat", think: "jáhkkit", speak: "hupmat", talk: "hállat", like: "liikot", want: "háliidit", go: "mannat", come: "boahtit", live: "orrut", say: "dadjat", know: "diehtit", see: "oaidnit", look: "geahččat", eat: "borrat", drink: "juhkat", sleep: "oađđit", buy: "oastit", read: "lohkat", write: "čállit", cost: "máksit", shine: "báitit", rain: "arvit", snow: "muohttit" };
 // Arkikieli ja kielten nimet norjan koneen sanoiksi
 const ENL_ALIAS = { mom: "mother", mum: "mother", mommy: "mother", dad: "father", daddy: "father", kid: "child", kids: "children", guy: "man", guys: "men", ok: "good", okay: "good" };
 const ENL_LANG = { english: "engelsk", norwegian: "norsk", finnish: "finsk", swedish: "svensk", russian: "russisk", german: "tysk", spanish: "spansk", french: "fransk", sami: "samisk", saami: "samisk", sámi: "samisk", "north sami": "nordsamisk" };
@@ -76,7 +76,7 @@ function enlIndex() {
   let rows = [];
   try { rows = all("SELECT word_id, nr, translations FROM meanings WHERE lang = 'eng'"); } catch (e) { return ENL_INDEX; }
   for (const r of rows) {
-    String(r.translations || "").split(/[,;]/).forEach((it, k) => {
+    String(r.translations || "").split(/[,;](?![^()]*\))/).forEach((it, k) => {
       let x = it.replace(/\([^)]*\)/g, " ").replace(/\[[^\]]*\]/g, " ").toLowerCase().replace(/\s+/g, " ").trim();
       x = x.replace(/^(to|a|an|the) /, "").replace(/[.!?]+$/, "").trim();
       if (!x || x.length > 40) return;
@@ -201,7 +201,7 @@ function enlForms(w0) {
     if (ENL_IRR_N[w]) add(ENL_IRR_N[w], "N", nCell(true));
     if (ENL_IRR_A[w]) add(ENL_IRR_A[w][0], "A", ENL_IRR_A[w][1]);
     // -s: monikko tai preesens yksikön 3. persoona
-    const sBases = /ies$/.test(w) ? [w.slice(0, -3) + "y"] : /(ss|sh|ch|x|zz|o)es$/.test(w) ? [w.slice(0, -2), w.slice(0, -1)] : /[^s]s$/.test(w) ? [w.slice(0, -1)] : [];
+    const sBases = /^(dies|lies|ties)$/.test(w) ? [w.slice(0, -1)] : /ies$/.test(w) ? [w.slice(0, -3) + "y"] : /(ss|sh|ch|x|zz|o)es$/.test(w) ? [w.slice(0, -2), w.slice(0, -1)] : /[^s]s$/.test(w) ? [w.slice(0, -1)] : [];
     for (const b of sBases) { const p = posOf(b); if (p.has("N")) add(b, "N", nCell(true)); if (p.has("V")) add(b, "V", "Prs"); }
     // -ed: preteriti ja partisiippi
     const bestV = (bs) => { const ok = [...new Set(bs)].filter((b) => b !== w && b.length >= 2 && posOf(b).has("V")); return ok.find((b) => ENL_PREF[b]) || ok.find((b) => (enlIndex().get(b) || []).length) || ok[0]; };  // shining = shine (ei shin)
@@ -216,6 +216,7 @@ function enlForms(w0) {
   });
 }
 // Token englannin sanasta: funktiosana norjaksi (voi olla useampi), sisältösana "§sana" (+ = määräinen)
+const ENL_CMD = "go|come|take|call|ask|wait|stop|drink|eat|sleep|sit|stay|help|tell|give|bring|put|close|open|turn|read|write|look|listen|say|try|use|remember|drive|run|walk|buy|wash|clean|send|pay|lock|be|check|talk|speak|get|find|show|keep|make|leave|play|dress|cook|forget|contact";  // yleiset käskyverbit
 let ENL_DEF_NEXT = false, ENL_POS = 0, ENL_A_NEXT = false;
 const ENL_NB_BASES = new Set(Object.values(ENL_FW).flatMap((v) => String(v).split(" ")).filter(Boolean));  // norjaksi muutettujen sanojen perusmuodot: ehdokkaat norjan sanakirjasta
 function enlToken(w, lw) {
@@ -224,6 +225,8 @@ function enlToken(w, lw) {
 function enlToken0(w, lw) {
   if (/^xxvb/.test(lw)) { const t = enlToken0(w.slice(4), lw.slice(4)); if (t) t.forceV = true; return t; }
   if (/^xxvi/.test(lw)) { const t = enlToken0(w.slice(4), lw.slice(4)); if (t) t.forceVImp = true; return t; }  // käsky lauseen alussa (Keep calm)
+  if (/^xxvm/.test(lw)) { const t = enlToken0(w.slice(4), lw.slice(4)); if (t) { t.impCand = true; t.cmd = true; } return t; }
+  if (lw === "xxsmeleage") return { raw: "be", w: lw, fixed: "Leage", fixedWord: true, cmd0: true, an: [{ base: "være", pos: "V", cell: "Imp" }] };  // käsky lauseen keskellä (If you are tired, go …)
   if (/^xxsme/.test(lw)) { ENL_DEF_NEXT = false; return { raw: w, w: lw, fixed: w.slice(5), fixedWord: true }; }  // esikäsittelyn saamen sana sellaisenaan (xxsmegurutbeallái)
   if (/^xxn/.test(lw)) { ENL_DEF_NEXT = false; ENL_NB_BASES.add(lw.slice(3)); return { raw: w, w: lw.slice(3) }; }  // esikäsittelyn norjan sana (xxngammel = gammel)
   if (lw === "the") { ENL_DEF_NEXT = true; return null; }
@@ -278,11 +281,40 @@ function enlPrep(text) {
   s = s.replace(/^(\s*)(keep|hold) ((?:the |your |my |this |that )?\w+) (closed|shut)\b/i, "$1$2 $3 xxgitta").replace(/^(\s*)keep (?=(the|your|my|his|her|our|their|this|that|these|those|it|them|him|me|us)\b)/i, "$1xxvihold ");  // sanakirjassa doallat = to hold, to keep back
   // tomorrow morning = i morgen tidlig = ihttin iđđes, yesterday evening = i går kveld = ikte eahkes (yötyö 10.12.)
   s = s.replace(/\b(tomorrow|yesterday) (morning|evening)\b/gi, (m, d, t) => `${d} ${/^m/i.test(t) ? (/^y/i.test(d) ? "xxmorges" : "xxtidlig") : "xxkveld"}`);
+  // fall asleep = sovne (nohkkat); Never forget = Ale … goassige
+  s = s.replace(/\bfalls asleep\b/gi, "xxsovner").replace(/\b(fell|fallen) asleep\b/gi, "xxsovnet").replace(/\bfall asleep\b/gi, "xxsovne");
+  s = s.replace(/^(\s*)never (forget|give|leave|let|drink|eat|drive|go|tell|trust|stop|say)\b/i, "$1Do not $2 ever");
+  // Why did you not call = Why did not you call (kielto apuverbin viereen; did muuten "mean")
+  s = s.replace(/\b(do|does|did|can|could|will|would|should|have|has|had|is|are|was|were) (I|you|he|she|it|we|they) not\b/gi, "$1 not $2");
+  s = s.replace(/\bno one\b/gi, (m) => (m[0] === "N" ? "Nobody" : "nobody"));
+  // I do not know if he will come = In dieđe boahtágo son (kysyvä sivulause kuten norjan om)
+  s = s.replace(/\b(know|knows|knew|wonder|wonders|wondered|ask|asks|asked|asked (?:me|him|her|us|them|you)|unsure|sure|remember|check|checked) (?:if|whether) (?=(?:i|you|he|she|it|we|they)\b)/gi, "$1 xxom ");
+  s = s.replace(/\b(please |then |, )?contact (me|you|him|her|us|them)\b/gi, (m, a, b) => `${a || ""}take contact with ${b}`);
+  s = s.replace(/\b(take|bring) (?!contact|care|part|place)((?:\w+ ){1,4}?)with (you|me|us|him|her|them)\b(?= *[.!,?]|$)/gi, "$1 along $2").replace(/ +([.,!?])/g, "$1");
+  // She called her mother = … iežas eadnái: omistaja on lauseen subjekti (sama persoona), omistettu verbin jälkeen
+  s = s.replace(/(^ *|[.!?;,] *|\b(?:and|but|that|because|when|if) )((?:the |a |an |my |your |our )?)(he|she|they|man|father|boy|grandfather|brother|son|uncle|woman|mother|girl|grandmother|sister|daughter|aunt|children|parents|people) ([^.,;:!?]*?)\b(his|her|their) (?!(?:in|on|at|to|with|from|for|by|and|or|but|when|if|because|that|about|again|there|here|today|yesterday|tomorrow|after|before|out|up|down|home|a|an|the|not|very|so|as|into|over)\b)(?=[a-z])/gi, (m, a, b, sb, mid, ps) => {
+    const S = sb.toLowerCase(), g = /^(he|man|father|boy|grandfather|brother|son|uncle)$/.test(S) ? "his" : /^(they|children|parents|people)$/.test(S) ? "their" : "her";
+    return g !== ps.toLowerCase() || !mid.trim() || /\b(and|that|if|because|when|who|which|but|said|says|think|thinks|thought|is|was|are|were)\b/i.test(mid) ? m : `${a}${b}${sb} ${mid}xxsin `; });
+  s = s.replace(/\b(give|gives|gave|send|sends|sent|show|shows|showed|buy|buys|bought|tell|tells|told|read|reads) ((?:xxsin|my|your|our|his|her|their|the) (?:son|daughter|mother|father|brother|sister|grandmother|grandfather|friend|children|teacher|wife|husband|aunt|uncle|neighbour|boy|girl|students)) ((?:a|an|the|some|many|two|three|new|this) [^.,;:!?]+?)(?=[.,;:!?]| (?:when|because|that|if|before|after|and|but)\b| *$)/gi, "$1 $3 to $2");
+  s = s.replace(/\b(do|does|did) not have to(?= [a-z])/gi, "$1 not need to");  // don't have to = ii dárbbaš (ei "ii galgga" = ei saa)
+  s = s.replace(/\b(needs?|needed|wants?|wanted|have|has|had|likes?|liked|able|continue|continued) to work\b/gi, "$1 to xxarbeide");
+  s = s.replace(/\bto book (?=(?:a|an|the|my|our|two|three)\b)/gi, "to order ").replace(/\b(want|wants|wanted|like|likes|need|have|has|going|went|go) to (shop|hunt)\b/gi, (m, v, x) => `${v} to ${/shop/i.test(x) ? "go to the shop" : "xxjakte"}`).replace(/\b(i|we|they|you) hope so\b/gi, "$1 hope that");
+  // … so (that) we do not / he would not …: kielto kuuluu sivulauseeseen (Han skyndte seg slik at han ikke …)
+  s = s.replace(/([a-z]{2,}) so (?:that )?(i|you|he|she|it|we|they) (do|does|did|would|will|should|can|could|must) (not|never) /gi, "$1 xxslik xxat $2 $3 $4 ");
+  s = s.replace(/\b(got|get|gets|getting) married\b(?! to)/gi, (m, g) => (/got/i.test(g) ? "married" : m));
+  s = s.replace(/\b(reindeer|people|children|men|women|fish|sheep|those|\w+s) that (?=(?:ran|run|came|come|went|go|live|lived|work|worked|are|were|have|had|can|speak|eat|ate|swim|fly|flew|walk|walked|stand|stood|grow|grew)\b)/gi, "$1 xxsom ");
+  s = s.replace(/\bdid (i|you|he|she|we|they) grow up\b/gi, "xxvokste $1 xxopp");
+  // have (you) (not/ever/never/already) read/put/cut = partisiippi (Have you read the book = Leatgo don lohkan girjji)
+  s = s.replace(/\b(have|has|had|haven't|hasn't|hadn't|'ve)\b((?: (?:i|you|he|she|it|we|they|not|ever|never|already|just|also|always|often))*) (read|put|cut)\b/gi, (m, h, mid, v) => `${h}${mid} xx${{ read: "lest", put: "satt", cut: "kuttet" }[v.toLowerCase()]}`);
+  s = s.replace(/\b(i|we|they|you) hope\b(?! for| to)/gi, "$1 xxhaaper");
+  s = s.replace(/\bthe (history|culture|rights|language|languages|music|clothes|traditions) of the (s[aá]mi|saami)( people)?\b/gi, "xxsamenes $1").replace(/\ball (?:of )?(his|her|my|your|our|their) life\b/gi, "the whole life").replace(/\b(?:his|her|my|your|our|their) whole life\b/gi, "the whole life");
+  s = s.replace(/\b(help|helps|helped|see|sees|saw|love|loves|loved|call|calls|called|know|knows|knew|miss|missed|meet|met|believe|visit|visited|hear|heard) you\b(?! (?:are|were|will|can|have|had|do|did|would|should|must|may)\b)/gi, "$1 xxdeg");
   // whose N = hvem sin N (Whose book is this? = Gean girji lea dát?; yötyö 10.12.)
   s = s.replace(/\bwhose\b/gi, (m) => (m[0] === "W" ? "Xxhvem" : "xxhvem") + " xxsin");
   s = s.replace(/\bname's\b/gi, "name is").replace(/\bat home\b/gi, "xxhjemme").replace(/\b(a little|a bit)\b/gi, "xxlitt").replace(/\bas well\b/gi, "too").replace(/\bwelcome to\b/gi, "xxvelkommen xxtil");
   s = s.replace(/\b(will|shall) be back\b/gi, "$1 come back");
   s = s.replace(/\bit (snowed|rained|was snowing|was raining)\b/gi, (m0, v) => /snow/i.test(v) ? "xxndet xxnsnødde" : "xxndet xxnregnet").replace(/\ball (night|day|week|summer|winter)( long)?\b/gi, (m0, w) => "xxnhele " + ({ night: "xxnnatta", day: "xxndagen", week: "xxnuka", summer: "xxnsommeren", winter: "xxnvinteren" })[w.toLowerCase()]);
+  s = s.replace(/\b(?:am|is|are) (i|you|he|she|it|we|they) going to (\w+)/gi, "will $1 $2");
   s = s.replace(/\bcannot\b/gi, "can not").replace(/\bgonna\b/gi, "going to").replace(/\bwanna\b/gi, "want to");
   s = s.replace(/\b(a lot of|lots of)\b/gi, "much").replace(/\bthank you very much\b/gi, "thanks very much").replace(/\bthank you\b/gi, "thanks");
   s = s.replace(/\bwould (you|he|she|they|we) like (?:some |a |an )?(?=\S)/gi, "do $1 want ").replace(/\bwhere (am|are|is|was|were) (i|you|he|she|it|we|they) from\b/gi, (m0, v, p) => `where ${/^(is|was)$/i.test(v) ? "does" : "do"} ${p} come from`);
@@ -293,7 +325,7 @@ function enlPrep(text) {
   // hadde jeg kjøpt; yötesti 11.12.)
   if (/\b(if|unless)\b/i.test(s)) s = s.replace(/\bwould( not)? have (?=[a-z]+\b)/gi, (m0, neg) => `had${neg || ""} `);  // She said that she would come = boahtá
   // Give me the knife = Give the knife to me = Atte niibbi munnje
-  s = s.replace(/\b(give|gives|gave|giving|bring|brings|brought|bringing|tell|tells|told|telling|show|shows|showed|showing|send|sends|sent|sending|buy|buys|bought|teach|teaches|taught|hand|hands|handed|pass|lend|lends|lent|read|offer|offers|offered) (me|him|her|us|them)\b (?!(?:that|about|if|what|how|where|when|why|who|to|so|and|but|not)\b)([^,.;:!?]+)/gi, "$1 $3 to $2");
+  s = s.replace(/\b(give|gives|gave|giving|bring|brings|brought|bringing|tell|tells|told|telling|show|shows|showed|showing|send|sends|sent|sending|buy|buys|bought|teach|teaches|taught|hand|hands|handed|pass|lend|lends|lent|read|offer|offers|offered) (me|him|her|us|them)\b (?!(?:that|about|if|what|how|where|when|why|who|to|so|and|but|not)\b)((?:(?! (?:when|because|that|if|before|after|who|which|while|and|but|so)\b)[^,.;:!?])+)/gi, "$1 $3 to $2");
   s = s.replace(/\b(tell|tells|told|telling) (me|him|her|us|them) (that|about)\b/gi, "$1 to $2 $3").replace(/\b(listen|listens|listened|listening) to\b/gi, "$1");  // told him that = muitalii sutnje ahte; listen to me = guldal mu
   s = s.replace(/^(\s*)be (\w+)(?=\s*[.!]?\s*$)/i, "$1xxnvær $2");  // Be careful = Leage várrogas
   s = s.replace(/\b(get|gets|got|getting) (dark|cold|warm|late|light|better|worse|tired|hungry|old|older|bigger|colder|warmer|darker)\b/gi, (m0, v, a) => ({ get: "become", gets: "becomes", got: "became", getting: "becoming" })[v.toLowerCase()] + " " + a);  // It's getting dark = Šaddá seavdnjat
@@ -303,7 +335,7 @@ function enlPrep(text) {
   s = s.replace(/\b(have|has) got to\b/gi, "must").replace(/\b(get|gets|got) (home|here|there)\b/gi, (m0, v, w) => ({ get: "come", gets: "comes", got: "came" })[v.toLowerCase()] + " " + w);
   s = s.replace(/(\d),(\d{3})\b/g, "$1 $2").replace(/\b((?:\d[\d ]*|a|an|one|two|three|four|five|six|seven|eight|nine|ten|many|a few|several) (?:years?|days?|weeks?|months?|hours?|minutes?)) ago\b/gi, "xxnfor $1 xxnsiden");  // ten years ago = logi jagi áigi
   // Suunnat: turn left = jorgal gurutbeallái, on the right = olgešbealde
-  s = s.replace(/\b(turn|turns|turned|go|goes|went|drive|drives|drove|walk|walks|walked) (left|right)\b/gi, (m0, v, d) => `${v} xxsme${/left/i.test(d) ? "gurut" : "olgeš"}beallái`).replace(/\b(?:on|to) the (left|right)\b/gi, (m0, d) => `xxsme${/left/i.test(d) ? "gurut" : "olgeš"}bealde`);
+  s = s.replace(/\b(turn|turns|turned|go|goes|went|drive|drives|drove|walk|walks|walked) (left|right)\b/gi, (m0, v, d) => `${v} xxsme${/left/i.test(d) ? "gurut" : "olgeš"}beallái`).replace(/\b(?:on|to) the (left|right)(?: side)?\b/gi, (m0, d) => `xxsme${/left/i.test(d) ? "gurut" : "olgeš"}bealde`);
   s = s.replace(/\bnext to\b/gi, "xxnved xxnsiden xxnav");
   // in five minutes (tuleva) = viđa minuhta geahčen
   if (/\b(will|'ll|going to|shall)\b/i.test(s) || /^\s*(?:i'll|we'll)/i.test(s)) s = s.replace(/\bin (\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty) (minutes?|hours?|days?|weeks?|months?|years?)\b/gi, (m0, n, u) => `xxnom ${n} xxn${({ minute: "minutt", minutes: "minutter", hour: "time", hours: "timer", day: "dag", days: "dager", week: "uke", weeks: "uker", month: "måned", months: "måneder", year: "år", years: "år" })[u.toLowerCase()]}`);
@@ -353,6 +385,18 @@ function enlPrep(text) {
   s = s.replace(/\bfor (an|a|one) (hour|day|week|month|year|minute)\b/gi, "xxnen $2");
   // Kielteinen käsky: Don't go! = ikke gå
   s = s.replace(/^(\s*)do not (\w+)/i, "$1not $2");
+  // Sama sivulauseen jäljessä: If you are tired, do not drive = Jus …, ale vuoje (tekijä puuttuu, joten käsky, ei "ii vuoje")
+  s = s.replace(/^(\s*(?:if|when|before|after|while|because|since|until|unless)\b[^,]*,\s*(?:please,? )?)do not (?=\w+)/i, "$1not ");
+  // Käsky lauseen keskellä: It is raining, do not go out; Children, do not run; Come here, but do not run; If …, call me; Take the book and read
+  if (!/\?\s*$/.test(s)) {
+    s = s.replace(/^(\s*(?:please,? )?)be (quiet|silent)\b/i, "$1xxsmeLeage xxsmejaska").replace(/^(\s*(?:please,? )?)be careful\b/i, "$1xxsmeLeage xxsmevárrogas");
+    s = s.replace(/^((?:(?!\b(?:who|which|that)\b)[^,])*,\s*(?:please,? )?)do not (?=\w+)/i, "$1not ");
+    s = s.replace(new RegExp(`^(\\s*(?:if|when|before|after|while|because|since|until|unless)\\b[^,]*,\\s*(?:please,? |then )?)(${ENL_CMD})\\b(?! (?:is|are|was|were|will|can|has|had|have|must|should|would|could|may)\\b)`, "i"), "$1xxvm$2");
+    if (new RegExp(`^\\s*(?:please,? )?(?:not )?(?:xxsmeLeage|${ENL_CMD})\\b(?! (?:is|are|was|were|will|can|has|had|have|must|should|would|could|may)\\b)`, "i").test(s)) {
+      s = s.replace(/(,? (?:and|but|so) )(?:please )?do not (?=\w+)/gi, "$1not ")
+        .replace(new RegExp(`( and )(${ENL_CMD})\\b(?! (?:is|are|was|were|will|can|has|had|have|must|should|would|could|may)\\b)`, "gi"), "$1xxvm$2");
+    }
+  }
   // how + adjektiivi = hvor (How old = Man boaris)
   const HOW = { old: "xxngammel", much: "xxnmye", many: "xxnmange", long: "xxnlenge", far: "xxnlangt", big: "xxnstor", often: "xxnofte", tall: "xxnhøy", large: "xxnstor", small: "xxnliten", deep: "xxndyp", high: "xxnhøy", cold: "xxnkaldt", warm: "xxnvarmt" };
   s = s.replace(/\bhow much (does|do|did|is) (it|this|that) cost\b/gi, "xxhvor xxnmye xxnkoster xxdet");
@@ -374,6 +418,11 @@ function enlPrep(text) {
   // there is no X = det er ikke X; is there = er det; will be + partisiippi = blir
   s = s.replace(/\bthere (is|are|was|were) no\b/gi, "xxdet $1 not").replace(/^(\s*)(is|are|was|were) there\b/i, "$1$2 xxdet");
   s = s.replace(/\bwill be (\w+(?:ed|en|t))\b/gi, (m0, v) => (enlForms("§" + v.toLowerCase()).some((a) => a.pos === "V" && a.cell === "PrfPrc") ? `xxnblir ${v}` : m0));
+  // My brother is called Aslak / Our dog's name is Runne = the name of …; What is your dog called? (25.12.)
+  s = s.replace(/^(\s*)what (?:is|'s) ((?:my|your|his|her|our|their|the) \w+) called\b/i, "$1what is the name of $2")
+    .replace(/^(\s*)what (?:is|'s) ((?:my|your|his|her|our|their|the) \w+)'s name\b/i, "$1what is the name of $2")
+    .replace(/^(\s*)((?:my|your|his|her|our|their|the) \w+) is called (?=\p{Lu})/iu, "$1the name of $2 is ")
+    .replace(/^(\s*)((?:my|your|his|her|our|their|the) \w+)'s name is (?=\p{Lu})/iu, "$1the name of $2 is ");
   // was born = ble født
   s = s.replace(/\b(was|were) (you|he|she|i|it|we|they) born\b/gi, "$2 xxble xxfodt");  // When were you born = Goas don riegádit
   s = s.replace(/\b(am|is|are|was|were) born\b/gi, "xxble xxfodt");
@@ -382,10 +431,18 @@ function enlPrep(text) {
   s = s.replace(/^(\s*)(do|does|did) (not )?((?:(?:the|a|an|my|your|his|her|our|their|this|that) )?\w+) (\w+)/i, (m0, sp, d, neg, subj, v) => `${sp}${enlVerbForm(v, /did/i.test(d))} ${subj}${neg ? " not" : ""}`);
   // Kielto do-apuverbillä: I do not know = I know not (norjan järjestys: vet ikke)
   s = s.replace(/\b(do|does|did) not (\w+)/gi, (m0, d, v) => `${enlVerbForm(v, /did/i.test(d))} not`);
+  // Kysymys: What are we going to eat? = what eat we; are asleep = sleep (25.12.)
+  s = s.replace(/^(\s*(?:what|where|when|why|how|who)\s+)(am|is|are) (i|you|he|she|it|we|they) going to (?!(?:the|a|an|my|your|his|her|our|their|this|that|school|church|work|bed|town)\b)(\w+)/i, (m, q, be, su, v) => `${q}${/^(he|she|it)$/i.test(su) ? enlVerbForm(v, false) : v} ${su}`);
+  s = s.replace(/\b(am|is|are|was|were) ((?:not |already |still |now )*)asleep\b/gi, (m, be, x) => `${x}${/was|were/i.test(be) ? "slept" : /is/i.test(be) ? "sleeps" : "sleep"}`);
   // Käänteinen progressiivi kysymyksessä: When are you going back? = when go you back?
   s = s.replace(/^(\s*(?:what|where|when|why|how|who|which)?\s*)(am|is|are|was|were) (\w+) (\w+)ing\b/i, (m0, q, be, subj, st) => { const forms = enlForms("§" + st.toLowerCase() + "ing").filter((a) => a.pos === "V"); return forms.length ? `${q}${enlVerbForm(forms[0].base, /was|were/i.test(be))} ${subj}` : m0; });
   // Progressiivi ja going to: am reading = read, was reading = read (preteriti)
-  s = s.replace(/\b(am|is|are) going to (\w+)/gi, "$2").replace(/\b(was|were) going to (\w+)/gi, "xxskulle $2");
+  s = s.replace(/\b(am|is|are) going to (?=(?:the|a|an|my|your|his|her|our|their|this|that|these|those|school|church|work|bed|town)\b)/gi, (m, be) => (/is/i.test(be) ? "goes to " : "go to ")).replace(/\b(am|is|are) going to (\w+)/gi, "$2").replace(/\b(was|were) going to (\w+)/gi, "xxskulle $2");
+  s = s.replace(/\bat (?=(?:a|the|my|your|his|her|our|their) table\b)/gi, "xxnved ").replace(/\bin order to\b/gi, "to").replace(/^excuse me\b/i, "Sorry").replace(/\b(?:on|to) the board\b/gi, "on the blackboard").replace(/\b(sun) (sets|set|is setting)\b/gi, (m0, a, v) => `${a} ${v === "set" ? "descended" : "descends"}`).replace(/\bin (?:the )?winter\b/gi, "xxsmedálvet").replace(/\bin (?:the )?summer\b/gi, "xxsmegeassit").replace(/\bin (?:the )?(?:autumn|fall)\b/gi, "xxsmečakčat").replace(/\bin (?:the )?spring\b/gi, "xxsmegiđđat");
+  s = s.replace(/\b(play\w*) cards\b/gi, "$1 xxsmekoarttaid");  // spellet koarttaid (ei kárra = karsta; 25.12.)
+  s = s.replace(/\blies (?=(?:on|in|under|at|by|next|near|behind|here|there|between)\b)/gi, "is ").replace(/\blying (?=(?:on|in|under|at|by|next|near|behind|here|there|between)\b)/gi, "").replace(/\b(point|points|pointed|pointing) at\b/gi, "$1 to");
+  s = s.replace(/\b(more slowly|(?<!\b(?:is|are|am|was|were) )slower)(?=(?:,? please)?[.,!?\s]*$)/gi, "xxnsaktere").replace(/(?<!\b(?:is|are|am|was|were) )\b(faster|quicker|more quickly)(?=[.!?]*\s*$)/gi, "xxnfortere").replace(/\bmore slowly\b/gi, "slower").replace(/\b(quicker|more quickly)\b/gi, "faster").replace(/\b(cup|glass|bottle|bag|piece|kilo|litre) of (?=(?:coffee|tea|water|milk|juice|beer|wine|bread|cake|meat|cheese|sugar)\b)/gi, "$1 ");
+  s = s.replace(/\b(am|is|are|was|were) (already|still|now|just|always|also) (\w+)ing\b/gi, (m0, be, adv, st) => (enlForms("§" + st.toLowerCase() + "ing").some((a) => a.pos === "V") ? `${be} ${st}ing ${adv}` : m0));
   s = s.replace(/\b(am|is|are|was|were) (not )?(\w+)ing\b/gi, (m0, be, neg, st) => {
     const ing = st.toLowerCase() + "ing";
     const forms = enlForms("§" + ing).filter((a) => a.pos === "V");
@@ -430,7 +487,7 @@ function enlPrep(text) {
   for (let k = 0; k < W.length; k += 2) {
     const w = word(k), pv = word(k - 2), nx = word(k + 2);
     if (!w) continue;
-    const nxN = nx && (enlHas(nx, "N") || enlHas(nx, "A")) && !ENL_FW[nx];
+    const nxN = nx && (enlHas(nx, "N") || enlHas(nx, "A") || /^(children|men|women|feet|teeth|people|mice|wives|knives|lives|shoes|own|\w+-in-law|grandchildren|parents|grandparents)$/.test(nx)) && !ENL_FW[nx];  // her children = hennes barn (25.12.)
     const pvN = pv && enlHas(pv, "N") && !ENL_FW[pv];
     const keep = (x) => W[k].replace(/[\p{L}']+/u, x);
     const q = /\?\s*$/.test(s);
@@ -444,23 +501,51 @@ function enlPrep(text) {
     // Virkkeen alun That is / That's / That was + määre = Dat lea (det er -> pelkkä lea pudotti sen; yötesti 11.12.)
     if (w === "that" && !pv && /^(is|was|'s)$/.test(nx)) { W[k] = keep("xxsmedat"); continue; }
     if (w === "that" && (!nx || /^[.!?,;:]/.test((W[k] || "").replace(/^[\p{L}']+/u, "")))) { W[k] = keep("xxdet"); continue; }  // Everybody knows that = Buohkat dihtet dan
-    if (w === "that") W[k] = keep(nxN ? "xxden" : /^(say|says|said|think|thinks|thought|know|knows|knew|hope|hopes|hoped|believe|believes|believed|see|sees|saw|hear|heard|feel|felt|mean|means|meant|show|shows|showed)$/.test(pv) ? "xxat" : pvN ? "xxsom" : "xxdet");
+    if (w === "that") W[k] = keep(nxN ? "xxden" : /^(say|says|said|think|thinks|thought|know|knows|knew|hope|hopes|hoped|xxhaaper|believe|believes|believed|see|sees|saw|hear|heard|feel|felt|mean|means|meant|show|shows|showed)$/.test(pv) ? "xxat" : !pvN && pv && !ENL_FW[pv] && /^(i|you|he|she|it|we|they|the|my|your|his|her|our|their|there|nobody|everyone|everybody|someone|no|this|these)$/.test(nx || "") || /^(so|such)$/.test(word(k - 4)) && nx ? "xxat" : pvN ? "xxsom" : "xxdet");  // so tired that he cannot: sivulause, kielto pysyy siinä
     else if (w === "who") W[k] = keep(!pv || /^[,;:]$/.test(pv) ? "xxhvem" : pvN || ENL_FW[pv] === undefined ? "xxsom" : "xxhvem");
     else if (w === "which") W[k] = keep(!pv || nxN ? "xxhvilken" : "xxsom");
-    else if (w === "no") W[k] = keep(nxN ? "xxingen" : "xxnei");
+    else if (w === "no") W[k] = keep(nxN || pv && nx && !ENL_FW[nx] && /^no$/i.test(W[k] || "") ? "xxingen" : "xxnei");  // I see no birds: monikkoa ei ole sanakirjassa
     else if (w === "her") W[k] = keep(nxN ? "hennes" : "henne");
   }
   s = W.join("");
+  // I don't understand you. = in ádde du (ennen "don"); Don't you …? pysyy
+  s = s.replace(/(\s(?:I|he|she|we|they|mum|dad|mother|father|people)\s+(?!(?:do|does|did|are|is|am|was|were|have|has|can|will)\s)\S+ not) you(?=\s*[.!?]*\s*$| (?:at all|today|now|any ?more|yet)\b)/gi, "$1 xxndeg");
   return s.trim();
 }
 // Englannin lause saameksi: sama kone kuin norjalla
+// Verbit, joiden mennyt aika on sama kuin perusmuoto: He put, She cut, I read it yesterday = mennyt aika (25.12.; ennen aina preesens)
+const ENL_SAME_PAST = "put|cut|hit|set|read|let|shut|hurt|cost|spread|split";
+const ENL_WEAR = "hats?|caps?|coats?|jackets?|shoes?|boots?|gloves?|mittens?|socks?|trousers|pants|jeans|shirts?|sweaters?|dress|skirts?|scarf|clothes|glasses|belt|gakti|gákti";
+function enlSamePast(text) {
+  // put on one's hat = coggat (cram: coggat + akkusatiivi), ei bidjat gahpirii
+  text = text.replace(new RegExp(`(?<!\\p{L})put(ting|s)? on (?=(?:(?:my|your|his|her|our|their|the|a|an|some|new|warm|old) ){0,3}(?:${ENL_WEAR})(?!\\p{L}))`, "giu"), (m, e, off, all) => {
+    const past = !e && /(?<!\p{L})(he|she|it|have|has|had|having) (?:\p{L}+ly |just |already )?$/iu.test(all.slice(0, off)) || !e && /(?<!\p{L})(yesterday|ago|last (?:night|week|year|month|summer|winter))(?!\p{L})/iu.test(all);
+    const w = e === "ting" ? "cramming" : e === "s" ? "crams" : past ? "crammed" : "cram"; return (/^P/.test(m) ? w.charAt(0).toUpperCase() + w.slice(1) : w) + " "; });
+  const when = /(?<!\p{L})(yesterday|ago|last (?:night|week|year|month|summer|winter|time))(?!\p{L})/iu.test(text) && !/(?<!\p{L})(did|didn't|do|does|don't|have|has|had|to|will|can|could|must|should|was|were|is|are|be|been)(?!\p{L})/iu.test(text);
+  return text.replace(new RegExp(`(?<!\\p{L})((?:he|she|it) |(?:the|my|your|his|her|our|their) \\p{L}+[a-rt-z] |${when ? "(?:i|you|we|they) " : "(?!)"})(${ENL_SAME_PAST})(?![\\p{L}-])`, "giu"), (m, p, v, off, all) => /(?<!\p{L})(did|does|didn't|doesn't|will|can|could|must|should|would|may|might|has|had|have|let|make|makes|made|if)(?:n't| not)? $/iu.test(all.slice(0, off)) ? m : `${p}${v.toLowerCase()}-xxprt`);
+}
 function lauseEnTranslate(text, choice) {
   const prev = NBL_SRC;
   NBL_SRC = "eng";
   try {
+    text = enlSamePast(String(text || ""));
+    // My phone doesn't work = ii doaimma (laite toimii, ei tee työtä); by card = kortilla; wake up at seven = diibmu čieža (25.12.)
+    text = text.replace(/\b((?:phone|telephone|mobile|computer|car|machine|television|tv|radio|internet|app|heating|toilet|lamp|light|clock|watch|camera|printer|battery|snowmobile|boat|engine|motor)) (doesn't |does not |didn't |did not )?work(s|ed)?(?=[ .!?]|$)/gi, (m, n, neg, s) => `${n} ${neg || ""}function${s || ""}`)
+      .replace(/\b(pay(?:ing|s)?(?: \p{L}+){0,2}) (?:by|with) card\b/giu, "$1 with the card")
+      .replace(/\b(take|takes|took|taking) ((?:the|my|your|his|her|our|their) (?:children|child|kids|kid|son|daughter|dog|mother|father|grandmother|grandfather)|him|her|them|me|us|you) to (school|kindergarten|(?:the |a )?(?:doctor|hospital|dentist|airport|station|shop|town))\b/gi, (m, v, o, p) => `${({ take: "convey", takes: "conveys", took: "conveyed", taking: "conveying" })[v.toLowerCase()]} ${o} to ${/^(school|kindergarten)/i.test(p) ? "the " + p : p}`)
+      .replace(/\bmy (tooth|head|stomach|back|leg|arm|foot|ear|throat|knee|hand) hurts\b/i, (m, b) => `I have pain in the ${b}`)
+      .replace(/\b(see|saw|seen|hear|heard|help|helped|meet|met|love|loved|know|knew|call|called|miss|missed|visit|visited|remember) you (?=(?:yesterday|today|tomorrow|now|again|soon|tonight|later|there|here|then|last|next|in the|at|on)\b)/gi, (m, v) => (/^see you /i.test(text.trim()) ? m : `${v} xxndeg `))
+      .replace(/\b(glad|happy) that (?=(?:i|you|he|she|we|they|it)\b)/gi, "$1 when ")
+      .replace(/\b(fly|flies|flew|flying|go|goes|went|going|drive|drives|drove|driving|travel|travels|travelled|travelling|move|moves|moved|moving|walk|walks|walked|ski|skis) (south|north|east|west)\b/gi, (m, v, d) => `${v} xxsme${{ south: "máttás", north: "davás", east: "nuorttas", west: "oarjjás" }[d.toLowerCase()]}`)
+      .replace(/\bborn free\b/i, "born xxsmefriddjan")
+      // Käsky: Do not go out! = Ale mana olggos, ei tulen sammuminen (jáddat)
+      .replace(/(^|[.!?,;:]\s*)((?:please,? )?(?:(?:do not|don['’]t) )?(?:please )?)go out(?!\p{L})/giu, "$1$2go xxnut")
+      .replace(/\bat (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?=[.!?]*$)/i, "at $1 o'clock");
     const raw = String(text || "").trim(), end = (raw.match(/[.!?]+$/) || [""])[0], body = raw.slice(0, raw.length - end.length).trim().toLowerCase().replace(/[’]/g, "'");
     // Käyttäjän tarkistamat sanastojen ilmaukset ensin (Merry Christmas = Buorit juovllat!), sitten vanha fraasitaulukko
     { const lp = typeof listPhraseSme === "function" && listPhraseSme(body, "eng"); if (lp) { if (typeof lauseNbLast !== "undefined") lauseNbLast = []; return lp.charAt(0).toUpperCase() + lp.slice(1) + end; } }
+    { const full = body.replace(/\bi'm\b/g, "i am").replace(/\b(you|we|they)'re\b/g, "$1 are").replace(/\b(he|she|it)'s\b/g, "$1 is");  // I'm thirsty = I am thirsty
+      if (!ENL_PHRASE[body] && full !== body && ENL_PHRASE[full]) { const p = ENL_PHRASE[full]; return p.charAt(0).toUpperCase() + p.slice(1) + end; } }
     if (ENL_PHRASE[body]) { const p = ENL_PHRASE[body]; return p.charAt(0).toUpperCase() + p.slice(1) + end; }
     // What does "goahti" mean? = Maid "goahti" mearkkaša?
     const wm = raw.match(/^what does ["“'](.+?)["”'] mean\s*\??$/i);
@@ -507,8 +592,10 @@ function lauseEnTranslate(text, choice) {
       }
       out = ws.join(" ");
     } catch (e) { /* vanha aineisto */ }
-    // I am from Finland = Mun lean Suomas eret
-    if (/\b(am|is|are|was|were) from\b/i.test(raw) && !/\beret\b/.test(out)) out = out.replace(/\b((?:lean|leat|lea|leabá|leimmet|ledjen|ledjet|lei|ledje|leahkit|leaba|lehpet)\s+\S+?s)(?=[\s.,!?]|$)/, "$1 eret");
+    if (/\b(children|kids) to (the )?school\b/i.test(raw)) out = out.replace(/\bmánáidskuvlii\b/, "mánáid skuvlii");  // ei yhdyssana mánáidskuvla (25.12.)
+    if (/^could /i.test(raw) && typeof nblPolite === "function") out = nblPolite(out);  // Could you close the door? = Sáhtášitgo
+    // I am from Finland = Mun lean eret Suomas (sanakirjan esimerkkien järjestys, sama kuin suomesta ja norjasta)
+    if (/\b(am|is|are|was|were) from\b/i.test(raw) && !/\beret\b/.test(out)) out = out.replace(/\b((?:lean|leat|lea|leabá|leimmet|ledjen|ledjet|lei|ledje|leahkit|leaba|lehpet))\s+(\S+?s)(?=[\s.,!?]|$)/, "$1 eret $2");
     // Where are you going = Gosa don manat (liikkeen suunta)
     if (/^where\b(?:\s+\S+){1,3}\s+(going|go|goes|went|travelling|traveling|driving|moving|flying|running)\b/i.test(raw) && !/\b(from|go to school|goes to school)\b/i.test(raw)) out = out.replace(/^Gos\b/, "Gosa");
     return out;
@@ -540,7 +627,7 @@ const SEN_CACHE = new Map();
 function senTags(tok) {
   // Alkaa tehdä -johdos (borragođii): aikamuoto ja persoona álgit-verbin samasta muodosta (app.js sentInchoative)
   if (tok.inchAlg) tok = { ...tok, word: tok.inchAlg, clean: tok.inchAlg, lemma: "álgit" };
-  const surf = String(tok.word || tok.clean || "").toLowerCase().replace(/(go|ge|son|han)$/, (m) => m);
+  const surf = String(tok.word || tok.clean || "").toLowerCase().replace(/(go|ge|son|han)$/, (m) => m).replace(/^stuorra$/, "stuora");
   const key = `${tok.lemma || ""}\u0000${surf}`;
   if (SEN_CACHE.has(key)) return SEN_CACHE.get(key);
   const res = (() => {
@@ -572,9 +659,12 @@ const senPlural = (g) => { if (SEN_NO_PL.test(String(g).trim()) || /ly$/.test(St
 // Saamen sanalle, jolla ei ole englanninkielistä merkitystä: englannin Wiktionaryn käännöstaulukot takaperin,
 // suoraan (se) tai sanakirjan norjankielisen merkityksen kautta (nb); molemmat ihmisten tekemiä
 let SEN_REV = null;
+// Karkea sana ei kelpaa suomen tai norjan kautta löytyneeksi (bijadit "panna" -> they fucked home); suora saamen osuma (se) kelpaa
+const SEN_RUDE = /^(?:(?:fuck\p{L}*|shit|crap|piss|cunt|dick|cock|prick|bitch|whore|slut|arse|bugger|wank)(?!\p{L})|(?:shag|screw|bang|ball)\|verb)/iu;
 function senRevGloss(lemma) {
+  if (lemma === "bijadit") return "to set off";  // bijadit: lähteä, sette av gårde
   const d = enlDict(); if (!d || !Object.keys(d).length || !lemma) return null;
-  if (!SEN_REV) { SEN_REV = { se: new Map(), nb: new Map(), fi: new Map() }; for (const [k, v] of Object.entries(d)) { for (const x of v.se || []) if (!SEN_REV.se.has(x)) SEN_REV.se.set(x, k); for (const x of v.nb || []) if (!SEN_REV.nb.has(x)) SEN_REV.nb.set(x, k); for (const x of v.fi || []) if (!SEN_REV.fi.has(x)) SEN_REV.fi.set(x, k); } }
+  if (!SEN_REV) { SEN_REV = { se: new Map(), nb: new Map(), fi: new Map() }; for (const [k, v] of Object.entries(d)) { for (const x of v.se || []) if (!SEN_REV.se.has(x)) SEN_REV.se.set(x, k); if (SEN_RUDE.test(k)) continue; for (const x of v.nb || []) if (!SEN_REV.nb.has(x)) SEN_REV.nb.set(x, k); for (const x of v.fi || []) if (!SEN_REV.fi.has(x)) SEN_REV.fi.set(x, k); } }
   const fmt = (k) => { const [w, pos] = k.split("|"); return pos === "verb" ? "to " + w : w; };
   if (SEN_REV.se.has(lemma)) return fmt(SEN_REV.se.get(lemma));
   let nb = []; try { nb = all("SELECT m.translations FROM meanings m JOIN dictionary d ON d.id = m.word_id WHERE d.sme_lemma = ? AND m.lang = 'nob' ORDER BY m.nr LIMIT 2", [lemma]).flatMap((r) => String(r.translations || "").split(/[,;]\s*/)); } catch (e) { /* ei taulua */ }
@@ -619,7 +709,7 @@ function senSurfaceGloss(w) {
 // predikatiivin eteen (Sámi giella lea váttis = … is difficult, ei "is a difficult"; 09.12.)
 const SEN_ART_OBJ = (cs, g) => "the ";
 const SEN_COLL = { guovttis: "two", golmmas: "three", njealjis: "four", viđas: "five", guđas: "six", čiežas: "seven", gávccis: "eight", ovccis: "nine", logis: "ten" };
-const SEN_PO = { birra: "about", vuostá: "against", lusa: "to", lute: "to", guvlui: "towards", "maŋŋá": "after", "maŋis": "after", haga: "without", badjel: "over", vuolde: "under", "čađa": "through", gaskkas: "between", "bálddas": "next to", ovddas: "in front of", duohken: "behind", dihte: "because of", "geažil": "because of", mielde: "along", ovdal: "before" };
+const SEN_PO = { birra: "about", vuostá: "against", lusa: "to", lute: "to", guvlui: "towards", "maŋŋá": "after", "maŋis": "after", haga: "without", badjel: "over", vuolde: "under", "čađa": "through", gaskkas: "between", "bálddas": "next to", ovddas: "in front of", duohken: "behind", dihte: "because of", "geažil": "because of", mielde: "along", ovdal: "before", alde: "on", ala: "on" };
 const SEN_PO_PRON = { mu: "me", du: "you", su: "him", min: "us", din: "you", sin: "them", munno: "us", dudno: "you", sudno: "them", munnje: "me" };
 // Ainesanat ja abstraktit ilman artikkelia (I need help, I don't eat meat, Do you want coffee)
 const SEN_MASS = /^(home|school|work|town|church|bed|time|help|meat|coffee|tea|water|milk|bread|food|money|snow|ice|rain|music|love|advice|information|news|weather|study|studies|abuse|sugar|salt|butter|wine|beer|juice|soup|rice|blood|fire|wood|grass|sand|gold|silver|paper|glass|work|homework|luck|peace|health|knowledge|language)$/;
@@ -627,6 +717,7 @@ function senIsAdj(surf, inf) {
   if ((inf?.tags || []).some((x) => /^(Attr|Comp|Superl)/.test(x))) return true;
   try { const ps = all("SELECT DISTINCT pos FROM dictionary WHERE sme_lemma = ?", [String(surf || "").toLowerCase()]).map((r) => r.pos); return ps.includes("A") && !ps.includes("N"); } catch (e) { return false; }
 }
+const SEN_COMMON = { stoahkat: ["^to be noisy", "to play"], buohcci: ["^(the |a )?patient", "sick"] };
 function smeEngRealize1(toks, words) {
   words = words.map((x) => [...x]);
   toks = toks.map((t, k) => { if (!(t.unknown && !t.lemma && !t.name) || !/^\[/.test(String(words[k][0] || ""))) return t; const r = senLemmaOf(t.clean); if (!r) return t; words[k][0] = r.gloss; return { ...t, lemma: r.lemma, unknown: false }; });
@@ -659,6 +750,8 @@ function smeEngRealize1(toks, words) {
     const lem = toks[i].lemma || "", n = nextC(i), ni = n >= 0 ? info[n] : null, g0 = String(out[i][0] || "");
     const adjEss = ni && (ni.pos === "A" || (ni.tags || []).some((g) => /(^|\+)Ess$/.test(g)) || /^dego$/i.test(String(toks[n].clean || "")));
     const fin = (inf.tags || []).some((g) => /^Ind\+(Prs|Prt)\+/.test(g));
+    // Tavallisin merkitys ensin (mánát stohket = the children play, ei "are noisy"; buohcci = sick, ei "patient"; 25.12.)
+    { const cm = SEN_COMMON[lem || inf.surf || ""]; if (cm && !toks[i].choice && new RegExp(cm[0]).test(g0)) out[i][0] = cm[1]; }
     if (lem === "šaddat" && fin && adjEss) out[i][0] = "to become";
     else if (lem === "šaddat" && fin && ni && (ni.tags || []).includes("Inf")) { out[i][0] = "to have"; out[n][0] = "to " + String(out[n][0] || "").replace(/^to /, ""); info[n] = null; }
     // ei kun adjektiivin/järjestysluvun jälkeen tulee paikka (orun nuppi etášas = I live on the second floor; testi 10.12.)
@@ -668,14 +761,18 @@ function smeEngRealize1(toks, words) {
       out[i][0] = sj + " " + (prt ? "said" : SEN_PRON[ni?.surf || ""] && !/^(he|she)$/.test(sj) ? "say" : "says"); out[n][0] = ""; info[i] = null; info[n] = null; continue;
     }
     const comp = (inf.tags || []).some((g) => /^Comp\+/.test(g)), sup = (inf.tags || []).some((g) => /^Superl\+/.test(g));
-    if ((comp || sup) && inf.pos === "A" && g0 && !/^\[/.test(g0)) { out[i][0] = senDegree(g0.replace(/^to /, "").split(/,\s*/)[0], sup); if (sup && !(i > 0 && (info[i - 1]?.tags || []).some((x) => /Gen$/.test(x)))) out[i][0] = "the " + out[i][0]; info[i] = { ...inf, pos: "Adeg" }; }
+    // Mii leat váibasat = We are tired, ei "more tired": sama muoto on monikon nominatiivi; vertailu vain, kun go seuraa (25.12.)
+    const plPred = comp && !sup && (inf.tags || []).includes("Pl+Nom") && i > 0 && /^(leat|leatgo|leaba|letne|leahppi|leigga|leimme|leidde|ledje|ledjego|leimmet|leiddet|lehpet|eai|eat|ehpet)$/i.test(String(toks[i - 1]?.clean || "")) && !/^go$/i.test(String(toks[i + 1]?.clean || ""))
+      && !toks.slice(0, i).some((x) => /^(vel|ain|olu|ollu|veaháš|mađe|dađe)$/i.test(x.clean || ""));
+    if (plPred && inf.pos === "A" && g0 && !/^\[/.test(g0)) { out[i][0] = g0.replace(/^(to|a|an|the) /, "").split(/,\s*/)[0]; info[i] = { ...inf, pos: "Adeg" }; }
+    if ((comp || sup) && !plPred && inf.pos === "A" && g0 && !/^\[/.test(g0)) { out[i][0] = senDegree(g0.replace(/^to /, "").split(/,\s*/)[0], sup); if (sup && !(i > 0 && (info[i - 1]?.tags || []).some((x) => /Gen$/.test(x)))) out[i][0] = "the " + out[i][0]; info[i] = { ...inf, pos: "Adeg" }; }
   }
   { const m = toks.findIndex((x) => /^mađe$/i.test(String(x.clean || ""))), d = toks.findIndex((x) => /^dađe$/i.test(String(x.clean || "")));  // mađe stuorát, dađe buoret = the bigger, the better
     if (m >= 0 && d > m) { out[m][0] = m === 0 ? "The" : "the"; out[d][0] = "the"; info[m] = null; info[d] = null; } }
   let finRec = null;
   let subjPerson = null, subjSeen = false;
   for (let i = 0; i < toks.length; i++) {
-    const t = toks[i], inf = info[i];
+    const t = toks[i]; let inf = info[i];
     // Kielteinen käsky: Ále mana = Don't go, Allet = Don't (09.12.); ále jää usein ilman analyysia
     if (/^(ále|ale|alli|allet|allot|allo)$/i.test(String(t.clean || ""))) {
       const nv = toks.findIndex((x, k) => k > i && !(x.punct && !x.clean));
@@ -748,12 +845,13 @@ function smeEngRealize1(toks, words) {
     if (s === "mannan" && nxt >= 0 && /^(jagi|vahku|mánu|geasi|dálvvi|giđa|čavčča|ija|eahkeda|vuossárgga|maŋŋebárgga|gaskavahku|duorastaga|bearjadaga|lávvardaga|lávvordaga|sotnabeaivvi|mánnodaga)$/.test(String(toks[nxt].clean || "").toLowerCase())) { out[i][0] = "last"; continue; }
     if (s === "gal") { out[i][0] = ""; continue; }
     if (s === "de" && i === 0) { out[i][0] = "then"; continue; }
-    if (nxt >= 0 && isQ && String(toks[nxt].clean || "").toLowerCase() === "go") inf.clit = "go";
+    if (nxt >= 0 && isQ && String(toks[nxt].clean || "").toLowerCase() === "go") { inf = { ...inf, clit: "go" }; info[i] = inf; }  // kopio: senTags-välimuistin oliota ei saa muuttaa (25.12.)
     if ((/^\[/.test(String(out[i][0] || "")) || String(out[i][0] || "").split(" ").length > 3) && t.lemma && !t.inchAlg) { const rg = senRevGloss(t.lemma); if (rg) out[i][0] = rg; }
     // Yhdyssanan osa hakasulkeissa (Hotel [bargit]): osan perusmuoto taivutustaulukoista, sitten sama Wiktionary-reitti (09.12.)
     if (/\S \[[\p{L}-]+\]|\[[\p{L}-]+\] \S/u.test(String(out[i][0] || ""))) out[i][0] = String(out[i][0]).replace(/\[([\p{L}-]+)\]/gu, (m, w) => senSurfaceGloss(w) || m);
     out[i][0] = String(out[i][0] || "").replace(/^(?:a |the )?(?:north )?s[aá]a?mi language$/i, "Sámi").replace(/^(\p{Lu}\p{Ll}+) language$/u, "$1");  // Norwegian language = Norwegian
     let glossNow = out[i][0];
+    if (toks[i].command && !toks[i].choice && /^to \p{Ll}/u.test(glossNow)) { out[i][0] = glossNow.replace(/^to /, ""); subjSeen = true; continue; }  // Riŋge doaktárii! = Call (25.12.)
     // Persoonapronominit
     if (SEN_PRON[s] && !(s === "mii" && isQ && i === 0 && !tagOf(nxt, /Pl1$/))) { const [e, p] = SEN_PRON[s]; out[i][0] = s === "son" && /she/i.test(glossNow) ? "she" : e; subjPerson = p; subjSeen = true; continue; }
     if (s === "mii" && isQ) { out[i][0] = "what"; continue; }
@@ -1129,7 +1227,14 @@ function smeEngRealize1(toks, words) {
       out[i - 1][0] = /^\p{Lu}/u.test(String(out[i - 1][0] || "")) ? (past ? "It was" : "It is") : (past ? "it was" : "it is"); out[i][0] = "time";
     }
     // leat + Actio+Ess = kestomuoto (Mun lean bargame = I am working; ei "I am to do"; yötyö 10.12.)
-    if ((senTags(toks[i])?.tags || []).includes("Actio+Ess") && /^(lean|leat|lea|ledjen|ledjet|lei|leimmet|leiddet|ledje)$/.test(String(toks[i - 1]?.clean || "").toLowerCase())) {
+    // Myös objekti välissä (Mun lean girjji lohkamin = I am reading a book, ei "I am a book to read"; yötesti 25.12.)
+    const be = (k) => /^(lean|leat|lea|leaba|letne|leahppi|ledjen|ledjet|lei|leimmet|leiddet|ledje)$/.test(String(toks[k]?.clean || "").toLowerCase()), tgs = (k) => senTags(toks[k])?.tags || [];
+    let objAt = 0;
+    if (tgs(i).includes("Actio+Ess") && !be(i - 1)) for (let k = i - 1; k > 0 && k >= i - 3 && !/[,.;:!?]/.test(toks[k].punct || ""); k--) {
+      if (be(k)) { if (k < i - 1 && String(out[i - 1][0] || "")) objAt = k + 1; break; }
+      if (!(k === i - 1 ? info[k]?.pos === "N" && tgs(k).some((g) => /^(Sg|Pl)\+(Acc|Gen)$/.test(g)) : ["A", "Pron", "Num"].includes(info[k]?.pos) && !tgs(k).some((g) => /\+(Loc|Ill|Com)$/.test(g) && !/Pl\+Loc/.test(g)))) break;
+    }
+    if (objAt || tgs(i).includes("Actio+Ess") && be(i - (/^(juo|velá|dál|ain|álo|aivve)$/i.test(toks[i - 1]?.clean || "") ? 2 : 1))) {
       const ING = (b) => /ie$/.test(b) ? b.slice(0, -2) + "ying" : /[^aeiouy]e$/.test(b) && !/^(be|see|flee)$/.test(b) ? b.slice(0, -1) + "ing" : /^(run|sit|swim|stop|get|put|cut|shop|begin|plan|set|win|hit|dig|chat)$/.test(b) ? b + b.slice(-1) + "ing" : b + "ing";
       const g = String(cw || "").replace(/^(to|as) /, "").split(" ");
       // bargat ilman objektia = working (Áhčči lea bargamin = The father is working)
@@ -1139,6 +1244,7 @@ function smeEngRealize1(toks, words) {
         out[i][0] = [ING(b), ...g.slice(1)].join(" ");
         const pv = String(out[i - 1][0] || "");
         if (/\b(be|being)$/.test(pv) || pv === "") out[i - 1][0] = pv.replace(/\bbe$/, "am");
+        if (objAt) { const o = String(out[objAt][0] || ""); out[objAt][0] = out[i][0] + " " + (SEN_MASS.test(o.replace(/^an? /, "")) ? o.replace(/^an? /, "") : o); out[i][0] = ""; }
       }
     }
     // Sää: lea/lei (hui) buolaš = it is/was (very) cold (sanakirjan esimerkit: Nå er det kaldt; yötyö 10.12.)
@@ -1199,13 +1305,14 @@ function smeEngRealize1(toks, words) {
   toks.forEach((t, i) => { if (String(t.clean || "").toLowerCase() === "gokko") out[i][0] = String(out[i][0] || "").replace(/^(the )?way by which\b/i, i === 0 ? "Where" : "where"); });
   // Leago dus biila? = Do you have a car? (yötyö 10.12.)
   {
-    const ws = toks.map((x, k) => k).filter((k) => toks[k].clean), lw0 = String(toks[ws[0]]?.clean || "").toLowerCase(), lw1 = String(toks[ws[1]]?.clean || "").toLowerCase();
+    const ws = toks.map((x, k) => k).filter((k) => toks[k].clean), lw0 = String(toks[ws[0]]?.clean || "").toLowerCase(), sep = String(toks[ws[1]]?.clean || "").toLowerCase() === "go" ? 1 : 0, lw1 = String(toks[ws[1 + sep]]?.clean || "").toLowerCase();  // myös Leat go dus … (yötesti 25.12.)
     const HAVE = { mus: "I", dus: "you", sus: "he", mis: "we", dis: "you", sis: "they", munnos: "we", dudnos: "you", sudnos: "they" };
-    if (/^(leago|leatgo|leaigo|leigo)$/.test(lw0) && HAVE[lw1] && ws.length >= 3) {
-      const past = /^le(a)?igo$/.test(lw0), sg3 = HAVE[lw1] === "he";
-      out[ws[0]][0] = (past ? "Did" : sg3 ? "Does" : "Do") + " " + HAVE[lw1] + " have"; out[ws[1]][0] = "";
-      const n = ws[2], nw = String(out[n][0] || "");
-      if (nw && !/^(a|an|the|any|some|\d|one|two|three)\b/i.test(nw) && !SEN_MASS.test(nw) && (info[n]?.tags || []).some((g) => g === "Sg+Nom")) out[n][0] = (/^[aeiou]/i.test(nw) ? "an " : "a ") + nw;
+    if ((sep ? /^(lea|leat|lei|ledje)$/ : /^(leago|leatgo|leaigo|leigo)$/).test(lw0) && HAVE[lw1] && ws.length >= 3 + sep && !/^lea(maš|n)$/i.test(toks[ws[2 + sep]].clean)) {
+      const past = /^(le(a)?igo|lei|ledje)$/.test(lw0), sg3 = HAVE[lw1] === "he";
+      out[ws[0]][0] = (past ? "Did" : sg3 ? "Does" : "Do") + " " + HAVE[lw1] + " have"; out[ws[1]][0] = ""; out[ws[1 + sep]][0] = "";
+      const n = ws[2 + sep]; if (/^dilli$/i.test(toks[n].clean)) out[n][0] = "time";  // kuten fi aikaa, nb tid
+      const nw = String(out[n][0] || "");
+      if (nw && !/^(a|an|the|any|some|\d|one|two|three|this|that|these|those|my|your|his|her|our|their|time)\b/i.test(nw) && !SEN_MASS.test(nw) && (info[n]?.tags || []).some((g) => g === "Sg+Nom")) out[n][0] = (/^[aeiou]/i.test(nw) ? "an " : "a ") + nw;
     }
   }
   // Subjektiton sää-/olotila: (Dál) lea čoaskkis = (Now) it is cold, Odne lei liekkas = Today it was warm
@@ -1291,6 +1398,35 @@ function smeEngRealize1(toks, words) {
     const det = /^(a|an|the) /.test(w0) || /^(my|your|his|her|its|our|their|this|that|these|those)$/.test(prevW.split(" ").pop() || "");
     const plural = g.includes("Pl+Gen") && !g.includes("Sg+Gen");
     out[k][0] = (name || det || /^\p{Lu}/u.test(w0) ? "" : "the ") + w0 + (plural && /s$/.test(w0) ? "'" : "'s");
+  }
+  // Henkilö: ustibiin (Sg+Com = Pl+Loc) = with the friend, ei "in the friends" (25.12.)
+  for (let i = 0; i < out.length; i++) {
+    const m = /^in ((?:the |my |your |his |her |our |their )?)(friend|mother|father|brother|sister|teacher|grandmother|grandfather|neighbour|neighbor|girl|boy|man|woman|doctor|aunt|uncle|cousin|colleague)s?$/.exec(String(out[i][0] || "").trim());
+    if (m && !toks[i].fixed && (senTags(toks[i])?.tags || []).includes("Sg+Com")) out[i][0] = `with ${m[1] || (toks[i - 1] && /^(my|your|his|her|our|their|a|the)$|^(my|your|his|her|our|their) /.test(String(out[i - 1]?.[0] || "").trim()) || senIsAdj(toks[i - 1]?.clean, senTags(toks[i - 1] || {})) ? "" : "a ")}${m[2]}`;
+  }
+  // Adjektiivi + paikallissijainen substantiivi: prepositio adjektiivin eteen (Mun orun ođđa viesus = I live in a new house,
+  // ei "live new in house"; 25.12.). Vain, kun adjektiivi on yksi pelkkä sana ja sijamuoto ei ole myös nominatiivi
+  const moved = new Set();
+  for (let i = out.length - 2; i >= 0; i--) {
+    const aw = String(out[i][0] || "").trim(), nw = String(out[i + 1][0] || "").trim(), ai = senTags(toks[i]), ni = senTags(toks[i + 1]);
+    if (!/^[a-z-]+$/.test(aw) || !nw || /[,.;:!?]/.test(toks[i].punct || "") || toks[i].fixed || toks[i + 1].fixed) continue;
+    const m = /^(in|on|at|to|from|with|by) ((?:the|a|an) )?([a-z][a-z -]*)$/.exec(nw); if (!m) continue;
+    const at = ai?.tags || [], nt = ni?.tags || [];
+    if (!(at.includes("Attr") || (ai?.pos === "A" || senIsAdj(toks[i].clean, ai)) && (!at.length || at.some((g) => /^Sg\+(Gen|Acc|Nom)$/.test(g)))) || at.some((g) => /^(Ind|Inf|Imprt|PrfPrc)/.test(g))) continue;
+    if (/^(if|when|that|and|or|so|as|than|because|but|who|which|where|not)\b/.test(m[3])) continue;
+    if (/^(become|becomes|became|get|gets|got)$/.test(String(out[i - 1]?.[0] || "").trim()) || /^(so|too|well|not|also|just|only|now|then|as|enough|quite)$/.test(aw)) continue;
+    if (/^(more|most|less|very|all|every|this|that|these|those|my|your|his|her|its|our|their|some|many|few|much|home|back|away)$/.test(aw)) continue;
+    if (!moved.has(i + 1) && (!nt.some((g) => /^(Sg|Pl)\+(Loc|Ill|Com)$/.test(g)) || nt.some((g) => /^(Sg|Pl)\+Nom$/.test(g)))) continue;
+    const pv = String(out[i - 1]?.[0] || "").trim().toLowerCase().replace(/\beach other$/, ""), det = /(?:^| )(my|your|his|her|its|our|their|this|that|these|those|the|a|an|\w+'s|\d+|two|three|four|five|many|all|every|some|same|other)$/.test(pv);
+    const pl = nt.some((g) => /^Pl\+/.test(g)) && !nt.some((g) => /^Sg\+/.test(g)) || /[^s]s$/.test(m[3]) && !/(bus|gas|class)$/.test(m[3]);
+    if (det) {  // mu ođđa viesus: prepositio määritteen eteen
+      let k = i - 1; const w0 = String(out[k][0]).trim(), wm = /^(.*?)\b((?:my|your|his|her|its|our|their|this|that|these|those|the|a|an|\w+'s|\d+|two|three|four|five|many|all|every|some|same|other))$/i.exec(w0);
+      if (!wm || wm[1].trim()) continue;
+      out[k][0] = `${m[1]} ${wm[2]}`; out[i + 1][0] = m[3]; continue;
+    }
+    const mass = SEN_MASS.test(m[3]) && !/^(school|work|town|church|bed)\b/.test(m[3]);
+    out[i][0] = `${m[1]} ${m[2] || (pl || mass ? "" : /^(same|first|last|only|next|whole|right|surest|best|largest|biggest|worst)$/.test(aw) ? "the " : /^(?!uni|use|usu|euro)[aeiou]/.test(aw) ? "an " : "a ")}${aw}`; out[i + 1][0] = m[3]; moved.add(i);
+    if (i > 0 && /^(seem|seems|seemed)$/.test(String(out[i - 1][0] || "").trim()) && /^orr|^oru/i.test(toks[i - 1].clean || "")) out[i - 1][0] = String(out[i - 1][0]).trim().replace(/^seem/, "live").replace("liveed", "lived");
   }
   // Kysymyssana + subjekti + kielto: Why you don't come? = Why don't you come? (yötyö 10.12.)
   {

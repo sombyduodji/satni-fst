@@ -3,6 +3,18 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.3 — 2026-12-25
+
+- **Lause (sentences):** a *not* no longer disappears from the Sámi translation. *Røyk ikke her!* or *She had no friends* could come out as the opposite; now *Ale borggut dáppe!* and *Sus eai lean ustibat.* Also corrected: *Have you read…*, *Why did you not…*, *I want to work*, *so tired that he cannot…*, *got married*, *Can I pay by card?* and many other everyday sentences, in both directions and all three languages.
+- **Lause:** a short Sámi sentence no longer freezes the screen for a moment on Android. An earlier translation is redone after you change the app language.
+- **Dictionary:** English for about 230 common words that had none. The inflection table shows translations of the forms in English too. *ráidu* also means “series”. A translation is no longer cut at a comma inside brackets.
+- **Search:** an inflected form of a common word comes before a rare word without a translation (*oahpaheaddjit* → *oahpaheaddji*).
+- **Photo:** a photo that is too small gets its own message, and a failed photo no longer leaves the previous photo's words on the screen. A capital letter at the start of a sentence no longer turns an ordinary word into a name. English can be chosen as the photo's translation language in every app language, and *Choose words* works in English. A hint is shown when the text of the photo is in another language than the app.
+- **Practice:** *Telling the time* works in English too, and without a connection the sounds play in the app's language.
+- **Web app:** if the connection breaks while the app is loading, it tries again and then shows a clear message and a *Try again* button.
+- **Android:** the bars at the top and bottom of the screen follow the app's own light or dark theme.
+- Larger text size (130 %) no longer cuts off button texts, and the sentence field and the report form have names for screen readers.
+
 ## 1.6.2 — 2026-12-24
 
 - **Photo:** looking up the words of a photo no longer freezes the app. A busy Finnish photo could freeze the screen for up to a minute or more on Android; the words are now checked in small parts and the screen keeps responding. The word lookup is also faster.

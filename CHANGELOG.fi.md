@@ -3,6 +3,18 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.3 — 2026-12-25
+
+- **Lause:** kielto ei enää katoa saamennoksesta. Esimerkiksi *Røyk ikke her!* tai *She had no friends* saattoi kääntyä päinvastaiseksi; nyt *Ale borggut dáppe!* ja *Sus eai lean ustibat.* Korjattu myös *ettei*-lauseet, *Voinko maksaa kortilla?*, *Mennään kotiin!*, *Päähäni sattuu* ja monta muuta arkilausetta molempiin suuntiin ja kaikilla kolmella kielellä.
+- **Lause:** lyhyt saamenkielinen lause ei enää jumita näyttöä hetkeksi Androidissa. Aiempi käännös tehdään uudelleen, kun sovelluksen kieli vaihtuu.
+- **Sanakirja:** englanti noin 230 yleiselle sanalle, joilta se puuttui. Taivutustaulukko näyttää muotojen käännökset myös englanniksi. *ráidu* on myös ”sarja”. Käännös ei enää katkea sulkeiden sisällä olevaan pilkkuun.
+- **Haku:** yleisen sanan taivutusmuoto tulee ennen harvinaista sanaa, jolla ei ole käännöstä (*oahpaheaddjit* → *oahpaheaddji*).
+- **Kuva:** liian pieni kuva saa oman viestin, eikä epäonnistunut kuva jätä edellisen kuvan sanoja näkyviin. Iso kirjain virkkeen alussa ei enää tee tavallisesta sanasta nimeä. Englannin voi valita kuvan käännöskieleksi sovelluksen kaikilla kielillä, ja *Valitse itse* toimii myös englanniksi. Vihje kertoo, kun kuvan teksti on eri kieltä kuin sovellus.
+- **Harjoitus:** *Kellonajat* toimii myös englanniksi, ja ilman verkkoa äänet kuuluvat sovelluksen kielellä.
+- **Verkkosovellus:** jos yhteys katkeaa latauksen aikana, sovellus yrittää uudelleen ja näyttää sitten selkeän viestin ja *Yritä uudelleen* -painikkeen.
+- **Android:** näytön ylä- ja alapalkki noudattavat sovelluksen omaa vaaleaa tai tummaa teemaa.
+- Suurempi tekstikoko (130 %) ei enää katkaise painikkeiden tekstejä, ja lausekentällä ja ilmoituslomakkeella on nimet ruudunlukijalle.
+
 ## 1.6.2 — 2026-12-24
 
 - **Kuva:** kuvan sanojen haku ei enää jumita sovellusta. Runsassanainen suomenkielinen kuva saattoi Androidilla jähmettää näkymän jopa minuutiksi tai pidemmäksikin ajaksi; nyt sanat tarkistetaan pienissä osissa ja näkymä vastaa koko ajan. Sanojen haku on myös nopeampi.

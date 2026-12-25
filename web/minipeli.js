@@ -272,10 +272,16 @@ function peliPool(mode, sami = "sme", listen = false) {
   if (listen && !peliIsClock(mode)) return peliPoolAll(mode, sami).filter((w) => peliHasAudio(w[0]) || (own && peliHasLocal(w[0])));
   return peliPoolAll(mode, sami);
 }
+// Kellonaika omalla kielellä ilman lauseen alkua: puoli neljä, halv fire, half past three; vanhassa datassa numeroin
+function peliClockUi(r) {
+  const L = sanastoLang();
+  if (L === "fi") return r.fiShort;
+  return (L === "en" ? r.en?.replace(/^It's /, "") : r.nb?.replace(/^Klokka er /, ""))?.replace(/\.$/, "") || `${r.h}${L === "en" ? ":" : "."}${String(r.m).padStart(2, "0")}`;
+}
 function peliPoolAll(mode, sami = "sme") {
   // Kello: [saame (beal njeallje), suomi (puoli neljä), digitaalinen (3.30), taso, indeksi]; norjaksi ja englanniksi
-  // näytetään digitaalinen aika
-  if (peliIsClock(mode)) return (peli.clock || []).map((r, i) => [r.sme, r.fiShort, `${r.h}.${String(r.m).padStart(2, "0")}`, r.level, i]);
+  // samoin sanoin (peliClockUi)
+  if (peliIsClock(mode)) return (peli.clock || []).map((r, i) => [r.sme, r.fiShort, peliClockUi(r), r.level, i]);
   const set = peliSet(sami);
   // Taivutus: pelin sanakirjasanat sanaluokan mukaan; kelpaavuus (ryhmä ja muodot) tarkistetaan kysymystä tehtäessä
   if (peliIsKg(mode)) return peliLangWords(set.words, set).filter((w) => w[3] === (mode === "kgV" ? "V" : "N")).map((w) => [w[0], w[1], w[2], w[3]]);
@@ -406,7 +412,7 @@ function peliQuestion(run) {
   if (run.write) {
     // Täysin oikein: sana, jonka käännökset kattavat kaikki kysymyksen merkitykset (ajatella: jurddašit ja smiehttat;
     // tuuli: biegga ja miella). Lähellä (-1 p): sana, jolla on vain osa merkityksistä (mieli, tuuli → biegga).
-    const terms = (w) => w[ui].split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
+    const terms = (w) => splitList(w[ui].toLowerCase());
     const itemTerms = terms(item);
     const all = pool.concat(peliLangWords(peliSet(sami).words, peliSet(sami)));
     // Kirjoitusasut (sihkkar = sihkar) kelpaavat kuten sana itse (minipeli.json: sanan 6. kenttä)
@@ -422,7 +428,7 @@ function peliQuestion(run) {
   const shown = (w) => (toSme ? w[0] : w[ui]);
   // Väärät vaihtoehdot samasta ryhmästä (sanaluokka tai aihe), ei samaa näkyvää tekstiä kahdesti eikä sanaa, jolla on
   // yhteinen käännös oikean kanssa (ajatella: jurddašit ja smiehttat "miettiä, ajatella" olisivat molemmat oikein)
-  const terms = (w) => w[ui].split(",").map((x) => x.trim());
+  const terms = (w) => splitList(w[ui]);
   const itemTerms = terms(item);
   let same = shuffle(pool.filter((w) => w[3] === item[3] && w[0] !== item[0]));
   // Oma lista (käyttäjä 09.12.): väärät vaihtoehdot myös pelin sanakirjasanoista samasta sanaluokasta, ettei pieni lista
@@ -832,7 +838,7 @@ function peliLog(run, q, ok) {
   q.logged = true;
   if (q.kg) { (run.log ||= []).push({ w: q.answer, t: `${q.lemma} · ${q.cell}`, ok, miss: q.misses || 0 }); return; }
   const item = q.clock ? null : peliPool(run.mode, peliSamiOf(run)).find((w) => w[0] === q.sme);
-  (run.log ||= []).push({ w: q.sme, t: q.clock ? `${q.clock[0]}.${String(q.clock[1]).padStart(2, "0")}` : item ? item[peliUi()] : "", ok, miss: q.misses || 0 });
+  (run.log ||= []).push({ w: q.sme, t: q.clock ? peliClockUi(peli.clock[q.voice]) : item ? item[peliUi()] : "", ok, miss: q.misses || 0 });
   // Väärin mennyt sana uudelleen tässä pelissä (pelit eivät enää lisää sanoja Harjoittelun kerrattaviin, käyttäjä 15.12.)
   // (sanapelit; ei kelloa eikä taivutusta; käyttäjä 13.12.: "ease it off to make sure it's known"):
   // väärän jälkeen 3–5 kysymyksen päästä, oikein -> vielä 8–12 kysymyksen päästä, sitten taas tavalliseen vuoroon; uusi virhe aloittaa alusta

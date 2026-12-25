@@ -179,8 +179,19 @@ ORD_TENS = {1: "logát", 2: "guoktelogát", 3: "golbmalogát", 4: "njealljelogá
             7: "čiežalogát", 8: "gávccilogát", 9: "ovccilogát"}
 FI_UNITS = ["", "ensimmäinen", "toinen", "kolmas", "neljäs", "viides", "kuudes", "seitsemäs", "kahdeksas", "yhdeksäs"]
 FI_UNITS_C = ["", "yhdes", "kahdes", "kolmas", "neljäs", "viides", "kuudes", "seitsemäs", "kahdeksas", "yhdeksäs"]
-NB_ORD = ["", "første", "andre", "tredje", "fjerde", "femte", "sjette", "sjuende", "åttende", "niende", "tiende", "ellevte",
-          "tolvte", "trettende", "fjortende", "femtende", "sekstende", "syttende", "attende", "nittende", "tjuende"]
+NB_UNITS = ["", "første", "andre", "tredje", "fjerde", "femte", "sjette", "sjuende", "åttende", "niende", "tiende", "ellevte",
+            "tolvte", "trettende", "fjortende", "femtende", "sekstende", "syttende", "attende", "nittende"]
+NB_TENS = ["", "", "tjue", "tretti", "førti", "femti", "seksti", "sytti", "åtti", "nitti"]
+
+
+def nb_ord(n):
+    if n < 20:
+        return NB_UNITS[n]
+    if n < 100:
+        return ("tjuende" if n == 20 else NB_TENS[n // 10] + "ende") if n % 10 == 0 else NB_TENS[n // 10] + NB_UNITS[n % 10]
+    if n < 200:
+        return "hundrede" if n == 100 else "hundreog" + nb_ord(n - 100)
+    return "tusende"
 
 
 def card(n):
@@ -247,7 +258,7 @@ def numbers():
             problems.append(f"järjestysluku {n}: {cands[n]} ei vahvistunut")
         e, oe = entry(c, "Num"), entry(o, "A") if o else None
         rows.append({"n": n, "card": c, "card_id": e[0] if e else None, "ord": o, "ord_id": oe[0] if oe else None,
-                     "fi_ord": fi_ord(n), "nb_ord": NB_ORD[n] if n < len(NB_ORD) else ""})
+                     "fi_ord": fi_ord(n), "nb_ord": nb_ord(n)})
     return rows
 
 
@@ -609,13 +620,13 @@ def lists():
             rows.append(row([fi], [nb], [{"w": [s_], "id": e[0] if e else None, "fi": fi, "nb": nb}]))
         L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows,
                   "hint": {"fi": omistus.HINTS[lst[0]][0], "nb": omistus.HINTS[lst[0]][1]}})
-    # Kellonajat (kello.py ja kello.json, käyttäjä 2026-11-23): kello, saame ja suomi; norjaksi ja englanniksi
-    # digitaalinen aika. Napautus soittaa Biretin lauseen (audio/w/kello-<i>-sme.ogg)
+    # Kellonajat (kello.py ja kello.json, käyttäjä 2026-11-23): kello, saame ja suomi; samoin norjaksi (kvart over ett)
+    # ja englanniksi (sanastot_en.py; 25.12., ennen digitaalinen aika). Napautus soittaa Biretin lauseen (audio/w/kello-<i>-sme.ogg)
     clock = json.load(open(os.path.join(SCRIPT_DIR, "kello.json"), encoding="utf-8"))["rows"]
     L.append({"id": "kellonajat", "icon": "alarm", "kind": "clock", "title": {"fi": "Kellonajat", "nb": "Klokkeslett"},
               "hint": {"fi": "beal njeallje = puoli neljä · minuutit 20–40 lasketaan puolesta tunnista: logi váile beal njeallje = kymmentä vaille puoli neljä (3.20)",
-                       "nb": "beal njeallje = halv fire · fra 20 til 40 over teller man fra halv: logi váile beal njeallje = 3.20"},
-              "rows": [dict(row([c["fiShort"]], [f'{c["h"]}.{c["m"]:02d}'], [{"w": [c["sme"]], "id": None, "fi": c["fiShort"], "nb": ""}]),
+                       "nb": "beal njeallje = halv fire · fra 20 til 40 over teller man fra halv: logi váile beal njeallje = ti på halv fire (3.20)"},
+              "rows": [dict(row([c["fiShort"]], [c["nb"][len("Klokka er "):-1]], [{"w": [c["sme"]], "id": None, "fi": c["fiShort"], "nb": ""}]),
                             clock=[c["h"], c["m"]], ci=i, sec=c["level"], d=c.get("d", [0, 0])[1]) for i, c in enumerate(clock)],
               "sections": [{"fi": "Tasan", "nb": "Hel time"}, {"fi": "Puoli", "nb": "Halv"}, {"fi": "Vartit", "nb": "Kvarter"},
                            {"fi": "Viiden minuutin välein", "nb": "Hvert femte minutt"}]})

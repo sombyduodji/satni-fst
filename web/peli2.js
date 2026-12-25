@@ -314,8 +314,8 @@ function p2PairModes(sami = p2Sami()) {
 // Sanat, joiden saame ja merkitys ovat aiheessa ainutkertaisia (muuten kaksi korttia kävisi samaan pariin)
 function p2PairPool(mode, sami = p2Sami()) {
   const ui = peliUi(), seenS = new Set(), seenM = new Set();
-  return peliPool(mode, sami).filter((w) => { const m = String(w[ui] || "").split(",")[0].trim(); if (!m || seenS.has(w[0]) || seenM.has(m)) return false; seenS.add(w[0]); seenM.add(m); return true; })
-    .map((w) => [w[0], String(w[ui]).split(",")[0].trim()]);
+  return peliPool(mode, sami).filter((w) => { const m = (splitList(w[ui])[0] || ""); if (!m || seenS.has(w[0]) || seenM.has(m)) return false; seenS.add(w[0]); seenM.add(m); return true; })
+    .map((w) => [w[0], splitList(w[ui])[0]]);
 }
 function p2PairsMenu() {
   p2Stop();
