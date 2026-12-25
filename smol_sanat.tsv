@@ -1,0 +1,477 @@
+# Google SMOL (CC BY 4.0), englanti–pohjoissaame: parit, jotka ihmisten tekemät lähteet vahvistavat (smol_sanat.py). Taso A =
+# Wiktionaryn pohjoissaamen selitys, B = dict-sme-fin ja dict-sme-nob + Wiktionaryn englanti. Saamenkielinen ei ole tarkistanut.
+sme	pos	en	fi	nb	taso
+mii	Pron	what, which	mikä	hva	A
+duođai	Adv	really	todella	virkelig	B
+čáppis	A	beautiful, pretty	kaunis	pen	B
+leahkit	V	to be	olla	være	B
+doarvái	Adv	enough	tarpeeksi	nok	B
+pasieanta	N	patient	potilas	pasient	B
+gierdil	A	patient	kärsivällinen	hardfør	B
+diliheapme	A	busy	levoton	hektisk	B
+fiinnis	A	fine	hieno	fin	B
+dihto	A	certain	tietty	viss	B
+návddašit	V	to enjoy	nauttia	nyte	B
+doaladupmi	N	attitude	asenne	holdning	B
+skeaŋka	N	present, gift	lahja	gave	B
+rihkkut	V	to break	rikkoa	overtre	B
+fuolla	N	concern	huoli	omsorg	B
+eaiggáduššat	V	to own	omistaa	eie	B
+geahpas	A	light	kevyt	lett	B
+čuvget	V	to light	valaista	opplyse	B
+gieđahallat	V	to treat	käsitellä	bearbeide	B
+justa	Adv	exactly	tarkalleen	just	B
+movttiidahttit	V	to encourage	motivoida	oppmuntre	B
+mollet	V	to crush	murskata	knuse	B
+miellagiddevaš	A	interesting	mielenkiintoinen	interessant	B
+áidnalunddot	A	unique	ainutlaatuinen	enestående	B
+belá	N	cousin	serkku	søskenbarn	B
+masá	Adv	almost, nearly	melkein	nesten	B
+miidna	N	mine	miina	mine	B
+otne	Adv	today	tänään	i dag	B
+earret	CC	except		unntatt	B
+earret	Pr	except	paitsi	unntatt	B
+dearpat	V	to beat	takoa	slå	B
+goassige	Adv	ever	koskaan	noensinne	B
+liekkas	N	heat	lämpö	varme	B
+seakkáš	N	waist	vyötärö	midje	B
+dalán	Adv	immediately	nyt heti	straks	B
+loktet	V	to raise, to lift	nostaa	løfte	B
+mearri	N	amount, quantity	määrä	mål	B
+proseassa	N	process	prosessi	prosess	B
+roavis	A	rough	karhea	grov	B
+ártet	A	odd, peculiar	kummallinen	rar	B
+eastadit	V	to prevent	estää	hindre	B
+bajás	Adv	up	ylös	opp	B
+dáistalit	V	to struggle	taistella	hanskes	B
+háskkidit	V	to waste	haaskata	sløse	B
+gudnejahttin	N	respect	kunnioitus	respekt	B
+sáhkkii	A	curious	utelias	nysgjerrig	B
+beaivemearri	N	date	päivämäärä	dato	B
+nannodat	N	strength	lujuus	styrke	B
+luohttámuš	N	trust	luottamus	tillit	B
+badjánit	V	to rise	kohota	stige	B
+kursa	N	course	kurssi	kurs	B
+hárjehus	N	exercise	harjoitus	øvelse	B
+balahahkes	A	jealous	epäluuloinen	mistroisk	B
+cealkámuš	N	statement	lausunto	uttalelse	B
+sáhttu	N	ride	kyyti	skyss	B
+rastá	Adv	across	ylitse	over	B
+rastá	Po	across	poikki	over	B
+rastá	Pr	across	poikki (jonkun)	over	B
+bissehit	V	to stop	pysäyttää	stoppe	B
+vuollegaš	A	low	matala	lav	B
+sivalaš	A	guilty	syyllinen	skyldig	B
+gelddolaš	A	exciting	jännittävä	spennende	B
+bisuhit	V	to maintain	säilyttää	beholde	B
+fáhkkestaga	Adv	suddenly	yhtäkkiä	plutselig	B
+jállu	A	brave	rohkea	modig	B
+ovddolaš	A	wonderful	ihana	fantastisk	B
+árvvoštallan	N	assessment, evaluation, criticism	arviointi	anmeldelse	B
+govvádus	N	description	kuvaus	beskrivelse	B
+bákkolaš	A	mandatory, compulsory	pakollinen	obligatorisk	B
+duođalaš	A	serious, severe	vakava	alvorlig	B
+rehálaš	A	honest	rehellinen	ærlig	B
+mihttu	N	measure	mitta	mål	B
+čeavláivuohta	N	pride	ylpeys	stolthet	B
+miehtan	N	consent	myöntäminen	samtykke	B
+oadjebas	A	safe, secure	turvallinen	trygg	B
+hárvenaš	A	rare	harvinainen	få	B
+ovddit	A	previous, former	edellinen	tidligere	B
+skuvlejupmi	N	education	koulutus	utdanning	B
+eandalii	Adv	absolutely	ehdottomasti	absolutt	B
+buorrestat	N	hug	halaus	omfavning	B
+salastit	V	to hug	halata	holde rundt hverandre	B
+astoáigi	N	leisure	vapaa-aika	fritid	B
+áššehas	N	customer	asiakas	klient	B
+gollu	N	cost	kulu	kostnad	B
+hálahit	V	to persuade	puhuttaa	overtale	B
+raporteret	V	to report	raportoida	rapportere	B
+sajádat	N	position	asema	posisjon	B
+bleahkkaguolli	N	squid	mustekala	blekksprut	B
+coagis	A	shallow	matala	grunn	B
+eakti	A	genuine	aito	ekte	B
+máhcahat	N	feedback	palaute	tilbakemelding	B
+čalmmus	A	obvious	suonsilmäke	oversiktlig	B
+bistevaš	A	permanent	pysyvä	varig	B
+oaivebávččas	N	headache	pääkipu	hodepine	B
+positiivvalaš	A	positive	positiivinen	positiv	B
+diđolašvuohta	N	awareness, consciousness	tietoisuus	bevissthet	B
+vuoibmi	N	force	voima	styrke	B
+funkšuvdna	N	function	funktio	funksjon	B
+rávdnji	N	stream	virta	strøm	B
+bahča	A	bitter	kitkerä	bitter	B
+roahkkatvuohta	N	courage	rohkeus	mot	B
+geatnegasvuohta	N	duty, obligation	velvollisuus	plikt	B
+hervvošit	V	to admire	ihailla	beundre	B
+sullasaš	A	similar	samanlainen	liknende	B
+sivdnidit	V	to create	siunata	skape	B
+jáhkkemeahttun	A	incredible	epäuskoinen	utrolig	B
+oskkáldas	A	loyal, faithful	uskollinen	pålitelig	B
+budjeahtta	N	budget	budjetti	budsjett	B
+oainnáhus	N	sight	ilmestys	syn	B
+beaktil	A	efficient, effective	tehokas	næringsrik	B
+buohccedivššár	N	nurse	sairaanhoitaja	sykepleier	B
+hástalit	V	to challenge	haastaa	utfordre	B
+searvvuš	N	community	yhteiskunta	samfunn	B
+sitáhta	N	quote, quotation	sitaatti	sitat	B
+tiipa	N	type	tyyppi	type	B
+heaisa	N	lift	hissi	heis	B
+meannudanvuohki	N	procedure	menettelytapa	behandlingsmåte	B
+linis	A	soft	pehmeä	myk	B
+govdodat	N	width	leveys	bredde	B
+eahpelihkostuvvat	V	to fail	epäonnistua	mislykkes	B
+lihkostuvvan	A	successful	onnistunut	vellykket	B
+čállinbeavdi	N	desk	kirjoituspöytä	skrivebord	B
+mieđihit	V	to admit	myöntää	bifalle	B
+geahpádus	N	relief	vähennys	lettelse	B
+juotna	N	plot	juoni	list	B
+hávskái	A	pleasant	mukava	hyggelig	B
+eahketbeaivi	N	afternoon	iltapäivä	ettermiddag	B
+molssaeaktu	N	alternative	vaihtoehto	alternativ	B
+diđolaš	A	conscious	tietäväinen	bevisst	B
+smáhkka	N	taste	maku	smak	B
+bávččas	A	sore	kipeä	vond	B
+sisttisdoallat	V	to include, to contain	sisältää	inneholde	B
+dájuhit	V	to fool	huijata	narre	B
+jávkadit	V	to remove	häivyttää	fjerne	B
+oahpistit	V	to guide	opastaa	vise veg	B
+geafivuohta	N	poverty	köyhyys	fattigdom	B
+hárjeheaddji	N	coach	valmentaja	trener	B
+ustitlaš	A	friendly	ystävällinen	vennlig	B
+hearki	A	sensitive	herkkä	øm	B
+gomuvuohta	N	space	avaruus	verdensrom	B
+fysalaš	A	physical	fyysinen	fysisk	B
+bargoheaitta	N	strike	lakko	streik	B
+restoráŋŋa	N	restaurant	ravintola	restaurant	B
+bajáluš	N	dessert	väliraha	dessert	B
+materiála	N	material	materiaali	materiale	B
+kredihtta	N	credit	luotto	kreditt	B
+rasttildit	V	to cross	ylittää	krysse	B
+bargamuš	N	task	tehtävä	oppgave	B
+giitevaš	A	grateful	kiitollinen	takknemlig	B
+dássedeaddu	N	balance	tasapaino	likevekt	B
+duđavaš	A	satisfied	tyytyväinen	fornøyd	B
+kritihkalaš	A	critical	kriittinen	kritisk	B
+eanavuođđu	N	soil	maaperä	jordbunn	B
+lihkohisvuohta	N	accident	onnettomuus	ulykke	B
+lonohallan	N	exchange	vuorottelu	utveksling	B
+juhkamuš	N	drink	juoma	drikk	B
+inšenevra	N	engineer	insinööri	ingeniør	B
+galledit	V	to visit	vierailla	besøke	B
+gáđašvuohta	N	envy	kateus	misunnelse	B
+fihttet	V	to realize	tajuta	oppfatte	B
+jeavddalaš	A	regular	säännöllinen	regelmessig	B
+golahus	N	consumption	kulutus	forbruk	B
+resolušuvdna	N	resolution	resoluutio	resolusjon	B
+šlundivuohta	N	depression	masennus	depresjon	B
+gorut	N	body	raato	skrott	B
+kompromissa	N	compromise	kompromissi	kompromiss	B
+árdna	N	treasure	aarre	skatt	B
+šládja	N	species	laji	slag	B
+jáffu	N	flour	jauho	mel	B
+bargoskibir	N	colleague	työkaveri	kollega	B
+moraš	N	grief, sorrow	murhe	sorg	B
+temperatuvra	N	temperature	lämpötila	temperatur	B
+láidehus	N	introduction	johdanto	innledning	B
+primára	A	primary	primääri	primær	B
+badjeváhkká	N	thigh	reisi	lår	B
+gudneáŋgir	A	ambitious	kunnianhimoinen	ambisiøs	B
+suodjalit	V	to protect	suojella	verne	B
+áigumuš	N	intention	aikomus	vilje	B
+čuru	N	fly	kärpänen	flue	B
+buvttadit	V	to produce	tuottaa	produsere	B
+várrugas	A	careful	varovainen	forsiktig	B
+hoahpus	Adv	quickly	nopeasti	fort	B
+doaba	N	concept	käsite	fagord	B
+soahpamuš	N	contract, agreement	sopimus	avtale	B
+unnimustá	Adv	at least	vähintään	minst	B
+ceavzit	V	to survive	kestää	overleve	B
+oktageardán	A	simple	yksinkertainen	enkel	B
+iskkus	N	test	koe	prøve	B
+metoda	N	method	metodi	metode	B
+guoskkahit	V	to touch	koskettaa	røre	B
+ovddastit	V	to represent	edustaa	forestå	B
+divodit	V	to repair	korjata	reparere	B
+árvvohisrássi	N	weed	rikkaruoho	ugress	B
+gávppálaš	A	commercial	kaupallinen	forretningsmessig	B
+cealkka	N	sentence	lause	setning	B
+gorálaš	A	relative	suhteellinen	relativ	B
+sátnerádju	N	vocabulary	sanasto	ordforråd	B
+bálkkašupmi	N	prize, reward	palkinto	pris	B
+beaggin	N	reputation	maine	rykte	B
+hoigadit	V	to push	lykätä	skyve	B
+oahpis	A	familiar	tunnettu	kjent	B
+dálkkádat	N	climate	ilmasto	klima	B
+máinnus	N	advertisement	mainos	reklame	B
+gierdu	N	circle	vanne	ring	B
+guovttebealat	A	mutual	kaksipuolinen	gjensidig	B
+vuolláičálus	N	signature	allekirjoitus	underskrift	B
+vahkkoloahppa	N	weekend	viikonloppu	helg	B
+juohkin	N	distribution	jako	fordeling	B
+veardádallat	V	to compare	vertailla	sammenlikne	B
+šoavkat	A	pale	kalpea	bleik	B
+estehtalaš	A	aesthetic	esteettinen	estetisk	B
+bovdet	V	to invite	kutsua	invitere	B
+konkrehta	A	concrete	konkreettinen	konkret	B
+meroštallat	V	to define	arvioida	definere	B
+ovdagáddu	N	prejudice	ennakkoluulo	fordom	B
+biebmoealli	N	pet	lemmikkieläin	kjæledyr	B
+dovdu	N	feeling	tunne	følelse	B
+rolla	N	role	rooli	rolle	B
+standárda	N	standard	standardi	standard	B
+nálli	N	breed	rotu	ætt	B
+boaldámuš	N	fuel	polttoaine	brensel	B
+riska	N	risk	riski	risiko	B
+optimisttalaš	A	optimistic	optimistinen	optimistisk	B
+lihkkoš	A	lucky	hyväonninen	heldig	B
+ovdanbuktin	N	presentation	esitys	presentasjon	B
+válljen	N	choice	valinta	valg	B
+rámma	N	frame	kehys	ramme	B
+registtar	N	register	rekisteri	register	B
+jearahallan	N	interview	haastattelu	intervju	B
+basadanlatnja	N	bathroom	kylpyhuone	bad	B
+mássá	N	mass	massa	masse	B
+oadjebasvuohta	N	security	turvallisuus	trygghet	B
+suollemasvuohta	N	secret	salaisuus	hemmelighet	B
+visteloatna	N	mortgage	asuntolaina	boliglån	B
+johtolat	N	traffic	liikenne	flyttevei	B
+váidda	N	complaint	syytös	klage	B
+ferdnet	V	to grind	jauhaa	male	B
+vierru	N	habit	tapa	skikk	B
+boldni	N	hill	kumpu	haug	B
+ođđaáigásaš	A	modern	uudenaikainen	moderne	B
+konfaluhtta	N	envelope	kirjekuori	konvolutt	B
+duođalaččat	Adv	seriously	totisesti	alvorlig	B
+irggástallat	V	to flirt	hakkailla	flørte	B
+sále	N	hall	sali	sal	B
+gusta	N	brush	harja	børste	B
+sosiála	A	social	sosiaalinen	sosial	B
+virggálaš	A	official	virallinen	offisiell	B
+dállodoallu	N	household	talonpito	hushold	B
+guovdilastit	V	to concentrate	keskittää	tematisere	B
+njealjádas	N	quarter	neljännes	fjerdedel	B
+treanda	N	trend	trendi	trend	B
+persovnnalašvuohta	N	personality	persoonallisuus	personlighet	B
+láhkki	N	chain	ketju	lenke	B
+preassa	N	press	lehdistö	presse	B
+sojahit	V	to bend	taivuttaa	bøye	B
+inspirašuvdna	N	inspiration	inspiraatio	inspirasjon	B
+ingefeara	N	ginger	inkivääri	ingefær	B
+doddjot	V	to snap	taittua	brekke	B
+áššedovdi	N	expert	asiantuntija	ekspert	B
+veahkaváldi	N	violence	väkivalta	vold	B
+čoahkku	N	consistency	koostumus	konsistens	B
+garrudit	V	to swear	kirota	banne	B
+párra	N	pair	pari	par	B
+heđen	N	fruit	sikiö	frukt	B
+geavatlaš	A	practical	käytännöllinen	praktisk	B
+bargoaddi	N	employer	työnantaja	arbeidsgiver	B
+duođaštus	N	certificate	todistus	bekreftelse	B
+konteaksta	N	context	konteksti	kontekst	B
+molsašuddat	V	to vary	vaihdella	bli forandret	B
+kampánja	N	campaign	kampanja	kampanje	B
+kontrolla	N	control	kontrolli	kontroll	B
+romána	N	novel	romaani	roman	B
+boahtu	N	income	tulo	inntekt	B
+dorvvolašvuohta	N	safety	turvallisuus	sikkerhet	B
+oskkáldasvuohta	N	loyalty	uskollisuus	fortrolighet	B
+sadjásaš	N	substitute	sijainen	vikar	B
+kriisa	N	crisis	kriisi	krise	B
+mohti	N	mud	muta	gjørme	B
+vuostálastin	N	resistance	vastustus	motstand	B
+máŋggabealat	A	versatile	monipuolinen	allsidig	B
+máhcastit	V	to fold	taittaa kaksin kerroin	brette	B
+veahkaválddálaš	A	violent	väkivaltainen	voldelig	B
+hoavda	N	chief	johtaja	leder	B
+sálaš	N	prey	saalis	bytte	B
+jábálaš	A	wealthy	vauras	rik	B
+gulahallat	V	to communicate	voida kuulla toisiaan etäisyydestä huolimatta	forstå hverandre	B
+čábbodat	N	beauty	kauneus	skjønnhet	B
+ráđđejeaddji	N	ruler	hallitsija	hersker	B
+linjála	N	ruler	viivoitin	linjal	B
+formála	A	formal	muodollinen	formell	B
+luoddanit	V	to crack	haljeta	sprekke	B
+tiibma	N	hour	kello	time	B
+kemiija	N	chemistry	kemia	kjemi	B
+dohkkeheapmi	N	approval	hyväksyntä	aksept	B
+energiija	N	energy	energia	energi	B
+lágalaš	A	legal	laillinen	lovlig	B
+beaiveluoitin	N	sunset	auringonlasku	solnedgang	B
+albmanus	N	phenomenon	ilmentymä	fenomen	B
+soaittáhat	N	coincidence	sattuma	tilfeldighet	B
+spiinnebiergu	N	pork	sianliha	svinekjøtt	B
+báddi	N	rope, tape	naru	tau	B
+gilvvagárdi	N	garden	puutarha	hage	B
+dronnet	N	queen	kuningatar	dronning	B
+borjjastit	V	to sail	purjehtia	seile	B
+leaktu	N	speed	vauhti	fart	B
+moarri	N	rage	ohuehko	vrede	B
+páhkka	N	parcel, pack, package	paketti	pakke	B
+vealaheapmi	N	discrimination	syrjintä	diskriminering	B
+kategoriija	N	category	kategoria	kategori	B
+ovttadat	N	unit	yksikkö	enhet	B
+kombinašuvdna	N	combination	yhdistelmä	kombinasjon	B
+rutiidna	N	routine	rutiini	rutine	B
+áŋkor	N	anchor	ankkuri	anker	B
+erohus	N	difference	ero	forskjell	B
+váruhus	N	warning	varoitus	advarsel	B
+máinnusteapmi	N	advertising	mainonta	annonsering	B
+lihkostuvvat	V	to succeed	onnistua	lykkes	B
+digaštallan	N	debate	väittely	debatt	B
+kommeanta	N	comment	kommentti	kommentar	B
+kognitiiva	A	cognitive	kognitiivinen	kognitiv	B
+eanetlohku	N	majority	enemmistö	flertall	B
+metálla	N	metal	metalli	metall	B
+šáŋŋer	N	genre	genre	sjanger	B
+speadjalastit	V	to reflect	heijastaa	avspeile	B
+dohkká	N	doll	nukke	dukke	B
+fiila	N	file	tiedosto	fil	B
+gaskkalduhttit	V	to interrupt	keskeyttää	avbryte	B
+feaila	N	error	virhe	feil	B
+gávvil	A	cunning	ovela	lur	B
+vuostáiváldin	N	reception	vastaanotto	resepsjon	B
+resepšuvdna	N	reception	reseptio	resepsjon	B
+sohkabuolva	N	generation	sukupolvi	slektsledd	B
+luksus	N	luxury	ylellisyys	luksus	B
+systema	N	system	järjestelmä	system	B
+buvttadeapmi	N	production	tuotanto	produksjon	B
+šuhkoláda	N	chocolate	suklaa	sjokolade	B
+jáhkka	N	jacket	takki	jakke	B
+gudneáŋgirvuohta	N	ambition	kunnianhimo	ambisjon	B
+guorbmebiila	N	truck	kuorma-auto	lastebil	B
+tealtá	N	tent	teltta	telt	B
+fikšuvdna	N	fiction	fiktio	fiksjon	B
+spontána	A	spontaneous	spontaani	spontan	B
+sáhkkiivuohta	N	curiosity	uteliaisuus	nysgjerrighet	B
+savdnjilit	V	to shake	ravistaa	riste	B
+strategiija	N	strategy	strategia	strategi	B
+bargoneavvu	N	tool	työväline	verktøy	B
+kruvdna	N	crown	kruunu	krone	B
+prinseassa	N	princess	prinsessa	prinsesse	B
+vuojadit	V	to swim	uida (ilman päämäärää)	svømme	B
+ideála	A	ideal	ideaalinen	ideell	B
+ideála	N	ideal	ihanne	ideal	B
+panihkka	N	panic	paniikki	panikk	B
+vákta	N	guard	vartija	vakt	B
+láigolaš	N	tenant	vuokralainen	leieboer	B
+intellektuála	A	intellectual	intellektuelli	intellektuell	B
+deattán	N	nightmare	painajainen	mareritt	B
+biffa	N	steak	pihvi	biff	B
+páhpegoijá	N	parrot	papukaija	papegøye	B
+láddan	A	ripe	kypsä	moden	B
+instrumeanta	N	instrument	instrumentti	instrument	B
+bovdehus	N	invitation	kutsu	invitasjon	B
+muddu	N	phase	vaihe	fase	B
+konsearta	N	concert	konsertti	konsert	B
+gilvalit	V	to compete	kilpailla	konkurrere	B
+lávttas	A	damp, humid, moist	kostea	fuktig	B
+ceakkonjuolgat	A	vertical	pystysuora	loddrett	B
+ekstrema	A	extreme	äärimmäinen	ekstrem	B
+beaivegirji	N	diary	päiväkirja	dagbok	B
+čoakkáldat	N	collection	kokoelma	samling	B
+ávkkástallat	V	to exploit	hyödyntää	utnytte	B
+rádjá	N	border	raja	grense	B
+bummolullu	N	cotton	pumpuli	bomull	B
+konfereansa	N	conference	konferenssi	konferanse	B
+visuála	A	visual	visuaalinen	visuell	B
+čađačuovgi	A	transparent	läpikuultava	gjennomsiktig	B
+gurbbet	N	pumpkin	kurpitsa	gresskar	B
+aitosaš	A	actual	varsinainen	egentlig	B
+viššal	A	diligent	ahkera	flittig	B
+neutrála	A	neutral	neutraali	nøytral	B
+fallehit	V	to attack, to assault	hyökätä	angripe	B
+veháš	Adv	a little	vähän	litt	B
+lađas	N	joint	nivel	ledd	B
+sympatiija	N	sympathy	sympatia	sympati	B
+orrunlatnja	N	living room	olohuone	stue	B
+stiila	N	style	tyyli	stil	B
+dollet	V	to seize	tarttua kiinni	gripe	B
+gierdilvuohta	N	tolerance	suvaitsevaisuus	toleranse	B
+lupmu	N	plum	luumu	plomme	B
+čieŋalvuohta	N	depth	syvyys	dybde	B
+spánnja	N	bucket	sanko	spann	B
+evolušuvdna	N	evolution	evoluutio	evolusjon	B
+veršuvdna	N	version	versio	versjon	B
+ráđđejeaddji	A	dominant	vallitseva	dominerende	B
+bunci	N	plug	tappi	propp	B
+eatnandoarggástus	N	earthquake	maanjäristys	jordskjelv	B
+oskkoldatlaš	A	religious	uskonnollinen	religiøs	B
+gierdameahttun	A	impatient	kärsimätön	utålmodig	B
+hearvái	A	amusing	koristeellinen	herlig	B
+siskkáldas	A	internal	sisäinen	det indre	B
+preposišuvdna	N	preposition	prepositio	preposisjon	B
+buorideapmi	N	improvement	parannus	forbedring	B
+gaskkaheapme	A	immediate	välitön	umiddelbar	B
+profiila	N	profile	profiili	profil	B
+duođalašvuohta	N	reality	todellisuus	alvorlighet	B
+duppalastit	V	to double	kaksinkertaistaa	fordoble	B
+bálddalas	A	parallel	vierekkäinen	parallell	B
+vajahas	N	slice	viipale	skive	B
+olgguldas	A	external	ulkoinen	ytre	B
+báhppa	N	priest	pappi	prest	B
+buidodat	N	obesity	lihavuus	overvekt	B
+oađđinlatnja	N	bedroom	makuuhuone	soverom	B
+hánis	A	stingy	saita	gjerrig	B
+fámolaš	A	powerful	voimakas	mektig	B
+hállái	A	talkative	puhelias	pratsom	B
+geniija	N	genius	nero	geni	B
+bovret	V	to bore	porata	bore	B
+suoivvan	N	shade	varjo	skygge	B
+savkalit	V	to whisper	kuiskata	hviske	B
+nannán	N	continent	manner	fastland	B
+juolgevuođđu	N	sole	jalkapohja	fotsåle	B
+dokumeanta	N	document	dokumentti	dokument	B
+snihkkár	N	carpenter	nikkari	snekker	B
+máŋggaidlohku	N	plural	monikko	flertall	B
+liibma	N	glue	liima	lim	B
+ideanttalaš	A	identical	identtinen	identisk	B
+máilmmiviidosaš	A	global	maailmanlaajuinen	global	B
+čáhcemelovdna	N	watermelon	vesimeloni	vannmelon	B
+poastamearka	N	stamp	postimerkki	frimerke	B
+niranas	N	tick	puutiainen	flått	B
+coahkkit	V	to tick	tikittää	tikke	B
+čielggadit	V	to clarify	selventää	forklare	B
+orkána	N	hurricane	hirmumyrsky	orkan	B
+hápma	N	mask	nahka	maske	B
+falleheapmi	N	attack	hyökkäys	angrep	B
+symbola	N	symbol	symboli	symbol	B
+drámá	N	drama	draama	drama	B
+vázzinravda	N	pavement	jalkakäytävä	fortau	B
+galba	N	shield	kilpi	nederste del av reinhorn	B
+tiger	N	tiger	tiikeri	tiger	B
+hirbma	N	horror, dread	hirmu	skrekk	B
+riikkavuloš	N	citizen	kansalainen	statsborger	B
+obbondávda	N	constipation	ummetus	forstoppelse	B
+reakšuvdna	N	reaction	reaktio	reaksjon	B
+ritma	N	rhythm	rytmi	rytme	B
+riddár	N	knight	ritari	ridder	B
+filosofiija	N	philosophy	filosofia	filosofi	B
+epidemiija	N	epidemic	epidemia	epidemi	B
+girdingieddi	N	airport	lentoasema	flyplass	B
+jealbma	N	helmet	kypärä	hjelm	B
+lášmat	A	agile	vikkelä	smidig	B
+golggus	N	fluid	neste	væske	B
+diabetes	N	diabetes	sokeritauti	diabetes	B
+investeret	V	to invest	investoida	investere	B
+elemeanta	N	element	elementti	element	B
+medisiinnalaš	A	medical	lääketieteellinen	medisinsk	B
+suoládeapmi	N	theft	varastus	tyveri	B
+beavdegirji	N	minutes	pöytäkirja	protokoll	B
+olmmošmeahttun	A	vicious	häijy	umenneskelig	B
+detállja	N	detail	detalji	detalj	B
+gáibideaddji	A	demanding	vaativa	krevende	B
+báhtter	N	battery	patteri	batteri	B
+hotealla	N	hotel	hotelli	hotell	B
+vuovssadit	V	to vomit	oksentaa	spy	B
+erttetdákti	N	rib	kylkiluu	ribbein	B
+minuhtta	N	minute	minuutti	minutt	B
+meditašuvdna	N	meditation	mietiskely	meditasjon	B
+njuovžilit	Adv	fluently	sujuvasti	jevnt	B
+etihkka	N	ethics	etiikka	etikk	B
+láibbohat	N	bakery	leipomo	bakeri	B
+gávastallat	V	to yawn	haukotella	gjespe	B
+bussáčivga	N	kitten	kissanpoikanen	kattunge	B
+rávásmanahki	N	puberty	murrosikä	pubertet	B
+árbevierru	N	tradition	perinne	tradisjon	B
+šattolaš	A	fertile	hedelmällinen	fruktbar	B

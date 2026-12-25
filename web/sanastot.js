@@ -380,8 +380,8 @@ function renderSanasto(listId) {
   $("sanasto-speak").hidden = true;
   // Ohje esimerkkeinä riveittäin: "saame = suomi" -> saame lihavoituna, suomi harmaana; muu teksti sellaisenaan
   const hintLine = (x) => {
-    const m = x.match(/^(.+?) = (.+)$/);
-    return `<span class="sh-line">${m ? `<b>${esc(m[1])}</b> <span>${esc(m[2])}</span>` : esc(x)}</span>`;
+    const m = x.match(/^(.+: )?(.+?) = (.+)$/);  // vain saame lihavoituna, ei sitä edeltävä selitys (25.12.)
+    return `<span class="sh-line">${m ? `${m[1] ? `<span>${esc(m[1])}</span>` : ""}<b>${esc(m[2])}</b> <span>${esc(m[3])}</span>` : esc(x)}</span>`;
   };
   // Ohjelaatikko: valmiin äänilistan painike (suomi + saame) ja esimerkit samassa laatikossa
   const band = l.audio && canOpus ? `<div class="list-band">${playBtn(l.audio, t("sanastoListenAll"))}<span>${esc(t("sanastoListenHint"))}</span></div>` : "";

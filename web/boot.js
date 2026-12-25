@@ -58,3 +58,47 @@ try {
     if (document.readyState !== "complete") window.addEventListener("load", show); else show();
   });
 })();
+// Verkko katkesi sivun omien tiedostojen latauksessa (esim. app.js jäi hakematta): sivu jäi "Ladataan sanakirjaa…" -tilaan
+// ilman painiketta (Firefox-testi 25.12.). Yritetään kerran itse uudelleen, sitten kerrotaan syy ja annetaan painike.
+(function () {
+  var failed = false, core = false, KEY = "satni-script-retry";
+  window.addEventListener("error", function (e) {
+    var el = e && e.target;
+    if (el && el.tagName === "SCRIPT" && el.src && document.readyState !== "complete") { failed = true; if (/\/(app|i18n|sql-wasm)\.js/.test(el.src)) core = true; }
+  }, true);
+  window.addEventListener("load", function () {
+    var tried = null;
+    try { tried = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) { tried = "1"; }
+    if (!failed) return;
+    if (!tried && navigator.onLine !== false) {
+      try { sessionStorage.setItem(KEY, "1"); if (sessionStorage.getItem(KEY) === "1") { setTimeout(function () { location.reload(); }, 1500); return; } } catch (e) {}
+    }
+    var h = document.querySelector("#loading h2"), p = document.getElementById("loading-text"), b = document.createElement("button"), lang = "";
+    if (!h || !p) return;
+    if (!core) {  // sovellus toimii, mutta osa toiminnoista puuttuu: ilmoitus sivun alkuun
+      var s = document.createElement("section"), main = document.getElementById("main");
+      s.className = "card"; s.id = "boot-part"; h = document.createElement("h2"); p = document.createElement("p"); s.appendChild(h); s.appendChild(p);
+      main.insertBefore(s, main.firstChild);
+    }
+    h.removeAttribute("data-i18n"); p.removeAttribute("data-i18n");
+    b.type = "button"; b.className = "chip-btn primary"; b.id = "boot-retry";
+    b.addEventListener("click", function () { location.reload(); });
+    p.parentNode.insertBefore(b, p.nextSibling);
+    function texts() {
+      var nb = lang === "nb", en = lang === "en";
+      h.textContent = !core ? (nb ? "En del av appen ble ikke lastet" : en ? "Part of the app did not load" : "Osa sovelluksesta jäi lataamatta") : nb ? "Lastingen ble avbrutt" : en ? "Loading was interrupted" : "Lataus keskeytyi";
+      p.textContent = nb ? "Sjekk nettforbindelsen og prøv igjen." : en ? "Check your connection and try again." : "Tarkista verkkoyhteys ja yritä uudelleen.";
+      b.textContent = nb ? "Prøv igjen" : en ? "Try again" : "Yritä uudelleen";
+    }
+    // Ensimmäinen käynnistys (kieltä ei vielä valittu): laitteen kieli, ja valinnan jälkeen valittu kieli
+    try { if (localStorage.getItem("satni-first-run") !== "1") lang = JSON.parse(localStorage.getItem("satni-settings") || "{}").uiLang || ""; } catch (e) {}
+    if (!lang) { var nl = String(navigator.language || "").toLowerCase(); lang = /^(nb|nn|no)\b/.test(nl) ? "nb" : /^(fi|se|smn|sms)\b/.test(nl) || !nl ? "fi" : "en"; }
+    texts();
+    if (!core) {
+      if (window.MutationObserver) new MutationObserver(function () { lang = document.documentElement.lang; texts(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      return;
+    }
+    var hide = document.querySelectorAll("#loading .progress, #first-run, #bottom-nav, .searchbar, .header-tools, #sidebar-toggle, #sidebar, #drawer-scrim");
+    for (var i = 0; i < hide.length; i++) hide[i].style.display = "none";
+  });
+})();

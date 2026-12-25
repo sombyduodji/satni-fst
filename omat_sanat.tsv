@@ -51,9 +51,9 @@ lávvordatidja	N	lauantaiyö	lørdagsnatt	Saturday night				idja
 dalle go	CS	silloin kun, kun	når, da	when	Muhto dalle go báhcá, liikon valáštallat ja leat lagašolbmuiguin.	Mutta silloin kun (aikaa) jää, tykkään urheilla ja viettää aikaa läheisten kanssa.		
 maŋŋá go	CS	sen jälkeen kun	etter at	after	Sámi-suoma-sámi sátnegirji lea jerrojuvvon olu dan maŋŋá go ovddit preanttus nogai.	Saamelais-suomalais-saamelaista sanakirjaa on kysytty paljon sen jälkeen kun edellinen painos loppui.		
 maŋŋel go	CS	sen jälkeen kun	etter at	after	Veadjá heajuid ja oažžu áŧestusa maŋŋel go lea juhkan.	Voi huonosti ja saa ahdistusta sen jälkeen kun on juonut.		
-dakko bokte	Adv	sitä kautta, siten että			Logu roasut ledje dakko bokte earáláganat ahte dáid jagiid ledje ee. máŋga čoaska geasi maŋŋálagaid.	Vuosikymmenen tuhot olivat sitä kautta erilaiset, että näinä vuosina oli mm. monta kylmää kesää peräjälkeen.		
+dakko bokte	Adv	sitä kautta, siten että	gjennom dette, ved at		Logu roasut ledje dakko bokte earáláganat ahte dáid jagiid ledje ee. máŋga čoaska geasi maŋŋálagaid.	Vuosikymmenen tuhot olivat sitä kautta erilaiset, että näinä vuosina oli mm. monta kylmää kesää peräjälkeen.		
 nugo mat	CS	kuten (esimerkiksi)	slik som, for eksempel	such as, for example				
-dákko bokte	Adv	tällä, tämän kautta						
+dákko bokte	Adv	tällä, tämän kautta	med dette, herved	hereby				
 dan láhkái	Adv	sillä tavalla, näin	på den måten, slik	in that way, like that	Dan láhkái sáhttit mii buohkat leat mielde nanneme diehtovuođu ja ollislaš gova sámegielgelbbolašvuođas norggabeale.	Sillä tavalla voimme kaikki olla vahvistamassa tietopohjaa ja kokonaiskuvaa saamen kielen taidoista Norjan puolella.		
 nuorttas guvlui	Adv	idän suuntaan, itään päin (Ruotsissa: pohjoisen suuntaan)	østover (i Sverige: nordover)	eastwards				
 olggos guvlui	Adv	ulospäin	utover	outwards				
@@ -352,3 +352,6 @@ resursa	N			resource
 politihkka	N			politics, policy				
 politihkar	N			politician				
 čoavddus	N			solution				
+# badjealmmái = Sámi reindeer herder: käyttäjän valinta 25.12.2026.
+# dakko/dákko bokte norjaksi: GiellaLT:n rinnakkaistekstit (dákko bokte = med dette, herved; dakko bokte (ahte) = gjennom dette, ved at).
+badjealmmái	N	poromies	reindriftssame	Sámi reindeer herder				

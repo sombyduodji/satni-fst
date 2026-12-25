@@ -59,7 +59,7 @@ const OM_TEXTS = {
     badLink: "Linkkiä ei voitu lukea. Se voi olla katkennut viestissä.", badFile: "Tiedosto ei ole Sátni FST:n sanalista.", notSatniFile: "Tämä ei ole Sátni FST:n tiedosto (.satni, .satnibackup tai .satnivoices).", olTitle: "Avaa jaettu linkki", olIntro: "Avaa lista, sanasto, harjoitus tai peli, jonka joku on jakanut sinulle.", olOr: "tai", olQrSub: "kuva galleriasta", olFileSub: "jaettu tiedosto", olPaste: "Liitä", olLabel: "Linkki", olOpen: "Avaa", olQr: "QR-koodin kuva", olFile: ".satni-tiedosto", olDrop: "Voit myös vetää kuvan tai tiedoston tähän.", olNoQr: "Kuvasta ei löytynyt QR-koodia. Kokeile tarkempaa kuvaa, jossa koodi näkyy kokonaan.", olNotSatni: "Tämä ei ole Sátni FST:n jakolinkki.", olEmpty: "Liitä ensin linkki.", olReading: "Luetaan QR-koodia…",
     sendSubject: (n) => `Lista pysyväksi: ${n}`, sendIntro: "Ehdotan tätä listaa Sátni FST:n pysyväksi sanastoksi.",
     linkList: "Jaa linkki", shareGame: "Jaa peli", shareHarj: "Jaa harjoitus", linkGame: "Jaa linkki tähän peliin", linkHarj: "Jaa linkki tähän harjoitukseen", harjNA: "Harjoitus toimii, kun sovelluksen kieli on suomi, norja tai englanti ja saame on pohjoissaame.", practice: "Harjoittele", play: "Pelaa", manage: "Omat listat", manageSub: (n) => (n ? `${n} ${n === 1 ? "lista" : "listaa"}` : "Ei listoja"),
-    manageIntro: "Omat sanalistat näkyvät Sanastoissa, Harjoittelussa ja Peleissä.", openSanastot: "Avaa", dropHere: "Pudota .satni-tiedosto tähän",
+    manageIntro: "Omat sanalistat näkyvät Sanastoissa, Harjoituksessa ja Peleissä.", openSanastot: "Avaa", dropHere: "Pudota .satni-tiedosto tähän",
     gameTooFew: (n) => `Peliin tarvitaan vähintään ${OM_GAME_MIN} sanaa (nyt ${n}).`,
     noAudioN: (n) => `${n} ${n === 1 ? "sanalla" : "sanalla"} ei ole valmista suomenkielistä äänitettä. Harjoittelussa ${n === 1 ? "se luetaan" : "ne luetaan"} laitteen äänellä tai ${n === 1 ? "näytetään" : "näytetään"} tekstinä.`,
     noAudioItem: (n) => `Sanat ilman äänitettä (${n})`, noAudioItemSub: "Kokeile laitteen ääntä, pyydä äänitteet puuttuville sanoille", noAudioTitle: "Sanat ilman äänitettä", noAudioDevice: "Näille sanoille ei ole vielä sovelluksen omaa suomenkielistä äänitettä. Harjoittelussa ne luetaan laitteesi omalla äänellä. Kokeile, miltä se kuulostaa: ▶.", noAudioText: "Näille sanoille ei ole vielä sovelluksen omaa suomenkielistä äänitettä, eikä tässä laitteessa ole käyttökelpoista suomen ääntä. Harjoittelussa ne näytetään vain tekstinä.", tryVoice: "Kuuntele laitteen äänellä", tryVoiceTr: "Kuuntele", noVoice: "Laitteessa ei ole tämän kielen ääntä.", trNeedNet: "Tämän sanan ääni ladataan verkosta. Yhdistä verkkoon ja yritä uudelleen.", askAudio: "Pyydä äänitteet puuttuville sanoille", noAudioShort: (n) => `${n} ${n === 1 ? "sana" : "sanaa"} ilman suomenkielistä äänitettä. Äänitteet tulevat sovelluksen myöhempään päivitykseen, eivät heti.`, askAudioSubject: (n) => `Äänitepyyntö: ${n}`,
@@ -110,7 +110,7 @@ const OM_TEXTS = {
     badLink: "Lenken kunne ikke leses. Den kan ha blitt kuttet i meldingen.", badFile: "Filen er ikke en ordliste fra Sátni FST.", notSatniFile: "Dette er ikke en Sátni FST-fil (.satni, .satnibackup eller .satnivoices).", olTitle: "Åpne delt lenke", olIntro: "Åpne en liste, ordliste, øvelse eller et spill som noen har delt med deg.", olOr: "eller", olQrSub: "bilde fra galleriet", olFileSub: "delt fil", olPaste: "Lim inn", olLabel: "Lenke", olOpen: "Åpne", olQr: "Bilde av QR-kode", olFile: ".satni-fil", olDrop: "Du kan også dra et bilde eller en fil hit.", olNoQr: "Fant ingen QR-kode i bildet. Prøv et skarpere bilde der hele koden vises.", olNotSatni: "Dette er ikke en delingslenke fra Sátni FST.", olEmpty: "Lim inn en lenke først.", olReading: "Leser QR-koden…",
     sendSubject: (n) => `Liste som fast ordliste: ${n}`, sendIntro: "Jeg foreslår denne listen som fast ordliste i Sátni FST.",
     linkList: "Del lenke", shareGame: "Del spillet", shareHarj: "Del øvelsen", linkGame: "Del lenke til dette spillet", linkHarj: "Del lenke til denne øvelsen", harjNA: "Øvelsen fungerer når appens språk er finsk, norsk eller engelsk og samisk er nordsamisk.", practice: "Øv", play: "Spill", manage: "Egne lister", manageSub: (n) => (n ? `${n} ${n === 1 ? "liste" : "lister"}` : "Ingen lister"),
-    manageIntro: "Egne ordlister vises i Ordlister, Øv og Spill.", openSanastot: "Åpne", dropHere: "Slipp en .satni-fil her",
+    manageIntro: "Egne ordlister vises i Ordlister, Øving og Spill.", openSanastot: "Åpne", dropHere: "Slipp en .satni-fil her",
     gameTooFew: (n) => `Spillet trenger minst ${OM_GAME_MIN} ord (nå ${n}).`,
     noAudioN: (n) => `${n} ord har ikke ferdig norsk innspilling. I øvingen leses ${n === 1 ? "det" : "de"} med enhetens stemme eller vises som tekst.`,
     noAudioItem: (n) => `Ord uten innspilling (${n})`, noAudioItemSub: "Prøv enhetens stemme, be om lydopptak av ord som mangler lyd", noAudioTitle: "Ord uten innspilling", noAudioDevice: "Disse ordene har ennå ikke appens egen norske innspilling. I øvingen leses de med enhetens egen stemme. Prøv hvordan den høres ut: ▶.", noAudioText: "Disse ordene har ennå ikke appens egen norske innspilling, og denne enheten har ingen brukbar norsk stemme. I øvingen vises de bare som tekst.", tryVoice: "Lytt med enhetens stemme", tryVoiceTr: "Lytt", noVoice: "Enheten har ingen stemme for dette språket.", trNeedNet: "Lyden for dette ordet lastes ned fra nettet. Koble til nettet og prøv igjen.", askAudio: "Be om lydopptak av ord som mangler lyd", noAudioShort: (n) => `${n} ord uten norsk innspilling. Innspillingene kommer i en senere oppdatering av appen, ikke med en gang.`, askAudioSubject: (n) => `Ønske om innspillinger: ${n}`,
@@ -470,7 +470,7 @@ function omHarjLists(all) {
 // Ladatut leikkeet ja luettelo Cache Storagessa (OM_WORDS_CACHE, osoite avaimena); verkkoon mennään vain käyttäjän
 // avatessa Lataa äänet -ikkunan. omWordAudio = ladatut: { kieli: { teksti: ["dl:<osoite>", kesto] } }
 // DEV-verkkosivu: suomen sanaäänet omalta testipalvelimelta kuten äänipaketit (sama ehto kuin aanipaketit.js:n VP_BASE, käyttäjä 15.12.; omat.js latautuu ensin)
-const OM_WORDS_BASE = (/^satni-dev\.local\.cloudfree\.space$/.test(location.hostname)) ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/", OM_WORDS_INDEX = OM_WORDS_BASE + "sanat.json", OM_WORDS_CACHE = "satni-words";
+const OM_WORDS_BASE = window.SATNI_LOCAL_AUDIO === true ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/", OM_WORDS_INDEX = OM_WORDS_BASE + "sanat.json", OM_WORDS_CACHE = "satni-words";
 let omWordAudio = null, omRemoteAudio = null;
 // Leikkeen osoite versiolla (sanat.json neljäs kenttä = sisällön tiiviste, 10.12.): korjattu leike = uusi osoite
 const omWUrl = (v) => OM_WORDS_BASE + v[0] + (v[3] ? "?v=" + v[3] : "");
@@ -525,6 +525,7 @@ function omWordsNeed(listId, lang) {
   return [...new Set(l.rows.map((r) => om1(r[lang]?.[0])).filter((t) => t && !omHarjAudio?.[lang]?.[t] && !omWordAudio?.[lang]?.[t] && omRemoteAudio[lang]?.[t]))];
 }
 async function omWordsDownload(texts, lang, signal, prog) {
+  window.audHoldReset?.();
   const c = await omCaches();
   let ok = 0, fail = 0, i = 0, list = texts, streak = 0;
   const failed = [];
@@ -538,7 +539,9 @@ async function omWordsDownload(texts, lang, signal, prog) {
       const t = list[i++], u = omWUrl(omRemoteAudio[lang][t]), b0 = u.split("?")[0], old = km.get(b0);
       try {
         if (old !== u) {
-          const r = await fetch(u, { signal }); if (!r.ok) throw new Error(r.status);
+          // Yksittäinen napautettu sana ei jää odottamaan palvelimen rajoitusta (audFetch, aanipaketit.js)
+          const r = texts.length > 1 && window.audFetch ? await window.audFetch(u, { signal }, () => prog(ok + failed.length, texts.length)) : await fetch(u, { signal });
+          if (!r.ok) throw new Error(r.status);
           if (old) await c.delete(old);  // vanha versio pois
           await c.put(u, r); km.set(b0, u);
         }
@@ -850,6 +853,8 @@ function omPickById(id) {
   try { const r = all("SELECT sme_lemma, pos, finnish_translation, nob_translation, eng_translation FROM dictionary WHERE id = ?", [Number(id)])[0]; if (r) omPick(omFromRow(r)); } catch (e) { /* ei tietokantaa */ }
 }
 
+window.omPickById = omPickById;  // kuvan sanapaneelin Tallenna
+
 // --- Äänet laitteelle: valmiit äänet ovat sovelluksessa; muut haetaan Divvunista (ttsBlob tallentaa välimuistiin) ---
 // Listan äänet (käyttäjä 10.12.): yksi Lataa äänet -painike hakee heti sekä saamenkieliset (Divvun, valittu ääni) että
 // käyttöliittymän kielen sanaäänet (GitHub), kummallekin oma edistymispalkki, lopuksi "Ladattu!". Tuonnin jälkeen
@@ -951,7 +956,7 @@ async function omAudio(uid, opts = {}) {
         if (!cached && navigator.onLine !== false) await new Promise((r) => setTimeout(r, 4500));
       }
     })();
-    const ui = st.ui.need.length ? omWordsDownload(st.ui.need, lang, sig, (i) => omSetBar(d, "ui", uiBase + i, uiTotal, naTxt)).then((r) => { uiR = r; }) : Promise.resolve();
+    const ui = st.ui.need.length ? omWordsDownload(st.ui.need, lang, sig, (i) => omSetBar(d, "ui", uiBase + i, uiTotal, window.audHoldTxt?.() ? " · " + window.audHoldTxt() : naTxt)).then((r) => { uiR = r; }) : Promise.resolve();
     note.textContent = omT("loadingBoth");
     await Promise.all([sme, ui]);
     if (sig.aborted) return;

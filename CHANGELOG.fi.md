@@ -14,11 +14,37 @@ Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/so
 - **Sanakirja:** uudet sanat *mánáidráidu* (lastensarja) ja *báhtaranlatnja* (pakohuone) sekä lisää käännöksiä sanoille *ráidu* ja *prográmmaráidu*.
 - **Englanti:** taivutustaulukko voi näyttää muotojen käännökset myös englanniksi (*boađán* – I come), ja kuvan käännökset seuraavat sanan muotoa. Sijojen nimet ovat englanniksi Gen/Acc, Loc ja Com.
 - **Englannin sanakirja:** noin 250 yleistä sanaa sai englanninnoksen tai paremman englanninnoksen, ja peleissä on englanniksi lähes yhtä paljon sanoja kuin suomeksi ja norjaksi.
+- **Englannin sanakirja:** 474 sanaa sai uuden englanninnoksen Googlen SMOL-sanalistasta. Jokainen on varmistettu Wiktionarysta tai sekä suomen että norjan sanakirjasta, mutta saamenkielinen ei ole tarkistanut niitä. Sanakortin *Merkitykset*-välilehdellä niissä on merkintä *Google SMOL*.
 - **Kuva:** pohjois- ja inarinsaamenkielisen kuvan voi kääntää englanniksi myös suomen- ja norjankielisessä sovelluksessa.
 - **Kuva:** käännökset valmistellaan heti, kun kuva on luettu, joten *Näytä käännös* vastaa nopeammin. Kuva palaa paikalleen, kun sanakortti suljetaan, ja sovellus kertoo, jos teksti näyttää suomelta, norjalta tai englannilta.
 - **Norja:** käännökset ilmauksille kuten *dan láhkái* ja *maŋŋel go* sekä järjestysluvut yli 20:n.
 - **Kuva:** napautetun sanan paneelista pääsee sanakorttiin kaiuttimen vieressä olevasta sinisestä painikkeesta, kuten sanastoissa, tai alleviivatusta perusmuodosta.
-- Mukana ovat kaikki 1.6.1:n ja 1.6.2:n korjaukset.
+- **Lause:** saamelaiset nimet saavat oikean päätteen kaikilla kolmella kielellä (*Máhttelle* → *Máhttii*, *Biretin kanssa* → *Birehiin*), päivämäärät ja päivävälit tulevat oikein, ja arkilauseet kuten *Gos leat dii?* ja *Mo don veajat?* kääntyvät luontevasti.
+- **Lause:** yhteen kuuluvat substantiivit tulevat saameksi yhdeksi sanaksi kaikilla kolmella kielellä (*keskustelutyökalut* → *digaštallanreaiddut*, *kalakeitto* → *guollemálli*), myös kun koko sanaa ei ole sanakirjassa.
+- **Lause:** aikarajat, nimet ja omistajat kääntyvät oikein kaikilla kolmella kielellä molempiin suuntiin (*maanantaihin asti*, *Birehis lea biila* → *Biretillä on auto*, *eadnán luhtte* → *äitini luona*, *Leatgo mánát borran?* → *Ovatko lapset syöneet?*).
+- **Lause:** *pussi* on nyt *seahkka* eikä *busse*, joka tarkoittaa yleensä bussia (*Minulla on pussi* → *Mus lea seahkka*). Myös lyhyt väärään suuntaan kirjoitettu saamenkielinen lause saa suunnanvaihtovihjeen.
+- **Lause:** tulosuunta ja omistus kääntyvät oikein: *Mun boađán eatnán luhtte* → *Minä tulen äitini luota*, *Asun omassa talossani* → *Orun iežan viesus*. Verbi taipuu oikein myös nimen Máhtte jälkeen (*Máhtte ostaa auton* → *Máhtte oastá biilla*).
+- **Lause:** monet arkiset lauseet ovat nyt oikein kumpaankin suuntaan: *toisiaan*, *oma*, *ilman minua*, *työn jälkeen*, *Kuinka kauan* → *Man guhká*, *Näissä taloissa asuu ihmisiä* → *Dáin viesuin orrot olbmot*, *Puhun suomeksi* → *Human suomagillii*, *Girji gullá Birehii* → *Kirja kuuluu Biretille*. Nimet taipuvat myös suomessa (*Ánnen äiti*, *näin Ántten*).
+- **Lause:** sanan valikossa on vain sanan omia merkityksiä, valinta ei enää riko lausetta, ja nimen saa takaisin. *Niillasta puri kissa* → *Niillasa gáskkii gáhttu*, *Hän lukee omaa kirjaansa* → *Son lohká iežas girjji*, *Juhkot gáfe!* → *Juokaamme kahvia!*
+- **Haku:** jotkin tavalliset sanat avasivat ensin harvinaisen tai väärän sanan. Nyt *itä* avaa sanan *nuorta*, *länsi* *oarji*, *leuka* *gáibi* ja *tonttu* *donto*.
+- **Kuva:** napautetun sanan voi tallentaa omaan listaan (perusmuodossa) tai kopioida.
+- **Lause:** pitkät lauseet kääntyvät tarkemmin, etenkin pohjoissaamesta: sovellus katsoo nyt koko lausetta, kun sanalla on useita merkityksiä. Verkkoversiossa ensimmäinen kirjoitettu saamenkielinen lause lataa taustalla noin 16 Mt suomen sanapareja.
+- **Lause- ja Kuva-näkymissä** on vaiheittainen opas.
+- **Lause:** vähemmän vääriä merkityksiä kaikilla kolmella kielellä, molempiin suuntiin (*Äiti odottaa lasta* → *Eadni vuordá máná*, *Tulen äidiltäni* → *Boađán mu eatni luhtte*, *Máhte biila* → *Máhtten auto*, *Beana gáskkii bártni* → *Koira puri poikaa*).
+- **Äänten lataus** odottaa ja jatkuu itsestään, jos palvelin pyytää hidastamaan.
+- Mukana ovat kaikki 1.6.1:n, 1.6.2:n ja 1.6.3:n korjaukset.
+
+## 1.6.3 — 2026-12-25
+
+- **Lause:** kielto ei enää katoa saamennoksesta. Esimerkiksi *Røyk ikke her!* tai *She had no friends* saattoi kääntyä päinvastaiseksi; nyt *Ale borggut dáppe!* ja *Sus eai lean ustibat.* Korjattu myös *ettei*-lauseet, *Voinko maksaa kortilla?*, *Mennään kotiin!*, *Päähäni sattuu* ja monta muuta arkilausetta molempiin suuntiin ja kaikilla kolmella kielellä.
+- **Lause:** lyhyt saamenkielinen lause ei enää jumita näyttöä hetkeksi Androidissa. Aiempi käännös tehdään uudelleen, kun sovelluksen kieli vaihtuu.
+- **Sanakirja:** englanti noin 230 yleiselle sanalle, joilta se puuttui. Taivutustaulukko näyttää muotojen käännökset myös englanniksi. *ráidu* on myös ”sarja”. Käännös ei enää katkea sulkeiden sisällä olevaan pilkkuun.
+- **Haku:** yleisen sanan taivutusmuoto tulee ennen harvinaista sanaa, jolla ei ole käännöstä (*oahpaheaddjit* → *oahpaheaddji*).
+- **Kuva:** liian pieni kuva saa oman viestin, eikä epäonnistunut kuva jätä edellisen kuvan sanoja näkyviin. Iso kirjain virkkeen alussa ei enää tee tavallisesta sanasta nimeä. Englannin voi valita kuvan käännöskieleksi sovelluksen kaikilla kielillä, ja *Valitse itse* toimii myös englanniksi. Vihje kertoo, kun kuvan teksti on eri kieltä kuin sovellus.
+- **Harjoitus:** *Kellonajat* toimii myös englanniksi, ja ilman verkkoa äänet kuuluvat sovelluksen kielellä.
+- **Verkkosovellus:** jos yhteys katkeaa latauksen aikana, sovellus yrittää uudelleen ja näyttää sitten selkeän viestin ja *Yritä uudelleen* -painikkeen.
+- **Android:** näytön ylä- ja alapalkki noudattavat sovelluksen omaa vaaleaa tai tummaa teemaa.
+- Suurempi tekstikoko (130 %) ei enää katkaise painikkeiden tekstejä, ja lausekentällä ja ilmoituslomakkeella on nimet ruudunlukijalle.
 
 ## 1.6.2 — 2026-12-24
 

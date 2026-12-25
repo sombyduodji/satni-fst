@@ -9,16 +9,42 @@ All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/somb
 - **Photo:** *Show translation* puts a translation on top of each word it finds. Hold the button to look for a moment, or tap it to keep the translations on.
 - **Photo:** a card with steps and a moving line shows that the photo is being read. Found words are now underlined instead of framed. If you prefer frames, choose them again in *Photo settings*.
 - **Photo:** a photo that is too small to read says so, and a failed photo no longer leaves the previous photo's words on the screen. Photos with mostly Finnish text get the right language faster.
-- **Lause, Finnish → North Sámi:** many more inflected Finnish words are recognised, for example *kaikkien*, *jokaisella*, *monissa* and *saamelaiskäräjien*.
+- **Sentence, Finnish → North Sámi:** many more inflected Finnish words are recognised, for example *kaikkien*, *jokaisella*, *monissa* and *saamelaiskäräjien*.
 - **Translations** are no longer cut off at a comma inside brackets (word card, photo, games, own lists).
 - **Dictionary:** new words *mánáidráidu* (children's series) and *báhtaranlatnja* (escape room), and more translations for *ráidu* and *prográmmaráidu*.
 - **English:** the inflection table can show translations of the forms in English too (*boađán* – I come), and photo translations follow the word form. The cases are named Gen/Acc, Loc and Com.
 - **English dictionary:** about 250 common words got an English translation or a better one, and the games have almost as many words in English as in Finnish and Norwegian.
+- **English dictionary:** 474 words got a new English translation from Google's SMOL word list. Each one was confirmed in Wiktionary or in both the Finnish and Norwegian dictionaries, but no Sámi speaker has checked them. They are marked *Google SMOL* on the *Meanings* tab of the word card.
 - **Photo:** North and Inari Sámi photos can be translated into English in the Finnish and Norwegian app too.
 - **Photo:** translations are prepared as soon as the photo has been read, so *Show translation* responds faster. The photo returns to its place when you close a word card, and the app tells you if the text looks like Finnish, Norwegian or English.
 - **Norwegian:** translations for expressions such as *dan láhkái* and *maŋŋel go*, and ordinal numbers above 20.
 - **Photo:** the panel for a tapped word opens its word card with the blue button next to the speaker, as in the word lists, or from the underlined base form.
-- All fixes in 1.6.1 and 1.6.2 are included.
+- **Sentence:** Sámi names get the right ending in all three languages (*for Máhtte* → *Máhttii*, *with Biret* → *Birehiin*), date ranges are the right way round, and everyday sentences such as *Gos leat dii?* and *Mo don veajat?* read naturally.
+- **Sentence:** two nouns that belong together become one Sámi word in all three languages (*fish soup* → *guollemálli*, *discussion tools* → *digaštallanreaiddut*), also when the whole word is not in the dictionary.
+- **Sentence:** time limits, names and owners come out right in all three languages, both ways (*until Monday*, *Birehis lea biila* → *Biret has a car*, *eadnán luhtte* → *with my mother*, *Leatgo mánát borran?* → *Have the children eaten?*).
+- **Sentence:** *bag* is now *lávka* or *seahkka* instead of *busse*, which usually means a bus (*I have a bag* → *Mus lea lávka*, *paper bag* → *báberseahkka*). *Mii viessu dat lea?* → *What house is it?* A short Sámi sentence typed in the wrong direction also gets the switch hint.
+- **Sentence:** fewer wrong meanings in all three languages, both ways (*wait for Biret* → *vuordit Bireha*, *I come from my mother* → *Mun boađán mu eatni luhtte*, *before me* → *ovdal mu*, *Máhte biila* → *Máhtte's car*, *Beana gáskkii bártni* → Finnish *Koira puri poikaa*).
+- **Sentence:** it is now clear who does what and which way someone goes: *Bártni veahkeha áhčči* → *Father helps the son*, *Mun boađán eatnán luhtte* → *I come from my mother*. *My own house*, *the nearest store* and names after a verb (*The dog bit Máhtte* → *Beana gáskkii Máhte*) get the right form.
+- **Sentence:** many everyday sentences are now right in both directions: *each other*, *own*, *without me*, *after work*, *wait for the bus*, *I don't know if he is coming* → *Mun in dieđe boahtágo son*, *Mother washed the dishes* → *Eadni basai lihtiid*, *Mun dovddan su* → *I know him*. Names keep their Sámi form (*Jovnna*, *Risten*).
+- **Sentence:** the menu under a word offers only that word's own meanings, a choice no longer breaks the sentence, and a name can be brought back. *Áhku veahkeha mánná* → *The child helps the grandmother*, *Who waits for Máhtte?* → *Gii vuordá Máhte?*, *Juhkot gáfe!* → *Let's drink coffee!*
+- **Search:** some everyday words opened a rare or wrong word first. Now *cat* opens *bussá*, *church* *girku*, *hand* *giehta* and *clothes* *bivttas*.
+- **Photo:** tap a word to save it to your own list (in its base form) or copy it.
+- **Sentence:** longer sentences are translated more accurately, especially from North Sámi: the app now looks at the whole sentence when a word has several meanings. In the web version, the first typed Sámi sentence downloads about 16 MB of Finnish word pairs in the background.
+- **Sentence and Photo** each have a step-by-step guide.
+- **Voice downloads** wait and continue by themselves if the server asks the app to slow down.
+- All fixes in 1.6.1, 1.6.2 and 1.6.3 are included.
+
+## 1.6.3 — 2026-12-25
+
+- **Lause (sentences):** a *not* no longer disappears from the Sámi translation. *Røyk ikke her!* or *She had no friends* could come out as the opposite; now *Ale borggut dáppe!* and *Sus eai lean ustibat.* Also corrected: *Have you read…*, *Why did you not…*, *I want to work*, *so tired that he cannot…*, *got married*, *Can I pay by card?* and many other everyday sentences, in both directions and all three languages.
+- **Lause:** a short Sámi sentence no longer freezes the screen for a moment on Android. An earlier translation is redone after you change the app language.
+- **Dictionary:** English for about 230 common words that had none. The inflection table shows translations of the forms in English too. *ráidu* also means “series”. A translation is no longer cut at a comma inside brackets.
+- **Search:** an inflected form of a common word comes before a rare word without a translation (*oahpaheaddjit* → *oahpaheaddji*).
+- **Photo:** a photo that is too small gets its own message, and a failed photo no longer leaves the previous photo's words on the screen. A capital letter at the start of a sentence no longer turns an ordinary word into a name. English can be chosen as the photo's translation language in every app language, and *Choose words* works in English. A hint is shown when the text of the photo is in another language than the app.
+- **Practice:** *Telling the time* works in English too, and without a connection the sounds play in the app's language.
+- **Web app:** if the connection breaks while the app is loading, it tries again and then shows a clear message and a *Try again* button.
+- **Android:** the bars at the top and bottom of the screen follow the app's own light or dark theme.
+- Larger text size (130 %) no longer cuts off button texts, and the sentence field and the report form have names for screen readers.
 
 ## 1.6.2 — 2026-12-24
 

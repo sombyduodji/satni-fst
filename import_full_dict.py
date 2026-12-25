@@ -44,6 +44,7 @@ import spa_data
 import wiktionary_eng
 import rinnakkais_sanat
 import omat_sanat
+import smol_sanat
 import vuohta_sanat
 import auta_vastaukset
 
@@ -646,6 +647,8 @@ def parse_xml_dictionaries():
     # Vasta yhdistämisen jälkeen: muuten Wiktionaryn englanti voisi täyttää rinnakkaisen sanan, joka sitten yhdistetään
     # sanaan, jolla GiellaLT:n englanti jo on (37 sanaa 2026-11-06)
     wiktionary_eng.fill_english(entries, by_lemma, find_entry)
+    # Google SMOL, vahvistetut parit (smol_sanat.py, käyttäjä 25.12.2026)
+    smol_sanat.add(entries, by_lemma, new_meaning)
 
     words = [
         (lemma, pos, subtype, data["sem_type"], {l: ", ".join(t) for l, t in data["translations"].items() if t})

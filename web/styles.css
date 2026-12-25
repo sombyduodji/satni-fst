@@ -890,7 +890,10 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 .lause-view > * { flex-shrink: 0; }
 #lause-input { min-height: 3.2em; }
 .lause-head { display: flex; align-items: center; justify-content: space-between; }
-.lause-head h2 { margin: 0; font-size: 20px; }
+.lause-head h2 { margin: 0; font-size: 20px; min-width: 0; }
+.lause-head { gap: 8px; }
+.lause-help { margin-left: auto; min-width: 44px; font-weight: 700; }
+.os-guide { align-self: center; margin: 4px auto 10px; }
 .lause-view > .small { margin: 0; }
 #lause-input { font: inherit; font-size: 17px; padding: 10px 44px 10px 10px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); resize: vertical; width: 100%; box-sizing: border-box; display: block; }
@@ -1029,17 +1032,23 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 .sh-open { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; padding: 0;
   background: var(--accent-bg); color: var(--accent-text); }
 .sh-open svg { width: 22px; height: 22px; }
+/* Kopioi: himmeä kuvake sanan perässä, 40 px:n napautusala ei kasvata riviä */
+.sh-copy { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; margin: -10px 0 -10px 4px; padding: 0; border: 0; border-radius: 10px;
+  background: none; color: var(--muted); vertical-align: middle; cursor: pointer; }
+.sh-copy svg { width: 20px; height: 20px; }
+.sh-read .sh-copy { margin: 0 0 0 -4px; }
 .sh-tr { font-size: 20px; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; }
 .sh-tr .b-more, .ocr-sheet .b-more { color: var(--muted); }
 .sh-note { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
-.sh-actions { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding-top: 6px; border-top: 1px solid var(--border); }
-.sh-actions button { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 2px 2px; border: 0; border-radius: 10px;
+.sh-actions { flex: none; display: flex; gap: 4px; padding-top: 6px; border-top: 1px solid var(--border); }
+/* Leveys tekstin mukaan: neljä painiketta mahtuu 360 px:n näytölle ilman katkaisua (Pick sentence) */
+.sh-actions button { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 2px 2px; border: 0; border-radius: 10px;
   background: none; color: var(--text); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; min-width: 0; }
 .sh-actions button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sh-actions svg { width: 22px; height: 22px; color: var(--accent); }
 .sh-actions [data-report] svg { color: var(--muted); }
 .sh-read { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.sh-read img { display: block; height: 40px; max-width: calc(100% - 70px); object-fit: contain; object-position: left; border-radius: 6px; border: 1px solid var(--border); }
+.sh-read img { display: block; height: 40px; max-width: calc(100% - 116px); object-fit: contain; object-position: left; border-radius: 6px; border: 1px solid var(--border); }
 .sh-raw { padding: 3px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-size: 18px; overflow-wrap: anywhere; }
 .sh-q { font-size: 16px; font-weight: 600; margin-top: 2px; }
 .sh-card { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 10px 14px; border-radius: 14px;
@@ -3097,9 +3106,9 @@ p.kg-msg { display: block; }
 .home-card { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 12px 14px; }
 .home-lbl { margin: 0 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .home-wod { cursor: pointer; }
-.home-wod:focus-visible, .home-tile:focus-visible, .home-rc:focus-visible, .home-auta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.home-wod-w:focus-visible, .home-tile:focus-visible, .home-rc:focus-visible, .home-auta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .home-wod-row { display: flex; align-items: center; gap: 12px; }
-.home-wod-row > div { flex: 1; min-width: 0; }
+.home-wod-w { flex: 1; min-width: 0; display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .home-wod-row b { display: block; font-size: 28px; line-height: 1.15; overflow-wrap: anywhere; }
 .home-wod-row em { display: block; color: var(--muted); font-size: 15px; font-style: italic; overflow-wrap: anywhere; }
 .home-spk { flex: none; }
@@ -3146,7 +3155,7 @@ table.paradigm .form.home-hit { background: color-mix(in srgb, var(--accent) 30%
 .home-form, .home-rc, .home-next, .home-auta, .home-wod { transition: transform .08s ease, background-color .08s ease; }
 .home-form:active, .home-rc:active { transform: scale(.95); background: color-mix(in srgb, var(--accent) 16%, var(--section)); }
 .home-next:active, .home-auta:active { transform: scale(.98); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
-.home-wod:active:not(:has(button:active)) { transform: scale(.99); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.home-wod:active:not(:has(button:not(.home-wod-w):active)) { transform: scale(.99); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
 .home-forms b { font-size: 15px; overflow-wrap: anywhere; } .home-forms small { color: var(--muted); font-size: 12.5px; }
 .home-next { display: flex; align-items: center; gap: 12px; width: 100%; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .home-nx { flex: 1; min-width: 0; display: grid; } .home-nx small { color: var(--muted); font-size: 12.5px; } .home-nx b { font-size: 16px; overflow-wrap: anywhere; }
@@ -3957,8 +3966,8 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
 .vp-sub { display: grid; gap: 4px; margin: 6px 0 2px; padding-top: 16px; border-top: 1px solid var(--border); }
 .vp-sub b { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .vp-sub + .vp-item { border-top: 0; }
-.vp-seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin-left: 48px; padding: 3px; gap: 3px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); }
-.vp-seg-b { font: inherit; font-size: 13px; padding: 6px 4px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-variant-numeric: tabular-nums; }
+.vp-seg { display: flex; margin-left: 48px; padding: 3px; gap: 3px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); }
+.vp-seg-b { font: inherit; font-size: 13px; flex: 1 1 auto; white-space: nowrap; padding: 6px 4px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-variant-numeric: tabular-nums; }
 .vp-seg-b:hover { color: var(--text); }
 .vp-seg-b[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 0 0 1px var(--border); }
 .vp-seg-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -4037,3 +4046,6 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
 
 /* Lause: teksti näyttää toiselta kieleltä -> käännös piiloon, kunnes suunta vaihdetaan (lauseet.js lauseSwitchNote, 18.12.) */
 .lause-wrongdir > #lause-fi, .lause-wrongdir > #lause-smeui { display: none !important; }
+
+/* Opas: paneeli yläreunassa, kun selitettävä painike on alareunassa (Kuva; 25.12.) */
+.help-dlg.top .help-panel { top: 0; bottom: auto; border-radius: 0 0 18px 18px; padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-bottom: 14px; }

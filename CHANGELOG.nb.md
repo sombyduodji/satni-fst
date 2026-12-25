@@ -9,16 +9,42 @@ Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.c
 - **Bilde:** *Vis oversettelse* legger en oversettelse over hvert ord som blir funnet. Hold knappen inne for å se den et øyeblikk, eller trykk for å la oversettelsene bli stående.
 - **Bilde:** et kort med trinn og en linje i bevegelse viser at bildet leses. Ordene som blir funnet, understrekes nå i stedet for å rammes inn. Liker du rammer bedre, kan du velge dem igjen i *Bildeinnstillinger*.
 - **Bilde:** et bilde som er for lite til å leses, får en egen melding, og et mislykket bilde lar ikke lenger ordene fra forrige bilde stå igjen. Bilder med mest finsk tekst får riktig språk raskere.
-- **Lause, finsk → nordsamisk:** mange flere bøyde finske ord gjenkjennes, for eksempel *kaikkien*, *jokaisella*, *monissa* og *saamelaiskäräjien*.
+- **Setning, finsk → nordsamisk:** mange flere bøyde finske ord gjenkjennes, for eksempel *kaikkien*, *jokaisella*, *monissa* og *saamelaiskäräjien*.
 - **Oversettelser** kuttes ikke lenger ved et komma inne i parentes (ordkort, bilde, spill, egne lister).
 - **Ordbok:** nye ord *mánáidráidu* (barneserie) og *báhtaranlatnja* (escape room), og flere oversettelser av *ráidu* og *prográmmaráidu*.
 - **Engelsk:** bøyningstabellen kan også vise oversettelser av formene på engelsk (*boađán* – I come), og oversettelsene i bildet følger ordformen. Kasusene heter Gen/Acc, Loc og Com på engelsk.
 - **Engelsk ordbok:** omtrent 250 vanlige ord har fått en engelsk oversettelse eller en bedre en, og spillene har nesten like mange ord på engelsk som på finsk og norsk.
+- **Engelsk ordbok:** 474 ord har fått en ny engelsk oversettelse fra Googles ordliste SMOL. Hvert av dem er bekreftet i Wiktionary eller i både den finske og den norske ordboken, men ingen samiskspråklig har kontrollert dem. I fanen *Betydninger* på ordkortet er de merket *Google SMOL*.
 - **Bilde:** bilder med nordsamisk og enaresamisk tekst kan også oversettes til engelsk når appen er på finsk eller norsk.
 - **Bilde:** oversettelsene gjøres klare så snart bildet er lest, så *Vis oversettelse* svarer raskere. Bildet går tilbake på plass når du lukker et ordkort, og appen sier fra hvis teksten ser ut til å være finsk, norsk eller engelsk.
 - **Norsk:** oversettelser av uttrykk som *dan láhkái* og *maŋŋel go*, og ordenstall over 20.
 - **Bilde:** fra panelet for et ord du har trykket på, åpner du ordkortet med den blå knappen ved siden av høyttaleren, som i ordlistene, eller fra den understrekede grunnformen.
-- Alle rettelsene i 1.6.1 og 1.6.2 er med.
+- **Setning:** samiske navn får riktig endelse på alle tre språk (*til Máhtte* → *Máhttii*, *med Biret* → *Birehiin*), datoer fra–til kommer riktig, og hverdagssetninger som *Gos leat dii?* og *Mo don veajat?* blir naturlige.
+- **Setning:** substantiver som hører sammen, blir ett samisk ord på alle tre språkene (*diskusjonsverktøy* → *digaštallanreaiddut*, *fiskesuppe* → *guollemálli*), også når hele ordet ikke finnes i ordboka.
+- **Setning:** tidsgrenser, navn og eiere blir riktige på alle tre språkene, begge veier (*til mandag*, *Birehis lea biila* → *Biret har bil*, *eadnán luhtte* → *hos moren min*, *Leatgo mánát borran?* → *Har barna spist?*).
+- **Setning:** *pose* er nå *seahkka* og ikke *busse*, som oftest betyr buss (*Jeg har en pose* → *Mus lea seahkka*). *Mii viessu dat lea?* → *Hvilket hus er det?* Også en kort samisk setning skrevet i feil retning får hintet om å bytte retning.
+- **Setning:** det er nå tydelig hvem som gjør hva og hvilken vei noen går: *Bártni veahkeha áhčči* → *Faren hjelper gutten*, *Mun boađán eatnán luhtte* → *Jeg kommer fra moren min*. *Hunden bet Máhtte* → *Beana gáskkii Máhte* (ikke lenger «spiste»), og *mitt eget hus* og *til den store butikken* får riktig form.
+- **Setning:** mange hverdagslige setninger blir nå riktige begge veier: *hverandre*, *eget*, *uten meg*, *etter arbeidet*, *Boka til Máhtte* → *Máhte girji*, *De to bor i Utsjok* → *Soai orruba Ohcejogas*, *Mor vasket opp* → *Eadni basai lihtiid*, *Mun lihkan diibmu čieža* → *Jeg står opp klokka sju*. Navn får riktig form (*Ánnes mor*).
+- **Setning:** menyen under et ord viser bare ordets egne betydninger, et valg ødelegger ikke lenger setningen, og et navn kan hentes tilbake. *Áhku veahkeha mánná* → *Barnet hjelper bestemoren*, *Gean vuordá Máhtte?* → *Hvem venter Máhtte på?*, *Juhkot gáfe!* → *La oss drikke kaffe!*
+- **Søk:** noen vanlige ord åpnet først et sjeldent eller feil ord. Nå åpner *hylle* *hildu* og *rose* *ruvsu*.
+- **Bilde:** trykk på et ord for å lagre det i din egen liste (i grunnform) eller kopiere det.
+- **Setning:** lange setninger oversettes mer nøyaktig, særlig fra nordsamisk: appen ser nå på hele setningen når et ord har flere betydninger. I nettversjonen laster den første samiske setningen du skriver, ned omtrent 16 MB finske ordpar i bakgrunnen.
+- **Setning og Bilde** har en trinnvis veiledning.
+- **Setning:** færre feil betydninger på alle tre språk, begge veier (*Biret så Máhtte* → *Biret oinnii Máhte*, *Jeg kommer fra moren min* → *Mun boađán mu eatni luhtte*, *før meg* → *ovdal mu*, *Máhte biila* → *Máhttes bil*).
+- **Nedlasting av stemmer** venter og fortsetter av seg selv hvis serveren ber appen om å ta det roligere.
+- Alle rettelsene i 1.6.1, 1.6.2 og 1.6.3 er med.
+
+## 1.6.3 — 2026-12-25
+
+- **Setning:** et *ikke* forsvinner ikke lenger i den samiske oversettelsen. *Røyk ikke her!* eller *Hun hadde ingen venner* kunne bli det motsatte; nå *Ale borggut dáppe!* og *Sus eai lean ustibat.* Også rettet: *Glem ikke…*, *Hvem har bil?*, *Jeg vil ikke ha kaffe*, *ble gift*, *virker ikke* og mange andre hverdagssetninger, begge veier og på alle tre språk.
+- **Setning:** en kort samisk setning fryser ikke lenger skjermen et øyeblikk på Android. En tidligere oversettelse lages på nytt når du bytter språk i appen.
+- **Ordbok:** engelsk for omtrent 230 vanlige ord som manglet det, og flere norske uttrykk. Bøyningstabellen viser oversettelser av formene også på engelsk. *ráidu* betyr også «serie». En oversettelse kuttes ikke lenger ved et komma inne i en parentes.
+- **Søk:** en bøyd form av et vanlig ord kommer før et sjeldent ord uten oversettelse (*oahpaheaddjit* → *oahpaheaddji*).
+- **Bilde:** et bilde som er for lite, får sin egen melding, og et mislykket bilde lar ikke lenger ordene fra forrige bilde stå igjen. Stor bokstav først i setningen gjør ikke lenger et vanlig ord til et navn. Engelsk kan velges som oversettelsesspråk for bildet på alle appspråk, og *Velg selv* virker også på engelsk. Et hint vises når teksten i bildet er på et annet språk enn appen.
+- **Øving:** *Klokkeslett* virker også på engelsk, og uten nett spilles lydene på appens språk.
+- **Nettappen:** hvis forbindelsen brytes under lasting, prøver appen igjen og viser så en tydelig melding og en *Prøv igjen*-knapp.
+- **Android:** feltene øverst og nederst på skjermen følger appens eget lyse eller mørke tema.
+- Større tekst (130 %) kutter ikke lenger knappetekster, og setningsfeltet og meldingsskjemaet har navn for skjermlesere.
 
 ## 1.6.2 — 2026-12-24
 

@@ -80,6 +80,45 @@ def eng_mt_table(src, lang="eng"):
                 out.setdefault(i, (i, eng, int(level)))  # sama sana kahdesti (eri merkitys): ensimmäinen
     return list(out.values())
 
+
+def mt_more_table(src):
+    """Kun sana saa sanakirjan käännöksen, ehdotuksen muut merkitykset jäävät ehdotuksiksi (käyttäjä 25.12.: "Yes, keep them"):
+    [(word_id, kieli, teksti, taso)] (hearvái: amusing + ehdotukset funny, entertaining). Ei samaa merkitystä kahdesti;
+    homonyymit pois, koska ehdotus ei kerro, kumpaa sanaa se tarkoittaa."""
+    def key(x):
+        x = re.sub(r"\s*\([^)]*\)", "", x).strip().lower()
+        return re.sub(r"^(?:to|a|an|the|å|en|ei|et)\s+", "", x).replace("-", "").replace(" ", "")
+    out = []
+    for lang in ("eng", "fin", "nob"):
+        path = os.path.join(SCRIPT_DIR, f"{lang}_mt.tsv")
+        if not os.path.exists(path):
+            continue
+        own, ids = collections.defaultdict(set), collections.defaultdict(list)
+        for w, text in src.execute("SELECT word_id, translations FROM meanings WHERE lang = ?", (lang,)):
+            own[w].update(key(x) for x in re.split(r"[,;]", text or "") if x.strip())
+        for i, lemma, pos in src.execute("SELECT id, sme_lemma, pos FROM dictionary"):
+            ids[(lemma, pos)].append(i)
+        seen = set()
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("#"):
+                    continue
+                lemma, pos, text, level, _ = line.rstrip("\n").split("\t")
+                w = ids.get((lemma, pos), [])
+                if len(w) != 1 or not own.get(w[0]) or w[0] in seen:
+                    continue
+                have, rest = set(own[w[0]]), []
+                for x in (x.strip() for x in re.split(r"[,;]", text)):
+                    k = key(x)
+                    if k and k not in have and not (lang == "eng" and k.endswith("s") and k[:-1] in have):
+                        have.add(k)
+                        rest.append(x)
+                if rest:
+                    seen.add(w[0])
+                    out.append((w[0], lang, ", ".join(rest), int(level)))
+    return out
+
+
 def without_letters(text):
     """Hakusana ilman erikoiskirjaimia ja tarkkeita (árbol -> arbol, čáhci -> cahci, vyevdi -> vyevdi). Sama kuin
     app.js:n withoutLetters."""
@@ -416,6 +455,9 @@ def main():
         -- Konekäännetty englanti (kokeellinen, eng_mt.py / eng_mt.tsv): sanoille ilman englantia, kun vähintään kaksi
         -- reittiä (saame, suomi, norja -> englanti) antaa saman sanan; level 3 = kaikki kolme, 2 = kaksi
         CREATE TABLE eng_mt (word_id INTEGER PRIMARY KEY, eng TEXT, level INTEGER) WITHOUT ROWID;
+        -- Sanakirjan käännöksen saaneen sanan muut ehdotukset (mt_more_table, käyttäjä 25.12.): oma taulu, jotta pelit,
+        -- lauseet ja sanastot käyttävät yhä vain sanakirjan merkityksiä
+        CREATE TABLE mt_more (word_id INTEGER, lang TEXT, txt TEXT, level INTEGER, PRIMARY KEY (word_id, lang)) WITHOUT ROWID;
         -- Konekäännetyt suomennosehdotukset (kokeellinen, fin_mt.py / fin_mt.tsv), samat säännöt riippumattomin reitein
         CREATE TABLE fin_mt (word_id INTEGER PRIMARY KEY, fin TEXT, level INTEGER) WITHOUT ROWID;
         -- Norjannosehdotukset (kokeellinen, nob_mt.py / nob_mt.tsv): vain kun vähintään kolme reittiä on samaa mieltä
@@ -485,6 +527,14 @@ def main():
     search_rows += [(w, "finmt", fold(fin), None) for w, fin, _ in fin_mt_rows]
     nob_mt_rows = eng_mt_table(src, "nob")  # kaikki tasot kuten suomessa; taso 2 näkyy vain kokeellisella kytkimellä (käyttäjä 09.12.)
     search_rows += [(w, "nobmt", fold(nob), None) for w, nob, _ in nob_mt_rows]
+    # Sanakirjan käännöksen saaneiden sanojen muut ehdotukset samoilla kielikoodeilla (app.js mtMoreOf)
+    mt_more_rows = mt_more_table(src)
+    for w, lang, text, _ in mt_more_rows:
+        for x in text.split(", "):
+            search_rows.append((w, lang + "mt", fold(x), None))
+            plain = without_articles(x) if lang == "eng" else None
+            if plain and fold(plain) != fold(x):
+                search_rows.append((w, "engmt", fold(plain), None))
     spa_mt_rows = eng_mt_table(src, "spa")
     search_rows += [(w, "spamt", fold(spa), None) for w, spa, _ in spa_mt_rows]
     deu_mt_rows = eng_mt_table(src, "deu")
@@ -699,6 +749,8 @@ def main():
     dst.executemany("INSERT INTO eng_mt VALUES (?,?,?)", eng_mt_rows)
     dst.executemany("INSERT INTO fin_mt VALUES (?,?,?)", fin_mt_rows)
     dst.executemany("INSERT INTO nob_mt VALUES (?,?,?)", nob_mt_rows)
+    dst.executemany("INSERT INTO mt_more VALUES (?,?,?,?)", mt_more_rows)
+    print("Muut ehdotukset sanakirjan käännöksen lisäksi:", dict(collections.Counter(x[1] for x in mt_more_rows)))
     print(f"Norjannosehdotukset (kokeellinen; 3+ reittiä aina, 2 kytkimellä): {len(nob_mt_rows)} sanaa" if nob_mt_rows else "nob_mt.tsv puuttuu")
     dst.executemany("INSERT INTO spa_mt VALUES (?,?,?)", spa_mt_rows)
     dst.executemany("INSERT INTO deu_mt VALUES (?,?,?)", deu_mt_rows)

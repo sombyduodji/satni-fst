@@ -6,6 +6,8 @@ generaattori osaa sanan.
 import csv
 import os
 
+# Etunimet: englanti puuttui kaikilta (suomi "miehen nimi", norja "mannsnavn"; 2026-12-25)
+NAME_EN = {"mannsnavn": "man's name", "kvinnenavn": "woman's name"}
 FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "omat_sanat.tsv")
 
 
@@ -15,7 +17,9 @@ def add(entries, by_lemma, new_meaning):
     n = 0
     with open(FILE, encoding="utf-8") as f:
         for r in csv.DictReader((line for line in f if not line.startswith("#")), delimiter="\t"):
-            key = next((k for k in by_lemma.get(r["sme"], []) if k[1] == r["pos"]), None) or (r["sme"], r["pos"], "")
+            same = [k for k in by_lemma.get(r["sme"], []) if k[1] == r["pos"]]
+            # Homonyymit (mii = me / mikä): se sana, jolla on rivin suomennos
+            key = next((k for k in same if r["fi"] and r["fi"] in entries[k]["translations"].get("fin", [])), None) or next(iter(same), None) or (r["sme"], r["pos"], "")
             if key not in entries:
                 entries[key] = {"sem_type": "", "translations": {}, "meanings": [], "freq": None, "notes": [], "new_from": "fin"}
                 by_lemma.setdefault(r["sme"], []).append(key)
@@ -28,7 +32,14 @@ def add(entries, by_lemma, new_meaning):
                     if ex and r.get("esimerkki_sme") and r.get(ex):
                         m["examples"].append((r["esimerkki_sme"], r[ex], "omat"))
                     data["meanings"].append(m)
-    print(f"  omat sanat: {n} uutta sanaa")
+    names = 0
+    for data in entries.values():
+        en = NAME_EN.get(", ".join(data["translations"].get("nob", [])))
+        if en and not data["translations"].get("eng"):
+            data["translations"]["eng"] = [en]
+            data["meanings"].append(new_meaning("eng", [en]))
+            names += 1
+    print(f"  omat sanat: {n} uutta sanaa, {names} etunimelle englanti")
 
 
 def add_paradigms(cursor):
@@ -68,7 +79,8 @@ def add_to_db(cursor):
         rows = list(csv.DictReader((line for line in f if not line.startswith("#")), delimiter="\t"))
     new = filled = 0
     for r in rows:
-        w = cursor.execute("SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? ORDER BY id", (r["sme"], r["pos"])).fetchone()
+        w = cursor.execute("SELECT id FROM dictionary WHERE sme_lemma = ? AND pos = ? ORDER BY finnish_translation = ? DESC, id",
+                           (r["sme"], r["pos"], r["fi"] or None)).fetchone()
         if not w and cursor.execute("SELECT 1 FROM dictionary WHERE pos = ? AND ', ' || dial_same || ', ' LIKE '%, ' || ? || ', %'",
                                     (r["pos"], r["sme"])).fetchone():
             continue  # toisen sanan kirjoitusasu (kirjoitusasut.tsv: dearvvašvuođačálli = dearvvasvuođačálli)
@@ -98,6 +110,11 @@ def add_to_db(cursor):
                                (w[0], lang, r["esimerkki_sme"], r[ex]))
             filled += 1
             print(f"    {r['sme']} {lang}: {r[col]}")
+    for nb, en in NAME_EN.items():
+        for (i,) in cursor.execute("SELECT id FROM dictionary WHERE nob_translation = ? AND COALESCE(eng_translation, '') = ''", (nb,)).fetchall():
+            cursor.execute("UPDATE dictionary SET eng_translation = ? WHERE id = ?", (en, i))
+            cursor.execute("INSERT INTO meanings (word_id, lang, nr, translations, explanations, restrictions, labels, geo) VALUES (?, 'eng', 1, ?, '', '', '', '')", (i, en))
+            filled += 1
     print(f"  omat sanat valmiiseen tietokantaan: {new} uutta sanaa, {filled} käännöstä")
 
 

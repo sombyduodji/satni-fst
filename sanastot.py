@@ -620,13 +620,13 @@ def lists():
             rows.append(row([fi], [nb], [{"w": [s_], "id": e[0] if e else None, "fi": fi, "nb": nb}]))
         L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows,
                   "hint": {"fi": omistus.HINTS[lst[0]][0], "nb": omistus.HINTS[lst[0]][1]}})
-    # Kellonajat (kello.py ja kello.json, käyttäjä 2026-11-23): kello, saame ja suomi; norjaksi ja englanniksi
-    # digitaalinen aika. Napautus soittaa Biretin lauseen (audio/w/kello-<i>-sme.ogg)
+    # Kellonajat (kello.py ja kello.json, käyttäjä 2026-11-23): kello, saame ja suomi; samoin norjaksi (kvart over ett)
+    # ja englanniksi (sanastot_en.py; 25.12., ennen digitaalinen aika). Napautus soittaa Biretin lauseen (audio/w/kello-<i>-sme.ogg)
     clock = json.load(open(os.path.join(SCRIPT_DIR, "kello.json"), encoding="utf-8"))["rows"]
     L.append({"id": "kellonajat", "icon": "alarm", "kind": "clock", "title": {"fi": "Kellonajat", "nb": "Klokkeslett"},
               "hint": {"fi": "beal njeallje = puoli neljä · minuutit 20–40 lasketaan puolesta tunnista: logi váile beal njeallje = kymmentä vaille puoli neljä (3.20)",
-                       "nb": "beal njeallje = halv fire · fra 20 til 40 over teller man fra halv: logi váile beal njeallje = 3.20"},
-              "rows": [dict(row([c["fiShort"]], [f'{c["h"]}.{c["m"]:02d}'], [{"w": [c["sme"]], "id": None, "fi": c["fiShort"], "nb": ""}]),
+                       "nb": "beal njeallje = halv fire · fra 20 til 40 over teller man fra halv: logi váile beal njeallje = ti på halv fire (3.20)"},
+              "rows": [dict(row([c["fiShort"]], [c["nb"][len("Klokka er "):-1]], [{"w": [c["sme"]], "id": None, "fi": c["fiShort"], "nb": ""}]),
                             clock=[c["h"], c["m"]], ci=i, sec=c["level"], d=c.get("d", [0, 0])[1]) for i, c in enumerate(clock)],
               "sections": [{"fi": "Tasan", "nb": "Hel time"}, {"fi": "Puoli", "nb": "Halv"}, {"fi": "Vartit", "nb": "Kvarter"},
                            {"fi": "Viiden minuutin välein", "nb": "Hvert femte minutt"}]})

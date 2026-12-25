@@ -53,6 +53,8 @@ function homeTiles() {
 }
 const t_ = (k) => t(k);
 let homeActs = [];
+// Päivän sanan kortti ei ole itse painike: sana, Kuuntele ja muodot ovat omia painikkeitaan (TalkBack ei lue painiketta
+// painikkeen sisällä; käyttäjä 25.12.), kortin muu alue avaa sanan napautuksesta kuten ennen
 // Aloitussivu A (käyttäjä 07.12.): päivän sanalle kaksi taivutusmuotoa paradigmasta kieliopillisella nimellä
 // (ei konekäännöstä) ja yksi Jatka-kortti (viimeisin harjoitus tai harjoittelun aloitus; muuten Pelit)
 const HOME_FORMS = { N: ["Pl+Nom", "Sg+Loc"], A: ["Pl+Nom", "Sg+Loc"], V: ["Ind+Prs+Sg1", "Ind+Prt+Sg1"] };
@@ -99,8 +101,8 @@ function renderHome() {
   // Tasaiset rivit (käyttäjä 04.12.): enintään kolme riviin, rivit yhtä täysiä, jokainen rivi koko leveydeltä (6 saraketta)
   const n = homeActs.length, rows = Math.ceil(n / 3), spans = [];
   for (let r = 0, left = n; r < rows; r++) { const k = Math.ceil(left / (rows - r)); for (let j = 0; j < k; j++) spans.push(6 / k); left -= k; }
-  box.innerHTML = `${homeMoveCard()}${betaUpdCard()}${nd ? `<div class="home-nd" role="note"><svg class="nd-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="13" height="24" fill="#d11231"/><rect x="13" width="3" height="24" fill="#007c40"/><rect x="16" width="3" height="24" fill="#ffc61e"/><rect x="19" width="17" height="24" fill="#005bbb"/><path d="M14.500 5.500a6.500 6.500 0 0 0 0 13" fill="none" stroke="#005bbb" stroke-width="2.200"/><path d="M14.500 5.500a6.500 6.500 0 0 1 0 13" fill="none" stroke="#d11231" stroke-width="2.200"/></svg><div><b lang="se">Sámi álbmotbeaivi</b><small>${esc(t("homeNd"))}</small></div></div>` : ""}${w ? `<div class="home-card home-wod" role="button" tabindex="0" data-home-word="${esc(w.sme_lemma)}"><div class="home-lh"><p class="home-lbl">${esc(t("homeWod"))}</p><span class="home-open">${esc(t("homeOpenCard"))} ›</span></div>
-      <div class="home-wod-row"><div><b lang="se">${esc(w.sme_lemma)}</b><em>${esc(translationOf(w, 1))}${w.pos ? ` · ${esc(wordClassLabel(w.pos, w.subtype).toLowerCase())}` : ""}</em></div>
+  box.innerHTML = `${homeMoveCard()}${betaUpdCard()}${nd ? `<div class="home-nd" role="note"><svg class="nd-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="13" height="24" fill="#d11231"/><rect x="13" width="3" height="24" fill="#007c40"/><rect x="16" width="3" height="24" fill="#ffc61e"/><rect x="19" width="17" height="24" fill="#005bbb"/><path d="M14.500 5.500a6.500 6.500 0 0 0 0 13" fill="none" stroke="#005bbb" stroke-width="2.200"/><path d="M14.500 5.500a6.500 6.500 0 0 1 0 13" fill="none" stroke="#d11231" stroke-width="2.200"/></svg><div><b lang="se">Sámi álbmotbeaivi</b><small>${esc(t("homeNd"))}</small></div></div>` : ""}${w ? `<div class="home-card home-wod" data-home-word="${esc(w.sme_lemma)}"><div class="home-lh"><p class="home-lbl">${esc(t("homeWod"))}</p><span class="home-open" aria-hidden="true">${esc(t("homeOpenCard"))} ›</span></div>
+      <div class="home-wod-row"><button type="button" class="home-wod-w" data-home-word="${esc(w.sme_lemma)}"><b lang="se">${esc(w.sme_lemma)}</b><em>${esc(translationOf(w, 1))}${w.pos ? ` · ${esc(wordClassLabel(w.pos, w.subtype).toLowerCase())}` : ""}</em></button>
       <button type="button" class="speak-btn home-spk" data-home-say="${esc(w.sme_lemma)}" title="${esc(t("listen"))}" aria-label="${esc(t("listen"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7"/><path d="M18.500 5.500a9 9 0 0 1 0 13"/></svg></button></div>${forms.length ? `<div class="home-forms">${forms.map(([s, l]) => `<button type="button" class="home-form" data-home-form="${esc(s)}" data-home-lemma="${esc(w.sme_lemma)}"><b lang="se">${esc(s)}</b><small>${esc(l)}</small></button>`).join("")}</div>` : ""}</div>` : ""}
     ${nx ? `<button type="button" class="home-card home-next" data-home-next><span class="home-ic i-${nx.ic}">${svg(nx.ic)}</span><span class="home-nx"><small>${esc(nx.lbl)}</small><b>${esc(nx.name)}</b>${nx.sub ? `<small>${esc(nx.sub)}</small>` : ""}</span>${nx.play ? `<span class="home-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg></span>` : `<span class="home-ar" aria-hidden="true">›</span>`}</button>` : ""}
     <div class="home-tiles">${homeActs.map((a, i) => `<button type="button" class="home-tile" data-home-act="${i}" style="grid-column: span ${spans[i]}"><span class="home-ic i-${a[1]}">${svg(a[1])}</span>${esc(a[2])}</button>`).join("")}</div>
@@ -188,7 +190,6 @@ function homeSay(b) {
 }
 function bindHome() {
   document.addEventListener("click", homeClick);
-  document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".home-wod")) { e.preventDefault(); search(e.target.dataset.homeWord); } });
   const g = $("home-guide"); if (g) g.onclick = () => $("guide-dlg").showModal();
   const gt = $("home-guide-top"); if (gt) gt.onclick = () => $("guide-dlg").showModal();
   const c = $("guide-close"); if (c) c.onclick = () => $("guide-dlg").close();

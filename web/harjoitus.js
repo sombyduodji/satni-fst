@@ -132,10 +132,10 @@ async function harjLoad() {
   if (!r.ok) throw new Error(r.status);
   const all = await r.json();
   all.lists.forEach((l) => l.rows.forEach((x, i) => { x.k = i; }));
-  // Kellonajat omasta tiedostostaan: Harri sanoo ajan suomeksi, Biret saameksi (audio/w/kello-<i>-fi|sme.ogg)
+  // Kellonajat omasta tiedostostaan: Harri sanoo ajan suomeksi, Biret saameksi (audio/w/kello-<i>-fi|sme.ogg), norjaksi ja englanniksi samoin (nb, en)
   try {
     const k = await fetch("data/kello.json");
-    if (k.ok) all.lists.push({ id: "kello", rows: (await k.json()).rows.map((x, i) => ({ fi: x.fi, sme: x.smeFull, d: x.d || [2, 2], level: x.level, h: x.h, m: x.m, k: i, ...(x.nb && x.dn ? { nb: x.nb, dn: x.dn } : {}), ...(x.v && typeof x.v === "object" ? { v: x.v } : {}) })) });
+    if (k.ok) all.lists.push({ id: "kello", rows: (await k.json()).rows.map((x, i) => ({ fi: x.fi, sme: x.smeFull, d: x.d || [2, 2], level: x.level, h: x.h, m: x.m, k: i, ...(x.nb && x.dn ? { nb: x.nb, dn: x.dn } : {}), ...(x.en && x.de ? { en: x.en, de: x.de } : {}), ...(x.v && typeof x.v === "object" ? { v: x.v } : {}) })) });
   } catch (e) { /* ei kelloharjoitusta */ }
   // Apusanalistojen, Marjat-listan (2026-11-24) ja Lähellä ja kaukana -taulukon (2026-11-26) osiot sanastoista
   // (sana -> osion numero) ja osioiden nimet
@@ -172,6 +172,9 @@ async function harjCacheOwn() {
   const own = harjOwn();
   // Inaritilassa harjoitusta ei ole: ei ladata norjan tai englannin ääniä turhaan (testi 13.12.)
   if (own === "fi" || !harjAll || typeof caches === "undefined" || !harjAvailable()) return;
+  // Verkossa sw.js tallentaa oman kielen äänet (sync-audio, lang). Sama lataus täältä yhtä aikaa jumitti sivun uudelleenlatauksen
+  // noin 30 sekunniksi heti päivityksen jälkeen (englanti, 144 uutta kellonaikaa; testaus 25.12.)
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !IS_ANDROID) return;
   try {
     const c = await caches.open("satni-audio");  // äänivälimuisti (sw.js: syncAudio poistaa muuttuneet päivityksessä)
     for (const l of harjAll.lists) if (!l.own) for (const r of l.rows) if (r[own]) { const f = `audio/w/${l.id}-${r.k}-${own}.ogg`; if (!(await c.match(f))) await c.add(f).catch(() => {}); }

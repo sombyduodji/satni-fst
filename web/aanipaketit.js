@@ -7,7 +7,8 @@
 "use strict";
 // DEV-verkkosivu lataa paketit omalta testipalvelimeltaan (käyttäjä 15.12.: säästää GitHubin kaistaa, ja uudet äänet
 // näkyvät DEVissä heti, ennen GitHub Pagesin päivitystä). BETA, julkaistu sivu ja sovellukset käyttävät GitHubia.
-const VP_DEV_HOST = /^satni-dev\.local\.cloudfree\.space$/.test(location.hostname);
+// Tieto tulee satni-channel.js:stä (SATNI_LOCAL_AUDIO), jonka vain DEV-sivun asennus kirjoittaa; ilman sitä GitHub.
+const VP_DEV_HOST = window.SATNI_LOCAL_AUDIO === true;
 const VP_BASE = VP_DEV_HOST ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/";
 // Saamen äänet (Máhtte, Sunná, saamen sanaäänet) omassa reposta 1.6.0:sta (käyttäjä 17.12.: satni-audio-sme, oma 1 Gt:n
 // Pages-raja; satni-audio jää suomen, norjan ja englannin sanaäänille ja 1.5.x:lle). Vanhalla osoitteella ladatut
@@ -32,7 +33,7 @@ const VP_TEXTS = {
     delBody: "Äänet poistetaan laitteelta. Ne voi ladata uudelleen.", delVoice: (x) => `Valittu ääni vaihtuu Birettiin, kunnes ${x} ladataan uudelleen.`,
     wordsOf: (l) => `sanaäänet: ${l}`, deleted: "Poistettu",
     askTitle: (x) => `${x}: lataa ääni`, askBody: (x, s) => `${x}n ääni ladataan erikseen (${s}). Sen jälkeen sanastot, harjoitukset ja pelit puhuvat ${x}n äänellä myös ilman verkkoa.`,
-    cancel: "Peruuta", load: "Lataa", loading: (a, b) => `Ladataan… ${a} / ${b}`, deleting: (a, b) => `Poistetaan… ${a} / ${b}`, done: (x) => `${x} ladattu`, donePart: (x, n) => `${x} ladattu. ${n} tiedostoa jäi puuttumaan; Päivitä hakee ne (puuttuvat sanat soivat Biretillä).`, failed: "Lataus keskeytyi. Yritä uudelleen.",
+    cancel: "Peruuta", load: "Lataa", loading: (a, b) => `Ladataan… ${a} / ${b}`, deleting: (a, b) => `Poistetaan… ${a} / ${b}`, done: (x) => `${x} ladattu`, donePart: (x, n) => `${x} ladattu. ${n} tiedostoa jäi puuttumaan; Päivitä hakee ne (puuttuvat sanat soivat Biretillä).`, failed: "Lataus keskeytyi. Yritä uudelleen.", held: "Palvelin rajoittaa latausta. Lataus jatkuu itsestään hetken kuluttua.",
     nowTitle: (x) => `${x}n ääni on nyt erillinen paketti`, nowBody: (x, s) => `Sovelluksessa on mukana Biret. ${x}n äänen voi ladata (${s}); siihen asti sanastot, harjoitukset ja pelit puhuvat Biretin äänellä.`,
     toBiret: "Vaihda Birettiin", loadingT: "Ladataan…", stopping: "Keskeytetään…", partial: (p) => `Osittain ladattu (${p} %)`,
     smeHead: "Saamen sanojen ääntämiset", smeDesc: "Sanakortin 🔈 ilman verkkoa: yleisimmät saamen sanat, joita ei ole sanastoissa. Valitse ääni ja määrä.", smeOf: (x) => `saamen sanat: ${x}`,
@@ -52,7 +53,7 @@ const VP_TEXTS = {
     delBody: "Lydene slettes fra enheten. De kan lastes ned på nytt.", delVoice: (x) => `Valgt stemme byttes til Biret til ${x} lastes ned igjen.`,
     wordsOf: (l) => `ordlyder: ${l}`, deleted: "Slettet",
     askTitle: (x) => `${x}: last ned stemmen`, askBody: (x, s) => `Stemmen til ${x} lastes ned separat (${s}). Deretter snakker ordlister, øvelser og spill med ${x}s stemme, også uten nett.`,
-    cancel: "Avbryt", load: "Last ned", loading: (a, b) => `Laster ned… ${a} / ${b}`, deleting: (a, b) => `Sletter… ${a} / ${b}`, done: (x) => `${x} lastet ned`, donePart: (x, n) => `${x} lastet ned. ${n} filer mangler; Oppdater henter dem (manglende ord spilles med Biret).`, failed: "Nedlastingen stoppet. Prøv igjen.",
+    cancel: "Avbryt", load: "Last ned", loading: (a, b) => `Laster ned… ${a} / ${b}`, deleting: (a, b) => `Sletter… ${a} / ${b}`, done: (x) => `${x} lastet ned`, donePart: (x, n) => `${x} lastet ned. ${n} filer mangler; Oppdater henter dem (manglende ord spilles med Biret).`, failed: "Nedlastingen stoppet. Prøv igjen.", held: "Serveren begrenser nedlastingen. Den fortsetter av seg selv om litt.",
     nowTitle: (x) => `Stemmen til ${x} er nå en egen pakke`, nowBody: (x, s) => `Appen har Biret med. Stemmen til ${x} kan lastes ned (${s}); til da snakker ordlister, øvelser og spill med Birets stemme.`,
     toBiret: "Bytt til Biret", loadingT: "Laster ned…", stopping: "Avbryter…", partial: (p) => `Delvis lastet ned (${p} %)`,
     smeHead: "Uttale av samiske ord", smeDesc: "🔈 på ordkortet uten nett: de vanligste samiske ordene som ikke er i ordlistene. Velg stemme og antall.", smeOf: (x) => `samiske ord: ${x}`,
@@ -72,7 +73,7 @@ const VP_TEXTS = {
     delBody: "The clips are removed from this device. You can download them again.", delVoice: (x) => `The voice switches to Biret until ${x} is downloaded again.`,
     wordsOf: (l) => `word voices: ${l}`, deleted: "Deleted",
     askTitle: (x) => `${x}: download the voice`, askBody: (x, s) => `${x}'s voice is a separate download (${s}). After that, word lists, practice and games speak in ${x}'s voice, offline too.`,
-    cancel: "Cancel", load: "Download", loading: (a, b) => `Downloading… ${a} / ${b}`, deleting: (a, b) => `Deleting… ${a} / ${b}`, done: (x) => `${x} downloaded`, donePart: (x, n) => `${x} downloaded. ${n} files are missing; Update fetches them (missing words play in Biret).`, failed: "The download stopped. Try again.",
+    cancel: "Cancel", load: "Download", loading: (a, b) => `Downloading… ${a} / ${b}`, deleting: (a, b) => `Deleting… ${a} / ${b}`, done: (x) => `${x} downloaded`, donePart: (x, n) => `${x} downloaded. ${n} files are missing; Update fetches them (missing words play in Biret).`, failed: "The download stopped. Try again.", held: "The server is limiting the download. It continues by itself in a moment.",
     nowTitle: (x) => `${x}'s voice is now a separate pack`, nowBody: (x, s) => `The app includes Biret. ${x}'s voice can be downloaded (${s}); until then word lists, practice and games speak in Biret's voice.`,
     toBiret: "Switch to Biret", loadingT: "Downloading…", stopping: "Stopping…", partial: (p) => `Partly downloaded (${p} %)`,
     smeHead: "Sámi word pronunciations", smeDesc: "🔈 on the word card without a connection: the most common Sámi words that aren't in the word lists. Choose a voice and how many.", smeOf: (x) => `Sámi words: ${x}`,
@@ -281,7 +282,45 @@ async function vpMissing(v) {
   const have = await vpHave(v);
   return vpFiles(v).filter((f) => !have.has(f));
 }
+// GitHub Pages rajoittaa pyyntöjä (HTTP 429; testi 25.12.: neljä puhelinta latasi yhtä aikaa ~4 600 tiedostoa kukin):
+// kaikki lataukset odottavat yhdessä ja jatkavat itsestään, eikä lataus katkea 24 virheeseen. Rajoitusvastaus voi tulla
+// ilman CORS-otsaketta, jolloin tila ei näy: silloin no-cors-pyyntö kertoo, vastaako palvelin (verkko poissa = heti virhe).
+const AUD_WAITS = [20, 40, 80, 120, 120];  // s; tämän jälkeen luovutetaan kuten ennen
+const audHold = { until: 0, n: 0, bad: 0 };
+const audSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+window.audHeld = () => audHold.until > Date.now();
+window.audHoldTxt = () => (window.audHeld() ? vpT("held") : "");
+window.audHoldReset = () => { if (!window.audHeld()) { audHold.n = 0; audHold.bad = 0; } };
+// tick: edistymisen piirto odotuksen aikana (näyttää, miksi lataus seisoo, ja lopuksi taas määrän)
+window.audFetch = async (u, opts, tick) => {
+  const { signal } = opts;
+  for (let tries = 0; ;) {
+    let waited = false;
+    while (window.audHeld()) {
+      if (signal?.aborted || navigator.onLine === false) throw new Error("stopped");
+      if (!waited) { waited = true; tries = 0; tick?.(); }
+      await audSleep(Math.min(500, Math.max(20, audHold.until - Date.now())));
+    }
+    if (signal?.aborted) throw new Error("stopped");
+    if (waited) tick?.();
+    const t0 = Date.now();
+    let r = null, err = null;
+    try { r = await fetch(u, opts); } catch (e) { err = e; }
+    if (r?.ok) { audHold.n = 0; audHold.bad = 0; return r; }
+    if (signal?.aborted) throw err || new Error("stopped");
+    if (r) { if (r.status !== 429 && r.status !== 503) throw new Error(r.status); } else {
+      if (navigator.onLine === false) throw err;
+      await fetch(u, { mode: "no-cors", cache: "no-store", signal });  // hylkäys = palvelimeen ei saada yhteyttä
+    }
+    if (audHold.until > t0) continue;  // toinen lataaja aloitti jo odotuksen
+    if (!r && ++audHold.bad < 4) { if (++tries >= 4) throw err; await audSleep(1000); continue; }  // yksittäinen katkos
+    if (audHold.n >= AUD_WAITS.length) throw err || new Error(r.status);
+    const ra = Number(r?.headers.get("retry-after")) || 0;
+    audHold.until = Date.now() + 1000 * Math.min(300, Math.max(AUD_WAITS[audHold.n++], ra)); audHold.bad = 0;
+  }
+};
 async function vpDownload(v, signal, prog, only) {
+  window.audHoldReset();
   if (!vpRemote) await vpRemoteFetch();  // versiot avaimiin (ilman niitä uusitut leikkeet jouduttaisiin tunnistamaan MD5:llä)
   const files = only || await vpMissing(v), c = await vpCacheOpen(v), total = only ? only.length : vpFiles(v).length;
   let i = 0, ok = 0, bytes = 0, list = files, streak = 0;
@@ -294,7 +333,7 @@ async function vpDownload(v, signal, prog, only) {
       const f = list[i++];
       try {
         const h = vpRemote?.[v]?.v?.[f] || "", u = vpKeyUrl(v, f, h);
-        const r = await fetch(u, only ? { signal, cache: "no-cache" } : { signal }); if (!r.ok) throw new Error(r.status);
+        const r = await window.audFetch(u, only ? { signal, cache: "no-cache" } : { signal }, () => prog(base + ok, total, bytes));
         bytes += Number(r.headers.get("content-length")) || 6000;
         const have = await vpHave(v), oldU = vpKeyUrls[v]?.get(f);
         if (oldU && oldU !== u) await c.delete(oldU);  // vanha versio pois
@@ -348,7 +387,7 @@ function vpProgFn(box, sizeTotal, st = {}) {
     const el = typeof box === "function" ? box() : box;
     st.pc = Math.round(100 * a / Math.max(1, b));
     const sec = (Date.now() - t0) / 1000, sp = sec > 1 ? bytes / sec : 0;
-    st.txt = [`${st.pc} %`, `${vpFmt(sizeTotal * a / Math.max(1, b))} / ${vpFmt(sizeTotal)}`, sp ? `${vpFmt(sp)}/s` : ""].filter(Boolean).join(" · ");
+    st.txt = window.audHeld() ? `${st.pc} % · ${window.audHoldTxt()}` : [`${st.pc} %`, `${vpFmt(sizeTotal * a / Math.max(1, b))} / ${vpFmt(sizeTotal)}`, sp ? `${vpFmt(sp)}/s` : ""].filter(Boolean).join(" · ");
     if (!el) return;
     const bar = el.querySelector(".om-bar > div"); if (bar) bar.style.width = st.pc + "%";
     const txt = el.querySelector(".vp-progtxt"); if (txt) txt.textContent = st.txt;
@@ -577,7 +616,7 @@ async function vpWordsRun(l) {
     if (hadF) row.querySelector('[data-vp^="wstop:"]')?.focus({ preventScroll: true });  // näppäimistö Peruuta-painikkeeseen (AppImage-testi 18.12.)
     vpPend("w", l, true);
     res = await omWordsDownload(need, l, ac.signal, (a, b) => {
-      a = Math.min(a, b); vpBusy = vpT("loading", a, b); vpWProg[l] = [a, b];  // uusintakierros voi laskea yli (2 108 / 2 106)
+      a = Math.min(a, b); vpBusy = window.audHoldTxt() || vpT("loading", a, b); vpWProg[l] = [a, b];  // uusintakierros voi laskea yli (2 108 / 2 106)
       const r = document.querySelector(`.vp-wrow[data-l="${l}"]`);  // rivi haetaan joka kerta (uudelleenpiirto vaihtaa sen)
       if (r && !r.querySelector(".om-bar")) r.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
       const st = r?.querySelector(".vp-stat"); if (st) st.textContent = vpBusy;
@@ -639,7 +678,7 @@ document.addEventListener("click", async (e) => {
     const v = act.slice(4), files = await vpFixed(v), p = document.querySelector("#vp-packs .vp-prog");
     if (!files?.length) return;
     vpBusy = vpT("loading", 0, files.length);
-    await vpDownload(v, new AbortController().signal, (a, b) => { vpBusy = vpT("loading", a, b); if (p) p.textContent = vpBusy; }, files);
+    await vpDownload(v, new AbortController().signal, (a, b) => { vpBusy = window.audHoldTxt() || vpT("loading", a, b); if (p) p.textContent = vpBusy; }, files);
     vpBusy = null; vpPChecked[v] = true; vpRender(); return;
   }
   if (act.startsWith("tier:")) {
@@ -817,6 +856,7 @@ function swWanted(v, tier, have) {
   return out;
 }
 async function swDownload(v, list, signal, prog) {
+  window.audHoldReset();
   const c = await swCacheOpen(), km = (await swHave())[v];
   let ok = 0, fail = 0, i = 0, cur = list, streak = 0;
   const failed = [];
@@ -828,7 +868,7 @@ async function swDownload(v, list, signal, prog) {
       const e = cur[i++], u = swKeyUrl(v, e), old = km.get(e[0]);
       try {
         if (old !== u) {
-          const r = await fetch(u, { signal }); if (!r.ok) throw new Error(r.status);
+          const r = await window.audFetch(u, { signal }, () => prog(ok, list.length));
           if (old) await c.delete(old);  // vanha versio pois
           await c.put(u, r); km.set(e[0], u);
         }
@@ -972,7 +1012,7 @@ async function swAct(act, b) {
     vpPend("s", v, true);
     const res = await swDownload(v, need, ac.signal, (a, n) => {
       const row = document.querySelector(`.vp-wrow[data-sw="${v}"]`);
-      const s1 = row?.querySelector(".vp-stat"); if (s1) s1.textContent = vpT("loading", a, n);
+      const s1 = row?.querySelector(".vp-stat"); if (s1) s1.textContent = window.audHoldTxt() || vpT("loading", a, n);
       if (row && !row.querySelector(".om-bar")) row.insertAdjacentHTML("beforeend", `<div class="progress om-bar"><div></div></div>`);
       const bar = row?.querySelector(".om-bar > div"); if (bar) bar.style.width = `${Math.round(100 * a / n)}%`;
     });
