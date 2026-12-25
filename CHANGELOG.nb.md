@@ -3,6 +3,18 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.6.3 — 2026-12-25
+
+- **Setning:** et *ikke* forsvinner ikke lenger i den samiske oversettelsen. *Røyk ikke her!* eller *Hun hadde ingen venner* kunne bli det motsatte; nå *Ale borggut dáppe!* og *Sus eai lean ustibat.* Også rettet: *Glem ikke…*, *Hvem har bil?*, *Jeg vil ikke ha kaffe*, *ble gift*, *virker ikke* og mange andre hverdagssetninger, begge veier og på alle tre språk.
+- **Setning:** en kort samisk setning fryser ikke lenger skjermen et øyeblikk på Android. En tidligere oversettelse lages på nytt når du bytter språk i appen.
+- **Ordbok:** engelsk for omtrent 230 vanlige ord som manglet det, og flere norske uttrykk. Bøyningstabellen viser oversettelser av formene også på engelsk. *ráidu* betyr også «serie». En oversettelse kuttes ikke lenger ved et komma inne i en parentes.
+- **Søk:** en bøyd form av et vanlig ord kommer før et sjeldent ord uten oversettelse (*oahpaheaddjit* → *oahpaheaddji*).
+- **Bilde:** et bilde som er for lite, får sin egen melding, og et mislykket bilde lar ikke lenger ordene fra forrige bilde stå igjen. Stor bokstav først i setningen gjør ikke lenger et vanlig ord til et navn. Engelsk kan velges som oversettelsesspråk for bildet på alle appspråk, og *Velg selv* virker også på engelsk. Et hint vises når teksten i bildet er på et annet språk enn appen.
+- **Øving:** *Klokkeslett* virker også på engelsk, og uten nett spilles lydene på appens språk.
+- **Nettappen:** hvis forbindelsen brytes under lasting, prøver appen igjen og viser så en tydelig melding og en *Prøv igjen*-knapp.
+- **Android:** feltene øverst og nederst på skjermen følger appens eget lyse eller mørke tema.
+- Større tekst (130 %) kutter ikke lenger knappetekster, og setningsfeltet og meldingsskjemaet har navn for skjermlesere.
+
 ## 1.6.2 — 2026-12-24
 
 - **Bilde:** oppslag av ordene i et bilde fryser ikke lenger appen. Et finsk bilde med mye tekst kunne fryse skjermen i et minutt eller mer på Android; nå sjekkes ordene i små deler, og skjermen svarer hele tiden. Ordoppslaget er også raskere.

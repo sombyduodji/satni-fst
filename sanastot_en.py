@@ -155,11 +155,12 @@ def apply(L, problems):
                 lst["hint"]["en"] = HINTS[lid]
             else:
                 problems.append(f"en: ohje puuttuu listalta {lid}")
-        if lst.get("kind") == "clock":  # Kellonajat: englanniksi digitaalinen aika (3:30)
+        if lst.get("kind") == "clock":  # Kellonajat: englanniksi sanoin (half past three, kello.py)
+            from kello import EN, ENM
             for k, sec in enumerate(lst.get("sections", [])):
                 sec["en"] = ["O'clock", "Half past", "Quarters", "Every five minutes"][k]
             for r in lst["rows"]:
-                r["en"] = [f"{r['clock'][0]}:{r['clock'][1]:02d}"]
+                r["en"] = [ENM[r["clock"][1]].format(h=EN[r["clock"][0]], n=EN[r["clock"][0] % 12 + 1])]
                 for x in r["sme"]:
                     x["en"] = r["en"][0]
             continue
@@ -216,7 +217,7 @@ TITLES["elaimet"] = "Animals"
 SECTIONS["elaimet"] = [t[2] for t in _ela.SECTIONS]
 ROWS["elaimet"] = {a[0]: [_ela.ANIMALS_EN[a[0]]] for a in _ela.ANIMALS}
 TITLES["kellonajat"] = "Clock times"
-HINTS["kellonajat"] = "beal njeallje = half past three · from 20 to 40 past you count from the half hour: logi váile beal njeallje = 3:20"
+HINTS["kellonajat"] = "beal njeallje = half past three · from 20 to 40 past you count from the half hour: logi váile beal njeallje = ten to half past three, or twenty past three (3:20)"
 
 # Marjat, hedelmät ja kasvikset (2026-11-24)
 import marjat as _mar

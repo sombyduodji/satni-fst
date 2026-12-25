@@ -7,7 +7,8 @@
 "use strict";
 // DEV-verkkosivu lataa paketit omalta testipalvelimeltaan (käyttäjä 15.12.: säästää GitHubin kaistaa, ja uudet äänet
 // näkyvät DEVissä heti, ennen GitHub Pagesin päivitystä). BETA, julkaistu sivu ja sovellukset käyttävät GitHubia.
-const VP_DEV_HOST = /^satni-dev\.local\.cloudfree\.space$/.test(location.hostname);
+// Tieto tulee satni-channel.js:stä (SATNI_LOCAL_AUDIO), jonka vain DEV-sivun asennus kirjoittaa; ilman sitä GitHub.
+const VP_DEV_HOST = window.SATNI_LOCAL_AUDIO === true;
 const VP_BASE = VP_DEV_HOST ? location.origin + "/satni-audio/" : "https://sombyduodji.github.io/satni-audio/";
 // Saamen äänet (Máhtte, Sunná, saamen sanaäänet) omassa reposta 1.6.0:sta (käyttäjä 17.12.: satni-audio-sme, oma 1 Gt:n
 // Pages-raja; satni-audio jää suomen, norjan ja englannin sanaäänille ja 1.5.x:lle). Vanhalla osoitteella ladatut

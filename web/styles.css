@@ -890,7 +890,8 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 .lause-view > * { flex-shrink: 0; }
 #lause-input { min-height: 3.2em; }
 .lause-head { display: flex; align-items: center; justify-content: space-between; }
-.lause-head h2 { margin: 0; font-size: 20px; }
+.lause-head h2 { margin: 0; font-size: 20px; min-width: 0; }
+.lause-head { gap: 8px; }
 .lause-view > .small { margin: 0; }
 #lause-input { font: inherit; font-size: 17px; padding: 10px 44px 10px 10px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); resize: vertical; width: 100%; box-sizing: border-box; display: block; }
@@ -3908,8 +3909,8 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
 .vp-sub { display: grid; gap: 4px; margin: 6px 0 2px; padding-top: 16px; border-top: 1px solid var(--border); }
 .vp-sub b { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .vp-sub + .vp-item { border-top: 0; }
-.vp-seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin-left: 48px; padding: 3px; gap: 3px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); }
-.vp-seg-b { font: inherit; font-size: 13px; padding: 6px 4px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-variant-numeric: tabular-nums; }
+.vp-seg { display: flex; margin-left: 48px; padding: 3px; gap: 3px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); }
+.vp-seg-b { font: inherit; font-size: 13px; flex: 1 1 auto; white-space: nowrap; padding: 6px 4px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-variant-numeric: tabular-nums; }
 .vp-seg-b:hover { color: var(--text); }
 .vp-seg-b[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 0 0 1px var(--border); }
 .vp-seg-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }

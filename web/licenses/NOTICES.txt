@@ -139,6 +139,13 @@ Verb + object pairs (Lause, verbiobjekti.tsv): counts from the parsed free
 texts of GiellaLT corpus-sme (https://github.com/giellalt/corpus-sme);
 only counts, no text.
 
+Sentence grammar rules (Lause, lauseet-se.js): verb and case counts from
+North Sami web texts (ltg/saami-web, Language Technology Group,
+University of Oslo), analysed with GiellaLT lang-sme
+  Licence: CC0 1.0 (public domain)
+  Source: https://huggingface.co/datasets/ltg/saami-web
+  Only counts of word forms and grammatical classes; no sentences.
+
 Finnish inflection: GiellaLT lang-fin, based on the Omorfi lexicon
 (Tommi A. Pirinen, Inari Listenmaa, Ryan Johnson, Francis M. Tyers and
 others)
@@ -161,6 +168,9 @@ English translations from Wiktionary (where GiellaLT has no English)
   translation. Where the Finnish and the Norwegian translation give the
   same English in Wiktionary, it is shown as an unchecked suggestion.
   Notes in brackets and "synonym of"-type explanations are left out.
+  English word forms (plurals, verb and adjective forms) for the
+  inflection table and photo lookups are also from Wiktionary, with a few
+  corrected by hand (eng_forms.tsv).
 
 English machine translations (experimental, off by default; eng_mt.py, eng_mt.tsv)
   For words with no English in the dictionaries, shown only when at least

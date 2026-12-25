@@ -376,7 +376,7 @@
     <fieldset class="report-kinds">
       <legend data-i18n="reportWhat">Mikä on väärin?</legend>
       <label><input type="radio" name="report-kind" value="trans" checked>
-        <span><span data-i18n="reportKindTrans"></span> <select id="report-lang" class="report-card-only"></select></span></label>
+        <span><span data-i18n="reportKindTrans"></span> <select id="report-lang" class="report-card-only" data-i18n-aria="language"></select></span></label>
       <label class="report-card-only"><input type="radio" name="report-kind" value="missing"><span data-i18n="reportKindMissing"></span></label>
       <!-- Sanakortti: väärä sana ja taivutus; sanastolista (sanastot.js): saamen sana tai muoto ja äänite -->
       <label class="report-card-only"><input type="radio" name="report-kind" value="word"><span data-i18n="reportKindWord"></span></label>
@@ -744,7 +744,7 @@
     <p class="muted small" id="lause-hint"></p>
     <!-- × tyhjentää lauseen ja sanojen valinnat (lauseet.js: lauseClear); näkyy vain, kun kentässä on tekstiä -->
     <div class="lause-input-wrap">
-      <textarea id="lause-input" rows="2" maxlength="300" data-i18n-placeholder="lausePlaceholder"></textarea>
+      <textarea id="lause-input" rows="2" maxlength="300" data-i18n-placeholder="lausePlaceholder" data-i18n-aria="lauseTitle"></textarea>
       <button type="button" id="lause-clear" class="lause-clear" data-i18n-title="lauseClear" data-i18n-aria="lauseClear" hidden>×</button>
     </div>
     <!-- Uusi käynnistys alkaa tyhjällä (käyttäjä 19.12.): edellinen lause palautettavissa (lauseet.js: lausePrevShow) -->
@@ -874,6 +874,7 @@
   <script src="lauseet.js"></script>
   <script src="lauseet-nb.js"></script>
   <script src="lauseet-en.js"></script>
+  <script src="lauseet-se.js"></script>
   <script src="sanastot.js"></script>
   <script src="harjoitus.js"></script>
   <script src="minipeli.js"></script>

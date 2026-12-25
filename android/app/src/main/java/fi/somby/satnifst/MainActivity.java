@@ -60,6 +60,7 @@ public class MainActivity extends Activity {
     }
 
     private WebView web;
+    private View statusBar;
     private Ocr ocr;
     /** WebViewin renderöijä kuoli (onRenderProcessGone): vanhaa WebViewiä ei tallenneta eikä tuhota uudelleen. */
     private boolean webGone;
@@ -76,9 +77,9 @@ public class MainActivity extends Activity {
         FrameLayout root = new FrameLayout(this);
         root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         // Tilarivin alue yläpalkin värillä, jottei se näy erillisenä harmaana raitana
-        View statusBar = new View(this);
-        statusBar.setBackgroundColor(getColor(R.color.topbar));
+        statusBar = new View(this);
         root.addView(statusBar, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, 0, Gravity.TOP));
+        applyBars();
         root.setClipToPadding(false);  // tilarivin väri piirretään reunuksen alueelle
         setContentView(root);
         root.setOnApplyWindowInsetsListener((view, insets) -> {
@@ -544,6 +545,7 @@ public class MainActivity extends Activity {
     @Override
     public void onConfigurationChanged(android.content.res.Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
+        applyBars();  // järjestelmän teema vaihtui sovelluksen ollessa auki (uiMode)
         applyOrientation(newConfig);  // taittopuhelin avattu tai suljettu: puhelin- tai taulutettuasento
         applyTextZoom(getPreferences(MODE_PRIVATE).getInt(PREF_TEXT_ZOOM, -1));
         // Alapalkin tekstit sovitetaan uuteen kokoon (outo testi 11.12.: 200 %:lla "Sanas…", kunnes sovellus käynnistettiin uudelleen)
@@ -796,6 +798,34 @@ public class MainActivity extends Activity {
     private static final String PREF_TEXT_ZOOM = "textZoom";
 
     /** Tekstin zoomaus prosentteina; -1 = laitteen fonttikoko (fontScale), rajattu 50–300 %. */
+    /** Sovelluksen teema (Asetukset → Kieli ja ulkoasu): "light", "dark" tai "auto" = järjestelmän teema. */
+    private static final String PREF_THEME = "theme";
+
+    /** Tilarivi ja navigointipalkki sovelluksen omalla teemalla (25.12., Samsung: tumma sovellus vaaleassa puhelimessa jätti
+     *  ylä- ja alareunaan valkoiset palkit; järjestelmän teeman vaihto sovelluksen ollessa auki samoin). */
+    private void applyBars() {
+        String theme = getPreferences(MODE_PRIVATE).getString(PREF_THEME, "auto");
+        android.content.res.Configuration conf = new android.content.res.Configuration(getResources().getConfiguration());
+        int mask = android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+        boolean dark = "dark".equals(theme) || (!"light".equals(theme)
+                && (conf.uiMode & mask) == android.content.res.Configuration.UI_MODE_NIGHT_YES);
+        conf.uiMode = (conf.uiMode & ~mask) | (dark ? android.content.res.Configuration.UI_MODE_NIGHT_YES
+                : android.content.res.Configuration.UI_MODE_NIGHT_NO);
+        android.content.Context themed = createConfigurationContext(conf);
+        int top = themed.getColor(R.color.topbar), bottom = themed.getColor(R.color.background);
+        if (statusBar != null) statusBar.setBackgroundColor(top);
+        android.view.Window w = getWindow();
+        w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(bottom));
+        w.setStatusBarColor(top);
+        View decor = w.getDecorView();
+        int flags = decor.getSystemUiVisibility(), light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (Build.VERSION.SDK_INT >= 26) {  // vanhemmissa navigointipalkin kuvakkeet ovat aina valkoisia
+            light |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            w.setNavigationBarColor(bottom);
+        }
+        decor.setSystemUiVisibility(dark ? flags & ~light : flags | light);
+    }
+
     private void applyTextZoom(int percent) {
         int zoom = percent < 0 ? Math.round(getResources().getConfiguration().fontScale * 100) : percent;
         web.getSettings().setTextZoom(Math.max(50, Math.min(300, zoom)));
@@ -808,6 +838,17 @@ public class MainActivity extends Activity {
     private volatile boolean localTtsReady;
 
     private class AppBridge {
+        /** Teeman valinta sivulta (app.js: applyTheme). */
+        @android.webkit.JavascriptInterface
+        public void setTheme(String theme) {
+            String t = "dark".equals(theme) || "light".equals(theme) ? theme : "auto";
+            runOnUiThread(() -> {
+                if (t.equals(getPreferences(MODE_PRIVATE).getString(PREF_THEME, "auto"))) return;
+                getPreferences(MODE_PRIVATE).edit().putString(PREF_THEME, t).apply();
+                applyBars();
+            });
+        }
+
         /** Laitteen puhesynteesi valmiiksi (harjoituksen alussa), jotta ensimmäinen sana ehtii soida. */
         @android.webkit.JavascriptInterface
         public void sayPrepare() {

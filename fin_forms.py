@@ -76,12 +76,22 @@ APPROXIMATE_NUMERALS = {"parisen", "parikymmentä", "parisataa", "parituhatta", 
 # Muut yleiset pronominit (persoonapronominit ovat web/app.js:ssä): sana, sen yksikön ja monikon analyysin perusmuoto.
 # Mukana kaikki sijat, myös adessiivi ja ablatiivi (kenellä, keneltä). pos on "Pron".
 PRONOUNS = {"kuka": ("kuka", "kuka"), "mikä": ("mikä", "mikä"), "tämä": ("tämä", "nämä"), "tuo": ("tuo", "nuo"), "se": ("se", "ne"),
-            "jokin": ("jokin", "jokin"), "joku": ("joku", "joku"), "joka": ("joka", "joka"), "kumpi": ("kumpi", "kumpi")}
+            "jokin": ("jokin", "jokin"), "joku": ("joku", "joku"), "joka": ("joka", "joka"), "kumpi": ("kumpi", "kumpi"),
+            # Määrää ilmaisevat (Tartun testijoukko 2026-12-23: kaikkien, jokaisella, monissa, kunkin, muiden puuttuivat;
+            # saamen buot/buohkat, juohke, máŋga, guhtet, eará ovat pronomineja tai numeraaleja)
+            "kaikki": ("kaikki", "kaikki"), "jokainen": ("jokainen", "jokainen"), "moni": ("moni", "moni"),
+            "kukin": ("kukin", "kukin"), "muu": ("muu", "muu")}
+# lang-fin: kaikki on Pron+Qu (kaikki+Pron+Qu+Pl+Gen = kaikkien), muut ilman alaluokkaa
+PRONOUN_SUB = {"kaikki": "Qu"}
 PRONOUN_CASES = ["Nom", "Acc", "Gen", "Par", "Ine", "Ela", "Ill", "Ade", "Abl", "All", "Ess", "Tra"]
 # Puhekieliset ja vanhat muodot, joita ei tarjota, sekä essiivit minä ja sinä (mikä, se), jotka sekoittuvat persoonapronomineihin
 PRONOUN_DROP = {"sissä", "sistä", "kutka", "keitten", "kenä", "tää", "tän", "tään", "näitten", "noitten", "niitten", "jotai", "jostai", "jollai",
                 "joltai", "joissai", "joistai", "joillai", "joiltai", "joitai", "johonka", "joittenka", "joidenka", "joitten", "joittenkin",
-                "joittenkuitten", "kumpahan", "kumpain", "kumpihin", "minä", "sinä"}
+                "joittenkuitten", "kumpahan", "kumpain", "kumpihin", "minä", "sinä",
+                # kaikkein on vahvistussana (kaikkein paras), muin instruktiivi, muitten puhekielinen kuten niitten
+                "kaikkein", "muin", "muitten",
+                # Voikko hylkää (murre ja vanha -hen-illatiivi, 2026-12-23)
+                "kaik", "kaikket", "kaikkehen", "kaikkihin", "jokaisehen", "jokaisihin", "monehen", "monihin", "muihun"}
 FIN_POS = {"N": "N", "V": "V", "A": "A", "Num": "Num"}
 
 
@@ -114,6 +124,11 @@ def stems(word, pos, analyses):
         m = re.match(r"[^+]+(\+Hom\d+)?\+(Num|N|V|A)\+", last)
         if m and m.group(2) == FIN_POS[pos] and a.endswith(CITATION_TAGS[pos]) and a[:-len(CITATION_TAGS[pos])] not in found:
             found.append(a[:-len(CITATION_TAGS[pos])])
+        # Vain monikossa käytetty sana (saamelaiskäräjät, sakset): perusmuoto on monikon nominatiivi; yksikön kyselyt
+        # eivät tuota mitään, joten taulukkoon tulee vain monikko (Tartun testijoukko 2026-12-23: saamelaiskäräjien)
+        elif (pos == "N" and "#" not in a and m and m.group(2) == "N" and a.split("+")[0] == word and a.endswith("+Pl+Nom")
+              and a[:-len("+Pl+Nom")] not in found):
+            found.append(a[:-len("+Pl+Nom")])
     simple = [s for s in found if "#" not in s]
     return simple or sorted(found, key=lambda s: s.count("#"))[:1]
 
@@ -408,7 +423,8 @@ def clean_variants(forms, cell, pos, word, rejected=frozenset()):
 
 def pronoun_rows():
     """Muiden pronominien rivit fin_forms-tauluun: ("kuka", "Pron", "Sg+Nom=kuka;Sg+Gen=kenen;...")."""
-    queries = {(word, f"{number}+{case}"): f"{stem}+Pron+{number}+{case}" for word, stems_ in PRONOUNS.items()
+    queries = {(word, f"{number}+{case}"): f"{stem}+Pron+{PRONOUN_SUB[word] + '+' if word in PRONOUN_SUB else ''}{number}+{case}"
+               for word, stems_ in PRONOUNS.items()
                for number, stem in zip(("Sg", "Pl"), stems_) for case in PRONOUN_CASES}
     # Muoto vain alaluokan kanssa (käyttäjä 2026-11-30: kumpi+Pron+Pl+Nom puuttui, kumpi+Pron+Interr+Pl+Nom = kummat):
     # tyhjä kysely uudelleen Interr- ja Rel-merkinnällä
@@ -447,8 +463,17 @@ def also_words(cursor):
     """Käänteisen dict-fin-sme:n yksisanaiset verbit {(sana, "V")}: samat säännöt kuin haussa (reverse_index)."""
     if not cursor.execute("SELECT 1 FROM sqlite_master WHERE name = 'reverse_index'").fetchone():
         return set()
-    return {(w, "V") for (w,) in cursor.execute("SELECT DISTINCT r.headword FROM reverse_index r JOIN dictionary d ON d.id = r.word_id "
-                                                "WHERE r.lang = 'fin' AND d.pos = 'V'") if re.fullmatch(r"[a-zåäöšž]{2,}[aä]", w or "")}
+    out = {(w, "V") for (w,) in cursor.execute("SELECT DISTINCT r.headword FROM reverse_index r JOIN dictionary d ON d.id = r.word_id "
+                                               "WHERE r.lang = 'fin' AND d.pos = 'V'") if re.fullmatch(r"[a-zåäöšž]{2,}[aä]", w or "")}
+    # Myös substantiivit, adjektiivit ja numeraalit (2026-12-23: arkku, vaali, jaosto olivat haussa ja lauseessa
+    # perusmuotoina, mutta taivutettuina tuntemattomia)
+    # Ei sanoja, jotka isolla alkukirjaimella ovat erisnimiä (lappi -> sápmi, mutta Lapin aluetoimipiste on Lappi):
+    # lause jättää tuntemattoman erisnimen ennalleen, mikä on niissä oikein useammin
+    nouns = {(w, p) for w, p in cursor.execute("SELECT DISTINCT r.headword, d.pos FROM reverse_index r JOIN dictionary d ON d.id = r.word_id "
+                                               "WHERE r.lang = 'fin' AND d.pos IN ('N', 'A', 'Num')") if re.fullmatch(r"[a-zåäöšž]{2,}", w or "")}
+    caps = lookup(ANALYSER, sorted({w.capitalize() for w, _ in nouns}))
+    names = {w.lower() for w, a in caps.items() if any("+Prop" in x for x in a)}
+    return out | {(w, p) for w, p in nouns if w not in names}
 
 
 def add_fin_forms(cursor):
@@ -474,6 +499,19 @@ def add_fin_forms(cursor):
         words = sorted(set(words) | {(c, "N") for _, f, _, _ in der_fin.rows(cursor.connection)[1] for c in f.split(", ")})
     except Exception as e:
         print(f"  johdetut suomennokset ohitettiin: {e}")
+    # Yhdyssanojen suomennokset (cmp_fin.py: tarkistetut ja tarkistamattomat ehdotukset) ovat haussa ja lauseessa
+    # perusmuotoina, joten myös niiden muodot (2026-12-23: ajokoira, alareuna, aihealue). Vain Finnish-sanan taivutus:
+    # käännösehdotus itse pysyy merkittynä kuten ennen.
+    try:
+        import cmp_fin
+        conn = cursor.connection
+        pos_of = dict(conn.execute("SELECT id, pos FROM dictionary"))
+        cf = cmp_fin.rows(conn)
+        cmp_rows = cf + cmp_fin.auto_rows(conn, {w for w, _, _ in cf})
+        words = sorted(set(words) | {(c.strip(), pos_of[w]) for w, f, _ in cmp_rows for c in f.split(",")
+                                     if pos_of.get(w) in ("N", "A", "V") and re.fullmatch(r"[a-zåäöšž]{2,}", c.strip())})
+    except Exception as e:
+        print(f"  yhdyssanasuomennokset ohitettiin: {e}")
     analyses = lookup(ANALYSER, sorted({w for w, _ in words}))
     # Varareitit sanoille, joita lang-fin ei taivuta sellaisenaan (2026-11-27). Muodot hyväksytään vain, jos Voikko
     # analysoi ne juuri tämän sanan oikeaksi sijaksi ja luvuksi (strict_voikko):
@@ -519,6 +557,8 @@ def add_fin_forms(cursor):
             # Perusmuodon generointi tarkistusta varten (alku kelpaa vain, jos se tuottaa käännöksen itsensä)
             cit = CITATION_TAGS["N" if pos == "A" and "+N" in stem.split("#")[-1] else pos] if pos in ("N", "A") else CITATION_TAGS[pos]
             requests[(word, pos)].append(("citation", stem + cit))
+            if pos == "N":  # vain monikossa käytetty sana: perusmuoto monikon nominatiivista (stems)
+                requests[(word, pos)].append(("citation", stem + "+Pl+Nom"))
     generated = lookup(GENERATOR, sorted({q for reqs in requests.values() for _, q in reqs}), generate=True)
 
     # Rinnakkaismuodot, jotka analysaattori merkitsee murteellisiksi tai virheellisiksi juuri tässä muodossa
@@ -539,7 +579,7 @@ def add_fin_forms(cursor):
     for (word, pos), reqs in requests.items():
         cells = {}
         pre = prefix_of.get((word, pos), "")
-        valid_stems = {q[:-len("+Sg+Nom" if q.endswith("+Sg+Nom") else CITATION_TAGS[pos])] for c, q in reqs
+        valid_stems = {q[:-len("+Sg+Nom" if q.endswith("+Sg+Nom") else "+Pl+Nom" if q.endswith("+Pl+Nom") else CITATION_TAGS[pos])] for c, q in reqs
                        if c == "citation" and word[len(pre):] in generated.get(q, [])}
         for cell, query in reqs:
             if cell == "citation" or not any(query.startswith(st + "+") for st in valid_stems):
@@ -551,6 +591,10 @@ def add_fin_forms(cursor):
                 cells.setdefault(cell, [])
                 if form not in cells[cell]:
                     cells[cell].append(form)
+        # Vain monikossa käytetty sana (saamelaiskäräjät): monikko tarkoittaa yhtä, joten solut yksikön nimillä
+        # (saamelaiskäräjien = Sg+Gen -> sámedikki, ei monikon sámedikkiid)
+        if pos == "N" and cells and not any(c.startswith("Sg") for c in cells):
+            cells = {("Sg" + c[2:] if c.startswith("Pl") else c): v for c, v in cells.items()}
         if cells:
             found.append((word, pos, cells))
     # Generaattori antaa myös murre- ja puhekielisiä muotoja merkitsemättä niitä (kauns, kaunin, sellanen, oikee):

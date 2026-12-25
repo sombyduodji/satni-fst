@@ -164,6 +164,7 @@ final class Ocr {
             try {
                 bitmap = load(uri);
             } catch (IOException | RuntimeException e) {
+                last = null;
                 sendError("image");
                 return;
             }
@@ -242,6 +243,13 @@ final class Ocr {
 
     /** Tunnistus; autoRotate: sivuttain tai ylösalaisin oleva teksti käännetään kerran oikein päin. */
     private void recognize(Bitmap bitmap, boolean autoRotate) {
+        // ML Kit vaatii vähintään 32 × 32 pikseliä; pienempi kuva (yötesti 24.12.: 16 × 16) antoi yleisen virheen.
+        // Oma viesti, eikä kääntöpainike lue enää edellistä kuvaa.
+        if (bitmap.getWidth() < 32 || bitmap.getHeight() < 32) {
+            last = null;
+            sendError("tooSmall");
+            return;
+        }
         if (recognizer == null) {
             recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
         }
