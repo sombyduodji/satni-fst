@@ -2133,8 +2133,8 @@ function senTail(toks, lang, cur, set) {
       }
     } else if (subj && !names.has(s) && pl && !nm && (/\.Pl\.Nom/.test(s.tg || "") || tags(s).includes("Pl+Nom"))) {  // Leatgo mánát dáppe? = Are the children here?
       if (lang === "eng" && /^you /.test(cur(s))) { set(toks[0], "Are"); set(s, `the ${cur(s).slice(4)}`); }
-      if (lang === "eng" && /^are you$/i.test(cur(toks[0]))) { set(toks[0], "Are"); if (!/^the /.test(cur(s))) set(s, `the ${cur(s)}`); }
-      if (lang === "nob" && /^er du$/i.test(cur(toks[0]))) { set(toks[0], "Er"); const d = s.ctx?.f?.["Pl+Def"], h = Array.isArray(d) ? d[0] : d; if (h) set(s, h); }
+      if (lang === "eng" && /^are you$/i.test(cur(toks[0]))) { set(toks[0], "Are"); if (e === 1 && !/^the /.test(cur(s))) set(s, `the ${cur(s)}`); }
+      if (lang === "nob" && /^er du$/i.test(cur(toks[0]))) { set(toks[0], "Er"); const d = s.ctx?.f?.["Pl+Def"], h = Array.isArray(d) ? d[0] : d; if (h && e === 1) set(s, h); }  // omistaja säilyy: barna dine
       if (lang === "fin" && /^oletko$/i.test(cur(toks[0]))) set(toks[0], "Ovatko");
     } else if (lang === "fin" && prf && low(s) === "sii" && /^ovatko$/i.test(cur(toks[0]))) set(v, cur(v).replace(/([nlrs])[uy]t(?= |$)/, "$1eet"));
   }
