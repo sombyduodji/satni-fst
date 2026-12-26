@@ -628,8 +628,9 @@ Downloadable word audio and voice packs (not part of the app; downloaded on
 request from https://sombyduodji.github.io/satni-audio/ (Finnish, Norwegian
 and English) and https://sombyduodji.github.io/satni-audio-sme/ (North Sámi))
   Finnish, Norwegian and English word clips: Sátni FST word audio, CC BY 4.0
-  (CC-BY-4.0.txt). Voices: Chatterbox Finnish (Finnish-NLP, MIT; voice after
-  Harri Tapani Ylilammi's LibriVox reading, public domain), Piper
+  (CC-BY-4.0.txt). Voices: Chatterbox Finnish (Finnish-NLP, MIT) and VoxCPM2
+  (OpenBMB, Apache License 2.0, Apache-2.0.txt; both after Harri Tapani
+  Ylilammi's LibriVox reading, public domain), Piper
   no_NO-talesyntese-medium (MIT, data CC0), Chatterbox (Resemble AI, MIT).
   Máhtte and Sunná: Divvun's and Giellatekno's speech synthesis (UiT The
   Arctic University of Norway), used with their permission.

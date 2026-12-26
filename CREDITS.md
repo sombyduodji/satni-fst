@@ -283,6 +283,12 @@ The single-word clips (`web/audio/s/`, every tappable North Sámi word in the wo
 games, in all three voices) and the listening-practice clips (`web/audio/w/`: Finnish by Chatterbox Finnish, Harri;
 North Sámi by Divvun) are made the same way and included in the app, so they play without a network connection.
 
+## Newer Finnish speech — VoxCPM2
+
+The newest Finnish clips (part of the downloadable word audio) were synthesised offline with
+[VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (OpenBMB, Apache-2.0). The app doesn't include the model. The voice is
+modelled on the same reading by Harri Tapani Ylilammi as above. Older clips are still by Chatterbox.
+
 ## Norwegian practice audio — Piper
 
 The Norwegian listening-practice clips (`web/audio/w/*-nb.ogg`) were synthesised offline with
@@ -297,7 +303,7 @@ in the Biret, Máhtte and Sunná voices) and the Máhtte and Sunná voice packs 
 the Finnish, Norwegian and English words from [satni-audio](https://github.com/sombyduodji/satni-audio)
 (`https://sombyduodji.github.io/satni-audio/`) and the North Sámi audio from [satni-audio-sme](https://github.com/sombyduodji/satni-audio-sme)
 (`https://sombyduodji.github.io/satni-audio-sme/`). The Finnish, Norwegian and English clips are licensed under
-CC BY 4.0 (Sátni FST word audio); Finnish: Chatterbox Finnish, Harri (as above); Norwegian: Piper `no_NO-talesyntese-medium`
+CC BY 4.0 (Sátni FST word audio); Finnish: Chatterbox Finnish and, for the newest clips, VoxCPM2, Harri (as above); Norwegian: Piper `no_NO-talesyntese-medium`
 (as above); English: Chatterbox (as above). The words are the first meanings of the most frequent North Sámi dictionary
 entries (GiellaLT dictionaries, CC BY 4.0), and every clip was checked with Whisper. The North Sámi word pronunciations and the Máhtte and Sunná clips are output
 of Divvun's and Giellatekno's speech synthesis, shared with their permission (see Pronunciation).

@@ -20,14 +20,17 @@ const PAIVAN_SANA = {
 // Merkkipäivät: uusivuosi, saamelaisten kansallispäivä (6.2.) ja jouluaatto
 const PAIVAN_SANA_PV = { "1-1": "ođđajahki", "2-6": "leavga", "12-24": "juovllat" };
 function homeWord(d = new Date()) {
-  const list = [...(PAIVAN_SANA_PV[`${d.getMonth() + 1}-${d.getDate()}`] ? [PAIVAN_SANA_PV[`${d.getMonth() + 1}-${d.getDate()}`]] : []), ...(PAIVAN_SANA[d.getMonth() + 1] || [])];
-  if (list.length > (PAIVAN_SANA[d.getMonth() + 1] || []).length) { const r = db && all("SELECT * FROM dictionary WHERE sme_lemma = ? ORDER BY COALESCE(freq, 0) DESC LIMIT 1", [list[0]])[0]; if (r && translationOf(r, 1)) return r; list.shift(); }
-  for (let k = 0; k < list.length; k++) {
-    const w = list[(d.getDate() - 1 + k) % list.length];
-    const r = db && all("SELECT * FROM dictionary WHERE sme_lemma = ? ORDER BY COALESCE(freq, 0) DESC LIMIT 1", [w])[0];
-    if (r && translationOf(r, 1)) return r;
-  }
-  return null;
+  const M = d.getMonth() + 1, day = d.getDate() - 1, list = PAIVAN_SANA[M] || [];
+  const row = (w) => { const r = w && db && all("SELECT * FROM dictionary WHERE sme_lemma = ? ORDER BY COALESCE(freq, 0) DESC LIMIT 1", [w])[0]; return r && translationOf(r, 1) ? r : null; };
+  // Merkkipäivän sana on listallakin: sen oma päivä saa merkkipäivältä syrjäytyneen sanan (uudenvuoden sana ei toistu 2.1.)
+  const pvDay = Object.keys(PAIVAN_SANA_PV).filter((k) => k.startsWith(`${M}-`)).map((k) => [+k.split("-")[1] - 1, PAIVAN_SANA_PV[k]]);
+  const plan = list.slice(); for (const [k, w] of pvDay) { const o = plan.indexOf(w); if (o >= 0 && o !== k) plan[o] = plan[k]; plan[k] = w; }
+  const own = row(plan[day]);
+  if (own) return own;
+  // Sana ilman käännöstä: toinen saman kuun sana puolen kuun päästä, ei huomisen sanaa (englanniksi sama sana toistui ~31 kertaa vuodessa; testaus 26.12.)
+  const n = plan.length, near = new Set([-2, -1, 1, 2].map((k) => plan[(day + k + n) % n]));
+  const spare = plan.filter((w) => !near.has(w) && row(w)), miss = plan.slice(0, day).filter((w) => !row(w)).length;
+  return n && spare.length ? row(spare[(day + (spare.length >> 1) + miss) % spare.length]) : null;
 }
 const HOME_ICO = {
   sanasto: '<path d="M3 5.5C5.6 4 9 4 12 6c3-2 6.4-2 9-.5V19c-2.6-1.5-6-1.5-9 .5-3-2-6.4-2-9-.5z"/><path d="M12 6v13.5"/>',

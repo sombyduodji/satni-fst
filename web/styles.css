@@ -3311,6 +3311,14 @@ table.paradigm .form.home-hit { background: color-mix(in srgb, var(--accent) 30%
 .peli-view.ingame #peli-title { flex: 1 1 auto; min-width: 3em; }
 .peli-view.ingame .peli-meta-head { gap: 4px; }
 .peli-view.ingame .peli-meta-head .peli-pill { padding: 2px 7px; font-size: 13px; }
+/* Suuri teksti kapealla ruudulla (130 %, 360 px): asetusratas jäi osin ruudun ulkopuolelle; peli jää nimen lyhentyessä käytettäväksi (B170-095) */
+.peli-view.ingame .sanasto-head { container: pelihead / inline-size; }
+@container pelihead (max-width: 300px) {
+  .peli-view.ingame #peli-title { min-width: 0; }
+  .peli-view.ingame .peli-meta-head { gap: 2px; }
+  .peli-view.ingame .peli-meta-head .peli-pill { padding: 2px 4px; font-size: 12px; }
+}
+@container pelihead (max-width: 235px) { .peli-view.ingame .sanasto-head .chip-btn { padding-left: 4px; padding-right: 4px; min-width: 34px; } .peli-view.ingame .peli-meta-head .peli-pill { padding: 2px; } }
 /* Uusi kysymys ja vaihtoehdot liukuvat esiin (0,35 s); vastaukset hyväksytään vasta 0,45 s jälkeen */
 .peli-play .peli-stage, .peli-play .peli-opts, .peli-play .pw-form { animation: peli-in .35s cubic-bezier(.2, .7, .3, 1) both; }
 .peli-play .peli-opts { animation-delay: .06s; }

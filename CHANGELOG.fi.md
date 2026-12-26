@@ -3,6 +3,19 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.5 — 2026-12-26
+
+- **Verkkosovellus:** suosikit ja hakuhistoria eivät enää katoa, kun sovellus on auki kahdessa välilehdessä, eikä kieli vaihdu takaisin.
+- **Verkkosovellus:** sanakirja avautuu ilman verkkoa myös heti päivityksen jälkeen.
+- **Lause, pohjoissaameksi:** *Otan takkini mukaan* on nyt *Válddán iežan jáhka mielde*: oma asia on *iežan* tai *iežat*. Korjattu myös *Haluan tuota kahvia*, *tätä aluetta*, *He näkevät toisensa*, englannin *Come to me* ja *in our house* sekä norjan *Mandag begynner skolen* ja *Kom uten meg*. Suomen lauseessa tuntematon sana jää hakasulkeisiin ja muu lause käännetään.
+- **Lause, pohjoissaamesta:** vastaus ei enää riipu siitä, mitä kieltä käytit aiemmin. *Mun logan iežan girjji* on *Minä luen minun kirjani*, ja *manaime* on *menimme*.
+- **Lause ja sanakortti, suomeksi:** *Mu eadni* on *Minun äitini* eikä *Minun äidini*, samoin *poikani*, *kattoni* ja *käteni*.
+- **Kuva:** kuvan lause taipuu oikein myös silloin, kun se käännetään eri kielelle kuin sovelluksen kieli.
+- **Haku:** tavallinen sana tulee ennen samannäköistä harvinaista saamen sanaa (*silta* → *šaldi*, norjan *bordet* → *beavdi*).
+- **Lataukset:** kun äänipalvelin rajoittaa latauksia, sovellus odottaa ja jatkaa itsestään.
+- **Pelit:** väärä vaihtoehto ei ole enää joskus myös oikea vastaus, ja asetuspainike pysyy ruudulla suurellakin tekstillä.
+- Saamelainen nimi jaetussa lauseessa ei enää käännä suuntaa väärin päin, sanakortin huomautukset ovat sovelluksen kielellä eikä päivän sana toistu seuraavana päivänä.
+
 ## 1.6.4 — 2026-12-26
 
 - **Haku:** arkisanat avaavat ensin oikean sanan. Taivutusmuoto avaa saman sanan kuin perusmuoto (*joen* → *johka*, *veden* → *čáhci*, norjan *barna* → *mánná*), ja tavallinen sana tulee ennen samannäköistä nimeä. Englannin *cat* avaa nyt sanan *bussá* ja *church* sanan *girku*.

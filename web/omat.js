@@ -525,6 +525,7 @@ function omWordsNeed(listId, lang) {
   return [...new Set(l.rows.map((r) => om1(r[lang]?.[0])).filter((t) => t && !omHarjAudio?.[lang]?.[t] && !omWordAudio?.[lang]?.[t] && omRemoteAudio[lang]?.[t]))];
 }
 async function omWordsDownload(texts, lang, signal, prog) {
+  window.audHoldReset?.();
   const c = await omCaches();
   let ok = 0, fail = 0, i = 0, list = texts, streak = 0;
   const failed = [];
@@ -538,7 +539,9 @@ async function omWordsDownload(texts, lang, signal, prog) {
       const t = list[i++], u = omWUrl(omRemoteAudio[lang][t]), b0 = u.split("?")[0], old = km.get(b0);
       try {
         if (old !== u) {
-          const r = await fetch(u, { signal }); if (!r.ok) throw new Error(r.status);
+          // Yksittäinen napautettu sana ei jää odottamaan palvelimen rajoitusta (audFetch, aanipaketit.js)
+          const r = texts.length > 1 && window.audFetch ? await window.audFetch(u, { signal }, () => prog(ok + failed.length, texts.length)) : await fetch(u, { signal });
+          if (!r.ok) throw new Error(r.status);
           if (old) await c.delete(old);  // vanha versio pois
           await c.put(u, r); km.set(b0, u);
         }
@@ -951,7 +954,7 @@ async function omAudio(uid, opts = {}) {
         if (!cached && navigator.onLine !== false) await new Promise((r) => setTimeout(r, 4500));
       }
     })();
-    const ui = st.ui.need.length ? omWordsDownload(st.ui.need, lang, sig, (i) => omSetBar(d, "ui", uiBase + i, uiTotal, naTxt)).then((r) => { uiR = r; }) : Promise.resolve();
+    const ui = st.ui.need.length ? omWordsDownload(st.ui.need, lang, sig, (i) => omSetBar(d, "ui", uiBase + i, uiTotal, window.audHoldTxt?.() ? " · " + window.audHoldTxt() : naTxt)).then((r) => { uiR = r; }) : Promise.resolve();
     note.textContent = omT("loadingBoth");
     await Promise.all([sme, ui]);
     if (sig.aborted) return;

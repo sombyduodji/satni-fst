@@ -462,5 +462,30 @@ function smeGrammar1(text) {
     // eat máhte lohkat ja eat čállit -> eatge čállit
     else if (x.l === m[1] && W[i - 1]?.l === "ja" && i - 1 > j) { W[i - 1].w = ""; W[i - 1].gap = ""; put(x, m[1] + "ge"); }
   });
+  // 22. Minä ja veljeni, me ja Kari: kaksi tekijää, joista toinen minä = duaalin 1. persoona (Mun ja mu viellja manaime, Kari ja mun orru)
+  if (on("du1")) { const o = /^(mu|su|du|min|din|sin)$/.test(W[0].l) && W[1]?.l !== "ja" ? 1 : 0, nm = (x) => x && !x.un && (x.name || x === W[0] && /^\p{Lu}/u.test(x.w) && !x.an.length || has(x, /^Sg\+Nom$/) && isPos(x, "N")); let e = -1;
+    if (/^mun?$/.test(W[0].l) && W[1]?.l === "ja") { const q = /^(mu|du|su)$/.test(W[2]?.l || "") ? 3 : 2; if (nm(W[q])) e = q + 1; }
+    else if (nm(W[o]) && W[o + 1]?.l === "ja" && W[o + 2]?.l === "mun") e = o + 3;
+    const y = W[e], a = y && !brk(e - 1) && y.an.find((q) => q.pos === "V" && /^(Ind\+Pr[st]|Cond\+Prs)\+(Sg1|Sg3|Pl1|Du1)$/.test(q.tag)), t = a && segForm(a.id, a.tag.replace(/(Sg|Pl|Du)\d$/, "Du1"));
+    if (t) { put(y, t); if (W[0].l === "mu" && W[1].l === "ja") put(W[0], "mun"); } }
+  // 23. álggaha ilman kohdetta = álgá (Skuvla álgá juohke vuossárgga); Buorre juovllat = Buorit juovllat
+  if (on("alg")) W.forEach((x, i) => { const n = W[i + 1]; if (x.l === "álggaha" && i && (!n || /^(juohke|diibmu|odne|ihttin|fas|dál|fargga)$/.test(n.l))) put(x, "álgá"); if (x.l === "buorre" && n?.l === "juovllat") put(x, "buorit"); });
+  // 21. Tekijän oma: Mun logan iežan girjji, Viečča iežat biilla (ei mu, du), kun lauseen tekijä ja omistaja ovat sama 1. tai 2. persoona (B170-082).
+  // Ei postposition edellä (mu lusa), ei sivulauseen tai toisen päälauseen tekijästä (… ja mu áhčči juhká)
+  if (on("own")) W.forEach((x, i) => {
+    const P = { __proto__: null, mu: "Sg1", du: "Sg2", min: "Pl1", din: "Pl2", munno: "Du1", dudno: "Du2" }[x.l], O = { __proto__: null, Sg1: "iežan", Sg2: "iežat", Pl1: "iežamet", Pl2: "iežadet", Du1: "iežame", Du2: "iežade" }[P];
+    const n = W[i + 1]; if (!O || !i || !n || n.un || /^iež/.test(n.l) || brk(i) || !/^\s*$/.test(x.gap) || isPos(n, "Po") || isPos(n, "Pr")) return;
+    let h = i + 1; while (h < W.length - 1 && !isPos(W[h], "N") && (isPos(W[h], "A") || isPos(W[h], "Num")) && !brk(h) && cl[h + 1] === cl[i]) h++;
+    const known = W[h].an.length > 0; if (known && !isPos(W[h], "N") || known && only(W[h], /^((Sg|Pl)\+Nom|Ess)$/) || W[h].name && !known) return;
+    const PN1 = { __proto__: null, Sg1: "mun", Sg2: "don", Pl1: "mii", Pl2: "dii", Du1: "moai", Du2: "doai" }[P], T = new RegExp(`^(Ind\\+Pr[st]|Cond\\+Prs|Pot\\+Prs)\\+${P}$`), I = new RegExp(`^Imprt\\+${P}$`);
+    const C = W.map((y, k) => k).filter((k) => cl[k] === cl[i]), fin = (y) => has(y, T) || has({ an: segAn(y.l.replace(/go$/, "")) }, T);
+    const pn = C.find((k) => W[k].l === PN1 && k < i), other = C.some((k) => k < i && k !== pn && PN.test(W[k].l) && W[k].l !== PN1);
+    let v = -1;
+    if (pn !== undefined && W[pn + 1]?.l !== "ja" && W[pn - 1]?.l !== "ja") v = C.find((k) => k < i && k !== pn && fin(W[k])) ?? -1;
+    else if (pn === undefined && !other) { const f = C.find((k) => k < i && W[k].an.some((q) => q.pos === "V" && (FIN.test(q.tag) || /^Imprt/.test(q.tag)))); if (f !== undefined && (has(W[f], T) || f === C[0] && has(W[f], I)) && !C.some((k) => k < f && isNom(W[k]))) v = f; }
+    if (v < 0 || C.some((k) => k > v && k < i && W[k].an.length && W[k].an.every((q) => q.pos === "V" && FIN.test(q.tag)) && !fin(W[k]))) return;
+    const j = C.find((k) => k > v && k < i && W[k].l === "ja"); if (j !== undefined && C.some((k) => k > i + 1 && W[k].an.length && W[k].an.every((q) => q.pos === "V" && FIN.test(q.tag)))) return;
+    put(x, O);
+  });
   return (head + W.map((x) => x.w + x.gap).join("") + tail).replace(/ +([?!.,;:])/g, "$1");  // poistettu sana ei jätä väliä
 }

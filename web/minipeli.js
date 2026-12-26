@@ -441,15 +441,33 @@ function peliQuestion(run) {
     same = topic.slice(0, 2).concat(same.slice(0, 1), topic.slice(2, 10), shuffle(dict).slice(0, 12));
   }
   const rest = shuffle(pool.filter((w) => w[3] !== item[3]));
-  const opts = [item], seen = new Set([shown(item)]);
-  for (const w of same.concat(rest)) {
+  const opts = [item], seen = new Set([shown(item)]), cand = same.concat(rest);
+  // Ensin myös sanakirjan merkitykset ja selitteet suluissa (tuo ja tuo (kauempana), nuorta = itä, pohjoinen: testaus 26.12.);
+  // jos vaihtoehtoja jää liian vähän, vain listan omat käännökset
+  const mine = peliMeanings(item, ui, sami);
+  for (const strict of [true, false]) for (const w of cand) {
     if (opts.length === 4) break;
     if (seen.has(shown(w)) || terms(w).some((x) => itemTerms.includes(x))) continue;
+    if (strict && [...peliMeanings(w, ui, sami)].some((x) => mine.has(x))) continue;
     seen.add(shown(w));
     opts.push(w);
   }
   return { sme: item[0], prompt: toSme ? item[ui] : item[0], toSme, opts: shuffle(opts.map(shown)), answer: shown(item), lang: sanastoLang(),
     voice: PELI_VOICE[run.mode] && PELI_SAMI[sami].voice ? item[4] : null, ...(run.listen ? { hear: true } : {}) };
+}
+
+// Sanan merkitykset vertailuun: listan käännös ja pohjoissaamessa myös sanakirjan, ilman sulkuja ja artikkelia
+const peliMeanCache = new Map();
+function peliMeanings(w, ui, sami) {
+  const key = `${sami}|${sanastoLang()}|${w[0]}|${w[ui]}`;
+  if (peliMeanCache.has(key)) return peliMeanCache.get(key);
+  let dict = [];
+  const col = { fi: "finnish_translation", nb: "nob_translation", en: "eng_translation" }[sanastoLang()];
+  if (sami === "sme" && col) { try { dict = all(`SELECT ${col} AS x FROM dictionary WHERE sme_lemma = ?`, [w[0]]).map((r) => r.x || ""); } catch (e) { /* sanakirja ei ole auki */ } }
+  const out = new Set([w[ui] || "", ...dict].flatMap((x) => splitList(x)).map((x) => x.toLowerCase().replace(/\([^)]*\)/g, " ").replace(/^\s*(?:to|the|an?|å|en|ei|et)\s+/, "").replace(/\s+/g, " ").trim()).filter(Boolean));
+  if (peliMeanCache.size > 5000) peliMeanCache.clear();
+  if (dict.length) peliMeanCache.set(key, out);
+  return out;
 }
 
 // Taivutuskysymys: sana ja muoto (kielioppi.js); sana, jolla ei ole ryhmää tai kaikkia muotoja, ohitetaan pakasta
