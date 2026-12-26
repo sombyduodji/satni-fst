@@ -1,6 +1,6 @@
 /* Service worker: sovellus ja sanakirja toimivat ilman verkkoyhteyttä ensimmäisen käynnin jälkeen.
    Kun tiedostoja päivitetään, kasvata VERSION, jolloin selaimet hakevat uudet tiedostot. */
-const VERSION = "satni-v1472";  // v1472: haku nb: ilman saamen kirjaimia kirjoitettu saamen sana ennen norjan päätteen poistoa (manna = mánná, B170-078); v1470: 1.6.4: haun ensimmäinen osuma, nopea Enter, englannin pronominit, haku ilman saamen kirjaimia, kääntäjä saameen, "constructor", ei äänihakuja ilman verkkoa. v1417: testipalvelimen nimi pois koodista (SATNI_LOCAL_AUDIO, käyttäjä 25.12.); v1412: oman kielen harjoitusäänet tallentaa vain sw.js (päivityksen jälkeinen jumi, 25.12.); v1409: vahvistamattomat englannin- ja suomennokset pois sanakirjasta, merkityt ehdotukset takaisin (käyttäjä 25.12.); v1408: käskyt lauseen keskellä (Kom hit, men ikke løp = ale viega; go to sleep = mana), og snakker ikke = ja eai hála, eivätkä/äläkä, Be careful; v1405: Lause: If you are tired, do not drive = ale vuoje; så vi ikke så noe = eat oaidnán (25.12.); v1404: englannin käsky Do not go out! = Ale mana olggos! (ennen "Ale jáddat!"); v1403: 1.6.3: 1.6.2:n jälkeen löydetyt virheet korjattu (lauseiden kielto, verkkokatko, haku, kuva, englannin puutteet) (25.12.)
+const VERSION = "satni-v1494";  // v1494: omistusliite vahvaan vartaloon ilman px-tiedostoa: äitini, kattoni (B170-098); v1490: kuvan sanat ja lause käännöskielen muodoissa, vaikka sovellus on toisella kielellä (B170-097); v1482: 1.6.5: kaksi välilehteä, iežan, kuvan lause muulle kielelle, lataus odottaa rajoitusta, pelien vaihtoehdot, B170-079–088 ja 095; v1472: haku nb: ilman saamen kirjaimia kirjoitettu saamen sana ennen norjan päätteen poistoa (manna = mánná, B170-078); v1470: 1.6.4: haun ensimmäinen osuma, nopea Enter, englannin pronominit, haku ilman saamen kirjaimia, kääntäjä saameen, "constructor", ei äänihakuja ilman verkkoa. v1417: testipalvelimen nimi pois koodista (SATNI_LOCAL_AUDIO, käyttäjä 25.12.); v1412: oman kielen harjoitusäänet tallentaa vain sw.js (päivityksen jälkeinen jumi, 25.12.); v1409: vahvistamattomat englannin- ja suomennokset pois sanakirjasta, merkityt ehdotukset takaisin (käyttäjä 25.12.); v1408: käskyt lauseen keskellä (Kom hit, men ikke løp = ale viega; go to sleep = mana), og snakker ikke = ja eai hála, eivätkä/äläkä, Be careful; v1405: Lause: If you are tired, do not drive = ale vuoje; så vi ikke så noe = eat oaidnán (25.12.); v1404: englannin käsky Do not go out! = Ale mana olggos! (ennen "Ale jáddat!"); v1403: 1.6.3: 1.6.2:n jälkeen löydetyt virheet korjattu (lauseiden kielto, verkkokatko, haku, kuva, englannin puutteet) (25.12.)
 // v1362: 1.6.2: Kuva ei jumita suomenkielisellä kuvalla (B170-004), Árvitin pysäytetty lomake ei kaada (24.12.)
 // v1354: Tietoja-sivun tietosuojaosaan Safe Browsing -kappale ja linkki tietosuojasivulle (käyttäjä 23.12.)
 // v1353: swBlob odottaa avainlistan, kun tarkka osoite ei löydä ladatun tason sanaa (vanhalla osoitteella ladatut leikkeet)
@@ -135,8 +135,14 @@ self.addEventListener("message", (event) => {
   if (sync) event.waitUntil(audioSync);
   // Ensikäynnillä sanakirja latautui ennen kuin service worker ohjasi sivua, eikä se mennyt välimuistiin (QoL 11.12.:
   // offline toimi vasta toisen käynnin jälkeen): sivu pyytää tallentamaan sen nyt (yleensä selaimen HTTP-välimuistista)
-  if (event.data === "cache-data") event.waitUntil(track(caches.open(DATA_CACHE).then(async (c) => { if (!(await c.match(DATA))) await c.add(DATA); })).catch(() => {}));
+  if (event.data === "cache-data") event.waitUntil(track(caches.open(DATA_CACHE).then(async (c) => { if (!(await c.match(DATA))) await c.add(DATA); })).then(dropOldData).catch(() => {}));
 });
+// Vanhan version sanakirja poistetaan vasta, kun uusi on tallessa: muuten seuraava käynnistys ilman verkkoa jäi päivityksen
+// jälkeen ilman sanakirjaa (yötesti 26.12.)
+const oldData = () => caches.keys().then((keys) => keys.filter((k) => k.startsWith("satni-data-") && k !== DATA_CACHE));
+async function dropOldData() {
+  if (await (await caches.open(DATA_CACHE)).match(DATA)) await Promise.all((await oldData()).map((k) => caches.delete(k)));
+}
 const MANIFEST = "audio/manifest.json";
 async function syncAudio(files) {
   const ac = await caches.open(AUDIO_CACHE);
@@ -163,7 +169,8 @@ self.addEventListener("activate", (event) => {
   // Poistetaan vanhojen versioiden välimuistit (sanakirja ja ääntämiset säilyvät)
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => ![VERSION, DATA_CACHE, AUDIO_CACHE, "satni-tts", "satni-words", "satni-sme-words"].includes(k) && !k.startsWith("satni-voice-") && !/^satni-(sme-)?words~[0-9a-f]$/.test(k)).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => !k.startsWith("satni-data-") && ![VERSION, DATA_CACHE, AUDIO_CACHE, "satni-tts", "satni-words", "satni-sme-words"].includes(k) && !k.startsWith("satni-voice-") && !/^satni-(sme-)?words~[0-9a-f]$/.test(k)).map((k) => caches.delete(k))))
+      .then(dropOldData)
       .then(() => self.clients.claim())
   );
 });
@@ -183,9 +190,13 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(caches.open(DATA_CACHE).then(async (cache) => {
       const cached = await cache.match(event.request);
       if (cached) { done(); return cached; }
-      const response = await fetch(event.request);
+      let response;
+      try { response = await fetch(event.request); } catch (e) {
+        for (const k of await oldData()) { const r = await (await caches.open(k)).match(event.request); if (r) { done(); return r; } }
+        throw e;
+      }
       // Kesken, kunnes koko tiedosto on välimuistissa (vastauksen runko latautuu vielä sen jälkeen)
-      if (response.ok) cache.put(event.request, response.clone()).finally(done); else done();
+      if (response.ok) cache.put(event.request, response.clone()).then(dropOldData).catch(() => {}).finally(done); else done();
       return response;
     }).finally(() => setTimeout(done, 60000)).catch((e) => { done(); throw e; }));
     return;

@@ -3,6 +3,19 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.5 — 2026-12-26
+
+- **Web app:** favourites and search history are no longer lost when the app is open in two browser tabs, and the language no longer changes back.
+- **Web app:** the dictionary still opens without a connection right after an update.
+- **Sentence, into North Sámi:** *I wash my hands* is now *Mun basan iežan gieđaid*: your own things get *iežan* or *iežat*. Also corrected: *hair*, *Come to me*, *in our house*, *Merry Christmas to everyone*, Finnish *Haluan tuota kahvia* and *He näkevät toisensa*, and Norwegian *Mandag begynner skolen* and *Kom uten meg*. An unknown word in a Finnish sentence stays in brackets and the rest is translated.
+- **Sentence, from North Sámi:** *mu mánáid birra* is *about my children* (it was “about my about the children”). The answer no longer depends on which language you used before.
+- **Sentence and word card, in Finnish:** *Mu eadni* is *Minun äitini*, not *Minun äidini*; the same for *poikani*, *kattoni* and *käteni*.
+- **Photo:** a sentence in a photo is inflected correctly also when it is translated into another language than the app's.
+- **Search:** an ordinary word comes before a rare Sámi word that is spelled the same (Finnish *silta* → *šaldi*, Norwegian *bordet* → *beavdi*).
+- **Downloads:** when the sound server limits the number of downloads, the app waits and continues by itself.
+- **Games:** a wrong option is no longer sometimes also a right answer, and the settings button stays on the screen with large text.
+- A Sámi name in a shared sentence no longer turns the translation the wrong way, the notes on the word card are in the app's language, and the word of the day does not repeat on the next day.
+
 ## 1.6.4 — 2026-12-26
 
 - **Search:** everyday words open the right word first. *cat* now opens *bussá*, *church* *girku* and *hand* *giehta*. Inflected forms open the same word as the base form (Finnish *joen* → *johka*, Norwegian *barna* → *mánná*), and ordinary words come before names that look the same (Norwegian *døra* → *uksa*).

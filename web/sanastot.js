@@ -144,6 +144,7 @@ function closeSanastot() {
 // listasta avatun kortin taakse: näkyviin kortti, jolta sanastot avattiin, tai aloitussivu, kuten verkkoversiossa
 // (käyttäjä 2026-11-22; ennen kortti korvattiin aina aloitussivulla).
 function hideSanastot() {
+  window.harjAlone = false;  // Harjoitus ei ole enää Sanastojen päällä (jäi päälle, jos harjoitus ei auennut)
   sanastoFromCard = false;
   window.sanastoFromGame = false;
   sanastoStopAudio();

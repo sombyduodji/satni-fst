@@ -3,6 +3,19 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.6.5 — 2026-12-26
+
+- **Nettappen:** favoritter og søkehistorikk forsvinner ikke lenger når appen er åpen i to faner, og språket skifter ikke tilbake.
+- **Nettappen:** ordboken åpnes uten nett også rett etter en oppdatering.
+- **Setning, til nordsamisk:** *Jeg vasker hendene mine* er nå *Mun basan iežan gieđaid*: egne ting får *iežan* eller *iežat*. Også rettet: *Mandag begynner skolen*, *Kom til meg*, *Kom uten meg*, *Lørdag er det fest*, engelsk *Come to me* og *in our house*, og finsk *Haluan tuota kahvia*. Et ukjent ord i en finsk setning blir stående i klammer, og resten oversettes.
+- **Setning, fra nordsamisk:** *mu mánáid birra* er *om barnene mine*. Svaret avhenger ikke lenger av hvilket språk du brukte før.
+- **Setning og ordkort, på finsk:** *Mu eadni* er *Minun äitini*, ikke *Minun äidini*; det samme gjelder *poikani*, *kattoni* og *käteni*.
+- **Bilde:** en setning i et bilde bøyes riktig også når den oversettes til et annet språk enn appens.
+- **Søk:** et vanlig ord kommer før et sjeldent samisk ord som skrives likt (*bordet* → *beavdi*, finsk *silta* → *šaldi*).
+- **Nedlastinger:** når lydserveren begrenser antall nedlastinger, venter appen og fortsetter av seg selv.
+- **Spill:** et galt alternativ er ikke lenger av og til også et riktig svar, og innstillingsknappen blir på skjermen med stor tekst.
+- Et samisk navn i en delt setning snur ikke lenger oversettelsen feil vei, merknadene på ordkortet er på appens språk, og dagens ord gjentas ikke neste dag.
+
 ## 1.6.4 — 2026-12-26
 
 - **Søk:** hverdagsord åpner riktig ord først. Bøyde former åpner samme ord som grunnformen (*barna* → *mánná*, *spiser* → *borrat*, finsk *joen* → *johka*), og vanlige ord kommer før navn som ser like ut (*døra* → *uksa*, *været* → *dálki*). Engelsk *cat* åpner nå *bussá* og *church* *girku*.

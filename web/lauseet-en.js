@@ -453,7 +453,12 @@ function enlPrep(text) {
   s = s.replace(/(\d),(\d{3})\b/g, "$1 $2").replace(/\b((?:\d[\d ]*|a|an|one|two|three|four|five|six|seven|eight|nine|ten|many|a few|several) (?:years?|days?|weeks?|months?|hours?|minutes?)) ago\b/gi, "xxnfor $1 xxnsiden");  // ten years ago = logi jagi áigi
   // Suunnat: turn left = jorgal gurutbeallái, on the right = olgešbealde
   s = s.replace(/\b(turn|turns|turned|go|goes|went|drive|drives|drove|walk|walks|walked) (left|right)\b/gi, (m0, v, d) => `${v} xxsme${/left/i.test(d) ? "gurut" : "olgeš"}beallái`).replace(/\b(?:on|to) the (left|right)(?: side)?\b/gi, (m0, d) => `xxsme${/left/i.test(d) ? "gurut" : "olgeš"}bealde`);
-  s = s.replace(/\bnext to\b/gi, "xxnved xxnsiden xxnav");
+  s = s.replace(/\bnext to\b/gi, "xxnved xxnsiden xxnav").replace(/\binstead of\b/gi, "xxni xxnstedet xxnfor")
+    // in our house: ei "i vår" = tänä keväänä; hiukset vuokta, eläimen karva guolga; come to me = mu lusa; I think my dog is = I think that … (B170-084, -086)
+    .replace(/\bin our(?= [a-z])/gi, "xxni xxnvårt").replace(/\blong hair\b/gi, "xxnlangt hair").replace(/\b(have|has|had|with) long (?=[a-z]+s\b)/gi, "$1 xxnlange ")
+    .replace(/\bhair\b/gi, (m, o, all) => (/\b(dogs?|cats?|animals?|reindeer|horses?|cows?|sheep|fox(?:es)?|bears?|fur)\b/i.test(all) ? m : "xxnhår"))
+    .replace(/\b(come|comes|came|coming) to (me|you|him|her|us|them)(?=\s*(?:[.,!?]|$| (?:tomorrow|today|now|soon|again|on|at|and)\b))/gi, (m, v, p) => `${v} xxsme${{ __proto__: null, me: "mu", you: "du", him: "su", her: "su", us: "min", them: "sin" }[p.toLowerCase()]} xxsmelusa`)
+    .replace(/\b(I|you|we|they|he|she) (think|know|believe|hope|say|said|knew|thought|thinks|knows|says|hopes) (?=(?:my|your|his|her|our|their|the) (?:[a-z]+ )?[a-z]+ (?:is|was|are|were|has|had|will|can|comes|came|lives|likes)\b)/gi, "$1 $2 that ");
   // in five minutes (tuleva) = viđa minuhta geahčen
   if (/\b(will|'ll|going to|shall)\b/i.test(s) || /^\s*(?:i'll|we'll)/i.test(s)) s = s.replace(/\bin (\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty) (minutes?|hours?|days?|weeks?|months?|years?)\b/gi, (m0, n, u) => `xxnom ${n} xxn${({ __proto__: null, minute: "minutt", minutes: "minutter", hour: "time", hours: "timer", day: "dag", days: "dager", week: "uke", weeks: "uker", month: "måned", months: "måneder", year: "år", years: "år" })[u.toLowerCase()]}`);
   // Viikonpäivät: on Saturday = lávvardaga, on Saturdays = lávvardagaid (generaattorin muodot)
@@ -742,6 +747,9 @@ function lauseEnTranslate(text, choice) {
   // We close at five = Mii giddet (kauppa, toimisto; ovi ja ikkuna = gokčat)
   text = String(text || "").replace(/^(\s*(?:we|they) )close(?= (?:at|on|early|late|now|today|tomorrow|soon)(?!\p{L}))/iu, "$1xxsmegiddet");
   text = String(text || "").replace(/^(\s*(?:is|are|was|were) (?:the|my|your|his|her|our|their|it|this|that) ?(?:\p{L}+ )?)cold(?=\s*\?)/iu, "$1xxnkald").replace(/^(\s*(?:is (?:it|this|that)|(?:it|this|that) is|it's) )fish soup(?=\s*[.!?]*\s*$)/iu, "$1xxsmeguollemálli");
+  text = text.replace(/(?<!\p{L})((?:like|likes|liked|love|loves|loved) )?((?:eat|eats|ate|eating|make|makes|made|making|cook|cooks|cooked|cooking|want|wants|buy|bought) )?((?:the|some|a) )?fish soup(?!\p{L})/giu, (m, l, v, d) => `${l || ""}${v || ""}${l || v ? "" : d || ""}xxsmeguollem${l && !v ? "állái" : v ? "áli" : "álli"}`);  // I like fish soup = Mun liikon guollemállái (oli guollái máli)
+  // Happy New Year to everyone! = Buorre ođđa jahki buohkaide! (oli Ilolaš New-Year; kuten norjassa ja suomessa)
+  { const g = /^(\s*)(happy new year|merry christmas)(?: to (everyone|everybody|all|you all|all of you|you))(\s*[.!]*\s*)$/iu.exec(text); if (g) return `${g[1]}${/^m/i.test(g[2]) ? "Buorit juovllat" : "Buorre ođđa jahki"} ${/^you$/i.test(g[3]) ? "dutnje" : "buohkaide"}${g[4]}`; }
   // See you on Friday! = Oaidnalit bearjadaga (kuten Nähdään; ei "näin sinut")
   text = String(text || "").replace(/^(\s*)see you(?=\s+(?:on|at|in|next|the day after|this|there|here|xxsme))/iu, "$1xxsmeOaidnalit");
   // It costs five euros = Máksá vihtta euro (tekijä it, ei viisi euroa: oli mákset); This costs = Dát máksá
