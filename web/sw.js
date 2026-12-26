@@ -1,6 +1,6 @@
 /* Service worker: sovellus ja sanakirja toimivat ilman verkkoyhteyttä ensimmäisen käynnin jälkeen.
    Kun tiedostoja päivitetään, kasvata VERSION, jolloin selaimet hakevat uudet tiedostot. */
-const VERSION = "satni-v1417";  // v1417: testipalvelimen nimi pois koodista (SATNI_LOCAL_AUDIO, käyttäjä 25.12.); v1412: oman kielen harjoitusäänet tallentaa vain sw.js (päivityksen jälkeinen jumi, 25.12.); v1409: vahvistamattomat englannin- ja suomennokset pois sanakirjasta, merkityt ehdotukset takaisin (käyttäjä 25.12.); v1408: käskyt lauseen keskellä (Kom hit, men ikke løp = ale viega; go to sleep = mana), og snakker ikke = ja eai hála, eivätkä/äläkä, Be careful; v1405: Lause: If you are tired, do not drive = ale vuoje; så vi ikke så noe = eat oaidnán (25.12.); v1404: englannin käsky Do not go out! = Ale mana olggos! (ennen "Ale jáddat!"); v1403: 1.6.3: 1.6.2:n jälkeen löydetyt virheet korjattu (lauseiden kielto, verkkokatko, haku, kuva, englannin puutteet) (25.12.)
+const VERSION = "satni-v1472";  // v1472: haku nb: ilman saamen kirjaimia kirjoitettu saamen sana ennen norjan päätteen poistoa (manna = mánná, B170-078); v1470: 1.6.4: haun ensimmäinen osuma, nopea Enter, englannin pronominit, haku ilman saamen kirjaimia, kääntäjä saameen, "constructor", ei äänihakuja ilman verkkoa. v1417: testipalvelimen nimi pois koodista (SATNI_LOCAL_AUDIO, käyttäjä 25.12.); v1412: oman kielen harjoitusäänet tallentaa vain sw.js (päivityksen jälkeinen jumi, 25.12.); v1409: vahvistamattomat englannin- ja suomennokset pois sanakirjasta, merkityt ehdotukset takaisin (käyttäjä 25.12.); v1408: käskyt lauseen keskellä (Kom hit, men ikke løp = ale viega; go to sleep = mana), og snakker ikke = ja eai hála, eivätkä/äläkä, Be careful; v1405: Lause: If you are tired, do not drive = ale vuoje; så vi ikke så noe = eat oaidnán (25.12.); v1404: englannin käsky Do not go out! = Ale mana olggos! (ennen "Ale jáddat!"); v1403: 1.6.3: 1.6.2:n jälkeen löydetyt virheet korjattu (lauseiden kielto, verkkokatko, haku, kuva, englannin puutteet) (25.12.)
 // v1362: 1.6.2: Kuva ei jumita suomenkielisellä kuvalla (B170-004), Árvitin pysäytetty lomake ei kaada (24.12.)
 // v1354: Tietoja-sivun tietosuojaosaan Safe Browsing -kappale ja linkki tietosuojasivulle (käyttäjä 23.12.)
 // v1353: swBlob odottaa avainlistan, kun tarkka osoite ei löydä ladatun tason sanaa (vanhalla osoitteella ladatut leikkeet)
@@ -141,6 +141,7 @@ const MANIFEST = "audio/manifest.json";
 async function syncAudio(files) {
   const ac = await caches.open(AUDIO_CACHE);
   const man = await fetch(new Request(MANIFEST, { cache: "reload" })).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!man) return;  // ei verkkoa: muuten jokainen käynnistys yritti hakea kaikki noin 10 000 ääntä uudelleen (yötesti 26.12.)
   const old = await ac.match(MANIFEST).then((r) => (r ? r.json() : {})).catch(() => ({}));
   const rel = (u) => new URL(u, self.registration.scope).href.slice(self.registration.scope.length);
   if (man) for (const req of await ac.keys()) {

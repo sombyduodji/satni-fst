@@ -3,6 +3,14 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.4 — 2026-12-26
+
+- **Search:** everyday words open the right word first. *cat* now opens *bussá*, *church* *girku* and *hand* *giehta*. Inflected forms open the same word as the base form (Finnish *joen* → *johka*, Norwegian *barna* → *mánná*), and ordinary words come before names that look the same (Norwegian *døra* → *uksa*).
+- **Search:** pressing Enter quickly opens the same word as waiting for the suggestions. English *my*, *their*, *she* and *him* open the right pronoun, and Sámi words typed without Sámi letters are found more often (*cuojahit* → *čuojahit*).
+- **Sentence, into North Sámi:** many everyday sentences are now right from Finnish, Norwegian and English: names (*wait for Biret* → *vuordit Bireha*), weekdays, *my own*, *each other*, *without me*, and two nouns that belong together. *Bag* is now *lávka* or *seahkka* instead of *busse*, which usually means a bus.
+- **Sentence:** the word *constructor* no longer breaks the translation.
+- **Web app:** starting without a connection no longer tries to download all the sounds again.
+
 ## 1.6.3 — 2026-12-25
 
 - **Lause (sentences):** a *not* no longer disappears from the Sámi translation. *Røyk ikke her!* or *She had no friends* could come out as the opposite; now *Ale borggut dáppe!* and *Sus eai lean ustibat.* Also corrected: *Have you read…*, *Why did you not…*, *I want to work*, *so tired that he cannot…*, *got married*, *Can I pay by card?* and many other everyday sentences, in both directions and all three languages.

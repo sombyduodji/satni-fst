@@ -3,6 +3,14 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.6.4 — 2026-12-26
+
+- **Søk:** hverdagsord åpner riktig ord først. Bøyde former åpner samme ord som grunnformen (*barna* → *mánná*, *spiser* → *borrat*, finsk *joen* → *johka*), og vanlige ord kommer før navn som ser like ut (*døra* → *uksa*, *været* → *dálki*). Engelsk *cat* åpner nå *bussá* og *church* *girku*.
+- **Søk:** et raskt trykk på Enter åpner samme ord som når du venter på forslagene. Engelsk *my*, *their*, *she* og *him* åpner riktig pronomen, og samiske ord skrevet uten samiske bokstaver blir oftere funnet (*cuojahit* → *čuojahit*).
+- **Setning, til nordsamisk:** mange hverdagssetninger blir nå riktige fra finsk, norsk og engelsk: navn (*vente på Biret* → *vuordit Bireha*), ukedager, *min egen*, *hverandre*, *uten meg* og sammensatte ord. *Pose* er nå *seahkka* og engelsk *bag* *lávka* i stedet for *busse*, som vanligvis betyr en buss.
+- **Setning:** ordet *constructor* ødelegger ikke lenger oversettelsen.
+- **Nettappen:** oppstart uten nett prøver ikke lenger å laste ned alle lydene på nytt.
+
 ## 1.6.3 — 2026-12-25
 
 - **Setning:** et *ikke* forsvinner ikke lenger i den samiske oversettelsen. *Røyk ikke her!* eller *Hun hadde ingen venner* kunne bli det motsatte; nå *Ale borggut dáppe!* og *Sus eai lean ustibat.* Også rettet: *Glem ikke…*, *Hvem har bil?*, *Jeg vil ikke ha kaffe*, *ble gift*, *virker ikke* og mange andre hverdagssetninger, begge veier og på alle tre språk.

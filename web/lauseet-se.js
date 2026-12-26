@@ -55,9 +55,9 @@ const SEG = {
   spiehkastit spiehkkasit studeret stuđeret suddat ságastallat unnut veallát vuhttot váccašit váilut vánddardit ássat ávkašuvvat áŋgiruššat
   čoahkkimastit čohkkát čuodjat čuožžilit čuožžut čuččodit`.trim().split(/\s+/)),
 };
-const SEG_LEAT = { lea: "leat", lei: "ledje", leai: "ledje", "leago": "leatgo", livčče: "livčče" };
-const SEG_DET = { dat: "dan", "dát": "dán", diet: "dien", duot: "duon", okta: "ovtta" }, SEG_DET_PL = { dat: "daid", "dát": "dáid", diet: "dieid", duot: "duoid" };
-const SEG_TIME = { "čakčan": "čavčča", "giđđan": "giđa", geassin: "geasi", "dálvin": "dálvvi", idjan: "ija", eahkedin: "eahkeda", "iđđedin": "iđida", vahkkun: "vahku" };
+const SEG_LEAT = { __proto__: null, lea: "leat", lei: "ledje", leai: "ledje", "leago": "leatgo", livčče: "livčče" };
+const SEG_DET = { __proto__: null, dat: "dan", "dát": "dán", diet: "dien", duot: "duon", okta: "ovtta" }, SEG_DET_PL = { dat: "daid", "dát": "dáid", diet: "dieid", duot: "duoid" };
+const SEG_TIME = { __proto__: null, "čakčan": "čavčča", "giđđan": "giđa", geassin: "geasi", "dálvin": "dálvvi", idjan: "ija", eahkedin: "eahkeda", "iđđedin": "iđida", vahkkun: "vahku" };
 const SEG_NUM = /^(guokte|golbma|njeallje|vihtta|guhtta|čieža|gávcci|ovcci|logi|guoktenuppelohkái|čuohti|duhát|máŋga|moadde|\d{1,4})$/;
 const SEG_TIMEN = /(árga|bárga|dat|beaivi|diibmu|jahki|vahkku|mánnu|idja|eahket|iđit|bearjadat|čakča|giđđa|geassi|dálvi|boddu|áigi)$/;
 const SEG_CACHE = new Map();
@@ -155,7 +155,7 @@ function smeGrammar1(text) {
   });
   // 5c. Lukusana taipuu pääsanan mukana: viđa minuhtas, golmma gearddi
   if (on("num")) W.forEach((x, i) => {
-    const G = { okta: "ovtta", guokte: "guovtti", golbma: "golmma", njeallje: "njealji", vihtta: "viđa", guhtta: "guđa", "čieža": "čieža", gávcci: "gávcci", ovcci: "ovcci", logi: "logi" }[x.l], n = W[i + 1];
+    const G = { __proto__: null, okta: "ovtta", guokte: "guovtti", golbma: "golmma", njeallje: "njealji", vihtta: "viđa", guhtta: "guđa", "čieža": "čieža", gávcci: "gávcci", ovcci: "ovcci", logi: "logi" }[x.l], n = W[i + 1];
     if (!G || !n || n.un || brk(i) || !isPos(n, "N")) return;
     if (only(n, /^Sg\+(Loc|Ill|Com)$/) || x.l !== "guokte" && n.l === "gearddi") put(x, G);
   });
@@ -186,7 +186,7 @@ function smeGrammar1(text) {
   });
   // 9. Osoittava pronomini ja buorre taipuvat pääsanan mukaan: daid girjjiid, buorit biktasat, buori bargui
   if (on("agr")) W.forEach((x, i) => {
-    const D = { dat: ["dat", "dan", "daid"], dan: ["dat", "dan", "daid"], "dát": ["dát", "dán", "dáid"], "dán": ["dát", "dán", "dáid"], diet: ["diet", "dien", "dieid"], dien: ["diet", "dien", "dieid"], duot: ["duot", "duon", "duoid"], duon: ["duot", "duon", "duoid"], buorre: ["buorre", "buori", "buriid"], buori: ["buorre", "buori", "buriid"] }[x.l];
+    const D = { __proto__: null, dat: ["dat", "dan", "daid"], dan: ["dat", "dan", "daid"], "dát": ["dát", "dán", "dáid"], "dán": ["dát", "dán", "dáid"], diet: ["diet", "dien", "dieid"], dien: ["diet", "dien", "dieid"], duot: ["duot", "duon", "duoid"], duon: ["duot", "duon", "duoid"], buorre: ["buorre", "buori", "buriid"], buori: ["buorre", "buori", "buriid"] }[x.l];
     if (!D || brk(i)) return;
     let j = i + 1; while (W[j] && j < i + 3 && !brk(j) && !W[j].un && has(W[j], /Attr$/) && !isPos(W[j], "N")) j++;
     const n = W[j]; if (!n || n.un || n.name || !n.an.length || !n.an.every((a) => a.pos === "N")) return;
@@ -196,7 +196,7 @@ function smeGrammar1(text) {
     else if (only(n, /^Sg\+(Acc|Gen|Loc|Ill)$/) && x.l === D[0]) put(x, D[1]);
   });
   // 10. Persoonapronomini + leat: Dát lea, mun lean, sii ledje
-  const LP = { mun: ["lean", "ledjen"], don: ["leat", "ledjet"], son: ["lea", "lei"], mii: ["leat", "leimmet"], dii: ["lehpet", "leiddet"], sii: ["leat", "ledje"], dat: ["lea", "lei"], "dát": ["lea", "lei"] };
+  const LP = { __proto__: null, mun: ["lean", "ledjen"], don: ["leat", "ledjet"], son: ["lea", "lei"], mii: ["leat", "leimmet"], dii: ["lehpet", "leiddet"], sii: ["leat", "ledje"], dat: ["lea", "lei"], "dát": ["lea", "lei"] };
   if (on("pron")) W.forEach((x, i) => {
     const p = LP[x.l], v = W[i + 1]; if (!p || !v || brk(i)) return;
     const k = /^(lea|lean|leat|lehpet)$/.test(v.l) ? 0 : /^(lei|ledjen|ledjet|leimmet|leiddet)$/.test(v.l) ? 1 : -1; if (k < 0 || v.l === p[k]) return;
@@ -206,7 +206,7 @@ function smeGrammar1(text) {
   });
   // 11. Mus lea lohkan = mun lean lohkan (I have read)
   if (on("have")) W.forEach((x, i) => {
-    const s = { mus: ["mun", "lean"], dus: ["don", "leat"], sus: ["son", "lea"], mis: ["mii", "leat"], dis: ["dii", "lehpet"], sis: ["sii", "leat"] }[x.l], v = W[i + 1], y = W[i + 2]; if (!s || !v || !y || v.l !== "lea" || brk(i) || brk(i + 1)) return;
+    const s = { __proto__: null, mus: ["mun", "lean"], dus: ["don", "leat"], sus: ["son", "lea"], mis: ["mii", "leat"], dis: ["dii", "lehpet"], sis: ["sii", "leat"] }[x.l], v = W[i + 1], y = W[i + 2]; if (!s || !v || !y || v.l !== "lea" || brk(i) || brk(i + 1)) return;
     const a = y.an.length && (y.l === "lohkat" || y.an.every((q) => q.pos === "V")) && y.an.find((q) => /^Ind\+Pr[st]\+Sg3$|^PrfPrc$/.test(q.tag) || y.l === "lohkat" && q.tag === "Inf"); if (!a || a.lemma === "leat") return;
     const f = segForm(a.id, "PrfPrc"); if (!f) return; put(x, s[0]); put(v, s[1]); put(y, f);
   });
@@ -224,7 +224,7 @@ function smeGrammar1(text) {
     const v = verbAt(x); if (!v || !DITR.test(v.lemma) || !x.an.every((a) => a.pos === "V")) return;
     let j = i + 1; if (W[j] && PN.test(W[j].l) && !brk(i)) j++;
     const n = W[j], nn = W[j + 1]; if (!n || cl[j] !== cl[i] || brk(i)) return;
-    const P = { mu: "munnje", du: "dutnje", su: "sutnje", min: "midjiide", din: "didjiide", sin: "sidjiide" }[n.l];
+    const P = { __proto__: null, mu: "munnje", du: "dutnje", su: "sutnje", min: "midjiide", din: "didjiide", sin: "sidjiide" }[n.l];
     const J = /^(mu|du|su|min|din|sin)$/.test(n.l) && nn && !brk(j) && nn.an.find((q) => q.pos === "N" && /^(Sg|Pl)\+(Acc|Gen)$/.test(q.tag) && HUM.test(q.lemma)), J2 = W[j + 2];
     if (J && J2 && !brk(j + 1) && (/^(visot|buot|juoidá)$/.test(J2.l) || isPos(J2, "N") && has(J2, /^(Sg|Pl)\+Acc$/))) { const f = segForm(J.id, J.tag.slice(0, 3) + "Ill"); if (f) { put(nn, f); return; } }
     if (P) { const free = !nn || brk(j) || cl[j + 1] !== cl[j] || !(isPos(nn, "N") && !has(nn, /^(Sg|Pl)\+Acc$/) || isPos(nn, "Po") || has(nn, /Attr$/) || nn.un || has(nn, /^(Sg|Pl)\+(Gen|Acc)$/)); if (free) put(n, P); return; }
@@ -241,7 +241,7 @@ function smeGrammar1(text) {
   });
   // 15. boahtte vahku, mannan mánu (aika genetiivissä); leat vuordán diimmu
   if (on("time2")) W.forEach((x, i) => {
-    const G = { vahkus: "vahku", "mánus": "mánu", jagis: "jagi", geasis: "geasi", vahkkui: "vahku", jahkái: "jagi" }[x.l];
+    const G = { __proto__: null, vahkus: "vahku", "mánus": "mánu", jagis: "jagi", geasis: "geasi", vahkkui: "vahku", jahkái: "jagi" }[x.l];
     if (G && /^(boahtte|mannan|diibmá|juohke)$/.test(W[i - 1]?.l || "") && !brk(i - 1)) put(x, G);
     if (x.l === "diimmus" && /^(vuordán|bargan|orron|čohkkán|vázzán|vuodján)$/.test(W[i - 1]?.l || W[i - 2]?.l || "") | (x.l === "diimmus" && /^(vuordán|bargan)$/.test(W[i - 2]?.l || ""))) put(x, "diimmu");
   });
@@ -253,7 +253,7 @@ function smeGrammar1(text) {
   });
   // 17. eat mana mii -> eat mana; smávva gilis -> unna gilis; vuolgit … vai ohcat -> ohcat
   if (on("misc")) W.forEach((x, i) => {
-    const ng = { mun: "in", don: "it", mii: "eat", dii: "ehpet" }[x.l];
+    const ng = { __proto__: null, mun: "in", don: "it", mii: "eat", dii: "ehpet" }[x.l];
     if (ng && i > 1 && W[i - 2].l === ng && has(W[i - 1], /ConNeg$/) && !brk(i - 1) && !brk(i - 2)) { x.w = ""; W[i - 1].gap = x.gap && x.gap !== " " ? "" : " "; if (x.gap === " ") x.gap = ""; return; }
     if (x.l === "buoridit" && i && (i === W.length - 1 || brk(i)) && W.slice(0, i).some((y) => has(y, /^Inf$/) || y.an.some((q) => q.pos === "V" && FIN.test(q.tag))) && !/^(sáhttá|sáhttit|galgá|galgat|áigu|áigut|ferte|fertet|ja|háliida|háliidit)$/.test(W[i - 1].l)) put(x, "buorebut");
     if (x.l === "smávva" && !brk(i) && only(W[i + 1], /^Sg\+/) && isPos(W[i + 1], "N")) put(x, "unna");
@@ -262,12 +262,12 @@ function smeGrammar1(text) {
   });
   // 17b. dás jogas -> dán jogas; ... lei ovdal go. -> ovdal; veahkehit dii -> din; čoahkkin álggaha diibmu -> álgá; vaikko lea galmmas
   if (on("misc2")) W.forEach((x, i) => {
-    const D = { "dás": "dán", "dása": "dán", das: "dan", dasa: "dan" }[x.l], n = W[i + 1];
+    const D = { __proto__: null, "dás": "dán", "dása": "dán", das: "dan", dasa: "dan" }[x.l], n = W[i + 1];
     if (D && n && !brk(i) && isPos(n, "N") && only(n, /^Sg\+(Loc|Ill)$/)) put(x, D);
     if (x.l === "go" && i === W.length - 1 && W[i - 1]?.l === "ovdal") { x.w = ""; W[i - 1].gap = ""; }
-    const A = { mun: "mu", don: "du", son: "su", mii: "min", dii: "din", sii: "sin" }[x.l], v = i && !brk(i - 1) && W[i - 1].an.find((q) => q.tag === "Inf" && SEG.acc.has(q.lemma));
+    const A = { __proto__: null, mun: "mu", don: "du", son: "su", mii: "min", dii: "din", sii: "sin" }[x.l], v = i && !brk(i - 1) && W[i - 1].an.find((q) => q.tag === "Inf" && SEG.acc.has(q.lemma));
     if (A && v && (!n || brk(i) || cl[i + 1] !== cl[i] || isPos(n, "Adv") && !verbAt(n)) && W.slice(0, i - 1).some((y, q) => cl[q] === cl[i] && isNom(y))) put(x, A);
-    if (/^álggah(a|ii|it)$/.test(x.l) && (!n || brk(i) || /^(diibmu|dál|odne|ihttin|ikte|fargga)$/.test(n.l) || only(n, /^Sg\+Loc$/) && isPos(n, "N") && !W.slice(i + 1).some((y) => has(y, /^(Sg|Pl)\+Acc$/)))) put(x, { a: "álgá", ii: "álggii", it: "álget" }[/h(a|ii|it)$/.exec(x.l)[1]]);
+    if (/^álggah(a|ii|it)$/.test(x.l) && (!n || brk(i) || /^(diibmu|dál|odne|ihttin|ikte|fargga)$/.test(n.l) || only(n, /^Sg\+Loc$/) && isPos(n, "N") && !W.slice(i + 1).some((y) => has(y, /^(Sg|Pl)\+Acc$/)))) put(x, { __proto__: null, a: "álgá", ii: "álggii", it: "álget" }[/h(a|ii|it)$/.exec(x.l)[1]]);
     if (/^(leat|ledje)$/.test(x.l) && n && /^(vaikko|go|jus|ahte|danin)$/.test(W[i - 1]?.l || "") && has(n, /^Pl\+Nom$/) && isPos(n, "A") && (!isPos(n, "N") || /^galbmasat$/.test(n.l)) && (!W[i + 2] || /^(olgun|siste|odne|dál|ikte|dáppe|doppe)$/.test(W[i + 2].l))) { const a = n.an.find((q) => q.pos === "A"), f = a && segForm(a.id, "Sg+Nom"); if (f) { put(x, x.l === "leat" ? "lea" : "lei"); put(n, f); } }
     if (/^buohkaid$/.test(x.l) && W[i + 2]?.l === "eallima" && /^(mu|du|su|min|din|sin|iežas|iežan)$/.test(n?.l || "")) { put(x, "olles"); n.w = ""; n.gap = ""; }
   });
@@ -283,14 +283,50 @@ function smeGrammar1(text) {
       }
     }
     if (x.l === "go" && i && !brk(i - 1) && W[i - 1].an.some((q) => q.pos === "V" && q.lemma === "diehtit") && n && !/^(don|mun|son)$/.test(W[i - 1].l)) put(x, "goas");
-    if (/^(lea|lean|leat)$/.test(x.l) && W[i - 2]?.l === "go" && W[i - 3]?.l === "rájes" && n && /^(mánná|mánát|unni|nuorra|nuorat|unnin|nuorran)$/.test(n.l)) put(x, { lea: "lei", lean: "ledjen", leat: W[i - 1].l === "mii" ? "leimmet" : W[i - 1].l === "don" ? "ledjet" : "ledje" }[x.l]);
+    if (/^(lea|lean|leat)$/.test(x.l) && W[i - 2]?.l === "go" && W[i - 3]?.l === "rájes" && n && /^(mánná|mánát|unni|nuorra|nuorat|unnin|nuorran)$/.test(n.l)) put(x, { __proto__: null, lea: "lei", lean: "ledjen", leat: W[i - 1].l === "mii" ? "leimmet" : W[i - 1].l === "don" ? "ledjet" : "ledje" }[x.l]);
     if (x.l === "leat" && n && /^(árgges|iras|ballái|balus)$/.test(n.l) && W[i + 2] && isPos(W[i + 2], "N")) { const a = W[i + 2].an.find((q) => q.pos === "N" && /(Ill|Loc)$/.test(q.tag)), f = a && segForm(a.id, a.tag.slice(0, 3) + "Loc"); if (f) { put(x, "ballat"); n.w = ""; n.gap = ""; put(W[i + 2], f); } }
     if (x.l === "midjiide" && n && /^buohkaid$/.test(n.l) || x.l === "buohkaide" && n?.l === "mis" || x.l === "buot" && n?.l === "midjiide") { put(x, "midjiide"); put(n, "buohkaide"); }
-    if (/^(bahá|suhtas|suhttan)$/.test(x.l) && n && !brk(i) && LEAT.test(W[i - 1]?.l || "")) { const P = { mus: "munnje", muinna: "munnje", munnje: "munnje", dus: "dutnje", duinna: "dutnje", dutnje: "dutnje", sus: "sutnje", suinna: "sutnje", sutnje: "sutnje" }[n.l]; if (P) { put(x, "suhttan"); put(n, P); } }
+    if (/^(bahá|suhtas|suhttan)$/.test(x.l) && n && !brk(i) && LEAT.test(W[i - 1]?.l || "")) { const P = { __proto__: null, mus: "munnje", muinna: "munnje", munnje: "munnje", dus: "dutnje", duinna: "dutnje", dutnje: "dutnje", sus: "sutnje", suinna: "sutnje", sutnje: "sutnje" }[n.l]; if (P) { put(x, "suhttan"); put(n, P); } }
   });
+  // 17g. ovdal go mu, ovdal go Máhte -> ovdal mu; Gos guhkki lea dan? -> Man guhkki dat lea?; Galle olbmo bođii -> bohte (B170-064)
+  W.forEach((x, i) => {
+    const n = W[i + 1], y = W[i + 2]; if (x.l !== "ovdal" || n?.l !== "go" || !y || W[i + 3] && !brk(i + 2)) return;
+    if (/^(mu|du|su|min|din|sin|munno|dudno|sudno)$/.test(y.l) || y.l.length > 3 && segAn(y.l.charAt(0).toUpperCase() + y.l.slice(1)).some((q) => q.sub === "Prop" && /^Sg\+(Gen|Acc)$/.test(q.tag) && lauseNameId(q.lemma))) { n.w = ""; n.gap = ""; if (y.l.length > 3) y.w = y.l.charAt(0).toUpperCase() + y.l.slice(1); }
+  });
+  if (W[0].l === "gos" && /^(guhkki|allat)$/.test(W[1]?.l || "") && LEAT.test(W[2]?.l || "")) put(W[0], "man");
+  if (/^man$/.test(W[0].l) && W.length === 4 && /^(lea|lei)$/.test(W[2].l) && W[3].l === "dan" && isPos(W[1], "A")) { const v = W[2].l; put(W[2], "dat"); put(W[3], v); }
+  if (W[0].l === "galle" && W[1]?.l === "olbmo" && W[2] && (!W[3] || !isNom(W[3]))) { const a = W[2].an.find((q) => q.pos === "V" && /^Ind\+Pr[st]\+Sg3$/.test(q.tag)); if (a) put(W[2], segForm(a.id, a.tag.replace("Sg3", "Pl3"))); }
+  // 17i. Gean oaččui girji? -> Gii oaččui girjji? (kysytään tekijää, kun lauseessa ei ole muuta tekijää kuin perusmuotoinen esine)
+  if (W[0].l === "gean" && W.length === 3 && W[1].an.some((q) => q.pos === "V" && /^(oažžut|fidnet|oččodit|njiedjat|geahpedit|čivgat|háhkat|viežžat|buktit|oastit|vuovdit|čállit|lohkat|gávdnat|váldit|borrat|juhkat|suoládit)$/.test(q.lemma) && /Sg3$/.test(q.tag))) {
+    const o = W[2].an.find((q) => q.pos === "N" && q.sub !== "Prop" && q.tag === "Sg+Nom"), f = o && !W[2].name && !/^(eadni|áhčči|olmmoš|mánná|oahpaheaddji|gánda|nieida|bárdni|olmmái|nisu|doavttir|bussá|beana|ustit)$/.test(o.lemma) && (segForm(o.id, "Sg+Acc") || segForm(o.id, "Sg+Gen"));
+    if (f) { put(W[0], "gii"); put(W[2], f); }
+  }
+  // 17j. ballat, iras + nimi: Mun ballen Máhtes (ei Máhte, Máhttii); diehtit + ihminen = dovdat (In dovdda du vielja; B170-068)
+  W.forEach((x, i) => {
+    const y = W[i + 1]; if (!y || brk(i)) return;
+    if ((x.l === "iras" || x.an.some((q) => q.pos === "V" && q.lemma === "ballat")) && typeof lauseNameId === "function") { const a = segAn(y.w || y.l).find((q) => q.sub === "Prop" && /^Sg\+(Nom|Gen|Acc|Ill)$/.test(q.tag) && lauseNameId(q.lemma)) || segAn(y.l.charAt(0).toUpperCase() + y.l.slice(1)).find((q) => q.sub === "Prop" && /^Sg\+(Nom|Gen|Acc|Ill)$/.test(q.tag) && lauseNameId(q.lemma)), f = a && /^\p{Lu}/u.test(y.w || "") && segForm(a.id, "Sg+Loc"); if (f) y.w = f; }
+    const v = x.an.find((q) => q.pos === "V" && q.lemma === "diehtit" && !/Inf/.test(q.tag)); if (!v) return;
+    let j = i + 1; while (W[j] && !brk(j) && /^(mu|du|su|min|din|sin)$/.test(W[j].l)) j++;
+    const o = W[j]; if (!o || W[j + 1] && !brk(j) || !o.an.some((q) => q.pos === "N" && /^Sg\+(Acc|Gen)$/.test(q.tag) && /^(eadni|áhčči|oabbá|viellja|áhkku|ádjá|eahki|čeahci|ustit|ránnjá|oahpaheaddji|doavttir|olmmái|nisu|gánda|nieida|eamit|isit)$/.test(q.lemma))) return;
+    const d = segAn("dovdat").find((q) => q.lemma === "dovdat" && q.tag === "Inf"), f = d && segForm(d.id, v.tag); if (f) put(x, f);
+  });
+  // 17h. tulla, lähteä jonkun luota: boađán mu eatnis, Birehis -> mu eatni, Bireha luhtte (kuten -n luota; paikka ja sain Birehis ennallaan)
+  W.forEach((x, i) => {
+    const a = x.an.find((q) => /^Sg\+Loc$/.test(q.tag) && (q.pos === "N" && q.sub !== "Prop" || q.sub === "Prop" && x.name && typeof lauseNameId === "function" && lauseNameId(q.lemma))); if (!a || x.un || i < 1 || W[i + 1] && (brk(i) || W[i + 1].l === "ja")) return;
+    if (a.sub !== "Prop" && !/^(eadni|áhčči|oabbá|viellja|áhkku|ádjá|eahki|čeahci|siessá|muoŧŧá|ustit|skihpár|ránnjá|doavttir|doaktár|bátnedoavttir|oahpaheaddji|báhppa|eamit|isit|bárdni|nieida|irgi|moarsi)$/.test(a.lemma)) return;
+    let j = i - 1; while (j >= 0 && !brk(j) && cl[j] === cl[i] && (/^(mu|du|su|min|din|sin|iežan|iežat|iežas|dan|dán)$/.test(W[j].l))) j--;
+    if (j >= 0 && (brk(j) || cl[j] !== cl[i])) return;
+    while (j >= 0 && cl[j] === cl[i] && (PN.test(W[j].l) || W[j].name)) j--;
+    if (j < 0 || !W[j].an.some((q) => q.pos === "V" && /^(boahtit|vuolgit|mannat)$/.test(q.lemma)) || W[i + 1]?.l === "luhtte") return;
+    const g = segForm(a.id, "Sg+Acc") || segForm(a.id, "Sg+Gen"); if (!g) return; put(x, g); x.w = x.name ? x.w : g; x.w += " luhtte";
+  });
+  // Mun boađán dus -> du luhtte (tulla, lähteä jonkun luota)
+  W.forEach((x, i) => { const g = { __proto__: null, mus: "mu", dus: "du", sus: "su", mis: "min", dis: "din", sis: "sin" }[x.l]; if (!g || !i || brk(i - 1) || W[i + 1] && !brk(i) && !W[i + 1].an.some((q) => q.pos === "Adv") || !W[i - 1].an.some((q) => q.pos === "V" && /^(boahtit|vuolgit)$/.test(q.lemma) && !/Inf/.test(q.tag))) return; x.w = `${g} luhtte`; });
+  // 17e. Makkár + kohde + persoonapronomini + verbi: Makkár biilla don ostet? (kohde akkusatiivissa)
+  if (/^makkár$/.test(W[0].l) && W.length > 3 && PN.test(W[2].l) && !LEAT.test(W[3].l) && verbAt(W[3])) { const a = W[1].an.find((q) => q.pos === "N" && q.tag === "Sg+Nom"); if (a) put(W[1], segForm(a.id, /^(boađ|bohte|bođi|orr?[uo])/.test(W[3].l) ? "Sg+Loc" : /^(man[an]|vuolg|vulg)/.test(W[3].l) ? "Sg+Ill" : "Sg+Acc")); }
   // 17d. Modaaliverbi + persoonamuoto = infinitiivi: sáhtán veahkeha -> veahkehit, háliida oastá -> oastit
   if (on("modal")) W.forEach((x, i) => {
-    const v = x.an.find((q) => q.pos === "V" && /^(sáhttit|galgat|fertet|háliidit|áigut|máhttit|berret|dárbbašit|nagodit|geahččalit|lohpidit|mearridit)$/.test(q.lemma) && (FIN.test(q.tag) || /ConNeg$/.test(q.tag))); if (!v || x.an.some((q) => /^(Adv|Pcle|Pron|CC|CS)$/.test(q.pos))) return;
+    const v = x.an.find((q) => q.pos === "V" && /^(sáhttit|galgat|fertet|háliidit|áigut|máhttit|berret|dárbbašit|nagodit|geahččalit|lohpidit|mearridit)$/.test(q.lemma) && (FIN.test(q.tag) || /ConNeg$/.test(q.tag))); if (!v || x.an.some((q) => /^(Adv|Pcle|Pron|CC|CS)$/.test(q.pos)) || /^\p{Lu}/u.test(x.w) && typeof lauseNameId === "function" && lauseNameId(x.w)) return;  // Máhtte oastá biilla (nimi, ei máhttit)
     let j = i + 1; while (W[j] && j < i + 4 && !brk(j - 1) && cl[j] === cl[i] && !verbAt(W[j]) && (isPos(W[j], "Adv") || isPos(W[j], "Pcle") || PN.test(W[j].l))) j++;
     const n = W[j]; if (!n || brk(j - 1) || cl[j] !== cl[i] || has(n, /^Inf$/) || !n.an.length || !n.an.every((q) => q.pos === "V" || q.pos === "N" && /^oastá$/.test(n.l))) return;
     const a = n.an.find((q) => /^Ind\+Prs\+Sg3$/.test(q.tag)), f = a && a.lemma !== "leat" && segForm(a.id, "Inf"); if (f) put(n, f);
@@ -314,7 +350,7 @@ function smeGrammar1(text) {
     if (/^(gos|goas|gosa|manne|mo|movt|maid|man)$/.test(x.l) && n && !brk(i) && /go$/.test(n.l) && !/^(go|leago|iigo)$/.test(n.l) && (i === 0 || /^(ja|muhto)$/.test(p?.l || "")) && !n.an.some((q) => q.pos !== "V")) { put(n, n.w.replace(/go$/, "")); if (W[i + 2] && !brk(i + 1) && /^(don|mun|son|mii|dii|sii)$/.test(W[i + 2].l)) { const a = n.w; put(n, W[i + 2].w); put(W[i + 2], a); } }
     if (/^(gii|mii|geat|guhte)$/.test(x.l) && i && n && !brk(i) && /\p{L}{3}go$/u.test(n.l) && !n.name && n.an.every((q) => q.pos === "V") && !/^\s*\?/.test(n.gap || "")) put(n, n.w.replace(/go$/, ""));
     // vuosttas ođđajagimánu(s) -> ođđajagimánu vuosttaš beaivvi; ođđajagemánu ovddemusas beaivin -> sama
-    { const MON = /^(ođđajag[ei]mán|guovvamán|njukčamán|cuoŋománn?|miessemán|geassemán|suoidnemán|borgemán|čakčamán|golggotmán|skábmamán|juovlamán)n?u(s|in)?$/, ORD = { vuosttas: "vuosttaš", "vuosttaš": "vuosttaš", ovddemusas: "vuosttaš", nuppi: "nuppi", nubbi: "nuppi", "goalmmát": "goalmmát", "njealját": "njealját", "viđát": "viđát", "guđát": "guđát" };
+    { const MON = /^(ođđajag[ei]mán|guovvamán|njukčamán|cuoŋománn?|miessemán|geassemán|suoidnemán|borgemán|čakčamán|golggotmán|skábmamán|juovlamán)n?u(s|in)?$/, ORD = { __proto__: null, vuosttas: "vuosttaš", "vuosttaš": "vuosttaš", ovddemusas: "vuosttaš", nuppi: "nuppi", nubbi: "nuppi", "goalmmát": "goalmmát", "njealját": "njealját", "viđát": "viđát", "guđát": "guđát" };
       const bare = (w) => w.replace("jagemán", "jagimán").replace(/(mán)n?u(s|in)$/, "$1u").replace(/mánnu$/, "mánu");
       if (ORD[x.l] && n && !brk(i) && MON.test(n.l) && !/^beai/.test(W[i + 2]?.l || "")) { const o = ORD[x.l]; put(x, bare(n.l)); put(n, `${o} beaivvi`); }
       else if (MON.test(x.l) && n && !brk(i) && ORD[n.l] && /^beai(vin|vvis|vve|vi)$/.test(W[i + 2]?.l || "") && !LEAT.test(p?.l || "")) { put(x, bare(x.l)); put(n, ORD[n.l]); put(W[i + 2], "beaivvi"); } }
@@ -331,12 +367,12 @@ function smeGrammar1(text) {
     if (/^(eará|iežá)$/.test(x.l) && n && !brk(i) && isPos(n, "V") && has(n, /^(Inf|Ind\+Prs\+Pl3)$/) && !isPos(n, "N")) { put(x, "earát"); const a = n.an.find((q) => q.tag === "Inf"), f = a && segForm(a.id, "Ind+Prs+Pl3"); if (f) put(n, f); }
     if (x.l === "iežá" && n && has(n, /Pl3$/)) put(x, "earát");
     // Dat jahki lei hui galbma dálvi -> Dan jagi lei
-    if (x.l === "dat" && i === 0 && n && LEAT.test(W[2]?.l || "") && W.slice(3).some((y) => isPos(y, "N") && has(y, /^Sg\+Nom$/)) && !W.slice(3, 5).some((y) => /^(buorre|buoremus|guhkki|oanehaš|čáppat)$/.test(y.l))) { const f = { jahki: "jagi", beaivi: "beaivvi", geassi: "geasi", "dálvi": "dálvvi", eahket: "eahkeda", idja: "ija", "čakča": "čavčča", "giđđa": "giđa", vahkku: "vahku" }[n.l]; if (f) { put(x, "dan"); put(n, f); if (W[3]?.l === "dan" && !isPos(W[4] || { an: [] }, "N")) { W[3].w = ""; W[3].gap = ""; } } }
+    if (x.l === "dat" && i === 0 && n && LEAT.test(W[2]?.l || "") && W.slice(3).some((y) => isPos(y, "N") && has(y, /^Sg\+Nom$/)) && !W.slice(3, 5).some((y) => /^(buorre|buoremus|guhkki|oanehaš|čáppat)$/.test(y.l))) { const f = { __proto__: null, jahki: "jagi", beaivi: "beaivvi", geassi: "geasi", "dálvi": "dálvvi", eahket: "eahkeda", idja: "ija", "čakča": "čavčča", "giđđa": "giđa", vahkku: "vahku" }[n.l]; if (f) { put(x, "dan"); put(n, f); if (W[3]?.l === "dan" && !isPos(W[4] || { an: [] }, "N")) { W[3].w = ""; W[3].gap = ""; } } }
     // ahte lea duohta / jáhke dasa leat duohta -> ahte dat lea duohta
     if (/^(ahte|dasa)$/.test(x.l) && n && /^(lea|leat|lei)$/.test(n.l) && /^(duohta|riekta|vejolaš)$/.test(W[i + 2]?.l || "") && p && p.an.some((q) => q.pos === "V")) { put(x, "ahte"); put(n, n.l === "lei" ? "lei" : "lea"); n.w = `dat ${n.w}`; }
     // jearai mus jus mun háliidin / mu birra háliidan -> háliidango (mun)
     { const J = W.slice(Math.max(0, i - 2), i).some((y) => /^(jearai|jerren|jearan|jearrá|jerre|jearrat)$/.test(y.l));
-      const PT = { mun: "Sg1", don: "Sg2", son: "Sg3", mii: "Pl1", dii: "Pl2", sii: "Pl3" }, GP = { mu: "mun", du: "don", su: "son", min: "mii", din: "dii", sin: "sii" };
+      const PT = { __proto__: null, mun: "Sg1", don: "Sg2", son: "Sg3", mii: "Pl1", dii: "Pl2", sii: "Pl3" }, GP = { __proto__: null, mu: "mun", du: "don", su: "son", min: "mii", din: "dii", sin: "sii" };
       const v = W[i + 2], fin = (vb, sb) => { const a = vb.an.find((q) => q.pos === "V" && FIN.test(q.tag)) || vb.an.find((q) => q.pos === "V"); if (!a) return null; const has1 = vb.an.some((q) => q.pos === "V" && FIN.test(q.tag) && q.tag.endsWith(PT[sb])); return has1 ? vb.l : segForm(a.id, `Ind+Prs+${PT[sb]}`); };
       if (J && x.l === "jus" && n && PT[n.l] && v && isPos(v, "V") && !/go$/.test(v.l)) { const f = fin(v, n.l); if (f) { const sb = n.l; put(x, `${f}go`); n.w = sb; v.w = ""; v.gap = ""; } }
       if (J && GP[x.l] && n?.l === "birra" && v && isPos(v, "V")) { const f = fin(v, GP[x.l]); if (f) { put(n, GP[x.l]); put(x, `${f}go`); v.w = ""; v.gap = ""; } }
@@ -377,16 +413,22 @@ function smeGrammar1(text) {
     if (/^(dat|dan)$/.test(x.l) && n && !brk(i) && (p?.l === "sihkar" || W[i - 2]?.l === "nu" && p && (isPos(p, "A") || has(p, /^PrfPrc$/))) && (PN.test(n.l) || has(n, NOMN))) put(x, "ahte");
     if (/^(ledjen|lean)$/.test(x.l) && p && !brk(i - 1) && isPos(p, "N") && has(p, /^Sg\+Nom$/) && !W.some((y) => /^(mun|mon|ja)$/.test(y.l) && cl[W.indexOf(y)] === cl[i])) put(x, x.l === "ledjen" ? "lei" : "lea");
     if (x.l === "mii" && p?.l === "gii" && !brk(i - 1)) { x.w = ""; p.gap = x.gap && x.gap !== " " ? "" : " "; if (x.gap === " ") x.gap = ""; }
-    if (/^(vuossárgii|maŋŋebárgii|gaskavahkkui|duorastahkii|bearjadahkii|lávvordahkii|sotnabeaivái)$/.test(x.l) && !W.some((y) => /^(gitta|rádjái|maŋiduvvon|sirdojuvvon)$/.test(y.l) || y !== x && /(dat|daga|dagas|árga|árgga|árggas|bárgga|bárggas|bárga)$/.test(y.l))) put(x, { "vuossárgii": "vuossárgga", "maŋŋebárgii": "maŋŋebárgga", gaskavahkkui: "gaskavahku", duorastahkii: "duorastaga", bearjadahkii: "bearjadaga", "lávvordahkii": "lávvordaga", "sotnabeaivái": "sotnabeaivvi" }[x.l]);
-    { const PS = { mun: "Sg1", don: "Sg2", son: "Sg3", mii: "Pl1", dii: "Pl2", sii: "Pl3" }[x.l];  // mun borrat -> borren, borran
+    if (/^(vuossárgii|maŋŋebárgii|gaskavahkkui|duorastahkii|bearjadahkii|lávvordahkii|sotnabeaivái)$/.test(x.l) && !W.some((y) => /^(gitta|rádjái)$|^(maŋid|sirdi|sirdo|sirdá|sirdaš|sirde|fárr)/.test(y.l) || y !== x && /(dat|daga|dagas|árga|árgga|árggas|bárgga|bárggas|bárga)$/.test(y.l))) put(x, { __proto__: null, "vuossárgii": "vuossárgga", "maŋŋebárgii": "maŋŋebárgga", gaskavahkkui: "gaskavahku", duorastahkii: "duorastaga", bearjadahkii: "bearjadaga", "lávvordahkii": "lávvordaga", "sotnabeaivái": "sotnabeaivvi" }[x.l]);
+    { const PS = { __proto__: null, mun: "Sg1", don: "Sg2", son: "Sg3", mii: "Pl1", dii: "Pl2", sii: "Pl3" }[x.l];  // mun borrat -> borren, borran
       if (PS && n && !brk(i) && !/go$/.test(p?.l || "") && n.an.length && !n.an.some((q) => /^(Adv|A|Pron|Pcle|CC|CS|Po)$/.test(q.pos) || /Nom$/.test(q.tag)) && has(n, /^Inf$/) && !n.an.some((q) => q.tag.endsWith(PS)) && !W.some((y, q) => q !== i + 1 && cl[q] === cl[i] && (LEAT.test(y.l) || NEG.test(y.l) || y.an.some((z) => z.pos === "V" && FIN.test(z.tag))))) {
         const prt = W.some((y, q) => q < i && (/^(lei|ledje|ledjen|ledjet)$/.test(y.l) || y.an.length && y.an.every((z) => /^Ind\+Prt/.test(z.tag)))), a = n.an.find((q) => q.tag === "Inf"); put(n, segForm(a.id, `Ind+${prt ? "Prt" : "Prs"}+${PS}`)); } }
     if (x.l === "miella" && n && n.an.some((q) => q.lemma === "bossut")) put(x, "biegga");
   });
   // 18. oma: [omaa] iežas giela -> iežas; sin [own] -> iežaset; monikon omistaja: mánáin … iežaset
   if (on("own")) W.forEach((x, i) => {
+    // mitt eget hus: mu iežas viesus -> iežan viesus; omassa talossani: [omassa] mu viesus, oapmi mu viessu -> iežan
+    { const R = { __proto__: null, mu: "iežan", du: "iežat", min: "iežamet", din: "iežadet", sin: "iežaset", su: "iežas" }, p = W[i - 1], n = W[i + 1];
+      const cap = (a, r) => (/^\p{Lu}/u.test(a) ? r[0].toUpperCase() + r.slice(1) : r);
+      if (x.l === "iežas" && R[p?.l] && n && !brk(i)) { put(x, cap(p.w, R[p.l])); p.w = ""; p.gap = ""; }
+      else if (R[n?.l] && W[i + 2] && !brk(i) && (/^\[?(oma\p{L}*|omi\p{L}*)\]?$/iu.test(x.w) || x.l === "oapmi")) { put(n, i ? R[n.l] : cap("A", R[n.l])); if (i) n.w = n.l; x.w = ""; x.gap = ""; }
+    }
     if (/^\[(oma\p{L}*|omi\p{L}*|own|eg(en|et|ne))\]$/u.test(x.w)) {
-      const p = W[i - 1], n = W[i + 1], R = { mu: "iežan", du: "iežat", su: "iežas", min: "iežamet", din: "iežadet", sin: "iežaset" }[p?.l];
+      const p = W[i - 1], n = W[i + 1], R = { __proto__: null, mu: "iežan", du: "iežat", su: "iežas", min: "iežamet", din: "iežadet", sin: "iežaset" }[p?.l];
       if (R) { put(p, R); p.gap = ""; x.w = ""; } else if (n && /^iež/.test(n.l)) { x.w = ""; x.gap = ""; }
     }
     if (x.l === "iežas" && !W.some((y, q) => q < i && /^(son|su|sus|juohke|juohkehaš)$/.test(y.l)) && W.some((y, q) => q < i && (/^(sii|sis)$/.test(y.l) || isPos(y, "N") && y.an.every((a) => /^Pl\+(Nom|Loc)$|^Sg\+Com$/.test(a.tag)) && has(y, /^Pl\+(Nom|Loc)$/) && /^(buot|)$/.test(q ? (W[q - 1].l === "buot" ? "buot" : q === 0 ? "" : "x") : "")))) put(x, "iežaset");
@@ -399,6 +441,26 @@ function smeGrammar1(text) {
     let j = i + 2; while (W[j] && j < i + 5 && cl[j] === cl[i] && !W[j].un && !brk(j) && !isPos(W[j], "N") && !isPos(W[j], "V")) j++;
     const y = W[j]; if (!y || y.un || cl[j] !== cl[i] || !isPos(y, "N") || !y.an.some((a) => a.pos === "N" && a.tag === "Pl+Nom") || y.an.some((a) => a.pos === "V" || a.pos === "Adv" || /^Sg\+(Nom|Gen|Acc)$/.test(a.tag)) || isPos(W[j + 1], "Po")) return;
     put(x, "eai"); W.forEach((z, q) => { if (q > i && cl[q] === cl[i] && z.l === "iige") put(z, "eaige"); });
+  });
+  // 21. lea lahka gávpi -> lea gávppi lahka: postpositio substantiivin perään, substantiivi genetiiviin (skuvlla lahka)
+  if (on("near")) W.forEach((x, i) => {
+    if (x.l !== "lahka" || !i || brk(i) || !isPos(W[i - 1], "V") && !/^(mun|don|son|mii|dii|sii)$/.test(W[i - 1].l)) return;
+    let j = i + 1; while (W[j] && j < i + 4 && !W[j].un && !brk(j) && !isPos(W[j], "N") && (isPos(W[j], "A") || /^(mu|du|su|min|din|sin|iežan|iežat|iežas|dan|dán|dat|dát|daid|dáid)$/.test(W[j].l))) j++;
+    const y = W[j]; if (!y || y.un || !isPos(y, "N") || isPos(y, "V") && !has(y, /^Sg\+(Nom|Gen)$/)) return;
+    const a = y.an.find((q) => q.pos === "N" && /^(Sg|Pl)\+(Nom|Gen|Acc)$/.test(q.tag)); if (!a) return;
+    const s = has(y, /^(Sg|Pl)\+Gen$/) ? y.w : segForm(a.id, a.tag.slice(0, 2) + "+Acc"); if (!s) return;
+    for (let k = i + 1; k < j; k++) if (/^(dat|dát)$/.test(W[k].l)) put(W[k], /^Pl/.test(a.tag) ? { __proto__: null, dat: "daid", "dát": "dáid" }[W[k].l] : { __proto__: null, dat: "dan", "dát": "dán" }[W[k].l]);
+    const ws = W.slice(i + 1, j).map((q) => q.w).concat(s); W.slice(i, j).forEach((q, k) => { q.w = ws[k]; q.l = q.w.toLowerCase(); q.an = segAn(q.w); }); y.w = y.l = "lahka"; y.an = segAn("lahka");
+  });
+  // 20. ii X iige Y: toinen kielto samassa persoonassa (sanakirjan esimerkit: Mii eat máhte lohkat eatge čállit, Sii eai máhte
+  // suomagiela, eaige eŋgelasgiela; In máhte njuiket, inge …), pronominin edellä sen persoonassa (Ii son inge mun boahtán)
+  if (on("nor")) W.forEach((x, i) => {
+    const NEG = /^(in|it|ii|ean|eahppi|eaba|eat|ehpet|eai)(go)?$/, P = { __proto__: null, mun: "in", mon: "in", don: "it", son: "ii", moai: "ean", doai: "eahppi", soai: "eaba", mii: "eat", dii: "ehpet", sii: "eai" };
+    let j = i - 1; while (j >= 0 && !NEG.test(W[j].l) && !/[;:]/.test(W[j].gap) && !/^(ahte|go|jus|muhto|vaikko)$/.test(W[j].l)) j--;
+    const m = j >= 0 && NEG.exec(W[j].l); if (!m) return;
+    if (x.l === "iige") { const s = P[W[i + 1]?.l] || m[1]; if (s !== "ii") put(x, s + "ge"); }
+    // eat máhte lohkat ja eat čállit -> eatge čállit
+    else if (x.l === m[1] && W[i - 1]?.l === "ja" && i - 1 > j) { W[i - 1].w = ""; W[i - 1].gap = ""; put(x, m[1] + "ge"); }
   });
   return (head + W.map((x) => x.w + x.gap).join("") + tail).replace(/ +([?!.,;:])/g, "$1");  // poistettu sana ei jätä väliä
 }

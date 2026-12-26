@@ -3,6 +3,14 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.4 — 2026-12-26
+
+- **Haku:** arkisanat avaavat ensin oikean sanan. Taivutusmuoto avaa saman sanan kuin perusmuoto (*joen* → *johka*, *veden* → *čáhci*, norjan *barna* → *mánná*), ja tavallinen sana tulee ennen samannäköistä nimeä. Englannin *cat* avaa nyt sanan *bussá* ja *church* sanan *girku*.
+- **Haku:** nopea Enter avaa saman sanan kuin ehdotusten odottaminen. Englannin *my*, *their*, *she* ja *him* avaavat oikean pronominin, ja ilman saamen kirjaimia kirjoitettu saamen sana löytyy useammin (*cuojahit* → *čuojahit*).
+- **Lause, pohjoissaameksi:** monet arkilauseet kääntyvät nyt oikein suomesta, norjasta ja englannista: nimet (*odottaa Biretiä* → *vuordit Bireha*), viikonpäivät, *oma*, *ilman minua* ja yhdyssanat. *Laukku* ja *kassi* ovat kaikilla kielillä *lávka* tai *seahkka* eivätkä *busse*, joka tarkoittaa yleensä bussia.
+- **Lause:** sana *constructor* ei enää sotke käännöstä.
+- **Verkkosovellus:** käynnistys ilman verkkoa ei enää yritä ladata kaikkia ääniä uudelleen.
+
 ## 1.6.3 — 2026-12-25
 
 - **Lause:** kielto ei enää katoa saamennoksesta. Esimerkiksi *Røyk ikke her!* tai *She had no friends* saattoi kääntyä päinvastaiseksi; nyt *Ale borggut dáppe!* ja *Sus eai lean ustibat.* Korjattu myös *ettei*-lauseet, *Voinko maksaa kortilla?*, *Mennään kotiin!*, *Päähäni sattuu* ja monta muuta arkilausetta molempiin suuntiin ja kaikilla kolmella kielellä.
