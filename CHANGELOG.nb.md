@@ -3,6 +3,18 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.6.6 — 2026-12-28
+
+- **Full lagringsplass:** hvis lagringsplassen på telefonen eller datamaskinen ble helt full, kunne appen miste egne lister, favoritter, innstillinger og andre lagrede data. Nå har appen en ekstra kopi på enheten og legger tilbake det som mangler, neste gang den starter. En melding sier fra når en endring ikke kunne lagres.
+- **Datamaskinversjonene:** de siste endringene lagres nå også når du lukker programmet rett etter en endring, og når systemet lukker det, for eksempel når du logger ut.
+- **Setning, til nordsamisk:** noen setninger fikk motsatt betydning. *Ta på deg jakken* er nå *Cokka jáhka*, *Ta av deg skoene* er *Nuola gápmagiid*, og engelsk *We have no more milk* er *Mis ii leat šat mielki*.
+- **Setning, til nordsamisk:** mange flertallsformer og dagligdagse ord er rettet: *øya* → *suolu*, *dyr og planter*, *Barn leker* → *Mánát stohket*, finsk *uutiset* → *ođđasat* og *häihin* → *heajaide*, engelsk *cats and dogs*, *experiences* og *works*. Også *større* og *størst*, *hverandre*, *kuldegrader* og finsk *Mihin aikaan?*
+- **Setning, fra nordsamisk:** *lea cuovkkas* er *er i stykker*, *lea buozus* er *er syk*, *Mus lea eará biila* er *Jeg har en annen bil*, og *Juovllat bohtet* er *Julen kommer*.
+- **Søk:** finsk *huomenta* finner *buorre iđit*, og engelsk *bird* åpner *loddi* først. Lange oversettelser i forslagene blir ikke lenger kuttet på smale telefoner.
+- **Dele tekst til appen:** en lang tekst fryser ikke lenger appen i flere sekunder når appen er på finsk.
+- **Ordkortet:** 🔈 ved siden av en betydning vises nå også på et kort som åpnes rett etter at appen starter. Med svært stor tekst får søkefeltet og knappene i vinduene plass på skjermen.
+- **Linux (AppImage):** de medfølgende systembibliotekene har de nyeste sikkerhetsrettelsene.
+
 ## 1.6.5 — 2026-12-26
 
 - **Nettappen:** favoritter og søkehistorikk forsvinner ikke lenger når appen er åpen i to faner, og språket skifter ikke tilbake.

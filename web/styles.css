@@ -318,6 +318,8 @@ html.view-open { overflow: hidden; }
   box-shadow: 0 10px 30px rgba(0, 0, 0, .15); max-height: 340px; overflow-y: auto;
 }
 .suggestions li { padding: 8px 10px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+.suggestions li:not(.sugg-recent):not(.sugg-loading) { flex-wrap: wrap; row-gap: 0; }  /* pitkä käännös seuraavalle riville, ei katkota (B170-116) */
+.suggestions li b, .suggestions li .trans { min-width: 0; overflow-wrap: anywhere; }
 .suggestions li.sugg-loading { color: var(--muted); font-size: 13px; cursor: default; pointer-events: none; }
 .sugg-ring { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid var(--line, rgba(127, 127, 127, .3)); border-top-color: var(--accent); animation: speak-spin .8s linear infinite; }
 .suggestions li .sugg-form { color: var(--muted); }
@@ -856,7 +858,8 @@ dialog {
   max-width: min(540px, calc(var(--vw, 100vw) - 32px)); padding: 24px 28px; overflow-wrap: break-word;
 }
 dialog::backdrop { background: rgba(0, 0, 0, .4); }
-.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.dialog-actions > button { max-width: 100%; white-space: normal; }
 /* ✕ ylänurkassa pitkissä ikkunoissa (Tietoa, Osallistu ja tue): pysyy näkyvissä vieritettäessä (UI-katselmus 10.12.) */
 .dlg-x-form { position: sticky; top: 4px; height: 0; display: flex; justify-content: flex-end; margin: -16px -20px 0 0; z-index: 2; }
 .dlg-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
@@ -3997,3 +4000,11 @@ main > .tabs-wrap + .panel { margin-top: 0; border-top-left-radius: 0; border-to
 
 /* Lause: teksti näyttää toiselta kieleltä -> käännös piiloon, kunnes suunta vaihdetaan (lauseet.js lauseSwitchNote, 18.12.) */
 .lause-wrongdir > #lause-fi, .lause-wrongdir > #lause-smeui { display: none !important; }
+.tr-say[hidden] { display: none; }
+/* Ikkunan painikkeiden teksti rivittyy (B170-119) */
+.vp-dlg .vp-btn.chip-btn, .vp-dlg .dialog-actions .chip-btn { white-space: normal; max-width: 100%; min-width: 0; padding: 6px clamp(6px, calc(var(--vw, 100vw) * .045), 14px); border-radius: 22px; overflow-wrap: anywhere; line-height: 1.25; }
+/* 200 %:n teksti puhelimessa: hakukenttä omalle rivilleen, pitkä linkki rivittyy (B170-127) */
+.tight2 .searchbar .search-box { flex: 1 1 100% !important; max-width: none; }
+.tight2 .link-pill { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.tight2 .vp-dlg .vp-btn.chip-btn { padding-left: 4px; padding-right: 4px; font-size: 12.5px; letter-spacing: -.01em; }
+.tight2 h1, .tight2 h2, .tight2 h3 { overflow-wrap: anywhere; hyphens: auto; }

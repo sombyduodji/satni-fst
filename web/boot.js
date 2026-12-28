@@ -1,3 +1,95 @@
+// Android ja työpöytä: täynnä oleva tallennustila hävitti omat tiedot (B170-145). WebView luo localStoragen tietokannan
+// tyhjänä uudelleen, kun kirjoitus epäonnistuu. Siksi sovelluksen omassa kansiossa on kopio (MainActivity.saveDataCopy,
+// satni_desktop.py DataCopy: window.SatniCopy), ja siitä palautetaan puuttuvat avaimet ennen kuin mikään muu lukee niitä.
+// Olemassa olevaa avainta ei muuteta. Yksi merkkiavain ei riitä: osa avaimista voi säilyä. Sovelluksen itse poistama avain
+// ei palaa, vaikka kopio olisi ehtinyt jäädä vanhaksi (heti poiston jälkeen suljettu työpöytäohjelma, B170-167): poistetut
+// avaimet ovat muistissa samassa tallennustilassa (satni-poistetut). Jos tallennustila katoaa, muistiokin katoaa, ja kaikki
+// palautetaan. Jos palautus ei onnistu, kopiota ei kirjoiteta yli.
+// Täyden levyn jälkeen tallennustila voi jäädä rikki niin, että vanhat tiedot näkyvät mutta uusia muutoksia katoaa, myös
+// keskeltä (B170-168). Siksi jokaisella kopiolla on järjestysnumero ja tarkistussumma, jotka kirjoitetaan myös
+// tallennustilaan (satni-kopionro, "numero:summa"; kopion jälkeen muutettu = "numero:*"). Käynnistyksessä kopio korvaa
+// tallennustilan, jos kopion numero on suurempi tai tallennustilan sisältö ei vastaa summaansa. Työpöytäohjelma rakentaa
+// rikkinäisen tallennustilan uudelleen seuraavassa käynnistyksessä (satni-rikki, satni_desktop.py: rebuild_storage).
+// Vanhempi ohjelmaversio ei tunne numeroa: jos sellaista on käytetty välissä (SatniCopy.older), kopio on tallennustilaa
+// vanhempi, ja siitä otetaan vain puuttuvat avaimet.
+(function () {
+  var A = window.SatniCopy || window.SatniApp, last = "", failed = "", told = 0, timer = 0, GONE = "satni-poistetut", gone = {}, NRO = "satni-kopionro", BAD = "satni-rikki", nro = 0, broken = false, dirty = false;
+  if (!A || !A.dataCopy || !A.saveDataCopy) return;
+  function all() {  // omat tiedot aina samassa järjestyksessä
+    var o = {}, ks = Object.keys(localStorage).sort(), i, k;
+    for (i = 0; i < ks.length; i++) { k = ks[i]; if (k !== GONE && k !== NRO && k !== BAD) o[k] = localStorage.getItem(k); }
+    return o;
+  }
+  function sum(j) {
+    for (var a = 5381, b = 52711, i = 0, c; i < j.length; i++) { c = j.charCodeAt(i); a = (a * 33) ^ c; b = (b * 31 + c) | 0; }
+    return j.length.toString(36) + "." + (a >>> 0).toString(36) + "." + (b >>> 0).toString(36);
+  }
+  try { gone = JSON.parse(localStorage.getItem(GONE) || "{}") || {}; } catch (e) { gone = {}; }
+  try {
+    var c = A.dataCopy(), o = {};
+    if (c === null || c === undefined) return;  // kopio on, mutta sitä ei saatu luettua: ei kirjoiteta yli
+    try { o = JSON.parse(c || "{}") || {}; } catch (e) { /* vioittunut kopio: aloitetaan uusi */ }
+    var st = String(localStorage.getItem(NRO) || "").split(":"), sn = Number(st[0]) || 0, cn = Number(o[NRO]) || 0;
+    nro = Math.max(sn, cn);
+    if (!A.older && (cn > sn || cn && cn === sn && st[1] !== "*" && st[1] !== sum(JSON.stringify(all())))) {
+      broken = !A.rebuilt;
+      Object.keys(o).forEach(function (k) {
+        if (typeof o[k] !== "string" || k === GONE || k === NRO || k === BAD) return;
+        delete gone[k];
+        if (localStorage.getItem(k) !== o[k]) { localStorage.setItem(k, o[k]); window.SATNI_RESTORED = (window.SATNI_RESTORED || 0) + 1; }
+      });
+      Object.keys(localStorage).forEach(function (k) { if (!(k in o) && k !== GONE && k !== NRO) localStorage.removeItem(k); });  // poistettu ennen kopiota
+    } else Object.keys(o).forEach(function (k) {
+      if (typeof o[k] === "string" && k !== GONE && k !== NRO && k !== BAD && !gone[k] && localStorage.getItem(k) === null) { localStorage.setItem(k, o[k]); window.SATNI_RESTORED = (window.SATNI_RESTORED || 0) + 1; }
+    });
+  } catch (e) { return; }
+  // Tallennustila täynnä (B170-147): ilmoitus jokaisesta uudesta muutoksesta, enintään kerran 20 sekunnissa
+  function full(j) {
+    last = "";
+    if (j === failed || Date.now() - told < 20000 || document.hidden || typeof toast !== "function" || typeof t !== "function") return;
+    failed = j; told = Date.now(); toast(t("storageFull"), 8000);
+  }
+  window.satniCopyNow = function () { save(); };  // työpöytä: ennen sulkemista
+  window.satniCopyFail = function () { full(last); };  // työpöytä: kirjoitus epäonnistui jälkikäteen
+  function save() {
+    try {
+      var o = all(), j = JSON.stringify(o);
+      if (j === last) return;
+      nro++; dirty = false;
+      try { set.call(localStorage, NRO, nro + ":" + sum(j)); } catch (e) { /* tila täynnä: kopio on silloin uudempi */ }
+      o[NRO] = String(nro);
+      if (broken) o[BAD] = "1";
+      if (A.saveDataCopy(JSON.stringify(o))) last = j; else full(j);
+    } catch (e) { /* seuraava yritys minuutin päästä */ }
+  }
+  // Kopio 2 s muutoksen jälkeen (poiston jälkeen heti), enintään yksi odottamassa
+  function later(ms) { if (ms === 0 || !timer) { clearTimeout(timer); timer = setTimeout(function () { timer = 0; save(); }, ms); } }
+  var remove = Storage.prototype.removeItem, set = Storage.prototype.setItem;
+  function touch() {  // muutos, jota kopiossa ei vielä ole
+    if (dirty) return;
+    nro = Math.max(nro, parseInt(window.localStorage.getItem(NRO), 10) || 0);
+    try { set.call(window.localStorage, NRO, nro + ":*"); dirty = true; } catch (e) { /* tila täynnä */ }
+  }
+  function mark(k, on) {  // on: sovellus poisti avaimen itse; uusi arvo kumoaa merkinnän
+    if (!!gone[k] === on || k === GONE) return;
+    if (on) gone[k] = 1; else delete gone[k];
+    try { set.call(window.localStorage, GONE, JSON.stringify(gone)); } catch (e) { /* tila täynnä: kopio uusitaan silti */ }
+  }
+  Storage.prototype.removeItem = function (k) {
+    var had = this === window.localStorage && this.getItem(k) !== null;
+    if (had) touch();  // merkintä ennen muutosta: välissä katkennut kirjoitus ei saa näyttää vioittuneelta
+    remove.call(this, k);
+    if (had) { touch(); mark(String(k), true); later(0); }  // touch uudelleen: täydessä tilassa merkintä mahtuu vasta poiston jälkeen
+  };
+  Storage.prototype.setItem = function (k, v) {
+    if (this === window.localStorage) touch();
+    set.call(this, k, v);
+    if (this === window.localStorage) { mark(String(k), false); later(2000); }
+  };
+  document.addEventListener("visibilitychange", save);
+  window.addEventListener("pagehide", save);  // uudelleenlataus (varmuuskopion Korvaa)
+  window.addEventListener("load", function () { setTimeout(save, 3000); setInterval(save, 60000); });
+})();
 // Ladataan heti <head>-osassa (index.html), ennen piirtämistä. Erillisenä tiedostona eikä sivun sisällä, jotta
 // sisällön suojauskäytäntö (CSP) voi kieltää sivun sisäiset skriptit.
 // Teema ja kieli heti ennen piirtämistä, ettei sivu välähdä väärän värisenä

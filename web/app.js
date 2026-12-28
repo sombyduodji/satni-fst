@@ -1894,11 +1894,11 @@ let qdbSamiOnly = false, qdbSamiFast = true;  // qdbSamiFast: vertailutestin kyt
 // church = soakŋut, itä = lulli). Vain nämä hakusanat vaihtuvat; jokainen pari on ihmisten tekemän sanakirjan oma käännös.
 // nb mat (mii) ja mus (mun) eivät ole tässä: saamen sana ensin on tarkoitus
 const FIRST_HIT = { __proto__: null,
-  fin: wordMap({ tuuli: "biegga", itä: "nuorta", länsi: "oarji", leuka: "gáibi", tonttu: "donto" }),
+  fin: wordMap({ tuuli: "biegga", itä: "nuorta", länsi: "oarji", leuka: "gáibi", tonttu: "donto", huomenta: "buorre iđit" }),
   nob: wordMap({ "været": "dálki", regnet: "arvi", hylle: "hildu", rose: "ruvsu" }),
   eng: wordMap({ cat: "bussá", church: "girku", hand: "giehta", foot: "juolgi", mouse: "sáhpán", frog: "cuoppu", raven: "gáranas",
     grass: "suoidni", rice: "risen", yard: "šillju", down: "vulos", hair: "vuokta", clothes: "bivttas", hour: "diibmu", be: "leat", ever: "goassege",
-    afternoon: "maŋŋelgaskabeaivi", trout: "dápmot", may: "miessemánnu", month: "mánnu" }),  // sovelluksen omien sanastojen parit (testaus 26.12.)
+    afternoon: "maŋŋelgaskabeaivi", trout: "dápmot", bird: "loddi", may: "miessemánnu", month: "mánnu" }),  // sovelluksen omien sanastojen parit (testaus 26.12.)
 };
 // Saamen pronominin muodot, joita norjaksi haetaan lähes aina norjan sanana (käyttäjä 26.12.: norjan merkitys ensin, saamen sana sen jälkeen)
 const NATIVE_FIRST = { __proto__: null, nob: wordMap({ mat: 1, mus: 1, min: 1, lei: 1 }) };
@@ -2125,7 +2125,7 @@ function queryDatabaseRaw(query) {
   if (!qdbSamiOnly && FIRST_HIT[searchLang]) {
     const pin = FIRST_HIT[searchLang], raw = query.trim().toLowerCase(), base = pin[raw] ? raw : searchLang === "eng" ? engBasesOf(q).find((b) => pin[b]) : null;
     if (base && ![...found.values()].some((x) => x.rank === 1)) {
-      const row = all(`SELECT ${cols} FROM dictionary WHERE sme_lemma = ? AND pos IN ('N', 'Adv', 'V') ORDER BY COALESCE(freq, 0) DESC LIMIT 1`, [pin[base]])[0];
+      const row = all(`SELECT ${cols} FROM dictionary WHERE sme_lemma = ? AND pos IN ('N', 'Adv', 'V', 'Phrase') ORDER BY COALESCE(freq, 0) DESC LIMIT 1`, [pin[base]])[0];
       const cell = row && base !== raw ? engCellOf(q, base, (row.pos || "").toUpperCase()) : null;
       if (row) add(cell ? { ...row, via: { base, cell } } : row, 1.1);
     }
@@ -6489,6 +6489,20 @@ function bindBottomNav() {
 // --- Tekstin koko ---
 // Android-sovelluksessa WebViewin tekstin zoomaus (MainActivity: SatniApp.setTextZoom, "system" = laitteen fonttikoko),
 // muualla (selain, työpöytä) koko sivun CSS-zoom; "system" = 100 % (selaimen oma zoomaus toimii kuten ennenkin)
+// Hyvin ahdas näyttö = leveys tekstin kokoon nähden alle 230 px (200 %:n teksti puhelimessa; B170-127). @media ei huomaa
+// sivun zoomia eikä Androidin tekstin zoomia, joten teksti mitataan
+function tightText() {
+  try {
+    const p = document.createElement("span"), T = "mmmmmmmmmm";
+    p.textContent = T; p.setAttribute("aria-hidden", "true"); p.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:400 20px sans-serif;letter-spacing:0;left:0;top:0";
+    document.body.appendChild(p);
+    const w = p.offsetWidth; p.remove();
+    const c = document.createElement("canvas").getContext("2d"); c.font = "400 20px sans-serif";
+    const text = Math.max(1, w / c.measureText(T).width || 1), zoom = parseFloat(document.documentElement.style.zoom) || 1;
+    document.documentElement.classList.toggle("tight2", innerWidth / zoom / text < 230);
+  } catch (e) { /* mittaus ei onnistu: @media-säännöt */ }
+}
+window.addEventListener("resize", () => { clearTimeout(tightText.t); tightText.t = setTimeout(tightText, 150); });
 function applyTextSize() {
   setTimeout(syncFrame, 50);  // CSS-zoom siirtää palstaa
   for (const ms of [120, 400, 1000, 2000]) setTimeout(fitNavLabels, ms);  // (puhelintesti 14.12.: OnePlus/Android 11 vaihtaa zoomin hitaammin, "Sana…")
@@ -6499,6 +6513,7 @@ function applyTextSize() {
     window.SatniApp.setTextZoom(v === "system" ? -1 : Number(v));
     document.documentElement.style.zoom = "";
     setTimeout(fitTranslation, 250);
+    for (const ms of [0, 300, 1000]) setTimeout(tightText, ms);  // natiivi zoom vaihtuu hetken päästä
     setTimeout(() => { if ($("lemma")?.textContent && typeof fitLemma === "function") fitLemma(); }, 300);
     return;
   }
@@ -6506,6 +6521,7 @@ function applyTextSize() {
   document.documentElement.style.zoom = z === 1 ? "" : String(z);
   // vw ei huomioi zoomia: ikkunat levenivät 130 %:lla yli ruudun (UI-testi 10.12.). --vw = näkyvä leveys CSS-pikseleinä
   document.documentElement.style.setProperty("--vw", z === 1 ? "100vw" : `calc(100vw / ${z})`);
+  tightText();
   setTimeout(fitTranslation, 50);
   // Auki oleva sanakortti: hakusanan sovitus uudelle koolle (UI-testi 10.12.: ba/rg/u kirjain kerrallaan)
   setTimeout(() => { if ($("lemma")?.textContent && typeof fitLemma === "function") fitLemma(); }, 80);
@@ -12572,6 +12588,31 @@ function sentCommonText0(text) {
       const p = (g?.tags || []).map((x) => /^Cond\+Prs\+(Sg1|Sg2|Pl1|Pl2|Pl3)$/.exec(x)?.[1]).find(Boolean);
       if (p && /^Would /.test(text) && !/\?$/.test(text)) text = ({ __proto__: null, Sg1: "I", Sg2: "You", Pl1: "We", Pl2: "You", Pl3: "They" })[p] + " would " + text.slice(6); }
   }
+  return sentSmallFix(text);
+}
+// Yleiset viat saamesta (1.6.6; devissä samat korjaa uudempi kääntäjä): jokainen korjaus vaatii saamen sanan lauseessa ja
+// muuttaa vain tunnetun väärän käännöksen, muu lause jää ennalleen
+function sentSmallFix(text) {
+  try {
+    const w = new Set((sent?.toks || []).map((t) => String(t.clean || "").toLowerCase())), L = sent?.lause ? settings.lang : ocrTo();
+    const R = (from, to) => { text = text.replace(new RegExp(`(?<![\\p{L}])${from}(?![\\p{L}])`, "giu"), (m, ...g) => { const o = typeof to === "function" ? to(m, ...g) : to; return /^\p{Lu}/u.test(m) ? o.charAt(0).toUpperCase() + o.slice(1) : o; }); };
+    if (w.has("buozus")) { if (L === "eng") R("in the disease", "sick"); else if (L === "nob") R("i sykdommen", "syk"); }
+    if (w.has("buozus") || w.has("buohcci")) {
+      if (L === "eng") { R("in (\\p{Lu}\\p{L}+) is sick child", (m, n) => (/^\p{Lu}/u.test(n) ? `${n} has a sick child` : m)); R("(have|has|had) sick (\\p{Ll}+)", (m, v, n) => (/s$|^(people|men|women|children)$/.test(n) ? m : `${v} a sick ${n}`)); }
+      else if (L === "nob") R("i (\\p{Lu}\\p{L}+) er det syk barn", (m, n) => (/^\p{Lu}/u.test(n) ? `${n} har et sykt barn` : m));
+    }
+    if (w.has("cuovkkas")) { if (L === "eng") R("in the fraction", "broken"); else if (L === "nob") R("i brøken", "i stykker"); }
+    if (w.has("lássa") && L === "eng") R("the lock", "the glass");
+    if (w.has("buozan") && L === "nob") R("er er syk", "er syk");
+    if (w.has("eará")) { if (L === "eng") R("(have|has|had) other (\\p{Ll}+)", (m, v, n) => (/s$|^(people|men|women|children)$/.test(n) ? m : `${v} another ${n}`)); else if (L === "nob") R("(har|hadde) annen", (m, v) => `${v} en annen`); }
+    if (w.has("juovllat")) {
+      if (L === "eng") R("Christmas (come|begin|start|end|approach|are|were)", (m, v) => `Christmas ${{ are: "is", were: "was", approach: "approaches" }[v.toLowerCase()] || v + "s"}`);
+      else if (L === "nob") R("julene", "julen");
+      else if (L === "fin") R("joulu (tulevat|tulivat|alkavat|alkoivat|loppuvat|loppuivat|lähenevät|lähestyvät|ovat|olivat)", (m, v) => `joulu ${{ tulevat: "tulee", tulivat: "tuli", alkavat: "alkaa", alkoivat: "alkoi", loppuvat: "loppuu", loppuivat: "loppui", "lähenevät": "lähenee", "lähestyvät": "lähestyy", ovat: "on", olivat: "oli" }[v.toLowerCase()]}`);
+    }
+    if (w.has("guovssahasat")) { if (L === "eng") R("lightses", "lights"); else if (L === "nob") R("nordlysene", "nordlyset"); else if (L === "fin") R("revontuli(?= \\p{L}+v[aä]t(?!\\p{L}))", "revontulet"); }
+    if (w.has("buvssat") && L === "eng") { R("pantses", "trousers"); R("trouserses", "trousers"); }
+  } catch (e) { /* lause ilman näitä korjauksia */ }
   return text;
 }
 function sentTranslationInner() {
@@ -13889,9 +13930,10 @@ function sharedLauseDir(text) {
   // Sanojen tunnistukseen ilman nimiä: alun sana jää, ellei siinä ole saamen kirjainta (Máhtte tuli kotiin)
   const noNames = text.replace(/(?<![\p{L}\p{M}])\p{Lu}[\p{L}\p{M}'’-]*/gu, (m, i) => (text.slice(0, i).trim() || /[áčđŋšŧž]/i.test(m) ? " " : m)).trim();
   if (/\p{L}/u.test(noNames)) text = noNames;
+  // Kielen arvaukseen riittää alku (pitkä teksti ei jumita): suomeksi jäsennettiin ennen koko teksti, 13 s OnePlussalla (B170-105)
+  const head = text.trim().split(/\s+/).slice(0, 30).join(" ");
   // Norjan ja englannin käyttöliittymässä oma kieli, ellei saamen jäsennin tunne yli puolta sanoista (yötyö 10.12.)
   if (settings.uiLang !== "fi") {
-    const head = text.split(/\s+/).slice(0, 30).join(" ");  // kielen arvaukseen riittää alku (pitkä teksti ei jumita)
     const n = head.split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
     let sme = 0; try { sme = lauseSmeBuild(head, {}).toks.filter((x) => !x.unknown && !x.punct).length; } catch (e) { /* tuntematon */ }
     if (sme * 2 <= n) return "fi";
@@ -13904,8 +13946,8 @@ function sharedLauseDir(text) {
     return sme > own ? "sme" : "fi";
   }
   let fi = 0, sme = 0;
-  try { fi = lauseParse(text).filter((x) => !x.punct && x.known).length; } catch (e) { /* tuntematon */ }
-  try { sme = lauseSmeBuild(text, {}).toks.filter((x) => !x.unknown).length; } catch (e) { /* tuntematon */ }
+  try { fi = lauseParse(head).filter((x) => !x.punct && x.known).length; } catch (e) { /* tuntematon */ }
+  try { sme = lauseSmeBuild(head, {}).toks.filter((x) => !x.unknown).length; } catch (e) { /* tuntematon */ }
   return sme > fi ? "sme" : fi > sme ? "fi" : lauseDir();
 }
 function openSharedLause(text) {

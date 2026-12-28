@@ -143,6 +143,13 @@ function smeGrammar1(text) {
     let j = i + 1; while (W[j] && cl[j] === cl[i] && j < i + 6 && !isPos(W[j], "N")) { if (SEG_NUM.test(W[j].l) && isPos(W[j + 1], "N") && !has(W[j + 1], /Loc|Ill|Com|Ess/) && !SEG_TIMEN.test(W[j + 1].an[0].lemma)) { put(x, pl); return; } if (verbAt(W[j]) && !/^leama/.test(W[j].l) || PN.test(W[j].l)) return; j++; }
     if (W[j] && cl[j] === cl[i] && only(W[j], /^Pl\+Nom$/)) put(x, pl);
   });
+  // 5a. Pelkästään monikossa taipuva tekijä (juovllat, beassážat, headjat, buvssat): Juovllat bohtet fargga, Bohtetgo juovllat? (B170-166)
+  if (on("plt")) { const plt = (y, r) => y && !y.un && isPos(y, "N") && y.an.filter((q) => q.pos === "N").every((q) => /^Pl\+/.test(q.tag) && /t$/.test(q.lemma) && has({ an: segAn(q.lemma) }, /^Pl\+Nom$/)) && has(y, r), S3 = /^(Ind\+Pr[st]|Cond\+Prs)\+Sg3$/;
+    const p3 = (an) => { const q = an.find((z) => z.pos === "V" && S3.test(z.tag)); return q && !an.some((z) => z.pos === "V" && /\+Pl3$/.test(z.tag)) ? segForm(q.id, q.tag.replace("Sg3", "Pl3")) : null; };
+    W.forEach((x, i) => { const v = W[i + 1]; if (!plt(x, /^Pl\+Nom$/) || !v || v.un || cl[i + 1] !== cl[i] || brk(i) || isPos(W[i - 1], "V") || has(W[i - 1], /Gen$/) && W[i - 1].l === "ovdal") return;
+      if (v.l === "ii") put(v, "eai"); else if (!v.an.some((q) => q.pos === "N")) put(v, p3(v.an)); });
+    const v = W[0], n = W[1]; if (v && n && !v.un && /go$/.test(v.l) && plt(n, /^Pl\+(Nom|Acc|Gen)$/)) { const an = segAn(v.l.slice(0, -2)), q = an.find((z) => /^(boahtit|álgit|nohkat|lahkonit|leat)$/.test(z.lemma)), s = q && p3(an);
+      if (q) { if (s) put(v, s + "go"); const l = n.an.find((z) => z.pos === "N").lemma; if (n.l !== l) put(n, l); } } }
   // 5b. leat yksikköön, kun lauseessa ei ole mitään monikollista: Mus lea oahpahus, Dáinna lea sestojuvvon
   if (on("sg")) W.forEach((x, i) => {
     if (!/^(leat|ledje)$/.test(x.l) || W.some((y) => y.un)) return;
@@ -181,7 +188,7 @@ function smeGrammar1(text) {
     const s = W[i - 1]; if (!s || cl[i - 1] !== cl[i] || !(s.l === "sii" || only(s, /^Pl\+Nom$/))) return;
     let j = i + 1; while (W[j] && cl[j] === cl[i] && isPos(W[j], "Adv") && !isPos(W[j], "A")) j++;
     const a = W[j]; if (!a || cl[j] !== cl[i] || a.un || W[j + 1] && !brk(j) && !/^(ja|muhto|dahje)$/.test(W[j + 1].l)) return;
-    const q = a.an.find((y) => y.pos === "A" && /^(Sg\+Nom|Attr)$/.test(y.tag)); if (!q || a.an.some((y) => y.pos !== "A")) return;
+    const q = a.an.find((y) => y.pos === "A" && /^(Sg\+Nom|Attr)$/.test(y.tag)); if (!q || a.an.some((y) => y.pos !== "A" || y.tag === "Pl+Nom")) return;  // smávvát on jo monikko (ei smávibut)
     const f = segForm(q.id, "Pl+Nom"); if (f) put(a, f);
   });
   // 9. Osoittava pronomini ja buorre taipuvat pääsanan mukaan: daid girjjiid, buorit biktasat, buori bargui
@@ -218,6 +225,15 @@ function smeGrammar1(text) {
     if (W[i + 3] && cl[i + 3] === cl[i] && isPos(W[i + 3], "N")) return;
     x.w = `maid ${x.w}`;
   });
+  // Vi snakker om ham og Mari = su ja Mari birra: birra viimeisen perään, ei ensimmäisen (B170-153)
+  if (on("birra")) W.forEach((x, i) => {
+    if (x.l !== "birra" || i < 1 || !/^(ja|dahje)$/.test(W[i + 1]?.l || "") || brk(i) || brk(i + 1) || /^(gean|man|maid|geaid)$/.test(W[i - 1].l)) return;
+    let k = i + 2; while (W[k] && !brk(k) && k < i + 6 && (/^(mu|du|su|min|din|sin|iežas|iežan)$/.test(W[k].l) || has(W[k], /Attr$/)) && W[k + 1] && !/^(ja|dahje)$/.test(W[k + 1].l)) k++;
+    const y = W[k]; if (!y || y.un || W[k + 1] && !brk(k)) return;
+    const g = has(y, /^(Sg|Pl)\+Gen$/) && !y.an.some((a) => a.pos === "V") || /^(mu|du|su|min|din|sin)$/.test(y.l) || /^\p{Lu}/u.test(y.w);
+    if (!g) return;
+    x.w = ""; W[i - 1].gap = ""; y.w = `${y.w} birra`;
+  });
   // 13. Antaa, kertoa, näyttää jollekin: muitalit munnje, addit ohppiide girjjiid
   const DITR = /^(addit|muitalit|čájehit|sáddet|fállat|lohpidit|dadjat|juohkit|buktit|vástidit|skeaŋket)$/, HUM = /^(oahppi|mánná|nieida|bárdni|gánda|eadni|áhčči|áhkku|áddjá|ustit|oahpaheaddji|olmmoš|bargi|nuorra|váhnen|oabbá|viellja|guossi|miellahttu|studeanta|turista|buohcci|sápmelaš)$/;
   if (on("ditr")) W.forEach((x, i) => {
@@ -227,6 +243,8 @@ function smeGrammar1(text) {
     const P = { __proto__: null, mu: "munnje", du: "dutnje", su: "sutnje", min: "midjiide", din: "didjiide", sin: "sidjiide" }[n.l];
     const J = /^(mu|du|su|min|din|sin)$/.test(n.l) && nn && !brk(j) && nn.an.find((q) => q.pos === "N" && /^(Sg|Pl)\+(Acc|Gen)$/.test(q.tag) && HUM.test(q.lemma)), J2 = W[j + 2];
     if (J && J2 && !brk(j + 1) && (/^(visot|buot|juoidá)$/.test(J2.l) || isPos(J2, "N") && has(J2, /^(Sg|Pl)\+Acc$/))) { const f = segForm(J.id, J.tag.slice(0, 3) + "Ill"); if (f) { put(nn, f); return; } }
+    // muitalin su ja Mari birra: birra kuuluu molempiin, ei saaja (B170-153); muitalin sutnje ja Marii girjji birra ennallaan
+    if (P && /^(ja|dahje|ge)$/.test(nn?.l || "") && !brk(j)) { const b = W.findIndex((q, k) => k > j + 2 && q.l === "birra"); if (b > 0 && W.slice(j + 2, b - 1).every((q) => PN.test(q.l) || has(q, /Attr$/)) && W.slice(j + 2, b).every((q, k) => !brk(j + 1 + k))) return; }
     if (P) { const free = !nn || brk(j) || cl[j + 1] !== cl[j] || !(isPos(nn, "N") && !has(nn, /^(Sg|Pl)\+Acc$/) || isPos(nn, "Po") || has(nn, /Attr$/) || nn.un || has(nn, /^(Sg|Pl)\+(Gen|Acc)$/)); if (free) put(n, P); return; }
     const a = n.an.find((q) => q.pos === "N" && /^(Sg|Pl)\+(Acc|Gen)$/.test(q.tag) && HUM.test(q.lemma)); if (!a || !n.an.every((q) => q.pos === "N" && /(Acc|Gen)$/.test(q.tag))) return;
     let k = j + 1; while (W[k] && cl[k] === cl[j] && !brk(k - 1) && has(W[k], /Attr$/) && !isPos(W[k], "N")) k++;

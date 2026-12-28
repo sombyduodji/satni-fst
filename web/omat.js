@@ -1481,6 +1481,7 @@ function omAudioMaps() {
     try {
       const all = (typeof harjAll !== "undefined" && harjAll) || await (await fetch("audio/w/harjoitus.json")).json();
       omHarjAudioMap(all); await omWordAudioLoad();
+      for (const b of document.querySelectorAll(".tr-say[data-wait]")) if (omTrRec(b.dataset.l, b.dataset.t)) { b.hidden = false; b.removeAttribute("data-wait"); }  // B170-100
       omCache = null; if (typeof sanastoAuki !== "undefined" && sanastoAuki?.startsWith("oma-")) omSync();
     } catch (e) { /* ei ääniluetteloa: ei ilmoitusta */ }
   })();
@@ -1578,8 +1579,12 @@ window.omTrSayBtn = (mlang, translations) => {
   if (!lang || !omTrSpoken(text)) return "";
   omAudioMaps();
   // Yksittäinen sana GitHubista napautuksella, jos luettelo on jo haettu (käyttäjä 10.12.)
-  if (!omTrRec(lang, text) && !omDeviceVoice(lang) && !omRemoteAudio?.[lang]?.[text]) return "";
-  return ` <button type="button" class="icon-btn tr-say" data-l="${lang}" data-t="${esc(text)}" aria-label="${esc(omT("tryVoiceTr"))}" title="${esc(omT("tryVoiceTr"))}">${OM_I.speak}</button>`;
+  let wait = "";
+  if (!omTrRec(lang, text) && !omDeviceVoice(lang) && !omRemoteAudio?.[lang]?.[text]) {
+    if (omHarjAudio && omWordAudio) return "";
+    wait = " hidden data-wait";  // ääniluettelot vielä latautumassa: painike esiin, kun ne ovat valmiit (B170-100)
+  }
+  return ` <button type="button"${wait} class="icon-btn tr-say" data-l="${lang}" data-t="${esc(text)}" aria-label="${esc(omT("tryVoiceTr"))}" title="${esc(omT("tryVoiceTr"))}">${OM_I.speak}</button>`;
 };
 let omTrPlayer = null;
 window.omTrStop = () => { try { omTrPlayer?.pause(); } catch (e) { /* ei ääntä */ } };
