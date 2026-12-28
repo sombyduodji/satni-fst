@@ -3,6 +3,18 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.6 — 2026-12-28
+
+- **Täynnä oleva tallennustila:** jos puhelimen tai tietokoneen tallennustila täyttyi kokonaan, sovellus saattoi kadottaa omat listat, suosikit, asetukset ja muut tallennetut tiedot. Nyt sovellus pitää niistä toisen kopion laitteella ja palauttaa puuttuvat tiedot seuraavalla käynnistyksellä. Ilmoitus kertoo, jos muutosta ei voitu tallentaa.
+- **Tietokoneversiot:** viimeisimmät muutokset tallentuvat myös silloin, kun suljet ohjelman heti muutoksen jälkeen, ja kun järjestelmä sulkee sen, esimerkiksi uloskirjautumisessa.
+- **Lause saameksi:** osa lauseista kääntyi päinvastaiseksi. Englannin *We have no more milk* on nyt *Mis ii leat šat mielki*, *Pue takki päälle* ja norjan *Ta på deg jakken* ovat *Cokka jáhka*, ja *Ta av deg skoene* on *Nuola gápmagiid*.
+- **Lause saameksi:** monia monikoita ja arkisanoja korjattu: *uutiset* → *ođđasat*, *häihin* → *heajaide*, norjan *øya* → *suolu*, *dyr og planter* ja *Barn leker* → *Mánát stohket*, englannin *cats and dogs*, *experiences* ja *works*. Lisäksi *isompi* ja *isoin*, *toisiaan*, *pakkasasteet* ja *Mihin aikaan?*
+- **Lause saamesta:** *Juovllat bohtet* on *Joulu tulee*. Norjaksi ja englanniksi *lea cuovkkas* on *er i stykker* / *is broken*, *lea buozus* on *er syk* / *is sick* ja *Mus lea eará biila* on *Jeg har en annen bil* / *I have another car*.
+- **Haku:** *huomenta* löytää sanan *buorre iđit*, ja englannin *bird* avaa ensin sanan *loddi*. Ehdotusten pitkät käännökset eivät enää katkea kapealla näytöllä.
+- **Tekstin jakaminen sovellukseen:** pitkä teksti ei enää jumita suomenkielistä sovellusta moneksi sekunniksi.
+- **Sanakortti:** merkityksen 🔈 näkyy myös kortilla, joka avataan heti käynnistyksen jälkeen. Hyvin suurella tekstillä hakukenttä ja ikkunoiden painikkeet mahtuvat näytölle.
+- **Linux (AppImage):** mukana olevissa järjestelmäkirjastoissa on uusimmat tietoturvakorjaukset.
+
 ## 1.6.5 — 2026-12-26
 
 - **Verkkosovellus:** suosikit ja hakuhistoria eivät enää katoa, kun sovellus on auki kahdessa välilehdessä, eikä kieli vaihdu takaisin.

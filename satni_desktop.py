@@ -7,16 +7,20 @@ Web-tiedostot (web/) tarjotaan sisäiselle selaimelle omalla satni://app/ -osoit
 file://-osoitteista selain ei salli sanakirjan lataamista eikä välimuistia. Ulkoiset linkit
 (Giellatekno, sähköposti) avataan käyttäjän tavallisessa selaimessa.
 """
+import errno
 import json
 import mimetypes
 import os
+import shutil
+import signal
+import socket
 import subprocess
 import sys
 import threading
 import time
 from urllib.parse import parse_qs
 
-from PySide6.QtCore import QBuffer, QByteArray, QObject, QSettings, QUrl, Signal
+from PySide6.QtCore import QBuffer, QByteArray, QLocale, QObject, QSettings, QSocketNotifier, QUrl, Signal
 from PySide6.QtGui import QDesktopServices, QIcon, QKeySequence, QShortcut
 from PySide6.QtWebEngineCore import (
     QWebEnginePage, QWebEngineProfile, QWebEngineSettings, QWebEngineUrlRequestJob, QWebEngineUrlScheme,
@@ -25,7 +29,7 @@ from PySide6.QtWebEngineCore import (
 )
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
-from PySide6.QtWidgets import QApplication, QMainWindow
+from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
 
 import desktop_files
 import tts
@@ -284,6 +288,173 @@ class ExternalLinkPage(QWebEnginePage):
         return False
 
 
+class DataCopy:
+    """Kopio sivun omista tiedoista (localStorage), jos täysi levy hävittää ne (B170-145, web/boot.js).
+
+    Selain luo tietokannan tyhjänä uudelleen, kun kirjoitus ei onnistu. Sivu saa kopion ennen omia skriptejään ja
+    palauttaa siitä puuttuvat avaimet; uusi kopio haetaan sivulta ajastimella ja kirjoitetaan väliaikaisen tiedoston kautta."""
+
+    def __init__(self, page, profile):
+        from PySide6.QtCore import QTimer
+        self.page = page
+        self.path = profile.persistentStoragePath().rstrip("/\\") + "-omat-tiedot.json"
+        text = ""
+        if os.path.exists(self.path):
+            try:
+                with open(self.path, encoding="utf-8") as f:
+                    text = f.read()
+            except UnicodeDecodeError:
+                pass  # vioittunut: aloitetaan uusi
+            except OSError:
+                text = None  # ei luettavissa: ei kirjoiteta yli (boot.js)
+        older = self.used_by_older(profile)
+        rebuilt = not older and rebuild_storage(profile, text)
+        self.ticks = 0
+        self.stamp()
+        script = QWebEngineScript()
+        script.setName("satni-copy")
+        script.setSourceCode(f"window.SatniCopy = {{ next: '', rebuilt: {json.dumps(rebuilt)}, older: {json.dumps(older)}, dataCopy() {{ "
+                             # Vain ohjelman käynnistyessä: uudelleenlatauksessa tämä teksti on jo vanha
+                             "if (sessionStorage.getItem('satni-copy')) return ''; sessionStorage.setItem('satni-copy', '1'); "
+                             f"return {json.dumps(text)}; }}, "
+                             "saveDataCopy(j) { this.next = j; return true; } };")
+        script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+        script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+        script.setRunsOnSubFrames(False)
+        page.scripts().insert(script)
+        self.timer = QTimer(page)
+        self.timer.timeout.connect(self.fetch)
+        self.timer.start(2000)
+
+    def used_by_older(self, profile):
+        """Onko tallennustila avattu tämän version jälkeen vanhemmalla versiolla, joka ei tunne kopiota? Silloin kopio on
+        vanhempi eikä saa korvata tallennustilaa (web/boot.js). Selain kirjoittaa avaushetken lokin alkuun, ja tämä versio
+        päivittää kopion aikaleiman käynnistyessään ja sulkeutuessaan (onnistuu myös täydellä levyllä)."""
+        try:
+            with open(os.path.join(profile.persistentStoragePath(), "Local Storage", "leveldb", "LOG"), encoding="utf-8", errors="replace") as f:
+                line = f.readline()  # 2026/12/28-12:09:14.927 …
+            opened = time.mktime(time.strptime(line[:19], "%Y/%m/%d-%H:%M:%S")) + float(line[19:23])
+            return opened > os.path.getmtime(self.path)
+        except (OSError, ValueError, OverflowError):
+            return False
+
+    def stamp(self):
+        try:
+            os.utime(self.path)
+        except OSError:
+            pass
+
+    def fetch(self):
+        self.ticks += 1
+        if self.ticks < 16:  # tallennustila avautuu vasta sivun latautuessa
+            self.stamp()
+        self.page.runJavaScript("(() => { const c = window.SatniCopy, j = c ? c.next : ''; if (c) c.next = ''; return j; })()",
+                                0, self.write)
+
+    def save_now(self, then=None):
+        """Viimeinen kopio ennen sulkemista: muutos voi olla alle 2 s vanha (B170-168). then kutsutaan, kun kopio on
+        kirjoitettu, viimeistään 2 s:n päästä (sivu ei vastaa). Ei odoteta tässä: sisäkkäinen odotus kaatoi ohjelman."""
+        from PySide6.QtCore import QTimer
+        done = []
+
+        def finish():
+            if not done:
+                done.append(1)
+                self.stamp()
+                if then:
+                    then()
+
+        def got(text):
+            self.write(text)
+            finish()
+        self.page.runJavaScript("(() => { try { window.satniCopyNow && satniCopyNow(); } catch (e) { /* edellinen kopio jää */ } "
+                                "const c = window.SatniCopy, j = c ? c.next : ''; if (c) c.next = ''; return j; })()", 0, got)
+        QTimer.singleShot(2000, finish)
+
+    def write(self, text):
+        if not isinstance(text, str) or len(text) < 2:
+            return
+        tmp = self.path + ".tmp"
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(text)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.path)
+        except (OSError, UnicodeEncodeError):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+            self.page.runJavaScript("window.satniCopyFail && satniCopyFail()")
+
+
+def rebuild_storage(profile, text):
+    """Täyden levyn rikkoma localStorage uusiksi (B170-168). Sivu merkitsee kopioon satni-rikki, kun tallennustila ei
+    vastannut kopiota (web/boot.js). Vanha kansio siirretään sivuun, ei poisteta, ja vasta kun kopio on luettu ja ehjä;
+    selain luo uuden, ja sivu palauttaa siihen kaiken kopiosta. True = siirrettiin."""
+    base = profile.persistentStoragePath()
+    old, aside = os.path.join(base, "Local Storage"), os.path.join(base, "Local Storage.vanha")
+    try:
+        data = json.loads(text or "")
+        if not isinstance(data, dict) or data.get("satni-rikki") != "1" or int(data.get("satni-kopionro") or 0) < 1:
+            return False
+        if not os.path.isdir(old) or shutil.disk_usage(base).free < 20 << 20:
+            return False
+        shutil.rmtree(aside, ignore_errors=True)  # edellisen korjauksen kansio
+        os.rename(old, aside)
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def data_at_risk(profile):
+    """Levy aivan täynnä eikä omista tiedoista ole vielä kopiota (ensimmäinen käynnistys päivityksen jälkeen):
+    selain loisi localStoragen tyhjänä uudelleen, ja omat listat katoaisivat (B170-145; Android: FullActivity)."""
+    base = profile.persistentStoragePath()
+    old = os.path.join(base, "Local Storage", "leveldb")
+    if os.path.exists(base.rstrip("/\\") + "-omat-tiedot.json") or not os.path.isdir(old) or not os.listdir(old):
+        return False
+    probe = os.path.join(base, "tila.tmp")
+    try:
+        if shutil.disk_usage(base).free >= 1 << 20:
+            return False
+        with open(probe, "wb") as f:
+            f.write(bytes(1 << 20))
+            f.flush()
+            os.fsync(f.fileno())
+        return False
+    except OSError as e:
+        return e.errno in (errno.ENOSPC, getattr(errno, "EDQUOT", errno.ENOSPC))
+    finally:
+        try:
+            os.remove(probe)
+        except OSError:
+            pass
+
+
+def wait_for_space(profile):
+    """Pyytää vapauttamaan tilaa ennen sivun avaamista; False = käyttäjä sulki ohjelman."""
+    while data_at_risk(profile):
+        lang = QLocale.system().name()[:2]
+        title, text, again, close = {
+            "fi": ("Tallennustila on täynnä", "Vapauta tilaa levyltä ennen kuin avaat sovelluksen. Muuten omat listat, "
+                   "suosikit ja asetukset voivat kadota.", "Yritä uudelleen", "Sulje"),
+            "nb": ("Lagringsplassen er full", "Frigjør plass på disken før du åpner appen. Ellers kan egne lister, "
+                   "favoritter og innstillinger gå tapt.", "Prøv igjen", "Lukk"),
+        }.get("nb" if lang in ("nb", "nn", "no") else lang,
+              ("Storage is full", "Free up space on your disk before you open the app. Otherwise your own lists, "
+               "favourites and settings may be lost.", "Try again", "Close"))
+        box = QMessageBox(QMessageBox.Icon.Warning, "Sátni FST", title)
+        box.setInformativeText(text)
+        retry = box.addButton(again, QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(close, QMessageBox.ButtonRole.RejectRole)
+        box.exec()
+        if box.clickedButton() is not retry:
+            return False
+    return True
+
+
 class MainWindow(QMainWindow):
     def __init__(self, profile):
         super().__init__()
@@ -313,6 +484,8 @@ class MainWindow(QMainWindow):
         early.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
         early.setRunsOnSubFrames(False)
         self.page.scripts().insert(early)
+        self.data_copy = DataCopy(self.page, profile)
+        self.closing = ""  # "copy": viimeistä kopiota kirjoitetaan, "ready": saa sulkea
         self.setCentralWidget(self.view)
 
         # Ikkunan koko, paikka ja suurennus säilyvät (Linux: ~/.config/Satni FST/, Windows: rekisteri)
@@ -446,8 +619,20 @@ class MainWindow(QMainWindow):
         )
 
     def closeEvent(self, event):
+        # Ensin kopio omista tiedoista (B170-168), sitten vasta sulkeminen
+        if self.closing != "ready":
+            event.ignore()
+            if not self.closing:
+                self.closing = "copy"
+                self.data_copy.save_now(self.close_now)
+            return
         self.settings.setValue("window/geometry", self.saveGeometry())
         super().closeEvent(event)
+
+    def close_now(self):
+        self.closing = "ready"
+        self.close()
+        QApplication.quit()
 
 
 def save_download(window, item):
@@ -482,6 +667,55 @@ def save_download(window, item):
     item.setDownloadDirectory(os.path.dirname(path))
     item.setDownloadFileName(os.path.basename(path))
     item.accept()
+
+
+def save_on_exit(app, window, profile):
+    """Muutokset levylle myös, kun ohjelma lopetetaan signaalilla tai istunto päättyy (B170-107, 27.12.).
+
+    Selain kirjoittaa sivun tallennukset (Auta-vastaukset, omat listat, suosikit) levylle viiveellä. Kun sivu ja profiili
+    puretaan, ne kirjoitetaan heti. aboutToQuit tulee ikkunan sulkemisesta, signaalista ja Windowsin uloskirjautumisesta;
+    viimeisessä ohjelma voidaan lopettaa heti sen jälkeen, joten kirjoitusta odotetaan tässä."""
+    done = []
+
+    def flush():
+        if done:
+            return
+        done.append(1)
+        import shiboken6
+        for obj in (window.page, profile):
+            if shiboken6.isValid(obj):
+                shiboken6.delete(obj)
+        time.sleep(0.5)  # kirjoitus tapahtuu omissa säikeissään; processEvents puretun sivun jälkeen kaatoi ohjelman
+    app.aboutToQuit.connect(flush)
+
+    def leave():
+        window.close()  # ohjelma loppuu, kun kopio on kirjoitettu (close_now)
+
+    def session_ends(_manager):
+        window.settings.setValue("window/geometry", window.saveGeometry())
+        window.data_copy.save_now()
+        window.closing = "ready"  # uloskirjautuminen ei saa jäädä odottamaan
+    app.commitDataRequest.connect(session_ends)
+    if sys.platform == "win32":
+        return
+    # Python käsittelee signaalin vasta, kun sen koodia ajetaan: herätys Qt:n silmukalle pistokkeen kautta
+    a, b = socket.socketpair()
+    a.setblocking(False)
+    b.setblocking(False)
+    signal.set_wakeup_fd(b.fileno())
+    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(sig, lambda *_: None)
+    note = QSocketNotifier(a.fileno(), QSocketNotifier.Type.Read, app)
+
+    def woke():
+        try:
+            data = a.recv(64)
+        except OSError:
+            return
+        if any(x in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP) for x in data):
+            leave()
+    note.activated.connect(woke)
+    app._satni_signals = (a, b, note)
 
 
 def main():
@@ -536,6 +770,8 @@ def main():
 
     handler.desktop_name = "satni-fst" + suffix
     handler.channel = channel
+    if "--testaa" not in sys.argv and not wait_for_space(profile):
+        return
     window = MainWindow(profile)
     if file_arg:
         window.open_file(file_arg)
@@ -565,6 +801,7 @@ def main():
         server.listen(server_name)
     # Omien listojen tiedostot (.satni) ja QR-kuvat (1.5.0): sivun lataus kysyy tallennuspaikan
     profile.downloadRequested.connect(lambda item: save_download(window, item))
+    save_on_exit(app, window, profile)
     window.show()
     if "--testaa" in sys.argv:
         start_self_test(app, window)

@@ -10,7 +10,10 @@ RUN printf '%s\n' \
         > /etc/apt/sources.list \
     && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Pohjakuvan omat paketit (OpenSSL, libpng, glib, krb5, xz) päivitetään myös, koska osa niistä tulee AppImageen. Docker pitää
+# tämän vaiheen välimuistissa: uudet korjaukset saa vaihtamalla päivän.
+ARG DEBIAN_PAIVITETTY=2026-12-27
+RUN echo "$DEBIAN_PAIVITETTY" && apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
         libnss3 libnspr4 libxkbcommon0 libxkbcommon-x11-0 libxcomposite1 libxdamage1 libxrandr2 \
         libxtst6 libxshmfence1 libxkbfile1 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
         libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libxcb-util1 \

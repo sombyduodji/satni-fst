@@ -3,6 +3,18 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.6 — 2026-12-28
+
+- **Full storage:** if the phone's or computer's storage filled up completely, the app could lose your own lists, favourites, settings and other saved data. Now the app keeps a second copy on the device and puts missing data back at the next start. A message tells you when a change couldn't be saved.
+- **Computer versions:** the latest changes are now saved also when you close the program right after a change, and when the system closes it, for example when you log out.
+- **Sentence, into North Sámi:** some sentences came out with the opposite meaning. *We have no more milk* is now *Mis ii leat šat mielki*, *Put on your jacket* and Norwegian *Ta på deg jakken* use *coggat*, and *Take off your shoes* and *Ta av deg skoene* use *nuollat*.
+- **Sentence, into North Sámi:** many plurals and everyday words are corrected: Finnish *uutiset* → *ođđasat* and *häihin* → *heajaide*, Norwegian *øya* → *suolu*, *dyr og planter* and *Barn leker* → *Mánát stohket*, English *cats and dogs*, *experiences* and *works*. Also *bigger* and *biggest*, *each other*, *degrees below zero* and Finnish *Mihin aikaan?*
+- **Sentence, from North Sámi:** *lea cuovkkas* is *is broken*, *lea buozus* is *is sick*, *Mus lea eará biila* is *I have another car*, and *Juovllat bohtet* is *Christmas comes*.
+- **Search:** Finnish *huomenta* finds *buorre iđit*, and English *bird* opens *loddi* first. Long translations in the suggestions are no longer cut off on narrow phones.
+- **Sharing text to the app:** a long text no longer freezes the app for several seconds when the app is in Finnish.
+- **Word card:** the 🔈 next to a meaning now also appears on a card opened right after the app starts. With very large text, the search field and the buttons in windows fit on the screen.
+- **Linux (AppImage):** the bundled system libraries have the latest security fixes.
+
 ## 1.6.5 — 2026-12-26
 
 - **Web app:** favourites and search history are no longer lost when the app is open in two browser tabs, and the language no longer changes back.
