@@ -18,6 +18,10 @@ import subprocess
 import unicodedata
 
 import apertium_data
+import konekaannos
+import samannimiset
+import northeuralex
+import ruotsi_viro
 import muotojarjestys
 import pivot_fin
 import sanaperhe
@@ -62,27 +66,34 @@ def paradigm_rows(src):
 def eng_mt_table(src, lang="eng"):
     """eng_mt.tsv (eng_mt.py), fin_mt.tsv (fin_mt.py) tai nob_mt.tsv (nob_mt.py) -> [(word_id, käännös, taso)] sanoille, joilla ei ole
     sanakirjan käännöstä kyseisellä kielellä."""
-    path = os.path.join(SCRIPT_DIR, f"{lang}_mt.tsv")
-    if not os.path.exists(path):
+    lines = konekaannos.rivit(lang)
+    if not lines:
         return []
     ids = collections.defaultdict(list)
     for i, lemma, pos in src.execute(
             "SELECT id, sme_lemma, pos FROM dictionary d WHERE NOT EXISTS "
             "(SELECT 1 FROM meanings m WHERE m.word_id = d.id AND m.lang = ?)", (lang,)):
         ids[(lemma, pos)].append(i)
-    out = {}
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            if line.startswith("#"):
+    out, finnish = {}, dict(src.execute("SELECT id, finnish_translation FROM dictionary")) if lang in ("swe", "est") else {}
+    for lemma, pos, eng, level, _, *fi in lines:
+        for i in ids.get((lemma, pos), []):
+            # Ruotsi ja viro (ruotsi_viro_mt.py): homonyymin suomennos kertoo, kumpaa sanaa käännös tarkoittaa
+            if fi and fi[0] and fi[0].lower() not in northeuralex.words(finnish.get(i)):
                 continue
-            lemma, pos, eng, level, _ = line.rstrip("\n").split("\t")
-            for i in ids.get((lemma, pos), []):
-                out.setdefault(i, (i, eng, int(level)))  # sama sana kahdesti (eri merkitys): ensimmäinen
+            out.setdefault(i, (i, eng, konekaannos.taso(level)))  # sama sana kahdesti (eri merkitys): ensimmäinen
+    own = konekaannos.homonyymit(lang)
+    if own:
+        for i, lemma, pos, fin in src.execute("SELECT id, sme_lemma, pos, finnish_translation FROM dictionary"):
+            text = own.get((lemma, pos, re.split(r"[,;(]", fin or "")[0].strip()))
+            if text == "-":
+                out.pop(i, None)  # rivi kuuluu toiselle samannimiselle (rišša roiske: cerilla on tulitikku)
+            elif text and i in out:
+                out[i] = (i, text, 3.5)
     return list(out.values())
 
 
 def mt_more_table(src):
-    """Kun sana saa sanakirjan käännöksen, ehdotuksen muut merkitykset jäävät ehdotuksiksi (käyttäjä 25.12.: "Yes, keep them"):
+    """Kun sana saa sanakirjan käännöksen, ehdotuksen muut merkitykset jäävät ehdotuksiksi (käyttäjä 25.12.):
     [(word_id, kieli, teksti, taso)] (hearvái: amusing + ehdotukset funny, entertaining). Ei samaa merkitystä kahdesti;
     homonyymit pois, koska ehdotus ei kerro, kumpaa sanaa se tarkoittaa."""
     def key(x):
@@ -90,32 +101,25 @@ def mt_more_table(src):
         return re.sub(r"^(?:to|a|an|the|å|en|ei|et)\s+", "", x).replace("-", "").replace(" ", "")
     out = []
     for lang in ("eng", "fin", "nob"):
-        path = os.path.join(SCRIPT_DIR, f"{lang}_mt.tsv")
-        if not os.path.exists(path):
-            continue
         own, ids = collections.defaultdict(set), collections.defaultdict(list)
         for w, text in src.execute("SELECT word_id, translations FROM meanings WHERE lang = ?", (lang,)):
             own[w].update(key(x) for x in re.split(r"[,;]", text or "") if x.strip())
         for i, lemma, pos in src.execute("SELECT id, sme_lemma, pos FROM dictionary"):
             ids[(lemma, pos)].append(i)
         seen = set()
-        with open(path, encoding="utf-8") as f:
-            for line in f:
-                if line.startswith("#"):
-                    continue
-                lemma, pos, text, level, _ = line.rstrip("\n").split("\t")
-                w = ids.get((lemma, pos), [])
-                if len(w) != 1 or not own.get(w[0]) or w[0] in seen:
-                    continue
-                have, rest = set(own[w[0]]), []
-                for x in (x.strip() for x in re.split(r"[,;]", text)):
-                    k = key(x)
-                    if k and k not in have and not (lang == "eng" and k.endswith("s") and k[:-1] in have):
-                        have.add(k)
-                        rest.append(x)
-                if rest:
-                    seen.add(w[0])
-                    out.append((w[0], lang, ", ".join(rest), int(level)))
+        for lemma, pos, text, level, *_ in konekaannos.rivit(lang):
+            w = ids.get((lemma, pos), [])
+            if len(w) != 1 or not own.get(w[0]) or w[0] in seen:
+                continue
+            have, rest = set(own[w[0]]), []
+            for x in (x.strip() for x in re.split(r"[,;]", text)):
+                k = key(x)
+                if k and k not in have and not (lang == "eng" and k.endswith("s") and k[:-1] in have):
+                    have.add(k)
+                    rest.append(x)
+            if rest:
+                seen.add(w[0])
+                out.append((w[0], lang, ", ".join(rest), konekaannos.taso(level)))
     return out
 
 
@@ -416,6 +420,8 @@ def main():
         CREATE TABLE missing_hint (word_id INTEGER, lang TEXT, cands TEXT, PRIMARY KEY (word_id, lang)) WITHOUT ROWID;
         -- Auta käännöksissä: sanat ilman inarin- tai koltansaamen vastinetta ja koneellinen ehdotus (puuttuvat_sukukielet.py)
         CREATE TABLE missing_minor (word_id INTEGER, lang TEXT, n INTEGER, cands TEXT, PRIMARY KEY (word_id, lang)) WITHOUT ROWID;
+        -- Auta käännöksissä -aiheet ja sanakortin kysymys (kysyttavat.tsv): ord = kysymysjärjestys aiheen sisällä
+        CREATE TABLE ask_words (word_id INTEGER PRIMARY KEY, cat TEXT, langs TEXT, latin TEXT, alt TEXT, names TEXT, ord INTEGER) WITHOUT ROWID;
         -- Suomen käännöslistan sanat yksitellen (trans_search.fold pilkuista jaettuna): lausekääntäjän haku indeksillä
         -- LIKE '%, sana'-haun sijaan (17 ms -> 0,01 ms hakua kohden); first = 0, kun sana on listan ensimmäinen
         CREATE TABLE fin_items (item TEXT, word_id INTEGER, first INTEGER, nr INTEGER, PRIMARY KEY (item, word_id)) WITHOUT ROWID;
@@ -467,6 +473,9 @@ def main():
         CREATE TABLE spa_mt (word_id INTEGER PRIMARY KEY, spa TEXT, level INTEGER) WITHOUT ROWID;
         -- Konekäännetty saksa (kokeellinen BETA-kieli, deu_mt.py / deu_mt.tsv): ei sanakirjaa, vähintään 3/5 lähdettä
         CREATE TABLE deu_mt (word_id INTEGER PRIMARY KEY, deu TEXT, level INTEGER) WITHOUT ROWID;
+        -- Ruotsi ja viro (kokeelliset kielet, käyttäjä 26.12.2026): samoin kuin saksa (ruotsi_viro_mt.py, ruotsi_viro.py)
+        CREATE TABLE swe_mt (word_id INTEGER PRIMARY KEY, swe TEXT, level INTEGER) WITHOUT ROWID;
+        CREATE TABLE est_mt (word_id INTEGER PRIMARY KEY, est TEXT, level INTEGER) WITHOUT ROWID;
         -- Lisäsuomennokset käänteisestä dict-fin-sme:stä sanakortin Merkitykset-välilehdelle (fin_also.py)
         CREATE TABLE fin_also (word_id INTEGER PRIMARY KEY, items TEXT) WITHOUT ROWID;
         -- Loukkaavat, halventavat ja alatyyliset käännössanat (Wiktionaryn merkinnät, käyty käsin läpi; wiktionary_eng.py)
@@ -523,6 +532,14 @@ def main():
         plain = without_articles(eng)
         if plain and fold(plain) != fold(eng):
             search_rows.append((w, "engmt", fold(plain), None))
+    # Kortilta poistetut synonyymit löytyvät yhä haulla (eng_synonyymit.tsv)
+    shown_mt, hidden_mt = {w for w, _, _ in eng_mt_rows}, konekaannos.piilohaku()
+    for w, lemma, pos in src.execute("SELECT id, sme_lemma, pos FROM dictionary ORDER BY id"):
+        if w in shown_mt and (lemma, pos) in hidden_mt:
+            search_rows.append((w, "engmt", fold(hidden_mt[(lemma, pos)]), None))
+    # Konekäännetty englanti kirjoitetaan Sámi (sanakirjan yleisempi asu); myös haku sami löytää sen
+    search_rows += [(w, "engmt", fold(eng).replace("sámi", "sami"), None) for w, eng, _ in eng_mt_rows if "sámi" in fold(eng)]
+    search_rows += [(w, lang, fold(x), None) for w, lang, x in samannimiset.search_rows(src)]
     fin_mt_rows = eng_mt_table(src, "fin")
     search_rows += [(w, "finmt", fold(fin), None) for w, fin, _ in fin_mt_rows]
     nob_mt_rows = eng_mt_table(src, "nob")  # kaikki tasot kuten suomessa; taso 2 näkyy vain kokeellisella kytkimellä (käyttäjä 09.12.)
@@ -537,8 +554,23 @@ def main():
                 search_rows.append((w, "engmt", fold(plain), None))
     spa_mt_rows = eng_mt_table(src, "spa")
     search_rows += [(w, "spamt", fold(spa), None) for w, spa, _ in spa_mt_rows]
-    deu_mt_rows = eng_mt_table(src, "deu")
-    search_rows += [(w, "deumt", fold(x.strip()), None) for w, deu, _ in deu_mt_rows for x in deu.split(",") if x.strip()]
+    keys = {w: (lemma, pos) for w, lemma, pos in src.execute("SELECT id, sme_lemma, pos FROM dictionary")}
+    hidden_mt = konekaannos.piilohaku("spa")
+    search_rows += [(w, "spamt", fold(hidden_mt[keys[w]]), None) for w, _, _ in spa_mt_rows if keys[w] in hidden_mt]
+    # Ihmisten tekemät saksan sanat (NorthEuraLex ja Wikidatan lajinimet, taso 0) korvaavat saman sanan konekäännöksen
+    # Samoin ruotsi ja viro (ruotsi_viro.tsv)
+    only_mt = {}
+    for lang, human_rows in (("deu", northeuralex.german()), ("swe", ruotsi_viro.rows("swe")), ("est", ruotsi_viro.rows("est"))):
+        human = {}
+        for r in human_rows:
+            i = northeuralex.find(src, r)
+            if i is not None:
+                human.setdefault(i, (i, r["sanat"], 0))
+        only_mt[lang] = sorted([x for x in eng_mt_table(src, lang) if x[0] not in human] + list(human.values()))
+        search_rows += [(w, lang + "mt", fold(x.strip()), None) for w, text, _ in only_mt[lang] for x in text.split(",") if x.strip()]
+        hidden_mt = konekaannos.piilohaku(lang)  # kortilta poistetut sanat löytyvät yhä haulla
+        search_rows += [(w, lang + "mt", fold(x), None) for w, _, level in only_mt[lang] if level and keys[w] in hidden_mt
+                        for x in hidden_mt[keys[w]].split(", ")]
     dst.executemany("INSERT INTO trans_search VALUES (?, ?, ?, ?)", search_rows)
     # Hakusanat ilman saamen erikoiskirjaimia (čáhci -> cahci): hakukentän ehdotukset kirjoitettaessa tavallisilla
     # kirjaimilla (cah -> čáhci). Vain sanat, joissa erikoiskirjaimia on (app.js: suggestWords).
@@ -646,6 +678,13 @@ def main():
             fo.append((ids[(f[0], f[1])], base, f[4]))
         dst.executemany("INSERT OR IGNORE INTO form_of VALUES (?,?,?)", sorted(fo))
         print(f"Pronominien muotohakusanat: {len(fo)}")
+    ids = {(l, p): i for i, l, p in src.execute("SELECT id, sme_lemma, pos FROM dictionary ORDER BY id DESC")}
+    with open(os.path.join(SCRIPT_DIR, "kysyttavat.tsv"), encoding="utf-8") as fh:
+        ask = [line.rstrip("\n").split("\t") for line in fh if not line.startswith("#")][1:]
+    lost = [f[0] for f in ask if (f[0], f[1]) not in ids]
+    dst.executemany("INSERT INTO ask_words VALUES (?,?,?,?,?,?,?)", sorted(
+        (ids[(f[0], f[1])], *f[2:7], k) for k, f in enumerate(ask) if (f[0], f[1]) in ids))
+    print(f"Tarkistettavat sanat: {len(ask) - len(lost)}" + (f", ei löytynyt: {', '.join(lost)}" if lost else ""))
     puu = os.path.join(SCRIPT_DIR, "puuttuvat.tsv")
     if os.path.exists(puu):
         ids = {(l, p): i for i, l, p in src.execute("SELECT id, sme_lemma, pos FROM dictionary ORDER BY id DESC")}
@@ -753,8 +792,10 @@ def main():
     print("Muut ehdotukset sanakirjan käännöksen lisäksi:", dict(collections.Counter(x[1] for x in mt_more_rows)))
     print(f"Norjannosehdotukset (kokeellinen; 3+ reittiä aina, 2 kytkimellä): {len(nob_mt_rows)} sanaa" if nob_mt_rows else "nob_mt.tsv puuttuu")
     dst.executemany("INSERT INTO spa_mt VALUES (?,?,?)", spa_mt_rows)
-    dst.executemany("INSERT INTO deu_mt VALUES (?,?,?)", deu_mt_rows)
-    print(f"Konekäännetty saksa (kokeellinen): {len(deu_mt_rows)} sanaa" if deu_mt_rows else "deu_mt.tsv puuttuu")
+    for lang, lang_rows in only_mt.items():
+        dst.executemany(f"INSERT INTO {lang}_mt VALUES (?,?,?)", lang_rows)
+        print(f"Konekäännetty {lang} (kokeellinen): {len(lang_rows)} sanaa, niistä ihmisten tekemiä {sum(x[2] == 0 for x in lang_rows)}"
+              if lang_rows else f"{lang}_mt.tsv puuttuu")
     print(f"Konekäännetty espanja (kokeellinen): {len(spa_mt_rows)} sanaa" if spa_mt_rows else "spa_mt.tsv puuttuu")
     print(f"Konekäännetyt suomennosehdotukset (kokeellinen): {len(fin_mt_rows)} sanaa" if fin_mt_rows else "fin_mt.tsv puuttuu")
     print(f"Konekäännetty englanti (kokeellinen): {len(eng_mt_rows)} sanaa" if eng_mt_rows else "eng_mt.tsv puuttuu")
@@ -813,6 +854,8 @@ def main():
         -- t.fold = ?) luki koko taulun joka haulla: OnePlus Nord N10 ~700 ms jokaiseen hakuun, indeksien kanssa ~16 ms.
         -- Osittaiset indeksit vain näille kielille: tietokanta +1,6 Mt, pakattu +0,6 Mt.
         CREATE INDEX idx_ts_deumt ON trans_search(fold) WHERE lang = 'deumt';
+        CREATE INDEX idx_ts_swemt ON trans_search(fold) WHERE lang = 'swemt';
+        CREATE INDEX idx_ts_estmt ON trans_search(fold) WHERE lang = 'estmt';
         CREATE INDEX idx_ts_smsvia ON trans_search(fold) WHERE lang = 'smsvia';
         CREATE INDEX idx_ts_smsplain ON trans_search(fold) WHERE lang = 'smsplain';
         CREATE INDEX idx_variant_fold ON dictionary(variant_fold);

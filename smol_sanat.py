@@ -1,5 +1,5 @@
 """Google SMOL (CC BY 4.0, https://huggingface.co/datasets/google/smol): englannin käännöksiä sanoille, joilta englanti
-puuttuu (smol_sanat.tsv; käyttäjä 25.12.2026: "Add the 500"). Mukana vain parit, joille ihmisten tekemä lähde antaa saman
+puuttuu (smol_sanat.tsv; käyttäjä 25.12.2026). Mukana vain parit, joille ihmisten tekemä lähde antaa saman
 englannin samalla sanaluokalla: Wiktionaryn oma pohjoissaamen selitys (taso A) tai sekä dict-sme-fin että dict-sme-nob ja
 niiden suomen ja norjan sanojen Wiktionary-selitys (taso B). Saamenkielinen ei ole tarkistanut näitä. Olemassa olevaa
 englantia ei korvata, vaan pari lisätään omaksi merkityksekseen, jonka merkintä on "Google SMOL". Uusia sanoja ei lisätä.

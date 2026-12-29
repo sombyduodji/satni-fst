@@ -1,5 +1,4 @@
-"""Yhdyssanojen suomennosehdotukset osista (cmp_auto.tsv; käyttäjä 2026-12-10: "tunnista sanat, joilta puuttuu suomennos,
-koska ne ovat kahden tunnetun sanan yhdistelmä").
+"""Yhdyssanojen suomennosehdotukset osista (cmp_auto.tsv; käyttäjä 2026-12-10).
 
 Menetelmä (kaikki lähteet ihmisten kirjoittamia, ei konekäännöstä):
 1. Osien suomennokset opitaan sanakirjan omista suomennetuista yhdyssanoista: kun yhdyssana jaetaan sovelluksen omalla

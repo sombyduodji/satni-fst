@@ -1,4 +1,4 @@
-"""Puuttuvat käännökset -näkymän sanalista (käyttäjä 2026-12-01: "Osallistu ja tue" -> oma näkymä, sanat sen mukaan, kuinka
+"""Puuttuvat käännökset -näkymän sanalista (käyttäjä 2026-12-01 -> oma näkymä, sanat sen mukaan, kuinka
 usein niitä käytetään oikeissa teksteissä, 50 sanan ryhmät, yksi esimerkkilause).
 
 Lähde: SIKOR North Saami free corpus 2015-10-10 (UiT Giellatekno & Divvun, CC BY 3.0), sama kuin sikor_freq.py.

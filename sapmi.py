@@ -131,7 +131,7 @@ LISTS = [
      ("Menešjávri", "N", "Menesjärvi", "Menesjärvi", "Menesjärvi"),
      ("Njižžejávri", "N", "Nitsijärvi", "Nitsijärvi", "Nitsijärvi"),
      ("Mierašjávri", "N", "Mierasjärvi", "Mierasjärvi", "Mierasjärvi"),
-     ("Iijávri", "N", "Iijärvi", "Iijärvi", "Iijärvi"),
+     ("Idjajávri", "N", "Iijärvi", "Iijärvi", "Iijärvi"),
      ("Veahčajávri", "N", "Vetsijärvi", "Vetsijärvi", "Vetsijärvi"),
      ("Vuottesjávri", "N", "Vuontisjärvi", "Vuontisjärvi", "Vuontisjärvi"),
      ("Máttajávri", "N", "Mantojärvi", "Mantojärvi", "Mantojärvi"),
@@ -167,7 +167,7 @@ HINTS = {
               "dáčča = non-Sámi Norwegian or Swede · láddelaš = non-Sámi Finn"),
 }
 
-# Duodji, luohti ja maisema (käyttäjä 15.12.: "do the other lists ready too"). Duodji ja Luohti ryhmään Työ ja
+# Duodji, luohti ja maisema (käyttäjä 15.12.). Duodji ja Luohti ryhmään Työ ja
 # perinteet, Maisema ryhmään Luonto. Sanat, jotka ovat jo muissa listoissa (niibi, goarrut, báddi, muorra, lávlut,
 # muitalit), jätetty pois; gákti myös Vaatteissa.
 LISTS += [
@@ -204,8 +204,8 @@ LISTS += [
      ("čiŋahit", "V", "koristella", "pynte", "decorate"),
      ("čuohppat", "V", "leikata", "skjære", "cut")]),
  ]),
- ("luohti", "note", ("Luohti ja kertomukset", "Joik og fortellinger", "Yoik and stories"), [
-   ("Luohti", "Joik", "Yoik", [
+ ("luohti", "note", ("Joiku ja kertomukset", "Joik og fortellinger", "Yoik and stories"), [
+   ("Joiku", "Joik", "Yoik", [
      ("luohti", "N", "joiku", "joik", "yoik"),
      ("juoigat", "V", "joikata", "joike", "to yoik"),
      ("juoigan", "N", "joikaaminen", "joiking", "yoiking"),

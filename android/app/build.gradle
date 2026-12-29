@@ -35,6 +35,9 @@ android {
     }
     // WebAssembly pakkaamattomana. Sanakirjan .gz-tiedoston käännös purkaa itse (ks. MainActivity.openAsset).
     androidResources {
+        // Ladattavat äänet (web/aani-lataukset.json) pois paketista: build_apk.sh antaa kansioiden nimet (aani_lataukset.py pois)
+        def pois = (project.findProperty("satniPois") ?: "").split(",").findAll { it }
+        if (pois) ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~" + pois.collect { ":!<dir>" + it }.join("")
         noCompress += ["wasm", "ogg", "traineddata", "ort"]  // ogg: DrillService soittaa suoraan APK:sta (openFd)
     }
 
@@ -80,18 +83,6 @@ android {
                 signingConfig signingConfigs.release
             }
         }
-        // Testiversio GitHubin pre-releaseen (build_apk.sh --beta, käyttäjä 2026-11-22): julkaisuavaimella, mutta oma
-        // sovellustunnus ja nimi, joten se asentuu Playn / julkaistun version rinnalle eikä korvaa sitä. Kuvake ja
-        // resurssit: src/beta/ (BETA-merkki kuvakkeessa).
-        beta {
-            initWith release
-            applicationIdSuffix ".beta"
-            manifestPlaceholders = [appLabel: "Sátni FST BETA"]
-            matchingFallbacks = ["release"]
-            if (signingProps?.exists()) {
-                signingConfig signingConfigs.release
-            }
-        }
         release {
             // R8: pienempi APK (ML Kit, androidx). JS-sillan keep-säännöt: proguard-rules.pro. Testattava puhelimella
             // tekstintunnistus (SatniOcr) ennen julkaisua: virheet näkyvät vasta ajossa.
@@ -99,6 +90,19 @@ android {
             // Käyttämättömät resurssit pois paketista (Play Consolen R8-suositus 2026-11-26); assets-kansio (web/) ei muutu
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingProps?.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+        // Testiversio GitHubin pre-releaseen (build_apk.sh --beta, käyttäjä 2026-11-22): julkaisuavaimella, mutta oma
+        // sovellustunnus ja nimi, joten se asentuu Playn / julkaistun version rinnalle eikä korvaa sitä. Kuvake ja
+        // resurssit: src/beta/ (BETA-merkki kuvakkeessa).
+        // releasen jälkeen: initWith kopioi asetukset sellaisina kuin ne ovat sillä hetkellä (ennen sitä R8 jäi pois BETAsta)
+        beta {
+            initWith release
+            applicationIdSuffix ".beta"
+            manifestPlaceholders = [appLabel: "Sátni FST BETA"]
+            matchingFallbacks = ["release"]
             if (signingProps?.exists()) {
                 signingConfig signingConfigs.release
             }

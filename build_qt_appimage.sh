@@ -36,7 +36,11 @@ fi
 
 # Web-käyttöliittymän sanakirja (~40 Mt) satni.db:stä
 [ -n "$SKIP_EXPORT" ] || python3 export_web_data.py || exit 1
+# Koko web/ pakataan sovellukseen: gitiin kuulumaton tiedosto (kuvakaappaus, kokeilu) ei saa päätyä julkaisuun
+EXTRA=$(git status --porcelain --untracked-files=all -- web 2>/dev/null | grep '^??')
+[ -z "$EXTRA" ] || { echo "web/-kansiossa on tiedostoja, jotka eivät ole gitissä (lisää git add tai siirrä pois):"; echo "$EXTRA"; exit 1; }
 python3 check_web_data.py || exit 1
+python3 lista_aanet.py || exit 1
 
 docker build -q -t satni-fst-qt-build packaging/qt >/dev/null || exit 1
 docker run --rm \
@@ -48,6 +52,11 @@ docker run --rm \
     -w /work \
     satni-fst-qt-build \
     sh /src/packaging/qt/appimage_inside.sh || exit 1
+
+# Ladattavat äänet pois paketista, kun latausosoite on julkaistu (web/aani-lataukset.json)
+WEBPKG="$CACHE_DIR/AppDir/usr/bin/satni-fst/_internal/web"
+python3 aani_lataukset.py karsi "$WEBPKG" || exit 1
+(cd "$WEBPKG" && find audio -type f) | python3 aani_lataukset.py tarkista - || exit 1
 
 mkdir -p dist
 OUT="dist/Satni_FST-x86_64.AppImage"

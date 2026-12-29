@@ -25,4 +25,20 @@ if os.path.isfile(SATNI):
         print("Aja: python3 px_remap.py satni.db.edellinen satni.db web/data/satni-px.db.gz", file=sys.stderr)
         sys.exit(1)
     print("satni-px.db.gz: tunnisteet vastaavat satni.db:tä")
+# Samannimisten sanojen siirretyt käännökset: tuonnin jälkeen rivi ei ehkä enää täsmää (samannimiset.tsv)
+if os.path.isfile(SATNI):
+    import sqlite3
+    import samannimiset
+    import suomikorjaukset
+    with sqlite3.connect(f"file:{SATNI}?mode=ro", uri=True) as c:
+        errors = samannimiset.check(c.cursor())
+        wrong_fin = suomikorjaukset.check(c.cursor())  # väärien suomennosten korjaukset (suomikorjaukset.tsv)
+    if errors:
+        print("samannimiset.tsv ei täsmää satni.db:hen:\n  " + "\n  ".join(errors) + "\nKorjaa rivit ja aja: python3 samannimiset.py", file=sys.stderr)
+        sys.exit(1)
+    print("samannimiset.tsv: kaikki rivit täsmäävät")
+    if wrong_fin:
+        print("suomikorjaukset.tsv ei ole voimassa satni.db:ssä:\n  " + "\n  ".join(wrong_fin) + "\nKorjaa rivit ja aja: python3 suomikorjaukset.py && python3 fin_forms.py", file=sys.stderr)
+        sys.exit(1)
+    print("suomikorjaukset.tsv: kaikki rivit voimassa")
 print(f"web/data: kaikki {len(NEEDED)} tiedostoa mukana")

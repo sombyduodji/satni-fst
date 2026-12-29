@@ -1,0 +1,1325 @@
+# Eläin- ja kasvilajien englannin, espanjan ja saksan nimet pohjoissaamen sanoille, joilta ihmisen tekemä käännös puuttui (lista_sanat.py; 26.12.2026).
+# Lähde: Wikidata (CC0) tieteellisen nimen mukaan (Artsdatabanken). Mukana vain sanat, joiden kaikki suomennokset ovat Wikidatassa saman lajin
+# nimiä. Lajinimen edellä on yleiskielen nimi, kun haku sitä tarvitsee (Luchs, Dachs, Frosch, puffin). Saksa menee webin deu_mt-tauluun tasolla 0 (northeuralex.py). Saamenkielinen ei ole tarkistanut.
+sme	pos	kieli	sanat	fi	nb	tapa	merkintä	laji
+albbas	N	deu	Luchs, Eurasischer Luchs	ilves			Wikidata	Lynx lynx
+alitbossu	N	deu	Blauwal	sinivalas			Wikidata	Balaenoptera musculus
+alitbossu	N	eng	blue whale	sinivalas			Wikidata	Balaenoptera musculus
+alitgaccet	N	eng	Eurasian blue tit	sinitiainen			Wikidata	Cyanistes caeruleus
+alitguovssat	N	deu	Blauracke	sininärhi			Wikidata	Coracias garrulus
+alitguovssat	N	eng	European roller, roller	sininärhi			Wikidata	Coracias garrulus
+alitguovssat	N	spa	carraca europea	sininärhi			Wikidata	Coracias garrulus
+alitnarti	N	deu	Gegenblättriger Steinbrech, Roter Steinbrech	sinirikko			Wikidata	Saxifraga oppositifolia
+alitnarti	N	eng	purple mountain saxifrage	sinirikko			Wikidata	Saxifraga oppositifolia
+alitrássi	N	deu	Wald-Storchschnabel	metsäkurjenpolvi			Wikidata	Geranium sylvaticum
+alitsuoidni	N	deu	Blaues Pfeifengras, Pfeifengras	siniheinä			Wikidata	Molinia caerulea
+alitsuoidni	N	eng	purple moor grass	siniheinä			Wikidata	Molinia caerulea
+alitvuorččis	N	deu	Blauracke	sininärhi			Wikidata	Coracias garrulus
+alitvuorččis	N	eng	European roller, roller	sininärhi			Wikidata	Coracias garrulus
+alitvuorččis	N	spa	carraca europea	sininärhi			Wikidata	Coracias garrulus
+alášbađverássi	N	deu	Alpen-Frauenmantel	tunturipoimulehti			Wikidata	Alchemilla alpina
+alášbađverássi	N	eng	alpine lady's-mantle	tunturipoimulehti			Wikidata	Alchemilla alpina
+alášrássi	N	deu	Rosmarinheide, Polei-Gränke	suokukka			Wikidata	Andromeda polifolia
+alášrássi	N	eng	bog rosemary	suokukka			Wikidata	Andromeda polifolia
+alášsáhpánrássi	N	deu	Alpen-Hornkraut	tunturihärkki			Wikidata	Cerastium alpinum
+alášsáhpánrássi	N	eng	alpine chickweed	tunturihärkki			Wikidata	Cerastium alpinum
+bajošávji	N	eng	northern bentgrass	pohjanrölli			Wikidata	Agrostis mertensii
+bakku	N	deu	Haselhuhn	pyy			Wikidata	Tetrastes bonasia
+bakku	N	spa	grévol común	pyy			Wikidata	Tetrastes bonasia
+bađošgaccet	N	eng	long-tailed tit	pyrstötiainen			Wikidata	Aegithalos caudatus
+bađošgaccet	N	spa	mito común	pyrstötiainen			Wikidata	Aegithalos caudatus
+bađvvotgiera	N	deu	Alpen-Gänsekresse	tunturipitkäpalko			Wikidata	Arabis alpina
+bađvvotgiera	N	eng	alpine rockcress	tunturipitkäpalko			Wikidata	Arabis alpina
+bađvvotlávki	N	deu	Knoblauchsrauke, Knoblauchhederich	litulaukka			Wikidata	Alliaria petiolata
+bađvvotlávki	N	eng	garlic mustard	litulaukka			Wikidata	Alliaria petiolata
+bađvvotlávki	N	spa	ajera, aliaria	litulaukka			Wikidata	Alliaria petiolata
+beahcebáhcatloddi	N	deu	Kiefernkreuzschnabel	isokäpylintu			Wikidata	Loxia pytyopsittacus
+beahcebáhcatloddi	N	eng	parrot crossbill	isokäpylintu			Wikidata	Loxia pytyopsittacus
+beahcebáhcatloddi	N	spa	piquituerto lorito	isokäpylintu			Wikidata	Loxia pytyopsittacus
+beahceloddi	N	deu	Auerhuhn	metso			Wikidata	Tetrao urogallus
+beahceloddi	N	spa	urogallo, urogallo común	metso			Wikidata	Tetrao urogallus
+beahceruossanjunni	N	deu	Kiefernkreuzschnabel	isokäpylintu			Wikidata	Loxia pytyopsittacus
+beahceruossanjunni	N	eng	parrot crossbill	isokäpylintu			Wikidata	Loxia pytyopsittacus
+beahceruossanjunni	N	spa	piquituerto lorito	isokäpylintu			Wikidata	Loxia pytyopsittacus
+beahci	N	deu	Waldkiefer	mänty			Wikidata	Pinus sylvestris
+beaiskonjunni	N	deu	Zwergspitzmaus, Eurasische Zwergspitzmaus	vaivaispäästäinen			Wikidata	Sorex minutus
+beaiskonjunni	N	eng	Eurasian pygmy shrew, pygmy shrew	vaivaispäästäinen			Wikidata	Sorex minutus
+beaiskonjunni	N	spa	musaraña enana	vaivaispäästäinen			Wikidata	Sorex minutus
+beaiveruvsu	N	deu	Sonnenblume	isoauringonkukka			Wikidata	Helianthus annuus
+beaiveruvsu	N	eng	common sunflower, sunflower	isoauringonkukka			Wikidata	Helianthus annuus
+beaiveruvsu	N	spa	girasol	isoauringonkukka			Wikidata	Helianthus annuus
+beaivečalbmi	N	deu	Sumpf-Herzblatt	vilukko			Wikidata	Parnassia palustris
+beaivečalbmi	N	eng	grass-of-parnassus, bog star	vilukko			Wikidata	Parnassia palustris
+beaivečalbmi	N	spa	hepática blanca	vilukko			Wikidata	Parnassia palustris
+bealdobakku	N	deu	Rebhuhn	peltopyy			Wikidata	Perdix perdix
+bealdocihci	N	deu	Ortolan	peltosirkku			Wikidata	Emberiza hortulana
+bealdocihci	N	eng	ortolan bunting	peltosirkku			Wikidata	Emberiza hortulana
+bealdocihci	N	spa	escribano hortelano	peltosirkku			Wikidata	Emberiza hortulana
+bealdogáranas	N	deu	Dohle	naakka			Wikidata	Coloeus monedula
+bealdogáranas	N	eng	western jackdaw	naakka			Wikidata	Coloeus monedula
+bealdogáranas	N	spa	grajilla occidental	naakka			Wikidata	Coloeus monedula
+bealdohoašša	N	deu	Acker-Schachtelhalm	peltokorte			Wikidata	Equisetum arvense
+bealdohoašša	N	eng	field horsetail	peltokorte			Wikidata	Equisetum arvense
+bealdominta	N	deu	Acker-Minze, Feldminze	rantaminttu			Wikidata	Mentha arvensis
+bealdominta	N	eng	corn mint, field mint	rantaminttu			Wikidata	Mentha arvensis
+bealdominta	N	spa	asanda, hierba buena	rantaminttu			Wikidata	Mentha arvensis
+bealdonjuolas	N	deu	Floh-Knöterich	hanhentatar			Wikidata	Persicaria maculosa
+bealdonjuolas	N	eng	redshank	hanhentatar			Wikidata	Persicaria maculosa
+bealdospiinnut	N	deu	Gewöhnliches Greiskraut	peltovillakko			Wikidata	Senecio vulgaris
+bealdospiinnut	N	eng	groundsel	peltovillakko			Wikidata	Senecio vulgaris
+bealdosuorbmarássi	N	deu	Norwegisches Fingerkraut	peltohanhikki			Wikidata	Potentilla norvegica
+bealdosuorbmarássi	N	eng	Norwegian cinquefoil, rough cinquefoil	peltohanhikki			Wikidata	Potentilla norvegica
+bealdosáhpán	N	deu	Erdmaus	peltomyyrä			Wikidata	Microtus agrestis
+bealdosáhpán	N	eng	field vole, short-tailed vole	peltomyyrä			Wikidata	Microtus agrestis
+bealdosáhpán	N	spa	topillo agreste	peltomyyrä			Wikidata	Microtus agrestis
+bealdovuonccis	N	deu	Wachtelkönig	ruisrääkkä			Wikidata	Crex crex
+bealdovuonccis	N	eng	corn crake	ruisrääkkä			Wikidata	Crex crex
+bealdovuonccis	N	spa	guión de codornices	ruisrääkkä			Wikidata	Crex crex
+bealdovuoraš	N	deu	Saatkrähe	mustavaris			Wikidata	Corvus frugilegus
+bealdovuoraš	N	spa	graja	mustavaris			Wikidata	Corvus frugilegus
+bealdočehpor	N	deu	Acker-Hundskamille	peltosauramo			Wikidata	Anthemis arvensis
+bealdočehpor	N	eng	corn chamomile	peltosauramo			Wikidata	Anthemis arvensis
+bealdočehpor	N	spa	manzanilla de los campos	peltosauramo			Wikidata	Anthemis arvensis
+bealgeloddi	N	deu	Zaunkönig	peukaloinen			Wikidata	Troglodytes troglodytes
+bealgeloddi	N	spa	chochín paleártico	peukaloinen			Wikidata	Troglodytes troglodytes
+bealljelieđđi	N	deu	Scharfkraut, Schlangenäuglein	terhi			Wikidata	Asperugo procumbens
+bealljelieđđi	N	eng	german madwort, madwort	terhi			Wikidata	Asperugo procumbens
+bealljeloađgu	N	deu	Waldohreule	sarvipöllö			Wikidata	Asio otus
+bealljerásttis	N	deu	Seidenschwanz	tilhi			Wikidata	Bombycilla garrulus
+bealljerásttis	N	eng	Bohemian waxwing	tilhi			Wikidata	Bombycilla garrulus
+bearalskuolfi	N	deu	Raufußkauz, Rauhfusskauz	helmipöllö			Wikidata	Aegolius funereus
+bearalskuolfi	N	spa	mochuelo boreal	helmipöllö			Wikidata	Aegolius funereus
+beatnatgieldá	N	deu	Keulen-Bärlapp	katinlieko			Wikidata	Lycopodium clavatum
+beatnatgieldá	N	eng	stag's-horn clubmoss, common clubmoss	katinlieko			Wikidata	Lycopodium clavatum
+beatnatguoita	N	deu	Hunds-Quecke	koiranvehnä			Wikidata	Elymus caninus
+beatnatguoita	N	eng	bearded couch-grass, bearded wheatgrass	koiranvehnä			Wikidata	Elymus caninus
+beatnatguppolsuoidni	N	deu	Rotgelbes Fuchsschwanzgras, Rostgelbe Fuchsschwanz	rantapuntarpää			Wikidata	Alopecurus aequalis
+beatnatguppolsuoidni	N	eng	orange foxtail, short foxtail	rantapuntarpää			Wikidata	Alopecurus aequalis
+beatnatmiestta	N	deu	Gewöhnlicher Schneeball, Gemeiner Schneeball	koiranheisi			Wikidata	Viburnum opulus
+beatnatmiestta	N	eng	cranberry-tree, European cranberrybush	koiranheisi			Wikidata	Viburnum opulus
+beatnatmiestta	N	spa	aleluyos, barbatilla	koiranheisi			Wikidata	Viburnum opulus
+beatnatnjuovčča	N	deu	Gewöhnliche Goldrute, Gemeine Goldrute	kultapiisku			Wikidata	Solidago virgaurea
+beatnatnjuovčča	N	eng	goldenrod	kultapiisku			Wikidata	Solidago virgaurea
+beatnatrávda	N	deu	Gewöhnliches Knäuelgras, Knäuelgras	koiranheinä			Wikidata	Dactylis glomerata
+beatnatrávda	N	eng	cock's-foot	koiranheinä			Wikidata	Dactylis glomerata
+beatnatviola	N	deu	Hunds-Veilchen, Gewöhnliches Hundsveilchen	aho-orvokki			Wikidata	Viola canina
+beatnatviola	N	eng	dog violet, heath dog-violet	aho-orvokki			Wikidata	Viola canina
+beibboš	N	deu	Buchfink	peippo			Wikidata	Fringilla coelebs
+beibbošcihci	N	eng	Eurasian tree sparrow	pikkuvarpunen			Wikidata	Passer montanus
+beibbošcihci	N	spa	gorrión molinero	pikkuvarpunen			Wikidata	Passer montanus
+bessodatsieđga	N	deu	Ohr-Weide, Salbei-Weide	virpapaju			Wikidata	Salix aurita
+bessodatsieđga	N	eng	eared willow	virpapaju			Wikidata	Salix aurita
+bieggafálli	N	deu	Turmfalke	tuulihaukka			Wikidata	Falco tinnunculus
+bieggafálli	N	eng	common kestrel	tuulihaukka			Wikidata	Falco tinnunculus
+biehtárgeapman	N	deu	Männliches Knabenkraut	miehenkämmekkä			Wikidata	Orchis mascula
+biehtárgeapman	N	eng	early purple orchid	miehenkämmekkä			Wikidata	Orchis mascula
+biehtárgeapman	N	spa	campanos	miehenkämmekkä			Wikidata	Orchis mascula
+biehtárguhkká	N	deu	Gemeine Schafgarbe	siankärsämö			Wikidata	Achillea millefolium
+biehtárguhkká	N	spa	milenrama	siankärsämö			Wikidata	Achillea millefolium
+biehtárrássi	N	deu	Gemeine Schafgarbe	siankärsämö			Wikidata	Achillea millefolium
+biehtárrássi	N	spa	milenrama	siankärsämö			Wikidata	Achillea millefolium
+biellodaŋas	N	deu	Glocken-Heide, Doppheide	kellokanerva			Wikidata	Erica tetralix
+biellodaŋas	N	eng	bog heather, cross-leaved heath	kellokanerva			Wikidata	Erica tetralix
+biellodaŋas	N	spa	berecebo, berecillo	kellokanerva			Wikidata	Erica tetralix
+biellorássi	N	deu	Rundblättrige Glockenblume	kissankello			Wikidata	Campanula rotundifolia
+bihcebásgáski	N	deu	Hakengimpel	taviokuurna			Wikidata	Pinicola enucleator
+bihcebásgáski	N	eng	pine grosbeak	taviokuurna			Wikidata	Pinicola enucleator
+bihcebásčáihni	N	deu	Buntspecht	käpytikka			Wikidata	Dendrocopos major
+bihkkarássi	N	deu	Gewöhnliche Pechnelke, Pechnelke	mäkitervakko			Wikidata	Viscaria vulgaris
+bihkkarássi	N	eng	clammy campion, red german catchfly	mäkitervakko			Wikidata	Viscaria vulgaris
+biikagoašku	N	deu	Braunbrustigel	siili			Wikidata	Erinaceus europaeus
+biikagoašku	N	spa	erizo común	siili			Wikidata	Erinaceus europaeus
+biikasiepman	N	deu	Herabgebogener Igelsame	kalliosirkunjyvä			Wikidata	Lappula deflexa
+biikavihti	N	deu	Stachelspitziges Laichkraut	otalehtivita			Wikidata	Potamogeton friesii
+biikavihti	N	eng	flat-stalked pondweed, Fries' pondweed	otalehtivita			Wikidata	Potamogeton friesii
+biipogárremas	N	deu	Gemeiner Hohlzahn, Dorn-Hohlzahn	karheapillike			Wikidata	Galeopsis tetrahit
+biipogárremas	N	eng	common hemp nettle, brittlestem hempnettle	karheapillike			Wikidata	Galeopsis tetrahit
+biipogárremas	N	spa	cáñamo bastardo, galeópside	karheapillike			Wikidata	Galeopsis tetrahit
+bisámroahttu	N	deu	Bisamratte	piisami			Wikidata	Ondatra zibethicus
+bisámroahttu	N	eng	muskrat, common muskrat	piisami			Wikidata	Ondatra zibethicus
+bivgi	N	deu	Gerste	ohra			Wikidata	Hordeum vulgare
+bivgi	N	spa	cebada	ohra			Wikidata	Hordeum vulgare
+bižus	N	deu	Goldregenpfeifer	kapustarinta			Wikidata	Pluvialis apricaria
+boaimmáš	N	deu	Raufußbussard	piekana			Wikidata	Buteo lagopus
+boaimmáš	N	spa	busardo calzado	piekana			Wikidata	Buteo lagopus
+boalloluikket	N	deu	Gewöhnliche Sumpfbinse, Gemeine Sumpfsimse	rantaluikka			Wikidata	Eleocharis palustris
+boalloluikket	N	eng	common spike-rush	rantaluikka			Wikidata	Eleocharis palustris
+boallonjukča	N	deu	Höckerschwan	kyhmyjoutsen			Wikidata	Cygnus olor
+boallooaivi	N	deu	Trollblume, Europäische Trollblume	kullero			Wikidata	Trollius europaeus
+boallorássi	N	deu	Trollblume, Europäische Trollblume	kullero			Wikidata	Trollius europaeus
+boaresgállárássi	N	deu	Wald-Storchschnabel	metsäkurjenpolvi			Wikidata	Geranium sylvaticum
+boaresgállárássi	N	eng	wood crane's-bill	metsäkurjenpolvi			Wikidata	Geranium sylvaticum
+boađđocivkkán	N	eng	European rock pipit	luotokirvinen			Wikidata	Anthus petrosus
+boađđosáltton	N	deu	Haar-Salzschwaden	luotosorsimo			Wikidata	Puccinellia capillaris
+bodnjedivgarássi	N	deu	Quirlblättrige Weißwurz, Quirl-Weißwurz	kiehkurakielo			Wikidata	Polygonatum verticillatum
+bodnjedivgarássi	N	eng	whorled Solomon's-seal	kiehkurakielo			Wikidata	Polygonatum verticillatum
+bodnjedivgarássi	N	spa	poligonato, poligonia de hojas estrechas	kiehkurakielo			Wikidata	Polygonatum verticillatum
+bolfelukti	N	deu	Schwarzschopf-Segge, Wundersegge	röyhysara			Wikidata	Carex appropinquata
+bolfelukti	N	eng	fibrous tussock-sedge	röyhysara			Wikidata	Carex appropinquata
+bovttáš	N	deu	Papageitaucher	lunni			Wikidata	Fratercula arctica
+bovttáš	N	eng	puffin, Atlantic puffin	lunni			Wikidata	Fratercula arctica
+bulddogas	N	deu	Kolkrabe	korppi			Wikidata	Corvus corax
+bumpaloddi	N	deu	Sumpfohreule	suopöllö			Wikidata	Asio flammeus
+bumpaloddi	N	spa	búho campestre	suopöllö			Wikidata	Asio flammeus
+buoidda	N	deu	Hermelin	kärppä			Wikidata	Mustela erminea
+buoidecizáš	N	deu	Kohlmeise	talitiainen			Wikidata	Parus major
+buoidecizáš	N	spa	carbonero común	talitiainen			Wikidata	Parus major
+buolvasuoidni	N	deu	Dreizahn	hina			Wikidata	Danthonia decumbens
+buolvasuoidni	N	eng	common heathgrass	hina			Wikidata	Danthonia decumbens
+bupmálas	N	deu	Eissturmvogel	myrskylintu			Wikidata	Fulmarus glacialis
+bupmálas	N	spa	fulmar boreal	myrskylintu			Wikidata	Fulmarus glacialis
+bursagaccet	N	eng	Eurasian penduline tit	pussitiainen			Wikidata	Remiz pendulinus
+bussáskuolfi	N	deu	Waldkauz	lehtopöllö			Wikidata	Strix aluco
+buvvedat	N	deu	Sandregenpfeifer	tylli			Wikidata	Charadrius hiaticula
+báhcagasloddi	N	deu	Hakengimpel	taviokuurna			Wikidata	Pinicola enucleator
+báhcagasloddi	N	eng	pine grosbeak	taviokuurna			Wikidata	Pinicola enucleator
+báhkkebossu	N	deu	Buckelwal	ryhävalas			Wikidata	Megaptera novaeangliae
+báhkkebossu	N	eng	humpback whale	ryhävalas			Wikidata	Megaptera novaeangliae
+báhpabursa	N	deu	Gewöhnliches Hirtentäschel, Gemeines Hirtentäschen	lutukka			Wikidata	Capsella bursa-pastoris
+báhpabursa	N	eng	shepherd's purse	lutukka			Wikidata	Capsella bursa-pastoris
+báiski	N	deu	Sturmmöwe	kalalokki			Wikidata	Larus canus
+báktegáiski	N	deu	Gewöhnlicher Tüpfelfarn, Gemeiner Tüpfelfarn	kallioimarre			Wikidata	Polypodium vulgare
+báktegáiski	N	eng	common polypody	kallioimarre			Wikidata	Polypodium vulgare
+bálggesjiekta	N	deu	Kröten-Binse	konnanvihvilä			Wikidata	Juncus bufonius
+bálggesjiekta	N	eng	toad rush	konnanvihvilä			Wikidata	Juncus bufonius
+bálggesjiekta	N	spa	junco de rana	konnanvihvilä			Wikidata	Juncus bufonius
+bálggeslukti	N	deu	Bräunliche Segge	polkusara			Wikidata	Carex brunnescens
+bálggeslukti	N	eng	brownish sedge	polkusara			Wikidata	Carex brunnescens
+bárbmofálli	N	deu	Wanderfalke	muuttohaukka			Wikidata	Falco peregrinus
+bávgoš	N	deu	Sandregenpfeifer	tylli			Wikidata	Charadrius hiaticula
+cagan	N	deu	Austernfischer	meriharakka			Wikidata	Haematopus ostralegus
+ceahkesvuolpu	N	eng	grassland lady's mantle	terävälovipoimulehti			Wikidata	Alchemilla wichurae
+ceakkočalmmon	N	deu	Steifer Augentrost	ketosilmäruoho			Wikidata	Euphrasia stricta
+ceakkočalmmon	N	eng	eyebright, drug eyebright	ketosilmäruoho			Wikidata	Euphrasia stricta
+cielláš	N	deu	Krabbentaucher	pikkuruokki			Wikidata	Alle alle
+cielláš	N	eng	little auk	pikkuruokki			Wikidata	Alle alle
+cihcecizáš	N	deu	Wiesenpieper	niittykirvinen			Wikidata	Anthus pratensis
+cihcecizáš	N	eng	meadow pipit	niittykirvinen			Wikidata	Anthus pratensis
+cihcecizáš	N	spa	bisbita pratense	niittykirvinen			Wikidata	Anthus pratensis
+cihcefálli	N	deu	Sperber	varpushaukka			Wikidata	Accipiter nisus
+cihcefálli	N	spa	gavilán común	varpushaukka			Wikidata	Accipiter nisus
+cihceskuolfi	N	deu	Sperlingskauz	varpuspöllö			Wikidata	Glaucidium passerinum
+cihceskuolfi	N	eng	Eurasian pygmy owlet, Eurasian pygmy owl	varpuspöllö			Wikidata	Glaucidium passerinum
+cihceskuolfi	N	spa	mochuelo alpino	varpuspöllö			Wikidata	Glaucidium passerinum
+cizopaš	N	deu	Spornammer	lapinsirkku			Wikidata	Calcarius lapponicus
+cizopaš	N	spa	escribano lapón	lapinsirkku			Wikidata	Calcarius lapponicus
+cizášfálli	N	deu	Merlin	ampuhaukka			Wikidata	Falco columbarius
+cuopporássi	N	deu	Schwimmendes Laichkraut	uistinvita			Wikidata	Potamogeton natans
+cuopporássi	N	eng	broad-leaved pondweed, floating pondweed	uistinvita			Wikidata	Potamogeton natans
+daivemuorji	N	deu	Steinbeere	lillukka			Wikidata	Rubus saxatilis
+daivemuorji	N	eng	stone bramble	lillukka			Wikidata	Rubus saxatilis
+daivemuorji	N	spa	zarza de piedra	lillukka			Wikidata	Rubus saxatilis
+darfelukti	N	deu	Armblütige Segge, Wenigblütige Segge	rahkasara			Wikidata	Carex pauciflora
+darfelukti	N	eng	few-flowered sedge, fewflower sedge	rahkasara			Wikidata	Carex pauciflora
+darveleaibi	N	deu	Schwarz-Erle	tervaleppä			Wikidata	Alnus glutinosa
+darveleaibi	N	eng	black alder, common alder	tervaleppä			Wikidata	Alnus glutinosa
+darveleaibi	N	spa	aliso común	tervaleppä			Wikidata	Alnus glutinosa
+darvelieđđi	N	deu	Gewöhnliche Pechnelke, Pechnelke	mäkitervakko			Wikidata	Viscaria vulgaris
+darvelieđđi	N	eng	clammy campion, red german catchfly	mäkitervakko			Wikidata	Viscaria vulgaris
+darvánanrássi	N	deu	Filz-Klette, Filzige Klette	seittitakiainen			Wikidata	Arctium tomentosum
+darvánanrássi	N	eng	woolly burdock	seittitakiainen			Wikidata	Arctium tomentosum
+davvegiđđačalbmi	N	eng	erect primrose, strict primrose	lapinesikko			Wikidata	Primula stricta
+davvehorbmá	N	eng	Hornemann's willowherb	pohjanhorsma			Wikidata	Epilobium hornemannii
+davvelastavizar	N	deu	Wanderlaubsänger, Nordischer Laubsänger	lapinuunilintu			Wikidata	Phylloscopus borealis
+davvelastavizar	N	eng	Arctic warbler	lapinuunilintu			Wikidata	Phylloscopus borealis
+davvelastavizar	N	spa	mosquitero boreal	lapinuunilintu			Wikidata	Phylloscopus borealis
+davvesáltton	N	eng	creeping alkaligrass	rönsysorsimo			Wikidata	Puccinellia phryganodes
+davvevajálgeahtesnásti	N	deu	Hain-Vergissmeinnicht	pohjanluhtalemmikki			Wikidata	Myosotis nemorosa
+daŋasruvsu	N	eng	Lapland rosebay	lapinalppiruusu			Wikidata	Rhododendron lapponicum
+daŋasčalmmon	N	deu	Schlanker Augentrost	nummisilmäruoho			Wikidata	Euphrasia micrantha
+daŋasčalmmon	N	eng	northern eyebright	nummisilmäruoho			Wikidata	Euphrasia micrantha
+deaggabuokčá	N	deu	Zwergtaucher	pikku-uikku			Wikidata	Tachybaptus ruficollis
+deaggabuokčá	N	eng	little grebe	pikku-uikku			Wikidata	Tachybaptus ruficollis
+deaggabuokčá	N	spa	zampullín común	pikku-uikku			Wikidata	Tachybaptus ruficollis
+deaggacihci	N	deu	Zwergammer	pikkusirkku			Wikidata	Emberiza pusilla
+deaggacihci	N	eng	little bunting	pikkusirkku			Wikidata	Emberiza pusilla
+deaggacihci	N	spa	escribano pigmeo	pikkusirkku			Wikidata	Emberiza pusilla
+deaggadirru	N	deu	Zwergseeschwalbe	pikkutiira			Wikidata	Sternula albifrons
+deaggadirru	N	eng	little tern	pikkutiira			Wikidata	Sternula albifrons
+deaggadirru	N	spa	charrancito común	pikkutiira			Wikidata	Sternula albifrons
+deaggagáiru	N	deu	Zwergmöwe	pikkulokki			Wikidata	Hydrocoloeus minutus
+deaggagáiru	N	eng	little gull	pikkulokki			Wikidata	Hydrocoloeus minutus
+deaggagáiru	N	spa	gaviota enana	pikkulokki			Wikidata	Hydrocoloeus minutus
+deaggalivkkár	N	deu	Zwergschnäpper	pikkusieppo			Wikidata	Ficedula parva
+deaggalivkkár	N	eng	red-breasted flycatcher	pikkusieppo			Wikidata	Ficedula parva
+deaggalivkkár	N	spa	papamoscas papirrojo	pikkusieppo			Wikidata	Ficedula parva
+deaggaloppan	N	deu	Kleine Teichrose, Zwerg-Teichrose	konnanulpukka			Wikidata	Nuphar pumila
+deaggaloppan	N	eng	least water-lily	konnanulpukka			Wikidata	Nuphar pumila
+deaggamáđir	N	eng	three-petal bedstraw	pikkumatara			Wikidata	Galium trifidum
+deaggaskirri	N	deu	Neuntöter	pikkulepinkäinen			Wikidata	Lanius collurio
+deaggaskirri	N	eng	red-backed shrike	pikkulepinkäinen			Wikidata	Lanius collurio
+deaggaskirri	N	spa	alcaudón dorsirrojo	pikkulepinkäinen			Wikidata	Lanius collurio
+deaggavuodjalasta	N	eng	hairy butterwort	karvayökönlehti			Wikidata	Pinguicula villosa
+deaggačáihni	N	deu	Kleinspecht	pikkutikka			Wikidata	Dryobates minor
+deaggačáihni	N	spa	pico menor	pikkutikka			Wikidata	Dryobates minor
+dealljá	N	deu	Sattelrobbe	grönlanninhylje			Wikidata	Pagophilus groenlandicus
+deavut	N	deu	Kegelrobbe	halli			Wikidata	Halichoerus grypus
+deaškedaŋas	N	deu	Gämsheide	sielikkö			Wikidata	Kalmia procumbens
+deaškedaŋas	N	eng	trailing azalea, alpine azalea	sielikkö			Wikidata	Kalmia procumbens
+deaškevihti	N	deu	Flachstängeliges Laichkraut, Flachstengeliges Lauchkraut	litteävita			Wikidata	Potamogeton compressus
+deaškevihti	N	eng	grass-wrack pondweed	litteävita			Wikidata	Potamogeton compressus
+derpmoš	N	deu	Uferschwalbe	törmäpääsky			Wikidata	Riparia riparia
+derpmoš	N	spa	avión zapador	törmäpääsky			Wikidata	Riparia riparia
+dielkoduvvá	N	deu	Ringeltaube	sepelkyyhky			Wikidata	Columba palumbus
+dielkoduvvá	N	eng	common wood pigeon	sepelkyyhky			Wikidata	Columba palumbus
+dielkoduvvá	N	spa	paloma torcaz	sepelkyyhky			Wikidata	Columba palumbus
+dielkoskoarra	N	deu	Brillenente	pilkkaniska			Wikidata	Melanitta perspicillata
+dielkoskoarra	N	eng	surf scoter	pilkkaniska			Wikidata	Melanitta perspicillata
+dierbmámuorji	N	deu	Einbeere, Vierblättrige Einbeere	sudenmarja			Wikidata	Paris quadrifolia
+dierbmámuorji	N	eng	herb paris, true lover's knot	sudenmarja			Wikidata	Paris quadrifolia
+dierbmámuorji	N	spa	hierba de parís, manzano de la discordia	sudenmarja			Wikidata	Paris quadrifolia
+diksu	N	deu	Schellfisch	kolja			Wikidata	Melanogrammus aeglefinus
+diksu	N	spa	eglefino	kolja			Wikidata	Melanogrammus aeglefinus
+dorski	N	deu	Kabeljau, Atlantischer Kabeljau	turska			Wikidata	Gadus morhua
+dorski	N	spa	bacalao	turska			Wikidata	Gadus morhua
+dovtta	N	deu	Prachttaucher	kuikka			Wikidata	Gavia arctica
+dovtta	N	spa	colimbo ártico	kuikka			Wikidata	Gavia arctica
+duolbadaŋas	N	deu	Gämsheide	sielikkö			Wikidata	Kalmia procumbens
+duolbadaŋas	N	eng	trailing azalea, alpine azalea	sielikkö			Wikidata	Kalmia procumbens
+duolbasuoidni	N	deu	Zusammengedrücktes Rispengras, Flaches Rispengras	litteänurmikka			Wikidata	Poa compressa
+duolbasuoidni	N	eng	Canada bluegrass	litteänurmikka			Wikidata	Poa compressa
+duopma	N	deu	Gewöhnliche Trauben-Kirsche, Traubenkirsche	tuomi			Wikidata	Prunus padus
+duottarbusságeahpil	N	eng	alpine pussytoes	tunturikissankäpälä			Wikidata	Antennaria alpina
+duottarhorbmá	N	deu	Gauchheilblättriges Weidenröschen, Gauchheil-Weidenröschen	tunturihorsma			Wikidata	Epilobium anagallidifolium
+duottarhorbmá	N	eng	pimpernel willowherb	tunturihorsma			Wikidata	Epilobium anagallidifolium
+duottarsáhpal	N	deu	Alpen-Tragant	tunturikurjenherne			Wikidata	Astragalus alpinus
+duottarsáhpal	N	eng	alpine milkvetch	tunturikurjenherne			Wikidata	Astragalus alpinus
+duottarviroš	N	deu	Sichelstrandläufer	kuovisirri			Wikidata	Calidris ferruginea
+duottarviroš	N	eng	curlew sandpiper	kuovisirri			Wikidata	Calidris ferruginea
+dutnaguolli	N	deu	Roter Thun	tonnikala			Wikidata	Thunnus thynnus
+dutnaguolli	N	eng	Atlantic bluefin tuna	tonnikala			Wikidata	Thunnus thynnus
+duvdnerássi	N	deu	Nordischer Ampfer	hevonhierakka			Wikidata	Rumex longifolius
+duvdnerássi	N	eng	northern dock, dooryard dock	hevonhierakka			Wikidata	Rumex longifolius
+dálvelasta	N	eng	myrtle willow	lettopaju			Wikidata	Salix myrsinites
+dálveruoivil	N	deu	Berghänfling	vuorihemppo			Wikidata	Linaria flavirostris
+dálveruoivil	N	eng	twite	vuorihemppo			Wikidata	Linaria flavirostris
+dálveruoivil	N	spa	pardillo piquigualdo	vuorihemppo			Wikidata	Linaria flavirostris
+dálvvit	N	deu	Polarmöwe	grönlanninlokki			Wikidata	Larus glaucoides
+dálvvit	N	eng	Iceland gull	grönlanninlokki			Wikidata	Larus glaucoides
+dálvvit	N	spa	gaviota groenlandesa	grönlanninlokki			Wikidata	Larus glaucoides
+ealga	N	deu	Elch, Eurasischer Elch	hirvi			Wikidata	Alces alces
+easkamuorra	N	deu	Gemeine Esche, Esche	saarni			Wikidata	Fraxinus excelsior
+easkamuorra	N	eng	European ash, ash	saarni			Wikidata	Fraxinus excelsior
+easkamuorra	N	spa	fresno	saarni			Wikidata	Fraxinus excelsior
+easki	N	deu	Teich-Schachtelhalm, Schlammschachtelhalm	järvikorte			Wikidata	Equisetum fluviatile
+easki	N	eng	water horsetail	järvikorte			Wikidata	Equisetum fluviatile
+ehtemas	N	deu	Rauschbeere, Moorbeere	juolukka			Wikidata	Vaccinium uliginosum
+ehtemas	N	spa	arándano de fruto negro, arándano negro	juolukka			Wikidata	Vaccinium uliginosum
+fasána	N	deu	Fasan	fasaani			Wikidata	Phasianus colchicus
+fasána	N	spa	faisán	fasaani			Wikidata	Phasianus colchicus
+fiehta	N	deu	Bergente	lapasotka			Wikidata	Aythya marila
+fiehta	N	spa	porrón bastardo	lapasotka			Wikidata	Aythya marila
+fierbmegironlasta	N	deu	Netz-Weide	verkkolehtipaju			Wikidata	Salix reticulata
+fierbmegironlasta	N	eng	netleaf willow	verkkolehtipaju			Wikidata	Salix reticulata
+fierváviroš	N	deu	Meerstrandläufer	merisirri			Wikidata	Calidris maritima
+finddar	N	deu	Flunder	kampela			Wikidata	Platichthys flesus
+finddar	N	spa	platija, platija europea	kampela			Wikidata	Platichthys flesus
+fiskesbeštor	N	deu	Schafstelze	keltavästäräkki			Wikidata	Motacilla flava
+fiskesbeštor	N	eng	western yellow wagtail	keltavästäräkki			Wikidata	Motacilla flava
+fiskesbeštor	N	spa	lavandera boyera	keltavästäräkki			Wikidata	Motacilla flava
+fiskescihci	N	deu	Goldammer	keltasirkku			Wikidata	Emberiza citrinella
+fiskesjievžžan	N	deu	Gelbspötter	kultarinta			Wikidata	Hippolais icterina
+fiskesjievžžan	N	eng	icterine warbler	kultarinta			Wikidata	Hippolais icterina
+fiskesjievžžan	N	spa	zarcero icterino	kultarinta			Wikidata	Hippolais icterina
+fiskesloppan	N	deu	Gelbe Teichrose, Grosse Teichrose	ulpukka			Wikidata	Nuphar lutea
+fiskesloppan	N	eng	yellow water-lily, yellow cowlily	ulpukka			Wikidata	Nuphar lutea
+fiskesloppan	N	spa	ambudillo	ulpukka			Wikidata	Nuphar lutea
+fiskesmáđir	N	deu	Echtes Labkraut, Gelb-Labkraut	keltamatara			Wikidata	Galium verum
+fiskesmáđir	N	eng	lady's bedstraw	keltamatara			Wikidata	Galium verum
+fiskesmáđir	N	spa	agana, cuaja leche	keltamatara			Wikidata	Galium verum
+fiskesnásti	N	deu	Gelbes Windröschen	keltavuokko			Wikidata	Anemone ranunculoides
+fiskesnásti	N	eng	yellow anemone, yellow woodland anemone	keltavuokko			Wikidata	Anemone ranunculoides
+fiskesnásti	N	spa	anémona amarilla	keltavuokko			Wikidata	Anemone ranunculoides
+fiskessieđga	N	deu	Lorbeer-Weide	halava			Wikidata	Salix pentandra
+fiskessieđga	N	eng	bay willow	halava			Wikidata	Salix pentandra
+fiskessieđga	N	spa	sauce laurifolio	halava			Wikidata	Salix pentandra
+fiskesviola	N	deu	Zweiblütiges Veilchen	lapinorvokki			Wikidata	Viola biflora
+fiskesviola	N	eng	arctic yellow violet	lapinorvokki			Wikidata	Viola biflora
+fiskesvizar	N	deu	Gelbspötter	kultarinta			Wikidata	Hippolais icterina
+fiskesvizar	N	eng	icterine warbler	kultarinta			Wikidata	Hippolais icterina
+fiskesvizar	N	spa	zarcero icterino	kultarinta			Wikidata	Hippolais icterina
+fáhkan	N	deu	Schwertwal, Großer Schwertwal	miekkavalas			Wikidata	Orcinus orca
+gaccepaš	N	eng	Siberian tit	lapintiainen			Wikidata	Poecile cinctus
+gahpermuorji	N	deu	Himbeere	vadelma			Wikidata	Rubus idaeus
+gahpermuorji	N	eng	raspberry	vadelma			Wikidata	Rubus idaeus
+gaskkas	N	deu	Gemeiner Wacholder	kataja			Wikidata	Juniperus communis
+gaskkas	N	eng	common juniper	kataja			Wikidata	Juniperus communis
+gaskkas	N	spa	enebro común	kataja			Wikidata	Juniperus communis
+gassanjunni	N	deu	Kernbeißer, Kernbeisser	nokkavarpunen			Wikidata	Coccothraustes coccothraustes
+gassanjunni	N	eng	hawfinch	nokkavarpunen			Wikidata	Coccothraustes coccothraustes
+gassanjunni	N	spa	picogordo común	nokkavarpunen			Wikidata	Coccothraustes coccothraustes
+gastinrássi	N	deu	Sumpf-Schafgarbe	ojakärsämö			Wikidata	Achillea ptarmica
+gastinrássi	N	eng	sneezeweed, sneezewort	ojakärsämö			Wikidata	Achillea ptarmica
+gastinrássi	N	spa	botón de oro	ojakärsämö			Wikidata	Achillea ptarmica
+geassegollet	N	deu	Pirol	kuhankeittäjä			Wikidata	Oriolus oriolus
+geassegollet	N	eng	Eurasian golden oriole	kuhankeittäjä			Wikidata	Oriolus oriolus
+geassegollet	N	spa	oropéndola europea	kuhankeittäjä			Wikidata	Oriolus oriolus
+geatki	N	deu	Vielfraß	ahma			Wikidata	Gulo gulo
+geađgejorgu	N	deu	Steinwälzer	karikukko			Wikidata	Arenaria interpres
+geađgejorgu	N	eng	ruddy turnstone, turnstone	karikukko			Wikidata	Arenaria interpres
+geađgejorgu	N	spa	vuelvepiedras, vuelvepiedras común	karikukko			Wikidata	Arenaria interpres
+geađgerásttis	N	spa	collalba gris	kivitasku			Wikidata	Oenanthe oenanthe
+geađgečuolan	N	deu	Kernbeißer, Kernbeisser	nokkavarpunen			Wikidata	Coccothraustes coccothraustes
+geađgečuolan	N	eng	hawfinch	nokkavarpunen			Wikidata	Coccothraustes coccothraustes
+geađgečuolan	N	spa	picogordo común	nokkavarpunen			Wikidata	Coccothraustes coccothraustes
+geažutmiestta	N	deu	Echter Seidelbast, Gemeiner Seidelbast	näsiä			Wikidata	Daphne mezereum
+geažutmiestta	N	eng	mezereon	näsiä			Wikidata	Daphne mezereum
+gieddehilsku	N	deu	Gras-Sternmiere, Grasmiere	heinätähtimö			Wikidata	Stellaria graminea
+gieddehilsku	N	eng	common starwort, common stitchwort	heinätähtimö			Wikidata	Stellaria graminea
+gieddehilsku	N	spa	estelaria	heinätähtimö			Wikidata	Stellaria graminea
+gieddejuopmu	N	deu	Wiesen-Sauer-Ampfer	niittysuolaheinä			Wikidata	Rumex acetosa
+gieddejuopmu	N	eng	common sorrel	niittysuolaheinä			Wikidata	Rumex acetosa
+gieddejuopmu	N	spa	acedera común	niittysuolaheinä			Wikidata	Rumex acetosa
+gieddemuorji	N	deu	Wald-Erdbeere	ahomansikka			Wikidata	Fragaria vesca
+gieddemuorji	N	eng	wild strawberry	ahomansikka			Wikidata	Fragaria vesca
+gieddemuorji	N	spa	fresa salvaje	ahomansikka			Wikidata	Fragaria vesca
+gieddemáđir	N	deu	Nordisches Labkraut	ahomatara			Wikidata	Galium boreale
+gieddemáđir	N	eng	northern bedstraw	ahomatara			Wikidata	Galium boreale
+gieddesieđga	N	deu	Bleiche Weide	ahopaju			Wikidata	Salix starkeana
+gieddesuoidni	N	deu	Wiesen-Rispengras	niittynurmikka			Wikidata	Poa pratensis
+gieddesuoidni	N	spa	grama de prados, zacate poa	niittynurmikka			Wikidata	Poa pratensis
+gieddeullu	N	deu	Schmalblättriges Wollgras	luhtavilla			Wikidata	Eriophorum angustifolium
+gieddeullu	N	eng	common cottongrass, tall cottongrass	luhtavilla			Wikidata	Eriophorum angustifolium
+gieddeviola	N	deu	Wildes Stiefmütterchen, Echtes Veilchen	keto-orvokki			Wikidata	Viola tricolor
+gieddeviola	N	eng	johnny-jump-up, three-colored violet	keto-orvokki			Wikidata	Viola tricolor
+gieddeávji	N	deu	Rotes Straußgras, Rotes Straussgras	nurmirölli			Wikidata	Agrostis capillaris
+gieddeávji	N	eng	colonial bentgrass, common bent	nurmirölli			Wikidata	Agrostis capillaris
+gieddeávji	N	spa	yerba fina	nurmirölli			Wikidata	Agrostis capillaris
+giegabahtasihkku	N	deu	Wendehals	käenpiika			Wikidata	Jynx torquilla
+giegabahtasihkku	N	eng	Eurasian wryneck, European wryneck	käenpiika			Wikidata	Jynx torquilla
+giegabahtasihkku	N	spa	torcecuello euroasiático	käenpiika			Wikidata	Jynx torquilla
+giegabiigá	N	deu	Wendehals	käenpiika			Wikidata	Jynx torquilla
+giegabiigá	N	spa	torcecuello euroasiático	käenpiika			Wikidata	Jynx torquilla
+giegacizáš	N	deu	Wendehals	käenpiika			Wikidata	Jynx torquilla
+giegacizáš	N	eng	Eurasian wryneck, European wryneck	käenpiika			Wikidata	Jynx torquilla
+giegacizáš	N	spa	torcecuello euroasiático	käenpiika			Wikidata	Jynx torquilla
+gieganjuovčča	N	deu	Wald-Sauerklee, Gemeiner Sauerklee	käenkaali			Wikidata	Oxalis acetosella
+gieganjuovčča	N	eng	wood-sorrel, common wood sorrel	käenkaali			Wikidata	Oxalis acetosella
+gieganjuovčča	N	spa	acedera ácida, acederilla	käenkaali			Wikidata	Oxalis acetosella
+giehka	N	deu	Kuckuck	käki			Wikidata	Cuculus canorus
+giehpavuonccis	N	deu	Blässhuhn	nokikana			Wikidata	Fulica atra
+giehpavuonccis	N	eng	common coot, coot	nokikana			Wikidata	Fulica atra
+giehpavuonccis	N	spa	focha común	nokikana			Wikidata	Fulica atra
+giellavealgu	N	spa	ruiseñor pechiazul	sinirinta			Wikidata	Luscinia svecica
+gierdolieđđi	N	deu	Ringelblume, Garten-Ringelblume	kehäkukka			Wikidata	Calendula officinalis
+gierdolieđđi	N	eng	pot marigold	kehäkukka			Wikidata	Calendula officinalis
+gierdolieđđi	N	spa	botón de oro	kehäkukka			Wikidata	Calendula officinalis
+gierdorásttis	N	deu	Ringdrossel	sepelrastas			Wikidata	Turdus torquatus
+gierdorásttis	N	eng	ring ouzel	sepelrastas			Wikidata	Turdus torquatus
+gierdorásttis	N	spa	mirlo capiblanco	sepelrastas			Wikidata	Turdus torquatus
+giljobaš	N	deu	Zwerggans	kiljuhanhi			Wikidata	Anser erythropus
+giljobaš	N	spa	ánsar chico	kiljuhanhi			Wikidata	Anser erythropus
+gilljočearret	N	deu	Raubseeschwalbe	räyskä			Wikidata	Hydroprogne caspia
+gilljočearret	N	eng	Caspian tern	räyskä			Wikidata	Hydroprogne caspia
+gilljočearret	N	spa	pagaza piquirroja	räyskä			Wikidata	Hydroprogne caspia
+girdihávvar	N	deu	Flug-Hafer	hukkakaura			Wikidata	Avena fatua
+girdihávvar	N	eng	wild oat	hukkakaura			Wikidata	Avena fatua
+girjegorddet	N	deu	Bunter Schachtelhalm	kirjokorte			Wikidata	Equisetum variegatum
+girjegorddet	N	eng	northern scouring-rush, variegated horsetail	kirjokorte			Wikidata	Equisetum variegatum
+girjelivkkár	N	eng	European pied flycatcher	kirjosieppo			Wikidata	Ficedula hypoleuca
+girjelivkkár	N	spa	papamoscas cerrojillo	kirjosieppo			Wikidata	Ficedula hypoleuca
+girjeluossa	N	deu	Regenbogenforelle	kirjolohi			Wikidata	Oncorhynchus mykiss
+girjeluossa	N	eng	rainbow trout	kirjolohi			Wikidata	Oncorhynchus mykiss
+giron	N	deu	Alpenschneehuhn	kiiruna			Wikidata	Lagopus muta
+giron	N	spa	lagópodo alpino	kiiruna			Wikidata	Lagopus muta
+gironlasta	N	deu	Kraut-Weide	vaivaispaju			Wikidata	Salix herbacea
+gironlasta	N	eng	snowbed willow	vaivaispaju			Wikidata	Salix herbacea
+giđđaboallu	N	deu	Gegenblättriger Steinbrech, Roter Steinbrech	sinirikko			Wikidata	Saxifraga oppositifolia
+giđđaboallu	N	eng	purple mountain saxifrage	sinirikko			Wikidata	Saxifraga oppositifolia
+giđđadivgarássi	N	deu	Maiglöckchen	kielo			Wikidata	Convallaria majalis
+giđđadivgarássi	N	eng	lily-of-the-valley	kielo			Wikidata	Convallaria majalis
+giđđadivgarássi	N	spa	convalaria	kielo			Wikidata	Convallaria majalis
+giđđačalbmi	N	deu	Echte Schlüsselblume, Frühlingsschlüsselblume	kevätesikko			Wikidata	Primula veris
+giđđačalbmi	N	eng	cowslip	kevätesikko			Wikidata	Primula veris
+giđđačalbmi	N	spa	aurícula, bellorita	kevätesikko			Wikidata	Primula veris
+goaktil	N	deu	Wachtel	viiriäinen			Wikidata	Coturnix coturnix
+goaktil	N	eng	common quail	viiriäinen			Wikidata	Coturnix coturnix
+goarpa	N	deu	Kolkrabe	korppi			Wikidata	Corvus corax
+goarpa	N	spa	cuervo grande	korppi			Wikidata	Corvus corax
+gollebeibboš	N	deu	Stieglitz	tikli			Wikidata	Carduelis carduelis
+gollebeibboš	N	eng	European goldfinch	tikli			Wikidata	Carduelis carduelis
+gollenarti	N	deu	Fetthennen-Steinbrech	kultarikko			Wikidata	Saxifraga aizoides
+gollenarti	N	eng	yellow mountain saxifrage	kultarikko			Wikidata	Saxifraga aizoides
+gollerássi	N	deu	Sumpf-Dotterblume	rentukka			Wikidata	Caltha palustris
+gollerássi	N	spa	calta palustre	rentukka			Wikidata	Caltha palustris
+gordnecihci	N	deu	Grauammer	harmaasirkku			Wikidata	Emberiza calandra
+gordnecihci	N	eng	corn bunting	harmaasirkku			Wikidata	Emberiza calandra
+gordnecihci	N	spa	escribano triguero	harmaasirkku			Wikidata	Emberiza calandra
+gottesáhpal	N	deu	Gletscher-Tragant	peuranvirna			Wikidata	Astragalus frigidus
+govdalasta	N	deu	Breitwegerich	piharatamo			Wikidata	Plantago major
+govdalasta	N	eng	greater plantain	piharatamo			Wikidata	Plantago major
+govdalasta	N	spa	llantén mayor	piharatamo			Wikidata	Plantago major
+gožubuokčá	N	deu	Schwarzhalstaucher	mustakaulauikku			Wikidata	Podiceps nigricollis
+gožubuokčá	N	eng	black-necked grebe	mustakaulauikku			Wikidata	Podiceps nigricollis
+gožubuokčá	N	spa	zampullín cuellinegro	mustakaulauikku			Wikidata	Podiceps nigricollis
+guhkesvihti	N	deu	Langblättriges Laichkraut, Gestrecktes Laichkraut	pitkälehtivita			Wikidata	Potamogeton praelongus
+guhkesvihti	N	eng	long-stalked pondweed, whitestem pondweed	pitkälehtivita			Wikidata	Potamogeton praelongus
+gumpe	N	deu	Wolf	susi			Wikidata	Canis lupus
+gumpe	N	spa	lobo, lobo gris	susi			Wikidata	Canis lupus
+guodjavizar	N	deu	Teichrohrsänger	rytikerttunen			Wikidata	Acrocephalus scirpaceus
+guodjavizar	N	eng	Eurasian reed warbler	rytikerttunen			Wikidata	Acrocephalus scirpaceus
+guodjavizar	N	spa	carricero común	rytikerttunen			Wikidata	Acrocephalus scirpaceus
+guohcadaŋas	N	deu	Porst, Sumpf-Porst	suopursu			Wikidata	Rhododendron tomentosum
+guohcadaŋas	N	eng	northern labrador tea	suopursu			Wikidata	Rhododendron tomentosum
+guohcarássi	N	deu	Porst, Sumpf-Porst	suopursu			Wikidata	Rhododendron tomentosum
+guoikgáhrit	N	deu	Wasseramsel	koskikara			Wikidata	Cinclus cinclus
+guoikgáhrit	N	eng	white-throated dipper	koskikara			Wikidata	Cinclus cinclus
+guolbbagorddet	N	deu	Winter-Schachtelhalm	kangaskorte			Wikidata	Equisetum hyemale
+guolbbagorddet	N	eng	rough horsetail	kangaskorte			Wikidata	Equisetum hyemale
+guolbbajuopmu	N	deu	Kleiner Sauer-Ampfer	ahosuolaheinä			Wikidata	Rumex acetosella
+guolbbajuopmu	N	eng	common sheep sorrel, sheep's sorrel	ahosuolaheinä			Wikidata	Rumex acetosella
+guolbbanásti	N	deu	Siebenstern	metsätähti			Wikidata	Lysimachia europaea
+guolbbanásti	N	eng	chickweed-wintergreen	metsätähti			Wikidata	Lysimachia europaea
+guolbbaviroš	N	deu	Temminckstrandläufer	lapinsirri			Wikidata	Calidris temminckii
+guolbbaviroš	N	eng	Temminck's stint	lapinsirri			Wikidata	Calidris temminckii
+guolbbačoalči	N	eng	Lapland lousewort	lapinkuusio			Wikidata	Pedicularis lapponica
+guollečearret	N	deu	Flussseeschwalbe	kalatiira			Wikidata	Sterna hirundo
+guollečearret	N	eng	common tern	kalatiira			Wikidata	Sterna hirundo
+guollečearret	N	spa	charrán común	kalatiira			Wikidata	Sterna hirundo
+guorga	N	deu	Kranich	kurki			Wikidata	Grus grus
+guossabáhcatloddi	N	deu	Fichtenkreuzschnabel	pikkukäpylintu			Wikidata	Loxia curvirostra
+guossabáhcatloddi	N	eng	red crossbill, common crossbill	pikkukäpylintu			Wikidata	Loxia curvirostra
+guossabáhcatloddi	N	spa	piquituerto común	pikkukäpylintu			Wikidata	Loxia curvirostra
+guossagaccet	N	deu	Weidenmeise	hömötiainen			Wikidata	Poecile montanus
+guossagaccet	N	eng	willow tit	hömötiainen			Wikidata	Poecile montanus
+guossagaccet	N	spa	carbonero montano	hömötiainen			Wikidata	Poecile montanus
+guossaruossanjunni	N	deu	Fichtenkreuzschnabel	pikkukäpylintu			Wikidata	Loxia curvirostra
+guossaruossanjunni	N	eng	red crossbill, common crossbill	pikkukäpylintu			Wikidata	Loxia curvirostra
+guossaruossanjunni	N	spa	piquituerto común	pikkukäpylintu			Wikidata	Loxia curvirostra
+guossarássi	N	deu	Wald-Schachtelhalm	metsäkorte			Wikidata	Equisetum sylvaticum
+guossarássi	N	eng	wood horsetail	metsäkorte			Wikidata	Equisetum sylvaticum
+guossavizar	N	deu	Zilpzalp	tiltaltti			Wikidata	Phylloscopus collybita
+guossavizar	N	eng	common chiffchaff	tiltaltti			Wikidata	Phylloscopus collybita
+guossavizar	N	spa	mosquitero común	tiltaltti			Wikidata	Phylloscopus collybita
+guovssat	N	deu	Unglückshäher	kuukkeli			Wikidata	Perisoreus infaustus
+guovssat	N	spa	arrendajo siberiano	kuukkeli			Wikidata	Perisoreus infaustus
+guovssoloddi	N	deu	Rotkehlchen	punarinta			Wikidata	Erithacus rubecula
+guovssoloddi	N	eng	European robin, robin	punarinta			Wikidata	Erithacus rubecula
+guovssoloddi	N	spa	petirrojo europeo	punarinta			Wikidata	Erithacus rubecula
+guovža	N	deu	Braunbär	karhu			Wikidata	Ursus arctos
+guovžžaleagga	N	deu	Kleine Simsenlilie, Zwerg-Simsenlilie	karhunruoho			Wikidata	Tofieldia pusilla
+guovžžaleagga	N	eng	Scotch false asphodel	karhunruoho			Wikidata	Tofieldia pusilla
+gusarássi	N	deu	Sumpf-Dotterblume	rentukka			Wikidata	Caltha palustris
+gusarássi	N	eng	marsh-marigold, cowflock	rentukka			Wikidata	Caltha palustris
+gusarássi	N	spa	calta palustre	rentukka			Wikidata	Caltha palustris
+gusaskálžu	N	deu	Islandmuschel	islanninsimpukka			Wikidata	Arctica islandica
+gusaskálžu	N	eng	ocean quahog	islanninsimpukka			Wikidata	Arctica islandica
+gussagoalsi	N	deu	Gänsesäger	isokoskelo			Wikidata	Mergus merganser
+gussagoalsi	N	spa	serreta grande	isokoskelo			Wikidata	Mergus merganser
+guškil	N	deu	Großer Brachvogel	kuovi			Wikidata	Numenius arquata
+guškil	N	eng	Eurasian curlew	kuovi			Wikidata	Numenius arquata
+guškkástat	N	deu	Regenbrachvogel	pikkukuovi			Wikidata	Numenius phaeopus
+guškkástat	N	spa	playero trinador, zarapito trinador	pikkukuovi			Wikidata	Numenius phaeopus
+gáddefiski	N	deu	Steife Winterkresse	rantakanankaali			Wikidata	Barbarea stricta
+gáddefiski	N	eng	small flowered winter-cress	rantakanankaali			Wikidata	Barbarea stricta
+gáddejuopmu	N	deu	Wasser-Ampfer	vesihierakka			Wikidata	Rumex aquaticus
+gáddejuopmu	N	eng	Scottish dock	vesihierakka			Wikidata	Rumex aquaticus
+gádderuosta	N	deu	Alpenhelm, Alpen-Bartschie	punakko			Wikidata	Bartsia alpina
+gádderuosta	N	eng	velvetbells	punakko			Wikidata	Bartsia alpina
+gádderuvsu	N	deu	Zimt-Rose	metsäruusu			Wikidata	Rosa majalis
+gádderuvsu	N	eng	cinnamom rose, double cinnamon rose	metsäruusu			Wikidata	Rosa majalis
+gáddesuoidni	N	deu	Sumpf-Rispengras	rantanurmikka			Wikidata	Poa palustris
+gáddesuoidni	N	eng	fowl bluegrass	rantanurmikka			Wikidata	Poa palustris
+gáddeviroš	N	deu	Flussuferläufer	rantasipi			Wikidata	Actitis hypoleucos
+gáddeviroš	N	eng	common sandpiper	rantasipi			Wikidata	Actitis hypoleucos
+gáddevitku	N	deu	Langblättriger Ehrenpreis, Langblättriger Blauweiderich	rantatädyke			Wikidata	Veronica longifolia
+gáddevitku	N	eng	garden speedwell, long-leaf speedwell	rantatädyke			Wikidata	Veronica longifolia
+gáddečuovgi	N	deu	Gewöhnlicher Felberich, Gewöhnlicher Gilbweiderich	ranta-alpi			Wikidata	Lysimachia vulgaris
+gáddečuovgi	N	eng	yellow loosestrife, garden yellow loosestrife	ranta-alpi			Wikidata	Lysimachia vulgaris
+gáddečuovgi	N	spa	hierba de la sangre, hierba de las acequias	ranta-alpi			Wikidata	Lysimachia vulgaris
+gáhkkor	N	deu	Sterntaucher	kaakkuri			Wikidata	Gavia stellata
+gáhkkor	N	spa	colimbo chico	kaakkuri			Wikidata	Gavia stellata
+gáiru	N	deu	Mantelmöwe	merilokki			Wikidata	Larus marinus
+gáiru	N	eng	great black-backed gull	merilokki			Wikidata	Larus marinus
+gálbberássi	N	deu	Rosenwurz, Echte Rosenwurz	ruusujuuri			Wikidata	Rhodiola rosea
+gálbberássi	N	eng	roseroot stonecrop	ruusujuuri			Wikidata	Rhodiola rosea
+gállabeaiveloddi	N	deu	Großer Kohlweißling	kaaliperhonen			Wikidata	Pieris brassicae
+gállabeaiveloddi	N	eng	cabbage butterfly, cabbage moth	kaaliperhonen			Wikidata	Pieris brassicae
+gállajeađjá	N	deu	Gemüse-Gänsedistel, Gemeine Gänsedistel	kaalivalvatti			Wikidata	Sonchus oleraceus
+gállajeađjá	N	eng	common sowthistle, smooth sow-thistle	kaalivalvatti			Wikidata	Sonchus oleraceus
+gárdevizar	N	eng	garden warbler	lehtokerttu			Wikidata	Sylvia borin
+gárggogoalsi	N	deu	Zwergsäger	uivelo			Wikidata	Mergellus albellus
+gárvenat	N	deu	Echter Kümmel, Wiesen-Kümmel	kumina			Wikidata	Carum carvi
+gárvenat	N	eng	caraway, wild caraway	kumina			Wikidata	Carum carvi
+gáskálas	N	deu	Große Brennnessel, Grosse Brennessel	nokkonen			Wikidata	Urtica dioica
+gáskálas	N	eng	common nettle, stinging nettle	nokkonen			Wikidata	Urtica dioica
+gáskálas	N	spa	ortiga, ortiga mayor	nokkonen			Wikidata	Urtica dioica
+gáskálasbeaiveloddi	N	deu	Kleiner Fuchs	nokkosperhonen			Wikidata	Aglais urticae
+gáskálasbeaiveloddi	N	eng	small tortoiseshell	nokkosperhonen			Wikidata	Aglais urticae
+haŋŋá	N	deu	Eisente	alli			Wikidata	Clangula hyemalis
+haŋŋá	N	spa	pato havelda	alli			Wikidata	Clangula hyemalis
+heartavizar	N	deu	Klappergrasmücke	hernekerttu			Wikidata	Curruca curruca
+heartavizar	N	eng	lesser whitethroat	hernekerttu			Wikidata	Curruca curruca
+heasttagazzarássi	N	deu	Huflattich	leskenlehti			Wikidata	Tussilago farfara
+heasttagazzarássi	N	eng	coltsfoot	leskenlehti			Wikidata	Tussilago farfara
+heavušdaŋas	N	deu	Besenheide, Heidekraut	kanerva			Wikidata	Calluna vulgaris
+heaŋggolieđga	N	deu	Birngrün, Nickendes Birngrün	nuokkutalvikki			Wikidata	Orthilia secunda
+heaŋggolieđga	N	eng	sidebells wintergreen, toothed wintergreen	nuokkutalvikki			Wikidata	Orthilia secunda
+hoahkka	N	deu	Dornhai	piikkihai			Wikidata	Squalus acanthias
+hoahkka	N	spa	cazón espinoso, espinillo	piikkihai			Wikidata	Squalus acanthias
+hoapmir	N	deu	Heringshai	sillihai			Wikidata	Lamna nasus
+hoapmir	N	eng	porbeagle	sillihai			Wikidata	Lamna nasus
+hoapmir	N	spa	marrajo sardinero, tiburón sardinero	sillihai			Wikidata	Lamna nasus
+hoaššacihci	N	deu	Rohrammer	pajusirkku			Wikidata	Emberiza schoeniclus
+hoaššacihci	N	eng	reed bunting, common reed bunting	pajusirkku			Wikidata	Emberiza schoeniclus
+hoaššaháigir	N	deu	Rohrdommel	kaulushaikara			Wikidata	Botaurus stellaris
+hoaššaháigir	N	eng	Eurasian bittern	kaulushaikara			Wikidata	Botaurus stellaris
+hoaššaháigir	N	spa	avetoro común	kaulushaikara			Wikidata	Botaurus stellaris
+hombil	N	deu	Echter Hopfen, Gewöhnlicher Hopfen	humala			Wikidata	Humulus lupulus
+hombil	N	eng	hop, common hop	humala			Wikidata	Humulus lupulus
+hombil	N	spa	lúpulo	humala			Wikidata	Humulus lupulus
+horbmá	N	deu	Schmalblättriges Weidenröschen, Stauden-Feuerkraut	maitohorsma			Wikidata	Chamaenerion angustifolium
+hurri	N	deu	Birkhuhn	teeri			Wikidata	Lyrurus tetrix
+hurri	N	spa	gallo lira, gallo lira común	teeri			Wikidata	Lyrurus tetrix
+hádjarássi	N	deu	Echtes Mädesüß	mesiangervo			Wikidata	Filipendula ulmaria
+hádjarássi	N	eng	meadowsweet, queen-of-the-meadow	mesiangervo			Wikidata	Filipendula ulmaria
+hálka	N	deu	Tordalk	ruokki			Wikidata	Alca torda
+háskil	N	deu	Falkenraubmöwe, Kleine Raubmöwe	tunturikihu			Wikidata	Stercorarius longicaudus
+háskil	N	eng	long-tailed jaeger, long-tailed skua	tunturikihu			Wikidata	Stercorarius longicaudus
+háskil	N	spa	págalo rabero	tunturikihu			Wikidata	Stercorarius longicaudus
+hávda	N	deu	Eiderente	haahka			Wikidata	Somateria mollissima
+hávda	N	spa	eider común	haahka			Wikidata	Somateria mollissima
+hávga	N	deu	Hecht	hauki			Wikidata	Esox lucius
+hávgarássi	N	deu	Gras-Laichkraut, Grasartiges Laichkraut	heinävita			Wikidata	Potamogeton gramineus
+hávvar	N	deu	Hafer	kaura			Wikidata	Avena sativa
+idjarásttis	N	deu	Rotdrossel	punakylkirastas			Wikidata	Turdus iliacus
+idjarásttis	N	eng	redwing	punakylkirastas			Wikidata	Turdus iliacus
+idjarásttis	N	spa	zorzal alirrojo	punakylkirastas			Wikidata	Turdus iliacus
+jassanoarsa	N	eng	snow buttercup	lumileinikki			Wikidata	Ranunculus nivalis
+jeaggebiššan	N	deu	Sumpf-Kratzdistel	suo-ohdake			Wikidata	Cirsium palustre
+jeaggebiššan	N	eng	marsh thistle	suo-ohdake			Wikidata	Cirsium palustre
+jeaggefálli	N	deu	Kornweihe	sinisuohaukka			Wikidata	Circus cyaneus
+jeaggefálli	N	eng	hen harrier	sinisuohaukka			Wikidata	Circus cyaneus
+jeaggefálli	N	spa	aguilucho pálido	sinisuohaukka			Wikidata	Circus cyaneus
+jeaggehilsku	N	deu	Dickblättrige Sternmiere	lettotähtimö			Wikidata	Stellaria crassifolia
+jeaggehilsku	N	eng	fleshy starwort, fleshy stitchwort	lettotähtimö			Wikidata	Stellaria crassifolia
+jeaggehoašša	N	deu	Sumpf-Schachtelhalm	suokorte			Wikidata	Equisetum palustre
+jeaggehoašša	N	eng	marsh horsetail	suokorte			Wikidata	Equisetum palustre
+jeaggehorbmá	N	deu	Sumpf-Weidenröschen	suohorsma			Wikidata	Epilobium palustre
+jeaggehorbmá	N	eng	marsh willowherb	suohorsma			Wikidata	Epilobium palustre
+jeaggehorbmá	N	spa	adelfilla palustre	suohorsma			Wikidata	Epilobium palustre
+jeaggehávut	N	deu	Kornweihe	sinisuohaukka			Wikidata	Circus cyaneus
+jeaggehávut	N	eng	hen harrier	sinisuohaukka			Wikidata	Circus cyaneus
+jeaggehávut	N	spa	aguilucho pálido	sinisuohaukka			Wikidata	Circus cyaneus
+jeaggemeahkástat	N	deu	Zwergschnepfe	jänkäkurppa			Wikidata	Lymnocryptes minimus
+jeaggemeahkástat	N	eng	jack snipe	jänkäkurppa			Wikidata	Lymnocryptes minimus
+jeaggemáđir	N	deu	Moor-Labkraut	luhtamatara			Wikidata	Galium uliginosum
+jeaggemáđir	N	eng	fen bedstraw	luhtamatara			Wikidata	Galium uliginosum
+jeaggenarti	N	deu	Moor-Steinbrech, Goldblumiger Steinbrech	lettorikko			Wikidata	Saxifraga hirculus
+jeaggenarti	N	eng	yellow marsh saxifrage, bog saxifrage	lettorikko			Wikidata	Saxifraga hirculus
+jeaggesáhpal	N	deu	Sumpf-Platterbse	rantanätkelmä			Wikidata	Lathyrus palustris
+jeaggesáhpal	N	eng	marsh pea	rantanätkelmä			Wikidata	Lathyrus palustris
+jeaggeviola	N	deu	Sumpf-Veilchen	suo-orvokki			Wikidata	Viola palustris
+jeaggeviola	N	eng	marsh violet	suo-orvokki			Wikidata	Viola palustris
+jeaggevuonccis	N	deu	Tüpfelsumpfhuhn	luhtahuitti			Wikidata	Porzana porzana
+jeaggevuonccis	N	eng	spotted crake	luhtahuitti			Wikidata	Porzana porzana
+jeaggevuonccis	N	spa	gallineta de pecho amarillo, polluela pintoja	luhtahuitti			Wikidata	Porzana porzana
+jeađjá	N	deu	Alpen-Milchlattich	pohjansinivalvatti			Wikidata	Cicerbita alpina
+jiegis	N	deu	Bartrobbe	partahylje			Wikidata	Erignathus barbatus
+jiegis	N	spa	foca barbuda	partahylje			Wikidata	Erignathus barbatus
+jiehkis	N	deu	Bartrobbe	partahylje			Wikidata	Erignathus barbatus
+jiehkis	N	eng	bearded seal	partahylje			Wikidata	Erignathus barbatus
+jiehkis	N	spa	foca barbuda	partahylje			Wikidata	Erignathus barbatus
+jiekŋaguovža	N	deu	Eisbär	jääkarhu			Wikidata	Ursus maritimus
+jiekŋaguovža	N	spa	oso polar	jääkarhu			Wikidata	Ursus maritimus
+jiekŋaloddi	N	deu	Eisvogel	kuningaskalastaja			Wikidata	Alcedo atthis
+jiekŋaloddi	N	eng	common kingfisher	kuningaskalastaja			Wikidata	Alcedo atthis
+jiekŋačielkkis	N	deu	Dickschnabellumme	pohjankiisla			Wikidata	Uria lomvia
+jiekŋačielkkis	N	eng	thick-billed murre, Brünnich's guillemot	pohjankiisla			Wikidata	Uria lomvia
+jiekŋačielkkis	N	spa	arao de Brünnich	pohjankiisla			Wikidata	Uria lomvia
+jievjaskuolfi	N	deu	Schnee-Eule	tunturipöllö			Wikidata	Bubo scandiacus
+jievjaskuolfi	N	spa	búho nival	tunturipöllö			Wikidata	Bubo scandiacus
+jokŋa	N	deu	Preiselbeere	puolukka			Wikidata	Vaccinium vitis-idaea
+jorbačurolasta	N	deu	Rundblättriger Sonnentau	pyöreälehtikihokki			Wikidata	Drosera rotundifolia
+jorbačurolasta	N	eng	round-leaved sundew	pyöreälehtikihokki			Wikidata	Drosera rotundifolia
+juksu	N	deu	Schellfisch	kolja			Wikidata	Melanogrammus aeglefinus
+juksu	N	spa	eglefino	kolja			Wikidata	Melanogrammus aeglefinus
+juolut	N	deu	Rauschbeere, Moorbeere	juolukka			Wikidata	Vaccinium uliginosum
+juolut	N	eng	bog bilberry, alpine bilberry	juolukka			Wikidata	Vaccinium uliginosum
+juolut	N	spa	arándano de fruto negro, arándano negro	juolukka			Wikidata	Vaccinium uliginosum
+juopmu	N	deu	Wiesen-Sauer-Ampfer	niittysuolaheinä			Wikidata	Rumex acetosa
+juopmu	N	spa	acedera común	niittysuolaheinä			Wikidata	Rumex acetosa
+juovkalukti	N	deu	Faden-Segge, Behaartfrüchtige Segge	jouhisara			Wikidata	Carex lasiocarpa
+juovkalukti	N	eng	slender sedge, woollyfruit sedge	jouhisara			Wikidata	Carex lasiocarpa
+juovkavihti	N	eng	threadleaf-pondweed, fineleaf pondweed	merivita			Wikidata	Stuckenia filiformis
+juovvagáiski	N	deu	Echter Wurmfarn, Gemeiner Wurmfarn	kivikkoalvejuuri			Wikidata	Dryopteris filix-mas
+juovvagáiski	N	eng	male fern	kivikkoalvejuuri			Wikidata	Dryopteris filix-mas
+juovvarásttis	N	eng	common rock thrush	kivikkorastas			Wikidata	Monticola saxatilis
+jávreruošši	N	deu	Schilfrohr, Gewöhnliches Schilf	järviruoko			Wikidata	Phragmites australis
+jávreruošši	N	eng	common reed	järviruoko			Wikidata	Phragmites australis
+leahttospálfu	N	deu	Mauersegler	tervapääsky			Wikidata	Apus apus
+leahttospálfu	N	eng	common swift, European swift	tervapääsky			Wikidata	Apus apus
+leahttospálfu	N	spa	vencejo común	tervapääsky			Wikidata	Apus apus
+leaibeloddi	N	spa	colirrojo real	leppälintu			Wikidata	Phoenicurus phoenicurus
+leivvošfálli	N	deu	Baumfalke	nuolihaukka			Wikidata	Falco subbuteo
+leivvošfálli	N	eng	Eurasian hobby, European hobby	nuolihaukka			Wikidata	Falco subbuteo
+leivvošfálli	N	spa	alcotán europeo	nuolihaukka			Wikidata	Falco subbuteo
+lidnu	N	deu	Uhu	huuhkaja			Wikidata	Bubo bubo
+lieđđedaŋas	N	eng	pincushion plant	uuvana			Wikidata	Diapensia lapponica
+liidnelláš	N	eng	white wagtail	västäräkki			Wikidata	Motacilla alba
+lipmitsoahki	N	deu	Hänge-Birke	rauduskoivu			Wikidata	Betula pendula
+livdnju	N	deu	Besenheide, Heidekraut	kanerva			Wikidata	Calluna vulgaris
+loahkka	N	deu	Lumb	keila			Wikidata	Brosme brosme
+loađgu	N	deu	Sumpfohreule	suopöllö			Wikidata	Asio flammeus
+loađgu	N	spa	búho campestre	suopöllö			Wikidata	Asio flammeus
+loddegonagas	N	deu	Wintergoldhähnchen	hippiäinen			Wikidata	Regulus regulus
+loddegonagas	N	spa	reyezuelo sencillo	hippiäinen			Wikidata	Regulus regulus
+loddejievži	N	deu	Singdrossel	laulurastas			Wikidata	Turdus philomelos
+loddejievži	N	spa	zorzal común	laulurastas			Wikidata	Turdus philomelos
+loddu	N	deu	Lodde	villakuore			Wikidata	Mallotus villosus
+lottegálla	N	deu	Gemeiner Rainkohl, Gewöhnlicher Rainkohl	linnunkaali			Wikidata	Lapsana communis
+lottegálla	N	eng	common nipplewort	linnunkaali			Wikidata	Lapsana communis
+luomi	N	deu	Moltebeere	lakka			Wikidata	Rubus chamaemorus
+luossa	N	deu	Lachs, Atlantischer Lachs	lohi			Wikidata	Salmo salar
+luostegoddi	N	deu	Damhirsch	kuusipeura			Wikidata	Dama dama
+luostegoddi	N	spa	gamo	kuusipeura			Wikidata	Dama dama
+luostesáhpán	N	deu	Graurötelmaus	harmaakuvemyyrä			Wikidata	Myodes rufocanus
+luostesáhpán	N	eng	grey red-backed vole, grey-sided vole	harmaakuvemyyrä			Wikidata	Myodes rufocanus
+luostesáhpán	N	spa	topillo de sundevall	harmaakuvemyyrä			Wikidata	Myodes rufocanus
+láhpesuorsá	N	deu	Löffelente	lapasorsa			Wikidata	Spatula clypeata
+láhpesuorsá	N	eng	northern shoveler	lapasorsa			Wikidata	Spatula clypeata
+láhpesuorsá	N	spa	cuchara común	lapasorsa			Wikidata	Spatula clypeata
+láhtospálfu	N	deu	Rauchschwalbe	haarapääsky			Wikidata	Hirundo rustica
+láhtospálfu	N	eng	barn swallow, European swallow	haarapääsky			Wikidata	Hirundo rustica
+láhtospálfu	N	spa	golondrina, golondrina común	haarapääsky			Wikidata	Hirundo rustica
+láttat	N	deu	Moltebeere	lakka			Wikidata	Rubus chamaemorus
+láttat	N	spa	mora de los pantanos	lakka			Wikidata	Rubus chamaemorus
+látteguovssat	N	deu	Eichelhäher	närhi			Wikidata	Garrulus glandarius
+látteguovssat	N	spa	arrendajo euroasiático	närhi			Wikidata	Garrulus glandarius
+lávlorásttis	N	deu	Singdrossel	laulurastas			Wikidata	Turdus philomelos
+lávlorásttis	N	eng	song thrush	laulurastas			Wikidata	Turdus philomelos
+lávlorásttis	N	spa	zorzal común	laulurastas			Wikidata	Turdus philomelos
+lávžžámuorji	N	deu	Steinbeere	lillukka			Wikidata	Rubus saxatilis
+lávžžámuorji	N	eng	stone bramble	lillukka			Wikidata	Rubus saxatilis
+lávžžámuorji	N	spa	zarza de piedra	lillukka			Wikidata	Rubus saxatilis
+meahcceleivvoš	N	deu	Heidelerche	kangaskiuru			Wikidata	Lullula arborea
+meahcceleivvoš	N	eng	woodlark	kangaskiuru			Wikidata	Lullula arborea
+meahcceleivvoš	N	spa	alondra totovía	kangaskiuru			Wikidata	Lullula arborea
+meahcceluovvar	N	deu	Mittlerer Klee, Zickzack-Klee	metsäapila			Wikidata	Trifolium medium
+meahcceluovvar	N	eng	zigzag clover	metsäapila			Wikidata	Trifolium medium
+meahccespiidni	N	deu	Wildschwein, Eurasisches Wildschwein	villisika			Wikidata	Sus scrofa
+meahccespiidni	N	eng	wild boar, Eurasian wild pig	villisika			Wikidata	Sus scrofa
+meahccespiidni	N	spa	jabalí	villisika			Wikidata	Sus scrofa
+meahkástat	N	deu	Bekassine	taivaanvuohi			Wikidata	Gallinago gallinago
+mearragoaskin	N	deu	Seeadler	merikotka			Wikidata	Haliaeetus albicilla
+mearraháskil	N	deu	Spatelraubmöwe, Mittlere Raubmöwe	leveäpyrstökihu			Wikidata	Stercorarius pomarinus
+mearraháskil	N	eng	pomarine skua, pomarine jaeger	leveäpyrstökihu			Wikidata	Stercorarius pomarinus
+mearraháskil	N	spa	págalo pomarino, salteador grande	leveäpyrstökihu			Wikidata	Stercorarius pomarinus
+mearračuonjá	N	deu	Graugans	merihanhi			Wikidata	Anser anser
+mearračuonjá	N	eng	greylag goose	merihanhi			Wikidata	Anser anser
+miehtamuorji	N	deu	Allackerbeere	mesimarja			Wikidata	Rubus arcticus
+miehtaskážir	N	deu	Echtes Mädesüß	mesiangervo			Wikidata	Filipendula ulmaria
+miehtaskážir	N	eng	meadowsweet, queen-of-the-meadow	mesiangervo			Wikidata	Filipendula ulmaria
+miektanarti	N	deu	Polstersteinbrech	mätäsrikko			Wikidata	Saxifraga cespitosa
+miektanarti	N	eng	tufted saxifrage	mätäsrikko			Wikidata	Saxifraga cespitosa
+miellespálfu	N	deu	Uferschwalbe	törmäpääsky			Wikidata	Riparia riparia
+miellespálfu	N	eng	sand martin	törmäpääsky			Wikidata	Riparia riparia
+miellespálfu	N	spa	avión zapador	törmäpääsky			Wikidata	Riparia riparia
+miesttadaŋas	N	deu	Deutsche Tamariske, Rispelstrauch	pensaskanerva			Wikidata	Myricaria germanica
+miesttalivdnju	N	deu	Deutsche Tamariske, Rispelstrauch	pensaskanerva			Wikidata	Myricaria germanica
+miesttarásttis	N	eng	whinchat	pensastasku			Wikidata	Saxicola rubetra
+miesttaskilki	N	eng	whinchat	pensastasku			Wikidata	Saxicola rubetra
+miesttavizar	N	eng	common whitethroat	pensaskerttu			Wikidata	Curruca communis
+mievri	N	deu	Dachs, Europäischer Dachs	mäyrä			Wikidata	Meles meles
+mievri	N	spa	tejón	mäyrä			Wikidata	Meles meles
+mirkoguovdi	N	deu	Kreuzotter	kyy			Wikidata	Vipera berus
+mirkoguovdi	N	eng	adder	kyy			Wikidata	Vipera berus
+mirkourttas	N	deu	Wasserschierling, Gift-Wasserschierling	myrkkykeiso			Wikidata	Cicuta virosa
+mirkourttas	N	eng	European waterhemlock, Mackenzie's water hemlock	myrkkykeiso			Wikidata	Cicuta virosa
+moarserássi	N	deu	Mücken-Händelwurz	kirkiruoho			Wikidata	Gymnadenia conopsea
+moarserássi	N	eng	fragrant orchid	kirkiruoho			Wikidata	Gymnadenia conopsea
+moarserássi	N	spa	orquídea fragante	kirkiruoho			Wikidata	Gymnadenia conopsea
+morša	N	deu	Walross	mursu			Wikidata	Odobenus rosmarus
+morša	N	spa	morsa	mursu			Wikidata	Odobenus rosmarus
+muohtačuonjá	N	deu	Schneegans	lumihanhi			Wikidata	Anser caerulescens
+muohtačuonjá	N	spa	ánsar nival	lumihanhi			Wikidata	Anser caerulescens
+muorracihci	N	eng	Eurasian tree sparrow	pikkuvarpunen			Wikidata	Passer montanus
+muorracihci	N	spa	gorrión molinero	pikkuvarpunen			Wikidata	Passer montanus
+muorracivkkán	N	deu	Baumpieper	metsäkirvinen			Wikidata	Anthus trivialis
+muorracivkkán	N	eng	tree pipit	metsäkirvinen			Wikidata	Anthus trivialis
+muorracivkkán	N	spa	bisbita arbóreo	metsäkirvinen			Wikidata	Anthus trivialis
+muorragakcu	N	deu	Waldbaumläufer	puukiipijä			Wikidata	Certhia familiaris
+muorragakcu	N	eng	Eurasian treecreeper	puukiipijä			Wikidata	Certhia familiaris
+muorragakcu	N	spa	agateador euroasiático	puukiipijä			Wikidata	Certhia familiaris
+muošká	N	deu	Fieberklee	raate			Wikidata	Menyanthes trifoliata
+muošká	N	eng	bogbean, buckbean	raate			Wikidata	Menyanthes trifoliata
+muošká	N	spa	menianto	raate			Wikidata	Menyanthes trifoliata
+máđir	N	deu	Nordisches Labkraut	ahomatara			Wikidata	Galium boreale
+máđir	N	eng	northern bedstraw	ahomatara			Wikidata	Galium boreale
+neahtebeana	N	deu	Marderhund, Enok	supikoira			Wikidata	Nyctereutes procyonoides
+neahtebeana	N	eng	raccoon dog	supikoira			Wikidata	Nyctereutes procyonoides
+neahtebeana	N	spa	perro mapache	supikoira			Wikidata	Nyctereutes procyonoides
+neahti	N	deu	Baummarder, Edelmarder	näätä			Wikidata	Martes martes
+niehttegarjá	N	deu	Tannenhäher	pähkinähakki			Wikidata	Nucifraga caryocatactes
+niehttegarjá	N	spa	cascanueces norteño	pähkinähakki			Wikidata	Nucifraga caryocatactes
+niitocivkkán	N	deu	Wiesenpieper	niittykirvinen			Wikidata	Anthus pratensis
+niitocivkkán	N	spa	bisbita pratense	niittykirvinen			Wikidata	Anthus pratensis
+niitohoašša	N	deu	Wiesen-Schachtelhalm	lehtokorte			Wikidata	Equisetum pratense
+niitohoašša	N	eng	shady horsetail	lehtokorte			Wikidata	Equisetum pratense
+niitohávut	N	deu	Wiesenweihe	niittysuohaukka			Wikidata	Circus pygargus
+niitohávut	N	eng	Montagu's harrier	niittysuohaukka			Wikidata	Circus pygargus
+niitohávut	N	spa	aguilucho cenizo	niittysuohaukka			Wikidata	Circus pygargus
+niitosáhpal	N	deu	Wiesen-Platterbse	niittynätkelmä			Wikidata	Lathyrus pratensis
+niitosáhpal	N	eng	meadow vetchling, meadow pea	niittynätkelmä			Wikidata	Lathyrus pratensis
+njoammelsuoidni	N	deu	Wiesen-Schachtelhalm	lehtokorte			Wikidata	Equisetum pratense
+njoaskehilsku	N	deu	Sumpf-Sternmiere, Graugrüne Sternmiere	luhtatähtimö			Wikidata	Stellaria palustris
+njoaskehilsku	N	eng	marsh stitchwort, meadow starwort	luhtatähtimö			Wikidata	Stellaria palustris
+njuohcu	N	deu	Fieberklee	raate			Wikidata	Menyanthes trifoliata
+njuohcu	N	eng	bogbean, buckbean	raate			Wikidata	Menyanthes trifoliata
+njuohcu	N	spa	menianto	raate			Wikidata	Menyanthes trifoliata
+njuovvelávki	N	deu	Schnittlauch	ruoholaukka			Wikidata	Allium schoenoprasum
+njuovvelávki	N	eng	Spanish garlic, wild chives	ruoholaukka			Wikidata	Allium schoenoprasum
+noaidelieđđi	N	deu	Geflecktes Knabenkraut	maariankämmekkä			Wikidata	Dactylorhiza maculata
+noaidelieđđi	N	eng	heath spotted orchid	maariankämmekkä			Wikidata	Dactylorhiza maculata
+nuohtterássi	N	deu	Wasser-Lobelie	nuottaruoho			Wikidata	Lobelia dortmanna
+nuohtterássi	N	eng	Dortmann's cardinalflower, water lobelia	nuottaruoho			Wikidata	Lobelia dortmanna
+oarjeháisuoidni	N	deu	Duftendes Mariengras	lännenmaarianheinä			Wikidata	Hierochloë odorata
+oarjeháisuoidni	N	eng	sweetgrass	lännenmaarianheinä			Wikidata	Hierochloë odorata
+oarri	N	deu	Eurasisches Eichhörnchen, Eichhoernchen	orava			Wikidata	Sciurus vulgaris
+oarrimuorji	N	deu	Zweiblättrige Schattenblume, Schattenblume	oravanmarja			Wikidata	Maianthemum bifolium
+oarrimuorji	N	eng	may lily	oravanmarja			Wikidata	Maianthemum bifolium
+olašdaŋas	N	deu	Porst, Sumpf-Porst	suopursu			Wikidata	Rhododendron tomentosum
+olašdaŋas	N	eng	northern labrador tea	suopursu			Wikidata	Rhododendron tomentosum
+olašrássi	N	deu	Rosmarinheide, Polei-Gränke	suokukka			Wikidata	Andromeda polifolia
+olašrássi	N	eng	bog rosemary	suokukka			Wikidata	Andromeda polifolia
+ordesieđga	N	eng	bebb willow	kangaspaju			Wikidata	Salix bebbiana
+reatká	N	deu	Gemeiner Wacholder	kataja			Wikidata	Juniperus communis
+reatká	N	spa	enebro común	kataja			Wikidata	Juniperus communis
+riddoviroš	N	deu	Knutt	isosirri			Wikidata	Calidris canutus
+riddoviroš	N	eng	red knot	isosirri			Wikidata	Calidris canutus
+riddárbeaiveloddi	N	deu	Schwalbenschwanz	ritariperhonen			Wikidata	Papilio machaon
+riddárbeaiveloddi	N	eng	old world swallowtail, common yellow swallowtail	ritariperhonen			Wikidata	Papilio machaon
+rieban	N	deu	Rotfuchs	kettu			Wikidata	Vulpes vulpes
+rievdneguodja	N	deu	Blasen-Segge	luhtasara			Wikidata	Carex vesicaria
+rievdneguodja	N	eng	blister sedge	luhtasara			Wikidata	Carex vesicaria
+rievdneguoita	N	deu	Echter Buchweizen, Blenden	viljatatar			Wikidata	Fagopyrum esculentum
+rievdneguoita	N	eng	common buckwheat, buckwheat	viljatatar			Wikidata	Fagopyrum esculentum
+rievdneguoita	N	spa	alforfón, trigo sarraceno	viljatatar			Wikidata	Fagopyrum esculentum
+rievssatcizáš	N	deu	Fitis	pajulintu			Wikidata	Phylloscopus trochilus
+rievssatcizáš	N	eng	willow warbler	pajulintu			Wikidata	Phylloscopus trochilus
+rievssatcizáš	N	spa	mosquitero musical	pajulintu			Wikidata	Phylloscopus trochilus
+rievssatfálli	N	deu	Gerfalke	tunturihaukka			Wikidata	Falco rusticolus
+rievssatfálli	N	spa	halcón gerifalte	tunturihaukka			Wikidata	Falco rusticolus
+rihcit	N	deu	Frosch, Grasfrosch	sammakko			Wikidata	Rana temporaria
+rikča	N	deu	Falkenraubmöwe, Kleine Raubmöwe	tunturikihu			Wikidata	Stercorarius longicaudus
+rikča	N	eng	long-tailed jaeger, long-tailed skua	tunturikihu			Wikidata	Stercorarius longicaudus
+rikča	N	spa	págalo rabero	tunturikihu			Wikidata	Stercorarius longicaudus
+rivgovuolpu	N	deu	Knäuel-Frauenmantel	keräpääpoimulehti			Wikidata	Alchemilla glomerulans
+rivotlukti	N	deu	Schlamm-Segge	mutasara			Wikidata	Carex limosa
+rivotlukti	N	eng	mud sedge	mutasara			Wikidata	Carex limosa
+roahttu	N	deu	Wanderratte	rotta			Wikidata	Rattus norvegicus
+roahttu	N	spa	rata parda	rotta			Wikidata	Rattus norvegicus
+roavajeađjá	N	deu	Raue Gänsedistel	otavalvatti			Wikidata	Sonchus asper
+roavajeađjá	N	eng	prickly sow-thistle, sharp-fringed sow thistle	otavalvatti			Wikidata	Sonchus asper
+roavajeađjá	N	spa	azapuercos, cardeña	otavalvatti			Wikidata	Sonchus asper
+roavasuoidni	N	deu	Gewöhnliches Rispengras	karheanurmikka			Wikidata	Poa trivialis
+roavasuoidni	N	eng	rough bluegrass	karheanurmikka			Wikidata	Poa trivialis
+roavgogonagas	N	deu	Wiedehopf	harjalintu			Wikidata	Upupa epops
+roavgogonagas	N	eng	Eurasian hoopoe	harjalintu			Wikidata	Upupa epops
+rohtogaccet	N	deu	Sumpfmeise	viitatiainen			Wikidata	Poecile palustris
+rohtogaccet	N	eng	marsh tit	viitatiainen			Wikidata	Poecile palustris
+rohtogaccet	N	spa	carbonero palustre	viitatiainen			Wikidata	Poecile palustris
+rohtohilsku	N	deu	Hain-Sternmiere, Waldsternmiere	lehtotähtimö			Wikidata	Stellaria nemorum
+rohtohilsku	N	eng	wood stitchwort	lehtotähtimö			Wikidata	Stellaria nemorum
+rohtomáđir	N	eng	fragrant bedstraw	lehtomatara			Wikidata	Galium triflorum
+rohtosuoidni	N	deu	Hain-Rispengras	lehtonurmikka			Wikidata	Poa nemoralis
+rohtosuoidni	N	eng	wood bluegrass	lehtonurmikka			Wikidata	Poa nemoralis
+rohtovajálgeahtesnásti	N	deu	Niederliegendes Vergissmeinnicht	lapinlemmikki			Wikidata	Myosotis decumbens
+rohtoviola	N	deu	Torf-Veilchen	korpiorvokki			Wikidata	Viola epipsila
+rohtoviola	N	eng	dwarf marsh violet	korpiorvokki			Wikidata	Viola epipsila
+rohtovizar	N	eng	garden warbler	lehtokerttu			Wikidata	Sylvia borin
+ruhtarássi	N	deu	Kleiner Klappertopf	pikkulaukku			Wikidata	Rhinanthus minor
+ruhtarássi	N	eng	yellow rattle, cockscomb	pikkulaukku			Wikidata	Rhinanthus minor
+ruhtarássi	N	spa	cresta de gallo	pikkulaukku			Wikidata	Rhinanthus minor
+ruksesbeibboš	N	deu	Karmingimpel	punavarpunen			Wikidata	Carpodacus erythrinus
+ruksesbeibboš	N	eng	common rosefinch, scarlet rosefinch	punavarpunen			Wikidata	Carpodacus erythrinus
+ruksesbeibboš	N	spa	camachuelo carminoso	punavarpunen			Wikidata	Carpodacus erythrinus
+ruksesfiehta	N	deu	Tafelente	punasotka			Wikidata	Aythya ferina
+ruksesfiehta	N	eng	common pochard	punasotka			Wikidata	Aythya ferina
+ruksesfiehta	N	spa	porrón europeo	punasotka			Wikidata	Aythya ferina
+ruksesguškil	N	deu	Pfuhlschnepfe	punakuiri			Wikidata	Limosa lapponica
+ruksesguškil	N	spa	aguja colipinta	punakuiri			Wikidata	Limosa lapponica
+ruksesjuolčoavžžu	N	deu	Rotschenkel	punajalkaviklo			Wikidata	Tringa totanus
+ruksesjuolčoavžžu	N	spa	archibebe común	punajalkaviklo			Wikidata	Tringa totanus
+ruksesluovvar	N	deu	Wiesen-Klee, Rot-Klee	puna-apila			Wikidata	Trifolium pratense
+ruksesluovvar	N	eng	red clover	puna-apila			Wikidata	Trifolium pratense
+ruksesluovvar	N	spa	carretón rosado, berrillo	puna-apila			Wikidata	Trifolium pratense
+ruksesraddi	N	deu	Rotkehlchen	punarinta			Wikidata	Erithacus rubecula
+ruksesraddi	N	eng	European robin, robin	punarinta			Wikidata	Erithacus rubecula
+ruksesraddi	N	spa	petirrojo europeo	punarinta			Wikidata	Erithacus rubecula
+ruksesruoivil	N	deu	Gimpel	punatulkku			Wikidata	Pyrrhula pyrrhula
+ruksesruoivil	N	eng	Eurasian bullfinch, bullfinch	punatulkku			Wikidata	Pyrrhula pyrrhula
+ruksesruoivil	N	spa	camachuelo común	punatulkku			Wikidata	Pyrrhula pyrrhula
+ruksessieđga	N	deu	Teeblättrige Weide	kiiltopaju			Wikidata	Salix phylicifolia
+ruksessieđga	N	eng	tea-leaved willow	kiiltopaju			Wikidata	Salix phylicifolia
+ruksessoadjá	N	deu	Rotdrossel	punakylkirastas			Wikidata	Turdus iliacus
+ruksessoadjá	N	eng	redwing	punakylkirastas			Wikidata	Turdus iliacus
+ruksessoadjá	N	spa	zorzal alirrojo	punakylkirastas			Wikidata	Turdus iliacus
+rundierpmis	N	deu	Seehase	rasvakala			Wikidata	Cyclopterus lumpus
+rundierpmis	N	eng	lumpfish, lumpsucker	rasvakala			Wikidata	Cyclopterus lumpus
+ruoivil	N	deu	Bluthänfling	hemppo			Wikidata	Linaria cannabina
+ruoivil	N	eng	common linnet	hemppo			Wikidata	Linaria cannabina
+ruoivil	N	spa	pardillo común	hemppo			Wikidata	Linaria cannabina
+ruoivvis	N	deu	Hanf	hamppu			Wikidata	Cannabis sativa
+ruoivvis	N	eng	hemp, mary jane	hamppu			Wikidata	Cannabis sativa
+ruoivvis	N	spa	mariguana, mota	hamppu			Wikidata	Cannabis sativa
+ruonábeibboš	N	deu	Grünfink	viherpeippo			Wikidata	Chloris chloris
+ruonábeibboš	N	eng	European greenfinch	viherpeippo			Wikidata	Chloris chloris
+ruonábeibboš	N	spa	verderón común	viherpeippo			Wikidata	Chloris chloris
+ruonácizáš	N	deu	Erlenzeisig	vihervarpunen			Wikidata	Spinus spinus
+ruonácizáš	N	eng	Eurasian siskin	vihervarpunen			Wikidata	Spinus spinus
+ruonácizáš	N	spa	jilguero lúgano	vihervarpunen			Wikidata	Spinus spinus
+ruonájuolčoavžžu	N	deu	Bruchwasserläufer	liro			Wikidata	Tringa glareola
+ruonájuolčoavžžu	N	eng	wood sandpiper	liro			Wikidata	Tringa glareola
+ruonáčáihni	N	deu	Grünspecht	vihertikka			Wikidata	Picus viridis
+ruonáčáihni	N	eng	European green woodpecker, Eurasian green woodpecker	vihertikka			Wikidata	Picus viridis
+ruonáčáihni	N	spa	pito real euroasiático	vihertikka			Wikidata	Picus viridis
+ruossasuorsá	N	deu	Brandgans	ristisorsa			Wikidata	Tadorna tadorna
+ruossasuorsá	N	eng	common shelduck	ristisorsa			Wikidata	Tadorna tadorna
+ruossasuorsá	N	spa	tarro blanco	ristisorsa			Wikidata	Tadorna tadorna
+ruostasuorsá	N	deu	Rostgans	ruostesorsa			Wikidata	Tadorna ferruginea
+ruostasuorsá	N	eng	ruddy shelduck	ruostesorsa			Wikidata	Tadorna ferruginea
+ruostasuorsá	N	spa	tarro canelo	ruostesorsa			Wikidata	Tadorna ferruginea
+ruostavihti	N	deu	Alpen-Laichkraut	purovita			Wikidata	Potamogeton alpinus
+ruostavihti	N	eng	red pondweed, alpine pondweed	purovita			Wikidata	Potamogeton alpinus
+ruovddagas	N	deu	Schwarzspecht	palokärki			Wikidata	Dryocopus martius
+ruovdecizáš	N	eng	dunnock	rautiainen			Wikidata	Prunella modularis
+ruovdegulmmet	N	deu	Dreistachliger Stichling	kolmipiikki			Wikidata	Gasterosteus aculeatus
+ruovdegulmmet	N	eng	three-spined stickleback, banstickle	kolmipiikki			Wikidata	Gasterosteus aculeatus
+ruovdegulmmet	N	spa	espinocho, espinosillo	kolmipiikki			Wikidata	Gasterosteus aculeatus
+ruovdeguodja	N	deu	Schlank-Segge	viiltosara			Wikidata	Carex acuta
+ruovdeguodja	N	eng	slender tufted-sedge	viiltosara			Wikidata	Carex acuta
+ruovdegáskálas	N	deu	Kleine Brennnessel	rautanokkonen			Wikidata	Urtica urens
+ruovdegáskálas	N	eng	small nettle, annual nettle	rautanokkonen			Wikidata	Urtica urens
+ruovdegáskálas	N	spa	ortiga	rautanokkonen			Wikidata	Urtica urens
+ruoššanjoammil	N	deu	Feldhase	rusakko			Wikidata	Lepus europaeus
+ruoššanjoammil	N	eng	brown hare	rusakko			Wikidata	Lepus europaeus
+ruoššanjuorju	N	deu	Sattelrobbe	grönlanninhylje			Wikidata	Pagophilus groenlandicus
+ruoššanjuorju	N	eng	harp seal	grönlanninhylje			Wikidata	Pagophilus groenlandicus
+ruoššaállat	N	deu	Ohrenlerche	tunturikiuru			Wikidata	Eremophila alpestris
+ruoššaállat	N	spa	alondra cornuda	tunturikiuru			Wikidata	Eremophila alpestris
+ruvdorássi	N	deu	Vierkantige Schuppenheide	liekovarpio			Wikidata	Cassiope tetragona
+ruvdorássi	N	eng	white arctic mountain heather	liekovarpio			Wikidata	Cassiope tetragona
+ruŋka	N	deu	Kolkrabe	korppi			Wikidata	Corvus corax
+ruŋka	N	spa	cuervo grande	korppi			Wikidata	Corvus corax
+ruškesjeaggehávut	N	deu	Rohrweihe	ruskosuohaukka			Wikidata	Circus aeruginosus
+ruškesjeaggehávut	N	eng	western marsh harrier	ruskosuohaukka			Wikidata	Circus aeruginosus
+ruškesjeaggehávut	N	spa	aguilucho lagunero occidental	ruskosuohaukka			Wikidata	Circus aeruginosus
+ráhkočearret	N	deu	Raubseeschwalbe	räyskä			Wikidata	Hydroprogne caspia
+ráhkočearret	N	eng	Caspian tern	räyskä			Wikidata	Hydroprogne caspia
+ráhkočearret	N	spa	pagaza piquirroja	räyskä			Wikidata	Hydroprogne caspia
+ráidá	N	deu	Sal-Weide	raita			Wikidata	Salix caprea
+ránesbuokčá	N	deu	Rothalstaucher	härkälintu			Wikidata	Podiceps grisegena
+ránesbuokčá	N	eng	red-necked grebe	härkälintu			Wikidata	Podiceps grisegena
+ránesbuokčá	N	spa	somormujo cuellirrojo	härkälintu			Wikidata	Podiceps grisegena
+ránescihci	N	deu	Haussperling	varpunen			Wikidata	Passer domesticus
+ránescihci	N	eng	house sparrow	varpunen			Wikidata	Passer domesticus
+ránescihci	N	spa	gorrión común, gorrión	varpunen			Wikidata	Passer domesticus
+ránesháigir	N	deu	Graureiher	harmaahaikara			Wikidata	Ardea cinerea
+ránesháigir	N	spa	garza real	harmaahaikara			Wikidata	Ardea cinerea
+ráneslivkkár	N	eng	spotted flycatcher	harmaasieppo			Wikidata	Muscicapa striata
+ráneslivkkár	N	spa	papamoscas gris	harmaasieppo			Wikidata	Muscicapa striata
+ráneslukti	N	deu	Grau-Segge	harmaasara			Wikidata	Carex canescens
+ráneslukti	N	eng	gray bog sedge, hoary sedge	harmaasara			Wikidata	Carex canescens
+ránesrásttis	N	deu	Wacholderdrossel	räkättirastas			Wikidata	Turdus pilaris
+ránesrásttis	N	eng	fieldfare	räkättirastas			Wikidata	Turdus pilaris
+ránesrásttis	N	spa	zorzal real	räkättirastas			Wikidata	Turdus pilaris
+ránesskuolfi	N	deu	Bartkauz	lapinpöllö			Wikidata	Strix nebulosa
+ránesskávli	N	deu	Silbermöwe	harmaalokki			Wikidata	Larus argentatus
+ránessnárttal	N	deu	Schnatterente	harmaasorsa			Wikidata	Mareca strepera
+ránessnárttal	N	spa	ánade friso	harmaasorsa			Wikidata	Mareca strepera
+ránessuorsá	N	deu	Schnatterente	harmaasorsa			Wikidata	Mareca strepera
+ránessuorsá	N	eng	gadwall	harmaasorsa			Wikidata	Mareca strepera
+ránessuorsá	N	spa	ánade friso	harmaasorsa			Wikidata	Mareca strepera
+ránesčuonjá	N	deu	Graugans	merihanhi			Wikidata	Anser anser
+ránesčáihni	N	deu	Grauspecht	harmaapäätikka			Wikidata	Picus canus
+ránesčáihni	N	eng	grey-headed woodpecker	harmaapäätikka			Wikidata	Picus canus
+ránesčáihni	N	spa	pito cano	harmaapäätikka			Wikidata	Picus canus
+rávgoš	N	deu	Kampfläufer	suokukko			Wikidata	Calidris pugnax
+rávgoš	N	spa	combatiente	suokukko			Wikidata	Calidris pugnax
+sallit	N	deu	Atlantischer Hering, Hering	silli			Wikidata	Clupea harengus
+sallitgáiru	N	eng	lesser black-backed gull	selkälokki			Wikidata	Larus fuscus
+sarrit	N	deu	Blaubeere, Heidelbeere	mustikka			Wikidata	Vaccinium myrtillus
+sarvva	N	deu	Elch, Eurasischer Elch	hirvi			Wikidata	Alces alces
+seaidnerávdi	N	deu	Gemeiner Nagekäfer	tupajumi			Wikidata	Anobium punctatum
+seakkagorddet	N	eng	delicate horsetail, dwarf scouringrush	hentokorte			Wikidata	Equisetum scirpoides
+seakkasoadji	N	deu	Mauersegler	tervapääsky			Wikidata	Apus apus
+seakkasoadji	N	eng	common swift, European swift	tervapääsky			Wikidata	Apus apus
+seakkasoadji	N	spa	vencejo común	tervapääsky			Wikidata	Apus apus
+seakkasuoidni	N	deu	Schmalblättriges Rispengras	hoikkanurmikka			Wikidata	Poa angustifolia
+seakkasuoidni	N	eng	narrow-leaved meadow-grass	hoikkanurmikka			Wikidata	Poa angustifolia
+selddetrássi	N	deu	Faden-Binse	jouhivihvilä			Wikidata	Juncus filiformis
+seller	N	deu	Echter Sellerie	selleri			Wikidata	Apium graveolens
+seller	N	eng	wild celery	selleri			Wikidata	Apium graveolens
+sieivasoahki	N	deu	Moor-Birke	hieskoivu			Wikidata	Betula pubescens
+sieivasoahki	N	eng	brown birch, downy birch	hieskoivu			Wikidata	Betula pubescens
+sieivasoahki	N	spa	abedul pubescente	hieskoivu			Wikidata	Betula pubescens
+sieđgaskierri	N	deu	Lappland-Weide	pohjanpaju			Wikidata	Salix lapponum
+sieđgaskierri	N	eng	downy willow	pohjanpaju			Wikidata	Salix lapponum
+sihkor	N	deu	Chicorée, Wegwarte, Gemeine Wegwarte	sikuri			Wikidata	Cichorium intybus
+silkebuokčá	N	deu	Haubentaucher	silkkiuikku			Wikidata	Podiceps cristatus
+silkebuokčá	N	eng	great crested grebe	silkkiuikku			Wikidata	Podiceps cristatus
+silkebuokčá	N	spa	somormujo lavanco	silkkiuikku			Wikidata	Podiceps cristatus
+skilkeskálka	N	deu	Zilpzalp	tiltaltti			Wikidata	Phylloscopus collybita
+skilkeskálka	N	eng	common chiffchaff	tiltaltti			Wikidata	Phylloscopus collybita
+skilkeskálka	N	spa	mosquitero común	tiltaltti			Wikidata	Phylloscopus collybita
+skire	N	deu	Elster	harakka			Wikidata	Pica pica
+skirejuopmu	N	deu	Nordischer Ampfer	hevonhierakka			Wikidata	Rumex longifolius
+skirejuopmu	N	eng	northern dock, dooryard dock	hevonhierakka			Wikidata	Rumex longifolius
+skoarra	N	deu	Samtente	pilkkasiipi			Wikidata	Melanitta fusca
+skoarra	N	spa	negrón especulado	pilkkasiipi			Wikidata	Melanitta fusca
+skáhpeloddi	N	deu	Seidenschwanz	tilhi			Wikidata	Bombycilla garrulus
+skáhpeloddi	N	eng	Bohemian waxwing	tilhi			Wikidata	Bombycilla garrulus
+skárfa	N	deu	Kormoran	merimetso			Wikidata	Phalacrocorax carbo
+skárfa	N	spa	cormorán grande	merimetso			Wikidata	Phalacrocorax carbo
+snárttal	N	deu	Pfeifente	haapana			Wikidata	Mareca penelope
+snárttal	N	spa	silbón europeo	haapana			Wikidata	Mareca penelope
+sodjeruohtas	N	deu	Kriechendes Netzblatt	yövilkka			Wikidata	Goodyera repens
+sohterássi	N	deu	Sprossender Bärlapp	riidenlieko			Wikidata	Lycopodium annotinum
+sohterássi	N	eng	interrupted clubmoss, stiff clubmoss	riidenlieko			Wikidata	Lycopodium annotinum
+sođđerássi	N	deu	Sprossender Bärlapp	riidenlieko			Wikidata	Lycopodium annotinum
+sođđerássi	N	eng	interrupted clubmoss, stiff clubmoss	riidenlieko			Wikidata	Lycopodium annotinum
+spiinnelasta	N	deu	Weißer Gänsefuß	jauhosavikka			Wikidata	Chenopodium album
+spiinnelasta	N	spa	cenizo	jauhosavikka			Wikidata	Chenopodium album
+spoađđoduoršu	N	deu	Löffelente	lapasorsa			Wikidata	Spatula clypeata
+spoađđoduoršu	N	eng	northern shoveler	lapasorsa			Wikidata	Spatula clypeata
+spoađđoduoršu	N	spa	cuchara común	lapasorsa			Wikidata	Spatula clypeata
+spáiddarlieđđi	N	deu	Gewöhnlicher Blutweiderich	rantakukka			Wikidata	Lythrum salicaria
+spáiddarlieđđi	N	eng	purple-loosestrife	rantakukka			Wikidata	Lythrum salicaria
+stohkkespálfu	N	deu	Mauersegler	tervapääsky			Wikidata	Apus apus
+stohkkespálfu	N	eng	common swift, European swift	tervapääsky			Wikidata	Apus apus
+stohkkespálfu	N	spa	vencejo común	tervapääsky			Wikidata	Apus apus
+stohpoháigir	N	deu	Weißstorch, Weissstorch	kattohaikara			Wikidata	Ciconia ciconia
+stohpoháigir	N	eng	white stork	kattohaikara			Wikidata	Ciconia ciconia
+stohpoháigir	N	spa	cigüeña blanca	kattohaikara			Wikidata	Ciconia ciconia
+stohpospálfu	N	deu	Mehlschwalbe	räystäspääsky			Wikidata	Delichon urbicum
+stohpospálfu	N	eng	common house martin	räystäspääsky			Wikidata	Delichon urbicum
+stuorrafiehta	N	deu	Bergente	lapasotka			Wikidata	Aythya marila
+stuorrafiehta	N	spa	porrón bastardo	lapasotka			Wikidata	Aythya marila
+stuorramáđir	N	deu	Weißes Labkraut	paimenmatara			Wikidata	Galium album
+stuorramáđir	N	eng	white bedstraw	paimenmatara			Wikidata	Galium album
+stuorraskuolfi	N	deu	Uhu	huuhkaja			Wikidata	Bubo bubo
+stuorraskuolfi	N	eng	Eurasian eagle-owl, northern eagle owl	huuhkaja			Wikidata	Bubo bubo
+stuorraskuolfi	N	spa	búho real	huuhkaja			Wikidata	Bubo bubo
+stuorraskáiti	N	deu	Große Raubmöwe, Grosse Raubmöwe	isokihu			Wikidata	Stercorarius skua
+stuorraskáiti	N	spa	págalo grande	isokihu			Wikidata	Stercorarius skua
+stuorraskávli	N	deu	Eismöwe	isolokki			Wikidata	Larus hyperboreus
+stuorravievssis	N	deu	Hornisse	herhiläinen			Wikidata	Vespa crabro
+stuorravievssis	N	eng	hornet	herhiläinen			Wikidata	Vespa crabro
+stákkoš	N	deu	Atlantischer Butterfisch, Butterfisch	teisti			Wikidata	Pholis gunnellus
+stákkoš	N	eng	butterfish	teisti			Wikidata	Pholis gunnellus
+stálobeibboš	N	deu	Hakengimpel	taviokuurna			Wikidata	Pinicola enucleator
+stálobeibboš	N	eng	pine grosbeak	taviokuurna			Wikidata	Pinicola enucleator
+stáloboska	N	deu	Wald-Engelwurz, Wilde Engelwurz	karhunputki			Wikidata	Angelica sylvestris
+stáloboska	N	eng	wild angelica, woodland angelica	karhunputki			Wikidata	Angelica sylvestris
+stálobárggeš	N	deu	Kleine Simsenlilie, Zwerg-Simsenlilie	karhunruoho			Wikidata	Tofieldia pusilla
+stálobárggeš	N	eng	Scotch false asphodel	karhunruoho			Wikidata	Tofieldia pusilla
+stárra	N	deu	Star	kottarainen			Wikidata	Sturnus vulgaris
+stárra	N	spa	estornino pinto	kottarainen			Wikidata	Sturnus vulgaris
+suoidnelukti	N	deu	Gelb-Segge	keltasara			Wikidata	Carex flava
+suoidnelukti	N	eng	large yellow-sedge, yellow sedge	keltasara			Wikidata	Carex flava
+suoidnevihti	N	deu	Gras-Laichkraut, Grasartiges Laichkraut	heinävita			Wikidata	Potamogeton gramineus
+suoidnevihti	N	eng	various-leaved pondweed, variableleaf pondweed	heinävita			Wikidata	Potamogeton gramineus
+suoidnečiksa	N	deu	Knäkente	heinätavi			Wikidata	Spatula querquedula
+suoidnečiksa	N	eng	garganey	heinätavi			Wikidata	Spatula querquedula
+suoidnečiksa	N	spa	cerceta carretona	heinätavi			Wikidata	Spatula querquedula
+suolaskáiti	N	deu	Schmarotzerraubmöwe	merikihu			Wikidata	Stercorarius parasiticus
+suolaskáiti	N	spa	págalo parásito, salteador chico	merikihu			Wikidata	Stercorarius parasiticus
+suoldnemihttár	N	deu	Kleiner Frostspanner	hallamittari			Wikidata	Operophtera brumata
+suoldnemihttár	N	eng	winter moth	hallamittari			Wikidata	Operophtera brumata
+suordna	N	deu	Gemeine Esche, Esche	saarni			Wikidata	Fraxinus excelsior
+suordna	N	eng	European ash, ash	saarni			Wikidata	Fraxinus excelsior
+suordna	N	spa	fresno	saarni			Wikidata	Fraxinus excelsior
+suorrefálli	N	deu	Rotmilan	isohaarahaukka			Wikidata	Milvus milvus
+suorrefálli	N	eng	red kite	isohaarahaukka			Wikidata	Milvus milvus
+suorrefálli	N	spa	milano real	isohaarahaukka			Wikidata	Milvus milvus
+suorrespálfu	N	deu	Rauchschwalbe	haarapääsky			Wikidata	Hirundo rustica
+suorrespálfu	N	spa	golondrina, golondrina común	haarapääsky			Wikidata	Hirundo rustica
+suotnjočalbmi	N	deu	Sumpf-Herzblatt	vilukko			Wikidata	Parnassia palustris
+suotnjočalbmi	N	eng	grass-of-parnassus, bog star	vilukko			Wikidata	Parnassia palustris
+suotnjočalbmi	N	spa	hepática blanca	vilukko			Wikidata	Parnassia palustris
+suvlá	N	deu	Basstölpel	suula			Wikidata	Morus bassanus
+suvlá	N	eng	northern gannet, gannet	suula			Wikidata	Morus bassanus
+suvlá	N	spa	alcatraz atlántico	suula			Wikidata	Morus bassanus
+sáhcomeahkástat	N	deu	Doppelschnepfe	heinäkurppa			Wikidata	Gallinago media
+sáhcomeahkástat	N	eng	great snipe	heinäkurppa			Wikidata	Gallinago media
+sáhcomeahkástat	N	spa	agachadiza real	heinäkurppa			Wikidata	Gallinago media
+sáhpánboaimmáš	N	deu	Mäusebussard	hiirihaukka			Wikidata	Buteo buteo
+sáhpánboaimmáš	N	spa	busardo ratonero	hiirihaukka			Wikidata	Buteo buteo
+sáhpánskuolfi	N	deu	Sperbereule	hiiripöllö			Wikidata	Surnia ulula
+sáhpánskuolfi	N	eng	hawk owl, northern hawk-owl	hiiripöllö			Wikidata	Surnia ulula
+sáigovuolpu	N	deu	Alpen-Frauenmantel	tunturipoimulehti			Wikidata	Alchemilla alpina
+sáigovuolpu	N	eng	alpine lady's-mantle	tunturipoimulehti			Wikidata	Alchemilla alpina
+sálvandivri	N	deu	Fichtenrüsselkäfer	tukkimiehentäi			Wikidata	Hylobius abietis
+sálvandivri	N	eng	pine weevil	tukkimiehentäi			Wikidata	Hylobius abietis
+timoteija	N	deu	Wiesen-Lieschgras	timotei			Wikidata	Phleum pratense
+timoteija	N	eng	timothy	timotei			Wikidata	Phleum pratense
+uhcabáiski	N	deu	Zwergmöwe	pikkulokki			Wikidata	Hydrocoloeus minutus
+uhcabáiski	N	eng	little gull	pikkulokki			Wikidata	Hydrocoloeus minutus
+uhcabáiski	N	spa	gaviota enana	pikkulokki			Wikidata	Hydrocoloeus minutus
+uhcagilljá	N	deu	Zwerggans	kiljuhanhi			Wikidata	Anser erythropus
+uhcagilljá	N	eng	lesser white-fronted goose	kiljuhanhi			Wikidata	Anser erythropus
+uhcagilljá	N	spa	ánsar chico	kiljuhanhi			Wikidata	Anser erythropus
+uhcagirječáihni	N	deu	Kleinspecht	pikkutikka			Wikidata	Dryobates minor
+uhcagirječáihni	N	spa	pico menor	pikkutikka			Wikidata	Dryobates minor
+uhcalivkkár	N	deu	Zwergschnäpper	pikkusieppo			Wikidata	Ficedula parva
+uhcalivkkár	N	eng	red-breasted flycatcher	pikkusieppo			Wikidata	Ficedula parva
+uhcalivkkár	N	spa	papamoscas papirrojo	pikkusieppo			Wikidata	Ficedula parva
+uhcameahkástat	N	deu	Zwergschnepfe	jänkäkurppa			Wikidata	Lymnocryptes minimus
+uhcameahkástat	N	eng	jack snipe	jänkäkurppa			Wikidata	Lymnocryptes minimus
+uhcaviroš	N	deu	Zwergstrandläufer	pikkusirri			Wikidata	Calidris minuta
+uhcaviroš	N	eng	little stint	pikkusirri			Wikidata	Calidris minuta
+uhcašilljocihci	N	eng	Eurasian tree sparrow	pikkuvarpunen			Wikidata	Passer montanus
+uhcašilljocihci	N	spa	gorrión molinero	pikkuvarpunen			Wikidata	Passer montanus
+ulloruošši	N	deu	Alpen-Rasenbinse, Alpen-Haarsimse	villapääluikka			Wikidata	Trichophorum alpinum
+ulloruošši	N	eng	alpine bulrush	villapääluikka			Wikidata	Trichophorum alpinum
+upmolcizáš	N	deu	Birkenzeisig, Taigabirkenzeisig	urpiainen			Wikidata	Acanthis flammea
+upmolcizáš	N	eng	redpoll, common redpoll	urpiainen			Wikidata	Acanthis flammea
+upmolcizáš	N	spa	pardillo norteño	urpiainen			Wikidata	Acanthis flammea
+upmolsuoidni	N	deu	Schmalblättriges Wollgras	luhtavilla			Wikidata	Eriophorum angustifolium
+upmolsuoidni	N	eng	common cottongrass, tall cottongrass	luhtavilla			Wikidata	Eriophorum angustifolium
+uvloborri	N	deu	Bienenfresser	mehiläissyöjä			Wikidata	Merops apiaster
+uvloborri	N	eng	European bee-eater, bee-eater	mehiläissyöjä			Wikidata	Merops apiaster
+uvloborri	N	spa	abejaruco europeo	mehiläissyöjä			Wikidata	Merops apiaster
+varraruohtas	N	deu	Blutwurz, Gemeiner Tormentill	rätvänä			Wikidata	Potentilla erecta
+varraruohtas	N	eng	tormentil, erect cinquefoil	rätvänä			Wikidata	Potentilla erecta
+varraruohtas	N	spa	tormentila	rätvänä			Wikidata	Potentilla erecta
+veaddemuorji	N	deu	Steinbeere	lillukka			Wikidata	Rubus saxatilis
+veaddemuorji	N	spa	zarza de piedra	lillukka			Wikidata	Rubus saxatilis
+veaigefálli	N	deu	Rotfußfalke, Rotfussfalke	punajalkahaukka			Wikidata	Falco vespertinus
+veaigefálli	N	eng	red-footed falcon, western red-footed falcon	punajalkahaukka			Wikidata	Falco vespertinus
+veaigefálli	N	spa	cernícalo patirrojo	punajalkahaukka			Wikidata	Falco vespertinus
+viessosáhpán	N	deu	Hausmaus, Östliche Hausmaus	kotihiiri			Wikidata	Mus musculus
+viessosáhpán	N	eng	house mouse	kotihiiri			Wikidata	Mus musculus
+viessosáhpán	N	spa	ratón doméstico, ratón casero	kotihiiri			Wikidata	Mus musculus
+vilgeshorbmá	N	eng	milkflower willowherb	valkohorsma			Wikidata	Epilobium lactiflorum
+vilgesloppan	N	deu	Kleine Seerose	pohjanlumme			Wikidata	Nymphaea candida
+vilgesluovvar	N	deu	Weiß-Klee	valkoapila			Wikidata	Trifolium repens
+vilgesluovvar	N	eng	white clover	valkoapila			Wikidata	Trifolium repens
+vilgesluovvar	N	spa	trébol blanco	valkoapila			Wikidata	Trifolium repens
+vilgesnierčuonjá	N	deu	Weißwangengans	valkoposkihanhi			Wikidata	Branta leucopsis
+vilgesnierčuonjá	N	spa	barnacla cariblanca	valkoposkihanhi			Wikidata	Branta leucopsis
+vilgesnásti	N	deu	Busch-Windröschen	valkovuokko			Wikidata	Anemone nemorosa
+vilgesnásti	N	eng	European thimbleweed, wood anemone	valkovuokko			Wikidata	Anemone nemorosa
+vilgesnásti	N	spa	anémona de bosque	valkovuokko			Wikidata	Anemone nemorosa
+vilgessealčáihni	N	deu	Weißrückenspecht	valkoselkätikka			Wikidata	Dendrocopos leucotos
+vilgessealčáihni	N	eng	white-backed woodpecker	valkoselkätikka			Wikidata	Dendrocopos leucotos
+vilgessealčáihni	N	spa	pico dorsiblanco	valkoselkätikka			Wikidata	Dendrocopos leucotos
+vilgessennet	N	deu	Weißer Senf	keltasinappi			Wikidata	Sinapis alba
+vilgessennet	N	eng	white mustard, yellow mustard	keltasinappi			Wikidata	Sinapis alba
+vilgessennet	N	spa	mostaza blanca	keltasinappi			Wikidata	Sinapis alba
+vilgesskuolfi	N	deu	Schnee-Eule	tunturipöllö			Wikidata	Bubo scandiacus
+vilgesskuolfi	N	spa	búho nival	tunturipöllö			Wikidata	Bubo scandiacus
+vilgesvuodjalasta	N	deu	Alpen-Fettkraut	valkoyökönlehti			Wikidata	Pinguicula alpina
+vintán	N	deu	Bergfink	järripeippo			Wikidata	Fringilla montifringilla
+vintán	N	spa	pinzón real	järripeippo			Wikidata	Fringilla montifringilla
+vuojaš	N	deu	Spießente	jouhisorsa			Wikidata	Anas acuta
+vuoktafiehta	N	deu	Reiherente	tukkasotka			Wikidata	Aythya fuligula
+vuoktafiehta	N	spa	porrón moñudo	tukkasotka			Wikidata	Aythya fuligula
+vuoktagaccet	N	deu	Haubenmeise	töyhtötiainen			Wikidata	Lophophanes cristatus
+vuoktagaccet	N	eng	European crested tit	töyhtötiainen			Wikidata	Lophophanes cristatus
+vuoktagaccet	N	spa	herrerillo capuchino	töyhtötiainen			Wikidata	Lophophanes cristatus
+vuoktagoalsi	N	deu	Mittelsäger	tukkakoskelo			Wikidata	Mergus serrator
+vuoktagoalsi	N	spa	serreta mediana	tukkakoskelo			Wikidata	Mergus serrator
+vuoktaguodja	N	deu	Haarstielige Segge, Haarstiel-Segge	hapsisara			Wikidata	Carex capillaris
+vuoktaguodja	N	eng	hair-like sedge	hapsisara			Wikidata	Carex capillaris
+vuoktaleivvoš	N	deu	Haubenlerche	töyhtökiuru			Wikidata	Galerida cristata
+vuoktaleivvoš	N	eng	crested lark	töyhtökiuru			Wikidata	Galerida cristata
+vuoktaleivvoš	N	spa	cogujada común	töyhtökiuru			Wikidata	Galerida cristata
+vuoktaláfol	N	deu	Kiebitz	töyhtöhyyppä			Wikidata	Vanellus vanellus
+vuoktaláfol	N	eng	northern lapwing, lapwing	töyhtöhyyppä			Wikidata	Vanellus vanellus
+vuoktaláfol	N	spa	avefría europea	töyhtöhyyppä			Wikidata	Vanellus vanellus
+vuoktaskárfa	N	deu	Krähenscharbe	karimetso			Wikidata	Gulosus aristotelis
+vuoktaskárfa	N	eng	European shag	karimetso			Wikidata	Gulosus aristotelis
+vuoskkovihti	N	deu	Durchwachsenes Laichkraut	ahvenvita			Wikidata	Potamogeton perfoliatus
+vuoskkovihti	N	eng	perfoliate pondweed, claspingleaf pondweed	ahvenvita			Wikidata	Potamogeton perfoliatus
+vuoskkovihti	N	spa	oreja de liebre	ahvenvita			Wikidata	Potamogeton perfoliatus
+vuoskku	N	deu	Flussbarsch, Barsch	ahven			Wikidata	Perca fluviatilis
+vuotnabossu	N	deu	Minkwal, Nördlicher Zwergwal	lahtivalas			Wikidata	Balaenoptera acutorostrata
+vuotnabossu	N	eng	minke whale, common minke whale	lahtivalas			Wikidata	Balaenoptera acutorostrata
+vuotnabossu	N	spa	ballena minke, rorcual menor	lahtivalas			Wikidata	Balaenoptera acutorostrata
+vuovdegaccet	N	deu	Weidenmeise	hömötiainen			Wikidata	Poecile montanus
+vuovdegaccet	N	spa	carbonero montano	hömötiainen			Wikidata	Poecile montanus
+vuovdegoddesáhpán	N	deu	Waldlemming, Norwegischer Waldlemming	metsäsopuli			Wikidata	Myopus schisticolor
+vuovdegoddesáhpán	N	eng	wood lemming	metsäsopuli			Wikidata	Myopus schisticolor
+vuovdegoddesáhpán	N	spa	léming de bosque	metsäsopuli			Wikidata	Myopus schisticolor
+vuovdehilsku	N	deu	Langblättrige Sternmiere	metsätähtimö			Wikidata	Stellaria longifolia
+vuovdehilsku	N	eng	longleaf starwort	metsätähtimö			Wikidata	Stellaria longifolia
+vuovdemeahkástat	N	deu	Waldschnepfe	lehtokurppa			Wikidata	Scolopax rusticola
+vuovdemeahkástat	N	eng	Eurasian woodcock	lehtokurppa			Wikidata	Scolopax rusticola
+vuovderuoigu	N	deu	Reh	metsäkauris			Wikidata	Capreolus capreolus
+vuovderuoigu	N	eng	roe deer	metsäkauris			Wikidata	Capreolus capreolus
+vuovderásttis	N	deu	Misteldrossel	kulorastas			Wikidata	Turdus viscivorus
+vuovderásttis	N	eng	mistle thrush	kulorastas			Wikidata	Turdus viscivorus
+vuovderásttis	N	spa	zorzal charlo	kulorastas			Wikidata	Turdus viscivorus
+vuovdesitnu	N	deu	Draht-Schmiele	metsälauha			Wikidata	Avenella flexuosa
+vuovdesitnu	N	eng	wavy hair-grass	metsälauha			Wikidata	Avenella flexuosa
+vuovdeskeaiki	N	deu	Eichelhäher	närhi			Wikidata	Garrulus glandarius
+vuovdeskeaiki	N	eng	Eurasian jay	närhi			Wikidata	Garrulus glandarius
+vuovdeskeaiki	N	spa	arrendajo euroasiático	närhi			Wikidata	Garrulus glandarius
+vuovdeviola	N	deu	Hain-Veilchen, Rivinis Veilchen	metsäorvokki			Wikidata	Viola riviniana
+vuovdeviola	N	eng	common dog-violet	metsäorvokki			Wikidata	Viola riviniana
+vuovdevánddis	N	deu	Waldspitzmaus, Eurasische Waldspitzmaus	metsäpäästäinen			Wikidata	Sorex araneus
+vuovdevánddis	N	eng	common shrew, Eurasian common shrew	metsäpäästäinen			Wikidata	Sorex araneus
+vuovdevánddis	N	spa	musaraña colicuadrada	metsäpäästäinen			Wikidata	Sorex araneus
+vuovdečoavžžu	N	deu	Waldwasserläufer	metsäviklo			Wikidata	Tringa ochropus
+vuovdečoavžžu	N	eng	green sandpiper	metsäviklo			Wikidata	Tringa ochropus
+válpu	N	deu	Regenbremse	suppupaarma			Wikidata	Haematopota pluvialis
+válpu	N	eng	common horse fly	suppupaarma			Wikidata	Haematopota pluvialis
+vándádivga	N	deu	Moosglöckchen	vanamo			Wikidata	Linnaea borealis
+vándádivga	N	eng	twinflower	vanamo			Wikidata	Linnaea borealis
+várregieldá	N	deu	Alpen-Flachbärlapp	tunturilieko			Wikidata	Diphasiastrum alpinum
+várregieldá	N	eng	alpine clubmoss	tunturilieko			Wikidata	Diphasiastrum alpinum
+várresuoidni	N	deu	Alpen-Rispengras	tunturinurmikka			Wikidata	Poa alpina
+várresuoidni	N	eng	alpine bluegrass	tunturinurmikka			Wikidata	Poa alpina
+várresáhpánrássi	N	deu	Alpen-Hornkraut	tunturihärkki			Wikidata	Cerastium alpinum
+várresáhpánrássi	N	eng	alpine chickweed	tunturihärkki			Wikidata	Cerastium alpinum
+váđot	N	deu	Allackerbeere	mesimarja			Wikidata	Rubus arcticus
+ábirievssat	N	deu	Elfenbeinmöwe	jäälokki			Wikidata	Pagophila eburnea
+ábirievssat	N	eng	ivory gull	jäälokki			Wikidata	Pagophila eburnea
+ádjoleivvoš	N	deu	Kalanderlerche	arokiuru			Wikidata	Melanocorypha calandra
+ádjoleivvoš	N	eng	calandra lark	arokiuru			Wikidata	Melanocorypha calandra
+ádjoleivvoš	N	spa	calandria común	arokiuru			Wikidata	Melanocorypha calandra
+áhkacincu	N	deu	Seehase	rasvakala			Wikidata	Cyclopterus lumpus
+áhpeháskil	N	deu	Spatelraubmöwe, Mittlere Raubmöwe	leveäpyrstökihu			Wikidata	Stercorarius pomarinus
+áhpeháskil	N	eng	pomarine skua, pomarine jaeger	leveäpyrstökihu			Wikidata	Stercorarius pomarinus
+áhpeháskil	N	spa	págalo pomarino, salteador grande	leveäpyrstökihu			Wikidata	Stercorarius pomarinus
+áhpespálfu	N	deu	Sturmschwalbe, Sturmwellenläufer	merikeiju			Wikidata	Hydrobates pelagicus
+áhpespálfu	N	eng	European storm petrel, British storm petrel	merikeiju			Wikidata	Hydrobates pelagicus
+áhpespálfu	N	spa	paíno europeo	merikeiju			Wikidata	Hydrobates pelagicus
+áibmesuoidni	N	deu	Pfriemenkresse	äimäruoho			Wikidata	Subularia aquatica
+áibmesuoidni	N	eng	awlwort, waterawlwort	äimäruoho			Wikidata	Subularia aquatica
+áidesáhpal	N	deu	Zaun-Wicke	aitovirna			Wikidata	Vicia sepium
+áidesáhpal	N	eng	bush vetch	aitovirna			Wikidata	Vicia sepium
+áidesáhpal	N	spa	alverja, alverjana	aitovirna			Wikidata	Vicia sepium
+ájanarti	N	eng	highland saxifrage, weak saxifrage	purorikko			Wikidata	Saxifraga rivularis
+állat	N	deu	Schneeammer	pulmunen			Wikidata	Plectrophenax nivalis
+állat	N	spa	escribano nival	pulmunen			Wikidata	Plectrophenax nivalis
+álássuoidni	N	eng	delicate horsetail, dwarf scouringrush	hentokorte			Wikidata	Equisetum scirpoides
+ávjjur	N	deu	Klappmütze, Klappenmütze	kuplahylje			Wikidata	Cystophora cristata
+ávjjur	N	eng	bladder-nose, hooded seal	kuplahylje			Wikidata	Cystophora cristata
+čalbmemuorra	N	deu	Rote Heckenkirsche	lehtokuusama			Wikidata	Lonicera xylosteum
+čalbmemuorra	N	eng	dwarf honeysuckle, fly honeysuckle	lehtokuusama			Wikidata	Lonicera xylosteum
+čarkkus	N	deu	Odinshühnchen	vesipääsky			Wikidata	Phalaropus lobatus
+čearretbáiski	N	deu	Schwalbenmöwe	tiiralokki			Wikidata	Xema sabini
+čearretbáiski	N	eng	Sabine's gull	tiiralokki			Wikidata	Xema sabini
+čearretbáiski	N	spa	gaviota de Sabine	tiiralokki			Wikidata	Xema sabini
+čearrit	N	deu	Küstenseeschwalbe	lapintiira			Wikidata	Sterna paradisaea
+čearrit	N	spa	charrán ártico	lapintiira			Wikidata	Sterna paradisaea
+čeavrris	N	deu	Eurasischer Fischotter, Europäischer Fischotter	saukko			Wikidata	Lutra lutra
+čeavrris	N	spa	nutria, nutria común	saukko			Wikidata	Lutra lutra
+čielkkis	N	deu	Gryllteiste	riskilä			Wikidata	Cepphus grylle
+čierggesrásttis	N	deu	Ringdrossel	sepelrastas			Wikidata	Turdus torquatus
+čierggesrásttis	N	eng	ring ouzel	sepelrastas			Wikidata	Turdus torquatus
+čierggesrásttis	N	spa	mirlo capiblanco	sepelrastas			Wikidata	Turdus torquatus
+čievranásti	N	deu	Nördlicher Mannsschild	ketonukki			Wikidata	Androsace septentrionalis
+čievranásti	N	eng	northern rock jasmine, pygmyflower rockjasmine	ketonukki			Wikidata	Androsace septentrionalis
+čievračoavdda	N	deu	Vielteiliger Rautenfarn	ahonoidanlukko			Wikidata	Botrychium multifidum
+čievračoavdda	N	eng	leathery grapefern	ahonoidanlukko			Wikidata	Botrychium multifidum
+čiksa	N	deu	Krickente	tavi			Wikidata	Anas crecca
+čitnalukti	N	eng	darkbrown sedge	sysisara			Wikidata	Carex atrofusca
+čoađgi	N	deu	Schellente	telkkä			Wikidata	Bucephala clangula
+čoađgi	N	spa	porrón osculado	telkkä			Wikidata	Bucephala clangula
+čohkkesnjuovvi	N	deu	See-Brachsenkraut, Gewöhnliches Brachsenkraut	tummalahnanruoho			Wikidata	Isoëtes lacustris
+čohkkesnjuovvi	N	eng	lake quillwort	tummalahnanruoho			Wikidata	Isoëtes lacustris
+čohkungáiski	N	deu	Rippenfarn	kampasaniainen			Wikidata	Blechnum spicant
+čohkungáiski	N	eng	deer fern, hard fern	kampasaniainen			Wikidata	Blechnum spicant
+čuohtegielaš	N	deu	Sprosser	satakieli			Wikidata	Luscinia luscinia
+čuohtegielaš	N	eng	thrush nightingale	satakieli			Wikidata	Luscinia luscinia
+čuohtegielaš	N	spa	ruiseñor ruso	satakieli			Wikidata	Luscinia luscinia
+čuolbmajiekta	N	deu	Glieder-Binse, Glanzfrüchtige Binse	solmuvihvilä			Wikidata	Juncus articulatus
+čuolbmajiekta	N	eng	jointed rush, jointleaf rush	solmuvihvilä			Wikidata	Juncus articulatus
+čuolbmanarti	N	deu	Nickender Steinbrech	nuokkurikko			Wikidata	Saxifraga cernua
+čuolbmanarti	N	eng	bulblet saxifrage, drooping saxifrage	nuokkurikko			Wikidata	Saxifraga cernua
+čuolbmanoarsa	N	deu	Scharbockskraut, Feigenwurz	mukulaleinikki			Wikidata	Ficaria verna
+čuolbmanoarsa	N	eng	lesser celandine	mukulaleinikki			Wikidata	Ficaria verna
+čuolbmanoarsa	N	spa	botón de oro, celedonia	mukulaleinikki			Wikidata	Ficaria verna
+čuonanskuolfi	N	deu	Sperlingskauz	varpuspöllö			Wikidata	Glaucidium passerinum
+čuonanskuolfi	N	eng	Eurasian pygmy owlet, Eurasian pygmy owl	varpuspöllö			Wikidata	Glaucidium passerinum
+čuonanskuolfi	N	spa	mochuelo alpino	varpuspöllö			Wikidata	Glaucidium passerinum
+čuovgilukti	N	eng	russet sedge, rock sedge	kiiltosara			Wikidata	Carex saxatilis
+čuovža	N	deu	Lavaret	siika			Wikidata	Coregonus lavaretus
+čuvgesjievžžan	N	deu	Blassspötter	vaaleakultarinta			Wikidata	Iduna pallida
+čuvgesjievžžan	N	eng	eastern olivaceous warbler	vaaleakultarinta			Wikidata	Iduna pallida
+čuvgesjievžžan	N	spa	zarcero pálido	vaaleakultarinta			Wikidata	Iduna pallida
+čuvgeslukti	N	eng	livid sedge, pale sedge	vaaleasara			Wikidata	Carex livida
+čáhcehealva	N	deu	Quellgras, Zartes Quellgras	vesihilpi			Wikidata	Catabrosa aquatica
+čáhcehealva	N	eng	whorl-grass, water whorl-grass	vesihilpi			Wikidata	Catabrosa aquatica
+čáhcehoašša	N	deu	Teich-Schachtelhalm, Schlammschachtelhalm	järvikorte			Wikidata	Equisetum fluviatile
+čáhcehoašša	N	eng	water horsetail	järvikorte			Wikidata	Equisetum fluviatile
+čáhcerohttu	N	deu	Kanadische Wasserpest, Breitblättrige Wasserpest	vesirutto			Wikidata	Elodea canadensis
+čáhcerohttu	N	eng	American pondweed, American waterweed	vesirutto			Wikidata	Elodea canadensis
+čáhcevuonccis	N	deu	Wasserralle	luhtakana			Wikidata	Rallus aquaticus
+čáhcevuonccis	N	eng	brown-cheeked rail, European water rail	luhtakana			Wikidata	Rallus aquaticus
+čáhcevuonccis	N	spa	rascón europeo	luhtakana			Wikidata	Rallus aquaticus
+čáhppesbuokčá	N	deu	Ohrentaucher	mustakurkku-uikku			Wikidata	Podiceps auritus
+čáhppesbuokčá	N	eng	horned grebe, Slavonian grebe	mustakurkku-uikku			Wikidata	Podiceps auritus
+čáhppesbuokčá	N	spa	zampullín cuellirrojo	mustakurkku-uikku			Wikidata	Podiceps auritus
+čáhppescammu	N	eng	low fleabane, arctic alpine fleabane	tummakallioinen			Wikidata	Erigeron humilis
+čáhppesdirru	N	deu	Trauerseeschwalbe	mustatiira			Wikidata	Chlidonias niger
+čáhppesdirru	N	eng	black tern	mustatiira			Wikidata	Chlidonias niger
+čáhppesgaccet	N	deu	Tannenmeise	kuusitiainen			Wikidata	Periparus ater
+čáhppesgaccet	N	eng	coal tit	kuusitiainen			Wikidata	Periparus ater
+čáhppesgaccet	N	spa	carbonero garrapinos	kuusitiainen			Wikidata	Periparus ater
+čáhppesgarjá	N	deu	Saatkrähe	mustavaris			Wikidata	Corvus frugilegus
+čáhppesgarjá	N	eng	rook	mustavaris			Wikidata	Corvus frugilegus
+čáhppesgarjá	N	spa	graja	mustavaris			Wikidata	Corvus frugilegus
+čáhppesgiilu	N	deu	Sudeten-Hainsimse	sykeröpiippo			Wikidata	Luzula sudetica
+čáhppesguppolsuoidni	N	deu	Rohr-Fuchsschwanz	ruokopuntarpää			Wikidata	Alopecurus arundinaceus
+čáhppesguppolsuoidni	N	eng	creeping foxtail, creeping meadow foxtail	ruokopuntarpää			Wikidata	Alopecurus arundinaceus
+čáhppesguppolsuoidni	N	spa	cola de zorra	ruokopuntarpää			Wikidata	Alopecurus arundinaceus
+čáhppesháigir	N	deu	Schwarzstorch	mustahaikara			Wikidata	Ciconia nigra
+čáhppesháigir	N	eng	black stork	mustahaikara			Wikidata	Ciconia nigra
+čáhppesháigir	N	spa	cigüeña negra	mustahaikara			Wikidata	Ciconia nigra
+čáhppesjieret	N	deu	Schwarze Johannisbeere	mustaherukka			Wikidata	Ribes nigrum
+čáhppesjieret	N	spa	casis	mustaherukka			Wikidata	Ribes nigrum
+čáhppesleaibeloddi	N	deu	Hausrotschwanz	mustaleppälintu			Wikidata	Phoenicurus ochruros
+čáhppesleaibeloddi	N	eng	black redstart	mustaleppälintu			Wikidata	Phoenicurus ochruros
+čáhppeslukti	N	deu	Trauer-Segge	mustasara			Wikidata	Carex atrata
+čáhppeslukti	N	eng	black-spike sedge	mustasara			Wikidata	Carex atrata
+čáhppesluovvar	N	deu	Moor-Klee	musta-apila			Wikidata	Trifolium spadiceum
+čáhppesluovvar	N	eng	brown moor clover, large brown clover	musta-apila			Wikidata	Trifolium spadiceum
+čáhppesmuorji	N	deu	Schwarze Krähenbeere	variksenmarja			Wikidata	Empetrum nigrum
+čáhppesnjukča	N	deu	Trauerschwan, Schwarzschwan	mustajoutsen			Wikidata	Cygnus atratus
+čáhppesnjukča	N	spa	cisne negro	mustajoutsen			Wikidata	Cygnus atratus
+čáhppesoaiskilki	N	eng	European stonechat	mustapäätasku			Wikidata	Saxicola rubicola
+čáhppesrásttis	N	deu	Amsel	mustarastas			Wikidata	Turdus merula
+čáhppesrásttis	N	spa	mirlo común	mustarastas			Wikidata	Turdus merula
+čáhppesskážir	N	deu	Spitz-Wegerich	heinäratamo			Wikidata	Plantago lanceolata
+čáhppesskážir	N	eng	ribwort plantain	heinäratamo			Wikidata	Plantago lanceolata
+čáhppesskážir	N	spa	llantén de cinco nervios, llantén menor	heinäratamo			Wikidata	Plantago lanceolata
+čáhppesvuoražas	N	deu	Saatkrähe	mustavaris			Wikidata	Corvus frugilegus
+čáhppesvuoražas	N	eng	rook	mustavaris			Wikidata	Corvus frugilegus
+čáhppesvuoražas	N	spa	graja	mustavaris			Wikidata	Corvus frugilegus
+čáhppesčearret	N	deu	Trauerseeschwalbe	mustatiira			Wikidata	Chlidonias niger
+čáhppesčearret	N	eng	black tern	mustatiira			Wikidata	Chlidonias niger
+čáhppesčoavji	N	deu	Alpenstrandläufer	suosirri			Wikidata	Calidris alpina
+čáhppesčoavji	N	eng	dunlin	suosirri			Wikidata	Calidris alpina
+čáhppesčoavji	N	spa	correlimos común	suosirri			Wikidata	Calidris alpina
+čáhppesčoavžžu	N	deu	Dunkler Wasserläufer	mustaviklo			Wikidata	Tringa erythropus
+čáihnegaccet	N	deu	Kleiber	pähkinänakkeli			Wikidata	Sitta europaea
+čáihnegaccet	N	eng	Eurasian nuthatch	pähkinänakkeli			Wikidata	Sitta europaea
+čáihnegaccet	N	spa	trepador azul	pähkinänakkeli			Wikidata	Sitta europaea
+čáreslukti	N	deu	Kleine Grannen-Segge, Kleingrannige Segge	sukassara			Wikidata	Carex microglochin
+čáreslukti	N	eng	fewseeded bog sedge	sukassara			Wikidata	Carex microglochin
+čáresvihti	N	deu	Rötliches Laichkraut	jouhivita			Wikidata	Potamogeton rutilus
+šallesgironlasta	N	deu	Polar-Weide	napapaju			Wikidata	Salix polaris
+šallesgironlasta	N	eng	polar willow	napapaju			Wikidata	Salix polaris
+šealggoreavas	N	deu	Europäische Sprotte, Sprotte	kilohaili			Wikidata	Sprattus sprattus
+šealggoreavas	N	eng	European sprat, sprat	kilohaili			Wikidata	Sprattus sprattus
+šealggoreavas	N	spa	espardín	kilohaili			Wikidata	Sprattus sprattus
+šilljocihci	N	deu	Haussperling	varpunen			Wikidata	Passer domesticus
+šilljocihci	N	eng	house sparrow	varpunen			Wikidata	Passer domesticus
+šilljocihci	N	spa	gorrión común, gorrión	varpunen			Wikidata	Passer domesticus
+šilljojuopmu	N	deu	Nordischer Ampfer	hevonhierakka			Wikidata	Rumex longifolius
+šilljojuopmu	N	eng	northern dock, dooryard dock	hevonhierakka			Wikidata	Rumex longifolius
+šilljolasta	N	deu	Breitwegerich	piharatamo			Wikidata	Plantago major
+šilljolasta	N	eng	greater plantain	piharatamo			Wikidata	Plantago major
+šilljolasta	N	spa	llantén mayor	piharatamo			Wikidata	Plantago major
+šođbačurolasta	N	deu	Langblättriger Sonnentau	pitkälehtikihokki			Wikidata	Drosera anglica
+šođbačurolasta	N	eng	great sundew	pitkälehtikihokki			Wikidata	Drosera anglica
+šákkoš	N	deu	Atlantischer Butterfisch, Butterfisch	teisti			Wikidata	Pholis gunnellus
+šákkoš	N	eng	butterfish	teisti			Wikidata	Pholis gunnellus
+šákša	N	deu	Lodde	villakuore			Wikidata	Mallotus villosus
+šállja	N	deu	Sal-Weide	raita			Wikidata	Salix caprea
+šállja	N	eng	goat willow	raita			Wikidata	Salix caprea

@@ -28,15 +28,15 @@ const FIN_ADE_LOC = /(ranta|koski|vuori|penkki)$/;
 // Kertominen paikassa (kertoa kaupungissa): paikan nimi ei ole aihe
 const FIN_TALK = new Set(["kertoa", "puhua", "keskustella", "ilmoittaa", "tiedottaa", "kuulla", "lukea", "haaveilla", "nauttia", "taistella", "neuvotella", "huolehtia", "tulla", "kadota"]);
 // Ajan ilmaukset (dan beaivvi = sinä päivänä, dán jagi = tänä vuonna, geasi = kesällä): saamen lemma -> [sija, yksikkö, monikko]
-const FIN_TIME = { beaivi: ["Ess", "päivänä", "päivinä"], idja: ["Ess", "yönä", "öinä"], eahket: ["Ess", "iltana", "iltoina"], "iđit": ["Ess", "aamuna", "aamuina"], jahki: ["Ess", "vuonna", "vuosina"],
+const FIN_TIME = { __proto__: null, beaivi: ["Ess", "päivänä", "päivinä"], idja: ["Ess", "yönä", "öinä"], eahket: ["Ess", "iltana", "iltoina"], "iđit": ["Ess", "aamuna", "aamuina"], jahki: ["Ess", "vuonna", "vuosina"],
   "mánnu": ["Ine", "kuussa", "kuukausina"], vahkku: ["Ade", "viikolla", "viikkoina"], geassi: ["Ess", "kesänä", "kesinä"], "dálvi": ["Ess", "talvena", "talvina"], "čakča": ["Ess", "syksynä", "syksyinä"],
   "giđđa": ["Ess", "keväänä", "keväinä"], "áigi": ["Ess", "aikana", "aikoina"], vahkkoloahppa: ["Ess", "viikonloppuna", "viikonloppuina"], "beassážat": ["Ess", "pääsiäisenä", "pääsiäisinä"], juovllat: ["Ess", "jouluna", "jouluina"] };
-const FIN_SEASON = { geassi: "kesällä", "dálvi": "talvella", "čakča": "syksyllä", "giđđa": "keväällä" };
-const FIN_DEM_TIME = { dan: ["sinä", "siinä", "sillä"], "dán": ["tänä", "tässä", "tällä"], duon: ["tuona", "tuossa", "tuolla"], dien: ["sinä", "siinä", "sillä"] };
+const FIN_SEASON = { __proto__: null, geassi: "kesällä", "dálvi": "talvella", "čakča": "syksyllä", "giđđa": "keväällä" };
+const FIN_DEM_TIME = { __proto__: null, dan: ["sinä", "siinä", "sillä"], "dán": ["tänä", "tässä", "tällä"], duon: ["tuona", "tuossa", "tuolla"], dien: ["sinä", "siinä", "sillä"] };
 // Relatiivipronomini substantiivin perässä (olbmot mat = ihmiset, jotka)
-const FIN_REL = { mii: { "Sg.Nom": "joka", "Pl.Nom": "jotka", "Sg.Gen": "jonka", "Pl.Gen": "joiden", "Sg.Acc": "jonka", "Pl.Acc": "jotka", "Sg.Loc": "jossa", "Pl.Loc": "joissa", "Sg.Ill": "johon", "Pl.Ill": "joihin", "Sg.Com": "jolla", "Pl.Com": "joilla" },
+const FIN_REL = { __proto__: null, mii: { "Sg.Nom": "joka", "Pl.Nom": "jotka", "Sg.Gen": "jonka", "Pl.Gen": "joiden", "Sg.Acc": "jonka", "Pl.Acc": "jotka", "Sg.Loc": "jossa", "Pl.Loc": "joissa", "Sg.Ill": "johon", "Pl.Ill": "joihin", "Sg.Com": "jolla", "Pl.Com": "joilla" },
   gii: { "Sg.Nom": "joka", "Pl.Nom": "jotka", "Sg.Gen": "jonka", "Pl.Gen": "joiden", "Sg.Acc": "jonka", "Pl.Acc": "jotka", "Sg.Loc": "jolla", "Pl.Loc": "joilla", "Sg.Ill": "jolle", "Pl.Ill": "joille", "Sg.Com": "jonka kanssa", "Pl.Com": "joiden kanssa" } };
-const FIN_OMA = { "Sg+Nom": "oma", "Sg+Gen": "oman", "Sg+Par": "omaa", "Sg+Ine": "omassa", "Sg+Ela": "omasta", "Sg+Ill": "omaan", "Sg+Ade": "omalla", "Sg+Abl": "omalta", "Sg+All": "omalle", "Sg+Ess": "omana", "Sg+Tra": "omaksi",
+const FIN_OMA = { __proto__: null, "Sg+Nom": "oma", "Sg+Gen": "oman", "Sg+Par": "omaa", "Sg+Ine": "omassa", "Sg+Ela": "omasta", "Sg+Ill": "omaan", "Sg+Ade": "omalla", "Sg+Abl": "omalta", "Sg+All": "omalle", "Sg+Ess": "omana", "Sg+Tra": "omaksi",
   "Pl+Nom": "omat", "Pl+Gen": "omien", "Pl+Par": "omia", "Pl+Ine": "omissa", "Pl+Ela": "omista", "Pl+Ill": "omiin", "Pl+Ade": "omilla", "Pl+Abl": "omilta", "Pl+All": "omille", "Pl+Ess": "omina", "Pl+Tra": "omiksi" };
 // Persoonaton pakko: tekijä genetiivissä, verbi aina yksikön 3. persoonassa (oppilaiden pitää, lasten täytyy)
 const FIN_NEC = /^(pitää|täytyä|kannattaa|tarvita|kuulua)$/;
@@ -161,7 +161,7 @@ function sentFinForms(toks) {
     // 5. Paikat, joissa ollaan -lla
     if (c.pos === "N" && FIN_ADE.test(n.base) && !FIN_ADE_NOT.test(n.base)) {
       const m = /^(Sg|Pl)\+(Ine|Ela|Ill)$/.exec(n.key);
-      if (m && !(m[2] !== "Ine" && FIN_ADE_LOC.test(n.base))) { phrase(i, `${m[1]}+${{ Ine: "Ade", Ela: "Abl", Ill: "All" }[m[2]]}`, n.key); return; }
+      if (m && !(m[2] !== "Ine" && FIN_ADE_LOC.test(n.base))) { phrase(i, `${m[1]}+${{ __proto__: null, Ine: "Ade", Ela: "Abl", Ill: "All" }[m[2]]}`, n.key); return; }
     }
     // 6. Essiivi muutoksen tuloksena: tulla opettajaksi, valita puheenjohtajaksi
     if (/\+Ess$/.test(n.key) && src(/Ess$/) && gv && (FIN_GOV.tra.has(gv.base) || g.ctx.lemma === "šaddat")) {
@@ -210,7 +210,7 @@ function sentFinForms(toks) {
     if (!pl && !sg) return;
     const p = prev && !stop(prev) ? prev : null, w = low(p), gi = governor(i), g = gi >= 0 ? verb(toks[gi]) : null;
     if (g && /^(viettää|odottaa|muistaa|juhlia|muuttaa|toivottaa|toivoa|laskea|varata|säästää|tarvita|käyttää|saada|antaa|ajatella|vaihtaa|siirtää)$/.test(g.base)) return;
-    if (T && sg && FIN_DEM_TIME[w]) { set(p, (/^\p{Lu}/u.test(p.clean || "") ? capitalize : (x) => x)(FIN_DEM_TIME[w][{ Ess: 0, Ine: 1, Ade: 2 }[T[0]]])); set(t, T[1]); return; }
+    if (T && sg && FIN_DEM_TIME[w]) { set(p, (/^\p{Lu}/u.test(p.clean || "") ? capitalize : (x) => x)(FIN_DEM_TIME[w][{ __proto__: null, Ess: 0, Ine: 1, Ade: 2 }[T[0]]])); set(t, T[1]); return; }
     if (T && sg && /^(boahtte|boahttevaš|mannan|diimmá|diibmá|maŋimuš|ovddit)$/.test(w)) {
       const e = /^boahtt/.test(w) ? "ensi" : w === "ovddit" ? null : "viime"; if (!e) return;
       set(p, /^\p{Lu}/u.test(p.clean || "") ? capitalize(e) : e); set(t, T[1]); return;
@@ -307,7 +307,7 @@ function sentFinForms(toks) {
     const gi = toks.findIndex((x, q) => cl[q] === cl[i] && (x.tg === "V.Inf")), nec = toks.some((x, q) => cl[q] === cl[i] && FIN_NEC_LEMMA.has(x.ctx?.lemma));
     if (gi < 0 && !(nx && isNeg(nx))) return;
     if (low(t) === "buot") { if (/^kaikki$/i.test(cur(t))) set(t, "kaikkea"); return; }
-    if (t.ctx?.pos === "Pron") { const P = { mu: "minua", du: "sinua", su: "häntä", min: "meitä", din: "teitä", sin: "heitä", dan: "sitä", "dán": "tätä", daid: "niitä", "dáid": "näitä" }[low(t)]; if (P) set(t, /^\p{Lu}/u.test(cur(t)) ? capitalize(P) : P); return; }
+    if (t.ctx?.pos === "Pron") { const P = { __proto__: null, mu: "minua", du: "sinua", su: "häntä", min: "meitä", din: "teitä", sin: "heitä", dan: "sitä", "dán": "tätä", daid: "niitä", "dáid": "näitä" }[low(t)]; if (P) set(t, /^\p{Lu}/u.test(cur(t)) ? capitalize(P) : P); return; }
     const n = nom(t); if (n && /^(Sg|Pl)\+(Gen|Nom)$/.test(n.key)) phrase(i, n.key.slice(0, 2) + "+Par", n.key);
   });
   // 17b. galgá heaittihuvvot = pitää lopettaa, ferte lasihuvvot = täytyy lisätä (ei "täytyy lisätään")
@@ -335,7 +335,7 @@ function sentFinForms(toks) {
   });
   // 19b. eanet mánát = enemmän lapsia, unnit = vähemmän (määrän sana + monikon tai ainesanan partitiivi, verbi yksikössä)
   if (on("eanet")) toks.forEach((t, i) => {
-    const M = { eanet: "enemmän", eambbo: "enemmän", unnit: "vähemmän" }[low(t)], nx = toks[i + 1], n = M && nx?.ctx?.pos === "N" && !stop(t) && nom(nx);
+    const M = { __proto__: null, eanet: "enemmän", eambbo: "enemmän", unnit: "vähemmän" }[low(t)], nx = toks[i + 1], n = M && nx?.ctx?.pos === "N" && !stop(t) && nom(nx);
     if (!n || t.fixed || !/^(Sg|Pl)\+(Nom|Gen|Par)$/.test(n.key) || /Loc|Ill|Com|Ess/.test(nx.tg || "")) return;
     const srcNom = /Nom$/.test(nx.tg || "");
     if (!inflect(nx, `${/^N\.Pl/.test(nx.tg || "") ? "Pl" : n.key.slice(0, 2)}+Par`) && !/Par$/.test(n.key)) return;
@@ -358,30 +358,30 @@ function sentFinForms(toks) {
       set(t, "mitä"); if (!p.fixed && !stop(p) && !/,$/.test(cur(p))) set(p, `${cur(p)},`); return;
     }
     if (t.ctx?.lemma === "orrut" && /^(leamen|leame)$/.test(low(nx))) { swapVerb(t, "vaikuttaa"); if (/^vaikut/i.test(cur(t))) set(nx, "olevan"); return; }
-    if (/^PD\.Pl\.Nom/.test(t.tg || "") && /^(se|tämä|tuo)$/i.test(cur(t)) && toks.some((x, q) => q !== i && cl[q] === cl[i] && /\.Pl3$/.test(x.tg || "")) && !(["N", "A", "Pron"].includes(nx?.ctx?.pos) && !/\.Pl\.|Attr/.test(nx.tg || ""))) { set(t, cap({ se: "ne", "tämä": "nämä", tuo: "nuo" }[cur(t).toLowerCase()])); return; }
+    if (/^PD\.Pl\.Nom/.test(t.tg || "") && /^(se|tämä|tuo)$/i.test(cur(t)) && toks.some((x, q) => q !== i && cl[q] === cl[i] && /\.Pl3$/.test(x.tg || "")) && !(["N", "A", "Pron"].includes(nx?.ctx?.pos) && !/\.Pl\.|Attr/.test(nx.tg || ""))) { set(t, cap({ __proto__: null, se: "ne", "tämä": "nämä", tuo: "nuo" }[cur(t).toLowerCase()])); return; }
     if (w === "geat" && t.tg === "PR.Pl.Nom" && /^ketkä$/i.test(cur(t)) && /^A\.Attr|^A\.Pl\.Nom/.test(p?.tg || "")) { set(t, "jotka"); if (!stop(p) && !/,$/.test(cur(p)) && !p.fixed) set(p, `${cur(p)},`); return; }
     if (w === "de" && /^kyllä$/i.test(cur(t)) && i > 0 && stop(p) && toks.slice(0, i).some((x) => /^(go|jus|goas|jos)$/.test(low(x)))) { set(t, "niin"); return; }
-    if (w === "oaivái" && /^PP\.Gen/.test(p?.tg || "")) { const px = { mu: "päähäni", du: "päähäsi", su: "päähänsä", min: "päähämme", din: "päähänne", sin: "päähänsä" }[low(p)]; if (px) { set(t, px); if (/^mu|du|min|din$/.test(low(p))) set(p, ""); } return; }
+    if (w === "oaivái" && /^PP\.Gen/.test(p?.tg || "")) { const px = { __proto__: null, mu: "päähäni", du: "päähäsi", su: "päähänsä", min: "päähämme", din: "päähänne", sin: "päähänsä" }[low(p)]; if (px) { set(t, px); if (/^mu|du|min|din$/.test(low(p))) set(p, ""); } return; }
     // Bures boahtin = tervetuloa; alccesis = itselleen; lopussa; päättää; ennen perjantaita
     if (w === "bures" && /^boahtin$/.test(low(nx)) && !nx.fixed) { set(t, cap("tervetuloa")); set(nx, ""); return; }
-    { const R = { alccesan: "itselleni", alccesat: "itsellesi", alccesis: "itselleen", alcceseamet: "itsellemme", alcceseattet: "itsellenne", alcceseaset: "itselleen" }[w]; if (R) { set(t, R); t.unknown = false; return; } }
+    { const R = { __proto__: null, alccesan: "itselleni", alccesat: "itsellesi", alccesis: "itselleen", alcceseamet: "itsellemme", alcceseattet: "itsellenne", alcceseaset: "itselleen" }[w]; if (R) { set(t, R); t.unknown = false; return; } }
     if (w === "loahpas" && p?.ctx?.pos === "N" && !stop(p) && /mánu$|jagi$|vahku$|geasi$|dálvvi$/.test(low(p))) { const n = nom(p); if (n?.f?.["Sg+Gen"]) { inflect(p, "Sg+Gen"); set(t, "lopussa"); } return; }
     if (t.ctx?.lemma === "mearridit" && /^määr/.test(cur(t)) && toks.slice(i + 1).some((x, q) => low(x) === "ahte" || cl[i + 1 + q] === cl[i] && x.tg === "V.Inf")) {
       const cm = /,$/.test(cur(t)) ? "," : ""; if (cm) set(t, cur(t).slice(0, -1)); if (t.tg === "V.PrfPrc") set(t, /eet$/.test(cur(t)) ? "päättäneet" : "päättänyt"); else swapVerb(t, "päättää"); if (cm) set(t, `${cur(t)},`); return; }
-    if (/^(mánnodaga|vuossárgga|maŋŋebárgga|disdaga|gaskavahku|duorastaga|bearjadaga|lávvardaga|lávvordaga|sotnabeaivvi)$/.test(w) && low(p) === "ovdal") { set(t, { "mánnodaga": "maanantaita", "vuossárgga": "maanantaita", "maŋŋebárgga": "tiistaita", disdaga: "tiistaita", gaskavahku: "keskiviikkoa", duorastaga: "torstaita", bearjadaga: "perjantaita", "lávvardaga": "lauantaita", "lávvordaga": "lauantaita", sotnabeaivvi: "sunnuntaita" }[w]); return; }
+    if (/^(mánnodaga|vuossárgga|maŋŋebárgga|disdaga|gaskavahku|duorastaga|bearjadaga|lávvardaga|lávvordaga|sotnabeaivvi)$/.test(w) && low(p) === "ovdal") { set(t, { __proto__: null, "mánnodaga": "maanantaita", "vuossárgga": "maanantaita", "maŋŋebárgga": "tiistaita", disdaga: "tiistaita", gaskavahku: "keskiviikkoa", duorastaga: "torstaita", bearjadaga: "perjantaita", "lávvardaga": "lauantaita", "lávvordaga": "lauantaita", sotnabeaivvi: "sunnuntaita" }[w]); return; }
     // guhkit go logi jagi = pidempään kuin; dán mánus = tässä kuussa (ei "tästä kuusta"); oppia/kuulla joltakin
     if (w === "guhkit" && low(nx) === "go" && /^pi(d|t)empi/.test(cur(t))) { set(t, "pidempään"); return; }
-    if (/^N\.Sg\.Loc/.test(t.tg || "") && FIN_TIME[t.ctx?.lemma] && /(sta|stä)$/.test(cur(t)) && FIN_DEM_TIME[low(p)]) { inflect(t, "Sg+Ine"); set(p, { dan: "siinä", "dán": "tässä", duon: "tuossa", dien: "siinä" }[low(p)]); return; }
+    if (/^N\.Sg\.Loc/.test(t.tg || "") && FIN_TIME[t.ctx?.lemma] && /(sta|stä)$/.test(cur(t)) && FIN_DEM_TIME[low(p)]) { inflect(t, "Sg+Ine"); set(p, { __proto__: null, dan: "siinä", "dán": "tässä", duon: "tuossa", dien: "siinä" }[low(p)]); return; }
     if (/^N\.(Sg|Pl)\.Loc/.test(t.tg || "") && t.ctx?.human && toks.some((x, q) => q < i && cl[q] === cl[i] && /^(oahppat|gullat|oažžut|jearrat|oastit|luoikat|bivdit)$/.test(x.ctx?.lemma || ""))) {
       const k = t.tg.slice(2, 4) + "+Abl"; if (nom(t)?.f?.[k] && phrase(i, k, nom(t).key)) { if (/^iež/.test(low(p))) set(p, FIN_OMA[k] || cur(p)); } return; }
     // iežaset niestti = omat eväät (monikkosana)
     if (/^iež(as|an|at|aset|amet|adet)$/.test(w) && (t.unknown || /oma$|^\[/.test(cur(t)) ) && nx?.ctx?.pos === "N" && /(ät|at|et|ot|it|ut|yt|öt)$/.test(cur(nx))) { set(t, "omat"); t.unknown = false; return; }
     // Taipumaton sanaliitto paikan tai kohteen sijassa (meahccái = "asumaton alue"): yksisanainen suomennos taivutettuna
-    { const K = { "Sg.Ill": "Sg+Ill", "Sg.Loc": "Sg+Ine", "Pl.Ill": "Pl+Ill", "Pl.Loc": "Pl+Ine" }[(/^N\.(.+)$/.exec(t.tg || "") || [])[1]];
+    { const K = { __proto__: null, "Sg.Ill": "Sg+Ill", "Sg.Loc": "Sg+Ine", "Pl.Ill": "Pl+Ill", "Pl.Loc": "Pl+Ine" }[(/^N\.(.+)$/.exec(t.tg || "") || [])[1]];
       if (K && / /.test(cur(t)) && t.ctx?.pos === "N" && t.opts.includes(cur(t)) && all("SELECT finnish_translation AS f FROM dictionary WHERE sme_lemma = ? AND pos = 'N'", [t.ctx.lemma]).some((r) => splitList(r.f || "").includes(cur(t)))) {
         for (const o of t.opts) { const f = !/ /.test(o) && finMuotoForms(o, "N"); if (f?.[K]) { set(t, f[K][0]); return; } } } }
     // olu jagiid = monta vuotta; sullii guokte duhát olbmo = noin kaksituhatta ihmistä
-    if (/^(olu|ollu|máŋga)$/.test(low(p)) && !p.fixed && /^(jagiid|beivviid|vahkuid|mánuid|diimmuid|gerddiid)$/.test(w)) { set(p, /^\p{Lu}/u.test(cur(p)) ? "Monta" : "monta"); set(t, { jagiid: "vuotta", beivviid: "päivää", vahkuid: "viikkoa", "mánuid": "kuukautta", diimmuid: "tuntia", gerddiid: "kertaa" }[w]); return; }
+    if (/^(olu|ollu|máŋga)$/.test(low(p)) && !p.fixed && /^(jagiid|beivviid|vahkuid|mánuid|diimmuid|gerddiid)$/.test(w)) { set(p, /^\p{Lu}/u.test(cur(p)) ? "Monta" : "monta"); set(t, { __proto__: null, jagiid: "vuotta", beivviid: "päivää", vahkuid: "viikkoa", "mánuid": "kuukautta", diimmuid: "tuntia", gerddiid: "kertaa" }[w]); return; }
     if (t.ctx?.pos === "Num" && /^M\.Sg\.(Acc|Gen)/.test(t.tg || "") && (low(p) === "sullii" || low(p) === "badjel" || low(p) === "measta") && nom(t)?.f?.["Sg+Nom"] && toks[i + 1] && !(toks.slice(i + 1, i + 4).find((x) => x.ctx?.pos === "N")?.tags || []).some((x) => /Loc|Ill|Com/.test(x))) inflect(t, "Sg+Nom");
     if (w === "duhát" && p?.ctx?.pos === "Num" && low(p) !== "okta" && /^tuhat$/.test(cur(t)) && nx?.ctx?.pos === "N") { set(t, "tuhatta"); return; }
     // jearrat + Loc = kysyä joltakin, maid = mitä
@@ -410,12 +410,12 @@ function sentFinForms(toks) {
     const w = low(t), p = toks[i - 1], nx = toks[i + 1], cap = (x) => (/^\p{Lu}/u.test(cur(t)) ? capitalize(x) : x), L = (x) => x?.ctx?.lemma || "";
     const prevV = (re, n = 5) => { for (let q = i - 1; q >= Math.max(0, i - n) && cl[q] === cl[i]; q--) if (re.test(L(toks[q])) && toks[q].ctx?.pos === "V") return toks[q]; return null; };
     if (/^(ollu|olu|eanet|unnán|veaháš)$/.test(w) && !stop(t)) { let q = i + 1; while (/^A\./.test(toks[q]?.tg || "") && !stop(toks[q])) q++; const n = toks[q]; if (/^N\.Pl\.(Acc|Gen)$/.test(n?.tg || "") && nom(n)?.key === "Pl+Gen" && nom(n).f?.["Pl+Par"] && !/^N\./.test(toks[q + 1]?.tg || "")) { phrase(q, "Pl+Par", "Pl+Gen"); for (let r = i + 1; r < q; r++) if (nom(toks[r])?.f?.["Pl+Par"]) inflect(toks[r], "Pl+Par"); } }
-    const AB = { mus: "minulta", dus: "sinulta", sus: "häneltä", mis: "meiltä", dis: "teiltä", sis: "heiltä" }[w];
+    const AB = { __proto__: null, mus: "minulta", dus: "sinulta", sus: "häneltä", mis: "meiltä", dis: "teiltä", sis: "heiltä" }[w];
     if (AB && prevV(/^(jearrat|gullat|oažžut|váldit|bivdit|oastit|luoikat|suoládit)$/)) { set(t, AB); return; }
-    if (w === "áigi" && /^(jagi|mánu|vahku|beaivvi|diimmu|minuhta)$/.test(low(p)) && toks[i - 2]?.ctx?.pos === "Num") { if (/^aika/.test(cur(t))) { set(t, "sitten"); if (/an$|än$|en$/.test(cur(p)) && nom(p)?.f?.["Sg+Par"]) inflect(p, "Sg+Par"); } const S = { guokte: "kaksi", golbma: "kolme", "njeallje": "neljä", vihtta: "viisi", guhtta: "kuusi", guovtti: "kaksi", golmma: "kolme", njealji: "neljä", "viđa": "viisi", "guđa": "kuusi", "čieža": "seitsemän", "gávcci": "kahdeksan", "ovcci": "yhdeksän", logi: "kymmenen" }[low(toks[i - 2])]; if (S && /(ta|tä|a|ä)$/.test(cur(p))) { set(toks[i - 2], i === 2 ? capitalize(S) : S); if (nom(p)?.f?.["Sg+Par"]) inflect(p, "Sg+Par"); } }
+    if (w === "áigi" && /^(jagi|mánu|vahku|beaivvi|diimmu|minuhta)$/.test(low(p)) && toks[i - 2]?.ctx?.pos === "Num") { if (/^aika/.test(cur(t))) { set(t, "sitten"); if (/an$|än$|en$/.test(cur(p)) && nom(p)?.f?.["Sg+Par"]) inflect(p, "Sg+Par"); } const S = { __proto__: null, guokte: "kaksi", golbma: "kolme", "njeallje": "neljä", vihtta: "viisi", guhtta: "kuusi", guovtti: "kaksi", golmma: "kolme", njealji: "neljä", "viđa": "viisi", "guđa": "kuusi", "čieža": "seitsemän", "gávcci": "kahdeksan", "ovcci": "yhdeksän", logi: "kymmenen" }[low(toks[i - 2])]; if (S && /(ta|tä|a|ä)$/.test(cur(p))) { set(toks[i - 2], i === 2 ? capitalize(S) : S); if (nom(p)?.f?.["Sg+Par"]) inflect(p, "Sg+Par"); } }
     if (/^(galle|man galle|gallis)$/.test(w) && nx?.ctx?.pos === "N" && nom(nx)?.f?.["Sg+Par"]) inflect(nx, "Sg+Par");
     // Ollu olbmot leat massán = paljon ihmisiä on menettänyt
-    if (/^(ollu|olu)$/.test(w) && !stop(t)) { let q = i + 1; while (/^A\./.test(toks[q]?.tg || "") && !stop(toks[q])) q++; const s = toks[q]; if (/^N\.Pl\.Nom$/.test(s?.tg || "") && nom(s)?.key === "Pl+Par" && !stop(s)) for (let r = q + 1; r < toks.length && cl[r] === cl[i]; r++) { const x = toks[r], c = cur(x); if (x.fixed || x.ctx?.pos !== "V") { if (/^N|^PP/.test(x.tg || "")) break; continue; } if (/^(ovat|olivat|eivät)$/.test(c)) { set(x, { ovat: "on", olivat: "oli", "eivät": "ei" }[c]); continue; } const vb = verb(x), k = /^(Prs|Prt)\+Pl3$/.exec(vb?.fk || ""); if (k && vb.f[`${k[1]}+Sg3`]) set(x, vb.f[`${k[1]}+Sg3`][0]); else if (/neet$/.test(c)) { const s1 = (vb?.f?.PrfPrc || []).find((y) => /(nut|nyt)$/.test(y)) || c.replace(/neet$/, /[aou]/.test(c) ? "nut" : "nyt"); set(x, s1); } break; } }
+    if (/^(ollu|olu)$/.test(w) && !stop(t)) { let q = i + 1; while (/^A\./.test(toks[q]?.tg || "") && !stop(toks[q])) q++; const s = toks[q]; if (/^N\.Pl\.Nom$/.test(s?.tg || "") && nom(s)?.key === "Pl+Par" && !stop(s)) for (let r = q + 1; r < toks.length && cl[r] === cl[i]; r++) { const x = toks[r], c = cur(x); if (x.fixed || x.ctx?.pos !== "V") { if (/^N|^PP/.test(x.tg || "")) break; continue; } if (/^(ovat|olivat|eivät)$/.test(c)) { set(x, { __proto__: null, ovat: "on", olivat: "oli", "eivät": "ei" }[c]); continue; } const vb = verb(x), k = /^(Prs|Prt)\+Pl3$/.exec(vb?.fk || ""); if (k && vb.f[`${k[1]}+Sg3`]) set(x, vb.f[`${k[1]}+Sg3`][0]); else if (/neet$/.test(c)) { const s1 = (vb?.f?.PrfPrc || []).find((y) => /(nut|nyt)$/.test(y)) || c.replace(/neet$/, /[aou]/.test(c) ? "nut" : "nyt"); set(x, s1); } break; } }
     if (/^muh?tin$/.test(w) && /^muutama$/i.test(cur(t)) && /\+Nom$/.test(nom(nx)?.key || "") && /^Pl/.test(nom(nx).key)) { set(t, cap("jotkut")); return; }
     if (L(t) === "gažadit" && t.ctx.pos === "V" && /^kuulustel/.test(cur(t)) && /^(goas|mii|maid|gos|mo|manne|manin|galle|leago|gii|geas|ahte)$/.test(low(nx))) { swapVerb(t, "kysyä"); if (!stop(t) && !/,$/.test(cur(t))) set(t, `${cur(t)},`); return; }
     if (w === "miehtá" && FIN_TIME[L(nx)] && !nx.fixed) { set(t, cap("koko")); if (nom(nx)?.f?.["Sg+Gen"]) inflect(nx, "Sg+Gen"); return; }
@@ -468,7 +468,7 @@ function sentFinForms(toks) {
   if (on("tot")) toks.forEach((t, i) => {
     if (t.fixed) return;
     const w = low(t), nx = toks[i + 1], near = (re, n = 5) => { for (let q = i - 1; q >= Math.max(0, i - n) && cl[q] === cl[i]; q--) if (toks[q].ctx?.pos === "V" && !SME_LEAT.has(toks[q].ctx.lemma)) return re.test(toks[q].ctx.lemma) ? toks[q] : null; return null; };
-    const P = { mu: "minut", du: "sinut", su: "hänet", min: "meidät", din: "teidät", sin: "heidät" }[w];
+    const P = { __proto__: null, mu: "minut", du: "sinut", su: "hänet", min: "meidät", din: "teidät", sin: "heidät" }[w];
     if (P && !(nx && !stop(t) && (["N", "Po", "Pr"].includes(nx.ctx?.pos) || /^(A|M|PD|PI)\./.test(nx.tg || "") || nx.tg === "V.Inf" || nx.tg === "V.Ger" || nx.name)) && !toks.some((x, q) => cl[q] === cl[i] && /^(in|it|ii|ean|eat|ehpet|eai|eahppi|eaba)$/.test(low(x)))) {
       const v = near(/^(oaidnit|váldit|doalvut|buktit|sáddet|gávdnat|bovdet|guođđit|dovdat|muitit|boktit|gádjut|goddit|válljet|vajáldahttit|vuoitit|fievrridit|deaivat|viežžat|bivdit)$/);
       if (v && !(v.ctx.lemma === "bivdit")) { set(t, P); return; }
@@ -502,7 +502,7 @@ function sentFinForms(toks) {
     if (low(nx) === "birra" && !stop(t) && n && /\+Ela$/.test(n.key) && vb && /^(čohkkedit|čohkkát|čoagganit|čuožžut|dánsut|viehkat|čoahkkanit)$/.test(vb[0].ctx.lemma) && !nx.fixed) { phrase(i, n.key.replace("Ela", "Gen"), n.key); set(nx, /^(čohkkát|čuožžut|dánsut|viehkat)$/.test(vb[0].ctx.lemma) ? "ympärillä" : "ympärille"); return; }
     if (w === "birra" && /^ympärillä$/.test(cur(t)) && toks.slice(Math.max(0, i - 4), i).some((x) => /^(čohkkedit|čoagganit|čoahkkanit)$/.test(x.ctx?.lemma || ""))) { set(t, "ympärille"); return; }
     if (t.ctx?.lemma === "diibmu" || low(p0(i)) === "diibmu") {
-      const K = { ovttas: "yhdestä", guovttis: "kahdesta", golmmas: "kolmesta", njealjis: "neljästä", "viđas": "viidestä", "guđas": "kuudesta", "čiežas": "seitsemästä", "gávccis": "kahdeksasta", ovccis: "yhdeksästä", logis: "kymmenestä" }[w];
+      const K = { __proto__: null, ovttas: "yhdestä", guovttis: "kahdesta", golmmas: "kolmesta", njealjis: "neljästä", "viđas": "viidestä", "guđas": "kuudesta", "čiežas": "seitsemästä", "gávccis": "kahdeksasta", ovccis: "yhdeksästä", logis: "kymmenestä" }[w];
       if (K && low(p0(i)) === "diibmu" && toks.slice(i + 1).some((x) => low(x) === "rádjái")) { set(t, K); return; } }
     if (w === "árgabeivviid" && /^arkipäivien$/.test(cur(t))) { set(t, "arkisin"); return; }
     if (/^(ovat|olivat)$/.test(cur(t)) && t.tg && /^L\./.test(t.tg) && /^PR\..*Loc/.test(p0(i)?.tg || "")) { set(t, cur(t) === "ovat" ? "on" : "oli"); return; }
@@ -518,7 +518,7 @@ function sentFinForms(toks) {
     // vai + monikon 1. persoona päälauseen jälkeen: Moai vulggiime …, vai joavdat = jotta pääsemme perille
     if (w === "vai" && /^vai$/.test(cur(t)) && i > 1 && !toks.some((x) => /\?/.test(x.punct || "")) && /^(V|L)\.(Prs|Prt)\.(Pl1|Du1)/.test(toks.slice(0, i).find((x) => /^(V|L)\.(Prs|Prt)/.test(x.tg || ""))?.tg || "") && nx?.ctx?.pos === "V" && (nx.ctx.tags || []).includes("Ind+Prs+Pl1")) { const o = (nx.opts || []).find((x) => /^\p{L}+mme\b/u.test(x)); if (o) { set(t, "jotta"); set(nx, o); return; } }
     if (w === "odne" && /^tänään$/.test(cur(t)) && /^(eahkes|eahkedis)$/.test(low(nx)) && !stop(t)) { set(t, "tänä"); set(nx, "iltana"); return; }
-    if (/^var(alta|alla|aa|an)$/.test(cur(t)) && w === "vári" && /^(vulos|alde|vuolde|duohken|bokte)$/.test(low(nx))) { set(t, { vulos: "vuorta" }[low(nx)] || "vuoren"); return; }
+    if (/^var(alta|alla|aa|an)$/.test(cur(t)) && w === "vári" && /^(vulos|alde|vuolde|duohken|bokte)$/.test(low(nx))) { set(t, { __proto__: null, vulos: "vuorta" }[low(nx)] || "vuoren"); return; }
     if (w === "vári" && /^varalta$/.test(cur(t)) && low(nx) === "ala") { set(t, "vuoren"); return; }
     // váldit liegga biktasiid mielde: mielde on adverbi (ottaa mukaan), ei postpositio -> objekti osanto- tai perusmuotoon
     if (w === "mielde" && /^mukaan$/.test(cur(t)) && /^N\.Pl/.test(p0(i)?.tg || "") && toks.slice(0, i).some((x) => /^(váldit|buktit|doalvut)$/.test(x.ctx?.lemma || "")) && nom(p0(i))?.key === "Pl+Gen" && nom(p0(i)).f["Pl+Par"]) { phrase(i - 1, "Pl+Par", "Pl+Gen"); return; }
@@ -531,15 +531,15 @@ function sentFinForms(toks) {
     if (w === "ovdal" && /^ennen$/i.test(cur(t)) && /^N\.Sg\.(Gen|Acc)/.test(nx?.tg || "") && !stop(t) && nom(nx)?.key === "Sg+Gen" && nom(nx).f["Sg+Par"]) { phrase(i + 1, "Sg+Par", "Sg+Gen"); return; }
     if (t.ctx?.lemma === "čuojahit" && /^N\.Sg\.(Acc|Gen)/.test(nx?.tg || "") && !stop(t) && nom(nx)?.key === "Sg+Gen" && nom(nx).f["Sg+Par"]) { phrase(i + 1, "Sg+Par", "Sg+Gen"); return; }
     if (t.ctx?.lemma === "baldit" && nx && nom(nx)?.key === "Pl+Gen" && nom(nx).f["Pl+Par"] && !stop(t)) { phrase(i + 1, "Pl+Par", "Pl+Gen"); const z = toks[i + 2]; if (z && nom(z) && /^Pl\+Ine|^Sg\+Ine/.test(nom(z).key) && nom(z).f["Sg+Ade"]) set(z, nom(z).f["Sg+Ade"]); return; }
-    if (/^bávččagaht/.test(w) && nx) { const B = { gieđas: ["kätensä", "hånden", "hand"], juolggis: ["jalkansa", "foten", "foot"], juolggi: ["jalkansa", "foten", "foot"], oaivvis: ["päänsä", "hodet", "head"], "čielggis": ["selkänsä", "ryggen", "back"], suorpmas: ["sormensa", "fingeren", "finger"], "čippis": ["polvensa", "kneet", "knee"] }[low(nx)]; if (B && /3$/.test(t.tg || "")) { set(nx, B[0]); return; } }
+    if (/^bávččagaht/.test(w) && nx) { const B = { __proto__: null, gieđas: ["kätensä", "hånden", "hand"], juolggis: ["jalkansa", "foten", "foot"], juolggi: ["jalkansa", "foten", "foot"], oaivvis: ["päänsä", "hodet", "head"], "čielggis": ["selkänsä", "ryggen", "back"], suorpmas: ["sormensa", "fingeren", "finger"], "čippis": ["polvensa", "kneet", "knee"] }[low(nx)]; if (B && /3$/.test(t.tg || "")) { set(nx, B[0]); return; } }
     if (/^A\.Attr/.test(t.tg || "") && /^pitkä$/.test(cur(t)) && /^(A\.Attr|N\.Pl\.Nom)/.test(nx?.tg || "") && /^N\.Pl\.Nom/.test((/^A/.test(nx.tg) ? toks[i + 2] : nx)?.tg || "")) { set(t, "pitkät"); return; }
     if (/^(čuvges|čuovgat)$/.test(w) && /^valoisat$/.test(cur(t)) && /^vuovttat$/.test(low(nx))) { set(t, "vaaleat"); return; }
     if (w === "geargan" && /kerin|valmistu|ehtin|kerinneet/.test(cur(t)) && /^L\./.test(p0(i)?.tg || "") && (stop(t) || !nx)) { set(t, /Pl/.test(p0(i).tg) ? "valmiita" : "valmis"); return; }
     if (w === "seavdnjadis" && /^tumma/.test(cur(t))) { set(t, toks.slice(0, i).some((x) => x.ctx?.lemma === "ballat") ? "pimeää" : "pimeässä"); return; }
     // Kyltit: diibmu gávcci rájes = kello kahdeksasta alkaen; bálvalit du sámegillii; mánát vuollel guhtta jagi
-    if (w === "rájes" && /^(asti|lähtien)$/.test(cur(t))) { const c0 = toks[i - 2], N = { okta: "yhdestä", guokte: "kahdesta", golbma: "kolmesta", "njeallje": "neljästä", vihtta: "viidestä", guhtta: "kuudesta", "čieža": "seitsemästä", "gávcci": "kahdeksasta", ovcci: "yhdeksästä", logi: "kymmenestä", oktanuppelohkái: "yhdestätoista", guoktenuppelohkái: "kahdestatoista" }[low(p0(i))]; if (low(c0 || {}) === "diibmu" && N) { set(p0(i), N); set(t, "alkaen"); return; } if (/mánu$/.test(low(p0(i))) && /(sta|stä)$/.test(cur(p0(i))) && !toks.slice(0, i).some((x, k) => /PrfPrc/.test(x.tg || "") || k > 0 && /^(lea|leat|lean|leat|lei)$/.test(low(toks[k - 1])) && ((x.ctx?.tags || []).includes("PrfPrc") || /^V\.Act(Ess|Nom)/.test(x.tg || "")))) { set(t, "alkaen"); return; } }
-    if (/^(sámegillii|dárogillii|suomagillii|eaŋgalasgillii)$/.test(w) && toks.slice(0, i).some((x) => /^(bálvalit|hállat|hupmat|čállit|vástidit|lohkat|dadjat|oažžut|gávdnot|almmuhit)$/.test(x.ctx?.lemma || ""))) { set(t, { "sámegillii": "saameksi", "dárogillii": "norjaksi", suomagillii: "suomeksi", "eaŋgalasgillii": "englanniksi" }[w]); if (low(p0(i)) === "du" && /^sinun$/.test(cur(p0(i)))) set(p0(i), "sinua"); return; }
-    if (w === "vuollel" && /^alle$/.test(cur(t)) && /^M\./.test(nx?.tg || "") && low(toks[i + 2] || {}) === "jagi" && /^mánát$/.test(low(p0(i) || {}))) { const N = { golbma: "kolmen", "njeallje": "neljän", vihtta: "viiden", guhtta: "kuuden", "čieža": "seitsemän", "gávcci": "kahdeksan", ovcci: "yhdeksän", logi: "kymmenen", guoktenuppelohkái: "kahdentoista" }[low(nx)]; if (N) { set(p0(i), i === 1 ? "Alle" : "alle"); set(t, N); set(nx, "vuoden"); set(toks[i + 2], "ikäiset lapset"); return; } }
+    if (w === "rájes" && /^(asti|lähtien)$/.test(cur(t))) { const c0 = toks[i - 2], N = { __proto__: null, okta: "yhdestä", guokte: "kahdesta", golbma: "kolmesta", "njeallje": "neljästä", vihtta: "viidestä", guhtta: "kuudesta", "čieža": "seitsemästä", "gávcci": "kahdeksasta", ovcci: "yhdeksästä", logi: "kymmenestä", oktanuppelohkái: "yhdestätoista", guoktenuppelohkái: "kahdestatoista" }[low(p0(i))]; if (low(c0 || {}) === "diibmu" && N) { set(p0(i), N); set(t, "alkaen"); return; } if (/mánu$/.test(low(p0(i))) && /(sta|stä)$/.test(cur(p0(i))) && !toks.slice(0, i).some((x, k) => /PrfPrc/.test(x.tg || "") || k > 0 && /^(lea|leat|lean|leat|lei)$/.test(low(toks[k - 1])) && ((x.ctx?.tags || []).includes("PrfPrc") || /^V\.Act(Ess|Nom)/.test(x.tg || "")))) { set(t, "alkaen"); return; } }
+    if (/^(sámegillii|dárogillii|suomagillii|eaŋgalasgillii)$/.test(w) && toks.slice(0, i).some((x) => /^(bálvalit|hállat|hupmat|čállit|vástidit|lohkat|dadjat|oažžut|gávdnot|almmuhit)$/.test(x.ctx?.lemma || ""))) { set(t, { __proto__: null, "sámegillii": "saameksi", "dárogillii": "norjaksi", suomagillii: "suomeksi", "eaŋgalasgillii": "englanniksi" }[w]); if (low(p0(i)) === "du" && /^sinun$/.test(cur(p0(i)))) set(p0(i), "sinua"); return; }
+    if (w === "vuollel" && /^alle$/.test(cur(t)) && /^M\./.test(nx?.tg || "") && low(toks[i + 2] || {}) === "jagi" && /^mánát$/.test(low(p0(i) || {}))) { const N = { __proto__: null, golbma: "kolmen", "njeallje": "neljän", vihtta: "viiden", guhtta: "kuuden", "čieža": "seitsemän", "gávcci": "kahdeksan", ovcci: "yhdeksän", logi: "kymmenen", guoktenuppelohkái: "kahdentoista" }[low(nx)]; if (N) { set(p0(i), i === 1 ? "Alle" : "alle"); set(t, N); set(nx, "vuoden"); set(toks[i + 2], "ikäiset lapset"); return; } }
     if (w === "gažaldagat" && /^kysymys$/.test(cur(t))) { set(t, "kysymyksiä"); return; }
     if (w === "juovlabeaivvi" && /^joulupäivän$/.test(cur(t))) { set(t, "joulupäivänä"); return; }
     if (w === "uvssas" && /^ovesta$/.test(cur(t)) && toks.slice(0, i).some((x) => /^(oastit|oažžut)$/.test(x.ctx?.lemma || ""))) { set(t, "ovelta"); return; }
@@ -547,12 +547,12 @@ function sentFinForms(toks) {
     // lea divrun (Actio-muodoksi tulkittu partisiippi) = on kallistunut
     if (/^V\.ActNom/.test(t.tg || "") && /^(lea|leat|lei|ledje)$/.test(low(p0(i))) && /^\S+[aä]( \S+)?$/.test(cur(t))) { const [b, r] = cur(t).split(" "), f = finMuotoForms(b, "V")?.["PrfPrc"], q = f && (Array.isArray(f) ? f[0] : f).split(" / ")[0]; if (q) { set(t, /^(leat|ledje)$/.test(low(p0(i))) ? q.replace(/n[uy]t$/, "neet").replace(/([lrs])[uy]t$/, "$1eet") : q); return; } }
     // mu haga = ilman minua
-    if (w === "haga" && i > 0) { const P = { mu: "minua", du: "sinua", su: "häntä", min: "meitä", din: "teitä", sin: "heitä" }[low(p0(i))]; if (P && /^ilma/.test(cur(t))) { set(p0(i), i === 1 ? "Ilman" : "ilman"); set(t, P); return; } }
+    if (w === "haga" && i > 0) { const P = { __proto__: null, mu: "minua", du: "sinua", su: "häntä", min: "meitä", din: "teitä", sin: "heitä" }[low(p0(i))]; if (P && /^ilma/.test(cur(t))) { set(p0(i), i === 1 ? "Ilman" : "ilman"); set(t, P); return; } }
     // jáhka haga = ilman takkia (prepositio + osanto)
     if (w === "haga" && /^ilman$/.test(cur(t)) && p0(i) && !stop(p0(i)) && !p0(i).fixed && !/^(A\.|PP|PD|N\.(Sg|Pl)\.Gen)/.test(toks[i - 2]?.tg || "")) { const q = nom(p0(i)), f = q && (q.f[/^Pl/.test(q.key) ? "Pl+Par" : "Sg+Par"]); if (f) { const u = i === 1; set(p0(i), u ? "Ilman" : "ilman"); set(t, String(f).split(" / ")[0]); return; } }
     // Kielto + galgat/dárbbašit + infinitiivi: genetiivitekijä ja yksikön 3. persoona (Meidän ei pidä unohtaa, Minun ei tarvitse mennä)
     if (/^(in|it|ii|eat|ehpet|eai)$/.test(w) && /^(en|et|ei|emme|ette|eivät)$/.test(cur(t)) && /^(galgga|dárbbaš)$/.test(low(nx)) && /^(pidä|tarvitse)$/.test(cur(nx)) && toks.slice(i + 2, i + 5).some((x) => x.tg === "V.Inf") && !(low(nx) === "dárbbaš" && /^N\.|^P/.test(toks[i + 2]?.tg || ""))) {
-      const G = { mun: "minun", don: "sinun", son: "hänen", mii: "meidän", dii: "teidän", sii: "heidän", moai: "meidän", doai: "teidän", soai: "heidän" }[low(p0(i))];
+      const G = { __proto__: null, mun: "minun", don: "sinun", son: "hänen", mii: "meidän", dii: "teidän", sii: "heidän", moai: "meidän", doai: "teidän", soai: "heidän" }[low(p0(i))];
       if (G) { set(p0(i), i === 1 ? G.charAt(0).toUpperCase() + G.slice(1) : G); set(t, "ei"); return; }
     }
     if (/^olleet$/.test(cur(t)) && /^(ei)$/.test(cur(p0(i))) && toks.slice(0, i).some((x) => /^(mus|dus|sus|mis|dis|sis)$/.test(low(x)))) { set(t, "ollut"); return; }
@@ -571,7 +571,7 @@ function sentFinForms(toks) {
     if (w === "beaivvi" && /^päivän$/.test(cur(t)) && p0(i) && /en$/.test(cur(p0(i))) && /^(ođđajagimánu|guovvamánu|njukčamánu|cuoŋománu|miessemánu|geassemánu|suoidnemánu|borgemánu|čakčamánu|golggotmánu|skábmamánu|juovlamánu)$/.test(low(toks[i - 2]))) { const o = cur(p0(i)), b = low(toks[i - 3]) === "ovdal"; const st = o.replace(/n$/, ""); if (/(ise|nne|nte|de)$/.test(st)) { if (b) { set(toks[i - 2], cur(toks[i - 2]).replace(/kuuta$/, "kuun")); set(p0(i), /ise$/.test(st) ? st.replace(/ise$/, "istä") : `${st}ttä`); set(t, "päivää"); } else { set(p0(i), `${st}nä`); set(t, "päivänä"); } return; } }
     if (w === "ovdal" && /^ennen$/i.test(cur(t)) && low(nx) !== "go" && !stop(t) && /^(N\.(Sg|Pl)\.Nom|PP\.Nom)/.test(nx?.tg || "") && /^[VL]\.(Prs|Prt)\./.test(toks[i + 2]?.tg || "")) { set(t, `${cur(t)} kuin`); return; }
     // váldde oktavuođa minguin = ota yhteyttä meihin
-    if (/^(muinna|duinna|suinna|minguin|dinguin|singuin)$/.test(w) && low(p0(i)) === "oktavuođa") { set(t, { muinna: "minuun", duinna: "sinuun", suinna: "häneen", minguin: "meihin", dinguin: "teihin", singuin: "heihin" }[w]); return; }
+    if (/^(muinna|duinna|suinna|minguin|dinguin|singuin)$/.test(w) && low(p0(i)) === "oktavuođa") { set(t, { __proto__: null, muinna: "minuun", duinna: "sinuun", suinna: "häneen", minguin: "meihin", dinguin: "teihin", singuin: "heihin" }[w]); return; }
     if (w === "gii" && /^kuka$/.test(cur(t)) && i > 0 && !stop(p0(i)) && (/^N\.|^P[PDI]\./.test(p0(i).tg || "") || /^N\./.test(toks[i - 2]?.tg || "") && /^Po/.test(p0(i).tg || "")) && !toks.slice(0, i).some((x) => /^(diehtit|jearrat)$/.test(L0(x)))) { set(t, "joka"); if (!p0(i).fixed && cur(p0(i)) && !/,$/.test(cur(p0(i)))) { let k = i - 1; while (k > 0 && !cur(toks[k])) k--; if (!/,$/.test(cur(toks[k]))) set(toks[k], cur(toks[k]) + ","); } return; }
     if (w === "ruovttus" && /^kotona$/.test(cur(t)) && low(p0(i)) === "eret") { set(t, "kotoa"); return; }
     if (/^ásahusa(in|s)$/.test(w) && /^asetuks/.test(cur(t)) && low(p0(i)) === "almmolaš") { set(t, w === "ásahusain" ? "laitoksissa" : "laitoksessa"); return; }
@@ -587,12 +587,12 @@ function sentFinForms(toks) {
     if (/^L\.(Prs|Prt)/.test(t.tg || "") && /^(riekti|vuoigatvuohta|vejolašvuohta|lohpi|dárbu)$/.test(low(nx)) && /^N\.Pl\.Loc/.test(p0(i)?.tg || "")) { const z = p0(i), c = z.ctx?.f?.["Pl+Ade"]; if (c) set(z, i === 1 ? capitalize(c) : c); if (low(toks[i - 2]) === "buot" && /^kaikissa$/i.test(cur(toks[i - 2]))) set(toks[i - 2], i === 2 ? "Kaikilla" : "kaikilla"); if (c) return; }
     if (/^iežaset$/.test(w) && /^oman$/.test(cur(t)) && /^eatnigiela$/.test(low(nx)) && /^äidinkielen$/.test(cur(nx))) { set(t, "omaa"); set(nx, "äidinkieltään"); return; }
     // Vielljan orru … = Veljeni asuu … (omistusliite, ei essiivi)
-    { const K = { vielljan: ["veljeni", "broren min", "my brother"], oabbán: ["siskoni", "søsteren min", "my sister"], eadnán: ["äitini", "moren min", "my mother"], "áhččán": ["isäni", "faren min", "my father"], nieidan: ["tyttäreni", "datteren min", "my daughter"], bártnán: ["poikani", "sønnen min", "my son"], "áhkkun": ["isoäitini", "bestemoren min", "my grandmother"], "áddján": ["isoisäni", "bestefaren min", "my grandfather"] }[w]; if (K && !toks.slice(0, i).some((x, k) => cl[k] === cl[i] && /Nom/.test(x.tg || "")) && /^(N\.Ess|N\.Sg\.(Gen|Acc)|)$/.test(t.tg || "") && /^[VL]\.(Prs|Prt)\.Sg3/.test(nx?.tg || "")) { set(t, i === 0 ? capitalize(K[0]) : K[0]); return; } }
+    { const K = { __proto__: null, vielljan: ["veljeni", "broren min", "my brother"], oabbán: ["siskoni", "søsteren min", "my sister"], eadnán: ["äitini", "moren min", "my mother"], "áhččán": ["isäni", "faren min", "my father"], nieidan: ["tyttäreni", "datteren min", "my daughter"], bártnán: ["poikani", "sønnen min", "my son"], "áhkkun": ["isoäitini", "bestemoren min", "my grandmother"], "áddján": ["isoisäni", "bestefaren min", "my grandfather"] }[w]; if (K && !toks.slice(0, i).some((x, k) => cl[k] === cl[i] && /Nom/.test(x.tg || "")) && /^(N\.Ess|N\.Sg\.(Gen|Acc)|)$/.test(t.tg || "") && /^[VL]\.(Prs|Prt)\.Sg3/.test(nx?.tg || "")) { set(t, i === 0 ? capitalize(K[0]) : K[0]); return; } }
     // Dál galgat mii vázzit = Nyt meidän pitää kävellä
-    if (/^(galgat|galgan|galgá|galggat|galget|galgabehtet|fertet|ferten|ferte|fertejit|fertebehtet)$/.test(w) && /^(pitää|täytyy)$/.test(cur(t)) && nx && !stop(t)) { const G = { mun: "minun", don: "sinun", son: "hänen", mii: "meidän", dii: "teidän", sii: "heidän", moai: "meidän", doai: "teidän", soai: "heidän" }[low(nx)], z = toks[i + 2]; if (G && /^PP\.Nom/.test(nx.tg || "") && z?.ctx?.pos === "V" && !stop(nx)) { set(nx, cur(t)); set(t, G); const b = verb(z)?.base; if (b) set(z, b); return; } }
+    if (/^(galgat|galgan|galgá|galggat|galget|galgabehtet|fertet|ferten|ferte|fertejit|fertebehtet)$/.test(w) && /^(pitää|täytyy)$/.test(cur(t)) && nx && !stop(t)) { const G = { __proto__: null, mun: "minun", don: "sinun", son: "hänen", mii: "meidän", dii: "teidän", sii: "heidän", moai: "meidän", doai: "teidän", soai: "heidän" }[low(nx)], z = toks[i + 2]; if (G && /^PP\.Nom/.test(nx.tg || "") && z?.ctx?.pos === "V" && !stop(nx)) { set(nx, cur(t)); set(t, G); const b = verb(z)?.base; if (b) set(z, b); return; } }
     if (w === "ala" && /^(šillju|šilju)$/.test(low(p0(i))) && /^päälle$/.test(cur(t))) { set(p0(i), "pihalle"); return; }
     if (w === "dan" && /^sen$/.test(cur(t)) && (stop(t) || !nx) && toks.some((x, k) => k < i && cl[k] === cl[i] && /^(in|it|ii|eat|ehpet|eai|ean|eahppi|eaba)$/.test(low(x)))) { set(t, "sitä"); return; }
-    if (w === "dilli" && (stop(t) || !nx || /^(ja|muhto)$/.test(low(nx)) || nx.tg === "V.Inf") && /^tilanne(tta)?$/.test(cur(t)) && /^(buorre|ollu|unnán)$/.test(low(p0(i))) && toks.slice(0, i).some((x) => /^(mus|dus|sus|mis|dis|sis|munnos|dudnos|sudnos)$/.test(low(x)))) { set(t, "aikaa"); set(p0(i), { buorre: "hyvin", ollu: "paljon", unnán: "vähän" }[low(p0(i))]); return; }
+    if (w === "dilli" && (stop(t) || !nx || /^(ja|muhto)$/.test(low(nx)) || nx.tg === "V.Inf") && /^tilanne(tta)?$/.test(cur(t)) && /^(buorre|ollu|unnán)$/.test(low(p0(i))) && toks.slice(0, i).some((x) => /^(mus|dus|sus|mis|dis|sis|munnos|dudnos|sudnos)$/.test(low(x)))) { set(t, "aikaa"); set(p0(i), { __proto__: null, buorre: "hyvin", ollu: "paljon", unnán: "vähän" }[low(p0(i))]); return; }
     if (w === "nieidasis" && toks[0] && !/^gánda/.test(low(toks[0]))) { set(t, /goarru|goarui|gođđá/.test(toks.slice(0, i).map(low).join(" ")) ? "tyttärelleen" : "tyttärelleen"); return; }
     if (/^V\.PrfPrc/.test(t.tg || "") && /^(L\.(Prs|Prt))/.test(p0(i)?.tg || "") && !/(nut|nyt|neet|ttu|tty|tu|ty)$/.test(cur(t).split(" ")[0])) { const f = (t.opts || []).find((o) => /^\S*(nut|nyt)$/.test(o)); if (f) { const v = verb({ ...t, opts: [f], choice: 0 }), pl = /(Pl|Du)\d/.test(p0(i).tg); set(t, pl ? f.replace(/nut$/, "neet").replace(/nyt$/, "neet") : f); return; } }
     if (w === "buolaš" && /^(kylmyys|pakkanen)$/.test(cur(t)) && /^N\.Sg\.Nom/.test(nx?.tg || "") && !stop(t)) { set(t, "kylmä"); return; }
@@ -602,7 +602,7 @@ function sentFinForms(toks) {
     if (/^maŋŋ(el|il)$/.test(w) && /^jälkeen$/i.test(cur(t)) && !stop(t) && (i === 0 || /^(ja|muhto)$/.test(low(p0(i)))) && nx && /Gen$/.test(nom(nx)?.key || "") && /^N\./.test(nx.tg || "") && !(/^N\./.test(toks[i + 2]?.tg || "") && nx.tg === "N.Sg.Gen" && /Gen$/.test(nom(toks[i + 2])?.key || ""))) { const g = cur(nx); set(t, i === 0 ? capitalize(g) : g); set(nx, "jälkeen"); return; }
     // son jearai háliidango (mun) = haluanko; galgatgo don = pitääkö sinun
     if (w === "háliidango" && /^\(eikö\)|^halunnutko$/.test(cur(t))) { set(t, "haluanko"); return; }
-    if (/^(galgatgo|galggatgo)$/.test(w) && /^pid[äa]mmekö$/i.test(cur(t)) && nx) { const G = { don: "sinun", mii: "meidän", moai: "meidän", doai: "teidän" }[low(nx)]; if (G) { set(t, i === 0 ? "Pitääkö" : "pitääkö"); set(nx, G); return; } }
+    if (/^(galgatgo|galggatgo)$/.test(w) && /^pid[äa]mmekö$/i.test(cur(t)) && nx) { const G = { __proto__: null, don: "sinun", mii: "meidän", moai: "meidän", doai: "teidän" }[low(nx)]; if (G) { set(t, i === 0 ? "Pitääkö" : "pitääkö"); set(nx, G); return; } }
     // oahppat lohkat, čállit ja rehkenastit: kaikki -maan/-mään
     if (t.tg === "V.Inf" && !/m[aä][aä]n,?$/.test(cur(t)) && toks.slice(0, i).some((x) => /^(oahppat|oahpahit|oahpahallat)$/.test(x.ctx?.lemma || "")) && /m[aä][aä]n,?$/.test(cur(toks.slice(0, i).reverse().find((x) => x.tg === "V.Inf") || {}) || "")) { const b = verb(t)?.base, f = b && finMuotoForms(b, "V")?.["Prs+Pl3"], q = f && (Array.isArray(f) ? f[0] : f).split(" / ")[0], m = q && /^(\S+?)(vat|vät)$/.exec(q); if (m) { set(t, m[1] + (m[2] === "vat" ? "maan" : "mään")); return; } }
     if (w === "guhtot" && /^laidun$/.test(cur(t)) && t.tg === "V.Prs.Pl3") { set(t, "laiduntavat"); return; }
@@ -621,7 +621,7 @@ function sentFinForms(toks) {
     // työskentelevät kolme ihmistä -> työskentelee kolme ihmistä; puhuvat saamen -> puhuvat saamea
     if (/^V\.(Prs|Prt)\.Pl3/.test(t.tg || "") && /^M\./.test(nx?.tg || "") && !stop(t) && !toks.slice(0, i).some((x) => /^(N\.Pl\.Nom|PP\.Nom|PR\.)/.test(x.tg || "")) && !/ /.test(cur(t))) { const v = verb(t), f = v?.f?.[/Prt/.test(t.tg) ? "Prt+Sg3" : "Prs+Sg3"]; if (f) { set(t, String(Array.isArray(f) ? f[0] : f).split(" / ")[0]); return; } }
     if (/^(hállat|hupmat|máhttit|oahppat|lohkat|ipmirdit)$/.test(L0(t)) && /^(sámegiela|dárogiela|suomagiela|eaŋgalasgiela|ruoŧagiela)$/.test(low(nx)) && /en,?$/.test(cur(nx)) && nom(nx)?.f["Sg+Par"] && !stop(t)) { set(nx, String(nom(nx).f["Sg+Par"]).split(" / ")[0] + (/,$/.test(cur(nx)) ? "," : "")); return; }
-    if (/^vuorjašuvvan$/.test(w) && /^(olemme|olette|ovat|olen|olet|on|)$/.test(cur(p0(i)) || "")) { set(t, "huolissaan"); const S = { Sg1: "huolissani", Sg2: "huolissasi", Pl1: "huolissamme", Pl2: "huolissanne" }[/(Sg|Pl)[123]/.exec(p0(i)?.tg || "")?.[0]]; if (S) set(t, S); return; }
+    if (/^vuorjašuvvan$/.test(w) && /^(olemme|olette|ovat|olen|olet|on|)$/.test(cur(p0(i)) || "")) { set(t, "huolissaan"); const S = { __proto__: null, Sg1: "huolissani", Sg2: "huolissasi", Pl1: "huolissamme", Pl2: "huolissanne" }[/(Sg|Pl)[123]/.exec(p0(i)?.tg || "")?.[0]]; if (S) set(t, S); return; }
     if (/^davviguovlluide$/.test(w)) { set(t, "pohjoisiin alueisiin"); return; }
     // Pl.Nom ilman taivutustaulua (koululoma -> koululomat): vain sanat, joiden vartalo ei muutu
     if (t.tg === "N.Pl.Nom" && !nom(t) && /^\p{L}+[aeiouyäö][lmnrsvhj]([aoöuyä])$/u.test(cur(t)) && !t.name) { set(t, `${cur(t)}t`); return; }
@@ -639,7 +639,7 @@ function sentFinForms(toks) {
     if (w === "badjel" && /^(ylitse|yli)$/.test(cur(t)) && (nx?.ctx?.pos === "Num" || /^\d/.test(low(nx)))) { set(t, "yli"); return; }
     if (w === "gaskaija" && /^keskiyötä$/.test(cur(t)) && /^(lei|lea)$/.test(low(nx))) { set(t, "keskiyö"); return; }
     if (w === "seavdnjat" && /^tumma$/.test(cur(t)) && leatB && !C.some(([x, q]) => q < i && /Nom/.test(x.tg || ""))) { set(t, "pimeää"); return; }
-    if (/^N\.Sg\.Loc/.test(t.tg || "") && t.ctx?.lemma === "guovlu" && /^(alueesta|seudusta)$/.test(cur(t)) && !(vb && /^(boahtit|vuolgit|fárret|viežžat|oažžut|gávdnat|johtit)$/.test(vb[0].ctx.lemma))) { set(t, "alueella"); if (/^(tästä|siitä|tuosta)$/.test(cur(p0(i)))) set(p0(i), { "tästä": "tällä", siitä: "sillä", tuosta: "tuolla" }[cur(p0(i))]); return; }
+    if (/^N\.Sg\.Loc/.test(t.tg || "") && t.ctx?.lemma === "guovlu" && /^(alueesta|seudusta)$/.test(cur(t)) && !(vb && /^(boahtit|vuolgit|fárret|viežžat|oažžut|gávdnat|johtit)$/.test(vb[0].ctx.lemma))) { set(t, "alueella"); if (/^(tästä|siitä|tuosta)$/.test(cur(p0(i)))) set(p0(i), { __proto__: null, "tästä": "tällä", siitä: "sillä", tuosta: "tuolla" }[cur(p0(i))]); return; }
     if (/^eará$/.test(low(p0(i))) && /^muuhun$/.test(cur(p0(i))) && /^N\.Sg\.Ill/.test(t.tg || "")) { set(p0(i), "toiseen"); return; }
     // buhtadusa daid bohccuid ovddas maid guovža lea goddán = korvausta niistä poroista, jotka karhu on tappanut
     if (low(nx) === "ovddas" && !stop(t) && n && /\+Gen$/.test(n.key) && toks.slice(0, i).some((x) => /^(gáibidit|máksit|giitit|oažžut|buhtadit|buhtadus|máksu|giitu|bálká)$/.test(x.ctx?.lemma || "") || /^giitu$/.test(low(x))) && !nx.fixed) { if (phrase(i, n.key.replace("Gen", "Ela"), n.key)) { nx.opts = ["", ...(nx.opts || [])]; nx.choice = 0; nx.ruleLock = true; } return; }
@@ -661,13 +661,13 @@ function sentFinForms(toks) {
       if (/^(buoret|buorebut)$/.test(low(A))) set(A, N2 === "Sg" ? "parempaa" : "parempia"); else if (/(eabbo|ebbo|it)$/.test(low(A)) && /mm[aä]n$/.test(cur(A))) set(A, cur(A).replace(/mm([aä])n$/, N2 === "Sg" ? "mp$1$1" : "mpi$1")); return; }
     // galledit su = vierailla hänen luonaan; tekijä puuttuu relatiivilauseesta: jossa he kertovat
     if (vb?.[0].ctx.lemma === "galledit" && /^vierail/.test(cur(vb[0])) && i - vb[1] === 1) {
-      const P = { mu: "luonani", du: "luonasi", su: "hänen luonaan", min: "luonamme", din: "luonanne", sin: "heidän luonaan" }[w];
+      const P = { __proto__: null, mu: "luonani", du: "luonasi", su: "hänen luonaan", min: "luonamme", din: "luonanne", sin: "heidän luonaan" }[w];
       if (P && !(nx && !stop(t) && ["N", "A", "Po"].includes(nx.ctx?.pos) && nx.tg !== "V.Inf")) { set(t, P); return; }
       if (t.ctx?.human && n && /^(Sg|Pl)\+(Par|Gen)$/.test(n.key) && n.f?.[`${n.key.slice(0, 2)}+Gen`]) { phrase(i, `${n.key.slice(0, 2)}+Gen`, n.key); set(t, `${cur(t)} luona`); return; } }
     if (/^PR\.Sg\.Loc/.test(t.tg || "") && /^V\.(Prs|Prt)\.Pl3$/.test(nx?.tg || "") && /(vat|vät)$/.test(cur(nx)) && !C.some(([x, q]) => q > i && /Nom/.test(x.tg || "")) && !nx.fixed) { set(nx, `he ${cur(nx)}`); return; }
     if (w === "eahkediid" && /^iltoja$/.test(cur(t))) { set(t, "iltaisin"); return; }
     if (w === "beaivet" && /^päivällä$/.test(cur(t))) { set(t, "päivisin"); return; }
-    if (t.ctx?.lemma === "beaivi" && /Nom/.test(t.tg || "") && /^päivä$/i.test(cur(t))) { const v = C.find(([x]) => x.ctx?.pos === "V" && /^(báitit|luoitádit|badjánit)$/.test(x.ctx.lemma)); if (v) { set(t, /^P/.test(cur(t)) ? "Aurinko" : "aurinko"); swapVerb(v[0], { "báitit": "paistaa", "luoitádit": "laskea", "badjánit": "nousta" }[v[0].ctx.lemma]); } }
+    if (t.ctx?.lemma === "beaivi" && /Nom/.test(t.tg || "") && /^päivä$/i.test(cur(t))) { const v = C.find(([x]) => x.ctx?.pos === "V" && /^(báitit|luoitádit|badjánit)$/.test(x.ctx.lemma)); if (v) { set(t, /^P/.test(cur(t)) ? "Aurinko" : "aurinko"); swapVerb(v[0], { __proto__: null, "báitit": "paistaa", "luoitádit": "laskea", "badjánit": "nousta" }[v[0].ctx.lemma]); } }
   });
   // Testilauseiden viat 25.12.: Gos leat dii? = Missä te olette?; guđe + paikka = missä …; lean gávppis oastimin = kaupassa
   if (/\?/.test(toks[toks.length - 1]?.punct || "") && /^(gos|goas|mo|manne)$/.test(low(toks[0])) && /^L\.(Prs|Prt)|^V\.(Prs|Prt)/.test(toks[1]?.tg || "") && /^(mun|don|son|mii|dii|sii)$/.test(low(toks[2])) && !toks[1].fixed && !toks[2].fixed && /^(ovat|olet|olen|on|olemme|olette|oli|olin|olit|olimme|olitte|olivat)$/.test(cur(toks[1]))) {
@@ -685,4 +685,4 @@ function sentFinForms(toks) {
   if (typeof senAgoSet === "function") senAgoSet(toks, "fin", cur, set);
   if (typeof senTail === "function") senTail(toks, "fin", cur, set);
 }
-const SME_FIN_GEN = { sii: "heidän", dii: "teidän", mii: "meidän", soai: "heidän", doai: "teidän", moai: "meidän" };
+const SME_FIN_GEN = { __proto__: null, sii: "heidän", dii: "teidän", mii: "meidän", soai: "heidän", doai: "teidän", moai: "meidän" };

@@ -51,7 +51,7 @@ Sátni FST combines the open dictionaries and morphology of [GiellaLT](https://g
   dictionary's words and forms
 - Experimental: Inari Sámi in the game and word lists, and Skolt Sámi translations on the word card (switch on under
   *More → Tools* and *Translation languages*)
-- Experimental translation languages (off by default): machine-translated English, Spanish and German, Finnish
+- Experimental translation languages (off by default): machine-translated English, Spanish, German, Swedish and Estonian, Finnish
   suggestions, and search in Skolt Sámi
 - User interface in Finnish, Norwegian or English, light and dark theme, history and favourites
 

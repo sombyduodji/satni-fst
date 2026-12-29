@@ -1,0 +1,4212 @@
+# Ruotsin- ja vironkielisiä sanoja (ruotsi_viro.py; 26.12.2026). Saamenkielinen ei ole tarkistanut.
+# NorthEuraLex: Dellert, J. et al. (2020), NorthEuraLex (Version 0.9), https://doi.org/10.1007/s10579-019-09480-6, CC BY-SA 4.0
+# (https://creativecommons.org/licenses/by-sa/4.0/). Valittu ja muokattu: vain käsitteet, joiden suomi on sama kuin sanakirjassa.
+# Wikidata (CC0): lajien nimet tieteellisen nimen mukaan (Artsdatabanken).
+# Tämä tiedosto: CC BY-SA 4.0. fi = sanan ensimmäinen suomennos (homonyymien erottamiseen); tyhjä = ainoa sana.
+sme	pos	fi	kieli	sanat	lähde
+addit	V	antaa	est	andma	NorthEuraLex
+addit	V	antaa	swe	ge	NorthEuraLex
+ahki	N	ikä	est	iga	NorthEuraLex
+ahki	N	ikä	swe	ålder	NorthEuraLex
+ahttalottedolgi	N		est	mõru vahulill	Wikidata
+ahttalottedolgi	N		swe	rosettjungfrulin	Wikidata
+ain	Adv	vielä	est	veel	NorthEuraLex
+ain	Adv	vielä	swe	än, ännu	NorthEuraLex
+akeleija	N		est	harilik kurekell	Wikidata
+akeleija	N		swe	akleja	Wikidata
+albbas	N	ilves	est	ilves	Wikidata
+albbas	N	ilves	swe	lodjur	Wikidata
+albmi	N	taivas	est	taevas	NorthEuraLex
+albmi	N	taivas	swe	himmel	NorthEuraLex
+albmodit	V	ilmestyä	est	ilmuma	NorthEuraLex
+albmodit	V	ilmestyä	swe	synas, visa sig	NorthEuraLex
+alit	A	sininen	est	sinine	NorthEuraLex
+alit	A	sininen	swe	blå	NorthEuraLex
+alitbađuš	N		est	sinisaba	Wikidata
+alitbađuš	N		swe	tajgablåstjärt	Wikidata
+alitbiellu	N		est	ümaralehine kellukas	Wikidata
+alitbiellu	N		swe	liten blåklocka	Wikidata
+alitbossu	N	sinivalas	est	sinivaal	Wikidata
+alitbossu	N	sinivalas	swe	blåval	Wikidata
+alitbuovla	N		swe	blå havskatt	Wikidata
+alitbálddis	N		swe	mindre hälleflundra	Wikidata
+alitcizáš	N		est	suur-indigolind	Wikidata
+alitcizáš	N		swe	blåkardinal, blåtjocknäbb	Wikidata
+alitguovssat	N	sininärhi	est	siniraag	Wikidata
+alitguovssat	N	sininärhi	swe	blåkråka	Wikidata
+alitnarti	N	sinirikko	swe	purpurbräcka	Wikidata
+alitrássi	N	metsäkurjenpolvi	est	mets-kurereha	Wikidata
+alitrássi	N	metsäkurjenpolvi	swe	midsommarblomster	Wikidata
+alitsoadjačiksa	N		est	sini-rägapart	Wikidata
+alitsoadjačiksa	N		swe	blåvingad årta	Wikidata
+alitsuoidni	N	siniheinä	est	sinihelmikas, harilik sinihelmikas	Wikidata
+alitsuoidni	N	siniheinä	swe	blåtåtel	Wikidata
+alitvuorččis	N	sininärhi	est	siniraag	Wikidata
+alitvuorččis	N	sininärhi	swe	blåkråka	Wikidata
+allatvuohta	N	korkeus	est	kõrgus	NorthEuraLex
+allatvuohta	N	korkeus	swe	höjd	NorthEuraLex
+allodat	N	korkeus	est	kõrgus	NorthEuraLex
+allodat	N	korkeus	swe	höjd	NorthEuraLex
+aláskkáviroš	N		est	kiripugu-rüdi	Wikidata
+aláskkáviroš	N		swe	tuvsnäppa	Wikidata
+aláskkáčoavžžu	N		est	ruugerisla, ruugerüdi	Wikidata
+aláskkáčoavžžu	N		swe	prärielöpare	Wikidata
+alášbađverássi	N	tunturipoimulehti	est	alpi kortsleht	Wikidata
+alášbađverássi	N	tunturipoimulehti	swe	fjällkåpa	Wikidata
+alášbeaiveloddi	N		swe	tundragräsfjäril	Wikidata
+alášnierral	N		est	harilik küüvits	Wikidata
+alášnierral	N		swe	rosling	Wikidata
+alášrássi	N	suokukka	est	küüvits, harilik küüvits	Wikidata
+alášrássi	N	suokukka	swe	rosling	Wikidata
+alášsáhpánrássi	N	tunturihärkki	est	mägi-kadakkaer	Wikidata
+alášsáhpánrássi	N	tunturihärkki	swe	fjällarv	Wikidata
+amas	A	vieras	est	võõras	NorthEuraLex
+amas	A	vieras	swe	främmande	NorthEuraLex
+amerihkábižus	N		est	ameerika rüüt	Wikidata
+amerihkábižus	N		swe	amerikansk tundrapipare	Wikidata
+amerihkábávgoš	N		est	suur-veetallaja	Wikidata
+amerihkábávgoš	N		swe	wilsonsimsnäppa	Wikidata
+amerihkásnárttal	N		est	Ameerika viupart	Wikidata
+amerihkásnárttal	N		swe	amerikansk bläsand	Wikidata
+arvedávgi	N	sateenkaari	est	vikerkaar	NorthEuraLex
+arvedávgi	N	sateenkaari	swe	regnbåge	NorthEuraLex
+arvi	N	sade	est	sadu	NorthEuraLex
+arvi	N	sade	swe	regn	NorthEuraLex
+asehaš	A	ohut	est	õhuke, peenike	NorthEuraLex
+asehaš	A	ohut	swe	tunn	NorthEuraLex
+assái	A	paksu	est	jäme	NorthEuraLex
+assái	A	paksu	swe	tjock	NorthEuraLex
+atlánttastoarbmaloddi	N		est	samet-tormilind	Wikidata
+atlánttastoarbmaloddi	N		swe	sammetspetrell	Wikidata
+aurorabeaiveloddi	N		est	koiduliblikas	Wikidata
+aurorabeaiveloddi	N		swe	aurorafjäril	Wikidata
+avoseahtta	N		est	naaskelnokk	Wikidata
+avoseahtta	N		swe	skärfläcka	Wikidata
+badjin	Adv	ylhäällä	est	ülal	NorthEuraLex
+badjin	Adv	ylhäällä	swe	ovan, ovanpå	NorthEuraLex
+bahá	A	paha	est	tige	NorthEuraLex
+bahá	A	paha	swe	ond, elak	NorthEuraLex
+bahča	A	kitkerä	est	mõru	NorthEuraLex
+bahča	A	kitkerä	swe	besk, bitter	NorthEuraLex
+bahčit	V	lypsää	est	lüpsma	NorthEuraLex
+bahčit	V	lypsää	swe	mjölka	NorthEuraLex
+bajidit	V	nostaa	est	üles tõstma, tõstma	NorthEuraLex
+bajidit	V	nostaa	swe	lyfta, häva	NorthEuraLex
+bajoščoavžžu	N		est	koovtilder	Wikidata
+bajoščoavžžu	N		swe	piparsnäppa	Wikidata
+bajándávgi	N	sateenkaari	est	vikerkaar	NorthEuraLex
+bajándávgi	N	sateenkaari	swe	regnbåge	NorthEuraLex
+bajás	Adv	ylös	est	üles	NorthEuraLex
+bajás	Adv	ylös	swe	upp, uppåt	NorthEuraLex
+bakku	N	pyy	est	laanepüü	Wikidata
+bakku	N	pyy	swe	järpe	Wikidata
+balkánlastavizar	N		est	bütsantsi lehelind	Wikidata
+balkánlastavizar	N		swe	balkansångare	Wikidata
+balva	N	pilvi	est	pilv	NorthEuraLex
+balva	N	pilvi	swe	sky, moln	NorthEuraLex
+bargat	V	työskennellä	est	töötama	NorthEuraLex
+bargat	V	työskennellä	swe	arbeta	NorthEuraLex
+bargu	N	työ	est	töö	NorthEuraLex
+bargu	N	työ	swe	arbete	NorthEuraLex
+basadit	V	peseytyä	est	end pesema	NorthEuraLex
+basadit	V	peseytyä	swe	tvätta sig	NorthEuraLex
+bassat	V	pestä	est	pesema	NorthEuraLex
+bassat	V	pestä	swe	tvätta	NorthEuraLex
+baste	N	lusikka	est	lusikas	NorthEuraLex
+baste	N	lusikka	swe	sked	NorthEuraLex
+basttoheapme	A	tylsä	est	nüri	NorthEuraLex
+basttoheapme	A	tylsä	swe	slö	NorthEuraLex
+bavssa	N	huuli	est	huul	NorthEuraLex
+bavssa	N	huuli	swe	läpp	NorthEuraLex
+bađuš	N	pyrstö	est	saba	NorthEuraLex
+bađuš	N	pyrstö	swe	svans, stjärt	NorthEuraLex
+bađvvotgiera	N	tunturipitkäpalko	est	alpi hanerohi	Wikidata
+bađvvotgiera	N	tunturipitkäpalko	swe	fjälltrav	Wikidata
+bađvvotlávki	N	litulaukka	est	salukõdrik	Wikidata
+bađvvotlávki	N	litulaukka	swe	löktrav	Wikidata
+beahcebáhcatloddi	N	isokäpylintu	est	männi-käbilind	Wikidata
+beahcebáhcatloddi	N	isokäpylintu	swe	större korsnäbb	Wikidata
+beahcecizáš	N		est	männitalvike	Wikidata
+beahcecizáš	N		swe	tallsparv	Wikidata
+beahcegusaguoppar	N		est	männi-kivipuravik	Wikidata
+beahcegusaguoppar	N		swe	rödbrun stensopp	Wikidata
+beahceloddi	N	metso	est	metsis	Wikidata
+beahceloddi	N	metso	swe	tjäder	Wikidata
+beahceruossanjunni	N	isokäpylintu	est	männi-käbilind	Wikidata
+beahceruossanjunni	N	isokäpylintu	swe	större korsnäbb	Wikidata
+beahci	N	mänty	est	mänd	NorthEuraLex
+beahci	N	mänty	swe	tall	NorthEuraLex
+beahkit	V	kontata	est	roomama	NorthEuraLex
+beahkit	V	kontata	swe	kräla	NorthEuraLex
+beahttit	V	pettää	est	petma, tüssama, truudust murtma	NorthEuraLex
+beahttit	V	pettää	swe	bedra	NorthEuraLex
+beaiskonjunni	N	vaivaispäästäinen	est	väike-karihiir	Wikidata
+beaiskonjunni	N	vaivaispäästäinen	swe	dvärgnäbbmus	Wikidata
+beaiveloddi	N	perhonen	est	liblikas	NorthEuraLex
+beaiveloddi	N	perhonen	swe	fjäril	NorthEuraLex
+beaiveruvsu	N	isoauringonkukka	est	päevalill, harilik päevalill	Wikidata
+beaiveruvsu	N	isoauringonkukka	swe	solros	Wikidata
+beaivečalbmi	N	vilukko	est	ädalalill, harilik ädalalill	Wikidata
+beaivečalbmi	N	vilukko	swe	slåtterblomma	Wikidata
+beaivi	N	päivä	est	päev	NorthEuraLex
+beaivi	N	päivä	swe	dag	NorthEuraLex
+beaivváš	N	aurinko	est	päike	NorthEuraLex
+beaivváš	N	aurinko	swe	sol	NorthEuraLex
+beakkálmas	A	kuuluisa	est	tuntud	NorthEuraLex
+beakkálmas	A	kuuluisa	swe	berömd	NorthEuraLex
+beakkán	A	kuuluisa	est	tuntud	NorthEuraLex
+beakkán	A	kuuluisa	swe	berömd	NorthEuraLex
+bealdobakku	N	peltopyy	est	nurmkana	Wikidata
+bealdobakku	N	peltopyy	swe	rapphöna	Wikidata
+bealdocihci	N	peltosirkku	est	põldtsiitsitaja	Wikidata
+bealdocihci	N	peltosirkku	swe	ortolansparv	Wikidata
+bealdocizáš	N		est	põldtsiitsitaja	Wikidata
+bealdocizáš	N		swe	ortolansparv	Wikidata
+bealdogáranas	N	naakka	est	hakk	Wikidata
+bealdogáranas	N	naakka	swe	kaja	Wikidata
+bealdohoašša	N	peltokorte	est	põldosi	Wikidata
+bealdohoašša	N	peltokorte	swe	åkerfräken	Wikidata
+bealdohárjesuoidni	N		est	põldluste	Wikidata
+bealdominta	N	rantaminttu	est	põldmünt	Wikidata
+bealdominta	N	rantaminttu	swe	åkermynta	Wikidata
+bealdomuolddat	N		est	niidu-uruhiir	Wikidata
+bealdomuolddat	N		swe	åkersork	Wikidata
+bealdonjuolas	N	hanhentatar	est	kirburohi, harilik kirburohi	Wikidata
+bealdonjuolas	N	hanhentatar	swe	åkerpilört	Wikidata
+bealdoruohtas	N		est	põld-rusuvars	Wikidata
+bealdoruohtas	N		swe	sminkrot	Wikidata
+bealdospiinnut	N	peltovillakko	est	ristirohi, harilik ristirohi	Wikidata
+bealdospiinnut	N	peltovillakko	swe	korsört	Wikidata
+bealdosuorbmarássi	N	peltohanhikki	est	norra maran	Wikidata
+bealdosuorbmarássi	N	peltohanhikki	swe	norsk fingerört	Wikidata
+bealdosáhpán	N	peltomyyrä	est	niidu-uruhiir	Wikidata
+bealdosáhpán	N	peltomyyrä	swe	åkersork	Wikidata
+bealdovuonccis	N	ruisrääkkä	est	rukkirääk	Wikidata
+bealdovuonccis	N	ruisrääkkä	swe	kornknarr	Wikidata
+bealdovuoraš	N	mustavaris	est	künnivares	Wikidata
+bealdovuoraš	N	mustavaris	swe	råka	Wikidata
+bealdoávji	N		est	harilik rukkihein	Wikidata
+bealdoávji	N		swe	kösa	Wikidata
+bealdočehpor	N	peltosauramo	est	valge karikakar	Wikidata
+bealdočehpor	N	peltosauramo	swe	åkerkulla	Wikidata
+bealgeloddi	N	peukaloinen	est	käblik	Wikidata
+bealgeloddi	N	peukaloinen	swe	gärdsmyg	Wikidata
+bealkit	V	haukkua	est	sõimama	NorthEuraLex
+bealkit	V	haukkua	swe	skälla	NorthEuraLex
+bealli	N	puoli	est	pool	NorthEuraLex
+bealli	N	puoli	swe	halva	NorthEuraLex
+bealljelieđđi	N	terhi	est	karerohi	Wikidata
+bealljelieđđi	N	terhi	swe	paddfot	Wikidata
+bealljeloađgu	N	sarvipöllö	est	kõrvukräts	Wikidata
+bealljeloađgu	N	sarvipöllö	swe	hornuggla	Wikidata
+bealljerásttis	N	tilhi	est	siidisaba	Wikidata
+bealljerásttis	N	tilhi	swe	sidensvans	Wikidata
+beallji	N	korva	est	kõrv	NorthEuraLex
+beallji	N	korva	swe	öra	NorthEuraLex
+bealuštit	V	puolustaa	est	kaitsma	NorthEuraLex
+bealuštit	V	puolustaa	swe	försvara	NorthEuraLex
+beana	N	koira	est	koer	NorthEuraLex
+beana	N	koira	swe	hund	NorthEuraLex
+bearalskuolfi	N	helmipöllö	est	karvasjalg-kakk, laanekakk	Wikidata
+bearalskuolfi	N	helmipöllö	swe	pärluggla	Wikidata
+bearaš	N	perhe	est	perekond	NorthEuraLex
+bearaš	N	perhe	swe	familj	NorthEuraLex
+bearjadat	N	perjantai	est	reede	NorthEuraLex
+bearjadat	N	perjantai	swe	fredag	NorthEuraLex
+beassi	N	pesä	est	pesa	NorthEuraLex
+beassi	N	pesä	swe	rede, näste	NorthEuraLex
+beatnatgieldá	N	katinlieko	est	karukold	Wikidata
+beatnatgieldá	N	katinlieko	swe	mattlummer	Wikidata
+beatnatguoita	N	koiranvehnä	est	koera-orashein	Wikidata
+beatnatguoita	N	koiranvehnä	swe	lundelm	Wikidata
+beatnatguppolsuoidni	N	rantapuntarpää	est	ruuge rebasesaba	Wikidata
+beatnatguppolsuoidni	N	rantapuntarpää	swe	gulkavle	Wikidata
+beatnatmiestta	N	koiranheisi	est	lodjapuu, harilik lodjapuu, hullukoeramarjapuu	Wikidata
+beatnatmiestta	N	koiranheisi	swe	beinve, krossved	Wikidata
+beatnatnjuovčča	N	kultapiisku	est	kuldvits, harilik kuldvits	Wikidata
+beatnatnjuovčča	N	kultapiisku	swe	gullris	Wikidata
+beatnatrávda	N	koiranheinä	est	kerahein, harilik kerahein	Wikidata
+beatnatrávda	N	koiranheinä	swe	hundäxing	Wikidata
+beatnatskálžu	N		swe	vanlig strandsnäcka	Wikidata
+beatnatviola	N	aho-orvokki	est	koerkannike	Wikidata
+beatnatviola	N	aho-orvokki	swe	hundviol, ängsviol	Wikidata
+beavdi	N	pöytä	est	laud	NorthEuraLex
+beavdi	N	pöytä	swe	bord	NorthEuraLex
+beibboš	N	peippo	est	metsvint	Wikidata
+beibboš	N	peippo	swe	bofink	Wikidata
+beibbošcizáš	N		est	põldvarblane	Wikidata
+beibbošcizáš	N		swe	pilfink	Wikidata
+bessodatsieđga	N	virpapaju	est	kõrvpaju	Wikidata
+bessodatsieđga	N	virpapaju	swe	bindvide	Wikidata
+beškkošbáđoš	N		est	pääsusaba	Wikidata
+beškkošbáđoš	N		swe	makaonfjäril	Wikidata
+bidjat	V	laittaa	est	panema, asetama	NorthEuraLex
+bidjat	V	laittaa	swe	lägga	NorthEuraLex
+biebmat	V	ruokkia	est	söötma	NorthEuraLex
+biebmat	V	ruokkia	swe	fodra	NorthEuraLex
+biebmu	N	ruoka	est	toit, roog	NorthEuraLex
+biebmu	N	ruoka	swe	näring, maträtt	NorthEuraLex
+biedju	N	pesä	est	urg	NorthEuraLex
+biedju	N	pesä	swe	bo	NorthEuraLex
+biegga	N	tuuli	est	tuul	NorthEuraLex
+biegga	N	tuuli	swe	vind	NorthEuraLex
+bieggafálli	N	tuulihaukka	est	tuuletallaja	Wikidata
+bieggafálli	N	tuulihaukka	swe	tornfalk	Wikidata
+bieggat	V	puhaltaa	est	puhuma	NorthEuraLex
+bieggat	V	puhaltaa	swe	blåsa	NorthEuraLex
+biehtárgeapman	N	miehenkämmekkä	est	jumalakäpp	Wikidata
+biehtárgeapman	N	miehenkämmekkä	swe	Sankt Pers nycklar	Wikidata
+biehtárguhkká	N	siankärsämö	est	raudrohi, harilik raudrohi	Wikidata
+biehtárguhkká	N	siankärsämö	swe	röllika	Wikidata
+biehtárrássi	N	siankärsämö	est	raudrohi, harilik raudrohi	Wikidata
+biehtárrássi	N	siankärsämö	swe	röllika	Wikidata
+biellodaŋas	N	kellokanerva	est	soo-eerika, soo-erika	Wikidata
+biellodaŋas	N	kellokanerva	swe	klockljung	Wikidata
+biellorássi	N	kissankello	est	ümaralehine kellukas	Wikidata
+biellorássi	N	kissankello	swe	liten blåklocka	Wikidata
+bierdna	N	karhu	est	karu	NorthEuraLex
+bierdna	N	karhu	swe	björn	NorthEuraLex
+bierggas	N	esine	est	ese	NorthEuraLex
+bierggas	N	esine	swe	föremål	NorthEuraLex
+biergu	N	liha	est	liha	NorthEuraLex
+biergu	N	liha	swe	kött	NorthEuraLex
+bihcebásgáski	N	taviokuurna	est	männileevike	Wikidata
+bihcebásgáski	N	taviokuurna	swe	tallbit	Wikidata
+bihcebásčáihni	N	käpytikka	est	suur-kirjurähn	Wikidata
+bihcebásčáihni	N	käpytikka	swe	större hackspett	Wikidata
+bihkkarássi	N	mäkitervakko	est	tõrvalill	Wikidata
+bihkkarássi	N	mäkitervakko	swe	beckblomster, beckrisper	Wikidata
+bihttá	N	pala	est	tükk	NorthEuraLex
+bihttá	N	pala	swe	stycke	NorthEuraLex
+biikabađošcihran	N		est	kammsaba	Wikidata
+biikabađošcihran	N		swe	taggstjärtseglare	Wikidata
+biikagoašku	N	siili	est	siil	Wikidata
+biikagoašku	N	siili	swe	igelkott	Wikidata
+biikajeagil	N		est	täht-porosamblik	Wikidata
+biikajeagil	N		swe	pigglav	Wikidata
+biikasiepman	N	kalliosirkunjyvä	swe	stickelfrö	Wikidata
+biikavihti	N	otalehtivita	est	ogaterav penikeel	Wikidata
+biikavihti	N	otalehtivita	swe	uddnate	Wikidata
+biipogárremas	N	karheapillike	est	kare kõrvik	Wikidata
+biipogárremas	N	karheapillike	swe	röddån, pipdån	Wikidata
+billistit	V	pilata	est	rikkuma	NorthEuraLex
+billistit	V	pilata	swe	förstöra	NorthEuraLex
+binnáspeaisku	N		est	kääbus-karihiir	Wikidata
+binnáspeaisku	N		swe	mindre dvärgnäbbmus	Wikidata
+bismaguoppar	N		est	sügiskogrits	Wikidata
+bismaguoppar	N		swe	brun hattmurkla	Wikidata
+bisámroahttu	N	piisami	est	ondatra	Wikidata
+bisámroahttu	N	piisami	swe	bisam	Wikidata
+bivdit	V	pyytää	est	paluma	NorthEuraLex
+bivdit	V	pyytää	swe	be	NorthEuraLex
+bivgi	N	ohra	est	oder, harilik oder	Wikidata
+bivgi	N	ohra	swe	korn	Wikidata
+bižus	N	kapustarinta	est	rüüt	Wikidata
+bižus	N	kapustarinta	swe	ljungpipare	Wikidata
+bláđđi	N	lehti	est	ajaleht	NorthEuraLex
+bláđđi	N	lehti	swe	tidning	NorthEuraLex
+boadnji	N	aviomies	est	mees, abikaasa	NorthEuraLex
+boadnji	N	aviomies	swe	äkta man	NorthEuraLex
+boagustit	V	nauraa	est	naerma	NorthEuraLex
+boagustit	V	nauraa	swe	skratta	NorthEuraLex
+boagán	N	vyö	est	vöö	NorthEuraLex
+boagán	N	vyö	swe	bälte	NorthEuraLex
+boahtit	V	tulla	est	tulema	NorthEuraLex
+boahtit	V	tulla	swe	komma	NorthEuraLex
+boaimmáš	N	piekana	est	karvasjalg-viu	Wikidata
+boaimmáš	N	piekana	swe	fjällvråk	Wikidata
+boaldit	V	polttaa	est	põletama	NorthEuraLex
+boaldit	V	polttaa	swe	bränna, bränna upp	NorthEuraLex
+boalloluikket	N	rantaluikka	est	sooalss	Wikidata
+boalloluikket	N	rantaluikka	swe	knappsäv	Wikidata
+boallonjukča	N	kyhmyjoutsen	est	kühmnokk-luik	Wikidata
+boallonjukča	N	kyhmyjoutsen	swe	knölsvan	Wikidata
+boallooaivi	N	kullero	est	kullerkupp, harilik kullerkupp	Wikidata
+boallooaivi	N	kullero	swe	smörbollar	Wikidata
+boallorássi	N	kullero	est	kullerkupp, harilik kullerkupp	Wikidata
+boallorássi	N	kullero	swe	smörbollar	Wikidata
+boallu	N	nappi	est	nööp	NorthEuraLex
+boallu	N	nappi	swe	knapp	NorthEuraLex
+boaresgállárássi	N	metsäkurjenpolvi	est	mets-kurereha	Wikidata
+boaresgállárássi	N	metsäkurjenpolvi	swe	midsommarblomster	Wikidata
+boaris	A	vanha	est	vana	NorthEuraLex
+boaris	A	vanha	swe	gammal	NorthEuraLex
+bodnjedivgarássi	N	kiehkurakielo	est	männas-kuutõverohi	Wikidata
+bodnjedivgarássi	N	kiehkurakielo	swe	kransrams	Wikidata
+bohcci	N	putki	est	toru	NorthEuraLex
+bohcci	N	putki	swe	rör	NorthEuraLex
+bohttotrupiála	N		est	jalakaturpial	Wikidata
+bohttotrupiála	N		swe	baltimoretrupial	Wikidata
+boktit	V	herättää	est	äratama	NorthEuraLex
+boktit	V	herättää	swe	väcka	NorthEuraLex
+bolfelukti	N	röyhysara	est	eristarn	Wikidata
+bolfelukti	N	röyhysara	swe	tagelstarr	Wikidata
+borgemánnu	N	elokuu	est	august	NorthEuraLex
+borgemánnu	N	elokuu	swe	augusti	NorthEuraLex
+borrat	V	syödä	est	sööma	NorthEuraLex
+borrat	V	syödä	swe	äta	NorthEuraLex
+bossut	V	puhaltaa	est	puhuma	NorthEuraLex
+bossut	V	puhaltaa	swe	blåsa	NorthEuraLex
+bovdet	V	kutsua	est	kutsuma	NorthEuraLex
+bovdet	V	kutsua	swe	bjuda, inbjuda	NorthEuraLex
+bovttáš	N	lunni	est	lunn	Wikidata
+bovttáš	N	lunni	swe	lunnefågel	Wikidata
+bozzevuolpu	N		est	tikjakarvane kortsleht	Wikidata
+bozzevuolpu	N		swe	sarmatisk daggkåpa	Wikidata
+buhtistit	V	puhdistaa	est	puhastama	NorthEuraLex
+buhtistit	V	puhdistaa	swe	rensa, rengöra	NorthEuraLex
+bulddogas	N	korppi	est	ronk	Wikidata
+bulddogas	N	korppi	swe	korp	Wikidata
+bumpaloddi	N	suopöllö	est	sooräts	Wikidata
+bumpaloddi	N	suopöllö	swe	jorduggla	Wikidata
+bunceguoppar	N		est	tavavahelik	Wikidata
+bunceguoppar	N		swe	pluggskivling	Wikidata
+buohcat	V	sairastaa	est	haige olema	NorthEuraLex
+buohcat	V	sairastaa	swe	vara sjuk	NorthEuraLex
+buohcci	A	kipeä	est	haige	NorthEuraLex
+buohcci	A	kipeä	swe	sjuk	NorthEuraLex
+buohccát	V	sairastua	est	haigestuma, haigeks jääma	NorthEuraLex
+buohccát	V	sairastua	swe	insjukna	NorthEuraLex
+buoidda	N	kärppä	est	kärp	Wikidata
+buoidda	N	kärppä	swe	hermelin	Wikidata
+buoidecizáš	N	talitiainen	est	rasvatihane	Wikidata
+buoidecizáš	N	talitiainen	swe	talgoxe	Wikidata
+buoidi	A	lihava	est	rasvane	NorthEuraLex
+buoidi	A	lihava	swe	fet	NorthEuraLex
+buokčat	V	sukeltaa	est	sukelduma	NorthEuraLex
+buokčat	V	sukeltaa	swe	dyka	NorthEuraLex
+buolaš	N	kylmyys	est	pakane	NorthEuraLex
+buolaš	N	kylmyys	swe	frost	NorthEuraLex
+buollit	V	palaa	est	põlema	NorthEuraLex
+buollit	V	palaa	swe	brinna	NorthEuraLex
+buolvasuoidni	N	hina	est	kastekaer, harilik kastekaer	Wikidata
+buolvasuoidni	N	hina	swe	knägräs	Wikidata
+buoridit	V	parantaa	est	parandama	NorthEuraLex
+buoridit	V	parantaa	swe	rätta, förbättra	NorthEuraLex
+buorre	A	hyvä	est	hea	NorthEuraLex
+buorre	A	hyvä	swe	bra	NorthEuraLex
+buot	Pron	kaikki	est	kõik	NorthEuraLex
+buot	Pron	kaikki	swe	allt	NorthEuraLex
+bupmálas	N	myrskylintu	est	jää-tormilind	Wikidata
+bupmálas	N	myrskylintu	swe	stormfågel	Wikidata
+bussá	N	kissa	est	kass	NorthEuraLex
+bussá	N	kissa	swe	katt	NorthEuraLex
+bussáskuolfi	N	lehtopöllö	est	kodukakk	Wikidata
+bussáskuolfi	N	lehtopöllö	swe	kattuggla	Wikidata
+bustávva	N	kirjain	est	täht	NorthEuraLex
+bustávva	N	kirjain	swe	bokstav	NorthEuraLex
+buvru	N	puuro	est	puder	NorthEuraLex
+buvru	N	puuro	swe	gröt	NorthEuraLex
+buvssat	N	housut	est	püksid	NorthEuraLex
+buvssat	N	housut	swe	byxor	NorthEuraLex
+buvvedat	N	tylli	est	liivatüll	Wikidata
+buvvedat	N	tylli	swe	större strandpipare	Wikidata
+báddi	N	naru	est	lint	NorthEuraLex
+báddi	N	naru	swe	band	NorthEuraLex
+báhcagasloddi	N	taviokuurna	est	männileevike	Wikidata
+báhcagasloddi	N	taviokuurna	swe	tallbit	Wikidata
+báhceláhppu	N		swe	talltagel	Wikidata
+báhcit	V	jäädä	est	jääma	NorthEuraLex
+báhcit	V	jäädä	swe	bli, förbli	NorthEuraLex
+báhkas	A	kuuma	est	kuum, palav	NorthEuraLex
+báhkas	A	kuuma	swe	het	NorthEuraLex
+báhkka	N	helle	est	kuumus, palavus	NorthEuraLex
+báhkka	N	helle	swe	hetta	NorthEuraLex
+báhkkadávda	N	kuume	est	palavik	NorthEuraLex
+báhkkadávda	N	kuume	swe	feber	NorthEuraLex
+báhkkebossu	N	ryhävalas	est	küürvaal	Wikidata
+báhkkebossu	N	ryhävalas	swe	knölval	Wikidata
+báhpabursa	N	lutukka	est	hiirekõrv	Wikidata
+báhpabursa	N	lutukka	swe	lomme	Wikidata
+báhpagobbá	N		est	sinisikk	Wikidata
+báhpagobbá	N		swe	blåhjon	Wikidata
+báhtarit	V	paeta	est	põgenema	NorthEuraLex
+báhtarit	V	paeta	swe	fly, rymma	NorthEuraLex
+báhti	N	pata	est	pada	NorthEuraLex
+báhti	N	pata	swe	gryta, kastrull	NorthEuraLex
+báhčit	V	ampua	est	tulistama	NorthEuraLex
+báhčit	V	ampua	swe	skjuta	NorthEuraLex
+báidi	N	paita	est	särk	NorthEuraLex
+báidi	N	paita	swe	skjorta	NorthEuraLex
+báidnit	V	värjätä	est	värvima	NorthEuraLex
+báidnit	V	värjätä	swe	färga	NorthEuraLex
+báikačurut	N		est	väike-toakärbes	Wikidata
+báikačurut	N		swe	liten husfluga	Wikidata
+báiki	N	paikka	est	paik	NorthEuraLex
+báiki	N	paikka	swe	plats, ställe	NorthEuraLex
+báimmanlávka	N		est	hiirekõrv	Wikidata
+báimmanlávka	N		swe	lomme	Wikidata
+báiski	N	kalalokki	est	kalakajakas	Wikidata
+báiski	N	kalalokki	swe	fiskmås	Wikidata
+báktegáiski	N	kallioimarre	est	kivi-imar	Wikidata
+báktegáiski	N	kallioimarre	swe	stensöta	Wikidata
+báktesillan	N		swe	fjällblära	Wikidata
+báktespálfu	N		est	kivipääsuke	Wikidata
+báktespálfu	N		swe	klippsvala	Wikidata
+bálggesjiekta	N	konnanvihvilä	est	kraavluga	Wikidata
+bálggesjiekta	N	konnanvihvilä	swe	vägtåg	Wikidata
+bálggeslukti	N	polkusara	est	tõmmukas tarn	Wikidata
+bálggeslukti	N	polkusara	swe	hednickstarr	Wikidata
+bálggis	N	polku	est	rada	NorthEuraLex
+bálggis	N	polku	swe	stig	NorthEuraLex
+bárbmofálli	N	muuttohaukka	est	rabapistrik	Wikidata
+bárbmofálli	N	muuttohaukka	swe	pilgrimsfalk	Wikidata
+bárdni	N	poika	est	poiss, poeg	NorthEuraLex
+bárdni	N	poika	swe	pojke, son	NorthEuraLex
+bárkojeagil	N		est	harilik hallsamblik	Wikidata
+bárkojeagil	N		swe	blåslav	Wikidata
+bárku	N	kaarna	est	koor	NorthEuraLex
+bárku	N	kaarna	swe	bark	NorthEuraLex
+bárru	N	aalto	est	laine	NorthEuraLex
+bárru	N	aalto	swe	våg, bölja	NorthEuraLex
+bátni	N	hammas	est	hammas	NorthEuraLex
+bátni	N	hammas	swe	tand	NorthEuraLex
+bávgoš	N	tylli	est	liivatüll	Wikidata
+bávgoš	N	tylli	swe	större strandpipare	Wikidata
+cagan	N	meriharakka	est	merisk	Wikidata
+cagan	N	meriharakka	swe	strandskata	Wikidata
+ceakkoárennjunni	N		est	jõgi-kõõlusleht	Wikidata
+ceakkoárennjunni	N		swe	pilblad	Wikidata
+ceakkočalmmon	N	ketosilmäruoho	est	sirge silmarohi	Wikidata
+ceakkočalmmon	N	ketosilmäruoho	swe	ögontröst, vanlig ögontröst	Wikidata
+chileflamingo	N		est	lõunaflamingo	Wikidata
+chileflamingo	N		swe	chileflamingo	Wikidata
+ciellat	V	haukkua	est	haukuma	NorthEuraLex
+ciellat	V	haukkua	swe	skälla	NorthEuraLex
+cielláš	N	pikkuruokki	est	väikealk	Wikidata
+cielláš	N	pikkuruokki	swe	alkekung	Wikidata
+cihcecizáš	N	niittykirvinen	est	sookiur	Wikidata
+cihcecizáš	N	niittykirvinen	swe	ängspiplärka	Wikidata
+cihcefálli	N	varpushaukka	est	raudkull	Wikidata
+cihcefálli	N	varpushaukka	swe	sparvhök	Wikidata
+cihceskuolfi	N	varpuspöllö	est	värbkakk	Wikidata
+cihceskuolfi	N	varpuspöllö	swe	sparvuggla	Wikidata
+cihrrelastavizar	N		est	mets-lehelind	Wikidata
+cihrrelastavizar	N		swe	grönsångare	Wikidata
+cizopaš	N	lapinsirkku	est	lapi tsiitsitaja, keltsalind	Wikidata
+cizopaš	N	lapinsirkku	swe	lappsparv	Wikidata
+cizášfálli	N	ampuhaukka	est	väikepistrik	Wikidata
+cizášfálli	N	ampuhaukka	swe	stenfalk	Wikidata
+cuopporássi	N	uistinvita	est	ujuv penikeel	Wikidata
+cuopporássi	N	uistinvita	swe	gäddnate	Wikidata
+cuoppovihti	N		est	ujuv penikeel	Wikidata
+cuoppovihti	N		swe	gäddnate	Wikidata
+cuoŋománnu	N	huhtikuu	est	aprill	NorthEuraLex
+cuoŋománnu	N	huhtikuu	swe	april	NorthEuraLex
+cuvket	V	särkeä	est	murdma	NorthEuraLex
+cuvket	V	särkeä	swe	bryta, brista	NorthEuraLex
+cáhkit	V	pistää	est	pistma	NorthEuraLex
+cáhkit	V	pistää	swe	sticka	NorthEuraLex
+dadjat	V	sanoa	est	ütlema	NorthEuraLex
+dadjat	V	sanoa	swe	säga	NorthEuraLex
+dahkat	V	tehdä	est	tegema	NorthEuraLex
+dahkat	V	tehdä	swe	göra	NorthEuraLex
+daivemuorji	N	lillukka	est	lillakas	Wikidata
+daivemuorji	N	lillukka	swe	stenbär	Wikidata
+dakkaviđe	Adv	heti	est	kohe	NorthEuraLex
+dakkaviđe	Adv	heti	swe	strax, genast	NorthEuraLex
+dakko	Adv	siinä	est	seal	NorthEuraLex
+dakko	Adv	siinä	swe	där	NorthEuraLex
+dal	Adv	nyt	est	nüüd	NorthEuraLex
+dal	Adv	nyt	swe	nu	NorthEuraLex
+darfelukti	N	rahkasara	est	õievähene tarn	Wikidata
+darfelukti	N	rahkasara	swe	taggstarr	Wikidata
+darveleaibi	N	tervaleppä	est	sanglepp	Wikidata
+darveleaibi	N	tervaleppä	swe	klibbal	Wikidata
+darvelieđđi	N	mäkitervakko	est	tõrvalill	Wikidata
+darvelieđđi	N	mäkitervakko	swe	beckblomster, beckrisper	Wikidata
+darvánanrássi	N	seittitakiainen	est	villtakjas	Wikidata
+darvánanrássi	N	seittitakiainen	swe	ullkardborre	Wikidata
+dat	Pron	se	est	see	NorthEuraLex
+dat	Pron	se	swe	det	NorthEuraLex
+davvedielkobeaiveloddi	N		swe	högnordisk pärlemorfjäril	Wikidata
+davvefierbmebeaiveloddi	N		swe	lappnätfjäril	Wikidata
+davveguoita	N		swe	lappelm	Wikidata
+davvelastavizar	N	lapinuunilintu	est	põhja-lehelind	Wikidata
+davvelastavizar	N	lapinuunilintu	swe	nordsångare	Wikidata
+davvevajálgeahtesnásti	N	pohjanluhtalemmikki	swe	kantförgätmigej	Wikidata
+davvi	N	pohjoinen	est	põhi	NorthEuraLex
+davvi	N	pohjoinen	swe	norr	NorthEuraLex
+daŋasbeaiveloddi	N		est	rohetiib	Wikidata
+daŋasbeaiveloddi	N		swe	grönsnabbvinge	Wikidata
+daŋasčalmmon	N	nummisilmäruoho	est	sale silmarohi	Wikidata
+daŋasčalmmon	N	nummisilmäruoho	swe	ljungögontröst	Wikidata
+de	Adv	kyllä	est	siis	NorthEuraLex
+de	Adv	kyllä	swe	då	NorthEuraLex
+deabbošilla	N		est	raudkiisk	Wikidata
+deabbošilla	N		swe	tångspigg	Wikidata
+deaddit	V	painaa	est	pigistama	NorthEuraLex
+deaddit	V	painaa	swe	trycka	NorthEuraLex
+deaddu	N	paino	est	kaal, raskus	NorthEuraLex
+deaddu	N	paino	swe	tyngd	NorthEuraLex
+deaggabealljeloađgu	N		est	salupäll	Wikidata
+deaggabealljeloađgu	N		swe	dvärguv	Wikidata
+deaggabuokčá	N	pikku-uikku	est	väikepütt	Wikidata
+deaggabuokčá	N	pikku-uikku	swe	smådopping	Wikidata
+deaggacihci	N	pikkusirkku	est	väiketsiitsitaja	Wikidata
+deaggacihci	N	pikkusirkku	swe	dvärgsparv	Wikidata
+deaggadielkobeaiveloddi	N		swe	dvärgpärlemorfjäril	Wikidata
+deaggadirru	N	pikkutiira	est	väiketiir	Wikidata
+deaggadirru	N	pikkutiira	swe	småtärna	Wikidata
+deaggadohpi	N		swe	dvärgtätört	Wikidata
+deaggafiskesrássi	N		swe	dvärgranunkel	Wikidata
+deaggagazzabađvi	N		swe	dvärgdraba	Wikidata
+deaggaguškkástat	N		est	kääbuskoovitaja	Wikidata
+deaggaguškkástat	N		swe	dvärgspov	Wikidata
+deaggagáiru	N	pikkulokki	est	väikekajakas	Wikidata
+deaggagáiru	N	pikkulokki	swe	dvärgmås	Wikidata
+deaggalivkkár	N	pikkusieppo	est	väike-kärbsenäpp	Wikidata
+deaggalivkkár	N	pikkusieppo	swe	mindre flugsnappare	Wikidata
+deaggaloppan	N	konnanulpukka	est	väike vesikupp	Wikidata
+deaggaloppan	N	konnanulpukka	swe	dvärgnäckros	Wikidata
+deaggalukti	N		swe	dvärgstarr	Wikidata
+deaggaskirri	N	pikkulepinkäinen	est	punaselg-õgija	Wikidata
+deaggaskirri	N	pikkulepinkäinen	swe	törnskata	Wikidata
+deaggačalmmon	N		swe	lappögontröst	Wikidata
+deaggačáihni	N	pikkutikka	est	väike-kirjurähn	Wikidata
+deaggačáihni	N	pikkutikka	swe	mindre hackspett	Wikidata
+deaggespeaisku	N		est	väike-karihiir	Wikidata
+deaggespeaisku	N		swe	dvärgnäbbmus	Wikidata
+deaivat	V	tavata	est	kohtama	NorthEuraLex
+deaivat	V	tavata	swe	möta, träffa	NorthEuraLex
+dealljá	N	grönlanninhylje	est	grööni hüljes	Wikidata
+dealljá	N	grönlanninhylje	swe	grönlandssäl	Wikidata
+dearbmeleagga	N		est	liht-naistepuna	Wikidata
+dearbmeleagga	N		swe	johannesört, mansblod	Wikidata
+dearbmelukti	N		est	nõmmtarn	Wikidata
+dearbmelukti	N		swe	backstarr	Wikidata
+dearbmelávki	N		est	rohulauk	Wikidata
+dearbmelávki	N		swe	backlök	Wikidata
+dearbmeminta	N		est	väike nõmmemünt	Wikidata
+dearbmeminta	N		swe	harmynta	Wikidata
+dearbmeneillet	N		est	nurmnelk	Wikidata
+dearbmeneillet	N		swe	backnejlika	Wikidata
+dearbmesuorbmagoahti	N		est	kare jürilill	Wikidata
+dearbmesuorbmagoahti	N		swe	bergbräsma	Wikidata
+deasmeurttas	N		est	muskuslill	Wikidata
+deasmeurttas	N		swe	desmeknopp	Wikidata
+deavdit	V	täyttää	est	täitma	NorthEuraLex
+deavdit	V	täyttää	swe	fylla	NorthEuraLex
+deavut	N	halli	est	hallhüljes	Wikidata
+deavut	N	halli	swe	gråsäl	Wikidata
+deaškedaŋas	N	sielikkö	swe	krypljung	Wikidata
+deaškevihti	N	litteävita	est	lapik penikeel	Wikidata
+deaškevihti	N	litteävita	swe	bandnate	Wikidata
+dehppenjivle	N		swe	bergborsting	Wikidata
+derpmoš	N	törmäpääsky	est	kaldapääsuke	Wikidata
+derpmoš	N	törmäpääsky	swe	backsvala	Wikidata
+devkescivzza	N		swe	blekgentiana	Wikidata
+devkesullu	N		swe	myrull	Wikidata
+diehko	Adv	sinne	est	sinna	NorthEuraLex
+diehko	Adv	sinne	swe	dit	NorthEuraLex
+diehppefiehta	N		est	tuttvart	Wikidata
+diehppefiehta	N		swe	vigg	Wikidata
+diehppelukti	N		est	padutarn	Wikidata
+diehppelukti	N		swe	klubbstarr	Wikidata
+diehppeullu	N		swe	polarull	Wikidata
+diehtit	V	tietää	est	teadma	NorthEuraLex
+diehtit	V	tietää	swe	veta	NorthEuraLex
+dielkobuovla	N		swe	fläckig havskatt	Wikidata
+dielkoduvvá	N	sepelkyyhky	est	kaelustuvi	Wikidata
+dielkoduvvá	N	sepelkyyhky	swe	ringduva	Wikidata
+dielkoguorpmat	N		est	soomuslest	Wikidata
+dielkoguorpmat	N		swe	sandskädda	Wikidata
+dielkolukti	N		swe	brokstarr	Wikidata
+dielkoskoarra	N	pilkkaniska	est	prillvaeras	Wikidata
+dielkoskoarra	N	pilkkaniska	swe	vitnackad svärta	Wikidata
+dielkoviroš	N		est	ameerika vihitaja, ameerika jõgitilder	Wikidata
+dielkoviroš	N		swe	fläckdrillsnäppa	Wikidata
+dierbmámuorji	N	sudenmarja	est	ussilakk, harilik ussilakk	Wikidata
+dierbmámuorji	N	sudenmarja	swe	ormbär	Wikidata
+dievváhorbmá	N		est	kink-pajulill	Wikidata
+dievváhorbmá	N		swe	backdunört	Wikidata
+dihkki	N	täi	est	täi	NorthEuraLex
+dihkki	N	täi	swe	lus	NorthEuraLex
+dihte	Po	takia	est	tõttu, pärast	NorthEuraLex
+dihte	Po	takia	swe	på grund av	NorthEuraLex
+dii	Pron	te	est	te	NorthEuraLex
+dii	Pron	te	swe	ni	NorthEuraLex
+diksu	N	kolja	est	kilttursk	Wikidata
+diksu	N	kolja	swe	kolja	Wikidata
+diliheapmi	N		est	õrn lemmalts	Wikidata
+diliheapmi	N		swe	springkorn	Wikidata
+dimis	A	pehmeä	est	pehme	NorthEuraLex
+dimis	A	pehmeä	swe	mjuk	NorthEuraLex
+dipmačotteš	N		est	hõlmine iminõges	Wikidata
+dipmačotteš	N		swe	mjukplister	Wikidata
+disdat	N	tiistai	est	teisipäev	NorthEuraLex
+disdat	N	tiistai	swe	tisdag	NorthEuraLex
+disttat	N	tiistai	est	teisipäev	NorthEuraLex
+disttat	N	tiistai	swe	tisdag	NorthEuraLex
+divgaalitcearki	N		swe	lappblågull	Wikidata
+divgadálvvut	N		est	keskmine uibuleht	Wikidata
+divgadálvvut	N		swe	klockpyrola	Wikidata
+divrelieđđi	N		est	harilik sookäpp, sookäpp	Wikidata
+divrelieđđi	N		swe	myggblomster	Wikidata
+divrelukti	N		swe	myggstarr	Wikidata
+divrenađđa	N		est	kärbesõis	Wikidata
+divrenađđa	N		swe	flugblomster	Wikidata
+divrečuolbma	N		est	ainulehine sookäpp, soovalk	Wikidata
+divrečuolbma	N		swe	knottblomster	Wikidata
+divrras	A	kallis	est	kallis	NorthEuraLex
+divrras	A	kallis	swe	dyr	NorthEuraLex
+divvut	V	korjata	est	parandama	NorthEuraLex
+divvut	V	korjata	swe	reparera	NorthEuraLex
+doahkki	N	parvi	est	parv	NorthEuraLex
+doahkki	N	parvi	swe	svärm	NorthEuraLex
+doahput	V	tarttua	est	kinni haarama, kinni võtma	NorthEuraLex
+doahput	V	tarttua	swe	gripa, gripa tag	NorthEuraLex
+doapmat	V	kiirehtiä	est	ruttama, kiirustama	NorthEuraLex
+doapmat	V	kiirehtiä	swe	ila, skynda sig	NorthEuraLex
+doarrut	V	tapella	est	kaklema	NorthEuraLex
+doarrut	V	tapella	swe	slåss	NorthEuraLex
+doavki	A	tyhmä	est	juhm, rumal	NorthEuraLex
+doavki	A	tyhmä	swe	dum	NorthEuraLex
+doavttir	N	lääkäri	est	arst	NorthEuraLex
+doavttir	N	lääkäri	swe	läkare	NorthEuraLex
+dohkká	N	nukke	est	nukk	NorthEuraLex
+dohkká	N	nukke	swe	docka	NorthEuraLex
+dohko	Adv	sinne	est	sinna	NorthEuraLex
+dohko	Adv	sinne	swe	dit	NorthEuraLex
+dohppalukti	N		est	tupptarn	Wikidata
+dohppalukti	N		swe	slidstarr	Wikidata
+dohppavihti	N		swe	slidnate	Wikidata
+doidit	V	huuhtoa	est	uhtma	NorthEuraLex
+doidit	V	huuhtoa	swe	spola, skölja	NorthEuraLex
+dolla	N	tuli	est	tuli	NorthEuraLex
+dolla	N	tuli	swe	eld	NorthEuraLex
+dollagahpir	N		est	lääne-pöialpoiss	Wikidata
+dollagahpir	N		swe	brandkronad kungsfågel	Wikidata
+dološ	A	muinainen	est	endine	NorthEuraLex
+dološ	A	muinainen	swe	forn, tidigare	NorthEuraLex
+don	Pron	sinä	est	sina	NorthEuraLex
+don	Pron	sinä	swe	du	NorthEuraLex
+dopmu	N	pöly	est	põrm	NorthEuraLex
+dopmu	N	pöly	swe	damm	NorthEuraLex
+dorski	N	turska	est	tursk	Wikidata
+dorski	N	turska	swe	torsk	Wikidata
+dovdat	V	tuntea	est	tundma	NorthEuraLex
+dovdat	V	tuntea	swe	känna	NorthEuraLex
+dovdot	V	tuntua	est	näida, ilmuda	NorthEuraLex
+dovdot	V	tuntua	swe	verka, tyckas	NorthEuraLex
+dovdát	V	tunnistaa	est	ära tundma	NorthEuraLex
+dovdát	V	tunnistaa	swe	känna igen	NorthEuraLex
+dovtta	N	kuikka	est	järvekaur	Wikidata
+dovtta	N	kuikka	swe	storlom	Wikidata
+duhkká	N	nukke	est	nukk	NorthEuraLex
+duhkká	N	nukke	swe	docka	NorthEuraLex
+duhát	Num	tuhat	est	tuhat	NorthEuraLex
+duhát	Num	tuhat	swe	tusen	NorthEuraLex
+duiskkagearvil	N		est	mesiputk	Wikidata
+duiskkagearvil	N		swe	spansk körvel	Wikidata
+duktájuopmu	N		est	tömbilehine oblikas	Wikidata
+duktájuopmu	N		swe	tomtskräppa	Wikidata
+duobusfivli	N		est	harilik karutubakas	Wikidata
+duobusfivli	N		swe	gråfibbla	Wikidata
+duohta	A	tosi	est	tõene	NorthEuraLex
+duohta	A	tosi	swe	sann	NorthEuraLex
+duohtavuohta	N	totuus	est	tõde	NorthEuraLex
+duohtavuohta	N	totuus	swe	sanning	NorthEuraLex
+duolba	A	tasainen	est	lame, tasane	NorthEuraLex
+duolba	A	tasainen	swe	platt	NorthEuraLex
+duolbadaŋas	N	sielikkö	swe	krypljung	Wikidata
+duolbajeagil	N		est	lumi-tundrasamblik	Wikidata
+duolbalukti	N		est	ümartarn	Wikidata
+duolbalukti	N		swe	trindstarr	Wikidata
+duolbasuoidni	N	litteänurmikka	est	lapik nurmikas	Wikidata
+duolbasuoidni	N	litteänurmikka	swe	berggröe	Wikidata
+duoldat	V	kiehua	est	keema	NorthEuraLex
+duoldat	V	kiehua	swe	koka, sjuda	NorthEuraLex
+duolvvas	A	likainen	est	räpane, määrdunud	NorthEuraLex
+duolvvas	A	likainen	swe	snuskig	NorthEuraLex
+duopma	N	tuomi	est	toomingas, harilik toomingas	Wikidata
+duopma	N	tuomi	swe	hägg	Wikidata
+duorastat	N	torstai	est	neljapäev	NorthEuraLex
+duorastat	N	torstai	swe	torsdag	NorthEuraLex
+duottarbađvvut	N		swe	fjällkrassing	Wikidata
+duottarbižus	N		est	plüü	Wikidata
+duottarbižus	N		swe	kustpipare	Wikidata
+duottarcammu	N		swe	fjällbinka	Wikidata
+duottardielkobeaiveloddi	N		swe	arktisk pärlemorfjäril, fjällpärlemorfjäril	Wikidata
+duottarfiskesbeaiveloddi	N		swe	fjällhöfjäril	Wikidata
+duottargarjágazza	N		swe	fjällkattfot	Wikidata
+duottargazzabađvi	N		swe	alpdraba	Wikidata
+duottargiehpabeaiveloddi	N		swe	fjällgräsfjäril	Wikidata
+duottargiilu	N		swe	fjällfryle	Wikidata
+duottargirdjabeaiveloddi	N		swe	blomvisslare	Wikidata
+duottarhorbmá	N	tunturihorsma	swe	dvärgdunört	Wikidata
+duottarmuolddat	N		est	soo-uruhiir	Wikidata
+duottarmuolddat	N		swe	mellansork	Wikidata
+duottarsiemanásti	N		swe	fjällruta	Wikidata
+duottarsillan	N		est	varretu põisrohi	Wikidata
+duottarsillan	N		swe	fjällglim	Wikidata
+duottarskážas	N		est	taiga-tondihobu	Wikidata
+duottarskážas	N		swe	fjällmosaikslända	Wikidata
+duottarspeaisku	N		est	laane-karihiir	Wikidata
+duottarspeaisku	N		swe	lappnäbbmus	Wikidata
+duottarsáhpal	N	tunturikurjenherne	swe	fjällvedel	Wikidata
+duottarsárremas	N		swe	stennarv	Wikidata
+duottarviroš	N	kuovisirri	est	kõvernokk-rüdi	Wikidata
+duottarviroš	N	kuovisirri	swe	spovsnäppa	Wikidata
+duottarčikŋa	N		swe	lapsk alpros	Wikidata
+duottarčoalči	N		swe	fjällspira	Wikidata
+duovlecatna	N		est	tuletael	Wikidata
+duovlecatna	N		swe	fnöskticka	Wikidata
+duppalboaganbuvvehat	N		est	kilatüll	Wikidata
+duppalboaganbuvvehat	N		swe	skrikstrandpipare	Wikidata
+durkkaduvvá	N		est	kaelus-turteltuvi	Wikidata
+durkkaduvvá	N		swe	turkduva	Wikidata
+dutna	N		est	harilik tuun	Wikidata
+dutna	N		swe	blåfenad tonfisk	Wikidata
+dutnaguolli	N	tonnikala	est	tuun, harilik tuun	Wikidata
+dutnaguolli	N	tonnikala	swe	blåfenad tonfisk	Wikidata
+duvdnerássi	N	hevonhierakka	est	koduoblikas	Wikidata
+duvdnerássi	N	hevonhierakka	swe	gårdsskräppa	Wikidata
+dušše	Adv	vain	est	ainult	NorthEuraLex
+dušše	Adv	vain	swe	bara, endast	NorthEuraLex
+dá	Adv	tässä	est	siin	NorthEuraLex
+dá	Adv	tässä	swe	här	NorthEuraLex
+dábálaš vievssis	N		est	liht-maaherilane	Wikidata
+dábálaš vievssis	N		swe	vanlig geting	Wikidata
+dáhpáhuvvat	V	tapahtua	est	juhtuma	NorthEuraLex
+dáhpáhuvvat	V	tapahtua	swe	ske, hända	NorthEuraLex
+dáhttut	V	tahtoa	est	tahtma	NorthEuraLex
+dáhttut	V	tahtoa	swe	vilja	NorthEuraLex
+dákti	N	luu	est	luu	NorthEuraLex
+dákti	N	luu	swe	ben	NorthEuraLex
+dálki	N	sää	est	ilm	NorthEuraLex
+dálki	N	sää	swe	väder	NorthEuraLex
+dálkkas	N	lääke	est	ravim	NorthEuraLex
+dálkkas	N	lääke	swe	medicin, läkemedel	NorthEuraLex
+dálkkassennet	N		est	harilik unilook	Wikidata
+dálkkassennet	N		swe	vägsenap	Wikidata
+dálkkasteadjarássi	N		est	harilik mailane	Wikidata
+dálkkasteadjarássi	N		swe	ärenpris, ärepris	Wikidata
+dálveruoivil	N	vuorihemppo	est	mägi-kanepilind	Wikidata
+dálveruoivil	N	vuorihemppo	swe	vinterhämpling	Wikidata
+dálvečuoika	N		swe	allmän vintermygga	Wikidata
+dálvi	N	talvi	est	talv	NorthEuraLex
+dálvi	N	talvi	swe	vinter	NorthEuraLex
+dálvvit	N	grönlanninlokki	est	polaarkajakas	Wikidata
+dálvvit	N	grönlanninlokki	swe	vitvingad trut	Wikidata
+dánset	V	tanssia	est	tantsima	NorthEuraLex
+dánset	V	tanssia	swe	dansa	NorthEuraLex
+dás	Adv	tässä	est	siin	NorthEuraLex
+dás	Adv	tässä	swe	här	NorthEuraLex
+dát	Pron	tämä	est	see	NorthEuraLex
+dát	Pron	tämä	swe	detta	NorthEuraLex
+dávda	N	tauti	est	haigus	NorthEuraLex
+dávda	N	tauti	swe	sjukdom	NorthEuraLex
+dávgesuoidni	N		est	longus helmikas	Wikidata
+dávgesuoidni	N		swe	bergslok	Wikidata
+dávgi	N	jousi	est	vibu	NorthEuraLex
+dávgi	N	jousi	swe	båge	NorthEuraLex
+dávjá	Adv	usein	est	tihti, sageli	NorthEuraLex
+dávjá	Adv	usein	swe	ofta	NorthEuraLex
+eadni	N	äiti	est	ema	NorthEuraLex
+eadni	N	äiti	swe	mor	NorthEuraLex
+eahket	N	ilta	est	õhtu	NorthEuraLex
+eahket	N	ilta	swe	kväll	NorthEuraLex
+eahketbeibboš	N		est	ameerika suurnokk-vint	Wikidata
+eahketbeibboš	N		swe	aftonstenknäck	Wikidata
+eahki	N	setä	est	onu	NorthEuraLex
+eahki	N	setä	swe	morbror	NorthEuraLex
+eahppel	N	omena	est	õun	NorthEuraLex
+eahppel	N	omena	swe	äpple	NorthEuraLex
+eaibmegálla	N		est	koera-pöörirohi	Wikidata
+eaibmegálla	N		swe	bolmört	Wikidata
+eaidanasčoavžžu	N		est	ameerika metstilder	Wikidata
+eaidanasčoavžžu	N		swe	amerikansk skogssnäppa	Wikidata
+eaktiruossaheavdni	N		est	harilik ristämblik	Wikidata
+eaktiruossaheavdni	N		swe	korsspindel	Wikidata
+ealga	N	hirvi	est	põder	NorthEuraLex
+ealga	N	hirvi	swe	älg	NorthEuraLex
+ealgačurut	N		est	põdrakärbes	Wikidata
+ealgačurut	N		swe	hjortfluga	Wikidata
+ealli	N	eläin	est	loom	NorthEuraLex
+ealli	N	eläin	swe	djur	NorthEuraLex
+eallin	N	elämä	est	elu	NorthEuraLex
+eallin	N	elämä	swe	liv	NorthEuraLex
+eallit	V	elää	est	elama, elus olema	NorthEuraLex
+eallit	V	elää	swe	leva	NorthEuraLex
+eana	N	maa	est	maa	NorthEuraLex
+eana	N	maa	swe	jord	NorthEuraLex
+eanahombil	N		est	harilik maajalg	Wikidata
+eanahombil	N		swe	jordreva	Wikidata
+eanaluovvar	N		est	lamav ristik	Wikidata
+eanaluovvar	N		swe	jordklöver	Wikidata
+eanan	N	maa	est	maa	NorthEuraLex
+eanan	N	maa	swe	land	NorthEuraLex
+eanu	N	eno	est	onu	NorthEuraLex
+eanu	N	eno	swe	morbror	NorthEuraLex
+earránit	V	erota	est	lahku minema	NorthEuraLex
+earránit	V	erota	swe	skiljas	NorthEuraLex
+easkamuorra	N	saarni	est	saar, harilik saar	Wikidata
+easkamuorra	N	saarni	swe	ask	Wikidata
+easki	N	järvikorte	est	konnaosi	Wikidata
+easki	N	järvikorte	swe	sjöfräken	Wikidata
+eastadit	V	estää	est	takistama	NorthEuraLex
+eastadit	V	estää	swe	hindra, förhindra	NorthEuraLex
+eaŋgalasráisuoidni	N		est	karjamaa-raihein	Wikidata
+eaŋgalasráisuoidni	N		swe	engelskt rajgräs	Wikidata
+ehtemas	N	juolukka	est	joovikas, rukkisinikas	Wikidata
+ehtemas	N	juolukka	swe	blåbukar, böljen	Wikidata
+ehtemasalitsoadjá	N		est	jõhvika-sinitiib	Wikidata
+ehtemasalitsoadjá	N		swe	violett blåvinge	Wikidata
+eppel	N	omena	est	õun	NorthEuraLex
+eppel	N	omena	swe	äpple	NorthEuraLex
+faggi	N	koukku	est	haak, konks	NorthEuraLex
+faggi	N	koukku	swe	krok	NorthEuraLex
+fanas	N	vene	est	paat	NorthEuraLex
+fanas	N	vene	swe	båt	NorthEuraLex
+fas	Adv	taas	est	jälle	NorthEuraLex
+fas	Adv	taas	swe	åter	NorthEuraLex
+fasána	N	fasaani	est	faasan	Wikidata
+fasána	N	fasaani	swe	fasan	Wikidata
+fiehta	N	lapasotka	est	merivart	Wikidata
+fiehta	N	lapasotka	swe	bergand	Wikidata
+fielbmávihti	N		est	läik-penikeel	Wikidata
+fielbmávihti	N		swe	grovnate	Wikidata
+fielmmáčuovga	N		est	harilik luigelill	Wikidata
+fielmmáčuovga	N		swe	blomvass	Wikidata
+fierbmegironlasta	N	verkkolehtipaju	swe	nätvide	Wikidata
+fierbmi	N	verkko	est	võrk	NorthEuraLex
+fierbmi	N	verkko	swe	nät	NorthEuraLex
+fierrannárva	N		swe	skrednarv	Wikidata
+fiervábihkka	N		est	meri-kirmesamblik	Wikidata
+fiervábihkka	N		swe	saltlav	Wikidata
+fierváviroš	N	merisirri	est	merirüdi	Wikidata
+fierváviroš	N	merisirri	swe	skärsnäppa	Wikidata
+fihtolaš	A	älykäs	est	tark, arukas, mõistlik	NorthEuraLex
+fihtolaš	A	älykäs	swe	klok	NorthEuraLex
+fihččolukti	N		est	varvastarn	Wikidata
+fihččolukti	N		swe	fågelstarr	Wikidata
+fiinnis	A	hieno	est	peen, õhuke	NorthEuraLex
+fiinnis	A	hieno	swe	fin	NorthEuraLex
+finddar	N	kampela	est	lest	Wikidata
+finddar	N	kampela	swe	skrubbskädda	Wikidata
+fiskesbeštor	N	keltavästäräkki	est	hänilane	Wikidata
+fiskesbeštor	N	keltavästäräkki	swe	gulärla	Wikidata
+fiskesbullelasta	N		est	harilik kukehari	Wikidata
+fiskesbullelasta	N		swe	gul fetknopp	Wikidata
+fiskescihci	N	keltasirkku	est	talvike	Wikidata
+fiskescihci	N	keltasirkku	swe	gulsparv	Wikidata
+fiskesdálvvut	N		est	rohekas uibuleht	Wikidata
+fiskesdálvvut	N		swe	grönpyrola	Wikidata
+fiskesgieddebeaiveloddi	N		est	kollakas aasasilmik	Wikidata
+fiskesgieddebeaiveloddi	N		swe	kamgräsfjäril	Wikidata
+fiskesholbi	N		est	leinaliblikas	Wikidata
+fiskesholbi	N		swe	sorgmantel	Wikidata
+fiskesjievžžan	N	kultarinta	est	käosulane	Wikidata
+fiskesjievžžan	N	kultarinta	swe	härmsångare	Wikidata
+fiskesjuolskávli	N		est	lõuna-hõbekajakas	Wikidata
+fiskesjuolskávli	N		swe	medelhavstrut	Wikidata
+fiskesjuolčoavžžu	N		est	kollajalg-tilder	Wikidata
+fiskesjuolčoavžžu	N		swe	mindre gulbena	Wikidata
+fiskesloppan	N	ulpukka	est	kollane vesikupp	Wikidata
+fiskesloppan	N	ulpukka	swe	gul näckros	Wikidata
+fiskesluovvar	N		est	kuldristik	Wikidata
+fiskesluovvar	N		swe	gullklöver, humleklöver	Wikidata
+fiskesluovvaraš	N		est	sirplutsern	Wikidata
+fiskesmiehtaluovvar	N		est	harilik nõiahammas	Wikidata
+fiskesmiehtaluovvar	N		swe	käringtand	Wikidata
+fiskesmáđir	N	keltamatara	est	hobumadar	Wikidata
+fiskesmáđir	N	keltamatara	swe	gulmåra, honinggräs	Wikidata
+fiskesnjunalbatrossa	N		est	salealbatross	Wikidata
+fiskesnjunalbatrossa	N		swe	mindre albatross	Wikidata
+fiskesnjungiehka	N		est	vihmakägu	Wikidata
+fiskesnjungiehka	N		swe	gulnäbbad regngök	Wikidata
+fiskesnjunáhpedovtta	N		est	tundrakaur	Wikidata
+fiskesnjunáhpedovtta	N		swe	vvitnäbbad islom, vitnäbbad islom	Wikidata
+fiskesnásti	N	keltavuokko	est	kollane ülane	Wikidata
+fiskesnásti	N	keltavuokko	swe	gulsippa	Wikidata
+fiskesoaitrupiála	N		est	hundinuia-turpial	Wikidata
+fiskesoaitrupiála	N		swe	gulhuvad ängstrupial	Wikidata
+fiskesruoivil	N		est	koldvint	Wikidata
+fiskesruoivil	N		swe	gulhämpling	Wikidata
+fiskesrásttis	N		swe	guldtrast	Wikidata
+fiskessiemanásti	N		est	kollane ängelhein	Wikidata
+fiskessiemanásti	N		swe	ängsruta	Wikidata
+fiskessieđga	N	halava	est	raudremmelgas	Wikidata
+fiskessieđga	N	halava	swe	jolster	Wikidata
+fiskesviola	N	lapinorvokki	swe	fjällviol	Wikidata
+fiskesviroš	N		est	eskimo risla, eskimo rüdi	Wikidata
+fiskesviroš	N		swe	gulbröstad snäppa	Wikidata
+fiskesvizar	N	kultarinta	est	käosulane	Wikidata
+fiskesvizar	N	kultarinta	swe	härmsångare	Wikidata
+fiskesčehpor	N		est	kollane karikakar	Wikidata
+fiskesčehpor	N		swe	färgkulla	Wikidata
+fiskesčoalči	N		swe	gullspira	Wikidata
+fuobmát	V	huomata	est	märkama	NorthEuraLex
+fuobmát	V	huomata	swe	uppmärksamma, lägga märke till	NorthEuraLex
+fuoikit	V	voihkia	est	oigama	NorthEuraLex
+fuoikit	V	voihkia	swe	stöna	NorthEuraLex
+fáhkan	N	miekkavalas	est	mõõkvaal	Wikidata
+fáhkan	N	miekkavalas	swe	späckhuggare	Wikidata
+fápmu	N	voima	est	jõud	NorthEuraLex
+fápmu	N	voima	swe	kraft	NorthEuraLex
+gahpermuorji	N	vadelma	est	vaarikas	Wikidata
+gahpermuorji	N	vadelma	swe	hallon	Wikidata
+gahpervizar	N		est	mustpea-põõsalind	Wikidata
+gahpervizar	N		swe	svarthätta	Wikidata
+gahpir	N	lakki	est	müts	NorthEuraLex
+gahpir	N	lakki	swe	mössa	NorthEuraLex
+gahčahit	V	pudottaa	est	maha pillama, kukkuda laskma	NorthEuraLex
+gahčahit	V	pudottaa	swe	tappa, släppa	NorthEuraLex
+galmmas	A	kylmä	est	külm	NorthEuraLex
+galmmas	A	kylmä	swe	kall	NorthEuraLex
+ganjal	N	kyynel	est	pisar	NorthEuraLex
+ganjal	N	kyynel	swe	tår	NorthEuraLex
+garas	A	kova	est	kõva	NorthEuraLex
+garas	A	kova	swe	hård	NorthEuraLex
+gargŋil	N	kyynärpää	est	küünarnukk	NorthEuraLex
+gargŋil	N	kyynärpää	swe	armbåge	NorthEuraLex
+garra	N	kuori	est	koor	NorthEuraLex
+garra	N	kuori	swe	skal	NorthEuraLex
+gaska	N	väli	est	vahe	NorthEuraLex
+gaska	N	väli	swe	avstånd	NorthEuraLex
+gaskamearacizáš	N		est	pajuvarblane	Wikidata
+gaskamearacizáš	N		swe	spansk sparv	Wikidata
+gaskamearageađgerásttis	N		est	vahemere kivitäks	Wikidata
+gaskamearageađgerásttis	N		swe	medelhavsstenskvätta	Wikidata
+gaskavahkku	N	keskiviikko	est	kesknädal	NorthEuraLex
+gaskavahkku	N	keskiviikko	swe	onsdag	NorthEuraLex
+gaskačotteš	N		swe	mellanplister	Wikidata
+gaskkas	N	kataja	est	kadakas, harilik kadakas	Wikidata
+gaskkas	N	kataja	swe	enbuske	Wikidata
+gaskkasjeagil	N		est	kadaka-rebasesamblik	Wikidata
+gaskkasjeagil	N		swe	enlav	Wikidata
+gassabađvvotgiera	N		est	lehmakapsas	Wikidata
+gassabađvvotgiera	N		swe	rockentrav	Wikidata
+gassajuolgi	N		est	jämejalg	Wikidata
+gassajuolgi	N		swe	tjockfot	Wikidata
+gassanjunbeibboš	N		est	suurnokk-vint, suurnokk	Wikidata
+gassanjunbeibboš	N		swe	stenknäck	Wikidata
+gassanjunbuokčá	N		est	vöötnokk-pütt	Wikidata
+gassanjunbuokčá	N		swe	tjocknäbbad dopping	Wikidata
+gassanjunni	N	nokkavarpunen	est	suurnokk-vint, suurnokk	Wikidata
+gassanjunni	N	nokkavarpunen	swe	stenknäck	Wikidata
+gassanjunruoššehas	N		est	võsa-roolind	Wikidata
+gassanjunruoššehas	N		swe	tjocknäbbad sångare	Wikidata
+gastinrássi	N	ojakärsämö	est	võsa-raudrohi	Wikidata
+gastinrássi	N	ojakärsämö	swe	nysört	Wikidata
+gastinurttas	N		swe	vit nysrot	Wikidata
+gatnaguoppar	N		est	kitsemampel	Wikidata
+gatnaguoppar	N		swe	rimskivling	Wikidata
+gazza	N	kynsi	est	küüs	NorthEuraLex
+gazza	N	kynsi	swe	fingernagel, nagel, klöv	NorthEuraLex
+gazzaloaŋka	N		est	haakjas vesitäht	Wikidata
+gazzaloaŋka	N		swe	klolånke	Wikidata
+geahčesuovvi	N		est	tähk-vesikuusk	Wikidata
+geahčesuovvi	N		swe	axslinga	Wikidata
+geahči	N	kärki	est	teravik	NorthEuraLex
+geahči	N	kärki	swe	spets	NorthEuraLex
+geahččat	V	katsoa	est	vaatama	NorthEuraLex
+geahččat	V	katsoa	swe	se på, betrakta, åse	NorthEuraLex
+geaidnu	N	tie	est	tee	NorthEuraLex
+geaidnu	N	tie	swe	väg	NorthEuraLex
+geaktu	N	kehto	est	häll, kätki	NorthEuraLex
+geaktu	N	kehto	swe	vagga	NorthEuraLex
+gearbmašdierral	N		est	harilik piimalill	Wikidata
+gearbmašdierral	N		swe	revormstörel	Wikidata
+gearbmašnjuovčča	N		est	harilik maokeel	Wikidata
+gearbmašnjuovčča	N		swe	ormtunga	Wikidata
+gearpmaš	N	käärme	est	uss	NorthEuraLex
+gearpmaš	N	käärme	swe	orm	NorthEuraLex
+gearpmašgoaskin	N		est	madukotkas	Wikidata
+gearpmašgoaskin	N		swe	ormörn	Wikidata
+geassefiski	N		est	kaarkollakas	Wikidata
+geassefiski	N		swe	bangyllen, sommargyllen	Wikidata
+geassegollet	N	kuhankeittäjä	est	peoleo	Wikidata
+geassegollet	N	kuhankeittäjä	swe	sommargylling	Wikidata
+geassemánnu	N	kesäkuu	est	juuni	NorthEuraLex
+geassemánnu	N	kesäkuu	swe	juni	NorthEuraLex
+geassi	N	kesä	est	suvi	NorthEuraLex
+geassi	N	kesä	swe	sommar	NorthEuraLex
+geassit	V	vetää	est	vedama, tõmbama	NorthEuraLex
+geassit	V	vetää	swe	dra	NorthEuraLex
+geatki	N	ahma	est	ahm, kaljukass	Wikidata
+geatki	N	ahma	swe	järv	Wikidata
+geavja	N	kahva	est	sang, käepide	NorthEuraLex
+geavja	N	kahva	swe	tag, handtag	NorthEuraLex
+geađgejorgu	N	karikukko	est	kivirullija	Wikidata
+geađgejorgu	N	karikukko	swe	roskarl	Wikidata
+geađgesiepman	N		est	suur rusujuur	Wikidata
+geađgesiepman	N		swe	stenfrö	Wikidata
+geađgečuolan	N	nokkavarpunen	est	suurnokk-vint, suurnokk	Wikidata
+geađgečuolan	N	nokkavarpunen	swe	stenknäck	Wikidata
+geađgi	N	kivi	est	kivi	NorthEuraLex
+geađgi	N	kivi	swe	sten	NorthEuraLex
+geaŧŧu	N	kehto	est	häll, kätki	NorthEuraLex
+geaŧŧu	N	kehto	swe	vagga	NorthEuraLex
+geažil	Po	vuoksi	est	tõttu, pärast	NorthEuraLex
+geažil	Po	vuoksi	swe	på grund av	NorthEuraLex
+geažutmiestta	N	näsiä	est	näsiniin, harilik näsiniin	Wikidata
+geažutmiestta	N	näsiä	swe	tibast	Wikidata
+geiget	V	ojentaa	est	andma, ulatama	NorthEuraLex
+geiget	V	ojentaa	swe	räcka	NorthEuraLex
+gieddebiellu	N		est	harilik kellukas	Wikidata
+gieddebiellu	N		swe	ängsklocka	Wikidata
+gieddedielkobeaiveloddi	N		est	harilik kannikesetäpik	Wikidata
+gieddedielkobeaiveloddi	N		swe	brunfläckig pärlemorfjäril	Wikidata
+gieddedáđir	N		swe	ormrot	Wikidata
+gieddegusaguoppar	N		est	lehmapuravik, lehmapäkk	Wikidata
+gieddegusaguoppar	N		swe	örsopp	Wikidata
+gieddehilsku	N	heinätähtimö	est	oras-tähthein	Wikidata
+gieddehilsku	N	heinätähtimö	swe	grässtjärnblomma	Wikidata
+gieddeidjadivri	N		swe	gaffelgräsfly	Wikidata
+gieddejuopmu	N	niittysuolaheinä	est	hapu oblikas	Wikidata
+gieddejuopmu	N	niittysuolaheinä	swe	ängssyra	Wikidata
+gieddelinta	N		est	narmasjumikas	Wikidata
+gieddelinta	N		swe	finnklint	Wikidata
+gieddeluovvaraš	N		est	humallutsern	Wikidata
+gieddeluovvaraš	N		swe	humlelusern	Wikidata
+gieddemuorji	N	ahomansikka	est	metsmaasikas	Wikidata
+gieddemuorji	N	ahomansikka	swe	smultron	Wikidata
+gieddemáđir	N	ahomatara	est	värvmadar	Wikidata
+gieddemáđir	N	ahomatara	swe	vitmåra	Wikidata
+giedderohkarássi	N		est	põldjumikas	Wikidata
+giedderohkarássi	N		swe	väddklint	Wikidata
+giedderuoššehas	N		est	padu-roolind	Wikidata
+giedderuoššehas	N		swe	fältsångare	Wikidata
+gieddesieđga	N	ahopaju	est	verkjas paju	Wikidata
+gieddesieđga	N	ahopaju	swe	ängsvide	Wikidata
+gieddesillan	N		est	harilik põisrohi	Wikidata
+gieddesillan	N		swe	smällglim	Wikidata
+gieddesuoidni	N	niittynurmikka	est	aasnurmikas	Wikidata
+gieddesuoidni	N	niittynurmikka	swe	ängsgröe	Wikidata
+gieddeteadjarássi	N		est	põldmailane	Wikidata
+gieddeteadjarássi	N		swe	fältveronika	Wikidata
+gieddeullu	N	luhtavilla	est	ahtalehine villpea	Wikidata
+gieddeullu	N	luhtavilla	swe	ängsull	Wikidata
+gieddeurttas	N		est	peetrileht	Wikidata
+gieddeurttas	N		swe	ängsvädd	Wikidata
+gieddeviola	N	keto-orvokki	est	aaskannike	Wikidata
+gieddeviola	N	keto-orvokki	swe	styvmorsviol	Wikidata
+gieddeávji	N	nurmirölli	est	kastehein, harilik kastehein	Wikidata
+gieddeávji	N	nurmirölli	swe	rödven	Wikidata
+giegabahtasihkku	N	käenpiika	est	väänkael	Wikidata
+giegabahtasihkku	N	käenpiika	swe	göktyta	Wikidata
+giegabiigá	N	käenpiika	est	väänkael	Wikidata
+giegabiigá	N	käenpiika	swe	göktyta	Wikidata
+giegacizáš	N	käenpiika	est	väänkael	Wikidata
+giegacizáš	N	käenpiika	swe	göktyta	Wikidata
+giegagáma	N		est	kaunis kuldking	Wikidata
+giegagáma	N		swe	guckusko	Wikidata
+giegaminta	N		est	harilik mägimünt	Wikidata
+giegaminta	N		swe	bergmynta	Wikidata
+gieganjuovčča	N	käenkaali	est	jänesekapsas, harilik jänesekapsas	Wikidata
+gieganjuovčča	N	käenkaali	swe	harsyra	Wikidata
+giegasáhpal	N		swe	gökärt, gökört	Wikidata
+giehka	N	käki	est	kägu	NorthEuraLex
+giehka	N	käki	swe	gök	NorthEuraLex
+giehpagusaguoppar	N		est	kirju puravik	Wikidata
+giehpagusaguoppar	N		swe	fläcksopp	Wikidata
+giehpavuonccis	N	nokikana	est	lauk	Wikidata
+giehpavuonccis	N	nokikana	swe	sothöna	Wikidata
+giehta	N	käsi	est	käsi	NorthEuraLex
+giehta	N	käsi	swe	hand	NorthEuraLex
+giehtaloahpu	N	kämmen	est	pihk	NorthEuraLex
+giehtaloahpu	N	kämmen	swe	handflata	NorthEuraLex
+gielká	N	kelkka	est	saan	NorthEuraLex
+gielká	N	kelkka	swe	släde	NorthEuraLex
+giella	N	kieli	est	keel	NorthEuraLex
+giella	N	kieli	swe	språk	NorthEuraLex
+gieračoavdda	N		est	süstjas võtmehein	Wikidata
+gieračoavdda	N		swe	topplåsbräken	Wikidata
+gierdat	V	kestää	est	taluma	NorthEuraLex
+gierdat	V	kestää	swe	tåla, uthärda	NorthEuraLex
+gierdofiehta	N		est	lannuvart	Wikidata
+gierdofiehta	N		swe	ringand	Wikidata
+gierdolieđđi	N	kehäkukka	est	saialill, harilik saialill	Wikidata
+gierdolieđđi	N	kehäkukka	swe	ringblomma	Wikidata
+gierdolivkkár	N		est	kaelus-kärbsenäpp	Wikidata
+gierdolivkkár	N		swe	halsbandsflugsnappare	Wikidata
+gierdonjunbáiski	N		est	vöötnokk-kajakas	Wikidata
+gierdonjunbáiski	N		swe	ringnäbbad mås	Wikidata
+gierdorásttis	N	sepelrastas	est	kaelusrästas	Wikidata
+gierdorásttis	N	sepelrastas	swe	ringtrast	Wikidata
+gierdosuovvi	N		est	männas-vesikuusk	Wikidata
+gierdosuovvi	N		swe	kransslinga	Wikidata
+gierdu	N	vanne	est	ring	NorthEuraLex
+gierdu	N	vanne	swe	krets, cirkel	NorthEuraLex
+giessat	V	kääriä	est	sisse mähkima	NorthEuraLex
+giessat	V	kääriä	swe	slå in, veckla in	NorthEuraLex
+gieđbmi	N	kattila	est	pada	NorthEuraLex
+gieđbmi	N	kattila	swe	kittel	NorthEuraLex
+gihppu	N	nippu	est	kimp	NorthEuraLex
+gihppu	N	nippu	swe	bunt, knippa	NorthEuraLex
+gii	Pron	kuka	est	kes	NorthEuraLex
+gii	Pron	kuka	swe	vem	NorthEuraLex
+gildit	V	kiiltää	est	läikimä	NorthEuraLex
+gildit	V	kiiltää	swe	glimma	NorthEuraLex
+giljobaš	N	kiljuhanhi	est	väike-laukhani	Wikidata
+giljobaš	N	kiljuhanhi	swe	fjällgås	Wikidata
+gilli	N	kylä	est	küla	NorthEuraLex
+gilli	N	kylä	swe	by	NorthEuraLex
+gilljočearret	N	räyskä	est	räusk, räusktiir	Wikidata
+gilljočearret	N	räyskä	swe	skräntärna	Wikidata
+gilvvakrássa	N		est	salatkress	Wikidata
+gilvvakrássa	N		swe	smörgåskrasse	Wikidata
+gilvvalupiidna	N		est	hulgalehine lupiin	Wikidata
+gilvvalupiidna	N		swe	blomsterlupin	Wikidata
+girdihávvar	N	hukkakaura	est	tuulekaer	Wikidata
+girdihávvar	N	hukkakaura	swe	flyghavre	Wikidata
+girdit	V	lentää	est	lendama	NorthEuraLex
+girdit	V	lentää	swe	flyga	NorthEuraLex
+girjegorddet	N	kirjokorte	est	liivosi	Wikidata
+girjegorddet	N	kirjokorte	swe	smalfräken	Wikidata
+girjegárremas	N		est	kirju kõrvik	Wikidata
+girjegárremas	N		swe	hampdån	Wikidata
+girjehaŋŋá	N		est	kärestikuaul	Wikidata
+girjehaŋŋá	N		swe	strömand	Wikidata
+girjelukti	N		swe	fjällstarr	Wikidata
+girjeluossa	N	kirjolohi	est	vikerforell	Wikidata
+girjeluossa	N	kirjolohi	swe	regnbågsöring	Wikidata
+girjeruossanjunni	N		est	vööt-käbilind	Wikidata
+girjeruossanjunni	N		swe	bändelkorsnäbb	Wikidata
+girječiksa	N		est	kuupart	Wikidata
+girječiksa	N		swe	gulkindad kricka	Wikidata
+girji	N	kirja	est	raamat	NorthEuraLex
+girji	N	kirja	swe	bok	NorthEuraLex
+girjái	A	kirjava	est	kirju, värviline	NorthEuraLex
+girjái	A	kirjava	swe	brokig	NorthEuraLex
+girku	N	kirkko	est	kirik	NorthEuraLex
+girku	N	kirkko	swe	kyrka	NorthEuraLex
+giron	N	kiiruna	est	lumepüü	Wikidata
+giron	N	kiiruna	swe	fjällripa	Wikidata
+gironbiellu	N		swe	fjällklocka	Wikidata
+girondáđir	N		swe	dvärgsyra	Wikidata
+gironlasta	N	vaivaispaju	swe	dvärgvide	Wikidata
+givssas	A	kypsä	est	küps	NorthEuraLex
+givssas	A	kypsä	swe	mogen	NorthEuraLex
+giđđa	N	kevät	est	kevad	NorthEuraLex
+giđđa	N	kevät	swe	vår	NorthEuraLex
+giđđaboallu	N	sinirikko	swe	purpurbräcka	Wikidata
+giđđadivgarássi	N	kielo	est	maikelluke, harilik maikelluke	Wikidata
+giđđadivgarássi	N	kielo	swe	liljekonvalj	Wikidata
+giđđafiskesrássi	N		est	kuldtulikas	Wikidata
+giđđafiskesrássi	N		swe	majsmörblomma	Wikidata
+giđđagazzabađvi	N		est	varakevadik	Wikidata
+giđđagazzabađvi	N		swe	nagelört	Wikidata
+giđđagiilu	N		est	karvane piiphein	Wikidata
+giđđagiilu	N		swe	vårfryle	Wikidata
+giđđalávki	N		est	kollane kuldtäht	Wikidata
+giđđalávki	N		swe	vårlök	Wikidata
+giđđasiekkesrássi	N		est	vahelmine lõokannus	Wikidata
+giđđasiekkesrássi	N		swe	smånunneört	Wikidata
+giđđasuorbmarássi	N		est	mägimaran	Wikidata
+giđđasuorbmarássi	N		swe	vårfingerört	Wikidata
+giđđasáhpal	N		est	kevadine kurelääts, kevadine seahernes	Wikidata
+giđđasáhpal	N		swe	gökeböxer, gökemat	Wikidata
+giđđasáhpánrássi	N		est	kevad-kadakkaer	Wikidata
+giđđasáhpánrássi	N		swe	vårarv	Wikidata
+giđđačalbmi	N	kevätesikko	est	nurmenukk, harilik nurmenukk	Wikidata
+giđđačalbmi	N	kevätesikko	swe	gullviva, yxlägg	Wikidata
+goabbatlasta	N		swe	krusbräken	Wikidata
+goaikkanas	N	pisara	est	tilk	NorthEuraLex
+goaikkanas	N	pisara	swe	dropper	NorthEuraLex
+goaivu	N	lapio	est	labidas, kühvel	NorthEuraLex
+goaivu	N	lapio	swe	spade, skovel, skyffel	NorthEuraLex
+goaivut	V	kaivaa	est	kaevama	NorthEuraLex
+goaivut	V	kaivaa	swe	gräva	NorthEuraLex
+goaktil	N	viiriäinen	est	põldvutt	Wikidata
+goaktil	N	viiriäinen	swe	vaktel	Wikidata
+goallut	V	palella	est	külmetada	NorthEuraLex
+goallut	V	palella	swe	frysa	NorthEuraLex
+goalmmát	A	kolmas	est	kolmas	NorthEuraLex
+goalmmát	A	kolmas	swe	tredje	NorthEuraLex
+goalšoruoššehas	N		est	kõrkja-roolind	Wikidata
+goalšoruoššehas	N		swe	sävsångare	Wikidata
+goarpa	N	korppi	est	ronk	Wikidata
+goarpa	N	korppi	swe	korp	Wikidata
+goarrut	V	ommella	est	õmblema	NorthEuraLex
+goarrut	V	ommella	swe	sy	NorthEuraLex
+goaski	N	täti	est	tädi	NorthEuraLex
+goaski	N	täti	swe	tant	NorthEuraLex
+goaskin	N	kotka	est	kotkas	NorthEuraLex
+goaskin	N	kotka	swe	örn	NorthEuraLex
+goaskinboaimmáš	N		est	stepiviu	Wikidata
+goaskinboaimmáš	N		swe	örnvråk	Wikidata
+goddit	V	tappaa	est	tapma, surmama	NorthEuraLex
+goddit	V	tappaa	swe	döda	NorthEuraLex
+gohpi	N	kuoppa	est	kaevand	NorthEuraLex
+gohpi	N	kuoppa	swe	grop	NorthEuraLex
+gohppu	N	kuppi	est	tass	NorthEuraLex
+gohppu	N	kuppi	swe	kopp	NorthEuraLex
+goikat	V	kuivua	est	kuivama	NorthEuraLex
+goikat	V	kuivua	swe	torka	NorthEuraLex
+goikkis	A	kuiva	est	kuiv	NorthEuraLex
+goikkis	A	kuiva	swe	torr	NorthEuraLex
+gokčat	V	peittää	est	katma, kaanetama, kinni katma	NorthEuraLex
+gokčat	V	peittää	swe	täcka, betäcka	NorthEuraLex
+gokšesgazzabađvi	N		swe	blekdraba	Wikidata
+gokšessieđga	N		swe	blekvide	Wikidata
+gokšessuovvi	N		swe	knoppslinga	Wikidata
+golbma	Num	kolme	est	kolm	NorthEuraLex
+golbma	Num	kolme	swe	tre	NorthEuraLex
+golbmalogi	Num	kolmekymmentä	est	kolmkümmend	NorthEuraLex
+golbmalogi	Num	kolmekymmentä	swe	trettio	NorthEuraLex
+golbmasuoratrássi	N		swe	dvärgfingerört	Wikidata
+golgat	V	virrata	est	voolama	NorthEuraLex
+golgat	V	virrata	swe	forsa, strömma	NorthEuraLex
+golggotmánnu	N	lokakuu	est	oktoober	NorthEuraLex
+golggotmánnu	N	lokakuu	swe	oktober	NorthEuraLex
+gollat	V	kulua	est	mööduma	NorthEuraLex
+gollat	V	kulua	swe	förgå	NorthEuraLex
+gollebaikačurut	N		est	harilik roojakärbes	Wikidata
+gollebaikačurut	N		swe	dyngfluga	Wikidata
+gollebeibboš	N	tikli	est	ohakalind	Wikidata
+gollebeibboš	N	tikli	swe	steglits	Wikidata
+gollegahpir	N		est	pöialpoiss	Wikidata
+gollegahpir	N		swe	kungsfågel	Wikidata
+gollegazzabađvi	N		swe	gulldraba	Wikidata
+gollenarti	N	kultarikko	swe	gullbräcka	Wikidata
+gollerássi	N	rentukka	est	varsakabi, harilik varsakabi	Wikidata
+gollerássi	N	rentukka	swe	kabbleka	Wikidata
+gollečehpor	N		swe	gullkrage	Wikidata
+golli	N	kulta	est	kuld	NorthEuraLex
+golli	N	kulta	swe	guld	NorthEuraLex
+gonagas	N	kuningas	est	kuningas	NorthEuraLex
+gonagas	N	kuningas	swe	kung, konung	NorthEuraLex
+gonagasbaika	N		swe	broskkrös	Wikidata
+gonagaslastavizar	N		est	kuld-lehelind	Wikidata
+gonagaslastavizar	N		swe	kungsfågelsångare	Wikidata
+gonagasčearret	N		est	kuningtiir	Wikidata
+gonagasčearret	N		swe	kungstärna	Wikidata
+gordnecihci	N	harmaasirkku	est	halltsiitsitaja	Wikidata
+gordnecihci	N	harmaasirkku	swe	kornsparv	Wikidata
+gordnecizáš	N		est	halltsiitsitaja	Wikidata
+gordnecizáš	N		swe	kornsparv	Wikidata
+gordnelukti	N		est	hirsstarn	Wikidata
+gordnelukti	N		swe	hirsstarr	Wikidata
+gordni	N	jyvä	est	iva, tera	NorthEuraLex
+gordni	N	jyvä	swe	korn	NorthEuraLex
+gorgesákta	N		est	kuninghahk	Wikidata
+gorgesákta	N		swe	praktejder	Wikidata
+gos	Adv	missä	est	kus	NorthEuraLex
+gos	Adv	missä	swe	var	NorthEuraLex
+gossat	V	yskiä	est	köhima	NorthEuraLex
+gossat	V	yskiä	swe	hosta	NorthEuraLex
+gotka	N	muurahainen	est	sipelgas	NorthEuraLex
+gotka	N	muurahainen	swe	myra	NorthEuraLex
+gottebiellu	N		est	kerakellukas	Wikidata
+gottebiellu	N		swe	byaskvaller, toppklocka	Wikidata
+gottesáhpal	N	peuranvirna	swe	isvedel	Wikidata
+govdalasta	N	piharatamo	est	suur teeleht	Wikidata
+govdalasta	N	piharatamo	swe	groblad	Wikidata
+govdat	A	leveä	est	lai	NorthEuraLex
+govdat	A	leveä	swe	bred	NorthEuraLex
+govdašlubborássi	N		est	laialehine hundinui	Wikidata
+govdašlubborássi	N		swe	bredkaveldun	Wikidata
+govva	N	kuva	est	pilt	NorthEuraLex
+govva	N	kuva	swe	bild	NorthEuraLex
+gođđit	V	kutoa	est	kuduma	NorthEuraLex
+gođđit	V	kutoa	swe	sticka	NorthEuraLex
+gožubuokčá	N	mustakaulauikku	est	mustkael-pütt	Wikidata
+gožubuokčá	N	mustakaulauikku	swe	svarthalsad dopping	Wikidata
+gožulukti	N		swe	sotstarr	Wikidata
+gožusoadjabáiski	N		est	randkajakas	Wikidata
+gožusoadjabáiski	N		swe	sotvingad mås	Wikidata
+guhkesbađošbeibboš	N		est	sabaleevike	Wikidata
+guhkesbađošbeibboš	N		swe	långstjärtad rosenfink	Wikidata
+guhkesjuolviroš	N		est	pikkjalg-rüdi	Wikidata
+guhkesjuolviroš	N		swe	styltsnäppa	Wikidata
+guhkesnjunrivohaš	N		est	tundra-neppvigle	Wikidata
+guhkesnjunrivohaš	N		swe	större beckasinsnäppa	Wikidata
+guhkesoailukti	N		est	pikk tarn	Wikidata
+guhkesoailukti	N		swe	rankstarr	Wikidata
+guhkesvihti	N	pitkälehtivita	est	pikk penikeel	Wikidata
+guhkesvihti	N	pitkälehtivita	swe	långnate	Wikidata
+guhkki	A	pitkä	est	pikk	NorthEuraLex
+guhkki	A	pitkä	swe	lång	NorthEuraLex
+guhkkodat	N	pituus	est	pikkus	NorthEuraLex
+guhkkodat	N	pituus	swe	längd	NorthEuraLex
+guhkolašpárra	N		est	suur käopõll	Wikidata
+guhkolašpárra	N		swe	tvåblad	Wikidata
+guhká	Adv	kauan	est	kaua	NorthEuraLex
+guhká	Adv	kauan	swe	länge	NorthEuraLex
+guhte	Pron	kuka	est	kes	NorthEuraLex
+guhte	Pron	kuka	swe	vem	NorthEuraLex
+guhtta	Num	kuusi	est	kuus	NorthEuraLex
+guhtta	Num	kuusi	swe	sex	NorthEuraLex
+guhttalogi	Num	kuusikymmentä	est	kuuskümmend	NorthEuraLex
+guhttalogi	Num	kuusikymmentä	swe	sextio	NorthEuraLex
+guldalit	V	kuunnella	est	kuulama	NorthEuraLex
+guldalit	V	kuunnella	swe	höra på, lyssna till	NorthEuraLex
+gulgesalitcearki	N		swe	polarblågull	Wikidata
+gullat	V	kuulla	est	kuulma, üle kuulama	NorthEuraLex
+gullat	V	kuulla	swe	höra, få veta, förnimma	NorthEuraLex
+gumpe	N	susi	est	hunt	Wikidata
+gumpe	N	susi	swe	gråvarg, ulv	Wikidata
+gumpejeagil	N		swe	varglav	Wikidata
+gumpeskálžu	N		swe	purpursnäcka	Wikidata
+guoddit	V	kantaa	est	kandma	NorthEuraLex
+guoddit	V	kantaa	swe	bära	NorthEuraLex
+guoddá	N	patja	est	padi	NorthEuraLex
+guoddá	N	patja	swe	dyna, kudde	NorthEuraLex
+guodjavizar	N	rytikerttunen	est	tiigi-roolind	Wikidata
+guodjavizar	N	rytikerttunen	swe	rörsångare	Wikidata
+guohcadaŋas	N	suopursu	est	sookail	Wikidata
+guohcadaŋas	N	suopursu	swe	skvattram	Wikidata
+guohcagit	V	mädäntyä	est	mädanema	NorthEuraLex
+guohcagit	V	mädäntyä	swe	ruttna	NorthEuraLex
+guohcarássi	N	suopursu	est	sookail	Wikidata
+guohcarássi	N	suopursu	swe	skvattram	Wikidata
+guohtun	N	laidun	est	karjamaa	NorthEuraLex
+guohtun	N	laidun	swe	bete	NorthEuraLex
+guoikgáhrit	N	koskikara	est	vesipapp	Wikidata
+guoikgáhrit	N	koskikara	swe	strömstare	Wikidata
+guokte	Num	kaksi	est	kaks	NorthEuraLex
+guokte	Num	kaksi	swe	två	NorthEuraLex
+guoktelogi	Num	kaksikymmentä	est	kakskümmend	NorthEuraLex
+guoktelogi	Num	kaksikymmentä	swe	tjugo	NorthEuraLex
+guoktenuppelohkái	Num	kaksitoista	est	kaksteist	NorthEuraLex
+guoktenuppelohkái	Num	kaksitoista	swe	tolv	NorthEuraLex
+guolbabalsamraski	N		est	näsariisikas	Wikidata
+guolbabalsamraski	N		swe	mörk kokosriska	Wikidata
+guolbbadilla	N		est	harilik müürlook	Wikidata
+guolbbadilla	N		swe	backtrav	Wikidata
+guolbbafiskesrássi	N		est	mitmeõiene tulikas	Wikidata
+guolbbafiskesrássi	N		swe	backsmörblomma	Wikidata
+guolbbagorddet	N	kangaskorte	est	raudosi	Wikidata
+guolbbagorddet	N	kangaskorte	swe	skavfräken	Wikidata
+guolbbajuopmu	N	ahosuolaheinä	est	väike oblikas	Wikidata
+guolbbajuopmu	N	ahosuolaheinä	swe	bergsyra	Wikidata
+guolbbanásti	N	metsätähti	est	laanelill, harilik laanelill	Wikidata
+guolbbanásti	N	metsätähti	swe	skogsstjärna	Wikidata
+guolbbasmierra	N		est	tuhmuv pilvik	Wikidata
+guolbbasmierra	N		swe	tegelkremla	Wikidata
+guolbbaviroš	N	lapinsirri	est	värbrüdi	Wikidata
+guolbbaviroš	N	lapinsirri	swe	mosnäppa	Wikidata
+guolgabullelasta	N		est	hatune kukehari	Wikidata
+guolgabullelasta	N		swe	klibbig fetknopp	Wikidata
+guolgaráktodealgi	N		est	ida-kiviürt	Wikidata
+guolgaráktodealgi	N		swe	hällebräken	Wikidata
+guollečearret	N	kalatiira	est	jõgitiir	Wikidata
+guollečearret	N	kalatiira	swe	fisktärna	Wikidata
+guolli	N	kala	est	kala	NorthEuraLex
+guolli	N	kala	swe	fisk	NorthEuraLex
+guoládagahilsku	N		swe	kolastjärnblomma	Wikidata
+guoládagaspiinnut	N		est	salu-ristirohi	Wikidata
+guolástit	V	kalastaa	est	kalastama, kala püüdma	NorthEuraLex
+guolástit	V	kalastaa	swe	fiska	NorthEuraLex
+guoppar	N	sieni	est	seen	NorthEuraLex
+guoppar	N	sieni	swe	svamp	NorthEuraLex
+guorbmi	N	kuorma	est	koorem	NorthEuraLex
+guorbmi	N	kuorma	swe	last, börda	NorthEuraLex
+guorga	N	kurki	est	kurg	NorthEuraLex
+guorga	N	kurki	swe	trana	NorthEuraLex
+guorus	A	tyhjä	est	tühi	NorthEuraLex
+guorus	A	tyhjä	swe	tom	NorthEuraLex
+guoskat	V	koskea	est	riivama, puudutama	NorthEuraLex
+guoskat	V	koskea	swe	beröra	NorthEuraLex
+guoskkahit	V	koskettaa	est	riivama, puudutama	NorthEuraLex
+guoskkahit	V	koskettaa	swe	beröra	NorthEuraLex
+guossabáhcatloddi	N	pikkukäpylintu	est	kuuse-käbilind	Wikidata
+guossabáhcatloddi	N	pikkukäpylintu	swe	mindre korsnäbb	Wikidata
+guossagaccet	N	hömötiainen	est	põhjatihane	Wikidata
+guossagaccet	N	hömötiainen	swe	talltita	Wikidata
+guossamieskaguoppar	N		est	suits-kollanutt	Wikidata
+guossamieskaguoppar	N		swe	rökslöjskivling	Wikidata
+guossaruossanjunni	N	pikkukäpylintu	est	kuuse-käbilind	Wikidata
+guossaruossanjunni	N	pikkukäpylintu	swe	mindre korsnäbb	Wikidata
+guossarássi	N	metsäkorte	est	metsosi	Wikidata
+guossarássi	N	metsäkorte	swe	skogsfräken	Wikidata
+guossavizar	N	tiltaltti	est	väike-lehelind	Wikidata
+guossavizar	N	tiltaltti	swe	gransångare	Wikidata
+guossi	N	vieras	est	külaline	NorthEuraLex
+guossi	N	vieras	swe	gäst	NorthEuraLex
+guottánlieđđi	N		est	karvane tondipea	Wikidata
+guottánlieđđi	N		swe	rysk drakblomma	Wikidata
+guovlu	N	seutu	est	ümbrus	NorthEuraLex
+guovlu	N	seutu	swe	trakt	NorthEuraLex
+guovssat	N	kuukkeli	est	laanenäär	Wikidata
+guovssat	N	kuukkeli	swe	lavskrika	Wikidata
+guovssoloddi	N	punarinta	est	punarind	Wikidata
+guovssoloddi	N	punarinta	swe	rödhake	Wikidata
+guovvamánnu	N	helmikuu	est	veebruar	NorthEuraLex
+guovvamánnu	N	helmikuu	swe	februari	NorthEuraLex
+guovža	N	karhu	est	karu	NorthEuraLex
+guovža	N	karhu	swe	björn	NorthEuraLex
+guovžžaleagga	N	karhunruoho	swe	björnbrodd	Wikidata
+guođđit	V	jättää	est	jätma, maha jätma	NorthEuraLex
+guođđit	V	jättää	swe	lämna, efterlämna, överge	NorthEuraLex
+guppolsuoidni	N		est	aas-rebasesaba	Wikidata
+guppolsuoidni	N		swe	ängskavle	Wikidata
+gurut	A	vasen	est	vasak	NorthEuraLex
+gurut	A	vasen	swe	vänster	NorthEuraLex
+gusarássi	N	rentukka	est	varsakabi, harilik varsakabi	Wikidata
+gusarássi	N	rentukka	swe	kabbleka	Wikidata
+gusaskálžu	N	islanninsimpukka	swe	islandsmussla	Wikidata
+gussa	N	lehmä	est	lehm	NorthEuraLex
+gussa	N	lehmä	swe	ko	NorthEuraLex
+gussagoalsi	N	isokoskelo	est	jääkoskel	Wikidata
+gussagoalsi	N	isokoskelo	swe	storskrake	Wikidata
+gussaháigir	N		est	veisehaigur	Wikidata
+gussaháigir	N		swe	kohäger	Wikidata
+gutna	N	tuhka	est	tuhk	NorthEuraLex
+gutna	N	tuhka	swe	aska	NorthEuraLex
+guttocatna	N		est	kännupess	Wikidata
+guttocatna	N		swe	klibbticka	Wikidata
+guvgesruošši	N		swe	lapprör	Wikidata
+guškil	N	kuovi	est	suurkoovitaja	Wikidata
+guškil	N	kuovi	swe	storspov	Wikidata
+guškilviroš	N		est	kõvernokk-rüdi	Wikidata
+guškilviroš	N		swe	spovsnäppa	Wikidata
+guškkástat	N	pikkukuovi	est	väikekoovitaja	Wikidata
+guškkástat	N	pikkukuovi	swe	småspov	Wikidata
+gáddefiskesrássi	N		est	kaartulikas	Wikidata
+gáddefiskesrássi	N		swe	strandranunkel	Wikidata
+gáddefiski	N	rantakanankaali	est	püstkollakas	Wikidata
+gáddefiski	N	rantakanankaali	swe	strandgyllen	Wikidata
+gáddeguoita	N		est	liiv-vareskaer	Wikidata
+gáddeguoita	N		swe	strandråg	Wikidata
+gáddeheavdni	N		est	hiidämblik	Wikidata
+gáddeheavdni	N		swe	kärrspindel	Wikidata
+gáddejuopmu	N	vesihierakka	est	vesioblikas	Wikidata
+gáddejuopmu	N	vesihierakka	swe	hästskräppa	Wikidata
+gáddekrássa	N		est	metskerss	Wikidata
+gáddekrássa	N		swe	strandfräne	Wikidata
+gáddelukti	N		est	põhjatarn	Wikidata
+gáddelukti	N		swe	norskstarr	Wikidata
+gáddenjomot	N		est	rannikas	Wikidata
+gáddenjomot	N		swe	strandkrypa	Wikidata
+gádderuosta	N	punakko	swe	svarthö	Wikidata
+gádderuvsu	N	metsäruusu	est	mets-kibuvits	Wikidata
+gádderuvsu	N	metsäruusu	swe	kanelros	Wikidata
+gáddeskirvi	N		est	hallkibu, kibutilder	Wikidata
+gáddeskirvi	N		swe	tereksnäppa	Wikidata
+gáddesuoidni	N	rantanurmikka	est	soonurmikas	Wikidata
+gáddesuoidni	N	rantanurmikka	swe	sengröe	Wikidata
+gáddesáltton	N		est	meri-nadahein	Wikidata
+gáddesáltton	N		swe	revigt saltgräs	Wikidata
+gáddeviroš	N	rantasipi	est	vihitaja	Wikidata
+gáddeviroš	N	rantasipi	swe	drillsnäppa	Wikidata
+gáddevitku	N	rantatädyke	est	pikalehine mailane	Wikidata
+gáddevitku	N	rantatädyke	swe	strandveronika	Wikidata
+gáddečikŋa	N		est	silmjärvikas	Wikidata
+gáddečuovgi	N	ranta-alpi	est	metsvits, harilik metsvits	Wikidata
+gáddečuovgi	N	ranta-alpi	swe	strandlysing, vanlig lysing	Wikidata
+gáddi	N	ranta	est	kallas	NorthEuraLex
+gáddi	N	ranta	swe	strand	NorthEuraLex
+gádjut	V	pelastaa	est	päästma	NorthEuraLex
+gádjut	V	pelastaa	swe	rädda	NorthEuraLex
+gáhkkor	N	kaakkuri	est	punakurk-kaur	Wikidata
+gáhkkor	N	kaakkuri	swe	smålom	Wikidata
+gáhttakrássa	N		est	haisev kress	Wikidata
+gáhttakrássa	N		swe	gatkrassing	Wikidata
+gáhttu	N	katto	est	katus	NorthEuraLex
+gáhttu	N	katto	swe	tak	NorthEuraLex
+gáibi	N	leuka	est	lõug	NorthEuraLex
+gáibi	N	leuka	swe	haka	NorthEuraLex
+gáicanjávvi	N		est	harilik piimjuur	Wikidata
+gáicanjávvi	N		swe	ängshaverrot, ängshavrerot	Wikidata
+gáiccabiellu	N		est	kurekellukas	Wikidata
+gáiccabiellu	N		swe	knölklocka	Wikidata
+gáiccanjunni	N		est	harilik tihashein	Wikidata
+gáiccanjunni	N		swe	frossört, getnos	Wikidata
+gáiccaseamu	N		est	jusshein	Wikidata
+gáiccaseamu	N		swe	stagg	Wikidata
+gáiru	N	merilokki	est	merikajakas	Wikidata
+gáiru	N	merilokki	swe	havstrut	Wikidata
+gáiságazzabađvi	N		swe	blockdraba	Wikidata
+gáivo	N	kaivo	est	kaev	NorthEuraLex
+gáivo	N	kaivo	swe	brunn	NorthEuraLex
+gálbberássi	N	ruusujuuri	est	roosilõhnaline kuldjuur	Wikidata
+gálbberássi	N	ruusujuuri	swe	rosenrot	Wikidata
+gáldohilsku	N		est	oja-tähthein	Wikidata
+gáldu	N	lähde	est	allikas	NorthEuraLex
+gáldu	N	lähde	swe	källa	NorthEuraLex
+gálkagáiski	N		est	paas-kolmissõnajalg	Wikidata
+gálkagáiski	N		swe	kalkbräken	Wikidata
+gállabeaiveloddi	N	kaaliperhonen	est	suur-kapsaliblikas	Wikidata
+gállabeaiveloddi	N	kaaliperhonen	swe	kålfjäril	Wikidata
+gállajeađjá	N	kaalivalvatti	est	piimohakas, harilik piimohakas	Wikidata
+gállajeađjá	N	kaalivalvatti	swe	kålmolke	Wikidata
+gállu	N	otsa	est	otsmik	NorthEuraLex
+gállu	N	otsa	swe	panna	NorthEuraLex
+gálvu	N	tavara	est	kaup	NorthEuraLex
+gálvu	N	tavara	swe	vara	NorthEuraLex
+gáma	N	kenkä	est	king	NorthEuraLex
+gáma	N	kenkä	swe	sko	NorthEuraLex
+gámasuoinlukti	N		est	vesitarn	Wikidata
+gámasuoinlukti	N		swe	norrlandsstarr	Wikidata
+gánda	N	poika	est	poiss	NorthEuraLex
+gánda	N	poika	swe	pojke	NorthEuraLex
+gáranasruito	N		swe	ätlig sjöborre	Wikidata
+gárdegearvil	N		est	aed-harakputk	Wikidata
+gárdegearvil	N		swe	dansk körvel	Wikidata
+gárdevuolpu	N		est	pigahambune kortsleht	Wikidata
+gárdevuolpu	N		swe	ängsdaggkåpa	Wikidata
+gárggogoalsi	N	uivelo	est	väikekoskel	Wikidata
+gárggogoalsi	N	uivelo	swe	salskrake	Wikidata
+gárggolukti	N		swe	staggstarr	Wikidata
+gárggoáhkabiddu	N		swe	bergsimpa	Wikidata
+gárjamuorji	N		est	harilik leesikas	Wikidata
+gárjamuorji	N		swe	mjölon	Wikidata
+gárjilruvsu	N		est	nõeljaogane kibuvits	Wikidata
+gárjilruvsu	N		swe	finnros	Wikidata
+gárrat	V	sitoa	est	siduma	NorthEuraLex
+gárrat	V	sitoa	swe	binda	NorthEuraLex
+gárvenat	N	kumina	est	köömen, harilik köömen	Wikidata
+gárvenat	N	kumina	swe	kummin	Wikidata
+gárvodit	V	pukeutua	est	riietuma	NorthEuraLex
+gárvodit	V	pukeutua	swe	klä på sig	NorthEuraLex
+gáskit	V	purra	est	purema, hammustama	NorthEuraLex
+gáskit	V	purra	swe	bita	NorthEuraLex
+gáskálas	N	nokkonen	est	kõrvenõges	Wikidata
+gáskálas	N	nokkonen	swe	brännässla	Wikidata
+gáskálasbeaiveloddi	N	nokkosperhonen	est	koerliblikas	Wikidata
+gáskálasbeaiveloddi	N	nokkosperhonen	swe	nässelfjäril	Wikidata
+gávcci	Num	kahdeksan	est	kaheksa	NorthEuraLex
+gávcci	Num	kahdeksan	swe	åtta	NorthEuraLex
+gávccilogi	Num	kahdeksankymmentä	est	kaheksakümmend	NorthEuraLex
+gávccilogi	Num	kahdeksankymmentä	swe	åttio	NorthEuraLex
+gávdnasat	N	nauru	est	naer	NorthEuraLex
+gávdnasat	N	nauru	swe	åtlöje	NorthEuraLex
+gávdnat	V	löytää	est	leidma	NorthEuraLex
+gávdnat	V	löytää	swe	finna	NorthEuraLex
+gávpi	N	kauppa	est	pood, kauplus	NorthEuraLex
+gávpi	N	kauppa	swe	affär	NorthEuraLex
+gávpot	N	kaupunki	est	linn	NorthEuraLex
+gávpot	N	kaupunki	swe	stad	NorthEuraLex
+haddi	N	hinta	est	hind	NorthEuraLex
+haddi	N	hinta	swe	pris	NorthEuraLex
+haŋŋá	N	alli	est	aul	Wikidata
+haŋŋá	N	alli	swe	alfågel	Wikidata
+headju	A	heikko	est	halb	NorthEuraLex
+headju	A	heikko	swe	dålig	NorthEuraLex
+heartalukti	N		est	ojatarn	Wikidata
+heartalukti	N		swe	ärtstarr	Wikidata
+heartapárra	N		est	väike käopõll	Wikidata
+heartapárra	N		swe	spindelblomster, tvåblad	Wikidata
+heartavizar	N	hernekerttu	est	väike-põõsalind	Wikidata
+heartavizar	N	hernekerttu	swe	ärtsångare	Wikidata
+heasttagazzarássi	N	leskenlehti	est	paiseleht	Wikidata
+heasttagazzarássi	N	leskenlehti	swe	hästhov	Wikidata
+heavdni	N	hämähäkki	est	ämblik	NorthEuraLex
+heavdni	N	hämähäkki	swe	spindel	NorthEuraLex
+heavuš	N	hevonen	est	hobune	NorthEuraLex
+heavuš	N	hevonen	swe	häst	NorthEuraLex
+heavušdaŋas	N	kanerva	est	kanarbik	Wikidata
+heavušdaŋas	N	kanerva	swe	ljung	Wikidata
+heaŋggolieđga	N	nuokkutalvikki	est	lakkleht, harilik lakkleht	Wikidata
+heaŋggolieđga	N	nuokkutalvikki	swe	björkpyrola	Wikidata
+heaŋggosuoidni	N		swe	hänggräs	Wikidata
+heaŋgát	V	riippua	est	rippuma	NorthEuraLex
+heaŋgát	V	riippua	swe	hänga	NorthEuraLex
+heittot	A	heikko	est	halb	NorthEuraLex
+heittot	A	heikko	swe	dålig	NorthEuraLex
+herskogusaguoppar	N		est	harilik kivipuravik	Wikidata
+herskogusaguoppar	N		swe	stensopp	Wikidata
+hesperis	N		est	harilik öölill	Wikidata
+hesperis	N		swe	hesperis	Wikidata
+heŋget	V	ripustaa	est	riputama	NorthEuraLex
+heŋget	V	ripustaa	swe	hänga, hänga upp	NorthEuraLex
+hildolukti	N		swe	isstarr	Wikidata
+hildonarti	N		est	püstkivirik	Wikidata
+hildonarti	N		swe	klippbräcka	Wikidata
+hildu	N	hylly	est	riiul	NorthEuraLex
+hildu	N	hylly	swe	hylla	NorthEuraLex
+hoahkka	N	piikkihai	est	ogahai, harilik ogahai	Wikidata
+hoahkka	N	piikkihai	swe	pigghaj	Wikidata
+hoapmir	N	sillihai	est	heeringahai, harilik heeringahai	Wikidata
+hoapmir	N	sillihai	swe	håbrand, sillhaj	Wikidata
+hoaššacihci	N	pajusirkku	est	rootsiitsitaja	Wikidata
+hoaššacihci	N	pajusirkku	swe	sävsparv	Wikidata
+hoaššaháigir	N	kaulushaikara	est	hüüp	Wikidata
+hoaššaháigir	N	kaulushaikara	swe	rördrom	Wikidata
+holvut	V	ulvoa	est	uluma	NorthEuraLex
+holvut	V	ulvoa	swe	yla, tjuta	NorthEuraLex
+hombil	N	humala	est	humal, harilik humal	Wikidata
+hombil	N	humala	swe	humle	Wikidata
+horbmá	N	maitohorsma	est	ahtaleheline põdrakanep, ahtalehine põdrakanep	Wikidata
+horbmá	N	maitohorsma	swe	abragärest, almecke	Wikidata
+hurri	N	teeri	est	teder	Wikidata
+hurri	N	teeri	swe	orre	Wikidata
+huvlučurut	N		swe	humleblomfluga	Wikidata
+huškut	V	lyödä	est	lööma	NorthEuraLex
+huškut	V	lyödä	swe	slå	NorthEuraLex
+hádja	N	haju	est	lõhn	NorthEuraLex
+hádja	N	haju	swe	lukt	NorthEuraLex
+hádjaguoppar	N		est	männiheinik	Wikidata
+hádjaguoppar	N		swe	goliatmusseron	Wikidata
+hádjamáđir	N		est	lõhnav madar	Wikidata
+hádjamáđir	N		swe	myskmadra	Wikidata
+hádjarássi	N	mesiangervo	est	angervaks, harilik angervaks	Wikidata
+hádjarássi	N	mesiangervo	swe	älggräs	Wikidata
+háiskážir	N		swe	fjällvårbrodd	Wikidata
+háisoalitrássi	N		est	haisev kurereha	Wikidata
+háisoalitrássi	N		swe	stinknäva	Wikidata
+hálbi	A	halpa	est	odav	NorthEuraLex
+hálbi	A	halpa	swe	billig	NorthEuraLex
+hálddašit	V	hallita	est	valitsema	NorthEuraLex
+hálddašit	V	hallita	swe	behärska	NorthEuraLex
+háldet	V	hallita	est	valitsema	NorthEuraLex
+háldet	V	hallita	swe	behärska	NorthEuraLex
+hálka	N	ruokki	est	alk	Wikidata
+hálka	N	ruokki	swe	tordmule	Wikidata
+hárcaruvsu	N		est	pehme kibuvits	Wikidata
+hárcaruvsu	N		swe	hartsros	Wikidata
+hárdu	N	hartia	est	õlg	NorthEuraLex
+hárdu	N	hartia	swe	skuldra	NorthEuraLex
+hárjegoalsi	N		est	kübarkoskel	Wikidata
+hárjegoalsi	N		swe	kamskrake	Wikidata
+háskil	N	tunturikihu	est	pikksaba-änn	Wikidata
+háskil	N	tunturikihu	swe	fjällabb	Wikidata
+hávda	N	haahka	est	hahk	Wikidata
+hávda	N	haahka	swe	ejder	Wikidata
+hávdi	N	hauta	est	haud	NorthEuraLex
+hávdi	N	hauta	swe	grav	NorthEuraLex
+hávga	N	hauki	est	haug	NorthEuraLex
+hávga	N	hauki	swe	gädda	NorthEuraLex
+hávgarássi	N	heinävita	est	hein-penikeel	Wikidata
+hávski	A	hauska	est	lõbus	NorthEuraLex
+hávski	A	hauska	swe	rolig, lustig	NorthEuraLex
+hávvar	N	kaura	est	kaer, harilik kaer	Wikidata
+hávvar	N	kaura	swe	havre	Wikidata
+hávvi	N	haava	est	haav	NorthEuraLex
+hávvi	N	haava	swe	sår	NorthEuraLex
+idja	N	yö	est	öö	NorthEuraLex
+idja	N	yö	swe	natt	NorthEuraLex
+idjadávvir	N		est	must maavits	Wikidata
+idjadávvir	N		swe	nattskatta	Wikidata
+idjaháigir	N		est	ööhaigur	Wikidata
+idjaháigir	N		swe	natthäger	Wikidata
+idjalieksi	N		est	kahelehine käokeel	Wikidata
+idjalieksi	N		swe	nattviol	Wikidata
+idjarásttis	N	punakylkirastas	est	vainurästas	Wikidata
+idjarásttis	N	punakylkirastas	swe	rödvingetrast	Wikidata
+ihtit	V	ilmestyä	est	ilmuma	NorthEuraLex
+ihtit	V	ilmestyä	swe	synas, visa sig	NorthEuraLex
+ihtonarti	N		swe	groddbräcka	Wikidata
+ihtositnu	N		swe	groddsvingel	Wikidata
+ihttin	Adv	huomenna	est	homme	NorthEuraLex
+ihttin	Adv	huomenna	swe	i morgon	NorthEuraLex
+ikte	Adv	eilen	est	eile	NorthEuraLex
+ikte	Adv	eilen	swe	i går	NorthEuraLex
+illu	N	ilo	est	rõõm	NorthEuraLex
+illu	N	ilo	swe	fröjd, glädje	NorthEuraLex
+imašviola	N		est	imekannike	Wikidata
+imašviola	N		swe	underviol	Wikidata
+indiamiehtaluovvar	N		est	india mesikas	Wikidata
+indiamiehtaluovvar	N		swe	dvärgsötväppling	Wikidata
+indiačuonjá	N		est	vööthani	Wikidata
+indiačuonjá	N		swe	stripgås	Wikidata
+indigocizáš	N		est	indigolind	Wikidata
+indigocizáš	N		swe	indigokardinal	Wikidata
+indigonávrraš	N		est	harilik sinerõigas	Wikidata
+indigonávrraš	N		swe	vejde	Wikidata
+ipmi	N	täti	est	tädi	NorthEuraLex
+ipmi	N	täti	swe	tant	NorthEuraLex
+ipmil	N	jumala	est	jumal	NorthEuraLex
+ipmil	N	jumala	swe	gud	NorthEuraLex
+ipmirdit	V	ymmärtää	est	aru saama	NorthEuraLex
+ipmirdit	V	ymmärtää	swe	begripa	NorthEuraLex
+isabellageađgerásttis	N		est	liiv-kivitäks	Wikidata
+isabellageađgerásttis	N		swe	isabellastenskvätta	Wikidata
+isabellaskirri	N		est	kõnnuõgija	Wikidata
+isabellaskirri	N		swe	isabellatörnskata	Wikidata
+isit	N	aviomies	est	mees, abikaasa	NorthEuraLex
+isit	N	aviomies	swe	äkta man	NorthEuraLex
+islánddakrássa	N		swe	islandsfräne	Wikidata
+islánddačoađgi	N		est	läänesõtkas	Wikidata
+islánddačoađgi	N		swe	islandsknipa	Wikidata
+itkoviola	N		est	laanekannike	Wikidata
+itkoviola	N		swe	skuggviol	Wikidata
+itku	N	varjo	est	vari	NorthEuraLex
+itku	N	varjo	swe	skugga	NorthEuraLex
+itáliaráisuoidni	N		est	üheaastane raihein	Wikidata
+itáliaráisuoidni	N		swe	italienskt rajgräs	Wikidata
+ivdnereseda	N		est	värvireseeda	Wikidata
+ivdnereseda	N		swe	färgreseda	Wikidata
+ivdnet	V	värittää	est	värvima	NorthEuraLex
+ivdnet	V	värittää	swe	färga	NorthEuraLex
+iđit	N	aamu	est	hommik	NorthEuraLex
+iđit	N	aamu	swe	morgon	NorthEuraLex
+ja	CC	ja	est	ja	NorthEuraLex
+ja	CC	ja	swe	och	NorthEuraLex
+jahki	N	vuosi	est	aasta	NorthEuraLex
+jahki	N	vuosi	swe	år	NorthEuraLex
+japángassanjunni	N		est	laane-suurnokkvint	Wikidata
+japángassanjunni	N		swe	större maskstenknäck	Wikidata
+jassagazzabađvi	N		swe	isdraba	Wikidata
+jassagiilu	N		swe	snöfryle	Wikidata
+jassahilsku	N		swe	polarstjärnblomma	Wikidata
+jassasuoidni	N		swe	lappsnögräs	Wikidata
+jeaggebeaitagaš	N		est	soo-neiuvaip	Wikidata
+jeaggebeaitagaš	N		swe	kärrknipprot	Wikidata
+jeaggebeaiveloddi	N		est	villpea-aasasilmik	Wikidata
+jeaggebeaiveloddi	N		swe	starrgräsfjäril	Wikidata
+jeaggebihcebáhca	N		est	soovõhk	Wikidata
+jeaggebihcebáhca	N		swe	missne	Wikidata
+jeaggebiššan	N	suo-ohdake	est	soo-ohakas	Wikidata
+jeaggebiššan	N	suo-ohdake	swe	kärrtistel	Wikidata
+jeaggedaŋaslieđđi	N		est	hanevits	Wikidata
+jeaggedaŋaslieđđi	N		swe	finnmyrten	Wikidata
+jeaggefiskesbeaiveloddi	N		est	raba-võiliblikas	Wikidata
+jeaggefiskesbeaiveloddi	N		swe	svavelgul höfjäril	Wikidata
+jeaggefálli	N	sinisuohaukka	est	välja-loorkull	Wikidata
+jeaggefálli	N	sinisuohaukka	swe	blå kärrhök	Wikidata
+jeaggegiehpabeaiveloddi	N		est	põhja-tõmmusilmik	Wikidata
+jeaggegiehpabeaiveloddi	N		swe	gulringad gräsfjäril	Wikidata
+jeaggegirdjabeaiveloddi	N		swe	myrvisslare	Wikidata
+jeaggeguppolsuoidni	N		est	põlvjas rebasesaba	Wikidata
+jeaggeguppolsuoidni	N		swe	kärrkavle	Wikidata
+jeaggehilsku	N	lettotähtimö	est	turd-tähthein	Wikidata
+jeaggehilsku	N	lettotähtimö	swe	sumparv	Wikidata
+jeaggehoašša	N	suokorte	est	soo-osi	Wikidata
+jeaggehoašša	N	suokorte	swe	kärrfräken	Wikidata
+jeaggehorbmá	N	suohorsma	est	soo-pajulill	Wikidata
+jeaggehorbmá	N	suohorsma	swe	kärrdunört	Wikidata
+jeaggehávut	N	sinisuohaukka	est	välja-loorkull	Wikidata
+jeaggehávut	N	sinisuohaukka	swe	blå kärrhök	Wikidata
+jeaggejokŋa	N		est	väike jõhvikas	Wikidata
+jeaggekrássa	N		est	sookerss	Wikidata
+jeaggekrássa	N		swe	sumpfräne, sumpsenap	Wikidata
+jeaggeliljá	N		swe	myrlilja	Wikidata
+jeaggeláfol	N		est	valgesaba-kiivitaja	Wikidata
+jeaggeláfol	N		swe	sumpvipa	Wikidata
+jeaggemeahkástat	N	jänkäkurppa	est	mudanepp	Wikidata
+jeaggemeahkástat	N	jänkäkurppa	swe	dvärgbeckasin	Wikidata
+jeaggemáđir	N	luhtamatara	est	lodumadar	Wikidata
+jeaggemáđir	N	luhtamatara	swe	sumpmåra	Wikidata
+jeaggenarti	N	lettorikko	est	kollane kivirik	Wikidata
+jeaggenarti	N	lettorikko	swe	myrbräcka	Wikidata
+jeaggeruoššehas	N		est	soo-roolind, putke-roolind	Wikidata
+jeaggeruoššehas	N		swe	kärrsångare	Wikidata
+jeaggerássegobbá	N		swe	näckrosbagge	Wikidata
+jeaggesilbabeaiveloddi	N		est	kirburohutäpik	Wikidata
+jeaggesilbabeaiveloddi	N		swe	svartringlad pärlemorfjäril	Wikidata
+jeaggesmierra	N		est	soo-koeratubakas	Wikidata
+jeaggesmierra	N		swe	kärrfibbla	Wikidata
+jeaggesuorbmagoahti	N		est	aas-jürilill	Wikidata
+jeaggesuorbmagoahti	N		swe	ängsbräsma	Wikidata
+jeaggesáhpal	N	rantanätkelmä	est	soo-seahernes	Wikidata
+jeaggesáhpal	N	rantanätkelmä	swe	kärrvial	Wikidata
+jeaggesáltu	N		est	soo-õisluht	Wikidata
+jeaggesáltu	N		swe	kärrsälting	Wikidata
+jeaggeviola	N	suo-orvokki	est	sookannike	Wikidata
+jeaggeviola	N	suo-orvokki	swe	kärrviol	Wikidata
+jeaggevuonccis	N	luhtahuitti	est	täpikhuik	Wikidata
+jeaggevuonccis	N	luhtahuitti	swe	småfläckig sumphöna	Wikidata
+jeaggečáhcebađvi	N		swe	sumpbläddra	Wikidata
+jeaggečáhput	N		swe	svarthö	Wikidata
+jeaggi	N	suo	est	soo	NorthEuraLex
+jeaggi	N	suo	swe	träsk	NorthEuraLex
+jearrat	V	kysyä	est	küsima	NorthEuraLex
+jearrat	V	kysyä	swe	fråga, spörja	NorthEuraLex
+jeađjá	N	pohjansinivalvatti	swe	torta	Wikidata
+jiegis	N	partahylje	swe	storsäl	Wikidata
+jiehkis	N	partahylje	swe	storsäl	Wikidata
+jiektabohcci	N		est	harilik naat	Wikidata
+jiektabohcci	N		swe	kirskål	Wikidata
+jiektalieđđi	N		est	rabakas	Wikidata
+jiektalieđđi	N		swe	kallgräs	Wikidata
+jiekŋa	N	jää	est	jää	NorthEuraLex
+jiekŋa	N	jää	swe	is	NorthEuraLex
+jiekŋaguovža	N	jääkarhu	est	jääkaru	Wikidata
+jiekŋaguovža	N	jääkarhu	swe	isbjörn	Wikidata
+jiekŋaloddi	N	kuningaskalastaja	est	jäälind	Wikidata
+jiekŋaloddi	N	kuningaskalastaja	swe	kungsfiskare	Wikidata
+jiekŋamearahilsku	N		swe	ishavstjärnblomma, ishavsstjärnblomma	Wikidata
+jiekŋamearalukti	N		swe	ishavsstarr	Wikidata
+jiekŋamearanárva	N		swe	grusnarv	Wikidata
+jiekŋačielkkis	N	pohjankiisla	est	põhjatirk	Wikidata
+jiekŋačielkkis	N	pohjankiisla	swe	spetsbergsgrissla	Wikidata
+jierbmi	N	järki	est	aru, mõistus	NorthEuraLex
+jierbmi	N	järki	swe	förstånd	NorthEuraLex
+jietna	N	ääni	est	hääl	NorthEuraLex
+jietna	N	ääni	swe	stämma, ljud	NorthEuraLex
+jievjaháigir	N		est	hõbehaigur	Wikidata
+jievjaháigir	N		swe	ägretthäger	Wikidata
+jievjaskuolfi	N	tunturipöllö	est	lumekakk	Wikidata
+jievjaskuolfi	N	tunturipöllö	swe	fjälluggla	Wikidata
+jievjačielčáihni	N		est	valgeselg-kirjurähn	Wikidata
+jievjačielčáihni	N		swe	vitryggig hackspett	Wikidata
+jievjačuonjá	N		est	lumehani	Wikidata
+jievjačuonjá	N		swe	snögås	Wikidata
+jogaš	N	puro	est	oja	NorthEuraLex
+jogaš	N	puro	swe	bäck	NorthEuraLex
+johka	N	joki	est	jõgi	NorthEuraLex
+johka	N	joki	swe	älv, flod	NorthEuraLex
+johkahilsku	N		swe	finnstjärnblomma	Wikidata
+johkalukti	N		est	nokktarn	Wikidata
+johkaráiski	N		est	jõgi-särjesilm	Wikidata
+johkarávdu	N		est	Ameerika paalia	Wikidata
+johkarávdu	N		swe	bäckröding	Wikidata
+johkasieđga	N		est	vesipaju	Wikidata
+johkasieđga	N		swe	mandelpil	Wikidata
+johkasuorbmagoahti	N		est	mõru jürilill	Wikidata
+johkasuorbmagoahti	N		swe	bäckbräsma	Wikidata
+johkašurrevizar	N		est	jõgi-ritsiklind	Wikidata
+johkašurrevizar	N		swe	flodsångare	Wikidata
+jokŋa	N	puolukka	est	pohl, harilik pohl	Wikidata
+jokŋa	N	puolukka	swe	lingon	Wikidata
+jorbabađvvut	N		est	põld-litterhein	Wikidata
+jorbabađvvut	N		swe	penningört	Wikidata
+jorbadálvvut	N		est	väike uibuleht	Wikidata
+jorbadálvvut	N		swe	klotpyrola	Wikidata
+jorbalukti	N		swe	rundstarr	Wikidata
+jorbanjunbealbbáš	N		est	harilik konnarohi	Wikidata
+jorbanjunbealbbáš	N		swe	svalting	Wikidata
+jorbačurolasta	N	pyöreälehtikihokki	est	ümaralehine huulhein	Wikidata
+jorbačurolasta	N	pyöreälehtikihokki	swe	rundsileshår	Wikidata
+jorbbas	A	pyöreä	est	ümar	NorthEuraLex
+jorbbas	A	pyöreä	swe	rund	NorthEuraLex
+joretvuolpu	N		est	ümaralehine kortsleht	Wikidata
+joretvuolpu	N		swe	hjuldaggkåpa	Wikidata
+jorgalit	V	kääntää	est	ümber pöörama, tõlkima	NorthEuraLex
+jorgalit	V	kääntää	swe	vända, tolka, översätta	NorthEuraLex
+jođihit	V	johtaa	est	juhtima	NorthEuraLex
+jođihit	V	johtaa	swe	leda	NorthEuraLex
+juhkat	V	juoda	est	jooma	NorthEuraLex
+juhkat	V	juoda	swe	dricka	NorthEuraLex
+juksu	N	kolja	est	kilttursk	Wikidata
+juksu	N	kolja	swe	kolja	Wikidata
+juohkit	V	jakaa	est	jagama, jaotama	NorthEuraLex
+juohkit	V	jakaa	swe	dela	NorthEuraLex
+juolgesuorbma	N	varvas	est	varvas	NorthEuraLex
+juolgesuorbma	N	varvas	swe	tå	NorthEuraLex
+juolgi	N	jalka	est	jalg	NorthEuraLex
+juolgi	N	jalka	swe	fot, ben	NorthEuraLex
+juolut	N	juolukka	est	joovikas, rukkisinikas	Wikidata
+juolut	N	juolukka	swe	blåbukar, böljen	Wikidata
+juolutsieđga	N		est	mustikpaju	Wikidata
+juolutsieđga	N		swe	odonvide	Wikidata
+juopmu	N	niittysuolaheinä	est	hapu oblikas	Wikidata
+juopmu	N	niittysuolaheinä	swe	ängssyra	Wikidata
+juovkaluikket	N		est	õievähene alss	Wikidata
+juovkaluikket	N		swe	tagelsäv	Wikidata
+juovkalukti	N	jouhisara	est	niitjas tarn	Wikidata
+juovkalukti	N	jouhisara	swe	trådstarr	Wikidata
+juovlamánnu	N	joulukuu	est	detsember	NorthEuraLex
+juovlamánnu	N	joulukuu	swe	december	NorthEuraLex
+juovvagáiski	N	kivikkoalvejuuri	est	maarja-sõnajalg	Wikidata
+juovvagáiski	N	kivikkoalvejuuri	swe	träjon	Wikidata
+jurdda	N	ajatus	est	mõte	NorthEuraLex
+jurdda	N	ajatus	swe	tanke	NorthEuraLex
+jurddašit	V	ajatella	est	mõtlema	NorthEuraLex
+jurddašit	V	ajatella	swe	tänka	NorthEuraLex
+jáguspiinnut	N		est	harilik voolmerohi	Wikidata
+jáguspiinnut	N		swe	stånds	Wikidata
+jáhkkit	V	uskoa	est	uskuma	NorthEuraLex
+jáhkkit	V	uskoa	swe	tro	NorthEuraLex
+jáhpanhárjesuoidni	N		est	laiuv luste	Wikidata
+jáhpanhárjesuoidni	N		swe	kvarnlosta	Wikidata
+jápmin	N	kuolema	est	surm	NorthEuraLex
+jápmin	N	kuolema	swe	död	NorthEuraLex
+jápmit	V	kuolla	est	surema	NorthEuraLex
+jápmit	V	kuolla	swe	dö	NorthEuraLex
+jávkat	V	kadota	est	kaduma	NorthEuraLex
+jávkat	V	kadota	swe	försvinna	NorthEuraLex
+jávreruošši	N	järviruoko	est	pilliroog, harilik pilliroog	Wikidata
+jávreruošši	N	järviruoko	swe	bladvass	Wikidata
+jávri	N	järvi	est	järv	NorthEuraLex
+jávri	N	järvi	swe	sjö	NorthEuraLex
+kantarealla	N		est	harilik kukeseen	Wikidata
+kantarealla	N		swe	kantarell	Wikidata
+kanádabuvvedat	N		est	ameerika tundratüll	Wikidata
+kanádabuvvedat	N		swe	flikstrandpipare	Wikidata
+kanádaguškil	N		est	tumevigle	Wikidata
+kanádaguškil	N		swe	hudsonspov	Wikidata
+kanádačuonjá	N		est	kanada lagle	Wikidata
+kanádačuonjá	N		swe	kanadagås	Wikidata
+kanáriaruoivil	N		est	kanaari-koldvint, kanaarilind	Wikidata
+kanáriaruoivil	N		swe	kanariesiska	Wikidata
+kashmirjievžžan	N		est	tuhk-lehelind	Wikidata
+kashmirjievžžan	N		swe	bergtajgasångare	Wikidata
+kaskelohtta	N		est	kašelott	Wikidata
+kaskelohtta	N		swe	kaskelot	Wikidata
+keaisárgoaskin	N		est	kääpakotkas	Wikidata
+keaisárgoaskin	N		swe	kejsarörn	Wikidata
+kiinnáruškesháigir	N		est	hiina tiigihaigur	Wikidata
+kiinnáruškesháigir	N		swe	bacchushäger	Wikidata
+korállaruohtas	N		est	kõdu-koralljuur	Wikidata
+korállaruohtas	N		swe	korallrot	Wikidata
+kruvdnavizaraš	N		est	metssäälik	Wikidata
+kruvdnavizaraš	N		swe	myrtenskogssångare	Wikidata
+kráva	N	kaulus	est	krae	NorthEuraLex
+kráva	N	kaulus	swe	krage	NorthEuraLex
+káfferleahttospálfu	N		est	sirppiiritaja	Wikidata
+káfferleahttospálfu	N		swe	vitgumpseglare	Wikidata
+káhpastoarbmaloddi	N		est	kirju-tormilind	Wikidata
+káhpastoarbmaloddi	N		swe	brokpetrell	Wikidata
+kánáriaruošši	N		est	Kanaari paelrohi	Wikidata
+kánáriaruošši	N		swe	kanariegräs	Wikidata
+káspiabuvvedat	N		est	pujutüll	Wikidata
+káspiabuvvedat	N		swe	kaspisk pipare	Wikidata
+káspiaskávli	N		est	koldjalg-hõbekajakas	Wikidata
+káspiaskávli	N		swe	kaspisk trut	Wikidata
+kássa	N	laatikko	est	kast	NorthEuraLex
+kássa	N	laatikko	swe	låda	NorthEuraLex
+lagas	A	läheinen	est	lähedane	NorthEuraLex
+lagas	A	läheinen	swe	nära	NorthEuraLex
+lahppálukti	N		est	kirptarn	Wikidata
+lahppálukti	N		swe	loppstarr	Wikidata
+lasihit	V	lisätä	est	lisama	NorthEuraLex
+lasihit	V	lisätä	swe	tillägga	NorthEuraLex
+lassánit	V	lisääntyä	est	kasvama	NorthEuraLex
+lassánit	V	lisääntyä	swe	tilltaga	NorthEuraLex
+lasta	N	lehti	est	leht	NorthEuraLex
+lasta	N	lehti	swe	löv, blad	NorthEuraLex
+lastaborriuvlu	N		swe	rosentapetserarbi	Wikidata
+lastajeagil	N		swe	norrlandslav	Wikidata
+lastalieđđi	N		est	kolmisruse	Wikidata
+lastalieđđi	N		swe	brunskära	Wikidata
+lastamuorragobbá	N		est	lehtpuu-kooresikk	Wikidata
+lastamuorragobbá	N		swe	lövträdlöpare	Wikidata
+lastoaivi	N		swe	topplösa	Wikidata
+leahkkaguoppar	N		est	voldiline tindik	Wikidata
+leahkkaguoppar	N		swe	grå bläcksvamp	Wikidata
+leahttospálfu	N	tervapääsky	est	piiritaja, piirpääsuke	Wikidata
+leahttospálfu	N	tervapääsky	swe	tornseglare	Wikidata
+leivvošfálli	N	nuolihaukka	est	lõopistrik	Wikidata
+leivvošfálli	N	nuolihaukka	swe	lärkfalk	Wikidata
+lidnu	N	huuhkaja	est	kassikakk	Wikidata
+lidnu	N	huuhkaja	swe	berguv	Wikidata
+liekkas	A	lämmin	est	soe	NorthEuraLex
+liekkas	A	lämmin	swe	varm	NorthEuraLex
+lihkku	N	onni	est	õnn	NorthEuraLex
+lihkku	N	onni	swe	lycka	NorthEuraLex
+lihkohisvuohta	N	onnettomuus	est	häda, õnnetus	NorthEuraLex
+lihkohisvuohta	N	onnettomuus	swe	otur, olycka	NorthEuraLex
+liibmet	V	liimata	est	kleepima	NorthEuraLex
+liibmet	V	liimata	swe	klistra	NorthEuraLex
+liiki	N	iho	est	nahk	NorthEuraLex
+liiki	N	iho	swe	hud, skinn	NorthEuraLex
+liikot	V	pitää	est	sallima, meeldima	NorthEuraLex
+liikot	V	pitää	swe	tycka om	NorthEuraLex
+liirodorski	N		est	pollak	Wikidata
+liirodorski	N		swe	lyrtorsk	Wikidata
+linjá	N	viiva	est	joon	NorthEuraLex
+linjá	N	viiva	swe	linje	NorthEuraLex
+lipmitsoahki	N	rauduskoivu	est	arukask	Wikidata
+lipmitsoahki	N	rauduskoivu	swe	vårtbjörk	Wikidata
+lippestihkká	N		est	harilik leeskputk	Wikidata
+lippestihkká	N		swe	libbsticka	Wikidata
+livdnju	N	kanerva	est	kanarbik	Wikidata
+livdnju	N	kanerva	swe	ljung	Wikidata
+livkkárčurut	N		est	kirju-kurvitskärbes	Wikidata
+loahkka	N	keila	est	meriluts	Wikidata
+loahkka	N	keila	swe	lubb	Wikidata
+loahpahit	V	lopettaa	est	lõpetama	NorthEuraLex
+loahpahit	V	lopettaa	swe	avsluta	NorthEuraLex
+loahppa	N	loppu	est	lõpp	NorthEuraLex
+loahppa	N	loppu	swe	slut	NorthEuraLex
+loađgu	N	suopöllö	est	sooräts	Wikidata
+loađgu	N	suopöllö	swe	jorduggla	Wikidata
+loddegonagas	N	hippiäinen	est	pöialpoiss	Wikidata
+loddegonagas	N	hippiäinen	swe	kungsfågel	Wikidata
+loddejievži	N	laulurastas	est	laulurästas	Wikidata
+loddejievži	N	laulurastas	swe	taltrast	Wikidata
+loddi	N	lintu	est	lind	NorthEuraLex
+loddi	N	lintu	swe	fågel	NorthEuraLex
+loddu	N	villakuore	est	moiva	Wikidata
+loddu	N	villakuore	swe	lodda	Wikidata
+lodnječiksa	N		est	sirppart	Wikidata
+lodnječiksa	N		swe	praktand	Wikidata
+logi	Num	kymmenen	est	kümme	NorthEuraLex
+logi	Num	kymmenen	swe	tio	NorthEuraLex
+lohkat	V	lukea	est	lugema	NorthEuraLex
+lohkat	V	lukea	swe	läsa	NorthEuraLex
+lohkka	N	lukko	est	lukk	NorthEuraLex
+lohkka	N	lukko	swe	las	NorthEuraLex
+lohkki	N	kansi	est	kaas	NorthEuraLex
+lohkki	N	kansi	swe	lock	NorthEuraLex
+lohpidit	V	luvata	est	lubama, tõotama	NorthEuraLex
+lohpidit	V	luvata	swe	lova	NorthEuraLex
+loktet	V	nostaa	est	tõstma, üles tõstma, kõrgele tõstma	NorthEuraLex
+loktet	V	nostaa	swe	häva, lyfta	NorthEuraLex
+lossat	A	raskas	est	raske	NorthEuraLex
+lossat	A	raskas	swe	tung	NorthEuraLex
+lottedolgi	N		est	aas-vahulill	Wikidata
+lottedolgi	N		swe	jungfrulin	Wikidata
+lottegálla	N	linnunkaali	est	linnukapsas, harilik linnukapsas	Wikidata
+lottegálla	N	linnunkaali	swe	harkål	Wikidata
+luktealášbeaiveloddi	N		swe	myrgräsfjäril	Wikidata
+lukteskážas	N		est	soo-tondihobu	Wikidata
+lukteskážas	N		swe	starrmosaikslända	Wikidata
+luktešurrevizar	N		est	niidu-ritsiklind	Wikidata
+luktešurrevizar	N		swe	starrsångare	Wikidata
+lullenjoammil	N		est	halljänes	Wikidata
+lullenjoammil	N		swe	fälthare	Wikidata
+lulli	N	etelä	est	lõuna	NorthEuraLex
+lulli	N	etelä	swe	söder	NorthEuraLex
+lulligiđđačalbmi	N		est	kõrge priimula	Wikidata
+lulligiđđačalbmi	N		swe	lundviva	Wikidata
+lulličuohtegielaš	N		est	lõunaööbik	Wikidata
+lulličuohtegielaš	N		swe	sydnäktergal	Wikidata
+luodda	N	jälki	est	jälg	NorthEuraLex
+luodda	N	jälki	swe	spår	NorthEuraLex
+luoddabiššan	N		est	tuliohakas	Wikidata
+luoddabiššan	N		swe	vägtistel	Wikidata
+luohtutimoteija	N		swe	fjälltimotej	Wikidata
+luokta	N	lahti	est	laht	NorthEuraLex
+luokta	N	lahti	swe	vik, bukt	NorthEuraLex
+luomedielkobeaiveloddi	N		est	põhja-kannikesetäpik	Wikidata
+luomedielkobeaiveloddi	N		swe	Frejas pärlemorfjäril	Wikidata
+luomi	N	lakka	est	rabamurakas	Wikidata
+luomi	N	lakka	swe	hjortron	Wikidata
+luossa	N	lohi	est	lõhe	Wikidata
+luossa	N	lohi	swe	atlantlax	Wikidata
+luostegoddi	N	kuusipeura	est	kabehirv	Wikidata
+luostegoddi	N	kuusipeura	swe	dovhjort	Wikidata
+luostesáhpán	N	harmaakuvemyyrä	swe	gråsiding	Wikidata
+luovvecaggejiekta	N		swe	polartåg	Wikidata
+luvdá	N	luuta	est	luud	NorthEuraLex
+luvdá	N	luuta	swe	kvast	NorthEuraLex
+láddat	V	kypsyä	est	valmima	NorthEuraLex
+láddat	V	kypsyä	swe	mogna	NorthEuraLex
+láhpesuorsá	N	lapasorsa	est	luitsnokk-part	Wikidata
+láhpesuorsá	N	lapasorsa	swe	skedand	Wikidata
+láhtospálfu	N	haarapääsky	est	suitsupääsuke	Wikidata
+láhtospálfu	N	haarapääsky	swe	ladusvala	Wikidata
+láhtti	N	lattia	est	põrand	NorthEuraLex
+láhtti	N	lattia	swe	golv	NorthEuraLex
+láibi	N	leipä	est	sai, leib	NorthEuraLex
+láibi	N	leipä	swe	bröd	NorthEuraLex
+láidonvuolpu	N		est	ümaraviljane kortsleht	Wikidata
+láidonvuolpu	N		swe	valldaggkåpa	Wikidata
+láiki	A	laiska	est	laisk	NorthEuraLex
+láiki	A	laiska	swe	lat	NorthEuraLex
+láirá	N	savi	est	savi	NorthEuraLex
+láirá	N	savi	swe	lera	NorthEuraLex
+láse	N	ikkuna	est	aken	NorthEuraLex
+láse	N	ikkuna	swe	fönster	NorthEuraLex
+lásessillan	N		swe	bergglim	Wikidata
+lássa	N	lasi	est	klaas	NorthEuraLex
+lássa	N	lasi	swe	glas	NorthEuraLex
+lásurttas	N		est	harilik soolarohi	Wikidata
+lásurttas	N		swe	glasört	Wikidata
+látna	N	kasa	est	hunnik	NorthEuraLex
+látna	N	kasa	swe	hög	NorthEuraLex
+láttat	N	lakka	est	rabamurakas	Wikidata
+láttat	N	lakka	swe	hjortron	Wikidata
+látteguovssat	N	närhi	est	pasknäär	Wikidata
+látteguovssat	N	närhi	swe	nötskrika	Wikidata
+láttovuonccis	N		est	tait	Wikidata
+láttovuonccis	N		swe	rörhöna	Wikidata
+láttočoavžžu	N		est	lammitilder	Wikidata
+láttočoavžžu	N		swe	dammsnäppa	Wikidata
+lávka	N	laukku	est	kott	NorthEuraLex
+lávka	N	laukku	swe	väska	NorthEuraLex
+lávkenellet	N		est	roosa merikann	Wikidata
+lávkenellet	N		swe	trift	Wikidata
+lávket	V	astua	est	astuma	NorthEuraLex
+lávket	V	astua	swe	skrida	NorthEuraLex
+lávki	N	askel	est	samm	NorthEuraLex
+lávki	N	askel	swe	steg	NorthEuraLex
+lávlla	N	laulu	est	laul	NorthEuraLex
+lávlla	N	laulu	swe	sång	NorthEuraLex
+lávlorásttis	N	laulurastas	est	laulurästas	Wikidata
+lávlorásttis	N	laulurastas	swe	taltrast	Wikidata
+lávlucizáš	N		est	laulusidrik	Wikidata
+lávlucizáš	N		swe	sångsparv	Wikidata
+lávlut	V	laulaa	est	laulma	NorthEuraLex
+lávlut	V	laulaa	swe	sjunga	NorthEuraLex
+lávvordat	N	lauantai	est	laupäev	NorthEuraLex
+lávvordat	N	lauantai	swe	lördag	NorthEuraLex
+lávži	N	hihna	est	rihm	NorthEuraLex
+lávži	N	hihna	swe	rem	NorthEuraLex
+lávžžámuorji	N	lillukka	est	lillakas	Wikidata
+lávžžámuorji	N	lillukka	swe	stenbär	Wikidata
+láđis	A	lempeä	est	õrn	NorthEuraLex
+láđis	A	lempeä	swe	mild	NorthEuraLex
+láđđegonagasginttal	N		est	üheksavägine	Wikidata
+láđđegonagasginttal	N		swe	kungsljus	Wikidata
+mahtodat	N	koko	est	suurus	NorthEuraLex
+mahtodat	N	koko	swe	storlek	NorthEuraLex
+mandarinčiksa	N		est	mandariinpart	Wikidata
+mandarinčiksa	N		swe	mandarinand	Wikidata
+mannat	V	mennä	est	käima, minema	NorthEuraLex
+mannat	V	mennä	swe	gå	NorthEuraLex
+manne	Adv	miksi	est	miks	NorthEuraLex
+manne	Adv	miksi	swe	varför	NorthEuraLex
+mančuriastárra	N		est	väike-kuldnokk	Wikidata
+mančuriastárra	N		swe	amurstare	Wikidata
+meahccebeallemas	N		est	aaslina	Wikidata
+meahccebeallemas	N		swe	vildlin	Wikidata
+meahccehoašša	N		est	metsosi	Wikidata
+meahccehoašša	N		swe	skogsfräken	Wikidata
+meahccejieret	N		est	karvane sõstar	Wikidata
+meahccejieret	N		swe	skogsvinbär	Wikidata
+meahcceleivvoš	N	kangaskiuru	est	nõmmelõoke	Wikidata
+meahcceleivvoš	N	kangaskiuru	swe	trädlärka	Wikidata
+meahcceluovvar	N	metsäapila	est	keskmine ristik	Wikidata
+meahcceluovvar	N	metsäapila	swe	skogsklöver	Wikidata
+meahccespiidni	N	villisika	est	metssiga	Wikidata
+meahccespiidni	N	villisika	swe	vildsvin	Wikidata
+meahkástat	N	taivaanvuohi	est	tikutaja	Wikidata
+meahkástat	N	taivaanvuohi	swe	enkelbeckasin	Wikidata
+mearka	N	merkki	est	märk	NorthEuraLex
+mearka	N	merkki	swe	tecken	NorthEuraLex
+mearra	N	meri	est	meri	NorthEuraLex
+mearra	N	meri	swe	hav	NorthEuraLex
+mearragoaskin	N	merikotka	est	merikotkas	Wikidata
+mearragoaskin	N	merikotka	swe	havsörn	Wikidata
+mearraháskil	N	leveäpyrstökihu	est	laisaba-änn	Wikidata
+mearraháskil	N	leveäpyrstökihu	swe	bredstjärtad labb	Wikidata
+mearrajiekta	N		est	randluga	Wikidata
+mearrajiekta	N		swe	östersjötåg	Wikidata
+mearrajáfon	N		est	randmalts	Wikidata
+mearrajáfon	N		swe	strandmålla	Wikidata
+mearralukti	N		swe	bågstarr	Wikidata
+mearrasennet	N		est	liiv-merisinep	Wikidata
+mearrasennet	N		swe	marviol	Wikidata
+mearrasuoran	N		est	harilik hanehein	Wikidata
+mearrasuoran	N		swe	hårsärv	Wikidata
+mearrasáltu	N		est	rand-õisluht	Wikidata
+mearrasáltu	N		swe	havssälting	Wikidata
+mearračuonjá	N	merihanhi	est	hallhani	Wikidata
+mearračuonjá	N	merihanhi	swe	grågås	Wikidata
+mearri	N	määrä	est	arv, hulk	NorthEuraLex
+mearri	N	määrä	swe	mängd	NorthEuraLex
+meaštterjievžžan	N		est	lääne-käosulane	Wikidata
+meaštterjievžžan	N		swe	polyglottsångare	Wikidata
+meašttir	N	mestari	est	meister	NorthEuraLex
+meašttir	N	mestari	swe	mästare	NorthEuraLex
+miehta	N	hunaja	est	mesi	NorthEuraLex
+miehta	N	hunaja	swe	honung	NorthEuraLex
+miehtaluovvar	N		est	kollane mesikas	Wikidata
+miehtaluovvar	N		swe	gul sötväppling	Wikidata
+miehtamuorji	N	mesimarja	est	soomurakas	Wikidata
+miehtamuorji	N	mesimarja	swe	åkerbär	Wikidata
+miehtaskážir	N	mesiangervo	est	angervaks, harilik angervaks	Wikidata
+miehtaskážir	N	mesiangervo	swe	älggräs	Wikidata
+miektalukti	N		est	mätastarn	Wikidata
+miektalukti	N		swe	tuvstarr	Wikidata
+miektanarti	N	mätäsrikko	swe	tuvbräcka	Wikidata
+miektasárremas	N		swe	tuvnarv	Wikidata
+miektaullu	N		est	tupp-villpea	Wikidata
+miektaullu	N		swe	tuvull	Wikidata
+mielki	N	maito	est	piim	NorthEuraLex
+mielki	N	maito	swe	mjölk	NorthEuraLex
+miellespálfu	N	törmäpääsky	est	kaldapääsuke	Wikidata
+miellespálfu	N	törmäpääsky	swe	backsvala	Wikidata
+mierká	N	sumu	est	udu	NorthEuraLex
+mierká	N	sumu	swe	dimma, töcken	NorthEuraLex
+miessemánnu	N	toukokuu	est	mai	NorthEuraLex
+miessemánnu	N	toukokuu	swe	maj	NorthEuraLex
+miesttadaŋas	N	pensaskanerva	swe	klådris	Wikidata
+miesttadáđir	N		est	võsa-konnatatar	Wikidata
+miesttalivdnju	N	pensaskanerva	swe	klådris	Wikidata
+mievri	N	mäyrä	est	mäger	Wikidata
+mievri	N	mäyrä	swe	europeisk grävling	Wikidata
+mihtidit	V	mitata	est	mõõtma	NorthEuraLex
+mihtidit	V	mitata	swe	mäta	NorthEuraLex
+mii	Pron	me	est	me	NorthEuraLex
+mii	Pron	me	swe	vi	NorthEuraLex
+mii	Pron	mikä	est	mis	NorthEuraLex
+mii	Pron	mikä	swe	vad	NorthEuraLex
+minervaskuolfi	N		est	kivikakk	Wikidata
+minervaskuolfi	N		swe	minervauggla	Wikidata
+mirkoguovdi	N	kyy	est	rästik, harilik rästik	Wikidata
+mirkoguovdi	N	kyy	swe	huggorm	Wikidata
+mirkourttas	N	myrkkykeiso	est	mürkputk, harilik mürkputk	Wikidata
+mirkourttas	N	myrkkykeiso	swe	sprängört	Wikidata
+moalkehávgarássi	N		est	ujuv jõgitakjas	Wikidata
+moalkehávgarássi	N		swe	flotagräs	Wikidata
+moarserássi	N	kirkiruoho	est	käoraamat, harilik käoraamat	Wikidata
+moarserássi	N	kirkiruoho	swe	brudsporre	Wikidata
+moarsesuorsá	N		est	mõrsjapart	Wikidata
+moarsesuorsá	N		swe	brudand	Wikidata
+mohterádná	N		est	soo-kassiurb	Wikidata
+mohterádná	N		swe	sumpnoppa	Wikidata
+mohteurttas	N		est	harilik nõgilillik	Wikidata
+mohteurttas	N		swe	ävjebrodd	Wikidata
+mohtečáhcebađvi	N		est	vahelmine vesihernes	Wikidata
+mohtečáhcebađvi	N		swe	dybläddra	Wikidata
+mola	N	maali	est	värv	NorthEuraLex
+mola	N	maali	swe	färg	NorthEuraLex
+molsašuddat	V	vaihdella	est	vahelduma	NorthEuraLex
+molsašuddat	V	vaihdella	swe	växla	NorthEuraLex
+mongoliacivkkán	N		est	mongoolia kiur	Wikidata
+mongoliacivkkán	N		swe	mongolpiplärka	Wikidata
+moninnarti	N		est	harilik kivirik	Wikidata
+moninnarti	N		swe	mandelblomma	Wikidata
+monni	N	muna	est	muna	NorthEuraLex
+monni	N	muna	swe	ägg	NorthEuraLex
+moraš	N	murhe	est	mure, kurbus	NorthEuraLex
+moraš	N	murhe	swe	sorg	NorthEuraLex
+morša	N	mursu	est	morsk	Wikidata
+morša	N	mursu	swe	valross	Wikidata
+mot	Adv	miten	est	kuidas	NorthEuraLex
+mot	Adv	miten	swe	hur	NorthEuraLex
+muhtumin	Adv	joskus	est	mõnikord	NorthEuraLex
+muhtumin	Adv	joskus	swe	ibland	NorthEuraLex
+muitalit	V	kertoa	est	jutustama	NorthEuraLex
+muitalit	V	kertoa	swe	berätta	NorthEuraLex
+muitalus	N	kertomus	est	jutustus	NorthEuraLex
+muitalus	N	kertomus	swe	berättelse	NorthEuraLex
+muitu	N	muisti	est	mälu	NorthEuraLex
+muitu	N	muisti	swe	minne	NorthEuraLex
+mun	Pron	minä	est	mina	NorthEuraLex
+mun	Pron	minä	swe	jag	NorthEuraLex
+muohta	N	lumi	est	lumi	NorthEuraLex
+muohta	N	lumi	swe	snö	NorthEuraLex
+muohtasárremas	N		swe	dvärgnarv	Wikidata
+muohtačuonjá	N	lumihanhi	est	lumehani	Wikidata
+muohtačuonjá	N	lumihanhi	swe	snögås	Wikidata
+muohtu	N	poski	est	põsk	NorthEuraLex
+muohtu	N	poski	swe	kind	NorthEuraLex
+muorji	N	marja	est	mari	NorthEuraLex
+muorji	N	marja	swe	bär	NorthEuraLex
+muorra	N	puu	est	puu	NorthEuraLex
+muorra	N	puu	swe	träd, trä	NorthEuraLex
+muorracivkkán	N	metsäkirvinen	est	metskiur	Wikidata
+muorracivkkán	N	metsäkirvinen	swe	trädpiplärka	Wikidata
+muorragakcu	N	puukiipijä	est	porr	Wikidata
+muorragakcu	N	puukiipijä	swe	trädkrypare	Wikidata
+muorraleivvoš	N		est	nõmmelõoke	Wikidata
+muorraleivvoš	N		swe	trädlärka	Wikidata
+muođut	N	kasvot	est	nägu	NorthEuraLex
+muođut	N	kasvot	swe	syn, ansikte	NorthEuraLex
+muošká	N	raate	est	ubaleht	Wikidata
+muošká	N	raate	swe	vattenklöver	Wikidata
+musgus	N		est	muskusveis	Wikidata
+musgus	N		swe	myskoxe	Wikidata
+muvralomot	N		est	müür-raunjalg	Wikidata
+muvralomot	N		swe	murruta	Wikidata
+máhccat	V	palata	est	tagasi tulema	NorthEuraLex
+máhccat	V	palata	swe	återkomma	NorthEuraLex
+máhku	N	maku	est	maitse	NorthEuraLex
+máhku	N	maku	swe	smak	NorthEuraLex
+máhtu	N	mato	est	uss, vagel	NorthEuraLex
+máhtu	N	mato	swe	mask	NorthEuraLex
+máilbmi	N	maailma	est	maailm	NorthEuraLex
+máilbmi	N	maailma	swe	värld	NorthEuraLex
+máksit	V	maksaa	est	tasuma, maksma	NorthEuraLex
+máksit	V	maksaa	swe	betala	NorthEuraLex
+málli	N	keitto	est	supp	NorthEuraLex
+málli	N	keitto	swe	soppa	NorthEuraLex
+málurttas	N		est	koirohi	Wikidata
+málurttas	N		swe	malört	Wikidata
+mánnodat	N	maanantai	est	esmaspäev	NorthEuraLex
+mánnodat	N	maanantai	swe	måndag	NorthEuraLex
+mánnolahvuolpu	N		est	poolkuujas kortsleht	Wikidata
+mánnolahvuolpu	N		swe	måndaggkåpa	Wikidata
+mánnu	N	kuu	est	kuu	NorthEuraLex
+mánnu	N	kuu	swe	måne, månad	NorthEuraLex
+mánná	N	lapsi	est	laps	NorthEuraLex
+mánná	N	lapsi	swe	barn	NorthEuraLex
+mánotbadji	N	kuukausi	est	kuu	NorthEuraLex
+mánotbadji	N	kuukausi	swe	månad	NorthEuraLex
+márjjáčoavdda	N		est	kuu-võtmehein	Wikidata
+márjjáčoavdda	N		swe	låsbräken	Wikidata
+mátkegaska	N	etäisyys	est	kaugus, vahemaa	NorthEuraLex
+mátkegaska	N	etäisyys	swe	avstånd	NorthEuraLex
+máđir	N	ahomatara	est	värvmadar	Wikidata
+máđir	N	ahomatara	swe	vitmåra	Wikidata
+nagir	N	uni	est	uni	NorthEuraLex
+nagir	N	uni	swe	sömn	NorthEuraLex
+namma	N	nimi	est	nimi	NorthEuraLex
+namma	N	nimi	swe	namn	NorthEuraLex
+nannán	N	manner	est	mander, maismaa	NorthEuraLex
+nannán	N	manner	swe	fastland	NorthEuraLex
+nanus	A	luja	est	püsiv, kindel	NorthEuraLex
+nanus	A	luja	swe	fast	NorthEuraLex
+neahtebeana	N	supikoira	est	kährik	Wikidata
+neahtebeana	N	supikoira	swe	mårdhund	Wikidata
+neahti	N	näätä	est	metsnugis	Wikidata
+neahti	N	näätä	swe	mård	Wikidata
+nealggas	A	nälkäinen	est	näljane	NorthEuraLex
+nealggas	A	nälkäinen	swe	hungrig	NorthEuraLex
+nealgi	N	nälkä	est	nälg	NorthEuraLex
+nealgi	N	nälkä	swe	svält, hunger	NorthEuraLex
+nearas	A	tylsä	est	nüri	NorthEuraLex
+nearas	A	tylsä	swe	slö	NorthEuraLex
+nelletruohtas	N		est	maamõõl	Wikidata
+nelletruohtas	N		swe	nejlikrot	Wikidata
+niehkki	N	niska	est	kukal	NorthEuraLex
+niehkki	N	niska	swe	nacke	NorthEuraLex
+niehku	N	uni	est	unenägu	NorthEuraLex
+niehku	N	uni	swe	dröm	NorthEuraLex
+niehttegarjá	N	pähkinähakki	est	mänsak	Wikidata
+niehttegarjá	N	pähkinähakki	swe	nötkråka	Wikidata
+nieida	N	tyttö	est	tüdruk	NorthEuraLex
+nieida	N	tyttö	swe	flicka	NorthEuraLex
+niibi	N	veitsi	est	nuga	NorthEuraLex
+niibi	N	veitsi	swe	kniv	NorthEuraLex
+niillačuonjá	N		est	vaaraohani	Wikidata
+niillačuonjá	N		swe	nilgås	Wikidata
+niitocivkkán	N	niittykirvinen	est	sookiur	Wikidata
+niitocivkkán	N	niittykirvinen	swe	ängspiplärka	Wikidata
+niitocivzza	N		swe	ängsgentiana	Wikidata
+niitogusasáhpal	N		est	palu-härghein	Wikidata
+niitogusasáhpal	N		swe	ängskovall	Wikidata
+niitohoašša	N	lehtokorte	est	aasosi	Wikidata
+niitohoašša	N	lehtokorte	swe	ängsfräken	Wikidata
+niitohombil	N		est	harilik käbihein	Wikidata
+niitohombil	N		swe	brunört, skogshumle	Wikidata
+niitohávut	N	niittysuohaukka	est	soo-loorkull	Wikidata
+niitohávut	N	niittysuohaukka	swe	ängshök	Wikidata
+niitojeaggefálli	N		est	soo-loorkull	Wikidata
+niitojeaggefálli	N		swe	ängshök	Wikidata
+niitolukti	N		est	ääristarn	Wikidata
+niitolukti	N		swe	ängsstarr	Wikidata
+niitosáhpal	N	niittynätkelmä	est	aas-seahernes	Wikidata
+niitosáhpal	N	niittynätkelmä	swe	gulvial	Wikidata
+niitovuolpu	N		est	karjus-kortsleht	Wikidata
+niitovuolpu	N		swe	betesdaggkåpa	Wikidata
+niski	N	niska	est	kukal	NorthEuraLex
+niski	N	niska	swe	nacke	NorthEuraLex
+nisu	N	nainen	est	naine	NorthEuraLex
+nisu	N	nainen	swe	kvinna	NorthEuraLex
+njagonajáda	N		est	nõtke näkirohi	Wikidata
+njagonajáda	N		swe	sjönajas	Wikidata
+njagoruošši	N		swe	krypsäv	Wikidata
+njagosárremas	N		est	lamav kesakann	Wikidata
+njagosárremas	N		swe	krypnarv	Wikidata
+njagoávji	N		est	valge kastehein	Wikidata
+njagoávji	N		swe	krypven	Wikidata
+njeallje	Num	neljä	est	neli	NorthEuraLex
+njeallje	Num	neljä	swe	fyra	NorthEuraLex
+njealljedearri	N		est	vesikas	Wikidata
+njealljedearri	N		swe	fyrling	Wikidata
+njealljelogi	Num	neljäkymmentä	est	nelikümmend	NorthEuraLex
+njealljelogi	Num	neljäkymmentä	swe	fyrtio	NorthEuraLex
+njeaššeloaŋka	N		est	soo-vesitäht	Wikidata
+njeaššeloaŋka	N		swe	smålånke	Wikidata
+njeaššelukti	N		est	turvastarn	Wikidata
+njeaššelukti	N		swe	myrstarr	Wikidata
+njivleguoppar	N		est	pihkane liimik	Wikidata
+njivleguoppar	N		swe	citronslemskivling	Wikidata
+njivlespiinnut	N		est	pihkane ristirohi	Wikidata
+njivlespiinnut	N		swe	klibbkorsört	Wikidata
+njoammeljearjá	N		est	harilik jänesesalat	Wikidata
+njoammeljearjá	N		swe	skogssallat	Wikidata
+njoammellukti	N		est	jänestarn	Wikidata
+njoammelluovvar	N		est	kassiristik	Wikidata
+njoammelluovvar	N		swe	harklöver	Wikidata
+njoammelsuoidni	N	lehtokorte	est	aasosi	Wikidata
+njoammelsuoidni	N	lehtokorte	swe	ängsfräken	Wikidata
+njoammil	N	jänis	est	jänes	NorthEuraLex
+njoammil	N	jänis	swe	hare	NorthEuraLex
+njoammodáđir	N		est	põld-konnatatar	Wikidata
+njoammodáđir	N		swe	åkerbinda	Wikidata
+njoaskehilsku	N	luhtatähtimö	est	soo-tähthein	Wikidata
+njoaskehilsku	N	luhtatähtimö	swe	kärrstjärnblomma	Wikidata
+njoaskeseamul	N		est	koldjas selaginell	Wikidata
+njoaskeseamul	N		swe	dvärglummer	Wikidata
+njukča	N	joutsen	est	luik	NorthEuraLex
+njukča	N	joutsen	swe	svan	NorthEuraLex
+njukčamánnu	N	maaliskuu	est	märts	NorthEuraLex
+njukčamánnu	N	maaliskuu	swe	mars	NorthEuraLex
+njunnelukti	N		est	niidutarn	Wikidata
+njunnelukti	N		swe	näbbstarr	Wikidata
+njunni	N	nenä	est	nina	NorthEuraLex
+njunni	N	nenä	swe	näsa	NorthEuraLex
+njuohcu	N	raate	est	ubaleht	Wikidata
+njuohcu	N	raate	swe	vattenklöver	Wikidata
+njuohtat	V	sivellä	est	silitama	NorthEuraLex
+njuohtat	V	sivellä	swe	smörja	NorthEuraLex
+njuolla	N	nuoli	est	nool	NorthEuraLex
+njuolla	N	nuoli	swe	pil	NorthEuraLex
+njuoras	A	heiveröinen	est	nõrk, jõuetu	NorthEuraLex
+njuoras	A	heiveröinen	swe	svag	NorthEuraLex
+njuorggesjáfon	N		est	sile malts	Wikidata
+njuorggesjáfon	N		swe	broskmålla	Wikidata
+njuoskkas	A	märkä	est	märg	NorthEuraLex
+njuoskkas	A	märkä	swe	våt	NorthEuraLex
+njuovvelávki	N	ruoholaukka	est	murulauk	Wikidata
+njuovvelávki	N	ruoholaukka	swe	gräslök	Wikidata
+njuovčča	N	kieli	est	keel	NorthEuraLex
+njuovčča	N	kieli	swe	tunga	NorthEuraLex
+njuovččarássi	N		est	harilik rass	Wikidata
+njuovččarássi	N		swe	hundtunga	Wikidata
+njurgut	V	viheltää	est	vilistama	NorthEuraLex
+njurgut	V	viheltää	swe	vissla	NorthEuraLex
+njálbmi	N	suu	est	suu	NorthEuraLex
+njálbmi	N	suu	swe	mun	NorthEuraLex
+njálggat	A	makea	est	magus	NorthEuraLex
+njálggat	A	makea	swe	söt	NorthEuraLex
+noaidehorbmá	N		est	harilik nõiakold, nõiakold	Wikidata
+noaidehorbmá	N		swe	dvärghäxört	Wikidata
+noaidelieđđi	N	maariankämmekkä	est	kuradi-sõrmkäpp	Wikidata
+noaidelieđđi	N	maariankämmekkä	swe	Jungfru Marie nycklar	Wikidata
+nohkat	V	loppua	est	lõppema	NorthEuraLex
+nohkat	V	loppua	swe	ända	NorthEuraLex
+nu	Adv	niin	est	nii	NorthEuraLex
+nu	Adv	niin	swe	så	NorthEuraLex
+nubbi	A	toinen	est	muu, teine	NorthEuraLex
+nubbi	A	toinen	swe	annan, andra	NorthEuraLex
+nunnágeađgerásttis	N		est	nunn-kivitäks	Wikidata
+nunnágeađgerásttis	N		swe	nunnestenskvätta	Wikidata
+nuohtterássi	N	nuottaruoho	est	vesilobeelia	Wikidata
+nuohtterássi	N	nuottaruoho	swe	notblomster	Wikidata
+nuollat	V	riisua	est	käest võtma, jalast võtma, seljast võtma	NorthEuraLex
+nuollat	V	riisua	swe	ta av	NorthEuraLex
+nuorra	A	nuori	est	noor	NorthEuraLex
+nuorra	A	nuori	swe	ung	NorthEuraLex
+nuorta	N	itä	est	ida	NorthEuraLex
+nuorta	N	itä	swe	öster	NorthEuraLex
+nuortagazzabađvi	N		swe	finndraba	Wikidata
+nuortaguoita	N		swe	rysselm	Wikidata
+nuortajuopmu	N		est	hobuoblikas	Wikidata
+nuortajuopmu	N		swe	vippskräppa	Wikidata
+nuortalastavizar	N		est	nõlva-lehelind, rohe-lehelind	Wikidata
+nuortalastavizar	N		swe	lundsångare	Wikidata
+nuortasillan	N		est	tatari põisrohi	Wikidata
+nuortasillan	N		swe	ryssglim	Wikidata
+nuortasáhpánrássi	N		swe	svalbardarv	Wikidata
+nuovveleagga	N		est	karvane naistepuna	Wikidata
+nuovveleagga	N		swe	luden johannesört	Wikidata
+nuovvesuoidni	N		est	vill-mesihein	Wikidata
+nuovvesuoidni	N		swe	luddtåtel	Wikidata
+náhkki	N	nahka	est	nahk	NorthEuraLex
+náhkki	N	nahka	swe	läder	NorthEuraLex
+náiggistit	V	vapista	est	värisema	NorthEuraLex
+náiggistit	V	vapista	swe	darra, skälva	NorthEuraLex
+nállu	N	neula	est	nõel	NorthEuraLex
+nállu	N	neula	swe	nål	NorthEuraLex
+náppošbeaiveloddi	N		est	naeriliblikas	Wikidata
+náppošbeaiveloddi	N		swe	rapsfjäril	Wikidata
+nástedálvvut	N		est	kuningakübar	Wikidata
+nástedálvvut	N		swe	ögonljus, ögonpyrola	Wikidata
+nástelukti	N		est	tähttarn	Wikidata
+nástelukti	N		swe	stjärnstarr	Wikidata
+nástenoarsa	N		swe	vitsippsranunkel	Wikidata
+násti	N	tähti	est	täht	NorthEuraLex
+násti	N	tähti	swe	stjärna	NorthEuraLex
+návdi	N	susi	est	hunt	NorthEuraLex
+návdi	N	susi	swe	varg	NorthEuraLex
+návethilsku	N		est	vesihein	Wikidata
+návethilsku	N		swe	natagräs, nate	Wikidata
+návlu	N		est	väike tobias	Wikidata
+návlu	N		swe	kusttobis	Wikidata
+návrrašbeaiveloddi	N		est	väike-kapsaliblikas	Wikidata
+návrrašbeaiveloddi	N		swe	rovfjäril	Wikidata
+oabbá	N	sisar	est	õde	NorthEuraLex
+oabbá	N	sisar	swe	syster	NorthEuraLex
+oahpaheaddji	N	opettaja	est	õpetaja	NorthEuraLex
+oahpaheaddji	N	opettaja	swe	lärare	NorthEuraLex
+oahpahit	V	opettaa	est	õpetama	NorthEuraLex
+oahpahit	V	opettaa	swe	lära, undervisa	NorthEuraLex
+oahppat	V	oppia	est	õppima	NorthEuraLex
+oahppat	V	oppia	swe	lära sig	NorthEuraLex
+oaivegiilu	N		swe	axfryle	Wikidata
+oaivejeagil	N		est	alpi põdrasamblik	Wikidata
+oaivejeagil	N		swe	fönsterlav	Wikidata
+oaivi	N	pää	est	pea	NorthEuraLex
+oaivi	N	pää	swe	huvud	NorthEuraLex
+oaksi	N	oksa	est	oks	NorthEuraLex
+oaksi	N	oksa	swe	gren	NorthEuraLex
+oamastit	V	omistaa	est	omama	NorthEuraLex
+oamastit	V	omistaa	swe	äga, besitta	NorthEuraLex
+oanehaš	A	lyhyt	est	lühike	NorthEuraLex
+oanehaš	A	lyhyt	swe	kort	NorthEuraLex
+oanehisgazzaleivvoš	N		est	välja-väikelõoke	Wikidata
+oanehisgazzaleivvoš	N		swe	korttålärka	Wikidata
+oanehisgieddesuoidni	N		est	ligunurmikas	Wikidata
+oanehisnjunčuonjá	N		est	lühinokk-hani	Wikidata
+oanehisnjunčuonjá	N		swe	spetsbergsgås	Wikidata
+oarjeheartalukti	N		est	sirptarn	Wikidata
+oarjeheartalukti	N		swe	grönstarr	Wikidata
+oarjeháisuoidni	N	lännenmaarianheinä	est	lõhnhein, harilik lõhnhein	Wikidata
+oarjeháisuoidni	N	lännenmaarianheinä	swe	myskgräs	Wikidata
+oarji	N	länsi	est	lääs	NorthEuraLex
+oarji	N	länsi	swe	väster	NorthEuraLex
+oarjánskáhpi	N		swe	finnoxel	Wikidata
+oarri	N	orava	est	orav	NorthEuraLex
+oarri	N	orava	swe	ekorre	NorthEuraLex
+oarribivgi	N		est	lakkoder	Wikidata
+oarribivgi	N		swe	ekorrkorn	Wikidata
+oarrimuorji	N	oravanmarja	est	leseleht	Wikidata
+oarrimuorji	N	oravanmarja	swe	ekorrbär	Wikidata
+oassi	N	osa	est	osa	NorthEuraLex
+oassi	N	osa	swe	del	NorthEuraLex
+oastit	V	ostaa	est	ostma	NorthEuraLex
+oastit	V	ostaa	swe	köpa	NorthEuraLex
+oađđit	V	nukkua	est	magama	NorthEuraLex
+oađđit	V	nukkua	swe	sova	NorthEuraLex
+oažžut	V	saada	est	saama	NorthEuraLex
+oažžut	V	saada	swe	få, erhålla	NorthEuraLex
+odne	Adv	tänään	est	täna	NorthEuraLex
+odne	Adv	tänään	swe	i dag	NorthEuraLex
+ohcat	V	etsiä	est	otsima	NorthEuraLex
+ohcat	V	etsiä	swe	leta	NorthEuraLex
+oidnot	V	näkyä	est	ilmuma	NorthEuraLex
+oidnot	V	näkyä	swe	synas, kunna ses	NorthEuraLex
+okta	Num	yksi	est	üks	NorthEuraLex
+okta	Num	yksi	swe	en, ett	NorthEuraLex
+oktan	Adv	yhdessä	est	koos, üheskoos	NorthEuraLex
+oktan	Adv	yhdessä	swe	tillsammans	NorthEuraLex
+oktanuppelohkái	Num	yksitoista	est	üksteist	NorthEuraLex
+oktanuppelohkái	Num	yksitoista	swe	elva	NorthEuraLex
+okte	Adv	kerran	est	kord, üks kord	NorthEuraLex
+okte	Adv	kerran	swe	en gång	NorthEuraLex
+okto	Adv	yksin	est	üksi	NorthEuraLex
+okto	Adv	yksin	swe	allena	NorthEuraLex
+olašdaŋas	N	suopursu	est	sookail	Wikidata
+olašdaŋas	N	suopursu	swe	skvattram	Wikidata
+olašrássi	N	suokukka	est	küüvits, harilik küüvits	Wikidata
+olašrássi	N	suokukka	swe	rosling	Wikidata
+olgeš	A	oikea	est	parem	NorthEuraLex
+olgeš	A	oikea	swe	höger	NorthEuraLex
+olju	N	öljy	est	õli	NorthEuraLex
+olju	N	öljy	swe	olja	NorthEuraLex
+olmmoš	N	ihminen	est	inimene	NorthEuraLex
+olmmoš	N	ihminen	swe	människa	NorthEuraLex
+olmmái	N	ystävä	est	mees	NorthEuraLex
+olmmái	N	ystävä	swe	man	NorthEuraLex
+ordadiehppelukti	N		swe	fjällklubbstarr	Wikidata
+ordasáhpángáiski	N		swe	fjällbräken	Wikidata
+ordeleagga	N		est	kandiline naistepuna	Wikidata
+ordeleagga	N		swe	fyrkantig johannesört	Wikidata
+orevievssis	N		est	hiid-tüvevaablane	Wikidata
+orevievssis	N		swe	stor hornstekel	Wikidata
+orfeusvizar	N		swe	mästersångare	Wikidata
+orrut	V	olla	est	elama	NorthEuraLex
+orrut	V	olla	swe	bo	NorthEuraLex
+osttar	N		est	söödav auster	Wikidata
+osttar	N		swe	europeiskt ostron	Wikidata
+ovcci	Num	yhdeksän	est	üheksa	NorthEuraLex
+ovcci	Num	yhdeksän	swe	nio	NorthEuraLex
+ovccilogi	Num	yhdeksänkymmentä	est	üheksakümmend	NorthEuraLex
+ovccilogi	Num	yhdeksänkymmentä	swe	nittio	NorthEuraLex
+ovttas	Adv	yhdessä	est	koos, üheskoos	NorthEuraLex
+ovttas	Adv	yhdessä	swe	tillsammans	NorthEuraLex
+ovttastahttit	V	yhdistää	est	ühendama	NorthEuraLex
+ovttastahttit	V	yhdistää	swe	förbinda, förena	NorthEuraLex
+ođas	A	uusi	est	uus	NorthEuraLex
+ođas	A	uusi	swe	ny	NorthEuraLex
+ođđajagimánnu	N	tammikuu	est	jaanuar	NorthEuraLex
+ođđajagimánnu	N	tammikuu	swe	januari	NorthEuraLex
+poarta	N	portti	est	värav	NorthEuraLex
+poarta	N	portti	swe	port	NorthEuraLex
+polárjiekta	N		swe	fjälltåg	Wikidata
+purporháigir	N		est	purpurhaigur	Wikidata
+purporháigir	N		swe	purpurhäger	Wikidata
+pávacizáš	N		est	viker-indigolind	Wikidata
+pávacizáš	N		swe	påvefink, påvekardinal	Wikidata
+raddi	N	rinta	est	rind	NorthEuraLex
+raddi	N	rinta	swe	bröst	NorthEuraLex
+rahpat	V	avata	est	avama	NorthEuraLex
+rahpat	V	avata	swe	öppna	NorthEuraLex
+ratnelukti	N		swe	strandstarr	Wikidata
+rašesdealgi	N		est	habras põisjalg	Wikidata
+rašesdealgi	N		swe	stenbräken	Wikidata
+reatká	N	kataja	est	kadakas, harilik kadakas	Wikidata
+reatká	N	kataja	swe	enbuske	Wikidata
+reive	N	kirje	est	kiri	NorthEuraLex
+reive	N	kirje	swe	brev	NorthEuraLex
+rettet	N		est	aedrõigas	Wikidata
+rettet	N		swe	rädisa	Wikidata
+riddocivzza	N		swe	strandgentiana	Wikidata
+riddodáđir	N		swe	sandtrampört	Wikidata
+riddojámešbátni	N		est	rand-kesalill	Wikidata
+riddojámešbátni	N		swe	kustbaldersbrå	Wikidata
+riddoluikket	N		est	soomusalss	Wikidata
+riddoluikket	N		swe	agnsäv	Wikidata
+riddorissi	N		est	harilik porss	Wikidata
+riddorissi	N		swe	pors	Wikidata
+riddosieđga	N		swe	ishavsvide	Wikidata
+riddosillan	N		swe	strandglim	Wikidata
+riddoskážir	N		est	rand-teeleht	Wikidata
+riddoskážir	N		swe	gulkämpar	Wikidata
+riddosárremas	N		est	rand-kesakann	Wikidata
+riddosárremas	N		swe	strandnarv	Wikidata
+riddoviroš	N	isosirri	est	suurrüdi	Wikidata
+riddoviroš	N	isosirri	swe	kustsnäppa	Wikidata
+riddoáster	N		est	randaster	Wikidata
+riddoáster	N		swe	strandaster	Wikidata
+riddočearret	N		est	tutt-tiir	Wikidata
+riddočearret	N		swe	kentsk tärna	Wikidata
+riddárbeaiveloddi	N	ritariperhonen	est	pääsusaba	Wikidata
+riddárbeaiveloddi	N	ritariperhonen	swe	makaonfjäril	Wikidata
+riddársiekkis	N		est	kõrge kukekannus	Wikidata
+riddársiekkis	N		swe	stor riddarsporre	Wikidata
+rieban	N	kettu	est	rebane	NorthEuraLex
+rieban	N	kettu	swe	räv	NorthEuraLex
+riebannjáŋkkár	N		est	alveokokk-paeluss	Wikidata
+riebannjáŋkkár	N		swe	rävens dvärgbandmask	Wikidata
+riegádit	V	syntyä	est	sündima	NorthEuraLex
+riegádit	V	syntyä	swe	födas	NorthEuraLex
+riekta	A	oikea	est	õige	NorthEuraLex
+riekta	A	oikea	swe	riktig	NorthEuraLex
+riesalasta	N		est	räni-kardhein	Wikidata
+riesalasta	N		swe	hornsärv	Wikidata
+riesalomot	N		est	põhja-raunjalg	Wikidata
+riesalomot	N		swe	gaffelbräken	Wikidata
+riesanellet	N		est	aasnelk	Wikidata
+riesanellet	N		swe	praktnejlika	Wikidata
+riesaraski	N		est	kaseriisikas	Wikidata
+riesaraski	N		swe	skäggriska	Wikidata
+rievdneguodja	N	luhtasara	est	põistarn	Wikidata
+rievdneguodja	N	luhtasara	swe	blåsstarr	Wikidata
+rievdneguoita	N	viljatatar	est	tatar, harilik tatar	Wikidata
+rievdneguoita	N	viljatatar	swe	bovete	Wikidata
+rievdnelukti	N		est	põistarn	Wikidata
+rievdnelukti	N		swe	blåsstarr	Wikidata
+rievssatcizáš	N	pajulintu	est	salu-lehelind	Wikidata
+rievssatcizáš	N	pajulintu	swe	lövsångare	Wikidata
+rievssatfálli	N	tunturihaukka	est	jahipistrik	Wikidata
+rievssatfálli	N	tunturihaukka	swe	jaktfalk	Wikidata
+rievssatlukti	N		swe	ripstarr	Wikidata
+rigeret	V	meluta	est	lärmama	NorthEuraLex
+rigeret	V	meluta	swe	bråka, väsnas	NorthEuraLex
+riggodat	N	rikkaus	est	rikkus	NorthEuraLex
+riggodat	N	rikkaus	swe	rikedom	NorthEuraLex
+rihccejiekta	N		est	konnaluga	Wikidata
+rihccejiekta	N		swe	grodtåg	Wikidata
+rihccenoarsa	N		est	mürktulikas	Wikidata
+rihccenoarsa	N		swe	tiggarranunkel	Wikidata
+rihcit	N	sammakko	est	rohukonn	Wikidata
+rihcit	N	sammakko	swe	groda, vanlig groda	Wikidata
+rihtá	N	loukku	est	lõks, püünis	NorthEuraLex
+rihtá	N	loukku	swe	fälla	NorthEuraLex
+rihčanjuolas	N		est	mõru kirburohi	Wikidata
+rihčanjuolas	N		swe	bitterblad, bitterpilört	Wikidata
+rihčanjálggis	N		est	harilik maavits	Wikidata
+rihčanjálggis	N		swe	besksöta	Wikidata
+riidebađvvut	N		est	alpi litterkõdrik	Wikidata
+riidebađvvut	N		swe	backskärvfrö	Wikidata
+rikkis	A	rikas	est	rikas	NorthEuraLex
+rikkis	A	rikas	swe	rik	NorthEuraLex
+rikkisvuohta	N	rikkaus	est	rikkus	NorthEuraLex
+rikkisvuohta	N	rikkaus	swe	rikedom	NorthEuraLex
+rikča	N	tunturikihu	est	pikksaba-änn	Wikidata
+rikča	N	tunturikihu	swe	fjällabb	Wikidata
+rista	N	risti	est	rist	NorthEuraLex
+rista	N	risti	swe	kors, kryss	NorthEuraLex
+ritni	N	huurre	est	härmatis	NorthEuraLex
+ritni	N	huurre	swe	rimfrost	NorthEuraLex
+rivgovuolpu	N	keräpääpoimulehti	est	kerajas kortsleht	Wikidata
+rivgovuolpu	N	keräpääpoimulehti	swe	källdaggkåpa	Wikidata
+rivohaš	N		est	raba-neppvigle	Wikidata
+rivohaš	N		swe	mindre beckasinsnäppa	Wikidata
+rivotjiekta	N		est	rabaluga	Wikidata
+rivotjiekta	N		swe	dytåg	Wikidata
+rivotlukti	N	mutasara	est	mudatarn	Wikidata
+rivotlukti	N	mutasara	swe	dystarr	Wikidata
+riššanoarsa	N		swe	polarsmörblomma	Wikidata
+roahkki	N	hakanen	est	haak, konks	NorthEuraLex
+roahkki	N	hakanen	swe	krok	NorthEuraLex
+roahttu	N	rotta	est	rändrott	Wikidata
+roahttu	N	rotta	swe	brunråtta	Wikidata
+roavajeađjá	N	otavalvatti	est	kare piimohakas	Wikidata
+roavajeađjá	N	otavalvatti	swe	svinmjölktistel, svinmolke	Wikidata
+roavasuoidni	N	karheanurmikka	swe	kärrgröe	Wikidata
+roavgogonagas	N	harjalintu	est	vaenukägu	Wikidata
+roavgogonagas	N	harjalintu	swe	härfågel	Wikidata
+roggat	V	kaivaa	est	kaevama	NorthEuraLex
+roggat	V	kaivaa	swe	gräva	NorthEuraLex
+roggi	N	kuoppa	est	kaevand	NorthEuraLex
+roggi	N	kuoppa	swe	grop	NorthEuraLex
+rohkahárjesuoidni	N		est	rukkiluste	Wikidata
+rohkahárjesuoidni	N		swe	råglosta	Wikidata
+rohkasáhpal	N		est	põld-hiirehernes	Wikidata
+rohkasáhpal	N		swe	luddvicker	Wikidata
+rohtoalitcearki	N		est	harilik sinilatv	Wikidata
+rohtoalitcearki	N		swe	blågull	Wikidata
+rohtodealggáš	N		est	harilik metssõnajalg	Wikidata
+rohtodealggáš	N		swe	hultbräken	Wikidata
+rohtogaccet	N	viitatiainen	est	salutihane, sootihane	Wikidata
+rohtogaccet	N	viitatiainen	swe	entita	Wikidata
+rohtogáiski	N		est	ohtene sõnajalg	Wikidata
+rohtogáiski	N		swe	skogsbräken	Wikidata
+rohtohilsku	N	lehtotähtimö	est	salu-tähthein	Wikidata
+rohtohilsku	N	lehtotähtimö	swe	lundarv	Wikidata
+rohtolukti	N		swe	tågstarr	Wikidata
+rohtonárva	N		est	ida-võsalill	Wikidata
+rohtonárva	N		swe	ryssnarv	Wikidata
+rohtospiinneruohtas	N		est	mets-nõianõges	Wikidata
+rohtospiinneruohtas	N		swe	stinksyska	Wikidata
+rohtosuoidni	N	lehtonurmikka	est	salunurmikas	Wikidata
+rohtosuoidni	N	lehtonurmikka	swe	lundgröe	Wikidata
+rohtosuorbmagoahti	N		est	mets-jürilill	Wikidata
+rohtosuorbmagoahti	N		swe	lundbräsma	Wikidata
+rohtosálvia	N		est	metssalvei	Wikidata
+rohtosálvia	N		swe	stäppsalvia	Wikidata
+rohtoteadjarássi	N		est	kännasmailane	Wikidata
+rohtoteadjarássi	N		swe	dyveronika	Wikidata
+rohtovajálgeahtesnásti	N	lapinlemmikki	swe	fjällförgätmigej	Wikidata
+rohtoviola	N	korpiorvokki	est	turvaskannike	Wikidata
+rohtoviola	N	korpiorvokki	swe	mossviol	Wikidata
+romssaboska	N		est	pärsia karuputk	Wikidata
+romssaboska	N		swe	tromsöloka	Wikidata
+romssačalmmon	N		swe	tromsögontröst	Wikidata
+rubiidnačuohtegielaš	N		est	rubiinööbik	Wikidata
+rubiidnačuohtegielaš	N		swe	rubinnäktergal	Wikidata
+ruhta	N	raha	est	raha	NorthEuraLex
+ruhta	N	raha	swe	pengar	NorthEuraLex
+ruhtarássi	N	pikkulaukku	est	väike robirohi	Wikidata
+ruhtarássi	N	pikkulaukku	swe	liten höskallra, äkta ängsskallra	Wikidata
+ruksesbeibboš	N	punavarpunen	est	karmiinleevike	Wikidata
+ruksesbeibboš	N	punavarpunen	swe	rosenfink	Wikidata
+ruksesbittal	N		est	punane sõlmhein	Wikidata
+ruksesbittal	N		swe	rödnarv	Wikidata
+ruksesfiehta	N	punasotka	est	punapea-vart	Wikidata
+ruksesfiehta	N	punasotka	swe	brunand	Wikidata
+ruksesfivli	N		est	punane karutubakas	Wikidata
+ruksesfivli	N		swe	rödfibbla	Wikidata
+ruksesfálli	N		est	stepi-tuuletallaja	Wikidata
+ruksesfálli	N		swe	rödfalk	Wikidata
+ruksesgeapman	N		est	kahkjaspunane sõrmkäpp	Wikidata
+ruksesgeapman	N		swe	ängsnycklar	Wikidata
+ruksesgusaguoppar	N		est	pomerantspuravik	Wikidata
+ruksesgusaguoppar	N		swe	tegelsopp	Wikidata
+ruksesguškil	N	punakuiri	est	vöötsaba-vigle	Wikidata
+ruksesguškil	N	punakuiri	swe	myrspov	Wikidata
+ruksesjuolgahpirbáiski	N		est	preeriakajakas	Wikidata
+ruksesjuolgahpirbáiski	N		swe	präriemås	Wikidata
+ruksesjuolčoavžžu	N	punajalkaviklo	est	punajalg-tilder	Wikidata
+ruksesjuolčoavžžu	N	punajalkaviklo	swe	rödbena	Wikidata
+rukseslinta	N		est	arujumikas	Wikidata
+rukseslinta	N		swe	gulskära, rödklint	Wikidata
+ruksesluffellaš	N		est	punane pusurohi	Wikidata
+ruksesluffellaš	N		swe	rödblära	Wikidata
+ruksesluovvar	N	puna-apila	est	aasristik, punane ristik	Wikidata
+ruksesluovvar	N	puna-apila	swe	rödklöver	Wikidata
+ruksesoaifiehta	N		est	punanokk-vart	Wikidata
+ruksesoaifiehta	N		swe	rödhuvad dykand	Wikidata
+ruksesoaiskirri	N		est	punapea-õgija	Wikidata
+ruksesoaiskirri	N		swe	rödhuvad törnskata	Wikidata
+ruksesoaivizaraš	N		est	maasäälik	Wikidata
+ruksesoaivizaraš	N		swe	brandkronad skogssångare, rödkronad piplärksångare	Wikidata
+ruksesraddekardinála	N		est	hund-kuhiknokk	Wikidata
+ruksesraddekardinála	N		swe	brokig kardinal	Wikidata
+ruksesraddevizar	N		est	punakurk-põõsalind	Wikidata
+ruksesraddevizar	N		swe	rödstrupig sångare	Wikidata
+ruksesraddi	N	punarinta	est	punarind	Wikidata
+ruksesraddi	N	punarinta	swe	rödhake	Wikidata
+ruksesravddat bohccejeagil	N		est	punapea-porosamblik	Wikidata
+ruksesravddat bohccejeagil	N		swe	kochenillav	Wikidata
+ruksesruoivil	N	punatulkku	est	leevike	Wikidata
+ruksesruoivil	N	punatulkku	swe	domherre	Wikidata
+ruksesseiddet	N		est	rõngasvöödik	Wikidata
+ruksesseiddet	N		swe	rödbandad spindling	Wikidata
+ruksessieđga	N	kiiltopaju	est	kahevärviline paju, kahevärvine paju	Wikidata
+ruksessieđga	N	kiiltopaju	swe	grönvide	Wikidata
+ruksessoadjá	N	punakylkirastas	est	vainurästas	Wikidata
+ruksessoadjá	N	punakylkirastas	swe	rödvingetrast	Wikidata
+ruksesvuolpu	N		est	niitjas kortsleht	Wikidata
+ruksesvuonccis	N		est	lääne-kivikana	Wikidata
+ruksesvuonccis	N		swe	rödhöna	Wikidata
+ruksesčalbmevireo	N		est	punasilm-virelind	Wikidata
+ruksesčalbmevireo	N		swe	rödögd vireo	Wikidata
+ruksesčeabeviroš	N		est	punakael-risla, punakael-rüdi	Wikidata
+ruksesčeabeviroš	N		swe	rödhalsad snäppa	Wikidata
+ruksesčeabečuonjá	N		est	punakael-lagle	Wikidata
+ruksesčeabečuonjá	N		swe	rödhalsad gås	Wikidata
+ruksesčotteš	N		est	verev iminõges	Wikidata
+ruksesčotteš	N		swe	rödplister	Wikidata
+rumaš	N	keho	est	ihu, keha	NorthEuraLex
+rumaš	N	keho	swe	kropp	NorthEuraLex
+rundierpmis	N	rasvakala	est	merivarblane	Wikidata
+rundierpmis	N	rasvakala	swe	sjurygg	Wikidata
+ruohtas	N	juuri	est	juur	NorthEuraLex
+ruohtas	N	juuri	swe	rot	NorthEuraLex
+ruohtastuslukti	N		est	alsstarn	Wikidata
+ruohtastuslukti	N		swe	strängstarr	Wikidata
+ruoivil	N	hemppo	est	kanepilind	Wikidata
+ruoivil	N	hemppo	swe	hämpling	Wikidata
+ruoivvis	N	hamppu	est	kanep, harilik kanep	Wikidata
+ruoivvis	N	hamppu	swe	hampa	Wikidata
+ruoksat	A	punainen	est	punane	NorthEuraLex
+ruoksat	A	punainen	swe	röd	NorthEuraLex
+ruoktu	N	koti	est	kodu	NorthEuraLex
+ruoktu	N	koti	swe	hem	NorthEuraLex
+ruonas	A	vihreä	est	roheline	NorthEuraLex
+ruonas	A	vihreä	swe	grön	NorthEuraLex
+ruoná	A	vihreä	est	roheline	NorthEuraLex
+ruoná	A	vihreä	swe	grön	NorthEuraLex
+ruonábeibboš	N	viherpeippo	est	rohevint	Wikidata
+ruonábeibboš	N	viherpeippo	swe	grönfink	Wikidata
+ruonácizáš	N	vihervarpunen	est	siisike	Wikidata
+ruonácizáš	N	vihervarpunen	swe	grönsiska	Wikidata
+ruonáháigir	N		swe	mangrovehäger	Wikidata
+ruonájuolčoavžžu	N	liro	est	mudatilder	Wikidata
+ruonájuolčoavžžu	N	liro	swe	grönbena	Wikidata
+ruonálađasrássi	N		est	põld-kaderohi	Wikidata
+ruonálađasrássi	N		swe	grönknavel	Wikidata
+ruonálomot	N		est	rohe-raunjalg	Wikidata
+ruonálomot	N		swe	grönbräken	Wikidata
+ruonánjivle	N		swe	tarmalg	Wikidata
+ruonástuollá	N		swe	havssallat	Wikidata
+ruonáuvloborri	N		est	rohe-mesilasenäpp	Wikidata
+ruonáuvloborri	N		swe	blåkindad biätare, grön biätare	Wikidata
+ruonáváksi	N		est	rohekas õõskeel	Wikidata
+ruonáváksi	N		swe	grönkulla	Wikidata
+ruonáčáihni	N	vihertikka	est	roherähn, meltsas	Wikidata
+ruonáčáihni	N	vihertikka	swe	gröngöling	Wikidata
+ruossaduoršu	N		est	ristpart	Wikidata
+ruossaduoršu	N		swe	gravand	Wikidata
+ruossaheasttaseaibi	N		swe	ishavshästsvans	Wikidata
+ruossanjivllut	N		est	ristlemmel	Wikidata
+ruossanjivllut	N		swe	korsandmat	Wikidata
+ruossasuorsá	N	ristisorsa	est	ristpart	Wikidata
+ruossasuorsá	N	ristisorsa	swe	gravand	Wikidata
+ruostabađuš	N		est	võsaööbik	Wikidata
+ruostabađuš	N		swe	trädnäktergal	Wikidata
+ruostacizáš	N		est	rusketsiitsitaja	Wikidata
+ruostacizáš	N		swe	rödbrun sparv	Wikidata
+ruostaculpeskirri	N		est	ruskselg-õgija	Wikidata
+ruostaculpeskirri	N		swe	rostgumpad törnskata	Wikidata
+ruostaduoršu	N		est	tulipart	Wikidata
+ruostaduoršu	N		swe	rostand	Wikidata
+ruostaluktáš	N		est	pruun sepsikas	Wikidata
+ruostaluktáš	N		swe	axag	Wikidata
+ruostaoaifiehta	N		est	väike-merivart	Wikidata
+ruostaoaifiehta	N		swe	mindre bergand	Wikidata
+ruostasoadjarásttis	N		est	ruskerästas	Wikidata
+ruostasoadjarásttis	N		swe	rödtrast	Wikidata
+ruostasoadjá	N		est	kevadkaruslane	Wikidata
+ruostasoadjá	N		swe	rostvinge	Wikidata
+ruostaspálfu	N		est	roostepääsuke	Wikidata
+ruostaspálfu	N		swe	rostgumpsvala	Wikidata
+ruostasuorsá	N	ruostesorsa	est	tulipart	Wikidata
+ruostasuorsá	N	ruostesorsa	swe	rostand	Wikidata
+ruostavihti	N	purovita	est	ruske penikeel	Wikidata
+ruostavihti	N	purovita	swe	rostnate	Wikidata
+ruovddagas	N	palokärki	est	musträhn	Wikidata
+ruovddagas	N	palokärki	swe	spillkråka	Wikidata
+ruovdegulmmet	N	kolmipiikki	est	ogalik	Wikidata
+ruovdegulmmet	N	kolmipiikki	swe	storspigg	Wikidata
+ruovdeguodja	N	viiltosara	est	sale tarn	Wikidata
+ruovdeguodja	N	viiltosara	swe	vasstarr	Wikidata
+ruovdegáskálas	N	rautanokkonen	est	raudnõges	Wikidata
+ruovdegáskálas	N	rautanokkonen	swe	etternässla	Wikidata
+ruovdelukti	N		est	sale tarn	Wikidata
+ruovdelukti	N		swe	vasstarr	Wikidata
+ruovdi	N	rauta	est	raud	NorthEuraLex
+ruovdi	N	rauta	swe	järn	NorthEuraLex
+ruoššabađvi	N		est	harilik tõlkjas	Wikidata
+ruoššabađvi	N		swe	ryssgubbe	Wikidata
+ruoššaleivvoš	N		est	sarviklõoke	Wikidata
+ruoššaleivvoš	N		swe	berglärka	Wikidata
+ruoššanjoammil	N	rusakko	est	halljänes	Wikidata
+ruoššanjoammil	N	rusakko	swe	fälthare	Wikidata
+ruoššanjuorju	N	grönlanninhylje	est	grööni hüljes	Wikidata
+ruoššanjuorju	N	grönlanninhylje	swe	grönlandssäl	Wikidata
+ruoššaállat	N	tunturikiuru	est	sarviklõoke	Wikidata
+ruoššaállat	N	tunturikiuru	swe	berglärka	Wikidata
+ruoŧaspiinnelasta	N		est	roheline hanemalts	Wikidata
+ruvdorássi	N	liekovarpio	swe	kantljung	Wikidata
+ruvsobeibboš	N		est	siberi karmiinleevike	Wikidata
+ruvsobeibboš	N		swe	sibirisk rosenfink	Wikidata
+ruvsocammu	N		swe	rosenbinka	Wikidata
+ruvsostárra	N		est	roosa-kuldnokk	Wikidata
+ruvsostárra	N		swe	rosenstare	Wikidata
+ruvsosuoidni	N		est	harilik äiatar	Wikidata
+ruvsosuoidni	N		swe	åkervädd	Wikidata
+ruvsočearret	N		est	roosatiir	Wikidata
+ruvsočearret	N		swe	rosentärna	Wikidata
+ruvttočoavdda	N		est	haruline võtmehein	Wikidata
+ruvttočoavdda	N		swe	rutlåsbräken	Wikidata
+ruvvet	V	hieroa	est	hõõruma	NorthEuraLex
+ruvvet	V	hieroa	swe	gnida	NorthEuraLex
+ruŋka	N	korppi	est	ronk	Wikidata
+ruŋka	N	korppi	swe	korp	Wikidata
+ruškesjeaggefálli	N		est	roo-loorkull	Wikidata
+ruškesjeaggefálli	N		swe	brun kärrhök	Wikidata
+ruškesjeaggehávut	N	ruskosuohaukka	est	roo-loorkull	Wikidata
+ruškesjeaggehávut	N	ruskosuohaukka	swe	brun kärrhök	Wikidata
+ruškesjiekta	N		swe	bruntåg	Wikidata
+ruškeslastavizar	N		est	tõmmu-lehelind	Wikidata
+ruškeslastavizar	N		swe	brunsångare	Wikidata
+ruškesoaicizáš	N		est	punapea-tsiitsitaja	Wikidata
+ruškesoaicizáš	N		swe	stäppsparv	Wikidata
+ruškesoaitrupiála	N		est	piisoniturpial	Wikidata
+ruškesoaitrupiála	N		swe	brunhuvad kostare	Wikidata
+ruškesskirri	N		est	pruunõgija	Wikidata
+ruškesskirri	N		swe	brun törnskata	Wikidata
+ruškessuorrehávut	N		est	must-harksaba	Wikidata
+ruškessuorrehávut	N		swe	brun glada	Wikidata
+ruškessuovvi	N		est	vahelduvaõiene vesikuusk	Wikidata
+ruškessuovvi	N		swe	hårslinga	Wikidata
+rádji	N	raja	est	piir	NorthEuraLex
+rádji	N	raja	swe	gräns	NorthEuraLex
+ráfi	N	rauha	est	rahu, vaikus	NorthEuraLex
+ráfi	N	rauha	swe	ro, lugn	NorthEuraLex
+ráhkis	A	rakas	est	armas	NorthEuraLex
+ráhkis	A	rakas	swe	kär, snäll	NorthEuraLex
+ráhkistit	V	rakastaa	est	armastama	NorthEuraLex
+ráhkistit	V	rakastaa	swe	älska	NorthEuraLex
+ráhkočearret	N	räyskä	est	räusk, räusktiir	Wikidata
+ráhkočearret	N	räyskä	swe	skräntärna	Wikidata
+ráidalas	N	tikapuut	est	redel	NorthEuraLex
+ráidalas	N	tikapuut	swe	stege	NorthEuraLex
+ráidá	N	raita	est	raagremmelgas	Wikidata
+ráidá	N	raita	swe	sälg	Wikidata
+ráigi	N	reikä	est	auk	NorthEuraLex
+ráigi	N	reikä	swe	hål	NorthEuraLex
+ráinnas	A	puhdas	est	puhas	NorthEuraLex
+ráinnas	A	puhdas	swe	ren	NorthEuraLex
+rámidit	V	ylistää	est	kiitma	NorthEuraLex
+rámidit	V	ylistää	swe	lova, beröma	NorthEuraLex
+ránesbuokčá	N	härkälintu	est	hallpõsk-pütt	Wikidata
+ránesbuokčá	N	härkälintu	swe	gråhakedopping	Wikidata
+ránesbuovla	N		est	merihunt	Wikidata
+ránesbuovla	N		swe	havskatt	Wikidata
+ránescammu	N		est	Jaani-õnnehein	Wikidata
+ránescammu	N		swe	gråbinka	Wikidata
+ránescihci	N	varpunen	est	koduvarblane	Wikidata
+ránescihci	N	varpunen	swe	gråsparv	Wikidata
+ránesgazzabađvi	N		est	hall kevadik	Wikidata
+ránesgazzabađvi	N		swe	grådraba	Wikidata
+ránesháigir	N	harmaahaikara	est	hallhaigur	Wikidata
+ránesháigir	N	harmaahaikara	swe	gråhäger	Wikidata
+ráneslukti	N	harmaasara	est	hallikas tarn	Wikidata
+ráneslukti	N	harmaasara	swe	gråstarr	Wikidata
+ránesnjuorju	N		est	hallhüljes	Wikidata
+ránesnjuorju	N		swe	gråsäl	Wikidata
+ránesoaialbatrossa	N		est	hallpea-albatross	Wikidata
+ránesoaialbatrossa	N		swe	gråhuvad albatross	Wikidata
+ránesoaicizáš	N		est	hallpea-tsiitsitaja	Wikidata
+ránesoaicizáš	N		swe	gråhuvad sparv	Wikidata
+ránesrásttis	N	räkättirastas	est	hallrästas, paskrästas	Wikidata
+ránesrásttis	N	räkättirastas	swe	björktrast	Wikidata
+ránessaddi	N		est	peegel-tormilind	Wikidata
+ránessaddi	N		swe	grålira	Wikidata
+ránesskuolfi	N	lapinpöllö	est	habekakk	Wikidata
+ránesskuolfi	N	lapinpöllö	swe	lappuggla	Wikidata
+ránesskávli	N	harmaalokki	est	hõbekajakas	Wikidata
+ránesskávli	N	harmaalokki	swe	gråtrut	Wikidata
+ránessnárttal	N	harmaasorsa	est	rääkspart	Wikidata
+ránessnárttal	N	harmaasorsa	swe	snatterand	Wikidata
+ránessoadjaskávli	N		est	hele-kiltkajakas	Wikidata
+ránessoadjaskávli	N		swe	gråvingad trut	Wikidata
+ránessuorsá	N	harmaasorsa	est	rääkspart	Wikidata
+ránessuorsá	N	harmaasorsa	swe	snatterand	Wikidata
+ránesvuolpu	N		est	väike kortsleht	Wikidata
+ránesčalmmon	N		swe	grå ögontröst	Wikidata
+ránesčuonjá	N	merihanhi	est	hallhani	Wikidata
+ránesčuonjá	N	merihanhi	swe	grågås	Wikidata
+ránesčáihni	N	harmaapäätikka	est	hallpea-rähn	Wikidata
+ránesčáihni	N	harmaapäätikka	swe	gråspett	Wikidata
+ránis	A	harmaa	est	hall	NorthEuraLex
+ránis	A	harmaa	swe	grå	NorthEuraLex
+rássat	V	hoputtaa	est	ergutama	NorthEuraLex
+rássat	V	hoputtaa	swe	driva på	NorthEuraLex
+rássi	N	ruoho	est	rohi	NorthEuraLex
+rássi	N	ruoho	swe	gräs	NorthEuraLex
+rásttesruoššehas	N		est	rästas-roolind	Wikidata
+rásttesruoššehas	N		swe	trastsångare	Wikidata
+ráveloaŋka	N		est	tiik-vesitäht	Wikidata
+ráveloaŋka	N		swe	dikeslånke	Wikidata
+rávgoš	N	suokukko	est	tutkas	Wikidata
+rávgoš	N	suokukko	swe	brushane	Wikidata
+rávkat	V	herättää	est	äratama	NorthEuraLex
+rávkat	V	herättää	swe	väcka	NorthEuraLex
+rávragobbá	N		swe	regnbågsrörbock	Wikidata
+rávraháigir	N		est	hüüp	Wikidata
+rávraháigir	N		swe	rördrom	Wikidata
+rávraruoššehas	N		est	tiigi-roolind	Wikidata
+rávraruoššehas	N		swe	rörsångare	Wikidata
+rávraruošši	N		est	päideroog	Wikidata
+rávraruošši	N		swe	rörflen	Wikidata
+rávrašurrevizar	N		est	roo-ritsiklind	Wikidata
+rávrašurrevizar	N		swe	vassångare	Wikidata
+sabet	N	suksi	est	suusk	NorthEuraLex
+sabet	N	suksi	swe	skida	NorthEuraLex
+sadjit	V	hioa	est	lihvima, teritama	NorthEuraLex
+sadjit	V	hioa	swe	slipa	NorthEuraLex
+sahálasta	N		est	vesikarikas	Wikidata
+sahálasta	N		swe	vattenaloe	Wikidata
+sallit	N	silli	est	atlandi heeringas	Wikidata
+sallit	N	silli	swe	sill	Wikidata
+sarrit	N	mustikka	est	mustikas, harilik mustikas	Wikidata
+sarrit	N	mustikka	swe	blåbär	Wikidata
+sarvva	N	hirvi	est	põder	Wikidata
+sarvva	N	hirvi	swe	europeisk älg	Wikidata
+sarvájeagil	N		est	islandi käokõrv	Wikidata
+sarvájeagil	N		swe	islandslav	Wikidata
+seahkka	N	säkki	est	kott	NorthEuraLex
+seahkka	N	säkki	swe	säck	NorthEuraLex
+seaibi	N	häntä	est	saba	NorthEuraLex
+seaibi	N	häntä	swe	svans, stjärt	NorthEuraLex
+seaidnejeagil	N		est	harilik korpsamblik	Wikidata
+seaidnejeagil	N		swe	vägglav	Wikidata
+seaidnerávdi	N	tupajumi	est	mööbli-toonesepp	Wikidata
+seaidnerávdi	N	tupajumi	swe	strimmig trägnagare	Wikidata
+seailluhit	V	säilyttää	est	säilitama, alal hoidma, hoidma	NorthEuraLex
+seailluhit	V	säilyttää	swe	förvara, ta vara på, bevara	NorthEuraLex
+seakkahorbmá	N		swe	smaldunört	Wikidata
+seakkalukti	N		swe	lappstarr	Wikidata
+seakkanjunviroš	N		est	hiidrüdi	Wikidata
+seakkanjunviroš	N		swe	kolymasnäppa	Wikidata
+seakkasoadji	N	tervapääsky	est	piiritaja, piirpääsuke	Wikidata
+seakkasoadji	N	tervapääsky	swe	tornseglare	Wikidata
+seakkasuoidni	N	hoikkanurmikka	est	ahtalehine nurmikas	Wikidata
+seakkaullu	N		est	sale villpea	Wikidata
+seakkaullu	N		swe	kärrull	Wikidata
+sealgi	N	selkä	est	selg	NorthEuraLex
+sealgi	N	selkä	swe	rygg	NorthEuraLex
+searvi	N	seura	est	selts	NorthEuraLex
+searvi	N	seura	swe	sällskap	NorthEuraLex
+seavdnjat	A	tumma	est	pime	NorthEuraLex
+seavdnjat	A	tumma	swe	mörk	NorthEuraLex
+seaŋga	N	sänky	est	voodi	NorthEuraLex
+seaŋga	N	sänky	swe	säng	NorthEuraLex
+selddetjiekta	N		est	niitluga	Wikidata
+selddetjiekta	N		swe	trådtåg	Wikidata
+selddetrássi	N	jouhivihvilä	est	niitluga	Wikidata
+selddetrássi	N	jouhivihvilä	swe	trådtåg	Wikidata
+seller	N	selleri	est	aedseller	Wikidata
+seller	N	selleri	swe	selleri	Wikidata
+shetlánddačalmmon	N		swe	rundögontröst	Wikidata
+sibirjjábižus	N		est	tundrarüüt	Wikidata
+sibirjjábižus	N		swe	sibirisk tundrapipare	Wikidata
+sibirjjábádderássi	N		est	harilik kobarpea	Wikidata
+sibirjjábádderássi	N		swe	sibirstånds	Wikidata
+sibirjjácivkkán	N		est	taigakiur	Wikidata
+sibirjjácivkkán	N		swe	sibirisk piplärka	Wikidata
+sibirjjálastavizar	N		est	siberi lehelind	Wikidata
+sibirjjálastavizar	N		swe	videsångare	Wikidata
+sibirjjárásttis	N		est	siberi rästas	Wikidata
+sibirjjárásttis	N		swe	sibirisk trast	Wikidata
+sicca	N		est	harilik laulusääsk	Wikidata
+sicca	N		swe	stickmygga	Wikidata
+sieivasoahki	N	hieskoivu	est	sookask	Wikidata
+sieivasoahki	N	hieskoivu	swe	glasbjörk	Wikidata
+sieđga	N	paju	est	paju	NorthEuraLex
+sieđga	N	paju	swe	pil, vide	NorthEuraLex
+sieđgacizáš	N		est	põhjatsiitsitaja	Wikidata
+sieđgacizáš	N		swe	videsparv	Wikidata
+sieđgaskierri	N	pohjanpaju	est	Lapi paju	Wikidata
+sieđgaskierri	N	pohjanpaju	swe	lappvide	Wikidata
+sihkkut	V	pyyhkiä	est	puhtaks pühkima	NorthEuraLex
+sihkkut	V	pyyhkiä	swe	torka av	NorthEuraLex
+sihkor	N	sikuri	est	sigur, harilik sigur	Wikidata
+sihkor	N	sikuri	swe	cikoria	Wikidata
+sihtahárjesuoidni	N		est	pehme luste	Wikidata
+sihtahárjesuoidni	N		swe	luddlosta	Wikidata
+sii	Pron	he	est	nad	NorthEuraLex
+sii	Pron	he	swe	de	NorthEuraLex
+silba	N	hopea	est	hõbe	NorthEuraLex
+silba	N	hopea	swe	silver	NorthEuraLex
+silbasuorbmarássi	N		est	hõbemaran	Wikidata
+silbasuorbmarássi	N		swe	femfingerört	Wikidata
+silkebuokčá	N	silkkiuikku	est	tuttpütt	Wikidata
+silkebuokčá	N	silkkiuikku	swe	skäggdopping	Wikidata
+silkeháigir	N		est	siidhaigur	Wikidata
+silkeháigir	N		swe	silkeshäger	Wikidata
+silkevuolpu	N		swe	glansdaggkåpa	Wikidata
+sitrovdnabeaiveloddi	N		est	lapsuliblikas	Wikidata
+sitrovdnabeaiveloddi	N		swe	citronfjäril	Wikidata
+sivva	N	syy	est	põhjus	NorthEuraLex
+sivva	N	syy	swe	skäl, grund	NorthEuraLex
+skearru	N	levy	est	plaat	NorthEuraLex
+skearru	N	levy	swe	platta	NorthEuraLex
+skeaŋka	N	lahja	est	kingitus	NorthEuraLex
+skeaŋka	N	lahja	swe	gåva, present	NorthEuraLex
+skilkeskálka	N	tiltaltti	est	väike-lehelind	Wikidata
+skilkeskálka	N	tiltaltti	swe	gransångare	Wikidata
+skire	N	harakka	est	harakas	Wikidata
+skire	N	harakka	swe	skata	Wikidata
+skiregiehka	N		est	harakkägu	Wikidata
+skiregiehka	N		swe	skatgök	Wikidata
+skirejuopmu	N	hevonhierakka	est	koduoblikas	Wikidata
+skirejuopmu	N	hevonhierakka	swe	gårdsskräppa	Wikidata
+skoadnjuboaru	N		est	järvekibun	Wikidata
+skoadnjuboaru	N		swe	blindbroms	Wikidata
+skoarra	N	pilkkasiipi	est	tõmmuvaeras	Wikidata
+skoarra	N	pilkkasiipi	swe	svärta	Wikidata
+skuolfi	N	pöllö	est	kakk, öökull	NorthEuraLex
+skuolfi	N	pöllö	swe	uggla	NorthEuraLex
+skurbbetrássi	N		est	ürt-merisalat	Wikidata
+skurbbetrássi	N		swe	skörbjuggsört	Wikidata
+skábmamánnu	N	marraskuu	est	november	NorthEuraLex
+skábmamánnu	N	marraskuu	swe	november	NorthEuraLex
+skáhpeloddi	N	tilhi	est	siidisaba	Wikidata
+skáhpeloddi	N	tilhi	swe	sidensvans	Wikidata
+skáhpespirea	N		est	harilik pihlenelas	Wikidata
+skáhpespirea	N		swe	rönnspirea	Wikidata
+skáiddigiehpabeaiveloddi	N		swe	Disas gräsfjäril	Wikidata
+skállu	N	sanko	est	pang, ämber	NorthEuraLex
+skállu	N	sanko	swe	hink, ämbar	NorthEuraLex
+skálžoreabbá	N		swe	eremitkrabba	Wikidata
+skálžoruohtas	N		swe	ostronört	Wikidata
+skárfa	N	merimetso	est	kormoran	Wikidata
+skárfa	N	merimetso	swe	storskarv	Wikidata
+skávžátimali	N		est	roohabekas, roovilbas	Wikidata
+skávžátimali	N		swe	skäggmes	Wikidata
+skážerbađvvotgiera	N		est	kare hanerohi	Wikidata
+skážerbađvvotgiera	N		swe	lundtrav	Wikidata
+skážerlukti	N		swe	styvstarr	Wikidata
+skážerullu	N		est	laialehine villpea	Wikidata
+skážerullu	N		swe	gräsull	Wikidata
+smarbmeviđáš	N		est	keerd-heinmuda	Wikidata
+smarbmeviđáš	N		swe	skruvnating	Wikidata
+smarvejuopmu	N		est	kärnoblikas	Wikidata
+smarvejuopmu	N		swe	krusskräppa	Wikidata
+smarvepelikána	N		est	käharpelikan	Wikidata
+smarvepelikána	N		swe	krushuvad pelikan	Wikidata
+smáhkka	N	maku	est	maitse	NorthEuraLex
+smáhkka	N	maku	swe	smak	NorthEuraLex
+smárvegadna	N		est	kivi-lapiksamblik	Wikidata
+smárvegadna	N		swe	färglav	Wikidata
+smávvagollesoadjá	N		est	leek-kuldtiib	Wikidata
+smávvagollesoadjá	N		swe	mindre guldvinge	Wikidata
+smávvalukti	N		est	harilik tarn, lugatarn	Wikidata
+smávvalukti	N		swe	hundstarr	Wikidata
+snuorddomáđir	N		est	roomav madar	Wikidata
+snuorddomáđir	N		swe	snärjmåra	Wikidata
+snárkesáhpánrássi	N		est	kera-kadakkaer	Wikidata
+snárkesáhpánrássi	N		swe	knipparv	Wikidata
+snárkket	N		est	põisadru	Wikidata
+snárkket	N		swe	blåstång	Wikidata
+snárttal	N	haapana	est	viupart	Wikidata
+snárttal	N	haapana	swe	bläsand	Wikidata
+soabbi	N	sauva	est	varras	NorthEuraLex
+soabbi	N	sauva	swe	stav	NorthEuraLex
+soadji	N	hiha	est	varrukas	NorthEuraLex
+soadji	N	hiha	swe	ärm	NorthEuraLex
+soahkedálvvut	N		est	harilik lakkleht	Wikidata
+soahkedálvvut	N		swe	björkpyrola	Wikidata
+soahkelahppu	N		swe	kort skägglav	Wikidata
+soahkemihtideaddji	N		est	harilik kevadvaksik	Wikidata
+soahkemihtideaddji	N		swe	brun flickfjäril	Wikidata
+soahki	N	koivu	est	kask	NorthEuraLex
+soahki	N	koivu	swe	björk	NorthEuraLex
+soahkkesmierra	N		est	kasepilvik	Wikidata
+soahkkesmierra	N		swe	grönkremla	Wikidata
+soahti	N	sota	est	sõda	NorthEuraLex
+soahti	N	sota	swe	krig	NorthEuraLex
+soahttolieđđi	N		est	püramiid-akakapsas	Wikidata
+soahttolieđđi	N		swe	blåsuga	Wikidata
+sodjegiilu	N		swe	bågfryle	Wikidata
+sodjeruohtas	N	yövilkka	est	roomav öövilge	Wikidata
+sodjeruohtas	N	yövilkka	swe	knärot	Wikidata
+sohkarnjaddesáhpal	N		est	magus hundihammas	Wikidata
+sohkarnjaddesáhpal	N		swe	backsöta, sötvedel	Wikidata
+sohkarnáppoš	N		est	harilik peet	Wikidata
+sohkarnáppoš	N		swe	beta	Wikidata
+sohterássi	N	riidenlieko	est	kattekold	Wikidata
+sohterássi	N	riidenlieko	swe	revlummer	Wikidata
+sojahit	V	taivuttaa	est	painutama	NorthEuraLex
+sojahit	V	taivuttaa	swe	böja, kröka	NorthEuraLex
+sokta	N	vaahto	est	vaht	NorthEuraLex
+sokta	N	vaahto	swe	skum	NorthEuraLex
+son	Pron	hän	est	tema	NorthEuraLex
+son	Pron	hän	swe	han	NorthEuraLex
+sopmir	N		est	tõmmukajakas	Wikidata
+sopmir	N		swe	silltrut	Wikidata
+sotnabeaivi	N	sunnuntai	est	pühapäev	NorthEuraLex
+sotnabeaivi	N	sunnuntai	swe	söndag	NorthEuraLex
+sođđerássi	N	riidenlieko	est	kattekold	Wikidata
+sođđerássi	N	riidenlieko	swe	revlummer	Wikidata
+spargesuoidni	N		est	keskmine värihein	Wikidata
+spargesuoidni	N		swe	darrgräs	Wikidata
+spatnjoteadjarássi	N		est	pärsia mailane	Wikidata
+spatnjoteadjarássi	N		swe	trädgårdsveronika	Wikidata
+speajal	N	peili	est	peegel	NorthEuraLex
+speajal	N	peili	swe	spegel	NorthEuraLex
+speallat	V	soittaa	est	mängima	NorthEuraLex
+speallat	V	soittaa	swe	leka, spela	NorthEuraLex
+speallu	N	peli	est	mäng	NorthEuraLex
+speallu	N	peli	swe	lek, spel	NorthEuraLex
+spiidni	N	sika	est	siga	NorthEuraLex
+spiidni	N	sika	swe	svin	NorthEuraLex
+spiikkár	N	naula	est	nael	NorthEuraLex
+spiikkár	N	naula	swe	spik	NorthEuraLex
+spiinnelasta	N	jauhosavikka	est	valge hanemalts	Wikidata
+spiinnelasta	N	jauhosavikka	swe	svinmålla	Wikidata
+spiinniskálžu	N		est	liiva-uurikkarp	Wikidata
+spoađđoduoršu	N	lapasorsa	est	luitsnokk-part	Wikidata
+spoađđoduoršu	N	lapasorsa	swe	skedand	Wikidata
+spoađđoháigir	N		est	luitsnokk-iibis	Wikidata
+spoađđoháigir	N		swe	skedstork	Wikidata
+spábbalukti	N		est	keratarn	Wikidata
+spábbalukti	N		swe	klotstarr	Wikidata
+spáiddarlieđđi	N	rantakukka	est	kukesaba, harilik kukesaba	Wikidata
+spáiddarlieđđi	N	rantakukka	swe	fackelblomster	Wikidata
+spálfogálán	N		est	kõnnu-pääsujooksur	Wikidata
+spálfogálán	N		swe	rödvingad vadarsvala	Wikidata
+spártoborri	N		est	heinaritsikas	Wikidata
+spártoborri	N		swe	större vårtbitare	Wikidata
+spártojeagil	N		swe	torsklav	Wikidata
+stargaávji	N		est	mägi-kastehein	Wikidata
+stargaávji	N		swe	bergven	Wikidata
+steiket	V	paistaa	est	praadima	NorthEuraLex
+steiket	V	paistaa	swe	steka	NorthEuraLex
+stirdolukti	N		swe	stiftstarr	Wikidata
+stižžá	N		est	krüüsel	Wikidata
+stižžá	N		swe	tobisgrissla	Wikidata
+stohkkespálfu	N	tervapääsky	est	piiritaja, piirpääsuke	Wikidata
+stohkkespálfu	N	tervapääsky	swe	tornseglare	Wikidata
+stohpoháigir	N	kattohaikara	est	valge-toonekurg	Wikidata
+stohpoháigir	N	kattohaikara	swe	vit stork	Wikidata
+stohpospálfu	N	räystäspääsky	est	räästapääsuke	Wikidata
+stohpospálfu	N	räystäspääsky	swe	hussvala	Wikidata
+stohpučurut	N		est	harilik toakärbes	Wikidata
+stohpučurut	N		swe	husfluga	Wikidata
+stuollu	N	tuoli	est	tool	NorthEuraLex
+stuollu	N	tuoli	swe	stol	NorthEuraLex
+stuora gahpirbáiski	N		est	kuusekajakas	Wikidata
+stuora gahpirbáiski	N		swe	trädmås	Wikidata
+stuorabuokčigobbá	N		est	kollaserv-ujur	Wikidata
+stuorabuokčigobbá	N		swe	gulbrämad dykare	Wikidata
+stuorasmierra	N		est	soopilvik	Wikidata
+stuorasmierra	N		swe	storkremla	Wikidata
+stuoris	A	iso	est	suur	NorthEuraLex
+stuoris	A	iso	swe	stor	NorthEuraLex
+stuorra láddoskážas	N		swe	nordisk kärrtrollslända	Wikidata
+stuorra turtelduvvá	N		est	suur-turteltuvi	Wikidata
+stuorra turtelduvvá	N		swe	större turturduva	Wikidata
+stuorrabávgoš	N		est	puna-veetallaja	Wikidata
+stuorrabávgoš	N		swe	brednäbbad simsnäppa	Wikidata
+stuorrafiehta	N	lapasotka	est	merivart	Wikidata
+stuorrafiehta	N	lapasotka	swe	bergand	Wikidata
+stuorrafiskesjuolčoavžžu	N		est	ameerika heletilder	Wikidata
+stuorrafiskesjuolčoavžžu	N		swe	större gulbena	Wikidata
+stuorragarjágazza	N		swe	lappkattfot	Wikidata
+stuorragiilu	N		swe	storfryle	Wikidata
+stuorrajuopmu	N		est	aasoblikas	Wikidata
+stuorrajuopmu	N		swe	stor ängssyra	Wikidata
+stuorraleivvoš	N		est	nõlva-stepilõoke	Wikidata
+stuorraleivvoš	N		swe	asiatisk kalanderlärka	Wikidata
+stuorraloaŋka	N		est	harilik vesitäht	Wikidata
+stuorraloaŋka	N		swe	sommarlånke	Wikidata
+stuorraloppan	N		est	valge vesiroos	Wikidata
+stuorraloppan	N		swe	vit näckros	Wikidata
+stuorramáđir	N	paimenmatara	est	valge madar	Wikidata
+stuorramáđir	N	paimenmatara	swe	stormåra	Wikidata
+stuorrasaddi	N		est	mustkõht-tormilind	Wikidata
+stuorrasaddi	N		swe	större lira	Wikidata
+stuorraskuolfi	N	huuhkaja	est	kassikakk	Wikidata
+stuorraskuolfi	N	huuhkaja	swe	berguv	Wikidata
+stuorraskáiti	N	isokihu	est	suuränn	Wikidata
+stuorraskáiti	N	isokihu	swe	storlabb	Wikidata
+stuorraskávli	N	isolokki	est	jääkajakas	Wikidata
+stuorraskávli	N	isolokki	swe	vittrut	Wikidata
+stuorrasuoidni	N		est	kahar nurmikas	Wikidata
+stuorrasuoidni	N		swe	storgröe	Wikidata
+stuorrasuorrehávut	N		est	puna-harksaba	Wikidata
+stuorrasuorrehávut	N		swe	röd glada	Wikidata
+stuorravievssis	N	herhiläinen	est	vapsik	Wikidata
+stuorravievssis	N	herhiläinen	swe	bålgeting	Wikidata
+stuorračáhcebađvi	N		est	harilik vesihernes, kalahernes	Wikidata
+stuorračáhcebađvi	N		swe	blåsört, vattenbläddra	Wikidata
+stuorrávji	N		est	suur kastehein	Wikidata
+stuorrávji	N		swe	storven	Wikidata
+stáhta	N	valtio	est	riik	NorthEuraLex
+stáhta	N	valtio	swe	stat	NorthEuraLex
+stákkoš	N	teisti	est	võikala	Wikidata
+stákkoš	N	teisti	swe	tejstefisk	Wikidata
+stállobursa	N		est	mustjas maamuna	Wikidata
+stállobursa	N		swe	svartnande äggsvamp	Wikidata
+stálobeibboš	N	taviokuurna	est	männileevike	Wikidata
+stálobeibboš	N	taviokuurna	swe	tallbit	Wikidata
+stáloboska	N	karhunputki	est	heinputk, harilik heinputk	Wikidata
+stáloboska	N	karhunputki	swe	strätta	Wikidata
+stálobárggeš	N	karhunruoho	swe	björnbrodd	Wikidata
+stárra	N	kottarainen	est	kuldnokk	Wikidata
+stárra	N	kottarainen	swe	stare	Wikidata
+suddjet	V	suojella	est	kaitsma	NorthEuraLex
+suddjet	V	suojella	swe	skydda, beskydda	NorthEuraLex
+suddu	N	synti	est	patt	NorthEuraLex
+suddu	N	synti	swe	synd	NorthEuraLex
+suhkat	V	soutaa	est	sõudma	NorthEuraLex
+suhkat	V	soutaa	swe	ro	NorthEuraLex
+suhkkessohterássi	N		est	karukold	Wikidata
+suhkkessohterássi	N		swe	mattlummer	Wikidata
+suhperaski	N		est	tavariisikas	Wikidata
+suhperaski	N		swe	skogsriska	Wikidata
+suhttat	V	suuttua	est	ärrituma, vihastuma	NorthEuraLex
+suhttat	V	suuttua	swe	förargas	NorthEuraLex
+suhči	N	huurre	est	härmatis	NorthEuraLex
+suhči	N	huurre	swe	rimfrost	NorthEuraLex
+sultánvuonccis	N		est	sultantait	Wikidata
+sultánvuonccis	N		swe	purpurhöna	Wikidata
+suoibut	V	horjua	est	kõikuma	NorthEuraLex
+suoibut	V	horjua	swe	vackla	NorthEuraLex
+suoidnehávvar	N		est	kõrge raikaerik	Wikidata
+suoidnehávvar	N		swe	knylhavre	Wikidata
+suoidnejuopmu	N		swe	grässyra	Wikidata
+suoidnelukti	N	keltasara	est	kollane tarn	Wikidata
+suoidnelukti	N	keltasara	swe	knagglestarr	Wikidata
+suoidnemánnu	N	heinäkuu	est	juuli	NorthEuraLex
+suoidnemánnu	N	heinäkuu	swe	juli	NorthEuraLex
+suoidnevihti	N	heinävita	est	hein-penikeel	Wikidata
+suoidnečiksa	N	heinätavi	est	rägapart	Wikidata
+suoidnečiksa	N	heinätavi	swe	årta	Wikidata
+suoidnečoavdda	N		swe	nordlåsbräken	Wikidata
+suoidni	N	heinä	est	hein	NorthEuraLex
+suoidni	N	heinä	swe	hö	NorthEuraLex
+suolaskáiti	N	merikihu	est	söödikänn	Wikidata
+suolaskáiti	N	merikihu	swe	kustlabb	Wikidata
+suoldnemihttár	N	hallamittari	est	külmavaksik, harilik külmavaksik	Wikidata
+suoldnemihttár	N	hallamittari	swe	mindre frostfjäril	Wikidata
+suolu	N	saari	est	saar	NorthEuraLex
+suolu	N	saari	swe	ö	NorthEuraLex
+suoládit	V	varastaa	est	varastama	NorthEuraLex
+suoládit	V	varastaa	swe	stjäla	NorthEuraLex
+suonjerjiekta	N		swe	lapptåg	Wikidata
+suorbma	N	sormi	est	sõrm	NorthEuraLex
+suorbma	N	sormi	swe	finger	NorthEuraLex
+suorbmalukti	N		est	sõrmtarn	Wikidata
+suorbmalukti	N		swe	vispstarr	Wikidata
+suordna	N	saarni	est	saar, harilik saar	Wikidata
+suordna	N	saarni	swe	ask	Wikidata
+suorgeruošši	N		est	sookastik	Wikidata
+suorgeruošši	N		swe	grenrör	Wikidata
+suorpmas	N	sormus	est	sõrmus	NorthEuraLex
+suorpmas	N	sormus	swe	ring	NorthEuraLex
+suorrefálli	N	isohaarahaukka	est	puna-harksaba	Wikidata
+suorrefálli	N	isohaarahaukka	swe	röd glada	Wikidata
+suorrejiekta	N		swe	klynnetåg	Wikidata
+suorrespálfu	N	haarapääsky	est	suitsupääsuke	Wikidata
+suorrespálfu	N	haarapääsky	swe	ladusvala	Wikidata
+suotnjolukti	N		swe	nordstarr	Wikidata
+suotnjoruoššehas	N		est	tarna-roolind	Wikidata
+suotnjoruoššehas	N		swe	vattensångare	Wikidata
+suotnjorávra	N		est	järvkaisel	Wikidata
+suotnjorávra	N		swe	säv	Wikidata
+suotnjočalbmi	N	vilukko	est	ädalalill, harilik ädalalill	Wikidata
+suotnjočalbmi	N	vilukko	swe	slåtterblomma	Wikidata
+suovkacizáš	N		est	rootsiitsitaja	Wikidata
+suovkacizáš	N		swe	sävsparv	Wikidata
+suovkaruoššehas	N		est	aed-roolind	Wikidata
+suovkaruoššehas	N		swe	busksångare	Wikidata
+suovragoalsi	N		est	jääkoskel	Wikidata
+suovragoalsi	N		swe	storskrake	Wikidata
+suovva	N	savu	est	suits	NorthEuraLex
+suovva	N	savu	swe	rök	NorthEuraLex
+suvlá	N	suula	est	suula	Wikidata
+suvlá	N	suula	swe	havssula	Wikidata
+suvrračehpor	N		est	haisev karikakar	Wikidata
+suvrračehpor	N		swe	kamomillkulla	Wikidata
+suvrris	A	hapan	est	hapu	NorthEuraLex
+suvrris	A	hapan	swe	sur	NorthEuraLex
+sáddet	V	lähettää	est	saatma	NorthEuraLex
+sáddet	V	lähettää	swe	skicka	NorthEuraLex
+ságastallan	N	keskustelu	est	kõne, vestlus	NorthEuraLex
+ságastallan	N	keskustelu	swe	samtal	NorthEuraLex
+ságastallat	V	jutella	est	vestlema	NorthEuraLex
+ságastallat	V	jutella	swe	prata	NorthEuraLex
+sáhcomeahkástat	N	heinäkurppa	est	rohunepp	Wikidata
+sáhcomeahkástat	N	heinäkurppa	swe	dubbelbeckasin	Wikidata
+sáhpallukti	N		est	põngastarn	Wikidata
+sáhpallukti	N		swe	pillerstarr	Wikidata
+sáhpperássi	N		est	harilik punand	Wikidata
+sáhpperássi	N		swe	jordrök	Wikidata
+sáhpán	N	hiiri	est	hiir	NorthEuraLex
+sáhpán	N	hiiri	swe	mus	NorthEuraLex
+sáhpánboaimmáš	N	hiirihaukka	est	hiireviu	Wikidata
+sáhpánboaimmáš	N	hiirihaukka	swe	ormvråk	Wikidata
+sáhpánlukti	N		swe	lämmelstarr	Wikidata
+sáhpánskuolfi	N	hiiripöllö	est	vöötkakk	Wikidata
+sáhpánskuolfi	N	hiiripöllö	swe	hökuggla	Wikidata
+sáhpánsáhpal	N		est	harilik hiirehernes	Wikidata
+sáhpánsáhpal	N		swe	kråkvicker	Wikidata
+sáigoluikket	N		est	nõelalss	Wikidata
+sáigoluikket	N		swe	nålsäv	Wikidata
+sáigovuolpu	N	tunturipoimulehti	est	alpi kortsleht	Wikidata
+sáigovuolpu	N	tunturipoimulehti	swe	fjällkåpa	Wikidata
+sáltebittal	N		est	rand-sõlmhein	Wikidata
+sáltebittal	N		swe	saltnarv	Wikidata
+sáltenuorbi	N		est	merihumur	Wikidata
+sáltenuorbi	N		swe	saltarv	Wikidata
+sálteurttas	N		est	rand-soodahein	Wikidata
+sálteurttas	N		swe	saltört	Wikidata
+sálti	N	suola	est	sool	NorthEuraLex
+sálti	N	suola	swe	salt	NorthEuraLex
+sálvandivri	N	tukkimiehentäi	est	männikärsakas, harilik männikärsakas	Wikidata
+sálvandivri	N	tukkimiehentäi	swe	snytbagge	Wikidata
+sámmetoaivizar	N		est	sametpea-põõsalind	Wikidata
+sámmetoaivizar	N		swe	sammetshätta	Wikidata
+sáppat	N	saapas	est	saabas	NorthEuraLex
+sáppat	N	saapas	swe	stövel	NorthEuraLex
+sárdnut	V	puhua	est	rääkima, kõnelema	NorthEuraLex
+sárdnut	V	puhua	swe	tala	NorthEuraLex
+sárgut	V	piirtää	est	joonistama	NorthEuraLex
+sárgut	V	piirtää	swe	teckna	NorthEuraLex
+sárrečotteš	N		est	hambune iminõges	Wikidata
+sátni	N	sana	est	sõna	NorthEuraLex
+sátni	N	sana	swe	ord	NorthEuraLex
+sáttobađvvut	N		est	harilik liivrohi	Wikidata
+sáttobađvvut	N		swe	sandtrav	Wikidata
+sáttobeibboš	N		est	kõrbeleevike	Wikidata
+sáttobeibboš	N		swe	ökentrumpetare	Wikidata
+sáttogazzabađvi	N		est	metskevadik	Wikidata
+sáttogazzabađvi	N		swe	sanddraba	Wikidata
+sáttolukti	N		est	klibutarn	Wikidata
+sáttolukti	N		swe	klapperstarr	Wikidata
+sáttonárva	N		est	harilik liivkann	Wikidata
+sáttonárva	N		swe	sandnarv	Wikidata
+sáttoruošši	N		est	jäneskastik	Wikidata
+sáttoruošši	N		swe	bergrör	Wikidata
+sáttovajálgeahtesnásti	N		est	liiv-lõosilm	Wikidata
+sáttovajálgeahtesnásti	N		swe	vårförgätmigej	Wikidata
+sáttovielggut	N		est	hall kogelejarohi	Wikidata
+sáttovielggut	N		swe	sandvita	Wikidata
+sáttovizar	N		est	kõrbe-põõsalind	Wikidata
+sáttovizar	N		swe	ökensångare	Wikidata
+sáttoábegeađgerásttis	N		est	kõrbe-kivitäks	Wikidata
+sáttoábegeađgerásttis	N		swe	ökenstenskvätta	Wikidata
+sáttoáhpejievžžan	N		est	lõuna-käosulane	Wikidata
+sáttoáhpejievžžan	N		swe	saxaulsångare	Wikidata
+sáttočearret	N		est	naerutiir	Wikidata
+sáttočearret	N		swe	sandtärna	Wikidata
+sáttu	N	hiekka	est	liiv	NorthEuraLex
+sáttu	N	hiekka	swe	sand	NorthEuraLex
+sávjaákta	N		est	kirjuhahk	Wikidata
+sávjaákta	N		swe	alförrädare	Wikidata
+sávza	N	lammas	est	lammas	NorthEuraLex
+sávza	N	lammas	swe	får	NorthEuraLex
+sávzzagáiski	N		est	laiuv sõnajalg	Wikidata
+sávzzagáiski	N		swe	nordbräken	Wikidata
+sávzzanjuovčča	N		est	karukeel	Wikidata
+sávzzanjuovčča	N		swe	fårtunga	Wikidata
+tatárfálli	N		est	stepipistrik	Wikidata
+tatárfálli	N		swe	tatarfalk	Wikidata
+teadjarássi	N		est	külmamailane	Wikidata
+teadjarássi	N		swe	mormors glasögon, teveronika	Wikidata
+tevdnet	V	piirtää	est	joonistama	NorthEuraLex
+tevdnet	V	piirtää	swe	teckna	NorthEuraLex
+timoteija	N	timotei	est	põldtimut	Wikidata
+timoteija	N	timotei	swe	timotej	Wikidata
+toardnagarjá	N		est	hakk	Wikidata
+toardnagarjá	N		swe	kaja	Wikidata
+toardnaskuolfi	N		est	loorkakk	Wikidata
+toardnaskuolfi	N		swe	tornuggla	Wikidata
+truollamuorji	N		est	salu-siumari	Wikidata
+truollamuorji	N		swe	trolldruva	Wikidata
+turkosacizáš	N		est	vööt-indigolind	Wikidata
+turkosacizáš	N		swe	lazulifink, lazulikardinal	Wikidata
+tártárgárven	N		est	tupp-võsaputk	Wikidata
+uddosárremas	N		est	sõlmine kesakann	Wikidata
+uddosárremas	N		swe	knutnarv	Wikidata
+uhcabullelasta	N		swe	liten fetknopp	Wikidata
+uhcabáiski	N	pikkulokki	est	väikekajakas	Wikidata
+uhcabáiski	N	pikkulokki	swe	dvärgmås	Wikidata
+uhcacizáš	N		est	väiketsiitsitaja	Wikidata
+uhcacizáš	N		swe	dvärgsparv	Wikidata
+uhcafiskesrássi	N		swe	lappranunkel	Wikidata
+uhcagilljogoaskin	N		est	väike-konnakotkas	Wikidata
+uhcagilljogoaskin	N		swe	mindre skrikörn	Wikidata
+uhcagilljá	N	kiljuhanhi	est	väike-laukhani	Wikidata
+uhcagilljá	N	kiljuhanhi	swe	fjällgås	Wikidata
+uhcagirječáihni	N	pikkutikka	est	väike-kirjurähn	Wikidata
+uhcagirječáihni	N	pikkutikka	swe	mindre hackspett	Wikidata
+uhcagoaskin	N		est	kääbuskotkas	Wikidata
+uhcagoaskin	N		swe	dvärgörn	Wikidata
+uhcaháigir	N		est	väikehüüp	Wikidata
+uhcaháigir	N		swe	dvärgrördrom	Wikidata
+uhcajeaggevuonccis	N		est	väikehuik	Wikidata
+uhcajeaggevuonccis	N		swe	mindre sumphöna	Wikidata
+uhcaleivvoš	N		est	kõnnu-väikelõoke	Wikidata
+uhcaleivvoš	N		swe	dvärglärka, medelhavslärka	Wikidata
+uhcalivkkár	N	pikkusieppo	est	väike-kärbsenäpp	Wikidata
+uhcalivkkár	N	pikkusieppo	swe	mindre flugsnappare	Wikidata
+uhcameahkástat	N	jänkäkurppa	est	mudanepp	Wikidata
+uhcameahkástat	N	jänkäkurppa	swe	dvärgbeckasin	Wikidata
+uhcanjivllut	N		est	väike lemmel	Wikidata
+uhcanjivllut	N		swe	vanlig andmat	Wikidata
+uhcaráhtogoaskin	N		est	raipekotkas	Wikidata
+uhcaráhtogoaskin	N		swe	smutsgam	Wikidata
+uhcarásttis	N		est	kuuserästas	Wikidata
+uhcarásttis	N		swe	beigekindad skogstrast	Wikidata
+uhcasaddi	N		est	põhja-tormilind	Wikidata
+uhcasaddi	N		swe	mindre lira	Wikidata
+uhcaskirri	N		est	punaselg-õgija	Wikidata
+uhcaskirri	N		swe	törnskata	Wikidata
+uhcatráhppe	N		est	väiketrapp	Wikidata
+uhcatráhppe	N		swe	småtrapp	Wikidata
+uhcaviroš	N	pikkusirri	est	väikerüdi	Wikidata
+uhcaviroš	N	pikkusirri	swe	småsnäppa	Wikidata
+uhcačearret	N		est	väiketiir	Wikidata
+uhcačearret	N		swe	småtärna	Wikidata
+uhcačoađgi	N		est	sõnnpea-sõtkas	Wikidata
+uhcačoađgi	N		swe	buffelhuvud	Wikidata
+uhcačáhcebađvi	N		est	väike vesihernes	Wikidata
+uhcačáhcebađvi	N		swe	dvärgbläddra	Wikidata
+uhcci	A	pieni	est	väike, pisike	NorthEuraLex
+uhcci	A	pieni	swe	liten	NorthEuraLex
+uksa	N	ovi	est	uks	NorthEuraLex
+uksa	N	ovi	swe	dörr	NorthEuraLex
+ulloruošši	N	villapääluikka	est	alpi jänesvill	Wikidata
+ulloruošši	N	villapääluikka	swe	snip	Wikidata
+ullu	N	villa	est	vill	NorthEuraLex
+ullu	N	villa	swe	ull, ylle	NorthEuraLex
+unna láddošskážas	N		est	väike-rabakiil	Wikidata
+unna láddošskážas	N		swe	myrtrollslända	Wikidata
+unnaalitrássi	N		est	madal kurereha	Wikidata
+unnaalitrássi	N		swe	sparvnäva	Wikidata
+unnaguškkástat	N		est	väikekoovitaja	Wikidata
+unnaguškkástat	N		swe	småspov	Wikidata
+unnajievžžan	N		est	väike-käosulane	Wikidata
+unnajievžžan	N		swe	stäppsångare	Wikidata
+unnajáfon	N		est	väike malts	Wikidata
+unnajáfon	N		swe	brådmålla, skaftmålla	Wikidata
+unnavihti	N		est	muda-penikeel	Wikidata
+unnavihti	N		swe	gropnate	Wikidata
+unnačurrorássi	N		est	pihkane haiklõug	Wikidata
+unnačurrorássi	N		swe	småsporre	Wikidata
+unni	A	pieni	est	väike, pisike	NorthEuraLex
+unni	A	pieni	swe	liten	NorthEuraLex
+upmolcizáš	N	urpiainen	est	urvalind	Wikidata
+upmolcizáš	N	urpiainen	swe	gråsiska	Wikidata
+upmolsuoidni	N	luhtavilla	est	ahtalehine villpea	Wikidata
+upmolsuoidni	N	luhtavilla	swe	ängsull	Wikidata
+ustit	N	ystävä	est	sõber	NorthEuraLex
+ustit	N	ystävä	swe	vän	NorthEuraLex
+uvdna	N	uuni	est	ahi	NorthEuraLex
+uvdna	N	uuni	swe	ugn	NorthEuraLex
+uvjolasta	N		est	keskmine teeleht	Wikidata
+uvjolasta	N		swe	kämpegroblad, rödkämpar	Wikidata
+uvloborri	N	mehiläissyöjä	est	mesilasenäpp	Wikidata
+uvloborri	N	mehiläissyöjä	swe	biätare	Wikidata
+vahkku	N	viikko	est	nädal	NorthEuraLex
+vahkku	N	viikko	swe	vecka	NorthEuraLex
+vahát	N	vahinko	est	kahju	NorthEuraLex
+vahát	N	vahinko	swe	skada	NorthEuraLex
+vajahas	N	viipale	est	viil, viilukas	NorthEuraLex
+vajahas	N	viipale	swe	skiva	NorthEuraLex
+vajáldahttit	V	unohtaa	est	unustama	NorthEuraLex
+vajáldahttit	V	unohtaa	swe	glömma	NorthEuraLex
+varas	A	tuore	est	värske	NorthEuraLex
+varas	A	tuore	swe	färsk	NorthEuraLex
+varra	N	veri	est	veri	NorthEuraLex
+varra	N	veri	swe	blod	NorthEuraLex
+varraruohtas	N	rätvänä	est	tedremaran	Wikidata
+varraruohtas	N	rätvänä	swe	blodrot	Wikidata
+varraseiddet	N		est	verev vöödik	Wikidata
+varraseiddet	N		swe	blodspindling	Wikidata
+varrasuorbmagoahti	N		est	verev sõrmkübar	Wikidata
+varrasuorbmagoahti	N		swe	fingerborgsblomma	Wikidata
+vašálaš	N	vihollinen	est	vaenlane	NorthEuraLex
+vašálaš	N	vihollinen	swe	fiende	NorthEuraLex
+veaddemuorji	N	lillukka	est	lillakas	Wikidata
+veaddemuorji	N	lillukka	swe	stenbär	Wikidata
+veahkaváldi	N	väkivalta	est	väevõim	NorthEuraLex
+veahkaváldi	N	väkivalta	swe	våld	NorthEuraLex
+veahkki	N	apu	est	abi	NorthEuraLex
+veahkki	N	apu	swe	hjälp	NorthEuraLex
+veahá	Adv	vähän	est	veidi, natuke	NorthEuraLex
+veahá	Adv	vähän	swe	litet	NorthEuraLex
+veaigefálli	N	punajalkahaukka	est	punajalg-pistrik	Wikidata
+veaigefálli	N	punajalkahaukka	swe	aftonfalk	Wikidata
+veaikegahperfiehta	N		est	valgepõsk-händpart	Wikidata
+veaikegahperfiehta	N		swe	amerikansk kopparand	Wikidata
+veallát	V	maata	est	lamama	NorthEuraLex
+veallát	V	maata	swe	ligga	NorthEuraLex
+vearrái	A	paha	est	paha	NorthEuraLex
+vearrái	A	paha	swe	illa	NorthEuraLex
+vegamáđir	N		swe	normansmåra	Wikidata
+verdde	N	kaveri	est	sõber	NorthEuraLex
+verdde	N	kaveri	swe	vän	NorthEuraLex
+viehkat	V	juosta	est	jooksma, kihutama	NorthEuraLex
+viehkat	V	juosta	swe	löpa, springa	NorthEuraLex
+viellja	N	veli	est	vend	NorthEuraLex
+viellja	N	veli	swe	bror	NorthEuraLex
+vielteruošši	N		swe	skogsrör	Wikidata
+vielti	N	rinne	est	nõlvak	NorthEuraLex
+vielti	N	rinne	swe	slänt, sluttning	NorthEuraLex
+viessosáhpán	N	kotihiiri	est	koduhiir	Wikidata
+viessosáhpán	N	kotihiiri	swe	husmus	Wikidata
+viessosámmál	N		est	harilik vesisammal	Wikidata
+viessosámmál	N		swe	stor näckmossa	Wikidata
+vievssesfálli	N		est	herilaseviu	Wikidata
+vievssesfálli	N		swe	bivråk	Wikidata
+vihki	N	vika	est	viga	NorthEuraLex
+vihki	N	vika	swe	fel	NorthEuraLex
+vihtta	Num	viisi	est	viis	NorthEuraLex
+vihtta	Num	viisi	swe	fem	NorthEuraLex
+vihttalogi	Num	viisikymmentä	est	viiskümmend	NorthEuraLex
+vihttalogi	Num	viisikymmentä	swe	femtio	NorthEuraLex
+vihčar	N		est	kivirullija	Wikidata
+vihčar	N		swe	roskarl	Wikidata
+viidnesmierra	N		est	veinpunane pilvik	Wikidata
+viidnesmierra	N		swe	vinkremla	Wikidata
+vilgesbahtaviroš	N		est	valgepära-risla, valgepära-rüdi	Wikidata
+vilgesbahtaviroš	N		swe	vitgumpsnäppa	Wikidata
+vilgesdohpi	N		est	alpi võipätakas	Wikidata
+vilgesdohpi	N		swe	fjälltätört	Wikidata
+vilgesgeapman	N		swe	fjällyxne	Wikidata
+vilgesgiilu	N		est	salu-piiphein	Wikidata
+vilgesgiilu	N		swe	vitfryle	Wikidata
+vilgesgálloskirri	N		est	valgelauk-õgija	Wikidata
+vilgesgálloskirri	N		swe	masktörnskata	Wikidata
+vilgesloppan	N	pohjanlumme	est	väike vesiroos	Wikidata
+vilgesluktáš	N		est	valge nokkhein	Wikidata
+vilgesluktáš	N		swe	vitag	Wikidata
+vilgesluovvar	N	valkoapila	est	valge ristik	Wikidata
+vilgesluovvar	N	valkoapila	swe	vitklöver	Wikidata
+vilgesmiehtaluovvar	N		est	valge mesikas	Wikidata
+vilgesmiehtaluovvar	N		swe	vit sötväppling	Wikidata
+vilgesnierčuonjá	N	valkoposkihanhi	est	valgepõsk-lagle	Wikidata
+vilgesnierčuonjá	N	valkoposkihanhi	swe	vitkindad gås	Wikidata
+vilgesnásti	N	valkovuokko	est	võsaülane	Wikidata
+vilgesnásti	N	valkovuokko	swe	vitsippa	Wikidata
+vilgespelikána	N		est	pelikan	Wikidata
+vilgespelikána	N		swe	vit pelikan	Wikidata
+vilgessealčáihni	N	valkoselkätikka	est	valgeselg-kirjurähn	Wikidata
+vilgessealčáihni	N	valkoselkätikka	swe	vitryggig hackspett	Wikidata
+vilgessennet	N	keltasinappi	est	valge sinep	Wikidata
+vilgessennet	N	keltasinappi	swe	vitsenap	Wikidata
+vilgesskuolfi	N	tunturipöllö	est	lumekakk	Wikidata
+vilgesskuolfi	N	tunturipöllö	swe	fjälluggla	Wikidata
+vilgessoadjaleivvoš	N		est	valgetiib-stepilõoke	Wikidata
+vilgessoadjaleivvoš	N		swe	vitvingad lärka	Wikidata
+vilgessoadjačearret	N		est	valgetiib-viires	Wikidata
+vilgessoadjačearret	N		swe	vitvingad tärna	Wikidata
+vilgesviroš	N		est	leeterüdi, leeterisla	Wikidata
+vilgesviroš	N		swe	sandlöpare	Wikidata
+vilgesvuodjalasta	N	valkoyökönlehti	est	alpi võipätakas	Wikidata
+vilgesvuodjalasta	N	valkoyökönlehti	swe	fjälltätört	Wikidata
+vilgesčalbmefiehta	N		est	valgesilm-vart	Wikidata
+vilgesčalbmefiehta	N		swe	vitögd dykand	Wikidata
+vilgesčargecizáš	N		est	valgekiird-sidrik	Wikidata
+vilgesčargecizáš	N		swe	vitkronad sparv	Wikidata
+vilgesčottacizáš	N		est	valgekurk-sidrik	Wikidata
+vilgesčottacizáš	N		swe	vitstrupig sparv	Wikidata
+vilgesčottačuohtegielaš	N		est	valgekurk-ööbik	Wikidata
+vilgesčottačuohtegielaš	N		swe	vitstrupig näktergal	Wikidata
+vilgesčotteš	N		est	valge iminõges	Wikidata
+vilgesčotteš	N		swe	vitplister	Wikidata
+vilgesčuonjá	N		est	väike-lumehani	Wikidata
+vilgesčuonjá	N		swe	dvärgsnögås	Wikidata
+vintán	N	järripeippo	est	põhjavint	Wikidata
+vintán	N	järripeippo	swe	bergfink	Wikidata
+violasilbabeaiveloddi	N		est	hõbetäpik	Wikidata
+violasilbabeaiveloddi	N		swe	ängspärlemorfjäril	Wikidata
+viššal	A	ahkera	est	virk, hoolas	NorthEuraLex
+viššal	A	ahkera	swe	flitig	NorthEuraLex
+vulos	Adv	alas	est	alla	NorthEuraLex
+vulos	Adv	alas	swe	ned, nedåt	NorthEuraLex
+vuodja	N	voi	est	või	NorthEuraLex
+vuodja	N	voi	swe	smör	NorthEuraLex
+vuodjagusaguoppar	N		est	võitatik	Wikidata
+vuodjagusaguoppar	N		swe	smörsopp	Wikidata
+vuodjat	V	uida	est	ujuma	NorthEuraLex
+vuodjat	V	uida	swe	simma	NorthEuraLex
+vuodjit	V	ajaa	est	sõitma	NorthEuraLex
+vuodjit	V	ajaa	swe	köra	NorthEuraLex
+vuodjut	V	upota	est	uppuma	NorthEuraLex
+vuodjut	V	upota	swe	sjunka	NorthEuraLex
+vuohččan	Adv	ensin	est	enne, esmalt	NorthEuraLex
+vuohččan	Adv	ensin	swe	först	NorthEuraLex
+vuoigŋa	N	henki	est	vaim	NorthEuraLex
+vuoigŋa	N	henki	swe	ande	NorthEuraLex
+vuoigŋat	V	hengittää	est	hingama	NorthEuraLex
+vuoigŋat	V	hengittää	swe	andas	NorthEuraLex
+vuoigŋašat	N	aivot	est	aju	NorthEuraLex
+vuoigŋašat	N	aivot	swe	hjärna	NorthEuraLex
+vuoitit	V	voittaa	est	võitma	NorthEuraLex
+vuoitit	V	voittaa	swe	segra	NorthEuraLex
+vuoivvas	N	maksa	est	maks	NorthEuraLex
+vuoivvas	N	maksa	swe	lever	NorthEuraLex
+vuoiŋŋahat	N	hengitys	est	hingeõhk, hingamine	NorthEuraLex
+vuoiŋŋahat	N	hengitys	swe	anda, andedräkt	NorthEuraLex
+vuojaš	N	jouhisorsa	est	soopart	Wikidata
+vuojaš	N	jouhisorsa	swe	stjärtand	Wikidata
+vuokta	N	tukka	est	juus	NorthEuraLex
+vuokta	N	tukka	swe	hår	NorthEuraLex
+vuoktafiehta	N	tukkasotka	est	tuttvart	Wikidata
+vuoktafiehta	N	tukkasotka	swe	vigg	Wikidata
+vuoktagaccet	N	töyhtötiainen	est	tutt-tihane	Wikidata
+vuoktagaccet	N	töyhtötiainen	swe	tofsmes	Wikidata
+vuoktagoalsi	N	tukkakoskelo	est	rohukoskel	Wikidata
+vuoktagoalsi	N	tukkakoskelo	swe	småskrake	Wikidata
+vuoktaguodja	N	hapsisara	est	jõhvtarn	Wikidata
+vuoktaguodja	N	hapsisara	swe	hårstarr	Wikidata
+vuoktaleivvoš	N	töyhtökiuru	est	tuttlõoke	Wikidata
+vuoktaleivvoš	N	töyhtökiuru	swe	tofslärka	Wikidata
+vuoktalukti	N		est	jõhvtarn	Wikidata
+vuoktalukti	N		swe	hårstarr	Wikidata
+vuoktaláfol	N	töyhtöhyyppä	est	kiivitaja	Wikidata
+vuoktaláfol	N	töyhtöhyyppä	swe	tofsvipa	Wikidata
+vuoktaviđáš	N		est	harilik heinmuda	Wikidata
+vuoktaviđáš	N		swe	hårnating	Wikidata
+vuolde	Po	alla	est	all	NorthEuraLex
+vuolde	Po	alla	swe	under	NorthEuraLex
+vuolgit	V	lähteä	est	ära minema, välja minema	NorthEuraLex
+vuolgit	V	lähteä	swe	gå bort	NorthEuraLex
+vuollin	Adv	alhaalla	est	all, allpool	NorthEuraLex
+vuollin	Adv	alhaalla	swe	nere, nedanför	NorthEuraLex
+vuonccis	N	kana	est	kana	NorthEuraLex
+vuonccis	N	kana	swe	höns	NorthEuraLex
+vuoras	A	vanha	est	vana	NorthEuraLex
+vuoras	A	vanha	swe	gammal	NorthEuraLex
+vuoražas	N	varis	est	vares	NorthEuraLex
+vuoražas	N	varis	swe	kråka	NorthEuraLex
+vuordit	V	odottaa	est	ootama	NorthEuraLex
+vuordit	V	odottaa	swe	vänta	NorthEuraLex
+vuorččis	N	varis	est	vares	NorthEuraLex
+vuorččis	N	varis	swe	kråka	NorthEuraLex
+vuos	Adv	vielä	est	enne, esmalt	NorthEuraLex
+vuos	Adv	vielä	swe	först	NorthEuraLex
+vuoskkovihti	N	ahvenvita	est	kaelus-penikeel	Wikidata
+vuoskkovihti	N	ahvenvita	swe	ålnate	Wikidata
+vuoskku	N	ahven	est	ahven	NorthEuraLex
+vuoskku	N	ahven	swe	abborre	NorthEuraLex
+vuossárga	N	maanantai	est	esmaspäev	NorthEuraLex
+vuossárga	N	maanantai	swe	måndag	NorthEuraLex
+vuosttaš	A	ensimmäinen	est	esimene	NorthEuraLex
+vuosttaš	A	ensimmäinen	swe	första	NorthEuraLex
+vuot	Adv	taas	est	jälle	NorthEuraLex
+vuot	Adv	taas	swe	åter	NorthEuraLex
+vuotnabossu	N	lahtivalas	est	kääbusvaal	Wikidata
+vuotnabossu	N	lahtivalas	swe	vikval	Wikidata
+vuottasviroš	N		est	hallrisla, hallrüdi	Wikidata
+vuottasviroš	N		swe	sandsnäppa	Wikidata
+vuovdebeaitagaš	N		est	laialehine neiuvaip	Wikidata
+vuovdebeaitagaš	N		swe	skogsknipprot	Wikidata
+vuovdedielkobeaiveloddi	N		est	varane kannikesetäpik	Wikidata
+vuovdedielkobeaiveloddi	N		swe	prydlig pärlemorfjäril	Wikidata
+vuovdeduvvá	N		est	õõnetuvi	Wikidata
+vuovdeduvvá	N		swe	skogsduva	Wikidata
+vuovdeeahppelmuorra	N		est	mets-õunapuu	Wikidata
+vuovdeeahppelmuorra	N		swe	vildapel	Wikidata
+vuovdeeamit	N		est	lehitu pisikäpp	Wikidata
+vuovdeeamit	N		swe	skogsfru	Wikidata
+vuovdegaccet	N	hömötiainen	est	põhjatihane	Wikidata
+vuovdegaccet	N	hömötiainen	swe	talltita	Wikidata
+vuovdegiehpabeaiveloddi	N		est	harilik tõmmusilmik	Wikidata
+vuovdegiehpabeaiveloddi	N		swe	skogsgräsfjäril	Wikidata
+vuovdegoddesáhpán	N	metsäsopuli	est	metslemming	Wikidata
+vuovdegoddesáhpán	N	metsäsopuli	swe	skogslämmel	Wikidata
+vuovdegusasáhpal	N		est	mets-härghein	Wikidata
+vuovdegusasáhpal	N		swe	skogskovall	Wikidata
+vuovdehealva	N		swe	ryssgräs	Wikidata
+vuovdehilsku	N	metsätähtimö	est	varju-tähthein	Wikidata
+vuovdehilsku	N	metsätähtimö	swe	skogsstjärnblomma	Wikidata
+vuovdeidni	N		est	mets-vareskold	Wikidata
+vuovdeidni	N		swe	plattlummer	Wikidata
+vuovdelahppu	N		est	oksa-tuustsamblik	Wikidata
+vuovdelahppu	N		swe	garnlav	Wikidata
+vuovdelukti	N		est	lodutarn	Wikidata
+vuovdelukti	N		swe	repestarr	Wikidata
+vuovdemeahkástat	N	lehtokurppa	est	metskurvits	Wikidata
+vuovdemeahkástat	N	lehtokurppa	swe	morkulla	Wikidata
+vuovdenárva	N		est	harilik võsalill	Wikidata
+vuovdenárva	N		swe	skogsnarv	Wikidata
+vuovderuoigu	N	metsäkauris	est	metskits	Wikidata
+vuovderuoigu	N	metsäkauris	swe	rådjur	Wikidata
+vuovderásttis	N	kulorastas	est	hoburästas	Wikidata
+vuovderásttis	N	kulorastas	swe	dubbeltrast	Wikidata
+vuovderávra	N		est	metskõrkjas	Wikidata
+vuovderávra	N		swe	skogssäv	Wikidata
+vuovdesitnu	N	metsälauha	swe	kruståtel	Wikidata
+vuovdeskeaiki	N	närhi	est	pasknäär	Wikidata
+vuovdeskeaiki	N	närhi	swe	nötskrika	Wikidata
+vuovdespeaisku	N		est	mets-karihiir	Wikidata
+vuovdespeaisku	N		swe	vanlig näbbmus	Wikidata
+vuovdesuorbmagoahti	N		est	nõtke jürilill	Wikidata
+vuovdesuorbmagoahti	N		swe	skogsbräsma	Wikidata
+vuovdevajálgeahtesnásti	N		est	mets-lõosilm	Wikidata
+vuovdevajálgeahtesnásti	N		swe	skogsförgätmigej, trädgårdsförgätmigej	Wikidata
+vuovdeviola	N	metsäorvokki	est	võsakannike	Wikidata
+vuovdeviola	N	metsäorvokki	swe	skogsviol	Wikidata
+vuovdevánddis	N	metsäpäästäinen	est	mets-karihiir	Wikidata
+vuovdevánddis	N	metsäpäästäinen	swe	näbbmus, vanlig näbbmus	Wikidata
+vuovdečoavžžu	N	metsäviklo	est	metstilder	Wikidata
+vuovdečoavžžu	N	metsäviklo	swe	skogssnäppa	Wikidata
+vuovdi	N	metsä	est	mets	NorthEuraLex
+vuovdi	N	metsä	swe	skog	NorthEuraLex
+vuovdit	V	myydä	est	müüma	NorthEuraLex
+vuovdit	V	myydä	swe	sälja	NorthEuraLex
+vuovssáfivli	N		est	veishein	Wikidata
+vuovssáfivli	N		swe	slåtterfibbla	Wikidata
+vuovssámuorji	N		est	harilik tuhkpuu	Wikidata
+vuovssámuorji	N		swe	rött oxbär	Wikidata
+vuovssánjuovčča	N		est	imikas, harilik imikas	Wikidata
+vuovssánjuovčča	N		swe	fåretunga, oxtunga	Wikidata
+váccašit	V	kävellä	est	jalutama	NorthEuraLex
+váccašit	V	kävellä	swe	promenera	NorthEuraLex
+váibmu	N	sydän	est	süda	NorthEuraLex
+váibmu	N	sydän	swe	hjärta	NorthEuraLex
+váksalukti	N		est	vesihaljas tarn	Wikidata
+váksalukti	N		swe	slankstarr	Wikidata
+váldit	V	ottaa	est	võtma	NorthEuraLex
+váldit	V	ottaa	swe	ta, taga	NorthEuraLex
+válljet	V	valita	est	valima	NorthEuraLex
+válljet	V	valita	swe	välja	NorthEuraLex
+válpu	N	suppupaarma	est	sõgelane, harilik sõgelane	Wikidata
+válpu	N	suppupaarma	swe	regnbroms	Wikidata
+vándádivga	N	vanamo	est	harakkuljus, harilik harakkuljus	Wikidata
+vándádivga	N	vanamo	swe	linnea	Wikidata
+vánhemat	N	vanhemmat	est	vanemad	NorthEuraLex
+vánhemat	N	vanhemmat	swe	föräldrar	NorthEuraLex
+várkat	V	särkeä	est	valutama	NorthEuraLex
+várkat	V	särkeä	swe	smärta, göra ont	NorthEuraLex
+várrebeahci	N		est	mägimänd	Wikidata
+várrebeahci	N		swe	bergtall	Wikidata
+várredaŋas	N		swe	lappljung	Wikidata
+várredealggáš	N		swe	bergbräken	Wikidata
+várredealgi	N		swe	finbräken	Wikidata
+várregazzabađvi	N		swe	lappdraba	Wikidata
+várregieldá	N	tunturilieko	swe	fjällummer	Wikidata
+várrehorbmá	N		swe	fjälldunört	Wikidata
+várreidni	N		swe	fjällummer	Wikidata
+várrelastavizar	N		est	lääne-lehelind	Wikidata
+várrelastavizar	N		swe	bergsångare	Wikidata
+várrelukti	N		swe	kolstarr	Wikidata
+várreruovdecizáš	N		est	siberi raat	Wikidata
+várreruovdecizáš	N		swe	sibirisk järnsparv	Wikidata
+várresuoidni	N	tunturinurmikka	est	alpi nurmikas	Wikidata
+várresuoidni	N	tunturinurmikka	swe	fjällgröe	Wikidata
+várresáhpánrássi	N	tunturihärkki	est	mägi-kadakkaer	Wikidata
+várresáhpánrássi	N	tunturihärkki	swe	fjällarv	Wikidata
+várrevuonccis	N		est	aasia kivikana	Wikidata
+várrevuonccis	N		swe	berghöna	Wikidata
+várri	N	vaara	est	mägi	NorthEuraLex
+várri	N	vaara	swe	berg, fjäll	NorthEuraLex
+váđot	N	mesimarja	est	soomurakas	Wikidata
+váđot	N	mesimarja	swe	åkerbär	Wikidata
+ábirievssat	N	jäälokki	est	vandelkajakas	Wikidata
+ábirievssat	N	jäälokki	swe	ismås	Wikidata
+áddjá	N	isoisä	est	vanaisa	NorthEuraLex
+áddjá	N	isoisä	swe	morfar	NorthEuraLex
+ádjogoaskin	N		est	stepikotkas	Wikidata
+ádjogoaskin	N		swe	stäppörn	Wikidata
+ádjoleivvoš	N	arokiuru	est	stepilõoke	Wikidata
+ádjoleivvoš	N	arokiuru	swe	kalanderlärka	Wikidata
+áhkacincu	N	rasvakala	est	merivarblane	Wikidata
+áhkacincu	N	rasvakala	swe	sjurygg	Wikidata
+áhkku	N	isoäiti	est	vanaema	NorthEuraLex
+áhkku	N	isoäiti	swe	farmor	NorthEuraLex
+áhkká	N	vaimo	est	naine, abikaasa	NorthEuraLex
+áhkká	N	vaimo	swe	hustru	NorthEuraLex
+áhpehirrát	N		swe	nordhavsräka	Wikidata
+áhpeháskil	N	leveäpyrstökihu	est	laisaba-änn	Wikidata
+áhpeháskil	N	leveäpyrstökihu	swe	bredstjärtad labb	Wikidata
+áhpespálfu	N	merikeiju	est	atlandi tormipääsu	Wikidata
+áhpespálfu	N	merikeiju	swe	stormsvala	Wikidata
+áhpeággaras	N		est	harilik meriangerjas	Wikidata
+áhpeággaras	N		swe	havsål	Wikidata
+áhpi	N	meri	est	meri	NorthEuraLex
+áhpi	N	meri	swe	hav	NorthEuraLex
+áhčči	N	isä	est	isa	NorthEuraLex
+áhčči	N	isä	swe	far	NorthEuraLex
+áibmesuoidni	N	äimäruoho	est	vesi-naaskelleht	Wikidata
+áibmesuoidni	N	äimäruoho	swe	sylört	Wikidata
+áibmu	N	ilma	est	õhk	NorthEuraLex
+áibmu	N	ilma	swe	luft	NorthEuraLex
+áicat	V	huomata	est	märkama	NorthEuraLex
+áicat	V	huomata	swe	uppmärksamma, lägga märke till	NorthEuraLex
+áidesáhpal	N	aitovirna	est	aed-hiirehernes	Wikidata
+áidesáhpal	N	aitovirna	swe	häckvicker	Wikidata
+áidi	N	aita	est	aed, tara	NorthEuraLex
+áidi	N	aita	swe	staket, stängsel	NorthEuraLex
+áigi	N	aika	est	aeg	NorthEuraLex
+áigi	N	aika	swe	tid	NorthEuraLex
+áigir	N		swe	klådris	Wikidata
+áiru	N	airo	est	aer	NorthEuraLex
+áiru	N	airo	swe	åra	NorthEuraLex
+áitealitsoadjá	N		est	laik-tumetiib	Wikidata
+áitealitsoadjá	N		swe	midsommarblåvinge	Wikidata
+ája	N	lähde	est	allikas	NorthEuraLex
+ája	N	lähde	swe	källa	NorthEuraLex
+ájadielkobeaiveloddi	N		est	võsa-kannikesetäpik	Wikidata
+ájadielkobeaiveloddi	N		swe	bäckpärlemorfjäril	Wikidata
+ájavuolpu	N		swe	norddaggkåpa	Wikidata
+álbmot	N	kansa	est	rahvas	NorthEuraLex
+álbmot	N	kansa	swe	folk	NorthEuraLex
+állat	N	pulmunen	est	hangelind	Wikidata
+állat	N	pulmunen	swe	snösparv	Wikidata
+álo	Adv	aina	est	ikka, alati	NorthEuraLex
+álo	Adv	aina	swe	alltid	NorthEuraLex
+álpacihran	N		est	suurpiiritaja, suur-piirpääsuke	Wikidata
+álpacihran	N		swe	alpseglare	Wikidata
+álparuovdecizáš	N		est	mägiraat	Wikidata
+álparuovdecizáš	N		swe	alpjärnsparv	Wikidata
+álás	A	alaston	est	alasti	NorthEuraLex
+álás	A	alaston	swe	naken	NorthEuraLex
+ámadadju	N	kasvot	est	nägu	NorthEuraLex
+ámadadju	N	kasvot	swe	syn, ansikte	NorthEuraLex
+árpu	N	lanka	est	niit	NorthEuraLex
+árpu	N	lanka	swe	tråd	NorthEuraLex
+árvvolaš	A	arvokas	est	väärtuslik	NorthEuraLex
+árvvolaš	A	arvokas	swe	värdefull	NorthEuraLex
+árvádus	N	arvoitus	est	mõistatus	NorthEuraLex
+árvádus	N	arvoitus	swe	gåta	NorthEuraLex
+ávjjur	N	kuplahylje	swe	klappmyts	Wikidata
+ávki	N	hyöty	est	tulu, kasulikkus	NorthEuraLex
+ávki	N	hyöty	swe	gagn, nytta	NorthEuraLex
+ášši	N	asia	est	asi	NorthEuraLex
+ášši	N	asia	swe	ärende, angelägenhet, sak	NorthEuraLex
+čahran	N		est	õösorr	Wikidata
+čahran	N		swe	nattskärra	Wikidata
+čaibmat	V	nauraa	est	naerma	NorthEuraLex
+čaibmat	V	nauraa	swe	skratta	NorthEuraLex
+čakča	N	syksy	est	sügis	NorthEuraLex
+čakča	N	syksy	swe	höst	NorthEuraLex
+čakčaloaŋka	N		est	sügis-vesitäht	Wikidata
+čakčaloaŋka	N		swe	höstlånke	Wikidata
+čakčamánnu	N	syyskuu	est	september	NorthEuraLex
+čakčamánnu	N	syyskuu	swe	september	NorthEuraLex
+čalbmemuorra	N	lehtokuusama	est	kuslapuu, harilik kuslapuu	Wikidata
+čalbmemuorra	N	lehtokuusama	swe	skogstry	Wikidata
+čalbmeákta	N		est	prillhahk	Wikidata
+čalbmeákta	N		swe	glasögonejder	Wikidata
+čalbmi	N	silmä	est	silm	NorthEuraLex
+čalbmi	N	silmä	swe	öga	NorthEuraLex
+čalmmeheapme	A	sokea	est	pime	NorthEuraLex
+čalmmeheapme	A	sokea	swe	blind	NorthEuraLex
+čarggesvizaraš	N		est	põhjasäälik	Wikidata
+čarggesvizaraš	N		swe	vitkindad skogssångare	Wikidata
+čarggesšurrevizar	N		est	triip-ritsiklind	Wikidata
+čarggesšurrevizar	N		swe	träsksångare	Wikidata
+čarkkus	N	vesipääsky	est	veetallaja	Wikidata
+čarkkus	N	vesipääsky	swe	smalnäbbad simsnäppa	Wikidata
+čađa	Po	läpi	est	läbi, kaudu	NorthEuraLex
+čađa	Po	läpi	swe	genom, igenom	NorthEuraLex
+čeabet	N	kaula	est	kael	NorthEuraLex
+čeabet	N	kaula	swe	hals	NorthEuraLex
+čeahci	N	setä	est	onu	NorthEuraLex
+čeahci	N	setä	swe	morbror	NorthEuraLex
+čeahppi	A	taitava	est	osav	NorthEuraLex
+čeahppi	A	taitava	swe	händig, skicklig	NorthEuraLex
+čearda	N	laji	est	liik	NorthEuraLex
+čearda	N	laji	swe	art, slag	NorthEuraLex
+čearretbáiski	N	tiiralokki	est	harksaba-kajakas	Wikidata
+čearretbáiski	N	tiiralokki	swe	tärnmås	Wikidata
+čearrit	N	lapintiira	est	randtiir	Wikidata
+čearrit	N	lapintiira	swe	silvertärna	Wikidata
+čeavrris	N	saukko	est	saarmas	Wikidata
+čeavrris	N	saukko	swe	utter	Wikidata
+českesalitsoadjá	N		est	ristikheina-taevastiib	Wikidata
+českesalitsoadjá	N		swe	puktörneblåvinge	Wikidata
+čibbi	N	polvi	est	põlv	NorthEuraLex
+čibbi	N	polvi	swe	knä	NorthEuraLex
+čiehka	N	kulma	est	nurk	NorthEuraLex
+čiehka	N	kulma	swe	vinkel	NorthEuraLex
+čiehkat	V	piilottaa	est	peitma	NorthEuraLex
+čiehkat	V	piilottaa	swe	gömma	NorthEuraLex
+čielkkis	N	riskilä	est	krüüsel	Wikidata
+čielkkis	N	riskilä	swe	tobisgrissla	Wikidata
+čierggesrásttis	N	sepelrastas	est	kaelusrästas	Wikidata
+čierggesrásttis	N	sepelrastas	swe	ringtrast	Wikidata
+čierrut	V	itkeä	est	nutma	NorthEuraLex
+čierrut	V	itkeä	swe	gråta	NorthEuraLex
+čievranásti	N	ketonukki	est	nõmmkann, harilik nõmmkann	Wikidata
+čievranásti	N	ketonukki	swe	grusviva	Wikidata
+čievračoavdda	N	ahonoidanlukko	est	kummeli-võtmehein	Wikidata
+čievračoavdda	N	ahonoidanlukko	swe	höstlåsbräken	Wikidata
+čieža	Num	seitsemän	est	seitse	NorthEuraLex
+čieža	Num	seitsemän	swe	sju	NorthEuraLex
+čiežadielkogobbá	N		est	seitsetäpp-lepatriinu	Wikidata
+čiežadielkogobbá	N		swe	sjuprickig nyckelpiga	Wikidata
+čiežalogi	Num	seitsemänkymmentä	est	seitsekümmend	NorthEuraLex
+čiežalogi	Num	seitsemänkymmentä	swe	sjuttio	NorthEuraLex
+čiksa	N	tavi	est	piilpart	Wikidata
+čiksa	N	tavi	swe	kricka	Wikidata
+čivhleruohtas	N		est	harilik sealõuarohi	Wikidata
+čivhleruohtas	N		swe	brunrot, flenört	Wikidata
+čižži	N	naisen rinta	est	rind	NorthEuraLex
+čižži	N	naisen rinta	swe	barm	NorthEuraLex
+čoabmamáhttu	N		est	kalakaan	Wikidata
+čoabmamáhttu	N		swe	fiskigel	Wikidata
+čoaggit	V	kerätä	est	koguma, korjama	NorthEuraLex
+čoaggit	V	kerätä	swe	samla	NorthEuraLex
+čoahkkanit	V	kokoontua	est	kogunema	NorthEuraLex
+čoahkkanit	V	kokoontua	swe	församla sig	NorthEuraLex
+čoarvi	N	sarvi	est	sarv	NorthEuraLex
+čoarvi	N	sarvi	swe	horn	NorthEuraLex
+čoavji	N	vatsa	est	kõht, magu	NorthEuraLex
+čoavji	N	vatsa	swe	buk, mage	NorthEuraLex
+čoađgi	N	telkkä	est	sõtkas	Wikidata
+čoađgi	N	telkkä	swe	knipa	Wikidata
+čogas	A	terävä	est	torkav	NorthEuraLex
+čogas	A	terävä	swe	toppig, spetsig	NorthEuraLex
+čohkabađošviroš	N		est	älverüdi	Wikidata
+čohkabađošviroš	N		swe	spetsstjärtad snäppa	Wikidata
+čohkanjunčielkkis	N		est	lõunatirk	Wikidata
+čohkanjunčielkkis	N		swe	sillgrissla	Wikidata
+čohkka	N	huippu	est	mäetipp	NorthEuraLex
+čohkka	N	huippu	swe	topp	NorthEuraLex
+čohkkesbeaitagaš	N		est	tumepunane neiuvaip	Wikidata
+čohkkesbeaitagaš	N		swe	purpurknipprot	Wikidata
+čohkkesduoršu	N		est	nõgipart	Wikidata
+čohkkesduoršu	N		swe	svartand	Wikidata
+čohkkesgonagasginttal	N		est	must vägihein	Wikidata
+čohkkesgonagasginttal	N		swe	mörkt kungsljus	Wikidata
+čohkkesnjuovvi	N	tummalahnanruoho	est	järv-lahnarohi	Wikidata
+čohkkát	V	istua	est	istuma	NorthEuraLex
+čohkkát	V	istua	swe	sitta	NorthEuraLex
+čohkun	N	kampa	est	kamm	NorthEuraLex
+čohkun	N	kampa	swe	kam	NorthEuraLex
+čohkungáiski	N	kampasaniainen	est	tähk-roodjalg	Wikidata
+čohkungáiski	N	kampasaniainen	swe	kambräken	Wikidata
+čohkut	V	kammata	est	kammima	NorthEuraLex
+čohkut	V	kammata	swe	kamma	NorthEuraLex
+čohkánit	V	istuutua	est	istet võtma	NorthEuraLex
+čohkánit	V	istuutua	swe	sätta sig	NorthEuraLex
+čotta	N	kurkku	est	kõri	NorthEuraLex
+čotta	N	kurkku	swe	strupe	NorthEuraLex
+čuodjat	V	soida	est	kõlama	NorthEuraLex
+čuodjat	V	soida	swe	låta, klinga	NorthEuraLex
+čuohppat	V	leikata	est	ära lõikama, lõikama	NorthEuraLex
+čuohppat	V	leikata	swe	skära av, skära, klippa	NorthEuraLex
+čuohtegielaš	N	satakieli	est	ööbik	Wikidata
+čuohtegielaš	N	satakieli	swe	näktergal	Wikidata
+čuoika	N	hyttynen	est	sääsk	NorthEuraLex
+čuoika	N	hyttynen	swe	mygga	NorthEuraLex
+čuolbma	N	solmu	est	sõlm	NorthEuraLex
+čuolbma	N	solmu	swe	knut	NorthEuraLex
+čuolbmajiekta	N	solmuvihvilä	est	läikviljaline luga	Wikidata
+čuolbmajiekta	N	solmuvihvilä	swe	ryltåg	Wikidata
+čuolbmanarti	N	nuokkurikko	swe	knoppbräcka	Wikidata
+čuolbmanoarsa	N	mukulaleinikki	est	kanakoole	Wikidata
+čuolbmanoarsa	N	mukulaleinikki	swe	svalört, sydsvalört	Wikidata
+čuollat	V	hakata	est	raiuma, lõhkuma	NorthEuraLex
+čuollat	V	hakata	swe	hacka	NorthEuraLex
+čuonanskuolfi	N	varpuspöllö	est	värbkakk	Wikidata
+čuonanskuolfi	N	varpuspöllö	swe	sparvuggla	Wikidata
+čuonji	N	hanhi	est	hani	NorthEuraLex
+čuonji	N	hanhi	swe	gås	NorthEuraLex
+čuotnan	N	kipinä	est	säde	NorthEuraLex
+čuotnan	N	kipinä	swe	gnista	NorthEuraLex
+čuovga	N	valo	est	valgus	NorthEuraLex
+čuovga	N	valo	swe	ljus	NorthEuraLex
+čuovggas	N	valo	est	valgus	NorthEuraLex
+čuovggas	N	valo	swe	ljus	NorthEuraLex
+čuovža	N	siika	est	merisiig	Wikidata
+čuovža	N	siika	swe	sik	Wikidata
+čuoččahit	V	pysähtyä	est	peatuma	NorthEuraLex
+čuoččahit	V	pysähtyä	swe	stanna	NorthEuraLex
+čuođi	Num	sata	est	sada	NorthEuraLex
+čuođi	Num	sata	swe	hundra	NorthEuraLex
+čuožžut	V	seistä	est	seisma	NorthEuraLex
+čuožžut	V	seistä	swe	stå	NorthEuraLex
+čuru	N	kärpänen	est	kärbes	NorthEuraLex
+čuru	N	kärpänen	swe	fluga	NorthEuraLex
+čuvgescihran	N		est	randpiiritaja, rand-piirpääsuke	Wikidata
+čuvgescihran	N		swe	blek tornseglare	Wikidata
+čuvgesjievžžan	N	vaaleakultarinta	est	leet-käosulane	Wikidata
+čuvgesjievžžan	N	vaaleakultarinta	swe	eksångare	Wikidata
+čuvjesbeaiveloddi	N		est	ohakaliblikas	Wikidata
+čuvjesbeaiveloddi	N		swe	tistelfjäril	Wikidata
+čáhcehealva	N	vesihilpi	est	vesi-tarnhein	Wikidata
+čáhcehealva	N	vesihilpi	swe	källgräs	Wikidata
+čáhceheavdni	N		est	vesiämblik	Wikidata
+čáhceheavdni	N		swe	vattenspindel	Wikidata
+čáhcehoašša	N	järvikorte	est	konnaosi	Wikidata
+čáhcehoašša	N	järvikorte	swe	sjöfräken	Wikidata
+čáhcemáđir	N		est	soomadar	Wikidata
+čáhcemáđir	N		swe	vattenmåra	Wikidata
+čáhcenjahku	N		est	mõru vesipipar	Wikidata
+čáhcenjahku	N		swe	korsslamkrypa	Wikidata
+čáhcerohttu	N	vesirutto	est	kanada vesikatk	Wikidata
+čáhcerohttu	N	vesirutto	swe	vattenpest	Wikidata
+čáhcevuonccis	N	luhtakana	est	rooruik	Wikidata
+čáhcevuonccis	N	luhtakana	swe	vattenrall	Wikidata
+čáhci	N	vesi	est	vesi	NorthEuraLex
+čáhci	N	vesi	swe	vatten	NorthEuraLex
+čáhppesbađošguškil	N		est	mustsaba-vigle	Wikidata
+čáhppesbađošguškil	N		swe	rödspov	Wikidata
+čáhppesbuokčá	N	mustakurkku-uikku	est	sarvikpütt	Wikidata
+čáhppesbuokčá	N	mustakurkku-uikku	swe	svarthakedopping	Wikidata
+čáhppesdirru	N	mustatiira	est	mustviires	Wikidata
+čáhppesdirru	N	mustatiira	swe	svarttärna	Wikidata
+čáhppesgaccet	N	kuusitiainen	est	musttihane	Wikidata
+čáhppesgaccet	N	kuusitiainen	swe	svartmes	Wikidata
+čáhppesgarjá	N	mustavaris	est	künnivares	Wikidata
+čáhppesgarjá	N	mustavaris	swe	råka	Wikidata
+čáhppesgiilu	N	sykeröpiippo	est	sudeedi piiphein	Wikidata
+čáhppesgiilu	N	sykeröpiippo	swe	svartfryle	Wikidata
+čáhppesgulbmealbatrossa	N		est	mustkulm-albatross	Wikidata
+čáhppesgulbmealbatrossa	N		swe	svartbrynad albatross	Wikidata
+čáhppesguppolsuoidni	N	ruokopuntarpää	est	mustjas rebasesaba	Wikidata
+čáhppesguppolsuoidni	N	ruokopuntarpää	swe	svartkavle	Wikidata
+čáhppesgálloskirri	N		est	mustlauk-õgija	Wikidata
+čáhppesgálloskirri	N		swe	svartpannad törnskata	Wikidata
+čáhppesháigir	N	mustahaikara	est	must-toonekurg	Wikidata
+čáhppesháigir	N	mustahaikara	swe	svart stork	Wikidata
+čáhppesjieret	N	mustaherukka	est	must sõstar	Wikidata
+čáhppesjieret	N	mustaherukka	swe	svart vinbär, svarta vinbär	Wikidata
+čáhppesleaibeloddi	N	mustaleppälintu	est	must-lepalind	Wikidata
+čáhppesleaibeloddi	N	mustaleppälintu	swe	svart rödstjärt	Wikidata
+čáhppesleaibi	N		est	sanglepp	Wikidata
+čáhppesleaibi	N		swe	klibbal	Wikidata
+čáhppeslomot	N		est	pruun raunjalg	Wikidata
+čáhppeslomot	N		swe	svartbräken	Wikidata
+čáhppeslukti	N	mustasara	swe	svartstarr	Wikidata
+čáhppesluovvar	N	musta-apila	est	pruun ristik	Wikidata
+čáhppesluovvar	N	musta-apila	swe	brunklöver	Wikidata
+čáhppesmearabáiski	N		est	karbuskajakas, mustpea-kajakas	Wikidata
+čáhppesmearabáiski	N		swe	svarthuvad mås	Wikidata
+čáhppesmuorji	N	variksenmarja	est	kukemari, harilik kukemari	Wikidata
+čáhppesmuorji	N	variksenmarja	swe	kråkbär	Wikidata
+čáhppesnjukča	N	mustajoutsen	est	mustluik	Wikidata
+čáhppesnjukča	N	mustajoutsen	swe	svart svan	Wikidata
+čáhppesoaicizáš	N		est	mustpea-tsiitsitaja	Wikidata
+čáhppesoaicizáš	N		swe	svarthuvad sparv	Wikidata
+čáhppesoaiskávli	N		est	stepikajakas	Wikidata
+čáhppesoaiskávli	N		swe	svarthuvad trut	Wikidata
+čáhppesrásttis	N	mustarastas	est	musträstas	Wikidata
+čáhppesrásttis	N	mustarastas	swe	koltrast	Wikidata
+čáhppesskážir	N	heinäratamo	est	süstleheline teeleht, süstlehine teeleht	Wikidata
+čáhppesskážir	N	heinäratamo	swe	spetsgroblad, svartkämpar	Wikidata
+čáhppesvuoražas	N	mustavaris	est	künnivares	Wikidata
+čáhppesvuoražas	N	mustavaris	swe	råka	Wikidata
+čáhppesvuovssámuorji	N		est	must tuhkpuu	Wikidata
+čáhppesčearret	N	mustatiira	est	mustviires	Wikidata
+čáhppesčearret	N	mustatiira	swe	svarttärna	Wikidata
+čáhppesčoavji	N	suosirri	est	soorüdi, soorisla	Wikidata
+čáhppesčoavji	N	suosirri	swe	kärrsnäppa	Wikidata
+čáhppesčoavžžu	N	mustaviklo	est	tumetilder	Wikidata
+čáhppesčoavžžu	N	mustaviklo	swe	svartsnäppa	Wikidata
+čáhppesčottaruovdecizáš	N		est	mustkurk-raat	Wikidata
+čáhppesčottaruovdecizáš	N		swe	svartstrupig järnsparv	Wikidata
+čáihnegaccet	N	pähkinänakkeli	est	puukoristaja	Wikidata
+čáihnegaccet	N	pähkinänakkeli	swe	nötväcka	Wikidata
+čájehit	V	näyttää	est	näitama	NorthEuraLex
+čájehit	V	näyttää	swe	visa	NorthEuraLex
+čállit	V	kirjoittaa	est	kirjutama	NorthEuraLex
+čállit	V	kirjoittaa	swe	skriva	NorthEuraLex
+čáppat	A	kaunis	est	kena	NorthEuraLex
+čáppat	A	kaunis	swe	skön, vacker	NorthEuraLex
+čáreslukti	N	sukassara	swe	borststarr	Wikidata
+čáresvihti	N	jouhivita	est	punakas penikeel	Wikidata
+čáresvihti	N	jouhivita	swe	styvnate	Wikidata
+šaddat	V	syntyä	est	kasvama	NorthEuraLex
+šaddat	V	syntyä	swe	växa	NorthEuraLex
+šaldi	N	silta	est	sild	NorthEuraLex
+šaldi	N	silta	swe	bro	NorthEuraLex
+šallesgironlasta	N	napapaju	est	polaarpaju	Wikidata
+šallesgironlasta	N	napapaju	swe	polarvide	Wikidata
+šallesvuolpu	N		est	mägi-kortsleht	Wikidata
+šallesvuolpu	N		swe	glatt daggkåpa	Wikidata
+šealggoreavas	N	kilohaili	est	euroopa kilu	Wikidata
+šealggoreavas	N	kilohaili	swe	skarpsill	Wikidata
+šibitboaru	N		est	veiseparm	Wikidata
+šibitboaru	N		swe	fäbroms	Wikidata
+šiervvesvihti	N		est	väike penikeel	Wikidata
+šiervvesvihti	N		swe	spädnate	Wikidata
+šilljobiikasiepman	N		est	siil-takelrohi	Wikidata
+šilljobiikasiepman	N		swe	piggfrö	Wikidata
+šilljocihci	N	varpunen	est	koduvarblane	Wikidata
+šilljocihci	N	varpunen	swe	gråsparv	Wikidata
+šilljodáđir	N		est	erilehine linnurohi	Wikidata
+šilljodáđir	N		swe	trampört	Wikidata
+šilljojuopmu	N	hevonhierakka	est	koduoblikas	Wikidata
+šilljojuopmu	N	hevonhierakka	swe	gårdsskräppa	Wikidata
+šilljokrássa	N		est	liivkress	Wikidata
+šilljokrássa	N		swe	rundkrassing	Wikidata
+šilljolasta	N	piharatamo	est	suur teeleht	Wikidata
+šilljolasta	N	piharatamo	swe	groblad	Wikidata
+šilljosuoidni	N		est	murunurmikas	Wikidata
+šilljosuoidni	N		swe	vitgröe	Wikidata
+šluppotgieddespábba	N		est	harilik kännumampel	Wikidata
+šluppotgieddespábba	N		swe	föränderlig tofsskivling	Wikidata
+šluppotlukti	N		est	pudeltarn	Wikidata
+šluppotlukti	N		swe	flaskstarr	Wikidata
+šlámaidit	V	meluta	est	lärmama	NorthEuraLex
+šlámaidit	V	meluta	swe	bråka, väsnas	NorthEuraLex
+šlápma	N	melu	est	müra	NorthEuraLex
+šlápma	N	melu	swe	bråk, oväsen	NorthEuraLex
+šovkeslukti	N		est	kahkjas tarn	Wikidata
+šovkeslukti	N		swe	blekstarr	Wikidata
+šovkkesdeadjarássi	N		est	liivateelehine mailane	Wikidata
+šovkkesdeadjarássi	N		swe	majveronika	Wikidata
+šođbačurolasta	N	pitkälehtikihokki	est	pikalehine huulhein	Wikidata
+šođbačurolasta	N	pitkälehtikihokki	swe	storsileshår	Wikidata
+šuokŋa	N	sävel	est	toon	NorthEuraLex
+šuokŋa	N	sävel	swe	ton	NorthEuraLex
+šušmi	N	kantapää	est	kand	NorthEuraLex
+šušmi	N	kantapää	swe	häl	NorthEuraLex
+šákkoš	N	teisti	est	võikala	Wikidata
+šákkoš	N	teisti	swe	tejstefisk	Wikidata
+šákkošrássi	N		est	pikk merihein	Wikidata
+šákkošrássi	N		swe	bandtång	Wikidata
+šákša	N	villakuore	est	moiva	Wikidata
+šákša	N	villakuore	swe	lodda	Wikidata
+šállja	N	raita	est	raagremmelgas	Wikidata
+šállja	N	raita	swe	sälg	Wikidata

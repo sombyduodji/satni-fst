@@ -239,7 +239,7 @@ REGISTER_OVERRIDE = {("eng", "arse"): "vulgar", ("eng", "tit"): "vulgar", ("eng"
                      ("fin", "hihhuli"): "derogatory", ("fin", "venakko"): "offensive"}
 
 
-# Espanjan tyylimerkinnät käsin (käyttäjä 11.12.: "label them at minimum"; Wiktionaryn espanjan aineistoa ei ole ladattu).
+# Espanjan tyylimerkinnät käsin (käyttäjä 11.12.; Wiktionaryn espanjan aineistoa ei ole ladattu).
 # Vain sanat, jotka ovat alatyylisiä tai loukkaavia kaikissa merkityksissään; gitano (romani), perra (naarakoira),
 # cornudo (sarvekas), teta, mear, pedo, cachondo ovat tavallisia tai arkisia, eikä niitä merkitä.
 SPA_REGISTER = {

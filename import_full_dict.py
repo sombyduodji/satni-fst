@@ -45,8 +45,13 @@ import wiktionary_eng
 import rinnakkais_sanat
 import omat_sanat
 import smol_sanat
+import lista_sanat
+import uudet_lajit
+import northeuralex
 import vuohta_sanat
 import auta_vastaukset
+import samannimiset
+import suomikorjaukset
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 GENERATOR = os.path.join(SCRIPT_DIR, "src", "fst", "generator-gt-norm.hfst")
@@ -649,6 +654,12 @@ def parse_xml_dictionaries():
     wiktionary_eng.fill_english(entries, by_lemma, find_entry)
     # Google SMOL, vahvistetut parit (smol_sanat.py, käyttäjä 25.12.2026)
     smol_sanat.add(entries, by_lemma, new_meaning)
+    # Sanastojen käännökset, vahvistetut (lista_sanat.py, käyttäjä 26.12.2026)
+    lista_sanat.add(entries, by_lemma, new_meaning)
+    # Lajien nimet uusina hakusanoina (uudet_lajit.py, käyttäjä 26.12.2026)
+    uudet_lajit.add(entries, by_lemma, new_meaning)
+    # Espanjaa NorthEuraLexista sanoille, joilta se puuttui (northeuralex.py, käyttäjä 26.12.2026)
+    northeuralex.add(entries, by_lemma, new_meaning)
 
     words = [
         (lemma, pos, subtype, data["sem_type"], {l: ", ".join(t) for l, t in data["translations"].items() if t})
@@ -1368,6 +1379,7 @@ def main():
 
     # Käyttäjän vahvistamat yhdyssanat, joita generaattori ei taivuta: taulukko viimeisen osan mukaan (omat_sanat.py)
     omat_sanat.add_paradigms(cursor)
+    uudet_lajit.add_paradigms(cursor)
     add_gradation(cursor)
     dialects.apply(cursor)
     # Sijoissa taipumattomat (ollu, olu): GiellaLT:n adjektiivitaivutus pois (taipumattomat.tsv, käyttäjä 2026-12-01)
@@ -1387,6 +1399,8 @@ def main():
     auta_vastaukset.apply(cursor)  # Auta käännöksissä -vastaukset (2026-12-05), ennen suomen muotoja
     # Termikorjaukset ennen suomen muotoja: muuten fin_forms taivuttaa lapinpuvun eikä saamenpukua (12.12. tarkistus)
     termikorjaukset.apply(cursor)  # Lapp -> Sámi (käyttäjätesti 2026-11-30)
+    suomikorjaukset.apply(cursor)  # ovddidanbargu yhteistyö -> kehittämistyö (27.12.), ennen suomen muotoja
+    samannimiset.apply(cursor)  # vuovdi metsä / myyjä: käännös oikealle samannimiselle (27.12.)
     fin_forms.add_fin_forms(cursor)
     sme_passive.apply(cursor)
     sme_extra.apply(cursor)

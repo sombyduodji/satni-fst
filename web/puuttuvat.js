@@ -10,6 +10,10 @@
 const PUU_BATCH = 10;
 const PUU_TO = ["fin", "nob", "eng"];
 const PUU_KEY = "satni-puuttuvat", PUU_PICK = "satni-puuttuvat-valinta";
+// Aiheet (linnut, kasvit … ja arjen sanat; käyttäjä 26.12.): taulu ask_words (kysyttavat.tsv), kysymys "Onko saamen sana oikein?".
+// Vastaukset omassa tallenteessaan samassa muodossa kuin muut: { sana: { "lemma|pos": merkintä } }. Vanhojen tehtävien tallenteeseen
+// ei kirjoiteta mitään, joten vanhat vastaukset, luonnokset ja lähetetyt säilyvät päivityksessä.
+const PUU_KEY2 = "satni-tarkistus", PUU_CATL = "sana";
 // mailto-osoitteen enimmäispituus (koodattuna). Windowsin sähköpostiohjelmat katkaisevat noin 2 000 merkin jälkeen, joten siellä
 // viesti jaetaan osiin. Muualla (Android-sovellus ja -selain, Linux, macOS) pitkäkin osoite menee perille: 1 800 merkkiä
 // jakoi viestin 14 vastauksen osiin (saamen kirjaimet vievät koodattuna 6 merkkiä; käyttäjän ystävä 05.12.: lähes 100 vastausta).
@@ -22,8 +26,14 @@ const puu = { sami: null, to: null, task: "con", screen: "home", deck: [], i: 0,
 // Vioittunut tallenne (ei objekti, kielen arvo ei objekti, merkintä null) ei saa kaataa näkymää (yötesti 02.12.)
 const puuObj = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : null);
 function puuStore() {
+  const s = puuRead(PUU_KEY), w = puuRead(PUU_KEY2)[PUU_CATL];
+  delete s[PUU_CATL];
+  if (w) s[PUU_CATL] = w;
+  return s;
+}
+function puuRead(name) {
   let s;
-  try { s = puuObj(JSON.parse(localStorage.getItem(PUU_KEY) || "{}")); } catch (e) { s = null; }
+  try { s = puuObj(JSON.parse(localStorage.getItem(name) || "{}")); } catch (e) { s = null; }
   if (!s) return {};
   for (const [lang, marks] of Object.entries(s)) {
     if (!puuObj(marks)) { delete s[lang]; continue; }
@@ -32,7 +42,9 @@ function puuStore() {
   return s;
 }
 function puuSave(s) {
-  try { localStorage.setItem(PUU_KEY, JSON.stringify(s)); } catch (e) { /* yksityinen tila: ei tallennusta */ }
+  // Kumpikin tallenne kirjoitetaan vain, kun sen sisältö muuttui
+  const { [PUU_CATL]: w, ...old } = s, put = (name, x) => { const v = JSON.stringify(x); if (v !== JSON.stringify(puuRead(name))) localStorage.setItem(name, v); };
+  try { put(PUU_KEY, old); if (w) put(PUU_KEY2, { [PUU_CATL]: w }); } catch (e) { /* yksityinen tila: ei tallennusta */ }
 }
 // Merkinnän avain on sana ja sanaluokka (lemma|pos, yksikäsitteinen), ei sanan numero: numerot muuttuvat, kun sanakirjaan
 // lisätään sanoja, ja lähettämätön käännös olisi siirtynyt väärälle sanalle (2026-12-03). Vanhat numeroavaimet muutetaan kerran,
@@ -109,7 +121,7 @@ function puuOpenLabel() {
 }
 // Merkinnät { kieli: { "lemma|pos": { sel: [valitut], own: oma lisäys, s: koko vastaus, st: "draft" | "sent" | "skip", v?: "wrong" | "right" } } }.
 // Kieli = fin, nob, eng (pohjoissaamen käännös), smn, sms (vastine) tai chk (epäilyttävät)
-const puuLang = () => (puu.task === "chk" ? "chk" : puu.sami === "sme" ? puu.to : puu.sami);
+const puuLang = () => (puu.task === "cat" ? PUU_CATL : puu.task === "chk" ? "chk" : puu.sami === "sme" ? puu.to : puu.sami);
 function puuMarks(lang = puuLang()) { return puuStore()[lang] || {}; }
 function puuSetMark(id, mark) {
   const s = puuStore(), l = puuLang(), m = s[l] || (s[l] = {});
@@ -144,14 +156,16 @@ function puuLoadPick() {
 // Tarkistettavat: sanat, joiden käännös poikkeaa vielä ehdotuksesta, ja kysymykset; merkityt (vastattu) viimeisinä
 function puuChecks() {
   const T = window.TARKISTETTAVAT || { words: [], questions: [] }, out = [];
-  for (const [lemma, pos, lang, sug] of T.words) {
+  const words = (list) => { for (const [lemma, pos, lang, sug] of list) {
     if (lang !== puu.to) continue;  // vain valittu käännöskieli (käyttäjä 04.12.: suomeksi valittuna näkyi englannin käännös)
     const r = all("SELECT id, finnish_translation AS fin, nob_translation AS nob, eng_translation AS eng FROM dictionary WHERE sme_lemma = ? AND pos = ?", [lemma, pos])[0];
     const now = r && splitList(r[lang] || "");
-    if (now?.length && !now.slice(0, 1).some((x) => x.toLowerCase() === sug.split(",")[0].toLowerCase())) out.push({ kind: "word", key: `${lemma}|${pos}|${lang}`, lemma, pos, lang, now: now.slice(0, 4).join(", "), fin: r.fin, nob: r.nob, eng: r.eng, cands: [sug] });
-  }
+    if (now?.length && !now.slice(0, 1).some((x) => x.toLowerCase() === sug.split(",")[0].toLowerCase())) out.push({ kind: "word", key: `${lemma}|${pos}|${lang}`, lemma, pos, lang, now: now.slice(0, 4).join(", "), fin: r.fin, nob: r.nob, eng: r.eng, cands: sug ? [sug] : [] });
+  } };
+  words(T.words);
   const ui = ["nb", "en"].includes(settings.uiLang) ? settings.uiLang : "fi";
   for (const q of T.questions) out.push({ kind: "q", key: `?|${q.w}`, lemma: q.w, q: q[ui][0], info: q[ui][1], cands: [...q.opts, ...(q.both ? [t("puuBoth")] : [])], single: true });
+  words(T.lisaa || []);
   return out;
 }
 // Tehtävän sanat (käyttäjä 04.12.): kymmenen sanan erässä 2 yleisintä vastaamatonta kaikille samat (vahvistus) ja
@@ -159,8 +173,27 @@ function puuChecks() {
 // harvinaisemmista. Ilmoitukset jakautuvat päivitysten välillä useammalle sanalle. Vastattu sana ei tule uudelleen;
 // ohitetut tulevat viimeisinä. Tyhjentyneen ryhmän osuus täytetään seuraavista yleisyysjärjestyksessä.
 const PUU_POOL = 3000;
+// Aiheen sanat kysymysjärjestyksessä (ord): epävarmimmat ensin, sitten yleisyys teksteissä, lopuksi muut satunnaisessa järjestyksessä
+function puuCatRows(cat, id = null) {
+  if (!hasTable("ask_words")) return [];
+  const rows = all(`SELECT d.id, d.sme_lemma AS lemma, d.pos, d.subtype, d.finnish_translation AS fin, d.nob_translation AS nob, d.eng_translation AS eng,
+    a.cat, a.langs, a.latin, a.alt, a.names FROM ask_words a JOIN dictionary d ON d.id = a.word_id WHERE ${id == null ? "a.cat" : "a.word_id"} = ? ORDER BY a.ord LIMIT ?`, [id == null ? cat : id, PUU_POOL]);
+  return rows.map((r) => {
+    for (const x of (r.names || "").split(";")) { const k = x.indexOf("="); if (k > 0 && PUU_TO.includes(x.slice(0, k)) && !r[x.slice(0, k)]) r[x.slice(0, k)] = x.slice(k + 1); }
+    return { ...r, kind: "cat", key: puuKey(r), asked: r.langs === "sme" ? [] : r.langs.split(" "), alts: (r.alt || "").split(", ").filter(Boolean) };
+  });
+}
+// Aiheet sanojen määrän kanssa mallikuvan järjestyksessä; tyhjä aihe ja vanha sanakirja ilman taulua: ei laattaa
+const PUU_CATS = [["linnut", "blue"], ["kasvit", "green"], ["hyonteiset", "yellow"], ["sienet", "red"], ["kalat", "blue"], ["nisakkaat", "yellow"], ["arki", "green"]];
+function puuCats() {
+  if (puu.sami !== "sme" || !hasTable("ask_words")) return [];
+  const n = new Map(all("SELECT cat, COUNT(*) AS n FROM ask_words GROUP BY cat").map((r) => [r.cat, r.n]));
+  return PUU_CATS.filter(([id]) => n.get(id)).map(([id, color]) => ({ id, color, n: n.get(id) }));
+}
 function puuDeck() {
   const marks = puuMarks(), open = (rows) => [...rows.filter((r) => !marks[r.key]), ...rows.filter((r) => marks[r.key]?.st === "skip")];
+  // Aihe: sama valinta omien sanojen joukosta; joka viides erä lasketaan aiheen omista vastauksista
+  if (puu.task === "cat") { const rows = puuCatRows(puu.cat); return puuMix(rows, marks, rows.filter((r) => marks[r.key]).length); }
   if (puu.task === "chk") return open(puuChecks()).slice(0, PUU_BATCH);
   const has = puu.task === "con" ? "<> ''" : "= ''", cols = "d.id, d.sme_lemma AS lemma, d.pos, d.subtype, m.sent, d.finnish_translation AS fin, d.nob_translation AS nob, d.eng_translation AS eng";
   let rows;
@@ -171,11 +204,15 @@ function puuDeck() {
       : all(`SELECT ${cols}, x.cands FROM missing_minor x JOIN dictionary d ON d.id = x.word_id LEFT JOIN missing_tr m ON m.word_id = x.word_id
           WHERE x.lang = ? AND x.cands ${has} ORDER BY x.n DESC, d.sme_lemma LIMIT ?`, [puu.sami, PUU_POOL]);
   } catch (e) { rows = []; }
-  rows.forEach((r, i) => { r.key = puuKey(r); r.cands = (r.cands || "").split(" | ").filter(Boolean); r.rank = i; });
+  rows.forEach((r) => { r.key = puuKey(r); r.cands = (r.cands || "").split(" | ").filter(Boolean); });
+  return puuMix(rows, marks, Object.keys(marks).length);
+}
+function puuMix(rows, marks, answered) {
+  rows.forEach((r, i) => { r.rank = i; });
   const fresh = rows.filter((r) => !marks[r.key]), skipped = rows.filter((r) => marks[r.key]?.st === "skip");
   const deck = fresh.slice(0, 2), taken = new Set(deck.map((r) => r.key));
   const pick = (pool, n) => { const c = pool.filter((r) => !taken.has(r.key)); for (let k = 0; k < n && c.length; k++) { const r = c.splice(Math.floor(Math.random() * c.length), 1)[0]; deck.push(r); taken.add(r.key); } };
-  const setNo = Math.floor(Object.keys(marks).length / PUU_BATCH), tail = setNo % 5 === 4;
+  const setNo = Math.floor(answered / PUU_BATCH), tail = setNo % 5 === 4;
   const A = fresh.filter((r) => r.rank < 100), B = fresh.filter((r) => r.rank >= 100 && r.rank < 500), C = fresh.filter((r) => r.rank >= 500);
   if (tail) { pick([...A, ...B], 4); pick(C, 4); } else { pick(A, 4); pick(B, 4); }
   for (const r of [...fresh, ...skipped]) { if (deck.length >= PUU_BATCH) break; if (!taken.has(r.key)) { deck.push(r); taken.add(r.key); } }
@@ -186,6 +223,12 @@ function puuSaveAnswer(r, sel, own, v) {
   const s = puuCompose(sel, own), full = v === "right" ? t("puuRight") : v === "wrong" ? t("puuWrong") + (s ? `: ${s}` : "") : s;
   puuSetMark(r.key, full ? { sel, own, s: full, st: "draft", ...(v ? { v } : {}) } : null);
 }
+// Aiheen vastaus: v = yes | other | wrong; x = lajin nimi tai kysytty käännös, jotta viestin rivi on yksiselitteinen ilman sanakirjaa
+function puuSaveCat(r, v, sel, own) {
+  own = String(own ?? "").slice(0, 200);
+  const s = v === "yes" ? "" : puuCompose(sel, own), x = r.asked.length ? r.asked.map((l) => `${langName(l)}: ${r[l] || ""}`).join("; ") : [r.latin, r.fin || r.nob || r.eng].filter(Boolean).join(", ");
+  puuSetMark(r.key, v ? { sel: v === "yes" ? [] : sel, own: v === "yes" ? "" : own, s: t("puuCatMail")[v] + (s ? `: ${s}` : ""), st: "draft", v, x } : null);
+}
 
 function openPuuttuvat() {
   if (typeof closeDrawer === "function") closeDrawer();
@@ -193,15 +236,36 @@ function openPuuttuvat() {
   puuMigrate();
   $("toast").hidden = true;  // edellisen sulkemisen muistutus ei jää alapalkin päälle
   puuLoadPick();
-  puu.screen = "home"; puu.sheet = false; puu.task = "con"; puu.openedAt = performance.now();
+  puu.screen = "home"; puu.sheet = false; puu.direct = false; puu.task = "con"; puu.openedAt = performance.now();
   $("puu-view").hidden = false;
   renderPuu();
   overlayOpened();
+}
+// Sanakortin rivi "Ei vielä tarkistettu": sama kysymys yhdestä sanasta; Takaisin ja Valmis palaavat sanakortille
+function openPuuWord(id) {
+  const r = puuCatRows("", id)[0]; if (!r) return;
+  stopTts();
+  $("toast").hidden = true;
+  puuLoadPick();
+  Object.assign(puu, { sami: "sme", task: "cat", cat: r.cat, deck: [r], i: 0, screen: "card", sheet: false, direct: true, openedAt: performance.now() });
+  $("puu-view").hidden = false;
+  renderPuu();
+  overlayOpened();
+}
+// Rivi sanakortille merkityksen alle; pois, kun sanaan on vastattu tai rivi on suljettu
+function puuCardLine(id) {
+  let r; try { r = puuCatRows("", id)[0]; } catch (e) { return null; }
+  if (!r || puuMarks(PUU_CATL)[r.key]) return null;
+  return { langs: r.asked, html: `<div class="pu-line" data-pu-line="${id}"><button type="button" data-pu-ask>${esc(t("puuLine"))} <b>${esc(t("puuLineAsk"))}</b></button><button type="button" class="x" data-pu-hide aria-label="${esc(t("puuLineHide"))}" title="${esc(t("puuLineHide"))}">${puuIco("no")}</button></div>` };
+}
+function puuLineRefresh() {
+  for (const el of document.querySelectorAll("[data-pu-line]")) if (!puuCardLine(+el.dataset.puLine)) el.remove();
 }
 function hidePuuttuvat() {
   tapGuard();
   const was = !$("puu-view").hidden;
   $("puu-view").hidden = true;
+  puu.direct = false; puuLineRefresh();
   puu.screen = "home"; puu.sheet = false; puu.deck = [];
   $("puu-body").textContent = "";
   if (was) {
@@ -212,7 +276,7 @@ function hidePuuttuvat() {
   }
 }
 // Kerrokset etusivun päällä: arkki, sana tai yhteenveto, kielen vaihto
-const puuScrLayers = (scr) => (["card", "sum"].includes(scr) || (scr === "ask" && puu.sami) ? 1 : 0);
+const puuScrLayers = (scr) => (puu.direct ? 0 : ["card", "sum"].includes(scr) || (scr === "ask" && puu.sami) ? 1 : 0);
 const puuLayers = () => ($("puu-view").hidden ? 0 : (puu.sheet ? 1 : 0) + (puu.screen === "review" ? 1 + puuScrLayers(puu.prev) : puuScrLayers(puu.screen)));
 function closePuuttuvat() {
   if ($("puu-view").hidden) return false;
@@ -227,6 +291,8 @@ function closePuuttuvat() {
 const PUU_ICO = {
   con: '<circle cx="12" cy="12" r="9"/><path d="M8 12.400l2.800 2.800L16 9.500"/>', wri: '<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19z"/><path d="M14 6.500l3.500 3.500"/>',
   chk: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500M11 8.500v3M11 13.800v.1"/>', ok: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', no: '<path d="M6 6l12 12M18 6L6 18"/>',
+  linnut: SANASTO_ICON.bird, kasvit: SANASTO_ICON.season, hyonteiset: SANASTO_ICON.bug, kalat: SANASTO_ICON.fish, nisakkaat: SANASTO_ICON.paw, arki: SANASTO_ICON.house,
+  sienet: '<path d="M3.500 12a8.500 7.500 0 0 1 17 0z"/><path d="M9.800 12v5.800a2.200 2.200 0 0 0 4.400 0V12"/>',
   bot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.500M9 13v1M15 13v1"/>' };
 // Montako yleistä sanaa on vielä ilman käännöstä valitulla kielellä (käyttäjä 2026-12-03): Vahvista ja Käännä yhteensä
 function puuMissing() {
@@ -237,13 +303,16 @@ function puuMissing() {
 }
 const puuMissingHtml = () => { const n = puuMissing(); return n ? `<p class="pu-miss">${esc(t("puuMissing", n.toLocaleString({ nb: "nb-NO", en: "en-GB" }[settings.uiLang] || "fi-FI")))}</p>` : ""; };
 const puuIco = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PUU_ICO[k]}</svg>`;
+// Aiheiden kuvat (kuvat/osiot); aihe ilman kuvaa saa viivakuvakkeen
+const PUU_KUVAT = { __proto__: null, linnut: "linnut", kasvit: "kasvit", hyonteiset: "hyonteiset", sienet: "sienet", kalat: "kalat", nisakkaat: "nisakkaat", arki: "arki" };
 const puuHtmlLang = { fin: "fi", nob: "nb", eng: "en", smn: "smn", sms: "sms", chk: "" };
 
 function renderPuu() {
   tapGuard();
   const scr = puu.screen;
   $("puu-back").hidden = !puuLayers();
-  $("puu-title").textContent = scr === "card" ? t("puuTask")[puu.task][0] : scr === "sum" ? t("puuDoneBtn") : scr === "review" ? t("puuReview") : t("puuHelp");
+  $("puu-title").textContent = scr === "card" ? (puu.task === "cat" ? t("puuCat")[puu.cat] : t("puuTask")[puu.task][0]) : scr === "sum" ? t("puuDoneBtn") : scr === "review" ? t("puuReview") : t("puuHelp");
+  if (scr === "card" && puu.task === "cat" && PUU_KUVAT[puu.cat]) $("puu-title").insertAdjacentHTML("afterbegin", `<span class="pu-ti" aria-hidden="true">${osioKuva(PUU_KUVAT[puu.cat])}</span>`);
   $("puu-body").innerHTML = scr === "ask" ? puuAskHtml() : scr === "card" ? puuCardHtml() : scr === "sum" ? puuSumHtml() : scr === "review" ? puuReviewHtml() : puuHomeHtml();
   const sc = $("puu-body").querySelector(".pu-scroll"); if (sc) sc.scrollTop = 0;
 }
@@ -253,9 +322,11 @@ function puuAskHtml() {
     `<button type="button" data-pu-sami="${l}" aria-pressed="${l === puu.sami}"><b>${esc(t("puuSami")[l][0])}</b><small lang="${l === "sme" ? "se" : l}">${PUU_SAMI[l]}</small></button>`).join("")}</div></div>${puuWaitHtml()}`;
 }
 function puuHomeHtml() {
+  const cats = puuCats(), num = (n) => n.toLocaleString({ nb: "nb-NO", en: "en-GB" }[settings.uiLang] || "fi-FI");
   const s = t("puuSami")[puu.sami], color = { con: "green", wri: "blue", chk: "yellow" };
   return `<div class="pu-scroll">${puuSamis().length > 1 ? `<button type="button" class="pu-now" data-pu="ask"><span><small>${esc(t("puuNow"))}</small>${esc(s[0])}</span><i>${esc(t("puuChange"))}</i></button>` : ""}
-    <p class="pu-ask">${esc(t("puuWhat"))}</p>
+    ${cats.length ? `<p class="pu-ask">${esc(t("puuCatAsk"))}</p><div class="pu-cats">${cats.map((c) => `<button type="button" class="pu-cat" data-pu-cat="${c.id}" style="--k: var(--btn-${c.color}); --kf: var(--flag-${c.color})"><em${PUU_KUVAT[c.id] ? ` class="on-kuva"` : ""}>${PUU_KUVAT[c.id] ? osioKuva(PUU_KUVAT[c.id]) : puuIco(c.id)}</em><span><b>${esc(t("puuCat")[c.id])}</b><small>${esc(t("puuCatN", num(c.n)))}</small></span></button>`).join("")}</div>` : ""}
+    <p class="pu-ask">${esc(t(cats.length ? "puuOther" : "puuWhat"))}</p>
     <div class="pu-to"><span>${esc(puu.sami === "sme" ? t("puuInto", t("puuToName")[puu.to]) : t("puuInto", s[1]))}</span>${puu.sami === "sme" ? `<button type="button" data-pu="to">${esc(t("puuChangeTo"))}</button>` : ""}</div>${puuMissingHtml()}
     ${puuTasks().map((k) => `<button type="button" class="pu-task" data-pu-task="${k}" style="--k: var(--btn-${color[k]}); --kf: var(--flag-${color[k]})"><em>${puuIco(k)}</em><span><b>${esc(t("puuTask")[k][0])}</b><small>${esc(t("puuTask")[k][1])}</small></span><i aria-hidden="true">›</i></button>`).join("")}
     <p class="muted small pu-center">${esc(t("puuTenNote"))}</p>
@@ -263,7 +334,6 @@ function puuHomeHtml() {
     <p class="muted small">${t("puuCredit")}</p></div>${puuWaitHtml()}${puu.sheet ? `<div class="pu-sheet"><div role="dialog" aria-modal="true" aria-label="${esc(t("puuToTitle"))}"><h3>${esc(t("puuToTitle"))}</h3>${PUU_TO.map((l) =>
       `<button type="button" data-pu-to="${l}" aria-pressed="${l === puu.to}">${esc(langName(l))}</button>`).join("")}</div></div>` : ""}`;
 }
-const puuDefs = (r, skip) => `<dl class="pu-defs">${PUU_TO.filter((l) => l !== skip && r[l]).map((l) => `<div><dt>${esc(langName(l))}</dt><dd lang="${puuHtmlLang[l]}">${esc(splitList(r[l]).slice(0, 5).join(", "))}</dd></div>`).join("")}</dl>`;
 // Esimerkkilauseessa sanan muoto lihavoituna (perusmuoto tai mikä tahansa sanakirjan muoto)
 function puuSentence(r) {
   if (!r.sent) return "";
@@ -274,23 +344,46 @@ function puuSentence(r) {
   return `<p class="pu-sent" lang="se">${html}</p>`;
 }
 
+// Ulkoasu (käyttäjä 26.12.: malli A): sana ja käännökset kortissa kuten sanakortilla. Päämerkitys (käyttöliittymän kieli)
+// sinisessä kehyksessä, tarkistettava käännös keltaisessa. Vain piirto: vastausten avaimet ja tallennus ovat ennallaan.
+const PUU_YMMARRAN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 13c2.3-3.5 4.7-3.5 7-1s4.7 2.5 7-1"/></svg>';
+function puuWordHtml(r, { sub = "", asked = [], skip = [], sent = "", main = true, show = true }) {
+  const ui = { fi: "fin", nb: "nob", en: "eng" }[settings.uiLang] || "fin", text = (v) => esc(splitList(v || "").slice(0, 5).join(", "));
+  const rows = !show ? [] : [ui, ...PUU_TO.filter((l) => l !== ui)].filter((l) => r[l] && !skip.includes(l) && !asked.some(([a]) => a === l));
+  const first = main && !asked.length ? rows.shift() : null;
+  return `<div class="pu-word"><div class="pu-w"><h3 lang="se">${esc(r.lemma)}</h3>${sub ? `<p>${sub}</p>` : ""}</div>${sent}` +
+    (first ? `<div class="pu-main">${first === ui ? "" : `<small>${esc(langName(first))}</small>`}<span lang="${puuHtmlLang[first]}">${text(r[first])}</span></div>` : "") +
+    asked.map(([l, v]) => `<div class="pu-cur"><small>${puuIco("chk")}${esc(langName(l))}</small><span lang="${puuHtmlLang[l]}">${text(v)}</span></div>`).join("") +
+    (rows.length ? `<dl class="pu-defs">${rows.map((l) => `<div><dt>${esc(langName(l))}</dt><dd lang="${puuHtmlLang[l]}">${text(r[l])}</dd></div>`).join("")}</dl>` : "") + `</div>`;
+}
 function puuCardHtml() {
-  const r = puu.deck[puu.i], m = puuMarks()[r.key] || {}, live = m.st === "skip" ? {} : m, sel = puuSel(live), lang = puuLang();
+  const r = puu.deck[puu.i], m = puuMarks()[r.key] || {}, live = m.st === "skip" ? {} : m, sel = puuSel(live), lang = puuLang(), v = live.v;
   const choice = (c) => `<button type="button" class="pu-ch" data-pu-cand="${esc(c)}" aria-pressed="${sel.includes(c)}"><i>${puuIco("ok")}</i><span lang="${r.kind === "q" ? "se" : puuHtmlLang[r.kind ? r.lang : lang]}">${esc(c)}</span></button>`;
+  // Aiemmin valittu ehdotus näkyy, vaikka ehdotus on vaihtunut uudessa sanakirjassa: muuten sitä ei voisi poistaa ja viestiin menisi molemmat
+  const own = r.cands || [], cands = [...own, ...sel.filter((x) => !own.includes(x))];  // aiheiden sanoilla ei ole ehdotuksia (yötesti 28.12.)
+  // Vastaus värimerkillä: vihreä oikein, keltainen toisin, punainen väärin
+  const ans = (attr, cls, ico, text, on) => `<button type="button" class="pu-ch an ${cls}" ${attr} aria-pressed="${on}"><i>${ico}</i><span>${text}</span></button>`;
   const input = (ph) => `<input type="text" class="pu-in" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="true" lang="${puuHtmlLang[r.kind ? r.lang || "" : lang] || ""}" placeholder="${esc(ph)}" aria-label="${esc(t("puuInputLabel", r.lemma))}" value="${esc(puuOwnText(live))}">`;
+  const pos = () => esc(wordClassLabel(r.pos, r.subtype).toLowerCase()), qst = (x) => `<p class="pu-q">${esc(x)}</p>`;
   let b;
   if (r.kind === "word") {
-    b = `<div class="pu-w"><h3 lang="se">${esc(r.lemma)}</h3><p>${esc(t("puuIsRight", langName(r.lang)))}</p></div>
-      <div class="pu-cur"><small>${esc(t("puuNowIs", langName(r.lang)))}</small><span lang="${puuHtmlLang[r.lang]}">${esc(r.now)}</span></div>${puuDefs(r, r.lang)}
-      <div class="pu-yn"><button type="button" class="pu-ch no" data-pu-v="wrong" aria-pressed="${live.v === "wrong"}">${puuIco("no")}${esc(t("puuWrong"))}</button><button type="button" class="pu-ch yes" data-pu-v="right" aria-pressed="${live.v === "right"}">${puuIco("ok")}${esc(t("puuRight"))}</button></div>
-      ${live.v === "wrong" ? `<p class="pu-q">${esc(t("puuWhatRight"))}</p>${r.cands.map(choice).join("")}${input(t("puuOwn"))}` : ""}`;
+    b = puuWordHtml(r, { sub: r.pos ? pos() : "", asked: [[r.lang, r.now]] }) + qst(t("puuIsRight", langName(r.lang))) +
+      ans('data-pu-v="right"', "yes", puuIco("ok"), esc(t("puuRight")), v === "right") + ans('data-pu-v="wrong"', "no", puuIco("no"), esc(t("puuWrong")), v === "wrong") +
+      (v === "wrong" ? qst(t("puuWhatRight")) + cands.map(choice).join("") + input(t(cands.length ? "puuOwn" : "puuWrite")) : "");
+  } else if (r.kind === "cat") {
+    const tr = r.asked.length > 0, oth = (attr, text, on) => ans(`data-pu-cv="other"${attr}`, "oth", PUU_YMMARRAN, text, on);
+    b = puuWordHtml(r, { sub: r.latin ? `<i lang="la">${esc(r.latin)}</i>` : pos(), asked: r.asked.map((l) => [l, r[l]]) }) + qst(t(tr ? "puuCatQTr" : "puuCatQ")) +
+      ans('data-pu-cv="yes"', "yes", puuIco("ok"), esc(t(tr ? "puuCatYesTr" : "puuCatYes")), v === "yes") +
+      r.alts.map((a) => oth(` data-pu-alt="${esc(a)}"`, `${esc(t("puuCatAlt"))} <b lang="se">${esc(a)}</b>`, v === "other" && sel.includes(a))).join("") +
+      oth("", esc(t("puuCatOther")), v === "other" && !sel.length) + ans('data-pu-cv="wrong"', "no", puuIco("no"), esc(t(tr ? "puuCatNoTr" : "puuCatNo")), v === "wrong") +
+      (v === "other" || v === "wrong" ? input(t("puuCatOwn")) : "");
   } else if (r.kind === "q") {
-    b = `<div class="pu-w"><h3 lang="se">${esc(r.lemma)}</h3><p>${esc(r.info)}</p></div><p class="pu-q">${esc(r.q)}</p>${r.cands.map(choice).join("")}${input(t("puuComment"))}`;
+    b = puuWordHtml(r, { sub: esc(r.info), show: false }) + qst(r.q) + cands.map(choice).join("") + input(t("puuComment"));
   } else {
-    const s = t("puuSami")[puu.sami];
-    b = `<div class="pu-w"><h3 lang="se">${esc(r.lemma)}</h3><p>${esc((puu.sami === "sme" ? "" : t("puuSami").sme[0].toLowerCase() + " · ") + wordClassLabel(r.pos, r.subtype).toLowerCase())}</p></div>
-      ${puuSentence(r)}${puuDefs(r, puu.sami === "sme" ? puu.to : "")}<p class="pu-q">${esc(t("puuWhatIs", puu.sami === "sme" ? t("puuToName")[puu.to] : s[1]))}</p>
-      ${r.cands.length ? `<span class="pu-bot">${puuIco("bot")}${esc(t("puuMachine"))}</span>${r.cands.map(choice).join("")}` : ""}${input(r.cands.length ? t("puuOwn") : t("puuWrite"))}`;
+    const s = t("puuSami")[puu.sami], sme = puu.sami === "sme";
+    b = puuWordHtml(r, { sub: esc(sme ? "" : t("puuSami").sme[0].toLowerCase() + " · ") + pos(), sent: puuSentence(r), skip: sme ? [puu.to] : [], main: false }) +
+      qst(t("puuWhatIs", sme ? t("puuToName")[puu.to] : s[1])) +
+      (cands.length ? `<span class="pu-bot">${puuIco("bot")}${esc(t("puuMachine"))}</span>${cands.map(choice).join("")}` : "") + input(cands.length ? t("puuOwn") : t("puuWrite"));
   }
   const last = puu.i === puu.deck.length - 1;
   return `<div class="pu-bar" role="progressbar" aria-valuemin="1" aria-valuemax="${puu.deck.length}" aria-valuenow="${puu.i + 1}" aria-label="${esc(t("puuPos", puu.i + 1, puu.deck.length))}"><i style="width:${Math.round(100 * (puu.i + 1) / puu.deck.length)}%"></i></div>
@@ -307,7 +400,7 @@ function puuSumHtml() {
 }
 function puuStart(task) {
   const layered = puuLayers();
-  puu.task = task; puu.deck = puuDeck(); puu.i = 0; puu.screen = puu.deck.length ? "card" : "sum";
+  puu.direct = false; puu.task = task; puu.deck = puuDeck(); puu.i = 0; puu.screen = puu.deck.length ? "card" : "sum";
   renderPuu();
   if (!layered) overlayOpened();
 }
@@ -320,12 +413,12 @@ function puuGo(delta) {
 function puuPending() {
   const out = [];
   for (const [lang, marks] of Object.entries(puuStore())) {
-    const name = lang === "chk" ? t("puuTask").chk[0] : PUU_SAMI[lang] ? t("puuSami")[lang][0] : LANGUAGES[lang] ? langName(lang) : lang;
+    const name = lang === PUU_CATL ? t("puuCatHead") : lang === "chk" ? t("puuTask").chk[0] : PUU_SAMI[lang] ? t("puuSami")[lang][0] : LANGUAGES[lang] ? langName(lang) : lang;
     for (const [key, m] of Object.entries(marks)) {
       if (!puuIsPending(m)) continue;
       const p = key.split("|"), sel = puuSel(m);
-      const word = lang === "chk" ? (p[0] === "?" ? p[1] : `${p[0]} (${p[1]}, ${LANGUAGES[p[2]] ? langName(p[2]) : p[2]})`) : p.length < 2 ? key : `${p[0]} (${p[1]})`;
-      out.push({ name, id: [lang, key], line: `${word} = ${m.s.trim()}${sel.length && lang !== "chk" ? ` [${t("puuAccepted")}: ${sel.join(", ")}]` : ""}` });
+      const word = lang === PUU_CATL ? `${p[0]} (${[p[1], typeof m.x === "string" ? m.x : ""].filter(Boolean).join(", ")})` : lang === "chk" ? (p[0] === "?" ? p[1] : `${p[0]} (${p[1]}, ${LANGUAGES[p[2]] ? langName(p[2]) : p[2]})`) : p.length < 2 ? key : `${p[0]} (${p[1]})`;
+      out.push({ name, id: [lang, key], line: `${word} = ${m.s.trim()}${sel.length && lang !== "chk" && lang !== PUU_CATL ? ` [${t("puuAccepted")}: ${sel.join(", ")}]` : ""}` });
     }
   }
   return out;
@@ -431,6 +524,11 @@ function bindPuuttuvat() {
   { const wait = () => (typeof db !== "undefined" && db ? puuMigrate() : setTimeout(wait, 1500)); setTimeout(wait, 1500); }
   if (!$("puu-view")) return;
   for (const b of document.querySelectorAll("[data-puu-open]")) b.addEventListener("click", () => { if ($("support-dlg").open) $("support-dlg").close(); openPuuttuvat(); });
+  $("panel-meanings").addEventListener("click", (e) => {
+    const line = e.target.closest("[data-pu-line]"), id = line && +line.dataset.puLine; if (!line) return;
+    if (e.target.closest("[data-pu-ask]")) openPuuWord(id);
+    else if (e.target.closest("[data-pu-hide]")) { const r = puuCatRows("", id)[0]; if (r) { const s = puuStore(); (s[PUU_CATL] ||= {})[r.key] = { s: "", st: "skip" }; puuSave(s); } line.remove(); }
+  });
   $("puu-close").onclick = () => hidePuuttuvat();
   $("puu-back").onclick = () => closePuuttuvat();
   const body = $("puu-body"), own = () => body.querySelector(".pu-in")?.value ?? "";
@@ -445,6 +543,15 @@ function bindPuuttuvat() {
     if (d.puSami) { const was = puuLayers(); puu.sami = d.puSami; puuSavePick(); puu.screen = "home"; renderPuu(); if (was) overlayClosed(); return; }
     if (d.puTo) { puu.to = d.puTo; puuSavePick(); closePuuttuvat(); return; }
     if (d.puTask) { puuStart(d.puTask); return; }
+    if (d.puCat) { puu.cat = d.puCat; puuStart("cat"); return; }
+    if (d.puCv) {
+      const m = puuMarks()[r.key] || {}, was = m.st !== "skip" && b.getAttribute("aria-pressed") === "true";
+      puuSaveCat(r, was ? "" : d.puCv, d.puAlt ? [d.puAlt] : [], own() || (m.st === "draft" ? m.own : ""));
+      const y = body.querySelector(".pu-scroll").scrollTop; renderPuu(); const sc = body.querySelector(".pu-scroll"); sc.scrollTop = y;
+      const again = [...body.querySelectorAll("[data-pu-cv]")].find((x) => x.dataset.puCv === d.puCv && x.dataset.puAlt === d.puAlt); again?.focus({ preventScroll: true });
+      const f = body.querySelector(".pu-in"); if (f) f.scrollIntoView({ block: "nearest" });
+      return;
+    }
     if (d.puCand !== undefined) {
       const m = puuMarks()[r.key] || {}, sel = m.st === "skip" ? [] : puuSel(m), c = d.puCand;
       puuSaveAnswer(r, sel.includes(c) ? sel.filter((x) => x !== c) : r.single ? [c] : [...sel, c], own(), r.kind === "word" ? "wrong" : "");
@@ -473,6 +580,7 @@ function bindPuuttuvat() {
   body.addEventListener("input", (e) => {
     if (!e.target.closest(".pu-in")) return;
     const r = puu.deck[puu.i], m = puuMarks()[r.key] || {};
+    if (r.kind === "cat") { puuSaveCat(r, m.v || "other", puuSel(m), e.target.value.replace(/\s+/g, " ")); refresh(r); return; }
     puuSaveAnswer(r, m.st === "skip" ? [] : puuSel(m), e.target.value.replace(/\s+/g, " "), r.kind === "word" ? "wrong" : "");
     refresh(r);
   });

@@ -95,6 +95,10 @@
                 <data android:scheme="https" android:host="satni.somby.fi" android:pathPrefix="/app" />
             </intent-filter>
         </activity>
+        <!-- Tallennustila täynnä ennen kuin omista tiedoista on kopio (B170-145) -->
+        <activity
+            android:name=".FullActivity"
+            android:exported="false" />
         <service
             android:name=".DrillService"
             android:exported="false"

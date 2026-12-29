@@ -1,0 +1,972 @@
+# Pohjoismaissa tavattavien lajien pohjoissaamenkieliset nimet, joita sanakirjassa ei ollut (uudet_lajit.py). Saame ja norja: Artsdatabanken, Artsnavnebasen (CC BY 4.0), suositellut nimet.
+# Pois jätetty nimet, joiden kirjoitusasu on epäselvä tai jotka ovat sanakirjassa toisella kirjoitusasulla.
+# Suomi, englanti, saksa ja espanja: Wikidata (CC0) saman tieteellisen nimen mukaan. Saamenkielinen ei ole tarkistanut.
+# taipuu_kuin: yhdyssanan viimeinen osa, jonka jäsennin vahvistaa; *sana = muodot generaattorista; tyhjä = ei taivutustaulukkoa.
+sme	nb	fi	en	de	es	laji	taipuu_kuin
+ahttalottedolgi	bitterblåfjær, bitterblåfjør	katkeralinnunruoho	dwarf milkwort	Sumpf-Kreuzblume, Sumpf-Kreuzblümchen		Polygala amarella	
+akeleija	akeleie	lehtoakileija	columbine	Gemeine Akelei		Aquilegia vulgaris	
+alitbađuš	blåstjert	sinipyrstö	red-flanked bluetail		ruiseñor coliazul	Tarsiger cyanurus	bađuš
+alitbiellu	blåklokke	kissankello	harebell	Rundblättrige Glockenblume		Campanula rotundifolia	biellu
+alitbuovla	blåsteinbit, håkjerringsteinbit, svartsteinbit	sinimerikissa	northern wolffish	Blauer Seewolf		Anarhichas denticulatus	
+alitbálddis	blåkveite, svartkveite	grönlanninpallas	Greenland halibut	Schwarzer Heilbutt		Reinhardtius hippoglossoides	bálddis
+alitcizáš	blåtykknebb	sinikardinaali	blue grosbeak	Azurfink	azulillo grande	Passerina caerulea	cizáš
+alitsoadjačiksa	blåvingeand	sinisiipitavi	blue-winged teal	Blauflügelente	cerceta aliazul	Spatula discors	čiksa
+aláskkáviroš	alaskasnipe	palsasirri	pectoral sandpiper	Graubruststrandläufer		Calidris melanotos	
+aláskkáčoavžžu	rustsnipe	tundravikla	buff-breasted sandpiper	Grasläufer	correlimos canelo	Calidris subruficollis	
+alášbeaiveloddi	tundraringvinge, fjelltoppringvinge	paljakkakylmänperhonen				Oeneis bore	beaiveloddi
+alášnierral	hvitlyng, kvitlyng	suokukka	bog rosemary	Rosmarinheide, Polei-Gränke		Andromeda polifolia	*alášnierral
+amerihkábižus	kanadalo	amerikankurmitsa	American golden plover	Wanderregenpfeifer, Amerikanischer Goldregenpfeifer	chorlito dorado americano	Pluvialis dominica	
+amerihkábávgoš	hvithalesvømmesnipe, langnebbsvømmesnipe	amerikanvesipääsky	Wilson's phalarope	Wilson-Wassertreter		Phalaropus tricolor	
+amerihkásnárttal	amerikablesand	amerikanhaapana	American wigeon	Nordamerikanische Pfeifente, Kanadapfeifente	silbón americano	Mareca americana	*amerihkásnárttal
+atlánttastoarbmaloddi	silkepetrell	vyöviistäjä	soft-plumaged petrel	Weichfeder-Sturmvogel	petrel collar gris, petrel suave	Pterodroma mollis	
+aurorabeaiveloddi	aurorasommerfugl	auroraperhonen	orange-tip	Aurorafalter		Anthocharis cardamines	
+avoseahtta	avosett	avosetti	pied avocet	Säbelschnäbler	avoceta común	Recurvirostra avosetta	
+bajošlávkenellet	sibirkoll	tunturilaukkaneilikka				Armeria scabra	
+bajoščoavžžu	præriesnipe	preeriakahlaaja	upland sandpiper	Prärieläufer	batitú, correlimos batitú	Bartramia longicauda	čoavžžu
+balkánlastavizar	furusanger	balkaninuunilintu	eastern Bonelli's warbler	Balkanlaubsänger	mosquitero oriental	Phylloscopus orientalis	
+beahcecizáš	hvithodespurv	mäntysirkku	pine bunting	Fichtenammer	escribano cabeciblanco	Emberiza leucocephalos	cizáš
+beahcegusaguoppar	rødbrun steinsopp	männynherkkutatti	pinewood king bolete	Kiefern-Steinpilz		Boletus pinophilus	gusaguoppar
+bealdocizáš	hortulan	peltosirkku	ortolan bunting	Ortolan	escribano hortelano	Emberiza hortulana	cizáš
+bealdohárjesuoidni	åkerfaks	pyörtänökattara	field brome	Acker-Trespe		Bromus arvensis	suoidni
+bealdomuolddat	markmus	peltomyyrä	field vole	Erdmaus	topillo agreste	Microtus agrestis	muolddat
+bealdoruohtas	åkersteinfrø	peltorusojuuri	field gromwell	Acker-Steinsame		Buglossoides arvensis	ruohtas
+bealdoávji	åkerkvein	peltoluoho	loose silky-bent	Gemeiner Windhalm, Gewöhnlicher Windhalm		Apera spica-venti	ávji
+beatnatskálžu	storstrandsnegl	rantakotilo	common periwinkle	Große Strandschnecke, Gemeine Strandschnecke		Littorina littorea	skálžu
+beibbošcizáš	pilfink	pikkuvarpunen	Eurasian tree sparrow		gorrión molinero	Passer montanus	cizáš
+beškkošbáđoš	svalestjert	ritariperhonen	Old World swallowtail	Schwalbenschwanz		Papilio machaon	báđoš
+biikabađošcihran	pigghaleseiler	piikkipyrstökiitäjä	white-throated needletail	Stachelschwanzsegler	vencejo mongol	Hirundapus caudacutus	cihran
+biikajeagil	pigglav	okatorvijäkälä	thorn cladonia	Igel-Cladonie		Cladonia uncialis	jeagil
+binnáspeaisku	knøttspissmus, liten dvergspissmus	kääpiöpäästäinen	Eurasian least shrew	Knirpsspitzmaus	musaraña menuda	Sorex minutissimus	
+bismaguoppar	bispelue	piispanhiippa		Bischofsmütze		Gyromitra infula	guoppar
+boggi	raudåte					Calanus finmarchicus	*boggi
+bohttotrupiála	lundtrupial	idänlehtoturpiaali	Baltimore oriole	Baltimoretrupial		Icterus galbula	
+bozzevuolpu	sarmatmarikåpe	vastakarvapoimulehti		Sarmatischer Frauenmantel		Alchemilla sarmatica	
+bunceguoppar	pluggsopp	pulkkosieni		Kahler Krempling		Paxillus involutus	guoppar
+báhceláhppu	furuskjegg, vriskjegg	kanadanluppo	Fremont's horsehair lichen			Bryoria fremontii	
+báhpagobbá	blåbukk	papintappaja		Blauvioletter Scheibenbock		Callidium violaceum	gobbá
+báikačurut	liten husflue	lamppukärpänen	little house fly	Kleine Stubenfliege		Fannia canicularis	
+báimmanlávka	gjetertaske, hyrdetaske	lutukka	shepherd's-purse	Gewöhnliches Hirtentäschel, Gemeines Hirtentäschen		Capsella bursa-pastoris	lávka
+báktesillan	blindurt	pahta-ailakki				Silene wahlbergella	sillan
+báktespálfu	klippesvale	kalliopääsky	Eurasian crag martin	Felsenschwalbe	avión roquero	Ptyonoprogne rupestris	spálfu
+báljesgarjágazza	grønnkattefot	kaljukissankäpälä				Antennaria porsildii	gazza
+bárkojeagil	vanlig kvistlav	sormipaisukarve	tube lichen	Blasenflechte		Hypogymnia physodes	jeagil
+ceakkoárennjunni	pilblad	pystykeiholehti	arrowhead	Gewöhnliches Pfeilkraut		Sagittaria sagittifolia	njunni
+chileflamingo	chileflamingo	chilenflamingo	Chilean flamingo	Chileflamingo	flamenco chileno, flamenco austral	Phoenicopterus chilensis	
+cihrrelastavizar	bøksanger	sirittäjä	wood warbler		mosquitero silbador	Phylloscopus sibilatrix	*cihrrelastavizar
+cuoppovihti	tjernaks	uistinvita	broad-leaved pondweed	Schwimmendes Laichkraut		Potamogeton natans	*vihti
+davvedielkobeaiveloddi	polarperlemorvinge	pohjanhopeatäplä	Arctic fritillary			Boloria polaris	beaiveloddi
+davvefierbmebeaiveloddi	iduns rutevinge	lapinverkkoperhonen				Euphydryas iduna	beaiveloddi
+davveguoita	finnmarkskveke	lapinvehnä				Elymus mutabilis	guoita
+daŋasbeaiveloddi	grønnstjertvinge, grønnvinge	kangasperhonen	green hairstreak	Grüner Zipfelfalter		Callophrys rubi	beaiveloddi
+deabbošilla	tangstikling, nebbsild, stingsild	vaskikala	fifteen-spined stickleback	Seestichling	espinacia	Spinachia spinachia	
+deaggabealljeloađgu	dverghornugle	kyläpöllönen	Eurasian scops owl	Zwergohreule		Otus scops	bealljeloađgu
+deaggadielkobeaiveloddi	dvergperlemorvinge	kääpiöhopeatäplä	dingy fritillary			Boloria improba	beaiveloddi
+deaggadohpi	dvergtettegras, dvergtettegress	karvayökönlehti	hairy butterwort			Pinguicula villosa	dohpi
+deaggafiskesrássi	dvergsoleie	pikkuleinikki	pygmy buttercup	Zwerg-Hahnenfuß		Ranunculus pygmaeus	fiskesrássi
+deaggagazzabađvi	dvergrublom	pikkukynsimö	snowbed draba			Draba crassifolia	bađvi
+deaggaguškkástat	dvergspove	taigakuovi	little curlew	Zwergbrachvogel	zarapito chico	Numenius minutus	guškkástat
+deaggalukti	jøkelstarr	lumimaasara	snowbed sedge			Carex rufina	lukti
+deaggačalmmon	lappøyentrøst	otasilmäruoho		Salzburger Augentrost		Euphrasia salisburgensis	
+deaggespeaisku	dvergspissmus	vaivaispäästäinen	Eurasian pygmy shrew	Zwergspitzmaus, Eurasische Zwergspitzmaus	musaraña enana	Sorex minutus	
+dearbmefivli	mattesveve	mäkivoikeltano				Pilosella peleteriana	
+dearbmeleagga	prikkperikum	mäkikuisma	perforate St John's-wort	Echtes Johanniskraut, Blutkraut	amnica, cientoenrama	Hypericum perforatum	leagga
+dearbmelukti	bakkestarr	kanervisara		Heide-Segge		Carex ericetorum	lukti
+dearbmelávki	vill-løk	nurmilaukka	field garlic	Kohl-Lauch, Gemüse-Lauch		Allium oleraceum	lávki
+dearbmeminta	bakkemynte	ketokäenminttu	basil thyme	Feld-Steinquendel, Gewöhnlicher Steinquendel		Acinos arvensis	minta
+dearbmeneillet	engnellik	ketoneilikka	maiden pink	Heide-Nelke	clavelito	Dianthus deltoides	neillet
+dearbmesuorbmagoahti	rosettkarse	mäkilitukka	hairy bittercress	Behaartes Schaumkraut, Gartenschaumkraut		Cardamine hirsuta	suorbmagoahti
+deasmeurttas	moskusurt	tesmayrtti	muskroot	Moschuskraut		Adoxa moschatellina	
+dehppedeappu	stor grønndott	loistovihersuti				Acrosiphonia arcta	
+dehppenjivle	vanlig grønndusk	meriahdinparta				Cladophora rupestris	
+devkescivzza	bleiksøte, bleksøte	kehtokatkero	golden dwarfgentian			Gentianella aurea	*civzza
+devkesullu	gulull, gullmyrull, gullull	himmeävilla	northland cottonsedge			Eriophorum brachyantherum	ullu
+diehppefiehta	toppand	tukkasotka	tufted duck	Reiherente	porrón moñudo	Aythya fuligula	fiehta
+diehppelukti	klubbestarr	nuijasara	Buxbaum's sedge	Buxbaums Segge		Carex buxbaumii	lukti
+diehppeullu	snøull, snømyrull	töppövilla	white cottongrass	Scheuchzers Wollgras		Eriophorum scheuchzeri	ullu
+dielkobuovla	flekksteinbit, kotelettfisk, leopardfisk	täplämerikissa	spotted wolffish	Gefleckter Seewolf		Anarhichas minor	
+dielkoguorpmat	sandflyndre, sandskrubbe, sandskrå	hietakampela	common dab	Kliesche	lenguadina, solla	Limanda limanda	guorpmat
+dielkolukti	hvitstarr, kvitstarr	loikosara	twocolor sedge			Carex bicolor	lukti
+dielkoviroš	flekksnipe	amerikansipi	spotted sandpiper	Drosseluferläufer	andarríos maculado, playero manchado	Actitis macularius	*viroš
+dievváhorbmá	bergmjølke	mäkihorsma		Hügel-Weidenröschen		Epilobium collinum	horbmá
+diliheapmi	springfrø	lehtopalsami	yellow balsam	Großes Springkraut, Altweiberzorn	balsamina de los bosques, hierba de santa catalina	Impatiens noli-tangere	
+dipmačotteš	åkertvetann, myktvetann	sepopeippi	henbit dead-nettle	Stängelumfassende Taubnessel		Lamium amplexicaule	
+divgaalitcearki	lappflokk	kellosinilatva	tall Jacob's-ladder			Polemonium acutiflorum	alitcearki
+divgadálvvut	klokkevintergrønn	kellotalvikki	intermediate wintergreen	Mittleres Wintergrün		Pyrola media	
+divrelieđđi	myggblom, myggblomst	suovalkku	bog orchid	Sumpf-Weichorchis, Sumpf-Weichwurz		Hammarbya paludosa	lieđđi
+divrelukti	snipestarr	harsusara	loose-flowered alpine sedge			Carex rariflora	lukti
+divrenađđa	flueblom, flueblomst	kimalaisorho	fly orchid	Fliegen-Ragwurz	orquídea mosca	Ophrys insectifera	nađđa
+divrečuolbma	knottblom, knottblomst	sääskenvalkku	white Adder's mouth	Kleinblütiges Einblatt		Malaxis monophyllos	čuolbma
+dohppalukti	slirestarr	tuppisara	sheathed sedge	Scheiden-Segge		Carex vaginata	lukti
+dohppavihti	sliretjernaks	tuppivita	sheathed pondweed			Stuckenia vaginata	*vihti
+dollagahpir	rødtoppfuglekonge	tulipäähippiäinen	common firecrest	Sommergoldhähnchen	reyezuelo listado	Regulus ignicapilla	gahpir
+duiskkagearvil	spansk kjørvel	saksankirveli	cicely	Süßdolde, Echte Süßdolde	perifollo oloroso	Myrrhis odorata	
+duktájuopmu	byhøymol	tylppöhierakka	round-leaved dock	Stumpfblättriger Ampfer		Rumex obtusifolius	juopmu
+duobusfivli	hårsveve	huopavoikeltano				Pilosella officinarum	
+duolbadihkki	flatlus					Phthirus pubis	dihkki
+duolbajeagil	gulskinn	lapalumijäkälä				Flavocetraria nivalis	jeagil
+duolbalukti	kjevlestarr	liereäsara	lesser panicled sedge	Draht-Segge		Carex diandra	lukti
+duottarbađvvut	rosekarse	tunturilidukki	narrowfruit braya			Braya linearis	
+duottarbihkkarássi	fjelltjæreblom	pikkutervakko				Viscaria alpina	bihkkarássi
+duottarbižus	tundralo	tundrakurmitsa	grey plover	Kiebitzregenpfeifer		Pluvialis squatarola	bižus
+duottarcammu	snøbakkestjerne	tunturikallioinen	oneflower fleabane	Einköpfiges Berufkraut		Erigeron uniflorus	*duottarcammu
+duottardielkobeaiveloddi	arktisk perlemorvinge	tundrahopeatäplä	purplish fritillary		clossiana chariclea	Boloria chariclea	beaiveloddi
+duottardielkobeaiveloddi	fjellperlemorvinge	tunturihopeatäplä		Ähnlicher Perlmutterfalter		Boloria napaea	beaiveloddi
+duottardikkerássi	fjell-lusegras, fjell-lusegress	pohjanketunlieko	mountain firmoss			Huperzia appressa	
+duottarfiskesbeaiveloddi	polargulvinge	tunturikeltaperhonen				Colias tyche	fiskesbeaiveloddi
+duottargarjágazza	fjellkattefot, filtkattefot, vanlig fjellkattefot	tunturikissankäpälä	alpine pussytoes			Antennaria alpina	gazza
+duottargazzabađvi	alperublom	tunturikynsimö	Austrian draba	Flattnitz-Felsenblümchen, Flattnitzer Felsenblümchen		Draba fladnizensis	bađvi
+duottargiehpabeaiveloddi	fjellringvinge	lapinnokiperhonen		Graubrauner Mohrenfalter		Erebia pandrose	giehpabeaiveloddi
+duottargiilu	reinfrytle	tunturipiippo	Wahlenberg's woodrush			Luzula wahlenbergii	giilu
+duottargirdjabeaiveloddi	polarsmyger	tunturikirjosiipi	alpine grizzled skipper	Graumelierter Alpen-Würfel-Dickkopffalter		Pyrgus andromedae	
+duottarmuolddat	fjellmarkmus, fjellrotte	lapinmyyrä	tundra vole	Nordische Wühlmaus, Sumpfmaus	topillo nórdico	Microtus oeconomus	muolddat
+duottarráktodealgi	fjell-lodnebregne	tunturikiviyrtti	alpine woodsia	Alpen-Wimperfarn		Woodsia alpina	dealgi
+duottarsiemanásti	fjellfrøstjerne	tunturiängelmä	alpine meadow-rue	Alpen-Wiesenraute		Thalictrum alpinum	násti
+duottarsillan	fjellsmelle	tunturikohokki	moss campion	Stängelloses Leimkraut		Silene acaulis	sillan
+duottarskážas	fjellibelle, fjelløyenstikker	pohjanukonkorento	azure hawker	Alpen-Mosaikjungfer		Aeshna caerulea	skážas
+duottarspeaisku	lappspissmus	idänpäästäinen	Laxmann's shrew	Lapplandspitzmaus, Eurasische Masken-Rotzahnspitzmaus	musaraña careta	Sorex caecutiens	
+duottarsárremas	seterarve, setersmåarve	tunturihaarikko	arctic pearlwort	Alpen-Mastkraut		Sagina saginoides	
+duottarčikŋa	lapprose	lapinalppiruusu	Lapland rosebay			Rhododendron lapponicum	čikŋa
+duottarčoalči	lodnemyrklegg	karvakuusio	hairy lousewort			Pedicularis hirsuta	čoalči
+duovlecatna	knuskkjuke	taulakääpä	tinder conk	Zunderschwamm		Fomes fomentarius	
+duppalboaganbuvvehat	tobeltelo	amerikantylli	killdeer	Keilschwanz-Regenpfeifer	chorlitejo culirrojo	Charadrius vociferus	
+durkkaduvvá	tyrkerdue	turkinkyyhky	Eurasian collared dove	Türkentaube	tórtola turca	Streptopelia decaocto	*durkkaduvvá
+dutna	makrellstørje, størje	tonnikala	Atlantic bluefin tuna	Roter Thun		Thunnus thynnus	
+dábálaš vievssis	jordveps	piha-ampiainen	common wasp	Gemeine Wespe		Vespula vulgaris	
+dálkkassennet	veisennep, vegsennep	rohtopernaruoho	hedge mustard	Weg-Rauke, Gewöhnliche Rauke	encendecandiles, erisimo de los griegos	Sisymbrium officinale	*sennet
+dálkkasteadjarássi	legeveronika	rohtotädyke	heath speedwell	Echter Ehrenpreis, Wald-Ehrenpreis	hierba de la triaca, hierba morga	Veronica officinalis	rássi
+dálvečuoika	vintermygg					Trichocera hiemalis	čuoika
+dávgesuoidni	hengeaks	nuokkuhelmikkä		Nickendes Perlgras		Melica nutans	suoidni
+eahketbeibboš	gulbrynkjernebiter	amerikannokkavarpunen	evening grosbeak	Abendkernbeißer	picogordo vespertino	Hesperiphona vespertina	beibboš
+eaibmegálla	bulmeurt, villrot	hullukaali	black henbane	Schwarzes Bilsenkraut, Bilsenkraut	beleño negro	Hyoscyamus niger	gálla
+eaibmelieđđi	gjøglerblom	täpläapinankukka				Erythranthe guttata	lieđđi
+eaidanasčoavžžu	eremittsnipe	amerikanmetsäviklo	solitary sandpiper	Einsamer Wasserläufer, Einsiedelwasserläufer	andarríos solitario, pitotoy solitario	Tringa solitaria	čoavžžu
+eaktiruossaheavdni	korsedderkopp	ristihämähäkki	European garden spider	Gartenkreuzspinne		Araneus diadematus	ruossaheavdni
+ealgačurut	hjortelusflue	hirvikärpänen	deer ked	Hirschlausfliege		Lipoptena cervi	
+eanahombil	korsknapp	maahumala	ground-ivy	Gundermann, Gewöhnlicher Gundermann		Glechoma hederacea	hombil
+eanaluovvar	krabbekløver	rentoapila	low hop clover	Feld-Klee, Gelber Ackerklee	estrebo, fenarda	Trifolium campestre	luovvar
+eaŋgalasráisuoidni	raigras, raigress	englanninraiheinä	perennial ryegrass	Deutsches Weidelgras, Ausdauernder Lolch		Lolium perenne	*eaŋgalasráisuoidni
+ehtemasalitsoadjá	myrblåvinge	juolukkasinisiipi				Agriades optilete	
+fielbmávihti	blanktjernaks	välkevita	shining pondweed	Spiegelndes Laichkraut, Glänzendes Laichkraut		Potamogeton lucens	*vihti
+fielmmáčuovga	brudelys	sarjarimpi	grass rush	Schwanenblume		Butomus umbellatus	čuovga
+fierrannárva	skredarve	norjanarho				Arenaria norvegica	
+fierváassi	vanlig fjærehinne		laver	Nabel-Purpurtang	laver	Porphyra umbilicalis	assi
+fiervábihkka	marebek	merimustuainen	black tar lichen			Hydropunctaria maura	bihkka
+fihččolukti	fuglestarr	räpyläsara		Vogelfuß-Segge		Carex ornithopoda	lukti
+fiskesbullelasta	bitterbergknapp	keltamaksaruoho	biting stonecrop	Scharfer Mauerpfeffer	pampajarito	Sedum acre	lasta
+fiskesdálvvut	furuvintergrønn	keltatalvikki	greenflowered wintergreen	Grünblütiges Wintergrün		Pyrola chlorantha	
+fiskesgieddebeaiveloddi	engringvinge	keltaniittyperhonen	small heath	Kleines Wiesenvögelchen		Coenonympha pamphilus	beaiveloddi
+fiskesholbi	sørgekåpe	suruvaippa	mourning cloak butterfly	Trauermantel		Nymphalis antiopa	holbi
+fiskesjuolskávli	gulbeinmåke	etelänharmaalokki	yellow-legged gull	Mittelmeermöwe		Larus michahellis	
+fiskesjuolčoavžžu	gulbeinsnipe	keltajalkaviklo	lesser yellowlegs	Kleiner Gelbschenkel, Gelbschenkel	archibebe patigualdo chico	Tringa flavipes	
+fiskesluovvar	gullkløver	kelta-apila	hop clover	Gold-Klee	trébol de prado	Trifolium aureum	luovvar
+fiskesluovvaraš	gull-lusern	sirppimailanen	sickle medick	Sichelklee		Medicago falcata	
+fiskesmiehtaluovvar	tiriltunge	keltamaite	common bird's-foot-trefoil	Gewöhnlicher Hornklee		Lotus corniculatus	luovvar
+fiskesnjunalbatrossa	gulnesealbatross, tristanalbatross	hoikka-albatrossi	Atlantic yellow-nosed albatross	Gelbnasenalbatros, Atlantik-Gelbnasenalbatros	albatros clororrinco atlántico, albatros pico fino	Thalassarche chlororhynchos	
+fiskesnjungiehka	gulnebbgjøk	amerikankäki	yellow-billed cuckoo	Gelbschnabelkuckuck	cuclillo pico amarillo, cuclillo piquigualdo	Coccyzus americanus	
+fiskesnjunáhpedovtta	gulnebblom	jääkuikka	yellow-billed diver	Gelbschnabeltaucher, Gelbschnäbliger Eistaucher	colimbo de adams	Gavia adamsii	
+fiskesoaitrupiála	gulhodetrupial	keltahupputurpiaali	yellow-headed blackbird	Brillenstärling	tordo cabeciamarillo	Xanthocephalus xanthocephalus	
+fiskesruoivil	gulirisk	keltahemppo	European serin	Girlitz	verdecillo, serín verdecillo	Serinus serinus	ruoivil
+fiskesrásttis	gulltrost, skjelltrost	kirjorastas	White's thrush	Erddrossel	zorzal de white, zorzal dorado de Siberia	Zoothera aurea	rásttis
+fiskessiemanásti	gulfrøstjerne, gul frøstjerne	keltaängelmä	common meadow-rue	Gelbe Wiesenraute		Thalictrum flavum	násti
+fiskesviroš	gulbrystsnipe	eskimosirri	Baird's sandpiper	Bairdstrandläufer	correlimos de Baird, playerito unicolor	Calidris bairdii	*viroš
+fiskesčehpor	gul gåseblom	keltasauramo	yellow chamomile	Färberkamille	camomila amarilla	Cota tinctoria	
+fiskesčoalči	gullmyrklegg		Oeder's lousewort	Buntes Läusekraut		Pedicularis oederi	čoalči
+gahpervizar	munk	mustapääkerttu	Eurasian blackcap	Mönchsgrasmücke		Sylvia atricapilla	vizar
+gaskamearacizáš	middelhavsspurv	pensasvarpunen	Spanish sparrow	Weidensperling	gorrión moruno	Passer hispaniolensis	cizáš
+gaskamearageađgerásttis	punersteinskvett, middelhavssteinskvett	rusotasku	western black-eared wheatear	Maurensteinschmätzer, Mittelmeer-Steinschmätzer	collalba rubia	Oenanthe hispanica	geađgerásttis
+gaskačotteš	vrangtvetann	välipeippi	northern dead-nettle	Mittlere Taubnessel		Lamium confertum	
+gaskkasjeagil	einerlav	katajanröyhelö				Vulpicida juniperinus	jeagil
+gassabađvvotgiera	tårnurt	pölkkyruoho		Turmkraut		Turritis glabra	bađvvotgiera
+gassajuolgi	triel	paksujalka	Eurasian stone-curlew	Triel		Burhinus oedicnemus	juolgi
+gassanjunbeibboš	kjernebiter	nokkavarpunen	hawfinch	Kernbeißer, Kernbeisser	picogordo común	Coccothraustes coccothraustes	
+gassanjunbuokčá	ringnebbdykker	paksunokkauikku	pied-billed grebe	Bindentaucher	zampullín picogrueso	Podilymbus podiceps	
+gassanjunruoššehas	tykknebbsanger	paksunokkakerttunen	thick-billed warbler	Dickschnabelspötter	carricero picogordo	Arundinax aedon	
+gastinurttas	hvit nyserot, kvit nyserot	valkopärskäjuuri	white false-helleborine	Weißer Germer		Veratrum album	urttas
+gatnaguoppar	rimsopp	kehnäsieni		Reifpilz, Zigeuner		Cortinarius caperatus	guoppar
+gazzaloaŋka	klovasshår	lapinvesitähti		Haken-Wasserstern		Callitriche hamulata	
+geahčesuovvi	akstusenblad	tähkä-ärviä	spiked water-milfoil	Ähriges Tausendblatt, Ähren-Tausendblatt	filigrana mayor	Myriophyllum spicatum	suovvi
+gearbmašdierral	åkervortemelk	viisisädetyräkki	sun spurge	Sonnwend-Wolfsmilch, Sonnen-Wolfsmilch	carajera, euforbia madrugadora	Euphorbia helioscopia	
+gearbmašnjuovčča	ormetunge	isokäärmeenkieli	adder's tongue fern	Gewöhnliche Natternzunge		Ophioglossum vulgatum	njuovčča
+gearpmašgoaskin	slangeørn	käärmekotka	short-toed snake eagle	Schlangenadler	culebrera europea	Circaetus gallicus	goaskin
+geassefiski	vinterkarse	peltokanankaali	garden yellowrocket	Winterkresse, Barbarakraut	hierba de santa bárbara, hierba de los carpinteros	Barbarea vulgaris	
+geađgesiepman	legesteinfrø	rohtorusojuuri	common gromwell	Echter Steinsame, Gebräuchlicher Steinsame		Lithospermum officinale	siepman
+gieddebiellu	engklokke	harakankello	spreading bellflower	Wiesen-Glockenblume	campanillas, campanillas silvestres	Campanula patula	biellu
+gieddedielkobeaiveloddi	brunflekket perlemorvinge	niittyhopeatäplä	small pearl-bordered fritillary	Braunfleckiger Perlmutterfalter		Boloria selene	beaiveloddi
+gieddedáđir	harerug	nurmitatar	alpine bistort	Knöllchen-Knöterich, Knöllchen-Wiesenknöterich		Bistorta vivipara	
+gieddegusaguoppar	seig kusopp	nummitatti	Jersey cow mushroom	Kuh-Röhrling		Suillus bovinus	gusaguoppar
+gieddeidjadivri	gressmarkfly, vanlig grasfly	niitty-yökkönen	antler moth	Dreizack-Graseule		Cerapteryx graminis	divri
+gieddelinta	bustknoppurt	nurmikaunokki	wig knapweed			Centaurea phrygia	
+gieddeluovvaraš	sneglebelg	nurmimailanen	black medick	Hopfen-Klee, Gelbklee	alfalfa, alfalfa lupulina	Medicago lupulina	
+giedderohkarássi	fagerknoppurt	ketokaunokki	greater knapweed	Skabiosen-Flockenblume	anapera, arnaza	Centaurea scabiosa	rohkarássi
+giedderuoššehas	åkersanger	kenttäkerttunen	paddyfield warbler	Feldrohrsänger	carricero agrícola	Acrocephalus agricola	
+gieddesillan	engsmelle	nurmikohokki	bladder campion	Taubenkropf-Leimkraut, Gemeines Leimkraut	alcadicea, ben blanco	Silene vulgaris	sillan
+gieddeteadjarássi	bakkeveronika	ketotädyke	wall speedwell	Feld-Ehrenpreis	borroncillo, borró	Veronica arvensis	rássi
+gieddeurttas	blåknapp	purtojuuri	devil's bit	Gewöhnlicher Teufelsabbiss, Teufelsabbiss		Succisa pratensis	urttas
+giegagáma	marisko, fruesko, olavsbolle	lehtotikankontti	lady's slipper orchid	Gelber Frauenschuh	zueco de dama	Cypripedium calceolus	gáma
+giegaminta	kransmynte	lehtomäkiminttu	wild basil	Gemeiner Wirbeldost, Borstige Bergminze		Clinopodium vulgare	minta
+giegasáhpal	knollerteknapp	syylälinnunherne	heath pea	Berg-Platterbse		Lathyrus linifolius	sáhpal
+giehpagusaguoppar	svartskrubb	nokitatti		Vielverfärbender Birkenpilz		Leccinum variicolor	gusaguoppar
+giellasluktoaivi	myrtust	kuusamonsarake				Carex simpliciuscula	
+gieračoavdda	håndmarinøkkel	suikeanoidanlukko	lanceleaf grapefern			Botrychium lanceolatum	čoavdda
+gierdofiehta	ringand	amerikantukkasotka	ring-necked duck	Ringschnabelente		Aythya collaris	fiehta
+gierdolivkkár	halsbåndfluesnapper	sepelsieppo	collared flycatcher			Ficedula albicollis	livkkár
+gierdonjunbáiski	ringnebbmåke	rengasnokkalokki	ring-billed gull	Ringschnabelmöwe		Larus delawarensis	
+gierdosuovvi	kranstusenblad	kiehkuraärviä	whorl-leaf watermilfoil	Quirliges Tausendblatt, Quirl-Tausendblatt		Myriophyllum verticillatum	suovvi
+gilvvakrássa	matkarse	vihanneskrassi	garden cress	Gartenkresse	lepido	Lepidium sativum	*gilvvakrássa
+gilvvalupiidna	hagelupin	komealupiini	bigleaf lupine	Vielblättrige Lupine, Stauden-Lupine	lupino	Lupinus polyphyllus	lupiidna
+girjegárremas	guldå	kirjopillike	Edmonton hempnettle	Bunter Hohlzahn		Galeopsis speciosa	
+girjehaŋŋá	harlekinand	virta-alli	harlequin duck	Kragenente		Histrionicus histrionicus	haŋŋá
+girjelukti	fjellstarr	kerosara	alpine sedge			Carex norvegica	lukti
+girjeruossanjunni	båndkorsnebb	kirjosiipikäpylintu	white-winged crossbill	Bindenkreuzschnabel	piquituerto aliblanco	Loxia leucoptera	ruossanjunni
+girječiksa	gulkinnand	siperiantavi	Baikal teal	Gluckente	cerceta del baikal	Sibirionetta formosa	čiksa
+gironbiellu	høyfjellsklokke	kiirunankello	Arctic harebell	Einblütige Glockenblume		Campanula uniflora	biellu
+girondáđir	dvergsyre	kurjentatar	island purslane			Koenigia islandica	
+giđđafiskesrássi	lundnyresoleie	kevätleinikki	goldilocks buttercup	Gold-Hahnenfuß, Goldgelber Hahnenfuß		Ranunculus auricomus	fiskesrássi
+giđđagazzabađvi	vårrublom	kevätkynsimö	common whitlowgrass	Frühlings-Hungerblümchen		Draba verna	bađvi
+giđđagiilu	hårfrytle	kevätpiippo	hairy woodrush	Behaarte Hainsimse, Haar-Hainsimse		Luzula pilosa	giilu
+giđđalávki	gullstjerne	isokäenrieska	yellow star-of-Bethlehem	Gelber Gelbstern, Wald-Gelbstern		Gagea lutea	lávki
+giđđanuorbi	gruvearve					Sabulina verna	
+giđđasiekkesrássi	lerkespore	hentokiurunkannus		Mittlerer Lerchensporn		Corydalis intermedia	rássi
+giđđaspiinnut	vårsvineblom	kakkaravillakko	coastal ragwort			Senecio leucanthemifolius	
+giđđasuorbmarássi	flekkmure	keväthanhikki		Zottiges Fingerkraut		Potentilla crantzii	suorbmarássi
+giđđasáhpal	vårerteknapp	kevätlinnunherne	spring vetchling	Frühlings-Platterbse		Lathyrus vernus	sáhpal
+giđđasáhpánrássi	vårarve	mäkihärkki	little mouse-ear	Sand-Hornkraut, Fünfmänniges Hornkraut		Cerastium semidecandrum	rássi
+goabbatlasta	hestespreng	liesu	parsley fern	Krauser Rollfarn		Cryptogramma crispa	
+goalšoruoššehas	sivsanger	ruokokerttunen	sedge warbler	Schilfrohrsänger	carricerín común	Acrocephalus schoenobaenus	*goalšoruoššehas
+goaskinboaimmáš	ørnvåk	arohiirihaukka	long-legged buzzard	Adlerbussard	busardo moro	Buteo rufinus	boaimmáš
+gokšesgazzabađvi	bleikrublom, blekrublom	kalvaskynsimö				Draba oxycarpa	bađvi
+gokšesgiilu	bleikfrytle, blekfrytle	kalvaspiippo		Bleiche Hainsimse		Luzula pallescens	giilu
+gokšessieđga	bleikvier, blekvier	kalvaspaju	halberd willow	Spieß-Weide		Salix hastata	sieđga
+gokšessuovvi	kamtusenblad	kalvasärviä	shortspike watermilfoil			Myriophyllum sibiricum	suovvi
+gokšesčáhcebađvi	mellomblærerot					Utricularia ochroleuca	čáhcebađvi
+golbmasuoratrássi	trefingerurt	tunturinärvänä	creeping sibbaldia	Gelbling		Sibbaldia procumbens	
+gollebaikačurut	gjødselflue			Gelbe Dungfliege		Scathophaga stercoraria	
+gollegahpir	fuglekonge	hippiäinen	goldcrest	Wintergoldhähnchen	reyezuelo sencillo	Regulus regulus	gahpir
+gollegazzabađvi	gullrublom	kultakynsimö	alpine whitlowgrass	Alpen-Felsenblümchen		Draba alpina	bađvi
+gollečehpor	gullkrage	keltasuvikakkara	corndaisy	Saat-Wucherblume		Glebionis segetum	
+gonagasbaika	bruskbevre	rustohytykkä		Knorpeliger Drüsling		Exidia cartilaginea	baika
+gonagaslastavizar	fuglekongesanger	hippiäisuunilintu	Pallas's leaf warbler			Phylloscopus proregulus	vizar
+gonagasčearret	kongeterne	kuningastiira	royal tern	Königsseeschwalbe	charrán real	Thalasseus maximus	čearret
+gordnecizáš	kornspurv	harmaasirkku	corn bunting	Grauammer	escribano triguero	Emberiza calandra	cizáš
+gordnelukti	kornstarr	hirssisara	carnation sedge	Hirse-Segge		Carex panicea	lukti
+gorgesákta	praktærfugl	kyhmyhaahka	king eider	Prachteiderente	éider real	Somateria spectabilis	ákta
+gottebiellu	toppklokke	peurankello	Dane's blood	Knäuel-Glockenblume, Büschel-Glockenblume	campanilla aglomerada	Campanula glomerata	
+govdašlubborássi	bredt dunkjevle, bred dunkjevle, brei dunkjevle	leveäosmankäämi	common cattail	Breitblättriger Rohrkolben	anea	Typha latifolia	šlubborássi
+gožulukti	dubbestarr	nokisara		Ruß-Segge		Carex fuliginosa	lukti
+gožusoadjabáiski	lattermåke	nokisiipilokki	laughing gull	Aztekenmöwe	gaviota guanaguanare	Leucophaeus atricilla	báiski
+guhkesbađošbeibboš	langhalefink	pyrstötulkku	long-tailed rosefinch	Meisengimpel	camachuelo colilargo	Carpodacus sibiricus	beibboš
+guhkesjuolviroš	styltesnipe	pitkäkoipisirri	stilt sandpiper	Bindenstrandläufer		Calidris himantopus	
+guhkesnjunrivohaš	langnebbekkasinsnipe	tundrakurppelo	long-billed dowitcher	Tundraschlammläufer, Großer Schlammläufer	agujeta escolopácea, becasa picolargo	Limnodromus scolopaceus	
+guhkesoailukti	langstarr	pitkäpääsara	elongated sedge	Walzen-Segge, Langährige Segge		Carex elongata	
+guhkolašpárra	stortveblad	soikkokaksikko	twayblade	Großes Zweiblatt		Neottia ovata	párra
+gulgesalitcearki	polarflokk		northern Jacob's-ladder			Polemonium boreale	alitcearki
+gulgesvuolpu	vinmarikåpe					Alchemilla vestita	vuolpu
+gumpejeagil	ulvelav	takkujäkälä	wolf lichen	Wolfsflechte		Letharia vulpina	jeagil
+gumpeskálžu	purpursnegl	purppurakotilo	dog whelk	Nordische Purpurschnecke, Nördliche Purpurschnecke		Nucella lapillus	skálžu
+guolbabalsamraski	mørk kokosriske	kangaspalsamirousku		Dunkler Kokosflocken-Milchling		Lactarius mammosus	
+guolbbadilla	vårskrinneblom	lituruoho	thale cress	Acker-Schmalwand, Schotenkresse	oruga	Arabidopsis thaliana	*guolbbadilla
+guolbbafiskesrássi	krattsoleie, engkrattsoleie, skogkrattsoleie	aholeinikki		Verschiedenschnabeliger Hain-Hahnenfuß, Vielblütiger Hahnenfuß		Ranunculus polyanthemos	fiskesrássi
+guolbbasmierra	gulrød kremle	kangashapero		Orangeroter Graustiel-Täubling		Russula decolorans	*guolbbasmierra
+guolgabullelasta	lodnebergknapp	karvamaksaruoho	purple stonecrop	Sumpf-Fetthenne, Behaarte Fetthenne		Sedum villosum	lasta
+guolgaráktodealgi	lodnebregne	karvakiviyrtti	oblong woodsia			Woodsia ilvensis	dealgi
+guoládagahilsku	pomorstjerneblom, kolastjerneblom	idäntähtimö				Stellaria hebecalyx	
+guoládagalukti	fjærestarr					Carex ×salina	
+guoládagaspiinnut	parksvineblom	puistovillakko				Senecio nemorensis	
+guossamieskaguoppar	svovelsopp, vanlig svovelsopp	kuusilahokka		Graublättriger Schwefelkopf		Hypholoma capnoides	
+guottánlieđđi	russedragehode	ketoampiaisyrtti	thymeleaf dragonhead	Thymianblütiger Drachenkopf		Dracocephalum thymiflorum	
+guppolsuoidni	reverumpe	nurmipuntarpää	meadow foxtail	Wiesen-Fuchsschwanz		Alopecurus pratensis	suoidni
+gussaháigir	kuhegre		western cattle egret			Ardea ibis	háigir
+guttocatna	rødrandkjuke	kantokääpä	red-belted bracket	Rotrandiger Baumschwamm		Fomitopsis pinicola	
+guvgesruošši	finnmarksrørkvein	lapinkastikka	Lapland reedgrass			Calamagrostis lapponica	ruošši
+guškilviroš	tundrasnipe	kuovisirri	curlew sandpiper	Sichelstrandläufer		Calidris ferruginea	*viroš
+gáddefiskesrássi	evjesoleie	rantaleinikki	creeping spearwort	Ufer-Hahnenfuß		Ranunculus reptans	fiskesrássi
+gáddeguoita	strandrug	rantavehnä	lyme-grass	Strandroggen, Gemeiner Strandroggen		Leymus arenarius	guoita
+gáddeheavdni	myredderkopp	rantahämähäkki	raft spider	Gerandete Jagdspinne		Dolomedes fimbriatus	heavdni
+gáddekrássa	veikarse, vegkarse	rikkanenätti	creeping yellow cress	Wilde Sumpfkresse		Rorippa sylvestris	*krássa
+gáddelukti	pølstarr	merisara	Mackenzie's sedge			Carex mackenziei	lukti
+gáddenjomot	strandkryp	merirannikki	sea-milkwort			Lysimachia maritima	
+gáddeskirvi	tereksnipe	rantakurvi	Terek sandpiper	Terekwasserläufer	andarríos del terek	Xenus cinereus	*gáddeskirvi
+gáddesáltton	fjæresaltgras, fjæresaltgress	merisorsimo	seaside alkaligrass	Andel, Strand-Salzschwaden		Puccinellia maritima	
+gáddečikŋa	tjerngras, tjerngress, tjønngress	raani	shoreweed	Europäischer Strandling, Strandling		Littorella uniflora	čikŋa
+gáhttakrássa	stankkarse	pihakrassi	narrow-leaved pepperwort	Schutt-Kresse		Lepidium ruderale	*krássa
+gáicadeappu	sauetang		channelled wrack	Rinnentang		Pelvetia canaliculata	deappu
+gáicanjávvi	geitskjegg	piennarpukinparta	meadow salsify	Wiesen-Bocksbart, Habermarch	barba cabruna, barba cabruna de prados	Tragopogon pratensis	njávvi
+gáiccabiellu	ugrasklokke, ugressklokke	vuohenkello	rampion bellflower	Acker-Glockenblume		Campanula rapunculoides	biellu
+gáiccanjunni	skjoldbærer	luhtavuohennokka	hooded skullcap	Sumpf-Helmkraut, Gewöhnliches Helmkraut	canina, casida	Scutellaria galericulata	njunni
+gáiccaseamu	finnskjegg	jäkki	mat-grass	Borstgras		Nardus stricta	seamu
+gáiságarjágazza	gaissakattefot	ruijankissankäpälä				Antennaria nordhageniana	gazza
+gáiságazzabađvi	tinderublom	lakikynsimö				Draba cacuminum	bađvi
+gáldohilsku	bekkestjerneblom	lähdetähtimö		Bach-Sternmiere		Stellaria uliginosa	hilsku
+gálkagáiski	kalktelg	kalkki-imarre	scented oakfern	Ruprechtsfarn		Gymnocarpium robertianum	gáiski
+gámasuoinlukti	nordlandsstarr, elvestarr, vanlig nordlandsstarr	vesisara	aquatic sedge	Wasser-Segge		Carex aquatilis	
+gáranasruito	svabergsjøpiggsvin	ruokamerisiili	European edible sea urchin	Essbarer Seeigel		Echinus esculentus	
+gárdegearvil	hagekjørvel, kjørvel	maustekirveli	garden chervil	Echter Kerbel, Garten-Kerbel		Anthriscus cerefolium	
+gárdevuolpu	engmarikåpe	hakamaapoimulehti	broadtooth lady's mantle	Kerbzahn-Frauenmantel		Alchemilla subcrenata	vuolpu
+gárggolukti	skjeggstarr	jäkkisara	spike sedge			Carex nardina	lukti
+gárggoáhkabiddu	steinsmett, ferskvannsulke, klumplake	kirjoeväsimppu	alpine bullhead	Sibirische Groppe		Cottus poecilopus	áhkabiddu
+gárjamuorji	melbær	sianpuolukka	bearberry	Echte Bärentraube, Immergrüne Bärentraube		Arctostaphylos uva-ursi	
+gárjilruvsu	finnrose	karjalanruusu	prickly rose	Nadel-Rose		Rosa acicularis	ruvsu
+heartalukti	grannstarr	hernesara	little green sedge	Späte Gelb-Segge, Späte Segge		Carex viridula	lukti
+heartapárra	småtveblad	herttakaksikko	lesser twayblade	Kleines Zweiblatt, Herz-Zweiblatt		Neottia cordata	párra
+heaŋggolukti	frynsestarr	riippasara				Carex paupercula	lukti
+heaŋggosuoidni	hengegras, hengegress	pohjansorsimo	pendantgrass			Arctophila fulva	suoidni
+herjedálasuoidni	herjedalsrapp					Poa ×herjedalica	
+herskogusaguoppar	steinsopp	herkkutatti	porcino	Gemeiner Steinpilz		Boletus edulis	gusaguoppar
+hesperis	dagfiol	tarhaillakko	rogue's gillyflower	Gewöhnliche Nachtviole		Hesperis matronalis	
+hildolukti	rabbestarr	varvassara	glacial sedge			Carex glacialis	lukti
+hildonarti	skåresildre	kalliorikko	ascending saxifrage	Aufsteigender Steinbrech		Saxifraga adscendens	narti
+huvlučurut	humleblomsterflue	kimalaisvieras		Hummel-Waldschwebfliege		Volucella bombylans	
+hádjaguoppar	kransmusserong	tuoksuvalmuska	matsutake	Matsutake		Tricholoma matsutake	guoppar
+hádjamáđir	myske	tuoksumatara	sweet woodruff	Waldmeister, Echter Waldmeister	asperilla	Galium odoratum	máđir
+háiskážir	fjellgulaks	pohjantuoksusimake				Anthoxanthum nipponicum	*háiskážir
+háisoalitrássi	stankstorkenebb	haisukurjenpolvi	herb-robert	Ruprechtskraut, Gewöhnlicher Stink-Storchschnabel	abujones, aguja de pastor	Geranium robertianum	
+hárcaruvsu	bustnype	iharuusu		Weiche Rose		Rosa mollis	
+hárjegoalsi	hjelmfiskand	harjakoskelo	hooded merganser	Kappensäger	serreta capuchona	Lophodytes cucullatus	goalsi
+hárregiilu	hengefrytle	röyhypiippo	smallflowered woodrush			Luzula parviflora	giilu
+idjadávvir	svartsøtvier, ugrassøtvier, ugresssøtvier	mustakoiso	black nightshade	Schwarzer Nachtschatten	hierba mora	Solanum nigrum	dávvir
+idjaháigir	natthegre	yöhaikara	black-crowned night heron	Nachtreiher	martinete común, garza bruja	Nycticorax nycticorax	háigir
+idjalieksi	nattfiol	valkolehdokki	lesser butterfly-orchid	Zweiblättrige Waldhyazinthe	satirión blanco de dos hojas	Platanthera bifolia	lieksi
+ihtonarti	grynsildre	iturikko				Micranthes foliolosa	*ihtonarti
+ihtositnu	geitsvingel	itunata				Festuca vivipara	
+imašviola	krattfiol	lehto-orvokki	wonder violet	Wunder-Veilchen		Viola mirabilis	*imašviola
+indiamiehtaluovvar	orientsteinkløver	intianmesikkä	yellow sweet clover	Kleinblütiger Steinklee, Indischer Honigklee		Melilotus indicus	
+indiačuonjá	stripegås	tiibetinhanhi	bar-headed goose	Streifengans		Anser indicus	
+indigocizáš	indigospurv	indigokardinaali	indigo bunting		azulillo índigo	Passerina cyanea	
+indigonávrraš	vaid	värimorsinko	dyer's woad	Färber-Waid		Isatis tinctoria	
+isabellageađgerásttis	isabellasteinskvett	arotasku	isabelline wheatear	Isabellsteinschmätzer	collalba isabel	Oenanthe isabellina	
+isabellaskirri	isabellavarsler, rødhalevarsler	punapyrstölepinkäinen	isabelline shrike	Isabellwürger		Lanius isabellinus	
+islánddakrássa	islandskarse		marsh cress			Rorippa islandica	
+islánddačoađgi	islandsand	amerikantelkkä	Barrow's goldeneye	Spatelente	porrón islándico	Bucephala islandica	
+itkoviola	dalfiol	kaiheorvokki	Selkirk's violet			Viola selkirkii	viola
+itáliaráisuoidni	italiaraigras, italiaraigress, italiensk raigras	italianraiheinä	Italian rye grass	Welsches Weidelgras, Italienisches Raigras		Lolium multiflorum	*itáliaráisuoidni
+ivdnereseda	fargereseda	värireseda	dyer's rocket	Färber-Wau, Färber-Resede	gualda	Reseda luteola	
+japánastoarbmaspálfu	japanstormsvale		Swinhoe's storm petrel			Hydrobates monorhis	*japánastoarbmaspálfu
+japángassanjunni	gråkjernebiter	japaninnokkavarpunen	Japanese grosbeak	Maskenkernbeißer	picogordo japonés	Eophona personata	
+jassagazzabađvi	snørublom	lumikynsimö	yellow arctic draba			Draba nivalis	bađvi
+jassagiilu	snøfrytle	lumipiippo	snowy wood-rush			Luzula nivalis	giilu
+jassahilsku	snøstjerneblom, dovrestjerneblom	napatähtimö	longstalk starwort			Stellaria longipes	hilsku
+jassarádná	dverggråurt	lumijäkkärä	alpine arctic cudweed			Omalotheca supina	rádná
+jassasuoidni	snøgras, snøgress	tunturihilpi	ice-grass			Phippsia algida	suoidni
+jassasáhpánrássi	brearve					Cerastium cerastoides	rássi
+jeaggebeaitagaš	myrflangre	suoneidonvaippa	marsh helleborine	Sumpf-Stendelwurz	heleborina de los pantanos	Epipactis palustris	
+jeaggebeaiveloddi	myrringvinge	saraikkoniittyperhonen	large heath	Großes Wiesenvögelchen		Coenonympha tullia	beaiveloddi
+jeaggebihcebáhca	myrkongle	suovehka	bog arum	Drachenwurz, Sumpf-Schlangenwurz		Calla palustris	
+jeaggedaŋaslieđđi	finnmyrt	vaivero	leatherleaf	Torfgränke		Chamaedaphne calyculata	daŋaslieđđi
+jeaggefiskesbeaiveloddi	myrgulvinge	suokeltaperhonen	moorland clouded yellow	Hochmoorgelbling, Hoogmoorgelbling		Colias palaeno	fiskesbeaiveloddi
+jeaggegiehpabeaiveloddi	emblaringvinge, emblas ringvinge	suonokiperhonen	Lapland ringlet			Erebia embla	giehpabeaiveloddi
+jeaggegirdjabeaiveloddi	moltesmyger	suokirjosiipi	northern grizzled skipper			Pyrgus centaureae	
+jeaggeguppolsuoidni	knereverumpe, knerevehale	polvipuntarpää	marsh foxtail	Knick-Fuchsschwanzgras, Geknieter Fuchsschwanz		Alopecurus geniculatus	suoidni
+jeaggejokŋa	småtranebær					Oxycoccus microcarpus	jokŋa
+jeaggekrássa	brønnkarse	rantanenätti	bog yellowcress	Gewöhnliche Sumpfkresse, Gemeine Sumpfkresse		Rorippa palustris	*krássa
+jeaggeliljá	rome	suolilja	bog asphodel	Moorlilie, Beinbrech		Narthecium ossifragum	*liljá
+jeaggeláfol	sumpvipe	suohyyppä	white-tailed lapwing	Weißschwanzkiebitz		Vanellus leucurus	láfol
+jeaggeruoššehas	myrsanger	luhtakerttunen	marsh warbler	Sumpfrohrsänger	carricero políglota	Acrocephalus palustris	
+jeaggerássegobbá	nøkkerosebladbille	lummenälvikäs		Seerosenblattkäfer		Galerucella nymphaeae	rássegobbá
+jeaggesilbabeaiveloddi	ringperlemorvinge	rämehopeatäplä	bog fritillary	Randring-Perlmutterfalter		Boloria eunomia	beaiveloddi
+jeaggesmierra	sumphaukeskjegg	suokeltto	marsh hawk's-beard	Sumpf-Pippau		Crepis paludosa	*jeaggesmierra
+jeaggesuorbmagoahti	engkarse	luhtalitukka	lady's smock	Wiesen-Schaumkraut		Cardamine pratensis	suorbmagoahti
+jeaggesáltu	myrsauløk	hentosuolake	marsh arrowgrass	Sumpf-Dreizack		Triglochin palustris	
+jeaggečáhcebađvi	sumpblærerot	piilovesiherne	arctic bladderwort	Dunkelgelber Wasserschlauch, Dunkler Wasserschlauch		Utricularia stygia	čáhcebađvi
+jeaggečáhput	svarttopp	punakko	velvetbells	Alpenhelm, Alpen-Bartschie		Bartsia alpina	čáhput
+jeamttalukti	jemtlandsstarr					Carex jemtlandica	
+jiektabohcci	skvallerkål	vuohenputki	wild masterwort	Giersch, Gewöhnlicher Giersch		Aegopodium podagraria	bohcci
+jiektalieđđi	sivblom	leväkkö	Rannoch-rush	Blumenbinsen		Scheuchzeria palustris	lieđđi
+jiekŋamearahilsku	ishavsstjerneblom	jäämerentähtimö	saltmarsh starwort			Stellaria humifusa	hilsku
+jiekŋamearajáfon	kolamelde	jäämerenmaltsa				Atriplex lapponica	
+jiekŋamearalukti	ishavsstarr	jäämerensara	Hoppner's sedge			Carex subspathacea	lukti
+jiekŋamearanárva	dvergarve	rentoarho	low sandwort			Arenaria humifusa	
+jievjaháigir	egretthegre	jalohaikara	great egret	Silberreiher	garceta grande, garza blanca	Ardea alba	háigir
+jievjačielčáihni	hvitryggspett	valkoselkätikka	white-backed woodpecker	Weißrückenspecht	pico dorsiblanco	Dendrocopos leucotos	*jievjačielčáihni
+jievjačuonjá	snøgås	lumihanhi	snow goose	Schneegans	ánsar nival	Anser caerulescens	čuonjá
+johkahilsku	finnstjerneblom	suomentähtimö	meadow starwort			Stellaria fennica	hilsku
+johkaháisuoidni	elvemarigras, elvemarigress					Hierochloë hirta	háisuoidni
+johkalukti	blærestarr	kaislasara				Carex rhynchophysa	lukti
+johkaráiski	småvassoleie, småvass-soleie		threadleaf crowfoot	Haarblättriger Wasser-Hahnenfuß, Haarblättriger Hahnenfuß	cancel de las ninfas, hierba lagunera	Ranunculus trichophyllus	ráiski
+johkarávdu	bekkerøye	puronieriä	brook trout	Bachsaibling		Salvelinus fontinalis	rávdu
+johkasieđga	mandelpil	jokipaju	black maul willow	Mandel-Weide		Salix triandra	sieđga
+johkasuorbmagoahti	bekkekarse	purolitukka		Bitteres Schaumkraut, Kressen-Schaumkraut		Cardamine amara	suorbmagoahti
+johkašurrevizar	elvesanger	viitasirkkalintu	river warbler	Schlagschwirl	buscarla fluvial	Locustella fluviatilis	
+jorbabađvvut	pengeurt	peltotaskuruoho	Frenchweed	Acker-Hellerkraut, Ackertäschelkraut		Thlaspi arvense	
+jorbadálvvut	perlevintergrønn	pikkutalvikki	common wintergreen	Kleines Wintergrün		Pyrola minor	
+jorbalukti	rundstarr	aapasara	round-fruited sedge			Carex rotundata	lukti
+jorbanjunbealbbáš	vassgro	ratamosarpio	mad-dog weed	Gewöhnlicher Froschlöffel, Gemeiner Froschlöffel	llantén de agua	Alisma plantago-aquatica	
+joretvuolpu	hjulmarikåpe	pyöröpoimulehti		Schwachfilziger Frauenmantel		Alchemilla propinqua	vuolpu
+juolutsieđga	blokkevier	juolukkapaju	swamp willow	Heidelbeer-Weide		Salix myrtilloides	sieđga
+juovkaluikket	småsivaks	jouhiluikka	few-flowered spike-rush	Armblütige Sumpfbinse, Wenigblütige Sumpfsimse		Eleocharis quinqueflora	
+jáguspiinnut	landøyde, landøyda	jaakonvillakko	common ragwort	Jakobs-Greiskraut		Jacobaea vulgaris	
+jáhpanhárjesuoidni	møllefaks	japaninkattara	Japanese brome	Japanische Trespe		Bromus japonicus	
+kantarealla	kantarell	keltavahvero	golden chanterelle mushroom	Echter Pfifferling		Cantharellus cibarius	*kantarealla
+kanádabuvvedat	amerikasandlo	kanadantylli	semipalmated plover	Amerika-Sandregenpfeifer, Amerikanischer Sandregenpfeifer	chorlitejo semipalmeado, chorlito palmado	Charadrius semipalmatus	
+kanádaguškil	svartvingespove	eskimokuiri	Hudsonian godwit	Hudsonschnepfe	aguja café, becasa de mar	Limosa haemastica	
+kanádačuonjá	kanadagås	kanadanhanhi	Canada goose	Kanadagans	barnacla canadiense grande	Branta canadensis	
+kanáriaruoivil	kanariirisk, kanarifugl	kanarianhemppo	Atlantic canary	Kanarengirlitz	canario silvestre, serín canario	Serinus canaria	
+kashmirjievžžan	blekbrynsanger	kashmirinuunilintu	Hume's leaf warbler	Tienschan-Laubsänger	mosquitero de hume	Phylloscopus humei	
+kaskelohtta	spermhval, kaskelott, kaskelotthval	kaskelotti	sperm whale	Pottwal	cachalote	Physeter macrocephalus	
+keaisárgoaskin	keiserørn	keisarikotka	eastern imperial eagle	Östlicher Kaiseradler	águila imperial oriental	Aquila heliaca	goaskin
+kiinnáruškesháigir	vinhegre	kiinanriisihaikara	Chinese pond heron	Bacchusreiher		Ardeola bacchus	
+korállaruohtas	korallrot	harajuuri	yellow coralroot	Korallenwurz	raíz de corral	Corallorhiza trifida	ruohtas
+kruvdnavizaraš	myrteparula	keltaperäkerttuli	myrtle warbler	Kronenwaldsänger	reinita coronada	Setophaga coronata	
+káfferleahttospálfu	hvitgumpseiler, kafferseiler	häätökiitäjä	white-rumped swift	Kaffernsegler	vencejo cafre	Apus caffer	
+káhpastoarbmaloddi	flekkpetrell	kapinmyrskyliitäjä	pintado petrel	Kapsturmvogel		Daption capense	
+kánáriaruošši	kanarigras, kanarigress	kanarianhelpi	canary grass	Kanarien-Glanzgras		Phalaris canariensis	
+káspiabuvvedat	rødbrystlo	kaspiantylli	Caspian plover	Wermutregenpfeifer	chorlitejo asiático chico	Anarhynchus asiaticus	
+káspiaskávli	kaspimåke	aroharmaalokki	Caspian gull	Steppenmöwe	gaviota del Caspio	Larus cachinnans	
+lahppálukti	loppestarr	kirppusara		Floh-Segge		Carex pulicaris	lukti
+lastaborriuvlu	rosebladskjærerbie					Megachile centuncularis	uvlu
+lastadeappu	eikeving			Roter Eichentang		Phycodrys rubens	deappu
+lastajeagil	storvrenge	pohjankorvajäkälä	arctic kidney lichen			Nephroma arcticum	jeagil
+lastalieđđi	flikbrønsle	tummarusokki	trifid bur-marigold	Dreiteiliger Zweizahn		Bidens tripartita	lieđđi
+lastamuorragobbá	løvtreløper	lehtikantojäärä		Schwarzfleckiger Zangenbock		Rhagium mordax	gobbá
+lastoaivi	gulldusk	terttualpi	tufted loosestrife	Straußblütiger Gilbweiderich, Strauß-Gilbweiderich		Lysimachia thyrsiflora	
+leahkkaguoppar	grå blekksopp	harmaamustesieni	common inkcap	Falten-Tintling		Coprinopsis atramentaria	guoppar
+liirodorski	lyr, bladlyr, lyrsei	lyyraturska	Atlantic pollock	Pollack	abadejo, abadira	Pollachius pollachius	dorski
+lippestihkká	løpstikke	liperi	lovage	Liebstöckel		Levisticum officinale	*lippestihkká
+livkkárčurut	flekksnipeflue			Gemeine Schnepfenfliege		Rhagio scolopaceus	
+lodnječiksa	sibirand	sirppisorsa	falcated duck	Sichelente	cerceta de alfanjes	Mareca falcata	
+lottedolgi	storblåfjær, bakkeblåfjær, blåfjær	isolinnunruoho	common milkwort	Gewöhnliche Kreuzblume, Gemeine Kreuzblume		Polygala vulgaris	dolgi
+luktealášbeaiveloddi	nornens ringvinge	sarakylmänperhonen				Oeneis norna	beaiveloddi
+lukteskážas	starrlibelle, vanlig øyenstikker	siniukonkorento	sedge darner	Torf-Mosaikjungfer		Aeshna juncea	skážas
+luktešurrevizar	starrsanger	sarasirkkalintu	Pallas's grasshopper warbler	Streifenschwirl	buscarla de Pallas	Helopsaltes certhiola	
+luktoaivi	rabbetust	tunturisarake				Carex myosuroides	
+lullenjoammil	sørhare, felthare, sydhare	rusakko	European hare	Feldhase		Lepus europaeus	
+lulligiđđačalbmi	hagenøkleblom	lehtoesikko	oxlip	Hohe Schlüsselblume, Hohe Primel	bellorita, bellorita encarnada	Primula elatior	giđđačalbmi
+lulličuohtegielaš	sørnattergal	etelänsatakieli	common nightingale		ruiseñor común	Luscinia megarhynchos	čuohtegielaš
+luoddabiššan	veitistel, vegtistel	piikkiohdake	spear thistle	Gewöhnliche Kratzdistel		Cirsium vulgare	
+luohtutimoteija	fjelltimotei	pohjantähkiö	alpine timothy	Alpen-Lieschgras		Phleum alpinum	
+luomedielkobeaiveloddi	frøyas perlemorvinge, frøys perlemorvinge	muurainhopeatäplä	Freija fritillary			Boloria freija	beaiveloddi
+luovvecaggejiekta	tvillingsiv	kaksikkovihvilä	twoflowered rush			Juncus biglumis	jiekta
+láidonvuolpu	vollmarikåpe	ruotsinpoimulehti		Kugelfrucht-Frauenmantel		Alchemilla subglobosa	vuolpu
+lásessillan	småsmelle	kalliokohokki		Felsen-Leimkraut		Atocion rupestre	sillan
+lásurttas	salturt	suolayrtti	common glasswort	Europäischer Queller, Queller		Salicornia europaea	
+láttovuonccis	sivhøne	liejukana	common moorhen	Teichralle, Teichhuhn	gallineta común	Gallinula chloropus	vuonccis
+láttočoavžžu	damsnipe	lampiviklo	marsh sandpiper	Teichwasserläufer	archibebe fino	Tringa stagnatilis	čoavžžu
+lávkenellet	fjærekoll, strandnellik	rusolaukkaneilikka	sea thrift	Strand-Grasnelke, Gemeine Grasnelke	clavelina de mar	Armeria maritima	
+lávlucizáš	sangspurv	laulusirkku	song sparrow	Singammer	chingolo cantor	Melospiza melodia	cizáš
+láđđegonagasginttal	filtkongslys	ukontulikukka	mullein	Kleinblütige Königskerze		Verbascum thapsus	ginttal
+mandarinčiksa	mandarinand	mandariinisorsa	mandarin duck	Mandarinente		Aix galericulata	čiksa
+mančuriastárra	mandsjuriastær	mantšuriankottarainen	Daurian starling	Mongolenstar	estornino dáurico	Agropsar sturninus	
+meahccebeallemas	vill-lin	ahopellava	fairy flax	Purgier-Lein, Wiesen-Lein	canchelagua, cantilagua	Linum catharticum	beallemas
+meahccehoašša	skogsnelle	metsäkorte	woodland horsetail	Wald-Schachtelhalm		Equisetum sylvaticum	hoašša
+meahccejieret	villrips	pohjanpunaherukka	currant	Ährige Johannisbeere		Ribes spicatum	jieret
+mearrajiekta	sandsiv	merivihvilä	Arctic rush	Baltische Binse		Juncus balticus	jiekta
+mearrajáfon	strandmelde	merimaltsa	grass-leaved orache	Strand-Melde		Atriplex littoralis	
+mearralukti	buestarr, strandbuestarr, vanlig buestarr	käyräsara	curved sedge	Binsenblättrige Segge		Carex maritima	lukti
+mearrasennet	strandreddik	merisinappi	sea rocket	Europäischer Meersenf		Cakile maritima	*sennet
+mearrasuoran	småvasskrans, krypvasskrans, liten vasskrans	pikkuhaura	horned-pondweed	Sumpf-Teichfaden		Zannichellia palustris	
+mearrasáltu	fjæresauløk	merisuolake	sea arrowgrass	Strand-Dreizack		Triglochin maritima	
+meaštterjievžžan	spottesanger	taiturikultarinta	melodious warbler		zarcero políglota	Hippolais polyglotta	
+miehtaluovvar	legesteinkløver	rohtomesikkä	yellow sweetclover	Gelber Steinklee, Echter Steinklee	meliloto amarillo, trébol de color amarillo	Melilotus officinalis	luovvar
+miektalukti	tuestarr	mätässara		Rasen-Segge		Carex cespitosa	lukti
+miektasárremas	stuttarve, stuttsmåarve		tufted pearlwort			Sagina caespitosa	
+miektaullu	torvull, torvmyrull	tupasvilla	tussock cottongrass	Scheiden-Wollgras, Scheidiges Wollgras		Eriophorum vaginatum	ullu
+miesttadáđir	krattslirekne	pensaikkotatar	copse-bindweed	Hecken-Flügelknöterich, Heckenknöterich		Fallopia dumetorum	
+minervaskuolfi	kirkeugle	minervanpöllö	little owl	Steinkauz	mochuelo europeo	Athene noctua	
+moalkehávgarássi	sjøpiggknopp	siimapalpakko				Sparganium gramineum	hávgarássi
+moarsesuorsá	brudeand	morsiosorsa	wood duck	Brautente		Aix sponsa	suorsá
+mohterádná	åkergråurt	savijäkkärä	marsh cudweed	Sumpf-Ruhrkraut		Gnaphalium uliginosum	rádná
+mohteurttas	evjebrodd	mutayrtti	water mudwort	Schlammling, Gewöhnliches Schlammkraut		Limosella aquatica	urttas
+mohtečáhcebađvi	gytjeblærerot	rimpivesiherne	flatleaf bladderwort	Mittlerer Wasserschlauch		Utricularia intermedia	čáhcebađvi
+mongoliabuvvedat	kamtsjatkalo, mongollo		Siberian sand plover	Mongolenregenpfeifer		Anarhynchus mongolus	
+mongoliacivkkán	mongolpiplerke	mongoliankirvinen	Blyth's pipit	Steppenpieper	bisbita estepario	Anthus godlewskii	
+moninnarti	nyresildre	papelorikko	meadow saxifrage	Knöllchen-Steinbrech, Körnchen-Steinbrech		Saxifraga granulata	narti
+muohtasárremas	jøkelarve, jøkelsmåarve	lumihaarikko	snow pearlwort			Sagina nivalis	
+muorjeruvsu	kjøttnype	heleäorjanruusu				Rosa vosagiaca	ruvsu
+muorraleivvoš	trelerke	kangaskiuru	woodlark	Heidelerche	alondra totovía	Lullula arborea	leivvoš
+musgus	moskusfe	myskihärkä	musk ox	Moschusochse		Ovibos moschatus	
+muvralomot	murburkne	seinäraunioinen	wallrue	Mauerraute, Mauer-Streifenfarn		Asplenium ruta-muraria	
+málurttas	malurt, ekte malurt	koiruoho	wormwood	Wermutkraut, Wermut	ajenjo	Artemisia absinthium	
+mánnolahvuolpu	månemarikåpe	puolikuupoimulehti				Alchemilla semilunaris	
+márjjáčoavdda	marinøkkel	ketonoidanlukko	moonwort	Echte Mondraute, Mond-Rautenfarn		Botrychium lunaria	*márjjáčoavdda
+nelletruohtas	kratthumleblom	kyläkellukka	wood avens	Echte Nelkenwurz, Gewöhnliche Nelkenwurz	hierba bennet	Geum urbanum	
+niillačuonjá	niland	afrikanhanhi	Egyptian goose	Nilgans		Alopochen aegyptiaca	
+niitocivzza	bittersøte	horkkakatkero	autumn gentian	Bitterer Fransenenzian, Blattwinkelblütiger Enzian		Gentianella amarella	*civzza
+niitogusasáhpal	stormarimjelle, engmarimjelle	kangasmaitikka	common cow-wheat	Wiesen-Wachtelweizen, Heidewachtelweizen		Melampyrum pratense	gusasáhpal
+niitohombil	blåkoll	niittyhumala	selfheal	Kleine Braunelle, Gemeine Braunelle	azafate de la reina, brunela	Prunella vulgaris	hombil
+niitohávvar	enghavre	ahdekaurio				Avenula pratensis	hávvar
+niitojeaggefálli	enghauk	niittysuohaukka	Montagu's harrier	Wiesenweihe	aguilucho cenizo	Circus pygargus	jeaggefálli
+niitolukti	engstarr	hostinsara	host sedge	Saum-Segge, Hosts Segge		Carex hostiana	lukti
+niitovuolpu	beitemarikåpe	laidunpoimulehti	mountain alchemilla	Bergwiesen-Frauenmantel		Alchemilla monticola	vuolpu
+njagonajáda	mykt havfruegras, mykt havfruegress	notkeanäkinruoho	slender naiad	Biegsames Nixkraut		Najas flexilis	
+njagoruošši	krypsivaks		Rolland's bulrush			Trichophorum pumilum	
+njagosárremas	tunarve, tunsmåarve	rentohaarikko	procumbent pearlwort	Niederliegendes Mastkraut		Sagina procumbens	
+njagoávji	krypkvein	rönsyrölli	spreading bent	Weißes Straußgras, Kriechendes Straussgras	agróstide estolonífera	Agrostis stolonifera	
+njealljedearri	firling	vesipaunikko	water pygmyweed	Wasser-Dickblatt		Crassula aquatica	
+njeaššeloaŋka	småvasshår	pikkuvesitähti	vernal water-starwort	Sumpf-Wasserstern, Frühlingswasserstern		Callitriche palustris	
+njeaššelukti	huldrestarr	lettosara	Hudson Bay sedge	Schlenken-Segge		Carex heleonastes	lukti
+njeaššeruošši	smårørkvein					Calamagrostis neglecta	ruošši
+njivleguoppar	sleipsopp	limanuljaska	slimy spike-cap	Großer Schmierling		Gomphidius glutinosus	guoppar
+njivlespiinnut	klistersvineblom	tahmavillakko	sticky groundsel	Klebriges Greiskraut		Senecio viscosus	
+njoammeljearjá	skogsalat	jänönsalaatti	wall lettuce	Mauerlattich, Gewöhnlicher Mauerlattich	lechuga de los murros	Mycelis muralis	jearjá
+njoammellukti	harestarr	jänönsara				Carex leporina	lukti
+njoammelluovvar	harekløver	jänönapila	stone clover	Hasen-Klee	pie de liebre	Trifolium arvense	luovvar
+njoammodáđir	vindelslirekne	kiertotatar	black bindweed	Windenknöterich, Acker-Flügelknöterich		Fallopia convolvulus	
+njoaskeseamul	dvergjamne	mähkä	club spikemoss	Dorniger Moosfarn		Selaginella selaginoides	seamul
+njunnelukti	nebbstarr	nokkasara	long-stalked yellow-sedge	Schuppenfrüchtige Gelb-Segge, Kleinfrüchtige Segge		Carex lepidocarpa	lukti
+njuorggesjáfon	bruskmelde	lännenmaltsa	Scotland orache	Kahle Melde		Atriplex glabriuscula	
+njuovččarássi	hundetunge	koirankieli	houndstongue	Gewöhnliche Hundszunge, Echte Hundszunge		Cynoglossum officinale	rássi
+noaidehorbmá	trollurt	pikkuvelholehti	enchanter's nightshade	Alpen-Hexenkraut, Gebirgs-Hexenkraut		Circaea alpina	horbmá
+nunnágeađgerásttis	svartstrupesteinskvett	nunnatasku	pied wheatear	Nonnensteinschmätzer	collalba pía	Oenanthe pleschanka	geađgerásttis
+nuortagazzabađvi	grårublom	idänkynsimö	grayleaf draba			Draba cinerea	bađvi
+nuortaguoita	russekveke	siperianvehnä				Elymus fibrosus	guoita
+nuortajuopmu	russehøymol	idänhierakka	Asiatic dock			Rumex confertus	juopmu
+nuortalastavizar	østsanger	idänuunilintu	greenish warbler	Grünlaubsänger, Grüner Laubsänger	mosquitero verdoso	Phylloscopus trochiloides	vizar
+nuortasiemanásti	russefrøstjerne	keminpikkuängelmä				Thalictrum kemense	násti
+nuortasillan	tatarsmelle	tataarikohokki	Tartarian silene	Tataren-Leimkraut		Silene tatarica	sillan
+nuortasáhpángáiski	russeburkne	myyränporras				Diplazium sibiricum	gáiski
+nuortasáhpánrássi	tundraarve	jäämerenhärkki	Arctic mouse-ear			Cerastium arcticum	rássi
+nuovvehárjesuoidni	bladfaks					Bromopsis inermis	suoidni
+nuovvehávvar	dunhavre	mäkikaura				Avenula pubescens	hávvar
+nuovveleagga	lodneperikum	karvakuisma	hairy St John's-wort	Behaartes Johanniskraut, Behaartes Hartheu	hierba de san Juan, hipérico hirsuto	Hypericum hirsutum	leagga
+nuovvesuoidni	englodnegras, englodnegress	karvamesiheinä	Yorkshire-fog			Holcus lanatus	suoidni
+náppošbeaiveloddi	rapssommerfugl	lanttuperhonen	green-veined white	Rapsweißling		Pieris napi	beaiveloddi
+nástedálvvut	olavsstake	tähtitalvikki	wood nymph	Moosauge, Einblütiges Moosauge	peralito, perilla de roncesvalles	Moneses uniflora	
+nástelukti	stjernestarr	tähtisara	star sedge	Igel-Segge, Stern-Segge		Carex echinata	lukti
+nástenoarsa	hvitsoleie, kvitsoleie	valkoleinikki		Platanen-Hahnenfuß		Ranunculus platanifolius	noarsa
+návethilsku	vassarve	pihatähtimö	little mouse-ear chickweed	Gewöhnliche Vogelmiere, Hühnerdarm	ala de monte, ala de mosca	Stellaria media	hilsku
+návlu	småsil	pikkutuulenkala	small sandeel	Tobiasfisch		Ammodytes tobianus	
+návrrašbeaiveloddi	liten kålsommerfugl	naurisperhonen	small white	Kleiner Kohlweißling		Pieris rapae	beaiveloddi
+oaivegiilu	aksfrytle	tähkäpiippo	spiked woodrush	Ähren-Hainsimse		Luzula spicata	giilu
+oaivejeagil	kvitkrull	palleroporonjäkälä		Stern-Rentierflechte		Cladonia stellaris	jeagil
+oanehisgazzaleivvoš	dverglerke	lyhytvarvaskiuru	greater short-toed lark	Kurzzehenlerche	terrera común	Calandrella brachydactyla	leivvoš
+oanehisgieddesuoidni	smårapp	matalanurmikka		Bläuliches Wiesen-Rispengras		Poa humilis	gieddesuoidni
+oanehisnjunčuonjá	kortnebbgås	lyhytnokkahanhi	pink-footed goose	Kurzschnabelgans		Anser brachyrhynchus	*oanehisnjunčuonjá
+oarjeheartalukti	grønnstarr	ristasara		Grünliche Gelb-Segge, Aufsteigende Segge		Carex demissa	lukti
+oarjánskáhpi	rognasal	suomenpihlaja	Finnish whitebeam			Hedlundia hybrida	skáhpi
+oarribivgi	silkebygg	partaohra	foxtail barley	Mähnen-Gerste		Hordeum jubatum	bivgi
+ordadiehppelukti	tranestarr	vuomasara	circumpolar sedge			Carex adelostoma	lukti
+ordasáhpángáiski	fjellburkne	tunturihiirenporras	alpine lady-fern	Gebirgs-Frauenfarn		Athyrium distentifolium	gáiski
+ordeleagga	firkantperikum	särmäkuisma	spotted st. johnswort	Geflecktes Johanniskraut		Hypericum maculatum	leagga
+orevievssis	kjempetreveps	jättipuupistiäinen	greater horntail	Riesenholzwespe		Urocerus gigas	vievssis
+orfeusvizar	mestersanger, sultansanger	idänorfeuskerttu	eastern orphean warbler	Nachtigallengrasmücke		Curruca crassirostris	
+osttar	østers		flat oyster	Europäische Auster		Ostrea edulis	
+polardihkkerássi	polarlusegras, polarlusegress					Huperzia arctica	
+polargiehpabeaiveloddi	polarringvinge	ruijannokiperhonen	woodland ringlet	Rundaugen-Mohrenfalter		Erebia medusa	
+polárjiekta	finnmarkssiv	ruijanvihvilä	arctic rush			Juncus arcticus	
+polársuorbmarássi	raggmure			Polar-Fingerkraut		Potentilla hyparctica	
+purporbađvvut	purpurkarse					Braya purpurascens	
+purporháigir	purpurhegre	ruskohaikara	purple heron	Purpurreiher	garza imperial	Ardea purpurea	háigir
+pávacizáš	pavespurv	sateenkaarikardinaali	painted bunting	Papstfink	azulillo sietecolores	Passerina ciris	*pávacizáš
+ratnelukti	havstarr	vihnesara	chaffy sedge			Carex paleacea	lukti
+rašesdealgi	skjørlok	haurasloikko	fragile fern	Zerbrechlicher Blasenfarn		Cystopteris fragilis	dealgi
+rettet	hagereddik	retiisi	radish	Garten-Rettich	rábano	Raphanus sativus	*rettet
+riddocivzza	fjæresøte		windmill fringed gentian			Gentianopsis detonsa	*civzza
+riddodáđir	dansk sandslirekne, sandslirekne	hietatatar	Ray's knotgrass			Polygonum raii	
+riddojámešbátni	strandbalderbrå	merisaunio	false mayweed	Geruchlose Kamille		Tripleurospermum maritimum	bátni
+riddoluikket	fjæresivaks	meriluikka	onescale spikerush	Einspelzige Sumpfbinse, Einspelzige Sumpfsimse		Eleocharis uniglumis	
+riddorissi	pors	suomyrtti	bog-myrtle	Gagelstrauch, Gagel		Myrica gale	rissi
+riddosieđga	tundravier	tundrapaju	Arctic willow	Arktische Weide		Salix arctica	sieđga
+riddosillan	strandsmelle	merikohokki	sea campion	Klippen-Leimkraut		Silene uniflora	sillan
+riddoskážir	strandkjempe	meriratamo	sea plantain	Strand-Wegerich		Plantago maritima	skážir
+riddosárremas	saltarve, saltsmåarve	merihaarikko	sea pearlwort	Strand-Mastkraut		Sagina maritima	
+riddoáster	strandstjerne	meriasteri	sea aster	Strand-Aster		Tripolium pannonicum	
+riddočearret	splitterne	riuttatiira	Sandwich tern	Brandseeschwalbe	charrán patinegro	Thalasseus sandvicensis	čearret
+riddársiekkis	hageridderspore	isoritarinkannus	candle larkspur	Hoher Rittersporn		Delphinium elatum	siekkis
+riebannjáŋkkár	revens dvergbendelorm	myyräekinokokki		Fuchsbandwurm		Echinococcus multilocularis	
+riesalasta	hornblad	karvalehti	coon's tail	Raues Hornblatt	bejuquillo, cola de zorro	Ceratophyllum demersum	lasta
+riesalomot	olavsskjegg	liuskaraunioinen	northern spleenwort	Nordischer Streifenfarn, Nördlicher Streifenfarn		Asplenium septentrionale	
+riesanellet	silkenellik	pulskaneilikka	superb pink	Pracht-Nelke		Dianthus superbus	
+riesaraski	skjeggriske	karvarousku	woolly milkcap	Birken-Milchling		Lactarius torminosus	
+riesavihti	busttjernaks	hapsivita	sago pondweed	Kamm-Laichkraut		Stuckenia pectinata	*vihti
+rievdnelukti	sennegras, sennegress, sennestarr	luhtasara	blister sedge	Blasen-Segge		Carex vesicaria	lukti
+rievssatlukti	rypestarr	riekonsara	twoparted sedge			Carex lachenalii	lukti
+rihccejiekta	froskesiv	sammakonvihvilä		Frosch-Binse		Juncus ranarius	jiekta
+rihccenoarsa	tiggersoleie	konnanleinikki	cursed buttercup	Gift-Hahnenfuß, Gift-Hahnenfuss	apio sardónico, sadónica	Ranunculus sceleratus	noarsa
+rihčanjuolas	vasspepper	katkeratatar	water pepper	Wasserpfeffer, Flohpfeffer	pimienta acuática, pimienta del agua	Persicaria hydropiper	njuolas
+rihčanjálggis	slyngsøtvier	punakoiso	climbing nightshade	Bittersüßer Nachtschatten, Bittersüss	dulcamara	Solanum dulcamara	njálggis
+riidebađvvut	vårpengeurt	kevättaskuruoho	alpine pennycress	Gebirgs-Hellerkraut, Gebirgs-Täschelkraut		Noccaea caerulescens	
+riiderádná	setergråurt	norjanjäkkärä	Norwegian arctic cudweed			Omalotheca norvegica	rádná
+rivohaš	kortnebbekkasinsnipe	rämekurppelo	short-billed dowitcher	Kleiner Schlammläufer, Moorschlammläufer	agujeta gris, becasa gris	Limnodromus griseus	
+rivotjiekta	nøkkesiv	rimpivihvilä	moor rush	Moor-Binse		Juncus stygius	jiekta
+riššanoarsa	polarsoleie	rikkileinikki	sulphur buttercup			Ranunculus sulphureus	noarsa
+rohkahárjesuoidni	rugfaks	ruiskattara	rye brome	Roggen-Trespe		Bromus secalinus	suoidni
+rohkasáhpal	lodnevikke	ruisvirna	fodder vetch	Zottige Wicke	veza vellosa	Vicia villosa	sáhpal
+rohtoalitcearki	fjellflokk	lehtosinilatva	Jacob's ladder	Blaue Himmelsleiter		Polemonium caeruleum	alitcearki
+rohtodealggáš	hengeving, hengevinge	korpi-imarre	long beech fern	Buchenfarn		Phegopteris connectilis	
+rohtogáiski	broddtelg	metsäalvejuuri	narrow buckler-fern	Gewöhnlicher Dornfarn, Dorniger Wurmfarn		Dryopteris carthusiana	gáiski
+rohtolukti	trillingstarr	viitasara	sparseflower sedge			Carex tenuiflora	lukti
+rohtonárva	russearve	laaksoarho	bluntleaf sandwort			Moehringia lateriflora	
+rohtositnu	rypebunke	lapinlauha	mountain hairgrass			Vahlodea atropurpurea	sitnu
+rohtospiinneruohtas	skogsvinerot	lehtopähkämö	hedge nettle	Wald-Ziest	hortiga de zorro, hortiga hedionda	Stachys sylvatica	ruohtas
+rohtosuorbmagoahti	lundkarse	lehtolitukka	narrow-leaved bitter-cress	Spring-Schaumkraut		Cardamine impatiens	suorbmagoahti
+rohtosálvia	steppesalvie	lehtosalvia	woodland sage	Hain-Salbei, Steppen-Salbei		Salvia nemorosa	sálvia
+rohtoteadjarássi	veikveronika, vekveronika	luhtatädyke	marsh speedwell	Schild-Ehrenpreis		Veronica scutellata	rássi
+romssaboska	tromsøpalme	persianjättiputki	Tromsø palm	Golpar		Heracleum persicum	
+romssačalmmon	tromsøyentrøst					Euphrasia hyperborea	
+rubiidnačuohtegielaš	rubinstrupe	rubiinisatakieli	Siberian rubythroat	Rubinkehlchen	ruiseñor calíope	Calliope calliope	čuohtegielaš
+ruksesbittal	tunbendel	punasolmukki	red sandspurry	Rote Schuppenmiere		Spergularia rubra	
+ruksesfivli	rødsveve, hagesveve, vanlig rødsveve	oranssivoikeltano		Orangerotes Habichtskraut		Pilosella aurantiaca	
+ruksesfálli	rødfalk	pikkutuulihaukka	lesser kestrel	Rötelfalke	cernícalo primilla	Falco naumanni	fálli
+ruksesgeapman	engmarihand, engmarihånd	punakämmekkä	early marsh-orchid	Fleischfarbenes Knabenkraut		Dactylorhiza incarnata	*ruksesgeapman
+ruksesgusaguoppar	rødskrubb	koivunpunikkitatti	orange birch bolete	Birken-Rotkappe		Leccinum versipelle	gusaguoppar
+ruksesjuolgahpirbáiski	franklinmåke	preerianaurulokki	Franklin's gull	Präriemöwe	gaviota chica, gaviota de Franklin	Leucophaeus pipixcan	
+rukseslinta	engknoppurt	ahdekaunokki	brownray knapweed	Wiesen-Flockenblume, Gewöhnliche Flockenblume	cártamo silvestre, escoba blanca y negra	Centaurea jacea	
+ruksesluffellaš	rød jonsokblom	puna-ailakki	red campion	Rote Lichtnelke		Silene dioica	
+ruksesoaifiehta	rødhodeand	punapäänarsku	red-crested pochard	Kolbenente	pato colorado	Netta rufina	
+ruksesoaiskirri	rødhodevarsler	punapäälepinkäinen	woodchat shrike	Rotkopfwürger	alcaudón común	Lanius senator	
+ruksesoaivizaraš	ovnparula	tulipääkerttuli	ovenbird	Pieperwaldsänger	reinita hornera	Seiurus aurocapilla	
+ruksesraddekardinála	rosenbrysttykknebb	punarintakardinaali	rose-breasted grosbeak	Rosenbrust-Kernknacker	picogrueso pechirrosado	Pheucticus ludovicianus	kardinála
+ruksesraddevizar	rødsmekkesanger	idänrusokerttu	subalpine warbler	Balkan-Bartgrasmücke		Curruca cantillans	vizar
+ruksesravddat bohccejeagil	grynrødbeger	punatorvijäkälä	cup lichen			Cladonia coccifera	
+ruksesruošši	rustsivaks	ruskokaisla				Blysmopsis rufa	ruošši
+ruksesseiddet	rødbelteslørsopp	punavyöseitikki	red-banded webcap	Geschmückter Gürtelfuß		Cortinarius armillatus	
+ruksesvuolpu	grannmarikåpe, bakkemarikåpe	punatyvipoimulehti	thinstem lady's mantle	Fadenstängel-Frauenmantel		Alchemilla filicaulis	vuolpu
+ruksesvuonccis	rødhøne	punapyy	red-legged partridge	Rothuhn	perdiz roja	Alectoris rufa	vuonccis
+ruksesčalbmevireo	rødøyevireo	punasilmävireo	red-eyed vireo	Rotaugenvireo		Vireo olivaceus	
+ruksesčeabeviroš	rødstrupesnipe	rusokaulasirri	red-necked stint	Rotkehl-Strandläufer	correlimos cuellirrojo	Calidris ruficollis	*viroš
+ruksesčeabečuonjá	rødhalsgås	punakaulahanhi	red-breasted goose	Rothalsgans	barnacla cuelliroja	Branta ruficollis	čuonjá
+ruksesčotteš	rødtvetann	punapeippi	red dead-nettle	Purpurrote Taubnessel		Lamium purpureum	
+ruohtastuslukti	strengstarr	juurtosara	creeping sedge	Fadenwurzelige Segge		Carex chordorrhiza	
+ruonáháigir	småhegre					Butorides atricapilla	háigir
+ruonálađasrássi	ettårsknavel, ettårig tanngras, ettårig tanngress	viherjäsenruoho	German knotweed	Einjähriger Knäuel, Einjahrs-Knäuelkraut	escleranto anual	Scleranthus annuus	rássi
+ruonálomot	grønnburkne	viherraunioinen	green spleenwort	Grünstieliger Streifenfarn		Asplenium viride	
+ruonánjivle	tarmgrønske	isosuolilevä				Ulva intestinalis	
+ruonástuollá	havsalat		sea lettuce	Meersalat	lechuga de mar	Ulva lactuca	stuollá
+ruonáuvloborri	blåkinnbieter	vihermehiläissyöjä	blue-cheeked bee-eater	Blauwangenspint	abejaruco persa	Merops persicus	uvloborri
+ruonáváksi	grønnkurle	pussikämmekkä	longbract frog orchid	Grüne Hohlzunge		Dactylorhiza viridis	váksi
+ruossaduoršu	gravand	ristisorsa	common shelduck	Brandgans	tarro blanco	Tadorna tadorna	duoršu
+ruossaheasttaseaibi	korshesterumpe	nelilehtivesikuusi	fourleaf mare's-tail			Hippuris tetraphylla	heasttaseaibi
+ruossanjivllut	korsandemat	ristilimaska	duckweed	Dreifurchige Wasserlinse, Untergetauchte Wasserlinse		Lemna trisulca	
+ruostabađuš	hekkskvett	ruostepyrstö	rufous scrub robin	Heckensänger	alzacola rojizo	Cercotrichas galactotes	bađuš
+ruostacizáš	kastanjespurv	kastanjasirkku	chestnut bunting	Rötelammer	escribano herrumbroso	Emberiza rutila	cizáš
+ruostaculpeskirri	rustvarsler	ruskoperälepinkäinen	long-tailed shrike	Schachwürger	alcaudón schach	Lanius schach	skirri
+ruostaduoršu	rustand	ruostesorsa	ruddy shelduck	Rostgans	tarro canelo	Tadorna ferruginea	duoršu
+ruostaluktáš	brunskjene	ruskoruosteheinä	brown bog-rush	Rostrotes Kopfried		Schoenus ferrugineus	
+ruostaoaifiehta	purpurhodeand	pikkulapasotka	lesser scaup	Veilchenente, Kanadabergente		Aythya affinis	*ruostaoaifiehta
+ruostasoadjarásttis	rødflekktrost, bruntrost	ruosterastas	Naumann's thrush	Naumanndrossel, Rostschwanzdrossel	zorzal de naumann	Turdus naumanni	rásttis
+ruostasoadjá	rustvingespinner	ruostesiipi	ruby tiger	Zimtbär		Phragmatobia fuliginosa	soadjá
+ruostaspálfu	tempelsvale, amursvale	aasianruostepääsky	eastern red-rumped swallow	Rötelschwalbe	golondrina dáurica oriental	Cecropis daurica	spálfu
+ruostaullu	brannull, brannmyrull	ruostevilla	red cottongrass			Eriophorum russeolum	ullu
+ruovdelukti	kvass-starr	viiltosara	slender tufted-sedge	Schlank-Segge		Carex acuta	lukti
+ruoššabađvi	russekål	ukonpalko	Turkish wartycabbage	Orientalisches Zackenschötchen, Orient-Zackenschote		Bunias orientalis	bađvi
+ruoššaleivvoš	fjellerke	tunturikiuru	horned lark	Ohrenlerche	alondra cornuda	Eremophila alpestris	leivvoš
+ruoššačehpor	vranggåseblom	kaakonsauramo		Russische Hundskamille		Anthemis ruthenica	
+ruoŧafivli	grannsveve, grønn raggsveve, raggsveve					Pilosella dubia	
+ruoŧaspiinnelasta	svenskemelde, svenskmelde	pohjansavikka	green goosefoot	Schwedischer Gänsefuß, Grüner Gänsefuß		Chenopodium suecicum	spiinnelasta
+ruvsobeibboš	karminfink	taigapunavarpunen	Pallas's rosefinch	Rosengimpel	camachuelo de Pallas	Carpodacus roseus	beibboš
+ruvsocammu	fjellbakkestjerne	sopulinkallioinen				Erigeron borealis	*ruvsocammu
+ruvsonuorbi	nålearve	rusonätä				Sabulina rubella	
+ruvsostárra	rosenstær	punakottarainen	rosy starling	Rosenstar	estornino rosado	Pastor roseus	stárra
+ruvsosuoidni	rødknapp	ketoruusuruoho	field scabious	Acker-Witwenblume		Knautia arvensis	suoidni
+ruvsočearret	rosenterne	ruusutiira	roseate tern	Rosenseeschwalbe	charrán rosado, gavitín rosado	Sterna dougallii	čearret
+ruvttočoavdda	huldrenøkkel	saunionoidanlukko	matricary grapefern	Ästige Mondraute, Ästiger Rautenfarn		Botrychium matricariifolium	čoavdda
+ruškesgeapman	svartkurle					Nigritella nigra	
+ruškesjeaggefálli	sivhauk	ruskosuohaukka	western marsh harrier	Rohrweihe	aguilucho lagunero occidental	Circus aeruginosus	jeaggefálli
+ruškesjiekta	kastanjesiv, fjellkastanjesiv, vanlig kastanjesiv	ruskovihvilä	chestnut rush			Juncus castaneus	jiekta
+ruškeslastavizar	brunsanger	ruskouunilintu	dusky warbler	Dunkellaubsänger	mosquitero sombrío	Phylloscopus fuscatus	vizar
+ruškesoaicizáš	brunhodespurv	ruskopääsirkku	red-headed bunting			Emberiza bruniceps	
+ruškesoaitrupiála	brunhodetrupial	lehmäturpiaali	brown-headed cowbird	Braunkopf-Kuhstärling	tordo cabecipardo	Molothrus ater	
+ruškesruošši	skogrørkvein	korpikastikka		Purpur-Reitgras		Calamagrostis phragmitoides	ruošši
+ruškesskirri	brunvarsler	siperianlepinkäinen	brown shrike	Braunwürger	alcaudón pardo	Lanius cristatus	skirri
+ruškessuorrehávut	svartglente	haarahaukka	black kite	Schwarzmilan, Schwarzer Milan	milano negro	Milvus migrans	suorrehávut
+ruškessuovvi	tusenblad	ruskoärviä	alternate water-milfoil	Wechselblütiges Tausendblatt, Armblütiges Tausendblatt	ovas de rio	Myriophyllum alterniflorum	suovvi
+rággánat	stortare			Palmentang		Laminaria hyperborea	
+ránesbuovla	gråsteinbit, havkatt	merikissa	Atlantic wolffish	Gestreifter Seewolf, Seewolf		Anarhichas lupus	
+ránescammu	bakkestjerne	karvaskallioinen	blue fleabane	Scharfes Berufkraut	zarramagar	Erigeron acris	
+ránesgazzabađvi	lodnerublom	harmaakynsimö	twisted draba	Graues Felsenblümchen		Draba incana	bađvi
+ránesnjuorju	havert, gråsel	halli	grey seal	Kegelrobbe		Halichoerus grypus	njuorju
+ránesoaialbatrossa	gråhodealbatross	harmaapääalbatrossi	grey-headed albatross	Graukopfalbatros	albatros cabecigrís, albatros cabeza gris	Thalassarche chrysostoma	
+ránesoaicizáš	gråhodespurv	harmaapääsirkku	black-faced bunting	Maskenammer	escribano enmascarado, escribano carinegro	Emberiza spodocephala	
+ránessaddi	grålire	nokiliitäjä	sooty shearwater	Dunkelsturmtaucher, Dunkler Sturmtaucher	pardela sombría, pardela oscura	Ardenna grisea	saddi
+ránessoadjaskávli	gråvingemåke	amerikanisolokki	glaucous-winged gull	Beringmöwe	gaviota de bering	Larus glaucescens	skávli
+ránesvuolpu	fløyelsmarikåpe	harmaapoimulehti		Bastard-Frauenmantel, Filziger Frauenmantel		Alchemilla glaucescens	vuolpu
+ránesčalmmon	gråøyentrøst	tanakkasilmäruoho	common eyebright	Hain-Augentrost		Euphrasia nemorosa	
+rásttesruoššehas	trostesanger	rastaskerttunen	great reed warbler	Drosselrohrsänger	carricero tordal	Acrocephalus arundinaceus	
+ráveloaŋka	dikevasshår	ojavesitähti	common water-starwort	Gemeiner Wasserstern, Teich-Wasserstern		Callitriche stagnalis	
+rávragobbá	praktsivbukk	välkeruokokuoriainen	reed beetle			Donacia aquatica	gobbá
+rávraháigir	rørdrum	kaulushaikara	Eurasian bittern	Rohrdommel	avetoro común	Botaurus stellaris	háigir
+rávraruoššehas	rørsanger	rytikerttunen	Eurasian reed warbler	Teichrohrsänger	carricero común	Acrocephalus scirpaceus	
+rávraruošši	strandrør	ruokohelpi	reed canary grass	Rohr-Glanzgras		Phalaris arundinacea	ruošši
+rávrašurrevizar	sumpsanger	ruokosirkkalintu	Savi's warbler	Rohrschwirl	buscarla unicolor	Locustella luscinioides	
+sahálasta	vassaloe	sahalehti	water soldier	Krebsschere		Stratiotes aloides	lasta
+sarvájeagil	islandslav	isohirvenjäkälä	Iceland moss	Isländisches Moos		Cetraria islandica	jeagil
+seaidnejeagil	vanlig messinglav	haavankeltajäkälä	orange wall lichen	Gewöhnliche Gelbflechte		Xanthoria parietina	jeagil
+seakkahorbmá	linmjølke	vuorolehtihorsma	Dahurian willowherb			Epilobium davuricum	horbmá
+seakkalukti	smalstarr	soukkasara	parallel sedge			Carex parallela	lukti
+seakkanjunviroš	sibirsnipe	vuorisirri	great knot	Großer Knutt		Calidris tenuirostris	
+seakkaráiski	dvergvassoleie, dvergvass-soleie	hentosätkin				Ranunculus confervoides	ráiski
+seakkaullu	småull, småmyrull	hoikkavilla	slender cottongrass	Schlankes Wollgras, Zierliches Wollgras		Eriophorum gracile	ullu
+seibmá	draugskjegg					Devaleraea ramentacea	
+selddetjiekta	trådsiv	jouhivihvilä	thread rush	Faden-Binse		Juncus filiformis	
+shetlánddačalmmon	shetlandsøyentrøst					Euphrasia arctica	
+sibirjjáajerássi	sibirvalmue					Oreomecon  crocea	
+sibirjjábižus	sibirlo	siperiankurmitsa	Pacific golden plover	Sibirischer Goldregenpfeifer, Pazifischer Goldregenpfeifer	chorlito dorado siberiano, chorlo pampa	Pluvialis fulva	
+sibirjjábádderássi	sibirnøkketunge	siperiannauhus		Sibirischer Goldkolben		Ligularia sibirica	
+sibirjjácivkkán	sibirpiplerke	taigakirvinen	olive-backed pipit	Waldpieper	bisbita de hodgson	Anthus hodgsoni	
+sibirjjálastavizar	viersanger	siperianuunilintu	Radde's warbler	Bartlaubsänger	mosquitero de schwarz	Phylloscopus schwarzi	
+sibirjjárásttis	sibirtrost	siperianrastas	Siberian thrush	Schieferdrossel	zorzal siberiano	Geokichla sibirica	
+sicca	liten husmygg	lintuhyttynen	northern house mosquito	Gemeine Stechmücke		Culex pipiens	
+sidat	vanlig kjerringhår			Stacheltang		Desmarestia aculeata	
+sieđgacizáš	vierspurv	pohjansirkku	rustic bunting	Waldammer	escribano rústico	Emberiza rustica	cizáš
+sihtahárjesuoidni	lodnefaks	mäkikattara	soft brome	Weiche Trespe		Bromus hordeaceus	suoidni
+silbasuorbmarássi	sølvmure	hopeahanhikki	silvery cinquefoil	Silber-Fingerkraut	cinco en rama española	Potentilla argentea	suorbmarássi
+silkeháigir	silkehegre	silkkihaikara	little egret	Seidenreiher		Egretta garzetta	háigir
+silkevuolpu	glansmarikåpe	silkkipoimulehti		Zierlicher Frauenmantel		Alchemilla micans	vuolpu
+sitrovdnabeaiveloddi	sitronsommerfugl	sitruunaperhonen	brimstone	Zitronenfalter		Gonepteryx rhamni	beaiveloddi
+skiregiehka	skjæregjøk	harakkakäki	great spotted cuckoo	Häherkuckuck	críalo europeo	Clamator glandarius	giehka
+skoadnjuboaru	blinding, vanlig blinding	sokkopaarma	twin-lobed deerfly	Goldaugenbremse		Chrysops relictus	
+skurbbetrássi	skjørbuksurt	rohtokuirimo	common scurvygrass	Echtes Löffelkraut	coclearia, hierba de cucharas	Cochlearia officinalis	rássi
+skáhpespirea	rognspirea	viitapihlaja-angervo	false spiraea	Sibirische Fiederspiere, Ebereschen-Fiederspiere		Sorbaria sorbifolia	
+skáiddigiehpabeaiveloddi	disaringvinge, disas ringvinge	kairanokiperhonen	Arctic ringlet			Erebia disa	
+skálžoreabbá	bernakeremittkreps	bernhardinerakkorapu	common hermit crab	Gemeiner Einsiedlerkrebs		Pagurus bernhardus	reabbá
+skálžoruohtas	østersurt	merihalikka	sea bluebells	Küsten-Blauglöckchen		Mertensia maritima	ruohtas
+skávžátimali	skjeggmeis	viiksitimali	bearded reedling	Bartmeise	bigotudo	Panurus biarmicus	
+skážerbađvvotgiera	bergskrinneblom	jäykkäpitkäpalko	hairy rockcress	Rauhaarige Gänsekresse		Arabis hirsuta	bađvvotgiera
+skážergiilu	vardefrytle	tankipiippo	northern woodrush			Luzula confusa	giilu
+skážerlukti	stivstarr	tunturisara	gwanmo sedge	Starre Segge		Carex bigelowii	lukti
+skážerullu	breiull, bredmyrull, bredull	lettovilla	broad-leaved cottongrass	Breitblättriges Wollgras		Eriophorum latifolium	ullu
+smarbmeviđáš	skruehavgras, skruehavgress, skruehavsgras	kiertohapsikka	spiral ditchgrass	Schraubige Salde, Spiralsalde		Ruppia cirrhosa	
+smarvejuopmu	krushøymol	poimuhierakka	yellow dock	Krauser Ampfer		Rumex crispus	juopmu
+smarvepelikána	krøllpelikan	kiharapelikaani	Dalmatian pelican	Krauskopfpelikan	pelícano ceñudo	Pelecanus crispus	
+smárvegadna	grå fargelav	kallioisokarve	crottal			Parmelia saxatilis	
+smávvagollesoadjá	ildgullvinge	pikkukultasiipi	small copper butterfly	Kleiner Feuerfalter		Lycaena phlaeas	soadjá
+smávvalukti	småstarr	jokapaikansara	common sedge	Braun-Segge, Wiesen-Segge		Carex nigra	lukti
+snuorddomáđir	klengemaure	kierumatara	stickywilly	Kletten-Labkraut		Galium aparine	máđir
+snárkesáhpánrássi	veiarve, vegarve	sykeröhärkki	sticky mouse-ear chickweed	Knäuel-Hornkraut, Knäuelblütiges Hornkraut		Cerastium glomeratum	rássi
+snárkket	blæretang	rakkohauru	bladder wrack	Blasentang		Fucus vesiculosus	
+soahkedálvvut	nikkevintergrønn	nuokkutalvikki	sidebells wintergreen	Birngrün, Nickendes Birngrün		Orthilia secunda	*soahkedálvvut
+soahkelahppu	piggstry	tukkanaava	beard lichen			Usnea subfloridana	lahppu
+soahkemihtideaddji	bjørkevårmåler	koivutyttöperhonen	orange underwing	Großes Jungfernkind		Archiearis parthenias	
+soahkkesmierra	grønnkremle	koivuhapero	grass green russula	Grasgrüner Täubling		Russula aeruginea	
+soahttolieđđi	jonsokkoll	kartioakankaali	pyramidal bugle	Pyramiden-Günsel		Ajuga pyramidalis	lieđđi
+sodjegiilu	buefrytle	kaaripiippo	curved woodrush			Luzula arcuata	giilu
+sohkarnjaddesáhpal	lakrismjelt	imeläkurjenherne	wild liquorice	Bärenschote, Süß-Tragant	astrágalo, cachoes	Astragalus glycyphyllos	sáhpal
+sohkarnáppoš	bete	juurikas	sea beet	Rübe, Beta-Rübe		Beta vulgaris	náppoš
+sopmir	sildemåke	selkälokki	lesser black-backed gull			Larus fuscus	*sopmir
+spargesuoidni	hjertegras, bevregras, bevregress	niittyräpelö	perennial quakinggrass	Gewöhnliches Zittergras, Zittergras		Briza media	
+spatnjoteadjarássi	orientveronika	persiantädyke	winter speedwell	Persischer Ehrenpreis		Veronica persica	rássi
+spiinniskálžu	vanlig sandskjell	hietasimpukka	steamer clam	Sandklaffmuschel		Mya arenaria	*spiinniskálžu
+spoađđoháigir	skjestork	kapustahaikara	Eurasian spoonbill	Löffler		Platalea leucorodia	háigir
+spábbalukti	granstarr	pallosara				Carex globularis	lukti
+spálfogálán	brakksvale	pääskykahlaaja	collared pratincole	Rotflügel-Brachschwalbe		Glareola pratincola	gálán
+spártoborri	vortebiter	niittyhepokatti	wart-biter cricket	Warzenbeißer		Decticus verrucivorus	borri
+spártojeagil	grønnever	pilkkunahkajäkälä	felt lichen	Warzige Apfelflechte		Peltigera aphthosa	jeagil
+stargaávji	bergkvein	jäykkärölli	brown bentgrass	Sandstraussgras, Schmalrispiges Straußgras		Agrostis vinealis	ávji
+stargonarti	stivsildre					Micranthes hieraciifolia	
+stirdolukti	griffelstarr	alaskansara	variegated sedge			Carex stylosa	lukti
+stižžá	teist	riskilä	black guillemot	Gryllteiste		Cepphus grylle	*stižžá
+stohkkecatna	knivkjuke					Piptoporus betulinus	
+stohpučurut	stor husflue	huonekärpänen	house fly	Stubenfliege	mosca doméstica	Musca domestica	
+stuora gahpirbáiski	kanadahettemåke	kuusilokki	Bonaparte's gull	Bonapartemöwe	gaviota de Bonaparte	Chroicocephalus philadelphia	
+stuora jeaggejokŋa	stortranebær, tranebær					Oxycoccus palustris	
+stuorabuokčigobbá	stor vannkalv	keltalaitasukeltaja	great diving beetle	Gelbrandkäfer	escarabajo buceador	Dytiscus marginalis	gobbá
+stuoraskátna	skipsrur					Balanus crenatus	skátna
+stuorasmierra	storkremle	isohapero		Apfel-Täubling		Russula paludosa	*stuorasmierra
+stuorra láddoskážas	østtorvlibelle, østlig torvlibelle	isolampikorento	ruby whiteface	Nordische Moosjungfer		Leucorrhinia rubicunda	
+stuorra turtelduvvá	mongolturteldue	idänturturikyyhky	oriental turtle dove	Orientturteltaube		Streptopelia orientalis	
+stuorrabávgoš	polarsvømmesnipe	isovesipääsky	red phalarope	Thorshühnchen	falaropo pico grueso	Phalaropus fulicarius	bávgoš
+stuorradáđir	ormerot		common bistort	Schlangen-Wiesenknöterich		Persicaria bistorta	
+stuorrafiskesjuolčoavžžu	plystresnipe	amerikanviklo	greater yellowlegs	Großer Gelbschenkel, Tüpfelgelbschenkel		Tringa melanoleuca	
+stuorragarjágazza	sølvkattefot	isokissankäpälä				Antennaria villifera	gazza
+stuorragiilu	storfrytle, skogfrytle	isopiippo	great woodrush	Wald-Hainsimse		Luzula sylvatica	giilu
+stuorrajuopmu	storsyre	tulisuolaheinä	compact dock	Straußblütiger Sauerampfer, Rispen-Sauer-Ampfer		Rumex thyrsiflorus	juopmu
+stuorraleivvoš	fjellkalanderlerke	ylänkökiuru	bimaculated lark	Bergkalanderlerche	calandria bimaculada	Melanocorypha bimaculata	leivvoš
+stuorraloaŋka	sprikevasshår	isovesitähti		Stumpfkantiger Wasserstern		Callitriche cophocarpa	
+stuorraloppan	hvit nøkkerose, hvit vannlilje	isolumme	white water-lily	Weiße Seerose, Weisse Seerose	nenúfar blanco europeo	Nymphaea alba	loppan
+stuorrasaddi	storlire	isoliitäjä	great shearwater		pardela capirotada	Ardenna gravis	saddi
+stuorrasuoidni	storrapp	korpinurmikka		Lockerblütiges Rispengras, Entferntähriges Rispengras		Poa remota	suoidni
+stuorrasuorrehávut	rødglente, glente	isohaarahaukka	red kite	Rotmilan	milano real	Milvus milvus	suorrehávut
+stuorračáhcebađvi	storblærerot	isovesiherne	greater bladderwort	Gemeiner Wasserschlauch, Gewöhnlicher Wasserschlauch	lentibularia	Utricularia vulgaris	čáhcebađvi
+stuorrávji	storkvein	isorölli	redtop	Riesen-Straußgras, Riesenstraussgras		Agrostis gigantea	
+stállobursa	stor eggrøyksopp	nurmimaamuna				Bovista nigrescens	bursa
+suhkkessohterássi	myk kråkefot	katinlieko	wolf's-foot clubmoss	Keulen-Bärlapp		Lycopodium clavatum	rássi
+suhperaski	hulriske	haaparousku		Nordischer Milchling		Lactarius trivialis	
+sultánvuonccis	sultanhøne, blåsultanhøne, brunryggsultanhøne	sulttaanikana	western swamphen	Purpurhuhn	calamón común	Porphyrio porphyrio	
+suoidnehávvar	hestehavre	niittyheinäkaura	false oat-grass	Gewöhnlicher Glatthafer, Glatthafer		Arrhenatherum elatius	hávvar
+suoidnejuopmu	grassyre, gress-syre	tenonsuolaheinä	grassleaf sorrel			Rumex graminifolius	juopmu
+suoidnečoavdda	fjellmarinøkkel	pohjannoidanlukko	northern moonwort			Botrychium boreale	čoavdda
+suoksajeagil	makklav	matojäkälä	whiteworm lichen	Totengebeinsflechte		Thamnolia vermicularis	jeagil
+suonjerjiekta	trillingsiv, fjelltrillingsiv, vanlig trillingsiv	kolmikkovihvilä	three-hulled rush	Dreiblütige Binse		Juncus triglumis	
+suorbmalukti	fingerstarr	sormisara		Finger-Segge		Carex digitata	lukti
+suorgeruošši	vassrørkvein	viitakastikka	purple small-reed	Sumpf-Reitgras, Lanzettliches Reitgras		Calamagrostis canescens	ruošši
+suorrejiekta	rabbesiv	tunturivihvilä	three-leaved rush	Dreiblatt-Binse		Juncus trifidus	jiekta
+suorresárremas	normansarve, normanssmåarve					Sagina ×normaniana	
+suotnjolukti	lappstarr	lapinsara	Lapland sedge			Carex lapponica	lukti
+suotnjoruoššehas	vannsanger	sarakerttunen	aquatic warbler		carricerín cejudo	Acrocephalus paludicola	
+suotnjorávra	sjøsivaks	järvikaisla	common club-rush	Gewöhnliche Teichbinse		Schoenoplectus lacustris	rávra
+suovkacizáš	sivspurv	pajusirkku	reed bunting	Rohrammer		Emberiza schoeniclus	cizáš
+suovkaruoššehas	busksanger	viitakerttunen	Blyth's reed warbler	Buschrohrsänger, Feldrohrsänger	carricero de Blyth	Acrocephalus dumetorum	
+suovragoalsi	laksand	isokoskelo	common merganser	Gänsesäger	serreta grande	Mergus merganser	
+suvrračehpor	tappgåseblom	haisusauramo	stinking mayweed	Stinkende Hundskamille, Stink-Hundskamille		Anthemis cotula	
+sáhpallukti	bråtestarr	virnasara	pill sedge	Pillen-Segge		Carex pilulifera	lukti
+sáhpperássi	jordrøyk	peltoemäkki	common fumitory	Gewöhnlicher Erdrauch	palomilla	Fumaria officinalis	rássi
+sáhpánlukti	lemenstarr	sopulinsara	thickhead sedge			Carex macloviana	lukti
+sáhpánsáhpal	fuglevikke	hiirenvirna	tufted vetch	Vogel-Wicke, Gewöhnliche Vogel-Wicke	alberjacas, algarrobilla de monte	Vicia cracca	sáhpal
+sáigoluikket	nålsivaks, nålesivaks	hapsiluikka	needle spike-rush	Nadelsimse, Nadel-Sumpfsimse		Eleocharis acicularis	
+sáltebittal	saltbendel	suolasolmukki	lesser sea-spurrey	Salz-Schuppenmiere		Spergularia marina	
+sáltejiekta	saltsiv					Juncus gerardii	jiekta
+sáltelukti	saltstarr					Carex ×vacillans	lukti
+sáltenuorbi	strandarve	suola-arho	sea sandwort	Salzmiere, Strandsalzmiere		Honckenya peploides	
+sálteurttas	saftmelde	pikkukilokki	annual seablite	Strand-Sode, Meerstrand-Gänsefüßchen		Suaeda maritima	urttas
+sámmetoaivizar	svarthodesanger	samettipääkerttu	Sardinian warbler	Samtkopf-Grasmücke		Curruca melanocephala	
+sárrečotteš	fliktvetann	liuskapeippi	cut-leaved dead-nettle	Eingeschnittene Taubnessel		Lamium hybridum	
+sáttobađvvut	sandskrinneblom	hietalituruoho	sand rock-cress	Sand-Schaumkresse, Sand-Schmalwand		Arabidopsis arenosa	
+sáttobeibboš	trompetfink	aavikkotulkku	trumpeter finch	Wüstengimpel	camachuelo trompetero	Bucanetes githagineus	beibboš
+sáttobuvvedat	ørkenlo		greater sand plover	Wüstenregenpfeifer		Anarhynchus leschenaultii	buvvedat
+sáttogazzabađvi	veirublom, vegrublom	keltakynsimö	woodland draba	Hain-Felsenblümchen		Draba nemorosa	bađvi
+sáttoguoita	kveke		couch-grass	Gemeine Quecke		Elytrigia repens	guoita
+sáttolukti	grusstarr	somersara	clustered sedge			Carex glareosa	lukti
+sáttonárva	sandarve	mäkiarho	thyme-leaved sandwort	Quendel-Sandkraut		Arenaria serpyllifolia	
+sáttoruošši	bergrørkvein	hietakastikka	bushgrass	Land-Reitgras, Sand-Reitgras		Calamagrostis epigejos	ruošši
+sáttovajálgeahtesnásti	dvergforglemmegei	hietalemmikki	strict forget-me-not	Sand-Vergissmeinnicht		Myosotis stricta	vajálgeahtesnásti
+sáttovielggut	hvitdodre, kvitdodre	harmio	hoary alison	Graukresse		Berteroa incana	vielggut
+sáttovizar	ørkensanger	kääpiökerttu	Asian desert warbler			Curruca nana	vizar
+sáttoábegeađgerásttis	ørkensteinskvett	aavikkotasku	desert wheatear	Wüstensteinschmätzer	collalba desértica	Oenanthe deserti	
+sáttoáhpejievžžan	ramasanger	aavikkokultarinta	Sykes's warbler	Steppenspötter	zarcero de sykes	Iduna rama	
+sáttočearret	sandterne	hietatiira	gull-billed tern	Lachseeschwalbe		Gelochelidon nilotica	čearret
+sávjaákta	stellerand	allihaahka	Steller's eider	Scheckente		Polysticta stelleri	
+sávzzagáiski	sauetelg	isoalvejuuri	spreading wood fern	Feingliedriger Wurmfarn		Dryopteris expansa	gáiski
+sávzzanjuovčča	krokhals, vanlig krokhals, åkerkrokhals	peltorasti	bugloss	Acker-Ochsenzunge, Krummhals		Anchusa arvensis	njuovčča
+tatárfálli	tartarfalk	aavikkohaukka	saker falcon	Sakerfalke, Würgfalke	halcón sacre	Falco cherrug	
+teadjarássi	tveskjeggveronika	nurmitädyke	bird's-eye speedwell	Gamander-Ehrenpreis, Frauenbiss	beltrónica, camedrio de zarzales	Veronica chamaedrys	rássi
+toardnagarjá	kaie	naakka	western jackdaw	Dohle	grajilla occidental	Coloeus monedula	garjá
+toardnaskuolfi	tårnugle	tornipöllö	western barn owl	Schleiereule		Tyto alba	skuolfi
+truollamuorji	trollbær	mustakonnanmarja	baneberry	Ähriges Christophskraut, Christophskraut	cimífuga	Actaea spicata	muorji
+turkosacizáš	lazulispurv	turkoosikardinaali	lazuli bunting	Lazulifink	azulillo lapislázuli	Passerina amoena	cizáš
+táigalukti	taigastarr	taigasara	intermediate sedge			Carex media	lukti
+tártárgárven	russekjeks					Conioselinum vaginatum	
+uddosárremas	knopparve, knoppsmåarve	nyylähaarikko	knotted pearlwort	Knotiges Mastkraut		Sagina nodosa	
+uhcabullelasta	småbergknapp	kesämaksaruoho	annual stonecrop	Einjährige Fetthenne		Sedum annuum	lasta
+uhcacizáš	dvergspurv	pikkusirkku	little bunting	Zwergammer	escribano pigmeo	Emberiza pusilla	cizáš
+uhcafiskesrássi	lappsoleie	lapinleinikki	Lapland buttercup			Coptidium lapponicum	fiskesrássi
+uhcaflamingo	dvergflamingo					Phoenicopterus minor	
+uhcagilljogoaskin	småskrikørn	pikkukiljukotka	lesser spotted eagle	Schreiadler	águila pomerana	Clanga pomarina	
+uhcagoaskin	dvergørn	pikkukotka	booted eagle	Zwergadler	águila calzada	Hieraaetus pennatus	goaskin
+uhcaháigir	dvergrørdrum	pikkuhaikara	little bittern	Zwergdommel	avetorillo común	Botaurus minutus	háigir
+uhcajeaggevuonccis	sumprikse	pikkuhuitti	little crake	Kleinsumpfhuhn	polluela bastarda	Zapornia parva	jeaggevuonccis
+uhcaleivvoš	flekkdverglerke	pikkukiuru	lesser short-toed lark	Stummellerche	terrera marismeña	Alaudala rufescens	leivvoš
+uhcanjivllut	andemat	pikkulimaska	common duckweed	Kleine Wasserlinse		Lemna minor	
+uhcaráhtogoaskin	åtselgribb	pikkukorppikotka	Egyptian vulture	Schmutzgeier	alimoche común	Neophron percnopterus	ráhtogoaskin
+uhcaráktodealgi	dverglodnebregne	kaljukiviyrtti	smooth woodsia			Woodsia glabella	dealgi
+uhcarásttis	brunkinnskogtrost	korpirastas	Swainson's thrush	Zwergmusendrossel, Zwergdrossel	zorzalito boreal, zorzalito de swainson	Catharus ustulatus	rásttis
+uhcasaddi	havlire	pikkuliitäjä	Manx shearwater	Schwarzschnabel-Sturmtaucher, Atlantiksturmtaucher	pardela boreal, pardela pichoneta	Puffinus puffinus	saddi
+uhcaskirri	tornskate	pikkulepinkäinen	red-backed shrike	Neuntöter	alcaudón dorsirrojo	Lanius collurio	skirri
+uhcatráhppe	dvergtrappe	pikkutrappi	little bustard	Zwergtrappe	sisón común	Tetrax tetrax	
+uhcačearret	dvergterne	pikkutiira	little tern	Zwergseeschwalbe	charrancito común	Sternula albifrons	čearret
+uhcačoađgi	bøffeland	pikkutelkkä	bufflehead	Büffelkopfente	porrón albeola	Bucephala albeola	čoađgi
+uhcačáhcebađvi	småblærerot	pikkuvesiherne	lesser bladderwort	Kleiner Wasserschlauch		Utricularia minor	čáhcebađvi
+unna láddošskážas	småtorvlibelle, liten torvlibelle	pikkulampikorento	white-faced darter	Kleine Moosjungfer		Leucorrhinia dubia	
+unnaalitrássi	småstorkenebb	pihakurjenpolvi	small-flowered crane's-bill	Kleiner Storchschnabel		Geranium pusillum	alitrássi
+unnaguškkástat	småspove	pikkukuovi	Eurasian whimbrel	Regenbrachvogel	playero trinador, zarapito trinador	Numenius phaeopus	guškkástat
+unnajievžžan	tartarsanger	pikkukultarinta	booted warbler	Buschspötter	zarcero escita	Iduna caligata	
+unnajáfon	skaftmelde, fjordmelde	suolamaltsa	long-stalked orache	Stiel-Melde, Gestieltfrüchtige Melde		Atriplex longipes	
+unnavihti	småtjernaks	pikkuvita	small pondweed	Berchtold-Laichkraut, Berchtolds Zwerg-Laichkraut		Potamogeton berchtoldii	*vihti
+unnačurrorássi	småtorskemunn	pikkukissankita	dwarf snapdragon	Kleines Leinkraut, Kleiner Orant		Chaenorhinum minus	čurrorássi
+uvjolasta	dunkjempe	soikkoratamo	hoary plantain	Mittlerer Wegerich, Mittel-Wegerich	alpiste borde, hierba para dolores	Plantago media	
+varalihpeseiddet	rødskiveslørsopp, rødskivekanelslørsopp					Cortinarius ominosus	
+varraseiddet	blodslørsopp, blodrød kanelslørsopp, blodrød slørsopp	veriseitikki	blood red redcap	Blut-Hautkopf		Cortinarius sanguineus	
+varrasuorbmagoahti	revebjelle	rohtosormustinkukka	foxglove	Roter Fingerhut	dedalera común	Digitalis purpurea	suorbmagoahti
+veaikegahperfiehta	stivhaleand	kuparisorsa	ruddy duck	Schwarzkopfruderente		Oxyura jamaicensis	fiehta
+vegamáđir	vegamaure					Galium normanii	
+vielteruošši	nordlandsrørkvein	kölinkastikka				Calamagrostis chalybaea	ruošši
+viessosámmál	kjølelvemose, vanlig elvemose	isonäkinsammal	antifever fontinalis moss	Quellmoos		Fontinalis antipyretica	sámmál
+vievssesfálli	vepsevåk	mehiläishaukka	European honey buzzard	Wespenbussard	abejero europeo	Pernis apivorus	fálli
+vihčar	steinvender	karikukko	ruddy turnstone	Steinwälzer	vuelvepiedras, vuelvepiedras común	Arenaria interpres	
+viidnesmierra	vinrød kremle	viinihapero		Weinroter Graustiel-Täubling		Russula vinosa	*viidnesmierra
+vilgesbahtaviroš	bonapartesnipe	valkoperäsirri	white-rumped sandpiper	Weißbürzel-Strandläufer, Weissbürzelstrandläufer	correlimos culiblanco, playerito rabadilla	Calidris fuscicollis	*viroš
+vilgesdohpi	fjelltettegras, fjelltettegress	valkoyökönlehti	alpine butterwort	Alpen-Fettkraut		Pinguicula alpina	dohpi
+vilgesgeapman	fjellhvitkurle, fjellkvitkurle	tunturivalkokämmekkä	vanilla-scented bog orchid			Pseudorchis straminea	
+vilgesgiilu	hvitfrytle, kvitfrytle	valkopiippo	oakforest woodrush	Weißliche Hainsimse, Schmalblättrige Hainsimse		Luzula luzuloides	giilu
+vilgesgálloskirri	hvitpannevarsler	valko-otsalepinkäinen	masked shrike	Maskenwürger	alcaudón núbico	Lanius nubicus	skirri
+vilgesluktáš	hvitmyrak, kvitmyrak	valkopiirtoheinä	beaked rush	Weißes Schnabelried		Rhynchospora alba	
+vilgesmiehtaluovvar	hvitsteinkløver, kvitsteinkløver	valkomesikkä	white sweet-clover	Weißer Steinklee, Bokharaklee	alfa rusa, k'ita alfa	Melilotus albus	luovvar
+vilgespelikána	hvitpelikan	pelikaani	great white pelican	Rosapelikan		Pelecanus onocrotalus	
+vilgessoadjaleivvoš	hvitvingelerke	valkosiipikiuru	white-winged lark	Weißflügellerche	calandria aliblanca	Alauda leucoptera	leivvoš
+vilgessoadjačearret	hvitvingesvartterne	valkosiipitiira	white-winged tern	Weißflügelseeschwalbe		Chlidonias leucopterus	čearret
+vilgesviroš	sandløper	pulmussirri	sanderling	Sanderling	correlimos tridáctilo, playerito blanco	Calidris alba	*viroš
+vilgesčalbmefiehta	hvitøyeand	ruskosotka	ferruginous duck	Moorente	porrón pardo	Aythya nyroca	fiehta
+vilgesčargecizáš	hvitkronespurv	juovapääsirkku	white-crowned sparrow	Dachsammer	chingolo coroniblanco	Zonotrichia leucophrys	
+vilgesčottacizáš	hvitstrupespurv	valkokurkkusirkku	white-throated sparrow	Weißkehlammer	chingolo gorjiblanco	Zonotrichia albicollis	cizáš
+vilgesčottačuohtegielaš	hvitstrupenattergal	kivikkosatakieli	white-throated robin	Weisskehlsänger, Weißkehlsänger	petirrojo de Irán	Irania gutturalis	čuohtegielaš
+vilgesčotteš	dauvnesle, daunesle, døvnesle	valkopeippi	white dead-nettle			Lamium album	
+vilgesčuonjá	eskimogås	eskimohanhi	Ross's goose	Zwergschneegans	ánsar de Ross	Anser rossii	čuonjá
+violasilbabeaiveloddi	aglajaperlemorvinge	orvokkihopeatäplä	dark green fritillary	Großer Perlmuttfalter, Großer Perlmutterfalter		Argynnis aglaja	beaiveloddi
+vuodjagusaguoppar	smørsopp	voitatti	slippery jack	Butterpilz		Suillus luteus	gusaguoppar
+vuoktalukti	hårstarr	hapsisara	hairlike sedge	Haarstielige Segge, Haarstiel-Segge		Carex capillaris	lukti
+vuoktaviđáš	småhavgras, småhavgress	merihapsikka	widgeon grass	Meeres-Salde, Strandsalde		Ruppia maritima	
+vuottasviroš	sandsnipe	kanadansirri	semipalmated sandpiper	Sandstrandläufer	correlimos semipalmeado, playerito enano	Calidris pusilla	
+vuovdebeaitagaš	breiflangre, bredflangre	lehtoneidonvaippa	broad-leaved helleborine	Breitblättrige Stendelwurz	heleborina de hojas anchas	Epipactis helleborine	
+vuovdedielkobeaiveloddi	rødflekket perlemorvinge	pursuhopeatäplä	pearl-bordered fritillary	Silberfleck-Perlmutterfalter, Veilchen Perlmutterfalter		Boloria euphrosyne	beaiveloddi
+vuovdeduvvá	skogdue	uuttukyyhky	stock dove	Hohltaube		Columba oenas	duvvá
+vuovdeeahppelmuorra	villeple, villapal	metsäomenapuu	European crab apple	Holzapfel, Wild-Apfel		Malus sylvestris	muorra
+vuovdeeamit	huldreblom	metsänemä	ghost orchid	Blattloser Widerbart		Epipogium aphyllum	eamit
+vuovdegiehpabeaiveloddi	fløyelsringvinge	metsänokiperhonen	arran brown	Weißbindiger Mohrenfalter		Erebia ligea	giehpabeaiveloddi
+vuovdegusasáhpal	småmarimjelle, skogmarimjelle	metsämaitikka	small cow-wheat	Wald-Wachtelweizen		Melampyrum sylvaticum	gusasáhpal
+vuovdehealva	russegras, russegress	lapinhilpi	wideleaf polargrass			Arctagrostis latifolia	
+vuovdeidni	viftejamne	keltalieko	trailing ground-pine	Gewöhnlicher Flachbärlapp, Gemeiner Flachbärlapp		Diphasiastrum complanatum	
+vuovdelahppu	gubbeskjegg	korpiluppo	witch's hair lichen			Alectoria sarmentosa	lahppu
+vuovdelukti	nubbestarr	korpisara	ryegrass sedge	Lolch-Segge		Carex loliacea	lukti
+vuovdenárva	maurarve	lehtoarho	three-veined sandwort	Dreinervige Nabelmiere, Wald-Nabelmiere		Moehringia trinervia	
+vuovderádná	skoggråurt	ahojäkkärä	woodland arctic cudweed			Omalotheca sylvatica	rádná
+vuovderávra	skogsivaks	korpikaisla	wood club-rush	Wald-Simse		Scirpus sylvaticus	rávra
+vuovdespeaisku	krattspissmus, vanlig spissmus	metsäpäästäinen	common shrew	Waldspitzmaus, Eurasische Waldspitzmaus	musaraña colicuadrada	Sorex araneus	
+vuovdesuorbmagoahti	skogkarse	metsälitukka	wavy bittercress	Wald-Schaumkraut		Cardamine flexuosa	suorbmagoahti
+vuovdevajálgeahtesnásti	skogforglemmegei	puistolemmikki	wood forget-me-not	Wald-Vergissmeinnicht	miosotis, nomeolvides	Myosotis sylvatica	vajálgeahtesnásti
+vuovssáfivli	flekkgrisøre	harjuhäränsilmä		Geflecktes Ferkelkraut		Hypochaeris maculata	
+vuovssámuorji	svenskemispel	euroopantuhkapensas	cotoneaster	Gewöhnliche Zwergmispel, Gewöhnliche Steinmispel		Cotoneaster integerrimus	muorji
+vuovssánjuovčča	oksetunge	rohtorasti	common bugloss	Gemeine Ochsenzunge, Gebräuchliche Ochsenzunge	argamala, buglosa	Anchusa officinalis	njuovčča
+váksalukti	blåstarr	vahasara	glaucous sedge	Blaugrüne Segge, Schlaffe Segge		Carex flacca	
+várrebeahci	bergfuru, alpefuru, buskfuru	vuorimänty	Swiss mountain pine	Bergkiefer		Pinus mugo	beahci
+várrecivzza	småsøte	hentokatkero	slender gentian	Zarter Haarschlund		Comastoma tenellum	*várrecivzza
+várredaŋas	blålyng	kurjenkanerva	blue mountain-heath			Phyllodoce caerulea	daŋas
+várredealggáš	smørtelg		lemon-scented fern	Bergfarn		Oreopteris limbosperma	
+várredealgi	fjell-lok	vuoriloikko	mountain bladderfern	Berg-Blasenfarn		Cystopteris montana	dealgi
+várrefiski	berggull			Ruten-Schöterich		Erysimum virgatum	
+várregazzabađvi	lapprublom	lapinkynsimö	Lapland whitlow-grass			Draba lactea	bađvi
+várrehorbmá	setermjølke	pohjanhorsma	Hornemann's willowherb			Epilobium hornemannii	horbmá
+várreidni	fjelljamne	tunturilieko	alpine clubmoss	Alpen-Flachbärlapp		Diphasiastrum alpinum	
+várrelastavizar	eikesanger	vuoriuunilintu	western Bonelli's warbler	Berglaubsänger	mosquitero papialbo	Phylloscopus bonelli	vizar
+várrelukti	kløftstarr	tundrasara	arctic marsh sedge			Carex holostoma	lukti
+várreruovdecizáš	sibirjernspurv	taigarautiainen	Siberian accentor	Bergbraunelle	acentor siberiano	Prunella montanella	ruovdecizáš
+várrevuonccis	berghøne	vuoripyy	chukar partridge	Chukarhuhn		Alectoris chukar	vuonccis
+ádjogoaskin	steppeørn	arokotka	steppe eagle	Steppenadler	águila esteparia	Aquila nipalensis	goaskin
+áhkáras	tyrihjelm, blå tyrihjelm, vanlig tyrihjelm	lehtoukonhattu				Aconitum septentrionale	*áhkáras
+áhpehirrát	dypvannsreke	pohjankatkarapu	northern prawn	Eismeergarnele		Pandalus borealis	
+áhpeággaras	havål	meriankerias	European conger	Meeraal	congrio común, congre safio	Conger conger	ággaras
+áigir	klåved	pensaskanerva		Deutsche Tamariske, Rispelstrauch		Myricaria germanica	
+áitealitsoadjá	sankthansblåvinge, rødflekket blåvinge	lehtosinisiipi	northern brown argus	Großer Sonnenröschen-Bläuling		Aricia artaxerxes	
+ájadielkobeaiveloddi	tors perlemorvinge	purohopeatäplä		Alpen-Perlmutterfalter		Boloria thore	beaiveloddi
+ájavuolpu	tromsmarikåpe, nordmarikåpe	harvahammaspoimulehti				Alchemilla borealis	vuolpu
+álpacihran	alpeseiler	alppikiitäjä	alpine swift	Alpensegler	vencejo real	Tachymarptis melba	*álpacihran
+álparuovdecizáš	alpejernspurv	alppirautiainen	alpine accentor	Alpenbraunelle	acentor alpino	Prunella collaris	*álparuovdecizáš
+čahran	nattravn	kehrääjä	European nightjar	Ziegenmelker, Nachtschwalbe	chotacabras europeo	Caprimulgus europaeus	
+čakčaloaŋka	høstvasshår	uposvesitähti	autumnal water-starwort	Herbst-Wasserstern		Callitriche hermaphroditica	
+čalbmeákta	brilleærfugl	silmälasihaahka	spectacled eider	Plüschkopfente	éider de anteojos	Somateria fischeri	ákta
+čarggesvizaraš	svarthetteparula	viirukerttuli	blackpoll warbler	Streifenwaldsänger	reinita estriada	Setophaga striata	
+čarggesšurrevizar	stripesanger	viirusirkkalintu	lanceolated warbler		buscarla lanceolada	Locustella lanceolata	
+českesalitsoadjá	tiriltungeblåvinge, vanlig blåvinge	hohtosinisiipi	common blue	Hauhechel-Bläuling		Polyommatus icarus	soadjá
+čiežadielkogobbá	sjuprikket marihøne	seitsenpistepirkko	seven-spot ladybird	Siebenpunkt-Marienkäfer, Siebenpunkt	mariquita	Coccinella septempunctata	
+čivhleruohtas	brunrot	syyläjuuri	common figwort	Knotige Braunwurz, Knoten-Braunwurz	escrofularia, hierba de san Pedro	Scrophularia nodosa	ruohtas
+čoabmamáhttu	fiskeigle	kalajuotikas				Piscicola geometra	
+čohkabađošviroš	spisshalesnipe	suippopyrstösirri	sharp-tailed sandpiper	Spitzschwanzstrandläufer		Calidris acuminata	*viroš
+čohkanjunčielkkis	lomvi	etelänkiisla	common murre	Trottellumme	arao común	Uria aalge	
+čohkkesbeaitagaš	rødflangre	tummaneidonvaippa	dark red helleborine	Braunrote Stendelwurz	heleborina rojo oscuro	Epipactis atrorubens	
+čohkkesduoršu	rødfotand	nokisorsa	American black duck	Dunkelente		Anas rubripes	duoršu
+čohkkesgonagasginttal	mørkkongslys	tummatulikukka	dark mullein	Schwarze Königskerze, Dunkle Königskerze		Verbascum nigrum	ginttal
+čuvgescihran	gråseiler	vaaleakiitäjä	pallid swift	Fahlsegler	vencejo pálido	Apus pallidus	cihran
+čuvjesbeaiveloddi	tistelsommerfugl	ohdakeperhonen	painted lady	Distelfalter		Vanessa cardui	beaiveloddi
+čáhceheavdni	vannedderkopp	vesihämähäkki	diving bell spider	Wasserspinne		Argyroneta aquatica	heavdni
+čáhcemáđir	myrmaure	rantamatara	marsh-bedstraw	Sumpf-Labkraut, Echtes Sumpf-Labkraut	galio palustre	Galium palustre	máđir
+čáhcenjahku	korsevjeblom	katkeravesirikko	eight-stamened waterwort	Wasserpfeffer-Tännel		Elatine hydropiper	*čáhcenjahku
+čáhppesbađošguškil	svarthalespove	mustapyrstökuiri	black-tailed godwit	Uferschnepfe	aguja colinegra	Limosa limosa	guškil
+čáhppesgulbmealbatrossa	svartbrynalbatross	mustakulma-albatrossi	black-browed albatross	Schwarzbrauenalbatros	albatros ceja negra, albatros ojeroso	Thalassarche melanophris	albatrossa
+čáhppesgálloskirri	rosenvarsler	mustaotsalepinkäinen	lesser grey shrike	Schwarzstirnwürger		Lanius minor	skirri
+čáhppesleaibi	svartor	tervaleppä	European black alder	Schwarz-Erle	aliso común	Alnus glutinosa	leaibi
+čáhppeslomot	svartburkne	tummaraunioinen	maidenhair spleenwort	Braunstieliger Streifenfarn		Asplenium trichomanes	
+čáhppesmearabáiski	svartehavsmåke	mustanmerenlokki	Mediterranean gull	Schwarzkopfmöwe	gaviota cabecinegra	Ichthyaetus melanocephalus	báiski
+čáhppesoaicizáš	svarthodespurv	mustapääsirkku	black-headed bunting	Kappenammer	escribano cabecinegro	Emberiza melanocephala	
+čáhppesoaiskávli	steppemåke	mustapäälokki	Pallas's gull	Fischmöwe	gavión cabecinegro	Ichthyaetus ichthyaetus	
+čáhppesvuovssámuorji	svartmispel					Cotoneaster niger	muorji
+čáhppesčottaruovdecizáš	svartstrupejernspurv	mustakurkkurautiainen	black-throated accentor	Schwarzkehlbraunelle	acentor gorginegro	Prunella atrogularis	ruovdecizáš
+šallesvuolpu	glattmarikåpe	lähteikköpoimulehti	smooth lady's mantle	Kahler Frauenmantel		Alchemilla glabra	vuolpu
+šibitboaru	kuklegg	nautapaarma		Rinderbremse		Tabanus bovinus	boaru
+šiervvesvihti	granntjernaks	hentovita	lesser pondweed	Gewöhnliches Zwerg-Laichkraut		Potamogeton pusillus	*vihti
+šilljobiikasiepman	sprikepiggfrø	kyläsirkunjyvä	European stickseed	Kletten-Igelsame		Lappula squarrosa	biikasiepman
+šilljodáđir	greintungras, greintungress, tungras	pihatatar	yard knotweed	Vogel-Knöterich		Polygonum aviculare	
+šilljojohtti	tunbalderbrå					Lepidotheca suaveolens	johtti
+šilljokrássa	tettkarse	ratakrassi	common pepperweed	Dichtblütige Kresse		Lepidium densiflorum	*šilljokrássa
+šilljosuoidni	tunrapp	kylänurmikka	annual meadow grass	Einjähriges Rispengras, Einjährige Rispe		Poa annua	suoidni
+šluppotgieddespábba	stubbeskjellsopp	koivunkantosieni	sheathed woodtuft	Gemeines Stockschwämmchen		Kuehneromyces mutabilis	gieddespábba
+šluppotlukti	flaskestarr	pullosara	bottle sedge	Schnabel-Segge		Carex rostrata	lukti
+šovkeslukti	bleikstarr, blekstarr	kalvassara	pale sedge	Bleiche Segge		Carex pallescens	lukti
+šovkkesdeadjarássi	bleikveronika, blekveronika, glattveronika	orvontädyke	thymeleaf speedwell	Quendel-Ehrenpreis, Thymina-Ehrenpreis		Veronica serpyllifolia	
+šákkošrássi	ålegras, ålegress	meriajokas	seawrack	Gewöhnliches Seegras, Echtes Seegras		Zostera marina	rássi

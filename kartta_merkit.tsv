@@ -1,0 +1,55 @@
+# Merkinnät paikoille, jotka ovat jo kartalla (ei toista pistettä): perinteiset paikat, perintökohteet ja puistojen omat sivut.
+# Lähteet: Museovirasto, RKY (CC BY 4.0); Riksantikvaren, Kulturmiljøer (NLOD 2.0); Wikidata (CC0). Aineistosta on valittu osa.
+# Ei tekstiä eikä linkkiä haudoista tai pyhistä paikoista.
+# merkki	nimi	laji	lon	lat	linkki
+aita	Sállevárri	tunturi	25.8947	68.4908	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2130
+aita	Gárdemaras	tunturi	27.2118	69.8080	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2130
+aita	Hánnomaras	metsa	27.6046	69.5752	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2130
+aita	Čohkavárri	tunturi	27.3993	69.8243	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2130
+aita	Báđošoaivi	tunturi	26.5241	69.8575	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2130
+aita	Erttetvárri	tunturi	26.6839	69.7980	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2130
+aita	Ristenašoaivi	tunturi	26.3036	69.4711	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2130
+kausikyla	Neahčil	kyla	23.5787	68.6050	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5213
+kausikyla	Bievrrašjávri	jarvi	23.8075	68.7242	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5213
+kausikyla	Gálggojávri	jarvi	24.1088	68.7212	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5213
+kausikyla	Bealdovuopmi	kyla	24.1951	68.3830	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=4260
+kausikyla	Boaresmárkan	kyla	22.2917	68.4883	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5261
+inari	Stuorrâ Piälbáájävri	jarvi	27.0983	68.9477	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5216
+inari	Kuáskimjáávráš	jarvi	26.7098	68.9362	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5216
+inari	Njollânjargâ	talo	28.0077	68.6731	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5216
+inari	Čaarmâluobâl	jarvi	28.1173	68.7896	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5216
+koltta	Čeavetjávri	kyla	28.5863	69.5050	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2132
+koltta	Njellim	kyla	28.3057	68.8471	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2132
+koltta	Kolmâsjävri	jarvi	28.1991	68.5766	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2132
+asutus	Dálvadas	kyla	26.1909	69.7633	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5243
+asutus	Fállejohka	joki	27.5608	69.7048	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2169
+asutus	Rávdoskáidi	talo	27.1379	69.4793	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2169
+asutus	Lismá	kyla	25.4812	68.3717	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5214
+asutus	Burdnomohkki	kyla	27.0576	68.2260	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5242
+asutus	Mierašluoppal	kyla	27.2108	69.5903	https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2169
+koltta	Sää'msijdd	kyla	29.3746	69.6887	https://www.kulturminnesok.no/kart/?id=k14
+ymparisto	Ivgobahta	kyla	20.2677	69.3908	https://www.kulturminnesok.no/kart/?id=k458
+ymparisto	Olmmáivággi	kyla	20.5474	69.5322	https://www.kulturminnesok.no/kart/?id=k459
+ymparisto	Skárfvággi	kyla	20.6300	69.5185	https://www.kulturminnesok.no/kart/?id=k459
+ymparisto	Davit Lenesjávri	jarvi	19.7676	68.4622	https://www.kulturminnesok.no/kart/?id=k463
+ymparisto	Ráisávži	laakso	21.4810	69.4702	https://www.kulturminnesok.no/kart/?id=k453
+paikka	Spittá	saari	21.6312	70.0207	
+perinto	Ceavccageađgi	kyla	29.0097	70.1305	
+perinto	Guovžžabiedju	muu	30.4590	70.2626	
+perinto	Gárgu	kyla	20.5676	69.7886	
+linkki	Gálddoaivvi meahcceguovlu	suojelu	28.5782	69.7649	https://www.luontoon.fi/fi/kohteet/kaldoaivin-eramaa
+linkki	Geavu luonddumeahcci	suojelu	26.8476	69.6995	https://www.luontoon.fi/fi/kohteet/kevon-luonnonpuisto
+linkki	Báišduoddara meahcceguovlu	suojelu	26.8881	69.3552	https://www.luontoon.fi/fi/kohteet/paistunturin-eramaa
+linkki	Muotkeduoddara meahcceguovlu	suojelu	26.5384	69.1606	https://www.luontoon.fi/fi/kohteet/muotkatunturin-eramaa
+linkki	Malla luonddumeahcci	suojelu	20.6140	69.0658	https://www.luontoon.fi/fi/kohteet/mallan-luonnonpuisto
+linkki	Giehtaruohttasa meahcceguovlu	suojelu	21.9948	68.7894	https://www.luontoon.fi/fi/kohteet/kasivarren-eramaa
+linkki	Bievrrašjávrri meahcceguovlu	suojelu	23.8096	68.6774	https://www.luontoon.fi/fi/kohteet/poyrisjarven-eramaa
+linkki	Leammi álbmotmeahcci	suojelu	25.8719	68.6119	https://www.luontoon.fi/fi/kohteet/lemmenjoen-kansallispuisto
+linkki	Darvvatvárri meahcceguolu	suojelu	22.7277	68.5715	https://www.luontoon.fi/fi/kohteet/tarvantovaaran-eramaa
+linkki	Čaarmâuáivái meccikuávlu	suojelu	28.3539	68.7137	https://www.luontoon.fi/fi/kohteet/tsarmitunturin-eramaa
+linkki	Várnjargga álbmotmeahcci	suojelu	29.6535	70.4174	https://www.norgesnasjonalparker.no/nasjonalparker/varangerhalvoya/
+linkki	Ráissa álbmotmeahcci	suojelu	21.9786	69.2006	https://www.norgesnasjonalparker.no/nasjonalparker/reisa/
+linkki	Báhčaveaji álbmotmeahcci	suojelu	28.9507	69.0877	https://www.norgesnasjonalparker.no/nasjonalparker/ovre-pasvik/
+linkki	Anárjoga álbmotmeahcci	suojelu	24.6427	68.8290	https://www.norgesnasjonalparker.no/nasjonalparker/anarjohka/
+linkki	Urho Kekkos aalmuglâšmecci	suojelu	28.7362	68.1176	https://www.luontoon.fi/fi/kohteet/urho-kekkosen-kansallispuisto
+linkki	Vääččir meccikuávlu	suojelu	29.3056	69.4840	https://www.luontoon.fi/fi/kohteet/vatsarin-eramaa

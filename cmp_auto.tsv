@@ -546,7 +546,7 @@ ealáhusdárbu	N	elintarve	ealáhus + dárbu	177
 ealáhusgažaldat	N	elinkysymys	ealáhus + gažaldat	107
 ealáhusgealbu	N	elinkelpoisuus	ealáhus + gealbu	426
 ealáhusjoavku	N	elinkeinoryhmä	ealáhus + joavku	97
-ealáhusovddidanbargu	N	elinkeinoyhteistyö	ealáhus + ovddidanbargu	11
+ealáhusovddidanbargu	N	elinkeinojen kehittämistyö	ealáhus + ovddidanbargu	11
 ealáhusovttasbargu	N	elinkeinoyhteistyö	ealáhus + ovttasbargu	11
 ealáhusprográmma	N	elinkeino-ohjelma	ealáhus + prográmma	10
 ealáhusviidodat	N	elinalue	ealáhus + viidodat	208
@@ -871,7 +871,7 @@ giellanággu	N	kieliriita	giella + nággu	75
 giellaoahpaheapmi	N	kielioppi	giella + oahpaheapmi	600
 giellaoassi	N	kieliryhmä	giella + oassi	311
 giellaolmmoš	N	kielimies	giella + olmmoš	123
-giellaovddidanbargu	N	kieliyhteistyö	giella + ovddidanbargu	96
+giellaovddidanbargu	N	kielen kehittämistyö	giella + ovddidanbargu	96
 giellasearvvuš	N	kieliyhteisö	giella + searvvuš	46
 giellaservodat	N	kieliyhteisö	giella + servodat	46
 giellaváttisvuohta	N	kieliongelma	giella + váttisvuohta	33
@@ -2347,7 +2347,7 @@ skuvlamáksu	N	koulumaksu	skuvla + máksu	63
 skuvlaolmmoš	N	koulumies	skuvla + olmmoš	198
 skuvlaolmmái	N	koulumies	skuvla + olmmái	198
 skuvlaortnet	N	koulujärjestelmä	skuvla + ortnet	770
-skuvlaovddidanbargu	N	kouluyhteistyö	skuvla + ovddidanbargu	134
+skuvlaovddidanbargu	N	koulun kehittämistyö	skuvla + ovddidanbargu	134
 skuvlaovdáneapmi	N	koulukehitys	skuvla + ovdáneapmi	10
 skuvlaođastus	N	koulu-uudistus	skuvla + ođastus	446
 skuvlaplána	N	koulusuunnitelma	skuvla + plána	521

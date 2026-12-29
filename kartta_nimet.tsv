@@ -1,0 +1,12 @@
+# Pohjoissaamen nimiä, joita Maanmittauslaitoksen aineistossa ei ole. kartta_data.py lisää ne inarin- ja koltansaamen nimien rinnalle.
+# Paikka tunnistetaan suomen nimestä, lajista ja sijainnista. Lähteet: Wikidata (CC0) ja nimen käyttö pohjoissaamen teksteissä.
+# suomi	laji	lon	lat	pohjoissaame
+Ukonsaari	saari	27.8507	68.9228	Ádjásuolu
+Nellim	kyla	28.3058	68.8470	Njellim
+Juutuanjoki	joki	26.8660	68.8707	Juvdujohka
+Opukasjärvi	jarvi	28.4548	69.6083	Hahpatjávri
+Nitsijärvi	jarvi	28.0290	69.2552	Njižžejávri
+Hautuumaasaari	saari	27.2775	68.9469	Hávdeeanasuolu
+Vanha Hautuumaasaari	saari	27.1923	68.9301	Jámešsuolu
+Vätsärin erämaa-alue	suojelu	-	-	Váhčira meahcceguovlu
+Urho Kekkosen kansallispuisto	suojelu	-	-	Urho Kekkonen álbmotmeahcci

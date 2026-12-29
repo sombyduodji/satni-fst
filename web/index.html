@@ -6,7 +6,7 @@
        WebAssembly, puhepalvelu api-giellalt.uit.no. Sama sivu toimii GitHub Pagesissa, Android-sovelluksessa
        (appassets.androidplatform.net) ja työpöytäsovelluksessa (satni://app). Tyylit inline-sallittuina: näkymät
        asettavat värit style-attribuutteina (--tc, --tb). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob: https://sombyduodji.github.io/satni-audio/ https://sombyduodji.github.io/satni-audio-sme/; connect-src 'self' blob: https://api-giellalt.uit.no https://sombyduodji.github.io/satni-audio/ https://sombyduodji.github.io/satni-audio-sme/ https://satni-beta.somby.fi/satni-channel.js; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob: https://sombyduodji.github.io/satni-audio/ https://sombyduodji.github.io/satni-audio-sme/; connect-src 'self' blob: https://api-giellalt.uit.no https://sombyduodji.github.io/satni-audio/ https://sombyduodji.github.io/satni-audio-sme/ https://sombyduodji.github.io/satni-audio-beta/ https://satni-beta.somby.fi/satni-channel.js; object-src 'none'; base-uri 'none'; form-action 'self'">
   <!-- Ei selaimen konekäännöstä (käyttäjä 2026-11-20): Chrome ja Firefox tarjosivat sivun kääntämistä, mikä muuttaisi
        myös saamen sanat ja taivutusmuodot. Käyttöliittymä on jo omalla kielellään (fi/nb). -->
   <meta name="google" content="notranslate">
@@ -82,6 +82,8 @@
         <a class="home-link" href="./" data-i18n-title="home"><img src="icons/icon-192.png" alt="" class="menu-logo"></a>
         <a class="home-link menu-name" href="./" data-i18n-title="home">Sátni FST</a>
       </div>
+      <!-- Sápmi (kartta.js, käyttäjä 27.12.): paikat kartalla saameksi -->
+      <button type="button" id="sapmi-open" class="sapmi-open"><span class="sc-kuva" aria-hidden="true"></span><span class="sc-ala"><span class="sc-tausta" aria-hidden="true"></span><span class="sc-t"><b lang="se">Sápmi</b><small>Paikat kartalla saameksi</small></span><span class="sc-go" aria-hidden="true">›</span></span><span class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span></span></button>
       <!-- Historia ja suosikit välilehtinä: lista ei työnnä toimintoja (asetukset, palaute, tuki) näytön alle -->
       <div class="menu-tabs" role="tablist">
         <button type="button" role="tab" id="menu-tab-history" data-mtab="history" aria-controls="menu-history" aria-selected="true" data-i18n="history">Historia</button>
@@ -128,6 +130,7 @@
         <div id="examples" class="chips"></div>
       </section>
 
+      <p id="found-in" class="muted found-in" hidden></p>
       <div id="results" class="chips results" hidden></div>
       <!-- Tarkoititko: sama sana saamen erikoiskirjaimin (app.js: didYouMean) -->
       <div id="did-you-mean" class="did-you-mean" hidden></div>
@@ -141,6 +144,8 @@
                  (käyttäjä 2026-11-25); sulut ja erottimet CSS:stä -->
             <div class="word-head">
               <h1 id="lemma" role="button" tabindex="0"></h1>
+              <!-- Paikannimi: nuppineula sanan perässä avaa kartan (kartta.js) -->
+              <button type="button" id="map-btn" class="map-btn" hidden></button>
               <div id="word-sub" class="word-sub">
                 <span id="pos-badge" class="badge"></span>
                 <p id="der-of-line" class="der-of-line" hidden></p>
@@ -231,9 +236,10 @@
 
   <!-- Ensimmäinen käynnistys: käyttöliittymän kieli (app.js: showFirstRun) -->
   <dialog id="first-run" class="first-run">
-    <h2>Sátni FST</h2>
+    <div id="first-run-1"><h2>Sátni FST</h2>
     <p>Valitse kieli · Velg språk · Choose language</p>
-    <div id="first-run-lang" class="first-run-lang"></div>
+    <div id="first-run-lang" class="first-run-lang"></div></div>
+    <div id="first-run-2" class="kl-first" hidden></div>
   </dialog>
 
   <!-- Aloitussivun ohje (ennen aloitussivulla, 2026-12-04 Ohjeet-painikkeen takana) -->
@@ -445,17 +451,17 @@
       <div class="set-page" data-page="main">
         <h3 class="set-h" data-i18n="setGeneral">Yleiset</h3>
         <div class="set-card">
-<button type="button" class="set-nav" data-go="look"><span class="set-ico" aria-hidden="true">🌐</span><span class="set-txt"><b data-i18n="setLook"></b><small id="sum-look"></small></span><span class="chev" aria-hidden="true">›</span></button>
-<button type="button" class="set-nav" data-go="card"><span class="set-ico" aria-hidden="true">📖</span><span class="set-txt"><b data-i18n="setCard"></b><small id="sum-card"></small></span><span class="chev" aria-hidden="true">›</span></button>
-<button type="button" class="set-nav" data-go="sound"><span class="set-ico" aria-hidden="true">🔊</span><span class="set-txt"><b data-i18n="setSound"></b><small id="sum-sound"></small></span><span class="chev" aria-hidden="true">›</span></button>
-<button type="button" class="set-nav" data-go="langs"><span class="set-ico" aria-hidden="true">🗣️</span><span class="set-txt"><b data-i18n="setLangs"></b><small id="sum-langs"></small></span><span class="chev" aria-hidden="true">›</span></button>
-<button type="button" class="set-nav" data-go="tools"><span class="set-ico" aria-hidden="true">🧰</span><span class="set-txt"><b data-i18n="setTools"></b><small id="sum-tools"></small></span><span class="chev" aria-hidden="true">›</span></button>
+<button type="button" class="set-nav" data-go="langs"><span class="set-ico on-kuva" aria-hidden="true"><img src="kuvat/osiot/kielet.webp" alt="" width="144" height="144" decoding="async"></span><span class="set-txt"><b data-i18n="setLangs"></b><small id="sum-langs"></small></span><span class="chev" aria-hidden="true">›</span></button>
+<button type="button" class="set-nav" data-go="look"><span class="set-ico on-kuva" aria-hidden="true"><img src="kuvat/osiot/ulkoasu.webp" alt="" width="144" height="144" decoding="async"></span><span class="set-txt"><b data-i18n="setLook"></b><small id="sum-look"></small></span><span class="chev" aria-hidden="true">›</span></button>
+<button type="button" class="set-nav" data-go="card"><span class="set-ico on-kuva" aria-hidden="true"><img src="kuvat/osiot/kortti.webp" alt="" width="144" height="144" decoding="async"></span><span class="set-txt"><b data-i18n="setCard"></b><small id="sum-card"></small></span><span class="chev" aria-hidden="true">›</span></button>
+<button type="button" class="set-nav" data-go="sound"><span class="set-ico on-kuva" aria-hidden="true"><img src="kuvat/osiot/aani.webp" alt="" width="144" height="144" decoding="async"></span><span class="set-txt"><b data-i18n="setSound"></b><small id="sum-sound"></small></span><span class="chev" aria-hidden="true">›</span></button>
+<button type="button" class="set-nav" data-go="tools"><span class="set-ico on-kuva" aria-hidden="true"><img src="kuvat/osiot/tyokalut.webp" alt="" width="144" height="144" decoding="async"></span><span class="set-txt"><b data-i18n="setTools"></b><small id="sum-tools"></small></span><span class="chev" aria-hidden="true">›</span></button>
         </div>
         <h3 class="set-h" data-i18n="setMore">Lisää</h3>
         <div class="set-card">
-<button type="button" class="set-nav" data-go="omat"><span class="set-ico" aria-hidden="true">🔖</span><span class="set-txt"><b data-i18n="setOmat"></b><small id="sum-omat"></small></span><span class="chev" aria-hidden="true">›</span></button>
-<button type="button" class="set-nav" data-go="history"><span class="set-ico" aria-hidden="true">🕘</span><span class="set-txt"><b data-i18n="setHistory"></b><small id="sum-history"></small></span><span class="chev" aria-hidden="true">›</span></button>
-<button type="button" class="set-nav" data-go="backup"><span class="set-ico" aria-hidden="true">💾</span><span class="set-txt"><b data-i18n="setBackup"></b><small id="sum-backup"></small></span><span class="chev" aria-hidden="true">›</span></button>
+<button type="button" class="set-nav" data-go="omat"><span class="set-ico on-kuva" aria-hidden="true"><img src="kuvat/osiot/omat.webp" alt="" width="144" height="144" decoding="async"></span><span class="set-txt"><b data-i18n="setOmat"></b><small id="sum-omat"></small></span><span class="chev" aria-hidden="true">›</span></button>
+<button type="button" class="set-nav" data-go="history"><span class="set-ico on-kuva" aria-hidden="true"><img src="kuvat/osiot/historia.webp" alt="" width="144" height="144" decoding="async"></span><span class="set-txt"><b data-i18n="setHistory"></b><small id="sum-history"></small></span><span class="chev" aria-hidden="true">›</span></button>
+<button type="button" class="set-nav" data-go="backup"><span class="set-ico on-kuva" aria-hidden="true"><img src="kuvat/osiot/varmuus.webp" alt="" width="144" height="144" decoding="async"></span><span class="set-txt"><b data-i18n="setBackup"></b><small id="sum-backup"></small></span><span class="chev" aria-hidden="true">›</span></button>
         </div>
         <div class="set-card">
           <button type="button" class="set-nav" id="settings-about"><span class="set-ico" aria-hidden="true">ℹ️</span><span class="set-txt"><b data-i18n="setAbout"></b><small id="sum-about"></small></span><span class="chev" aria-hidden="true">›</span></button>
@@ -471,8 +477,6 @@
         </div>
       </div>
       <div class="set-page" data-page="look" hidden>
-        <h3 class="set-h" data-i18n="uiLanguage">Käyttöliittymän kieli</h3>
-        <div class="set-card set-pad"><div id="drawer-lang" class="lang-switch seg-full" role="radiogroup" data-i18n-aria="uiLanguage"></div></div>
         <h3 class="set-h" data-i18n="theme">Teema</h3>
         <div class="set-card set-pad">
           <div id="theme-seg" class="seg-ctl" role="radiogroup" data-i18n-aria="theme">
@@ -517,57 +521,36 @@
             <input type="checkbox" class="switch" role="switch" id="grade-underline"></label>
         </div>
         <!-- Äänet ja lataukset omalla sivullaan (QoL 11.12.) -->
-        <div class="set-card"><button type="button" class="set-nav" data-go="sound"><span class="set-ico" aria-hidden="true">🔊</span><span class="set-txt"><b data-i18n="setSound"></b><small data-i18n="soundLinkD"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
+        <div class="set-card"><button type="button" class="set-nav" data-go="sound"><span class="set-ico on-kuva" aria-hidden="true"><img src="kuvat/osiot/aani.webp" alt="" width="144" height="144" decoding="async"></span><span class="set-txt"><b data-i18n="setSound"></b><small data-i18n="soundLinkD"></small></span><span class="chev" aria-hidden="true">›</span></button></div>
       </div>
       <div class="set-page" data-page="langs" hidden>
-        <p class="set-intro" data-i18n="extraLangsHint"></p>
-        <div class="set-card">
-          <div id="extra-langs" class="extra-langs"></div>
-        </div>
-        <!-- Muiden kielten näkymä sanakortilla (käyttäjä 2026-11-30): laaja (rivi per kieli) tai tiivis (yksi rivi) -->
-        <h3 class="set-h" data-i18n="extraViewTitle">Muut kielet sanakortilla</h3>
-        <div class="set-card set-pad">
-          <div id="extraview-seg" class="seg-ctl" role="radiogroup" data-i18n-aria="extraViewTitle">
-            <button role="radio" data-xview="full" data-i18n="extraViewFull">Laaja</button>
-            <button role="radio" data-xview="compact" data-i18n="extraViewCompact">Tiivis</button>
-          </div>
-          <p class="set-note" data-i18n="extraViewNote"></p>
-        </div>
+        <h3 class="set-h" data-i18n="klUi">Valikot ja painikkeet</h3>
+        <div class="set-card"><button type="button" id="kl-ui-now" aria-describedby="kl-ui-note" class="kl-row kl-ui" aria-expanded="false" aria-controls="kl-ui-list"></button>
+          <div id="kl-ui-list" class="set-pad" hidden><div id="drawer-lang" class="lang-switch seg-full" role="radiogroup" data-i18n-aria="uiLanguage"></div></div></div>
+        <p class="set-note" id="kl-ui-note" data-i18n="klUiNote">Myös Sanastot, Harjoitus ja Pelit käyttävät tätä kieltä.</p>
+        <h3 class="set-h" data-i18n="klYour">Haku- ja käännöskielet</h3>
+        <div class="set-card" id="kl-major"></div>
+        <h3 class="set-h" data-i18n="klSami">Saamen kielet</h3>
+        <div class="set-card" id="kl-sami"></div>
+        <h3 class="set-h" data-i18n="klMoreTr">Lisää käännöksiä</h3>
+        <div class="set-card" id="kl-mt"></div>
+        <!-- Muiden kielten näkymä sanakortilla (käyttäjä 2026-11-30, 26.12. ymmärrettävämmäksi): kaksi vaihtoehtoa, kummassakin esimerkki (kielet.js) -->
+        <h3 class="set-h" id="extraview-h" data-i18n="extraViewTitle">Näin muut kielet näkyvät sanakortilla</h3>
+        <div class="set-card" id="extraview-seg" role="radiogroup" aria-labelledby="extraview-h"></div>
         <!-- Kokeelliset käännökset kieliluettelon alla (käyttäjä 2026-11-21: samaan paikkaan kuin muut kielet) -->
         <p class="set-beta-note" data-i18n="experimentalHint"></p>
         <section id="experimental-section" class="experimental">
           <div class="set-card">
           <div class="toggle-list">
-            <div id="skolt-exp" class="extra-langs"></div>
-            <label class="switch-row" id="exp-deumt-row">
-              <span class="switch-text"><span class="set-title"><span data-i18n="expDeuMt">Saksa</span><span class="beta-tag">BETA</span></span>
-                <span class="muted small" data-i18n="expDeuMtDesc"></span></span>
-              <input type="checkbox" class="switch" role="switch" data-exp="deuMt">
-            </label>
-            <label class="switch-row" id="exp-pair-row">
-              <span class="switch-text"><span class="set-title"><span data-i18n="expPair">Sanaparit haussa</span><span class="beta-tag">BETA</span></span>
+            <label class="kl-row" id="exp-pair-row">
+              <span class="kl-t"><span class="set-title"><span data-i18n="expPair">Sanaparit haussa</span><span class="beta-tag">BETA</span></span>
                 <span class="muted small" data-i18n="expPairDesc"></span></span>
-              <input type="checkbox" class="switch" role="switch" data-exp="pair">
+              <input type="checkbox" class="kl-box" data-exp="pair">
             </label>
-            <label class="switch-row" id="exp-tabletr-row">
-              <span class="switch-text"><span class="set-title"><span data-i18n="expTableTr">Taivutusmuotojen käännökset</span><span class="beta-tag">BETA</span></span>
+            <label class="kl-row" id="exp-tabletr-row">
+              <span class="kl-t"><span class="set-title"><span data-i18n="expTableTr">Taivutusmuotojen käännökset</span><span class="beta-tag">BETA</span></span>
                 <span class="muted small" data-i18n="expTableTrDesc"></span></span>
-              <input type="checkbox" class="switch" role="switch" data-exp="tableTr">
-            </label>
-            <label class="switch-row" id="exp-apertium-row">
-              <span class="switch-text"><span class="set-title"><span data-i18n="expApertium">Norjannokset konekäännöksenä</span><span class="beta-tag">BETA</span></span>
-                <span class="muted small" data-i18n="expApertiumDesc"></span></span>
-              <input type="checkbox" class="switch" role="switch" data-exp="apertium">
-            </label>
-            <label class="switch-row" id="exp-pivotfin-row">
-              <span class="switch-text"><span class="set-title"><span data-i18n="expPivotFin">Suomennosehdotukset</span><span class="beta-tag">BETA</span></span>
-                <span class="muted small" data-i18n="expPivotFinDesc"></span></span>
-              <input type="checkbox" class="switch" role="switch" data-exp="pivotFin">
-            </label>
-            <label class="switch-row" id="exp-engmt-row" hidden>
-              <span class="switch-text"><span class="set-title"><span data-i18n="expEngMt">English machine translations</span><span class="beta-tag">BETA</span></span>
-                <span class="muted small" data-i18n="expEngMtDesc"></span></span>
-              <input type="checkbox" class="switch" role="switch" data-exp="engMt">
+              <input type="checkbox" class="kl-box" data-exp="tableTr">
             </label>
           </div>
           </div>
@@ -586,14 +569,14 @@
               <span class="muted small" data-i18n="letterRowDesc"></span></span>
               <input type="checkbox" class="switch" role="switch" id="letterrow-toggle"></label>
             <label class="switch-row" id="exp-ocr-row" hidden>
-              <span class="switch-text"><span class="set-title"><span data-i18n="expOcr">Valokuvahaku</span></span>
+              <span class="switch-text"><span class="set-title"><span data-i18n="expOcr">Valokuvahaku</span><span class="beta-tag" lang="en">BETA</span></span>
                 <span class="muted small" data-i18n="expOcrDesc"></span></span>
               <input type="checkbox" class="switch" role="switch" data-exp="ocr">
             </label>
             <!-- Valokuvahaun kielet (app.js: renderOcrOpts): kuvan lisäkielet ja käännöskielet, näkyy kun haku on päällä -->
             <div id="ocr-opts" class="ocr-opts" hidden></div>
             <label class="switch-row" id="exp-lause-row">
-              <span class="switch-text"><span class="set-title"><span data-i18n="lauseTitle">Lausekääntäjä</span></span>
+              <span class="switch-text"><span class="set-title"><span data-i18n="lauseTitle">Lausekääntäjä</span><span class="beta-tag" lang="en">BETA</span></span>
                 <span class="muted small" data-i18n="expLauseDesc"></span></span>
               <input type="checkbox" class="switch" role="switch" data-exp="lause">
             </label>
@@ -718,9 +701,25 @@
     <div id="sanasto-body" class="sanasto-body"></div>
   </div>
 
+  <!-- Sápmi (kartta.js): kartta ja Karttapeli -->
+  <div id="sapmi-view" class="sanasto-view sapmi-view" hidden>
+    <div class="sanasto-head">
+      <span id="sapmi-tausta" class="sapmi-tausta" aria-hidden="true"></span>
+      <button type="button" class="chip-btn" id="sapmi-back" data-i18n-aria="back">←</button>
+      <span id="sapmi-ico" class="st-ico head-ico on-kuva" aria-hidden="true"><img src="kuvat/osiot/paikat.webp" alt="" width="34" height="34" decoding="async"></span>
+      <h2 id="sapmi-title" lang="se">Sápmi</h2>
+      <span id="sapmi-pills" class="peli-meta-head"></span>
+      <button type="button" id="sapmi-play" class="sapmi-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.6 8.6h.01M15.4 8.6h.01M12 12h.01M8.6 15.4h.01M15.4 15.4h.01" stroke-width="2.6"/></svg><span>Pelaa</span></button>
+      <button type="button" class="chip-btn" id="sapmi-set" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.8H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.8-1.2V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.8h.1a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.2 1.1z"/></svg></button>
+    </div>
+    <div class="stripe"><span></span><span></span><span></span><span></span></div>
+    <div id="sapmi-body" class="sapmi-body"></div>
+  </div>
+
   <!-- Kielioppi (kielioppi.js): taivutus ja astevaihtelu, avautuvat Sanastojen etusivulta; toistaiseksi vain DEV -->
   <div id="kielioppi-view" class="sanasto-view kielioppi-view" hidden>
     <div class="sanasto-head">
+      <span id="kg-ico" class="st-ico head-ico on-kuva" aria-hidden="true"></span>
       <h2 id="kg-title">Taivutus</h2>
       <button type="button" class="report-icon" id="kg-report" data-i18n-title="reportError" data-i18n-aria="reportError"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4.5 3.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M12 7.5v4"/><circle cx="12" cy="14.2" r=".6" fill="currentColor"/></svg></button>
       <button type="button" class="chip-btn" id="kg-close" data-i18n="close">Sulje</button>
@@ -732,7 +731,7 @@
 
   <div id="lause-view" class="lause-view" hidden>
     <div class="lause-head">
-      <h2 data-i18n="lauseTitle">Lausekääntäjä</h2>
+      <h2><span data-i18n="lauseTitle">Lausekääntäjä</span> <span class="beta-tag" lang="en">BETA</span></h2>
       <button type="button" class="chip-btn lause-help" id="lause-help" aria-haspopup="dialog" data-i18n-aria="helpBtn" data-i18n-title="helpBtn">?</button>
       <button type="button" class="chip-btn" id="lause-close" data-i18n="close">Sulje</button>
     </div>
@@ -801,6 +800,7 @@
       <div id="ocr-photo" class="ocr-photo"></div>
       <div class="ocr-empty">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <h2 class="ocr-title"><span data-i18n="expOcr">Valokuvahaku</span> <span class="beta-tag" lang="en">BETA</span></h2>
         <p data-i18n="ocrIntro"></p>
       </div>
       <!-- Tekstin tunnistus ja sanojen haku käynnissä: pyörivä kehä kuvan keskellä (app.js: setOcrBusy) -->
@@ -876,6 +876,7 @@
 
   <script src="vendor/sql-wasm.js"></script>
   <script src="i18n.js"></script>
+  <script src="kielet.js"></script>
   <script src="app.js"></script>
   <script src="lauseet.js"></script>
   <script src="lauseet-nb.js"></script>
@@ -885,7 +886,9 @@
   <script src="lauseet-nob.js"></script>
   <script src="lauseet-se.js"></script>
   <script src="sanastot.js"></script>
+  <script src="kartta.js"></script>
   <script src="harjoitus.js"></script>
+  <script src="kuvapeli.js"></script>
   <script src="minipeli.js"></script>
   <script src="peli2.js"></script>
   <script src="tarkistettavat.js"></script>
@@ -895,8 +898,12 @@
   <script src="kielioppi.js"></script>
   <script src="aloitus.js"></script>
   <script src="qr.js"></script>
+  <script src="aanitiedostot.js"></script>
   <script src="omat.js"></script>
   <script src="aanipaketit.js"></script>
+  <script src="aanikorjaukset.js"></script>
+  <script src="listaaanet.js"></script>
+  <script src="aanitarkistus.js"></script>
   <script src="varmuuskopio.js"></script>
   <script src="ohje-data.js"></script>
   <script src="ohje.js"></script>

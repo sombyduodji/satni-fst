@@ -127,7 +127,7 @@ def rows(src):
     return base_rows, fin_rows
 
 
-# Kaikki johdokset sanoille, joilta puuttuu suomennos tai norjannos (2026-11-24, käyttäjä: "johdos sanasta X"
+# Kaikki johdokset sanoille, joilta puuttuu suomennos tai norjannos (2026-11-24, käyttäjä
 # sanakorttiin, kun käännöstä ei ole). Vain varmat: analysaattorin perusmuotojäsennys (ei yhdyssanaa, ei virhettä),
 # lähin pohjasana (vähiten Der-vaiheita) yksiselitteinen, pohjasana on sanakirjassa eikä ole sana itse.
 LEMMA_TAIL = {"V": ("+Inf",), "N": ("+Sg+Nom",), "A": ("+Sg+Nom", "+Attr"), "Adv": ("+Adv",)}

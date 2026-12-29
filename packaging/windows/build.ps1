@@ -25,6 +25,9 @@ New-Item -ItemType Directory -Force $Src | Out-Null
 # Only the files the app needs, like build_qt_exe.sh
 foreach ($f in @("satni_desktop.py", "desktop_files.py", "tts.py", "version.py", "sami_icon.ico")) { Copy-Item (Join-Path $Repo $f) $Src }
 Copy-Item -Recurse (Join-Path $Repo "web") (Join-Path $Src "web")
+# Sounds that the user downloads in the app (web\aani-lataukset.json) stay out once their address is set
+$Dl = Get-Content -Raw -Encoding UTF8 (Join-Path $Repo "web\aani-lataukset.json") | ConvertFrom-Json
+if ($Dl.osoite) { foreach ($d in $Dl.pois) { Remove-Item -Recurse -Force (Join-Path $Src ("web\" + $d.Replace("/", "\"))) } }
 
 # Own Python environment with pinned build tools. Windows PowerShell treats a native program's stderr as an
 # error, so pip and PyInstaller run through cmd with a log file and success is checked from the exit code.

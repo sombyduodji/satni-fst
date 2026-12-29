@@ -8,7 +8,7 @@
     kahtakymmentäviittä, kahtakymmentä, varttia, kymmentä, viittä), Voikko tarkistaa jokaisen sanan.
   - Äänet: Biret (Divvunin puhesynteesi, lupa koota valmiiksi) ja Harri (fi-tts). Raaka-äänet
     $SATNI_CACHE/clock/{biret,harri}; tämä skripti tekee niistä Ogg Opus -tiedostot:
-      web/audio/w/kello-<i>-fi.ogg, kello-<i>-sme.ogg   (kuunteluharjoitus; myös pelin kuuntelukysymys)
+      web/audio/lista/ (suomi, tekstin mukaan), web/audio/w/kello-<i>-sme.ogg   (kuunteluharjoitus; myös pelin kuuntelukysymys)
       web/audio/peli/kello-<i>-ok.ogg, kello-<i>-no.ogg (pelin palaute: Riekta! / Boastut. + oikea aika)
       web/audio/peli/kello-q.ogg                         (Ollugo diibmu lea?)
 Aja: python3 kello.py [--texts-only]
@@ -83,12 +83,13 @@ def audio(rows):
         sf.write(out, x, SR, format="OGG", subtype="OPUS", compression_level=LEVEL)
         return round(len(x) / SR, 2)
 
+    from lista_aanet import LISTA, tunnus  # suomen ääni tekstin mukaan (web/audio/lista/)
     W, P = os.path.join(HERE, "web/audio/w/"), os.path.join(HERE, "web/audio/peli/")
     write([B + "biret/q.wav"], P + "kello-q.ogg")
     for i, r in enumerate(rows):
         key = f'{r["h"]}-{r["m"]:02d}'
         fi_wav = harri_file(r["fi"].rstrip("."))
-        r["d"] = [write([fi_wav], f"{W}kello-{i}-fi.ogg", fi=True), write([B + f"biret/{key}.wav"], f"{W}kello-{i}-sme.ogg")]
+        r["d"] = [write([fi_wav], f"{LISTA}/{tunnus('fi', r['fi'])}.ogg", fi=True), write([B + f"biret/{key}.wav"], f"{W}kello-{i}-sme.ogg")]
         write([B + "biret/ok.wav", B + f"biret/{key}.wav"], f"{P}kello-{i}-ok.ogg")
         write([B + "biret/no.wav", B + f"biret/{key}.wav"], f"{P}kello-{i}-no.ogg")
 

@@ -64,12 +64,49 @@ by other sources are used ([`smol_sanat.py`](smol_sanat.py)): Wiktionary's own N
 GiellaLT dict-sme-fin and dict-sme-nob (CC BY 4.0) with Wiktionary's English for their Finnish and Norwegian words.
 Changes: *to* was added before verbs, and existing English was kept. No Sámi speaker has checked these words.
 
+**Word list translations:** [`lista_sanat.tsv`](lista_sanat.tsv) adds translations that the app's word lists had but the dictionary lacked
+([`lista_sanat.py`](lista_sanat.py)). A word is included only when human-made sources agree: Wiktionary's own North Sámi entry
+(CC BY-SA 4.0); or both GiellaLT dict-sme-fin and dict-sme-nob (CC BY 4.0) with the English of their words in Wiktionary or
+[FinnWordNet](https://www.kielipankki.fi/corpora/finnwordnet/) (CC BY 3.0); or Google SMOL (CC BY 4.0) with one of these. Place names were
+compared with their North Sámi names in [Wikidata](https://www.wikidata.org/) (CC0). For 52 plain words, one other source besides the
+app's own list was enough. No Sámi speaker has checked these words.
+
+**Norwegian species names:** [`lajinimet.tsv`](lajinimet.tsv) gives Norwegian names of animals and plants to 520 North Sámi words
+that had none, from [Artsnavnebasen](https://www.artsdatabanken.no/) by Artsdatabanken (Norwegian Biodiversity Information Centre),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: selected names only, one per word. A name is included only when the
+Finnish name of the same species in [Wikidata](https://www.wikidata.org/) (CC0) matches the dictionary's Finnish.
+
+**Names of Nordic species:** [`uudet_lajit.tsv`](uudet_lajit.tsv) adds 966 North Sámi names of animals, plants and fungi that the
+dictionary lacked, with their Norwegian names, from [Artsnavnebasen](https://www.artsdatabanken.no/) by Artsdatabanken (Norwegian
+Biodiversity Information Centre), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: only recommended Sámi names of
+species found in Norway, at most three Norwegian names for each. Finnish, English, German and Spanish come from [Wikidata](https://www.wikidata.org/)
+(CC0) by the scientific name. No Sámi speaker has checked these words for the app.
+
+**Everyday words, place names and nature lists:** [`hyvaksytyt_sanat.tsv`](hyvaksytyt_sanat.tsv) adds 89 meanings approved by the app's
+maker without a second source, and the everyday names of the nature word lists ([`luontolistat.py`](luontolistat.py)).
+[`kysyttavat.tsv`](kysyttavat.tsv) lists the words users are asked about under *Help with translations*; alternative Sámi names come from
+[Wikidata](https://www.wikidata.org/) (CC0).
+
+**English, Spanish and German species names:** [`lajinimet_wikidata.tsv`](lajinimet_wikidata.tsv) and `uudet_lajit.tsv`, from
+[Wikidata](https://www.wikidata.org/) (CC0) by the scientific name in Artsnavnebasen (CC BY 4.0). For words that were already in the
+dictionary, only when all of the word's Finnish translations are names of the same species in Wikidata.
+
+**German and Spanish from NorthEuraLex:** [`northeuralex.tsv`](northeuralex.tsv) gives German to 752 and Spanish to 125 words, from
+Dellert, J. et al. (2020), *NorthEuraLex* (Version 0.9), https://doi.org/10.1007/s10579-019-09480-6,
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Selected and changed: only concepts whose Finnish word matches the
+dictionary's Finnish ([`northeuralex.py`](northeuralex.py)). The selected list is shared under the same licence, CC BY-SA 4.0.
+
 **English machine translations (experimental):** for words with no English in the dictionaries, [`eng_mt.py`](eng_mt.py)
 translates each word by three routes (from Sámi with smi-mt, the TartuNLP Smugri model, CC BY 4.0, base model NLLB-200
 CC BY-NC 4.0; from the word's Finnish and Norwegian translations with Helsinki-NLP opus-mt-fi-en and opus-mt-gmq-en,
 Apache-2.0, FinnWordNet 2.0, CC BY 3.0 with Princeton WordNet 3.0, Wiktionary, CC BY-SA 4.0, and Apertium
 apertium-fin-eng, GPL-3.0). A word is kept only when at least two routes agree ([`eng_mt.tsv`](eng_mt.tsv)); the app
-shows it only when the setting is on, marked as a machine translation.
+shows it only when the setting is on, marked as a machine translation. Doubles and wrong forms are corrected in
+[`eng_synonyymit.tsv`](eng_synonyymit.tsv). The corrections and added words were made with an AI model (Claude)
+from the word's Finnish and Norwegian; no native speaker has checked them. Entries with an added word are shown only as
+"machine translation", without a number of sources. For 902 common words that still had no English, [`eng_poro.tsv`](eng_poro.tsv) has a
+translation made with Poro 3 35B-A3B (Apache-2.0) from the dictionaries' Finnish and Norwegian, kept only when smi-mt or opus-mt
+gave the same word or a synonym.
 
 **Finnish machine-translated suggestions (experimental):** [`fin_mt.py`](fin_mt.py) uses the same rule for words with no
 Finnish: at least two independent routes must agree, and Voikko must confirm a Finnish base form. Routes: smi-mt from
@@ -82,7 +119,10 @@ FinnWordNet (CC BY 3.0). Result: [`fin_mt.tsv`](fin_mt.tsv).
 Rada and Kjell Kemi's dictionary, only when at least three of six sources agree: Helsinki-NLP opus-mt-fi-es, opus-mt-no-es
 and opus-mt-en-es (Apache-2.0) from the word's Finnish, Norwegian and English translations; smi-mt from Sámi; Wiktionary and
 WikDict (CC BY-SA, one source); and the Spanish wordnet of the Multilingual Central Repository 3.0 (CC BY 3.0) through
-FinnWordNet. The dictionary itself is not changed. Result: [`spa_mt.tsv`](spa_mt.tsv).
+FinnWordNet. The dictionary itself is not changed. Result: [`spa_mt.tsv`](spa_mt.tsv);
+doubles and wrong words are corrected in [`spa_synonyymit.tsv`](spa_synonyymit.tsv). The corrections and added words were made with an AI model (Claude)
+from the word's Finnish and Norwegian; no native speaker has checked them. Entries with an added word are shown only as
+"machine translation", without a number of sources.
 
 **German machine translations (experimental):** there is no North Sámi–German dictionary, so [`deu_mt.py`](deu_mt.py) keeps a
 German word only when at least three of six independent sources agree: smi-mt from Sámi; Helsinki-NLP opus-mt-fi-de and
@@ -92,7 +132,22 @@ Collaborative Interlingual Index (CC BY 4.0); Wiktionary (CC BY-SA 4.0) counted 
 of [apertium/apertium-sme-deu](https://github.com/apertium/apertium-sme-deu) (GPL-3.0, © Flammie A Pirinen, Francis
 Tyers, lynnda-hill and the Apertium contributors; about 2,400 word pairs, a German word counts only if OdeNet or
 Wiktionary knows it). Álgu's German was
-used only to check the result, not in the app. Result: [`deu_mt.tsv`](deu_mt.tsv).
+used only to check the result, not in the app. Result: [`deu_mt.tsv`](deu_mt.tsv);
+doubles and wrong words are corrected in [`deu_synonyymit.tsv`](deu_synonyymit.tsv). The corrections and added words were made with an AI model (Claude)
+from the word's Finnish and Norwegian; no native speaker has checked them. Entries with an added word are shown only as
+"machine translation", without a number of sources.
+
+**Swedish and Estonian (experimental):** there is no North Sámi–Swedish or North Sámi–Estonian dictionary in the app.
+[`ruotsi_viro.tsv`](ruotsi_viro.tsv) gives human-made words: 752 in each language from Dellert, J. et al. (2020), *NorthEuraLex*
+(Version 0.9), https://doi.org/10.1007/s10579-019-09480-6, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and
+names of animals and plants from [Wikidata](https://www.wikidata.org/) (CC0) by the scientific name. Selected and changed
+([`ruotsi_viro.py`](ruotsi_viro.py)); the list is shared under CC BY-SA 4.0. For other words,
+[`ruotsi_viro_mt.py`](ruotsi_viro_mt.py) keeps a word only when at least three independent sources agree: smi-mt from Sámi;
+Helsinki-NLP opus-mt-fi-sv, opus-mt-en-sv, opus-mt-no-sv, opus-mt-fi-et and opus-mt-en-et (Apache-2.0) from the word's Finnish,
+Norwegian and English translations; Wiktionary (CC BY-SA 4.0); for Swedish also Lexin Swedish–Finnish (CC BY 4.0) and
+[apertium/apertium-swe-nor](https://github.com/apertium/apertium-swe-nor) (GPL-3.0); for Estonian also GiellaLT dict-est-nob
+(CC BY 4.0) and [apertium/apertium-sme-est](https://github.com/apertium/apertium-sme-est) (GPL-3.0). Some words were corrected
+by hand. No native speaker has checked them. Results: [`swe_mt.tsv`](swe_mt.tsv), [`est_mt.tsv`](est_mt.tsv).
 
 `dict-sme-fin` is included in this repository as an unmodified copy ([dict-sme-fin/SOURCE.md](dict-sme-fin/SOURCE.md));
 the others are downloaded from GiellaLT by [`hae_sanakirjat.sh`](hae_sanakirjat.sh) and are not part
@@ -241,6 +296,20 @@ Downloaded by [`hae_lahteet.sh`](hae_lahteet.sh) from the publishers' own addres
 - **Sámi place names in Norway:** [Stedsnavn](https://kartkatalog.geonorge.no/metadata/30caed2f-454e-44be-b5cc-26bb5c0110ca),
   © Kartverket, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [`kartverket_names.py`](kartverket_names.py) keeps
   places with both a North Sámi and a Norwegian name (main and side names), with Lule and South Sámi names.
+- **Map of Sámi place names** (`web/kartta.json`, made by [`kartta_data.py`](kartta_data.py)):
+  - Norway: Stedsnavn, © Kartverket (as above; extract of 13.11.2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  - Finland: Paikannimet (Place Names), © Maanmittauslaitos (National Land Survey of Finland), 03/2020,
+    [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  - Changes to both: only places with a Sámi name, without streets, buildings and private cabins; types are grouped and the same
+    place in several records is joined. Proposed Norwegian names are used only when the dictionary has the same name.
+  - Sweden and Russia: names from this app's dictionary, positions from [Wikidata](https://www.wikidata.org/) (CC0).
+  - Seven North Sámi names around Inari and two names of protected areas ([`kartta_nimet.tsv`](kartta_nimet.tsv)): [Wikidata](https://www.wikidata.org/) (CC0), checked against North Sámi texts.
+  - Sights ([`kartta_nahtavyydet.tsv`](kartta_nahtavyydet.tsv)): names and positions selected from [Wikidata](https://www.wikidata.org/) (CC0) and checked. The links go to each place's own page.
+  - Traditional places ([`kartta_merkit.tsv`](kartta_merkit.tsv)), a selection matched to places on the map: Finland: [RKY, nationally significant built cultural environments](https://www.rky.fi/), © Museovirasto / Finnish Heritage Agency, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Norway: Kulturmiljøer, © [Riksantikvaren](https://www.riksantikvaren.no/), [NLOD 2.0](https://data.norge.no/nlod/no/2.0).
+  - Base map (`web/kartta-pohja.json`), simplified and combined: Norway: [N250 Kartdata](https://kartkatalog.geonorge.no/metadata/442cae64-b447-478d-b384-545bc1d9ab48), © Kartverket, CC BY 4.0. Northern Finland: Yleiskartta 1:250 000 (2025), © Maanmittauslaitos / National Land Survey of Finland, CC BY 4.0. Elsewhere: [Natural Earth](https://www.naturalearthdata.com/) 1:10m (public domain).
+- **Place stories on the map** (`web/kartta-tarinat.json`): written for this app. The facts come from *Suomalainen paikannimikirja* and
+  *Kielikello* (Institute for the Languages of Finland), *Store norske leksikon*, *Lokalhistoriewiki*, *Wikipedia*, *Explore Utsjoki*,
+  the municipality of Utsjoki and *Jokkmokks marknad*. Each story names its own sources. No text is copied from them.
 
 ## Norwegian inflection — Norsk ordbank, CC BY
 
@@ -291,6 +360,15 @@ The single-word clips (`web/audio/s/`, every tappable North Sámi word in the wo
 games, in all three voices) and the listening-practice clips (`web/audio/w/`: Finnish by Chatterbox Finnish, Harri;
 North Sámi by Divvun) are made the same way and included in the app, so they play without a network connection.
 
+## Newer Finnish and English speech — VoxCPM2
+
+The newest Finnish clips (part of the downloadable word audio) and the recorded Finnish and English names in the nature
+practice lists (`web/audio/w/luonto-fi-*.ogg`, `luonto-en-*.ogg`) were synthesised offline with
+[VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (OpenBMB, Apache-2.0). The app doesn't include the model. The Finnish
+voice is modelled on the same reading by Harri Tapani Ylilammi as above, the English voice on **David Clarke**'s
+[LibriVox recording](https://librivox.org/the-adventures-of-sherlock-holmes-version-4-by-sir-arthur-conan-doyle/)
+(public domain). Older clips are still by Chatterbox.
+
 ## Norwegian practice audio — Piper
 
 The Norwegian listening-practice clips (`web/audio/w/*-nb.ogg`) were synthesised offline with
@@ -304,8 +382,9 @@ Spoken Finnish, Norwegian and English words for your own lists, the North Sámi 
 in the Biret, Máhtte and Sunná voices) and the Máhtte and Sunná voice packs are not part of the app: they are downloaded on request,
 the Finnish, Norwegian and English words from [satni-audio](https://github.com/sombyduodji/satni-audio)
 (`https://sombyduodji.github.io/satni-audio/`) and the North Sámi audio from [satni-audio-sme](https://github.com/sombyduodji/satni-audio-sme)
-(`https://sombyduodji.github.io/satni-audio-sme/`). The Finnish, Norwegian and English clips are licensed under
-CC BY 4.0 (Sátni FST word audio); Finnish: Chatterbox Finnish, Harri (as above); Norwegian: Piper `no_NO-talesyntese-medium`
+(`https://sombyduodji.github.io/satni-audio-sme/`). In the apps, the Finnish, Norwegian and English sounds for the word lists
+and practice are also a download (`https://sombyduodji.github.io/satni-audio-beta/` in the BETA). The Finnish, Norwegian and English clips are licensed under
+CC BY 4.0 (Sátni FST word audio); Finnish: Chatterbox Finnish and, for the newest clips, VoxCPM2, Harri (as above); Norwegian: Piper `no_NO-talesyntese-medium`
 (as above); English: Chatterbox (as above). The words are the first meanings of the most frequent North Sámi dictionary
 entries (GiellaLT dictionaries, CC BY 4.0), and every clip was checked with Whisper. The North Sámi word pronunciations and the Máhtte and Sunná clips are output
 of Divvun's and Giellatekno's speech synthesis, shared with their permission (see Pronunciation).
@@ -329,6 +408,10 @@ OpenSubtitles 2018 frequency lists, content CC BY-SA 4.0); the lists themselves 
 are the same as in the Máhtte learning game. The spoken feedback for weekdays, seasons, months and question words is
 Divvun's speech synthesis, voices Biret, Máhtte and Sunná (the game plays the voice chosen in the settings), with Divvun's permission. The topic games also play the North Sámi word itself from the bundled
 single-word clips (see Spoken word lists).
+
+The 137 pictures (animals, food, home and clothes) of the picture games (`web/kuvat/peli/`) and the 196 topic and heading pictures of the menus
+(`web/kuvat/osiot/`) were made for the app with the image model
+[Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (Tongyi-MAI, Apache-2.0). The app doesn't include the model.
 
 The clock game and the clock times in listening practice ([`kello.py`](kello.py), `web/data/kello.json`) use the North
 Sámi time expressions of GiellaLT's clock transducer in lang-sme (`transcriptor-clock-digit2text`, GPL-3.0): *beal

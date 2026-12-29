@@ -71,6 +71,11 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         applyOrientation(getResources().getConfiguration());
+        if (FullActivity.dataAtRisk(this)) {  // ennen WebViewiä: se tyhjentäisi omat tiedot heti (B170-145)
+            startActivity(new Intent(this, FullActivity.class));
+            finish();
+            return;
+        }
         web = new WebView(this);
         // Android 15 piirtää sovelluksen tilarivin ja navigointipalkin alle: sisältö niiden väliin.
         // Reunus asetetaan ympäröivälle kehykselle, koska WebView ei huomioi omaa reunustaan.
@@ -592,6 +597,13 @@ public class MainActivity extends Activity {
 
     /** Suurin tallennettava WebViewn tila; Androidin raja on noin 1 Mt koko tapahtumalle. */
     private static final int MAX_WEB_STATE_BYTES = 300 * 1024;
+    private static final Object COPY_LOCK = new Object();
+
+    /** Omien tietojen kopio; ei Androidin varmuuskopioon (localStorage on siellä jo itse). */
+    private java.io.File copyFile() {
+        return new java.io.File(getNoBackupFilesDir(), FullActivity.COPY);
+    }
+
     /** Nykyisen sivun osoite tallennetussa tilassa (varapaluu, kun koko WebViewn tila on liian iso). */
     private static final String STATE_URL = "satni_url";
 
@@ -685,6 +697,10 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (web == null) {  // tallennustila täynnä: FullActivity avattiin tämän sijaan
+            super.onDestroy();
+            return;
+        }
         DrillService.listener = null;
         // Sovellus suljettiin (takaisin viimeisestä näkymästä): harjoitus loppuu
         if (isFinishing()) DrillService.control(this, DrillService.ACTION_STOP);
@@ -706,6 +722,24 @@ public class MainActivity extends Activity {
                 throw e;
             }
             return getAssets().open(path.substring(0, path.length() - 3));
+        }
+    }
+
+    private WebResourceResponse devAudio(String path, WebResourceRequest request) {
+        Map<String, String> h = new HashMap<>();
+        h.put("Cache-Control", "no-store");
+        try {
+            java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(BuildConfig.DEV_URL + path).openConnection();
+            c.setConnectTimeout(15000);
+            c.setReadTimeout(30000);
+            String range = request.getRequestHeaders().get("Range");
+            if (range != null) c.setRequestProperty("Range", range);
+            int code = c.getResponseCode();
+            if (code >= 300) return new WebResourceResponse("text/plain", "utf-8", code < 400 ? 404 : code, "Error", h, null);
+            if (c.getContentLengthLong() > 0 && c.getContentEncoding() == null) h.put("Content-Length", String.valueOf(c.getContentLengthLong()));
+            return new WebResourceResponse("application/octet-stream", null, code, code == 206 ? "Partial Content" : "OK", h, c.getInputStream());
+        } catch (IOException e) {
+            return new WebResourceResponse("text/plain", "utf-8", 503, "Unavailable", h, null);
         }
     }
 
@@ -790,6 +824,8 @@ public class MainActivity extends Activity {
                     return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h, null);
                 }
             }
+            // DEV: ladattavat äänet testipalvelimelta (osoite vain DEV-koonnissa, DEV_URL); muissa versioissa tyhjä
+            if (path.startsWith("satni-audio/pk/") && !BuildConfig.DEV_URL.isEmpty()) return devAudio(path, request);
             String ext = path.contains(".") ? path.substring(path.lastIndexOf('.') + 1) : "";
             String mime = MIME_TYPES.containsKey(ext) ? MIME_TYPES.get(ext) : "application/octet-stream";
             Map<String, String> headers = new HashMap<>();
@@ -1065,6 +1101,44 @@ public class MainActivity extends Activity {
                 });
                 return true;
             } catch (Exception e) {
+                return false;
+            }
+        }
+
+        /** Kopio omista tiedoista (localStorage), jos täysi tallennustila hävittää ne (B170-145, web/boot.js); "" = ei kopiota, null = ei luettavissa. */
+        @android.webkit.JavascriptInterface
+        public String dataCopy() {
+            synchronized (COPY_LOCK) {
+                if (!copyFile().exists()) return "";
+                try (InputStream in = new java.io.FileInputStream(copyFile())) {
+                    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                    byte[] b = new byte[65536];
+                    for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
+                    return new String(out.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+                } catch (IOException e) {
+                    return null;
+                }
+            }
+        }
+
+        /** Uusi kopio väliaikaisen tiedoston kautta: vanha säilyy, jos tila loppuu kesken. false = ei tallentunut tai
+         *  vapaana alle 1 Mt (silloin WebView ei enää varmasti tallenna, eikä se kerro virheestä; B170-147). */
+        @android.webkit.JavascriptInterface
+        public boolean saveDataCopy(String json) {
+            if (json == null || json.length() < 2) return false;
+            synchronized (COPY_LOCK) {
+                java.io.File f = copyFile(), tmp = new java.io.File(f.getPath() + ".tmp");
+                try {
+                    byte[] b = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                    try (java.io.FileOutputStream out = new java.io.FileOutputStream(tmp)) {
+                        out.write(b);
+                        out.getFD().sync();
+                    }
+                    if (tmp.length() == b.length && tmp.renameTo(f)) return f.getUsableSpace() >= (1 << 20);
+                } catch (IOException e) {
+                    android.util.Log.w("SatniFST", "data copy: " + e.getMessage());
+                }
+                tmp.delete();
                 return false;
             }
         }

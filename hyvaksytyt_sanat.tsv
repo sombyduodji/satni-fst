@@ -1,0 +1,139 @@
+# Käsin tarkistetut käännökset, jotka puuttuivat sanakirjasta (lista_sanat.py; hyväksytty 26.12.2026). 89 = arjen sanat ja paikannimet,
+# joille ei löytynyt toista lähdettä: ne ovat myös tarkistettavina (kysyttavat.tsv); lista = luontosanastojen (luontolistat.py) yleiskieliset nimet.
+sme	pos	kieli	sanat	fi	nb	tapa	merkintä	taso
+giđđadálvi	N	eng	late winter	kevättalvi	vårvinter			89
+jándor	N	eng	24 hours, day	vuorokausi	døgn			89
+diibmobealli	N	eng	half an hour	puoli tuntia	halvtime			89
+galles	Adv	eng	at what time?	mihin kellonaikaan				89
+oppas	N	eng	deep untrodden snow	umpilumi	snø uten spor			89
+bievla	N	eng	bare ground	pälvi	barmark			89
+geres	N	eng	pulka	ahkio	pulk			89
+giehtaváđđu	N	eng	handline	pilkki	jukse			89
+bivdolohpi	N	eng	fishing or hunting licence	kalastuslupa	fiskekort			89
+jieret	N	eng	redcurrant	punainen viinimarja	villrips			89
+máddu	N	eng	root, origin	juuri	rot			89
+govččas	N	eng	cover, blanket	peitto	dekke			89
+njálggus	N	eng	sweets	karkki	slikkeri			89
+ullobáidi	N	eng	wool sweater	villapusero	ullgenser			89
+njuovvanboazu	N	eng	reindeer for slaughter	teurasporo	slakterein			89
+niesteboazu	N	eng	reindeer for food on a journey	eväsporo	nisterein			89
+jievja	N	eng	light coloured reindeer	valkko	lys rein			89
+badjeolmmoš	N	eng	reindeer herder	poronhoitaja	reindriftssame			89
+badjenisu	N	eng	reindeer herding woman	porosaamelaisnainen	reindriftskvinne			89
+badjemánná	N	eng	reindeer herding child	porosaamelaislapsi	reindriftsbarn			89
+badjegánda	N	eng	reindeer herding boy	poropoika	reindriftsgutt			89
+boazoeaiggát	N	eng	reindeer owner	poronomistaja	reineier			89
+boazobargi	N	eng	reindeer herding worker	porotyöntekijä	reindriftsutøver			89
+boazobargu	N	eng	reindeer work	porotyö	reindriftsarbeid			89
+njoarosteapmi	N	eng	lasso throwing	suopungin heitto	lassokasting			89
+čoarvegiella	N	eng	horn lasso ring	kiela	lassoring av horn			89
+rátkka	N	eng	reindeer separation	poroerotus	reinskilling			89
+girdnu	N	eng	small round corral	kirnu	smørkjerne			89
+miessemearkun	N	eng	calf marking	vasanmerkintä	reinkalvmerking			89
+orohat	N	eng	herding district	paliskunta	boplass			89
+boazolohku	N	eng	number of reindeer	poroluku	reintall			89
+guottet	N	eng	calving time	vasominen	reinens kalvingstid			89
+vuođđoskuvla	N	eng	primary and lower secondary school	peruskoulu	grunnskole			89
+joatkkaskuvla	N	eng	upper secondary school	lukio	videregående skole			89
+sámeskuvla	N	eng	Sámi school	saamelaiskoulu	sameskole			89
+skuvlamátki	N	eng	way to school	koulumatka	skoletur			89
+gihpa	N	eng	exercise book	vihko	hefte			89
+sámemánná	N	eng	Sámi child	saamelaislapsi	samebarn			89
+sámeguovlu	N	eng	Sámi area	saamen alue	sameområde			89
+Gárasavvon	N	eng	Kaaresuvanto	Kaaresuvanto	Kaaresuvanto			89
+Vuovdaguoika	N	eng	Outakoski	Outakoski	Outakoski			89
+Hámmerfeasta	N	eng	Hammerfest	Hammerfest	Hammerfest			89
+Gáivuotna	N	eng	Kåfjord	Kaivuono	Kåfjord			89
+Loabák	N	eng	Lavangen		Lavangen			89
+Várjjat	N	eng	Varanger		Varanger			89
+Iijávri	N	eng	Iijärvi	Iijärvi	Iijärvi			89
+Anárjohka	N	eng	Inarijoki	Inarijoki	Inarijoki			89
+Fášku	N	eng	Vaskojoki	Vaskojoki	Vaskojoki			89
+Luiru	N	eng	Luiro	Luiro	Luiro			89
+Duortnoseatnu	N	eng	Torne river		Torneälven			89
+Gálddoaivi	N	eng	Kaldoaivi	Kaldoaivi	Kaldoaivi			89
+Báišduottar	N	eng	Paistunturi	Paistunturi	Paistunturi			89
+duojár	N	eng	duodji maker	käsityöläinen	duodjiutøver			89
+lávvu	N	eng	lavvu tent	laavu	samisk sommertelt			89
+juoigan	N	eng	yoiking	joikaaminen	joiking			89
+juoigi	N	eng	yoiker	joikaaja	joiker			89
+sámemusihkka	N	eng	Sámi music	saamelaismusiikki	samisk musikk			89
+dološáigi	N	eng	olden days	muinaisaika	gammel tid			89
+goavddis	N	eng	Sámi drum	noitarumpu	samisk seremonitromme			89
+juovlabeavdi	N	eng	pre-Christmas party	joulupöytä	julebord			89
+juovlaluopmu	N	eng	Christmas holiday	joululoma	juleferie			89
+spiinnečoarbbealli	N	eng	Christmas ham	kinkku	skinke			89
+sálteluossa	N	eng	salted salmon	suolalohi	spekelaks			89
+juovlaáddjá	N	eng	father Christmas	joulupukki	julenisse			89
+juovlanigá	N	eng	father Christmas	joulupukki	julenisse			89
+duos	Adv	eng	right there	tuossa	der			89
+juogo	Adv	eng	either		enten			89
+juogo	CS	eng	either	joko	enten			89
+galles	Adv	nob	hva tid?	mihin kellonaikaan				89
+meađđemat	N	nob	rogn	mäti				89
+silba-	A	nob	sølv	hopeinen				89
+duoppe	Adv	nob	der borte	tuolla				89
+duohko	Adv	nob	dit bort	tuonne				89
+Johkamohkki	N	fin	Jokimukka		Elvekroken			89
+Háhpárándi	N	fin	Haaparanta		Haparanda			89
+Várggát	N	fin	Vuoreija, Vardø		Vardø			89
+Unjárga	N	fin	Uuniemi, Nesseby		Nesseby			89
+Leavdnja	N	fin	Lemmijoki, Lakselv		Lakselv			89
+Báhcavuonna	N	fin	Båtsfjord, Paattivuono		Båtsfjord			89
+Ráhkkerávju	N	fin	Kvalsund		Kvalsund			89
+Ivgobahta	N	fin	Yykeänperä, Skibotn		Skibotn			89
+Ráisa	N	fin	Raisi, Nordreisa		Nordreisa			89
+Skiervá	N	fin	Kierua, Skjervøy		Skjervøy			89
+Loabák	N	fin	Lavangen		Lavangen			89
+Várjjat	N	fin	Varanger		Varanger			89
+Nordlánda	N	fin	Nordland		Nordland			89
+Lufuohttá	N	fin	Lofootit		Lofoten			89
+Duortnoseatnu	N	fin	Tornionjoki		Torneälven			89
+Álttáeatnu	N	fin	Alattionjoki		Altaelva			89
+rievssat	N	eng	willow ptarmigan	riekko	rype			lista
+giron	N	eng	rock ptarmigan	kiiruna	fjellrype			lista
+vuoražas	N	eng	crow	varis	kråke			lista
+čáihni	N	eng	woodpecker	tikka	hakkespett			lista
+goahppilfálli	N	eng	goshawk	kanahaukka	hønsehauk			lista
+bieggafálli	N	eng	kestrel	tuulihaukka	tårnfalk			lista
+beštor	N	eng	white wagtail	västäräkki	linerle			lista
+alitgaccet	N	eng	blue tit	sinitiainen	blåmeis			lista
+bealljerásttis	N	eng	waxwing	tilhi	sidensvans			lista
+giellavealgu	N	eng	bluethroat	sinirinta	blåstrupe			lista
+gussagoalsi	N	eng	goosander	isokoskelo	laksand			lista
+hávda	N	eng	eider	haahka	ærfugl			lista
+nirpi	N	eng	least weasel	lumikko	snømus			lista
+miŋka	N	eng	mink	minkki	mink			lista
+ealga	N	eng	moose	hirvi	elg			lista
+muolddat	N	eng	field vole	kenttämyyrä	markmus			lista
+nissu	N	eng	porpoise	pyöriäinen	nise			lista
+fáhkan	N	eng	killer whale	miekkavalas	spekkhogger			lista
+dápmot	N	eng	brown trout	tammukka	ørret			lista
+guvžá	N	eng	sea trout	meritaimen	sjøaure			lista
+čuovža	N	eng	whitefish	siika	sik			lista
+ággaras	N	fin	ankerias		ål			lista
+gulmmet	N	eng	three-spined stickleback	kolmipiikki	trepigget stingsild			lista
+sáidi	N	eng	saithe	seiti	sei			lista
+šákša	N	eng	capelin	villakuore	lodde			lista
+makrealla	N	fin	makrilli		makrell			lista
+makrealla	N	eng	mackerel		makrell			lista
+háhká	N	eng	redfish	puna-ahven	uer			lista
+stáinnir	N	eng	wolffish	merikissa	steinbit			lista
+loahkka	N	eng	tusk	keila (kala)	brosme			lista
+hoahkka	N	eng	spiny dogfish	piikkihai	pigghå			lista
+horbmá	N	eng	fireweed	maitohorsma	geitrams			lista
+alitrássi	N	eng	wood crane's-bill	metsäkurjenpolvi	skogstorkenebb			lista
+fiskesrássi	N	fin	niittyleinikki	idänniittyleinikki	engsoleie			lista
+fiskesrássi	N	eng	meadow buttercup	idänniittyleinikki	engsoleie			lista
+gáskálas	N	nob	nesle	nokkonen	brennesle			lista
+gáskálas	N	eng	nettle	nokkonen	brennesle			lista
+gádderuvsu	N	eng	cinnamon rose	metsäruusu	kanelrose			lista
+alitnarti	N	eng	purple saxifrage	sinirikko	rødsildre			lista
+gollenarti	N	eng	yellow saxifrage	kultarikko	gulsildre			lista
+fiskesviola	N	eng	yellow wood violet	lapinorvokki	fjellfiol			lista
+čuoika	N	eng	mosquito	hyttynen	mygg			lista
+muogir	N	eng	blackfly	mäkäräinen	knott			lista
+gurbmáloddi	N	eng	reindeer warble fly	kurmupaarma	reinbrems			lista
+dielkogobbá	N	eng	ladybird	leppäkerttu	marihøne			lista
+rásselohkku	N	eng	grasshopper	heinäsirkka	gresshoppe			lista
+skážas	N	eng	dragonfly	sudenkorento	øyenstikker			lista

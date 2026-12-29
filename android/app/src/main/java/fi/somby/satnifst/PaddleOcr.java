@@ -47,7 +47,8 @@ final class PaddleOcr implements AutoCloseable {
 
     /** keys: mallin merkit (keys.txt, rivi kohden); indeksi 0 on CTC:n tyhjä ja viimeinen välilyönti. */
     /** Mallien tavut (suora ByteBuffer, tavallisesti APK:n tiedosto muistiin kuvattuna): ONNX Runtime käyttää niitä
-     *  suoraan ilman omaa kopiota (ORT-muoto), joten puskurit pidetään tallessa istuntojen ajan. */
+     *  suoraan ilman omaa kopiota (ORT-muoto), joten puskurit pidetään tallessa istuntojen ajan. R8 poistaa kentän,
+     *  jota ei lueta (B170-122: kuvan luku kaatui): siksi close() lukee nämä, ja proguard-rules.pro säilyttää ne. */
     private final java.nio.ByteBuffer detBuf, recBuf;
 
     /** keys: mallin merkit (keys.txt, rivi kohden); indeksi 0 on CTC:n tyhjä ja viimeinen välilyönti.
@@ -100,6 +101,8 @@ final class PaddleOcr implements AutoCloseable {
         } catch (OrtException e) {
             // suljettu jo
         }
+        detBuf.rewind();  // vasta istuntojen jälkeen: puskurit elossa siihen asti (B170-122)
+        recBuf.rewind();
     }
 
     /** Kuvan sanat lukujärjestyksessä. argb: w × h pikseliä (Bitmap.getPixels). */

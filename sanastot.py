@@ -557,7 +557,8 @@ def lists():
             lst_d["layout"] = "ex"
         L.append(lst_d)
     # Puut ja kasvit (kasvit.py, 2026-11-26), Luonto-ryhmään
-    for lst in kasvit.LISTS:
+    import luontolistat
+    for lst in kasvit.LISTS + luontolistat.LISTS:
         rows = [row([fi], [nb], [sme_fi(s_, pos, fi, nb)]) for s_, pos, fi, nb, _en in kasvit.words(lst)]
         for r in rows:
             e = kasvit.EX.get(r["sme"][0]["w"][0])
@@ -700,6 +701,7 @@ SECTIONS["marjat"] = [(t[0], t[1], t[3]) for t in _mar.SECTIONS]
 # Arjen sanastojen osiot (arki.py)
 import arki as _arki
 import kasvit as _kasvit
+import luontolistat as _luonto
 import leat as _leat
 import omistus as _omistus
 import koti as _koti
@@ -711,7 +713,7 @@ import joulu as _joulu
 import poronhoito as _poronhoito
 import koulu as _koulu
 import sapmi as _sapmi
-for _l in _arki.LISTS + _kasvit.LISTS + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS + _poronhoito.LISTS + _koulu.LISTS + _sapmi.LISTS:
+for _l in _arki.LISTS + _kasvit.LISTS + [x for x in _luonto.LISTS if x[3][0][0]] + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS + _poronhoito.LISTS + _koulu.LISTS + _sapmi.LISTS:
     SECTIONS[_l[0]] = [(sec[0], sec[1], [w[0] for w in sec[3]]) for sec in _l[3]]
 # Apusanojen osiot samasta tiedostosta (apusanat.py)
 import apusanat as _apu

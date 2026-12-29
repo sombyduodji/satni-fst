@@ -10,6 +10,7 @@ const OHJE_UI = {
 };
 const OHJE_SVG = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 const OHJE_ICONS = {
+  pin: '<path d="M12 21c-4-4.500-7-7.900-7-11.500a7 7 0 0 1 14 0C19 13.100 16 16.500 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
   spk: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
   list: '<path d="M6 3.5h9a1 1 0 0 1 1 1V13"/><path d="M6 3.5a1 1 0 0 0-1 1V21l5.5-3.5L13 19"/><path d="M18 15v6M15 18h6"/>',

@@ -1,0 +1,347 @@
+# Konekäännetyn saksan (deu_mt.tsv) korjatut listat: saame, sanaluokka, vanha teksti, uusi teksti, väärät sanat (ei hakuun). Muut
+# poistetut sanat löytyvät yhä haulla. Rivi koskee vain samaa vanhaa tekstiä (konekaannos.py). Tarkistus: suomi ja norja, ei äidinkielinen.
+aiddo	Adv	nur, eben	eben	nur
+allatvuohta	N	Höhe, Höhenwinkel	Höhe	Höhenwinkel
+almmustahttit	V	outen, enthüllen	enthüllen, veröffentlichen
+alternatiiva	A	alternativ, alternative	alternativ
+antologiija	N	Anthologie, Blütenlese	Anthologie
+apostal	N	Jünger, Apostel	Apostel, Jünger
+appelsiidna	N	Orange, Orangen	Orange
+aprikosa	N	Marille, Aprikose	Aprikose, Marille
+ateasta	N	Diplom, Zeugnis	Zeugnis, Diplom
+bahta	N	Heck, Anus	Hintern	Heck
+bahá	A	böse, sickig	böse
+bahčavuohta	N	Galle, Bitterkeit	Bitterkeit	Galle
+baikit	V	scheiße	scheißen
+bajásšaddat	V	erwachsen werden	aufwachsen	erwachsen werden
+baleš	A	mutlos, verzagt	ängstlich, feige
+ballalas	A	mutlos, verzagt	ängstlich
+ballat	V	angst	fürchten, Angst haben
+bargamuš	N	Job, Aufgabe	Aufgabe, Job
+bargat	V	tun, bemühen	arbeiten, tun	bemühen
+bastil	A	herb, spitz	scharf, spitz	herb
+bađuš	N	Schwanz, Hinterteil	Schwanz
+bealde	Po	seite	auf der Seite
+bealkit	V	beleidigen, belästigen	schimpfen, beleidigen	belästigen
+bearal	N	Juwel, Perle	Perle	Juwel
+beloštus	N	Abwehr, Apologie	Verteidigung, Abwehr
+beroštus	N	Besorgnis, Interesse	Interesse, Besorgnis
+bidjalit	V	einstellen	legen	einstellen
+bidjat	V	legen, einstellen	legen, setzen	einstellen
+bihttá	N	Bit, Stück	Stück	Bit
+boaluhit	V	knopf	zuknöpfen
+boastamearka	N	Marke, Briefmarke	Briefmarke, Marke
+bohciidit	V	folgen	entstehen	folgen
+bohtás	N	Bramburi, Erdapfel	Kartoffel, Erdapfel
+bombet	V	bombe	bombardieren
+borgit	V	rauch	rauchen
+botehtos	N	Bramburi, Erdapfel	Kartoffel, Erdapfel
+buhtadus	N	Wiedergutmachung	Entschädigung	Wiedergutmachung
+buorránit	V	heilen	genesen, besser werden, heilen
+busegáhttu	N	Großkatze, Pantherinae	Hauskatze	Großkatze, Pantherinae
+báhtarit	V	abhauen, entgehen	fliehen, abhauen
+báidnejaš	N	Alptraum, Albtraum	Albtraum
+bálká	N	Bezahlen	Lohn	Bezahlen
+bárru	N	Welle, Wellen	Welle
+bárti	N	Pech, Unglück	Unglück, Pech
+bázahus	N	Abfall	Rest	Abfall
+cegget	V	schaffen, erstellen	errichten, aufstellen	schaffen
+coggat	V	setzen	stecken, anziehen	setzen
+davvi	N	Nord, Norden	Norden
+deaivvadeapmi	N	Sitzung, Treffen	Treffen, Sitzung
+deaivvadit	V	treffen	sich treffen
+dearvvuohta	N	Gesundheit	Gruß	Gesundheit
+deminutiiva	N	Deminutiv, Diminutiv	Diminutiv
+diehppegálla	N	Karfiol, Blumenkohl	Blumenkohl, Karfiol
+dihte	Po	für, wegen	wegen, für
+doaibma	N	Aufgabe	Tätigkeit, Aufgabe
+doaimmaheaddji	N	Lieferant, Journalist	Redakteur, Journalist	Lieferant
+doaimmahit	V	liefern	erledigen, ausführen, liefern
+doaivu	N	Glauben, Hoffnung	Hoffnung, Glaube
+doarggistit	V	schütteln	zittern	schütteln
+doarjalit	V	unterstützung	unterstützen
+doarjut	V	unterstützung	unterstützen
+dollet	V	ziehen	greifen	ziehen
+dorvvastit	V	sichern	sichern, sich verlassen auf
+dronnet	N	Dame	Königin	Dame
+duhkoraddat	V	spiel	spielen
+duhkordallat	V	spiel	spielen
+duiskalaš	N	Deutsch	Deutscher
+duogŋat	V	patch	flicken
+dutkat	V	suchen, prüfen	untersuchen, forschen
+duvdit	V	unterstützung	stützen, schieben
+dáhttut	V	wunsch, wollen	wollen	wunsch
+dánsa	N	Tanz, Tanzen	Tanz
+dássit	A	eben, level	eben	level
+dáža	N	Norwegisch	Norweger	Norwegisch
+eahpidit	V	zweifel, misstrauen	zweifeln, misstrauen	zweifel
+eaktodáhtolaš	A	ohne Bezahlung	freiwillig	ohne Bezahlung
+eallit	V	leben, lebend	leben
+earret	Pr	ausgenommen	außer	ausgenommen
+earru	N	Differenz	Trennung, Unterschied	Differenz
+easka	Adv	nur	erst	nur
+easka	N	Eben, Gerade	eben, gerade
+eissemearka	N	Beispiel, Exemplar	Beispiel
+evttohit	V	aufstellen, vorschlagen	vorschlagen	aufstellen
+feber	N	Feber, Fieber	Fieber	Feber
+feret	V	erleben, benehmen	erleben, sich benehmen
+fierbmi	N	Web, Netz	Netz, Web
+fiskesdávda	N	Ikterus, Gelbsucht	Gelbsucht, Ikterus
+fuobmát	V	erkennen, entdecken	entdecken, erkennen
+fuolahus	N	Besorgnis	Fürsorge	Besorgnis
+fuolastuvvat	V	sorgen	sich Sorgen machen
+fuopmášit	V	erkennen, registrieren	bemerken, registrieren
+fuopmášupmi	N	Bemerkung, Aufmerksamkeit	Aufmerksamkeit, Bemerkung
+fuorrá	N	Hure, Huren	Hure
+fáddá	N	Motiv	Thema	Motiv
+fárret	V	umzug, verschieben	umziehen	umzug, verschieben
+gahčat	V	fragen, bitten	fragen	bitten
+gaskaboddosaš	A	flüchtig, temporär	vorübergehend, temporär	flüchtig
+geahčastat	N	Ausdruck, Aussehen	Blick, Ausdruck
+geahččalit	V	testen, kosten	versuchen, testen	kosten
+gealbu	N	Befugnis, Kompetenz	Kompetenz, Befugnis
+geardi	N	Zeit	Mal	Zeit
+geavvat	V	aufsteigen	geschehen, aufsteigen
+geografiija	N	Geografie, Geographie	Geografie
+gieldit	V	ablehnen, verbieten	verbieten, ablehnen
+gierdat	V	leiden, widerstehen	ertragen, aushalten	leiden
+gilvu	N	Konkurrenz	Wettbewerb	Konkurrenz
+gilvvohallan	N	Konkurrenz	Wettbewerb	Konkurrenz
+glássa	N	Glas, Fenster	Fenster, Glas
+goappaš	Pron	beides	beide	beides
+goas	Adv	wenn	wann	wenn
+gobmi	N	Spuk, Erscheinung	Gespenst, Spuk
+goddi	N	Mörder	Wildrentier, Mörder
+goikkis	A	arid, trocken	trocken
+golahit	V	ausnutzen, erschöpfen	verbrauchen, ausnutzen
+gonagaslaš	A	royal, königlich	königlich, royal
+gorži	N	Katarakt, Wasserfall	Wasserfall, Katarakt
+gosa	Adv	wo	wohin
+guhtet	Pron	alle	jeder	alle
+gulaskuddan	N	Anfrage	Anhörung	Anfrage
+guldalit	V	hören, zuhören	zuhören, hören
+guolga	N	Haare	Haar	Haare
+guorahallat	V	suchen	untersuchen
+guoskevaš	A	aktuell	betreffend	aktuell
+gárremiin	Adv	voll, betrunken	betrunken, voll
+gávnnadeapmi	N	Sitzung, Verabredung	Treffen, Verabredung
+gávppašit	V	kaufen	handeln, kaufen
+heagga	N	Seele, Leben	Leben, Seele
+heaibmu	N	Haus, Sippe	Stamm, Sippe
+heaitit	V	beenden	aufhören	beenden
+helbmo	N	Juwel, Perle	Perle	Juwel
+hildu	N	Bord, Regal	Regal, Bord
+hipmu	N	Lust, Durst	Begierde, Lust	Durst
+historjá	N	Verlauf, Historie	Geschichte, Historie	Verlauf
+hoahppu	N	Eile, Gedränge	Eile
+hoahpus	Adv	bald, schnell	schnell, bald
+hoallat	V	sprechen, ansprechen	sprechen, reden
+hukset	V	bau	bauen
+hupmat	V	sprechen, ansprechen	sprechen, reden
+hádjosit	V	abstürzen, nachgeben	zerfallen, einstürzen	nachgeben
+háhkat	V	erhalten, erwerben	beschaffen, erwerben
+hálddašit	V	beherrschen	verwalten, beherrschen
+hállat	V	sprechen, ansprechen	sprechen, reden
+hállu	N	Drang, Wunsch	Lust, Wunsch
+iešguhtet	Pron	alle	jeder	alle
+iešvuohta	N	Funktion, Eigenschaft	Eigenschaft	Funktion
+iežaskapitála	N	Kapital	Eigenkapital
+iige	V	und	und nicht	und
+imaštallat	V	wundern	sich wundern
+ipmilbálvalus	N	Kirche, Gottesdienst	Gottesdienst	Kirche
+ipmirdit	V	erkennen, verstehen	verstehen	erkennen
+jalgat	A	auf, eben	eben, offen	auf
+jalla	A	dumm, spinner	dumm, verrückt	spinner
+jearrat	V	fragen, bitten	fragen	bitten
+jeđđet	V	trost	trösten
+jo	Adv	ja	schon, ja
+jode	N	Iod, Jod	Jod, Iod
+johtit	V	gehen, reise	reisen, gehen	reise
+joksat	V	erhalten, erreichen	erreichen	erhalten
+jorrat	V	drehen	sich drehen
+juohke	Pron	alle	jeder	alle
+juvla	N	Rad, Radl	Rad
+jámolaš	A	tödlich, sterblich	sterblich, tödlich
+jápmin	N	Tot, Tod	Tod	Tot
+leaika	N	Streich	Scherz, Spiel	Streich
+leavvat	V	verbreiten	sich verbreiten
+lesba	N	Lesbisch	Lesbe	Lesbisch
+lieđđut	V	blume, blühen	blühen	blume
+lihkadit	V	bewegen	sich bewegen
+loaktit	V	erschöpfen, aufbrauchen	verbrauchen, aufbrauchen
+logi	Num	zehn, zehner	zehn
+lohpidit	V	verheißen, garantieren	versprechen, garantieren
+lossat	A	ernst, schwer	schwer	ernst
+lossodat	N	Masse, Gewicht	Gewicht, Masse
+luoitit	V	ablegen	loslassen	ablegen
+luotni	N	Mist, Müll	Müll, Abfall
+luovvanit	V	lösen	sich lösen
+lužas	N	Diarrhö, Diarrhoe	Durchfall, Diarrhö
+látta-	N	Reif, Gereift	reif	Gereift
+lávdi	N	Szene	Bühne	Szene
+lávet	V	formen, gestalten	pflegen zu	formen, gestalten
+lávlu	N	Sänger, Vokalist	Lied, Gesang	Sänger, Vokalist
+meahcci	N	Wild, Wildnis	Wildnis	Wild
+mearka	N	Signal, Zeichen	Zeichen, Signal
+mearkadit	V	abhaken, anhaken	markieren, abhaken
+mearragáddi	N	Strand	Küste	Strand
+menddo	Adv	weit weg	zu, weit weg
+miljárda	Num	milliarde	Milliarde
+moalla	N	Tor, Ziel	Ziel, Tor
+mokta	N	Lust	Begeisterung	Lust
+molsašuvvat	V	ändern	sich ändern
+molsut	V	umschalten	wechseln, tauschen	umschalten
+muitit	V	erinnern	sich erinnern
+muohttit	V	schnee	schneien
+mátkkálaš	N	Reisende, Reisender	Reisender
+máđidja	N	Straße	Weg	Straße
+navddus	N	Verdacht, Hypothese	Hypothese, Annahme	Verdacht
+njiellat	V	schlucken, akzeptieren	schlucken	akzeptieren
+njuiket	V	sprung, springen	springen	sprung
+njuoskkas	A	roh, nass	nass, roh
+njuovčča	N	Zunge, Klöppel	Zunge
+njálmmálaš	A	verbal, mündlich	mündlich, verbal
+nohkat	V	ende, beenden	enden, aufhören	beenden, ende
+nohkkat	V	schlaf, schlafen	einschlafen, schlafen	schlaf
+nubbi	A	andere, anderer	andere, zweite
+nuorra	N	Jung	Jugendlicher	Jung
+nuppástuvvat	V	ändern	sich ändern
+náššat	V	erhalten, erwerben	beschaffen, erwerben
+oahpahit	V	instruieren, unterrichten	unterrichten, lehren
+oahpahus	N	Lehre, Unterricht	Unterricht, Lehre
+oaidnaleapmi	N	Sitzung, Verabredung	Wiedersehen, Treffen	Sitzung
+oaivebávččas	N	Kopfschmerz, Kopfschmerzen	Kopfschmerzen
+oalul	N	Kiefer, Unterkiefer	Unterkiefer, Kiefer
+oastin	N	Kauf, Kaufen	Kauf
+ohcan	N	Suche, Bewerbung	Bewerbung, Suche
+oljet	V	öl	ölen
+ollesolmmoš	N	Erwachsene, Erwachsener	Erwachsener
+ollásit	Adv	komplett, vollständig	vollständig, komplett
+olmmoš	N	Person, Mensch	Mensch, Person
+ortnet	N	Ordo, Ordnung	Ordnung	Ordo
+ovdal	Adv	vor	vorher
+ovdanbuktin	N	Vorstellung, Präsentation	Präsentation, Vorstellung
+ovdanbuktojupmi	N	Vorstellung, Präsentation	Präsentation, Vorstellung
+ovdaráksáboras	N	Prostata	Prostatakrebs	Prostata
+ovddas	Po	vorn	vor	vorn
+ovddemus	A	zuerst	erster	zuerst
+ovdánit	V	entwickeln	sich entwickeln
+ovttastit	V	kombinieren	vereinigen, kombinieren
+paradiisa	N	Himmel, Paradies	Paradies	Himmel
+rahpasit	V	öffnen	sich öffnen
+rahčamuš	N	Aufwand	Anstrengung	Aufwand
+ravda	N	Grenze	Rand	Grenze
+reaidu	N	Instrument	Werkzeug	Instrument
+representatiiva	A	vertreter, repräsentativ	repräsentativ	vertreter
+riemut	N	Party	Fest	Party
+riepmat	V	starten, beginnen	beginnen, starten
+rievdat	V	ändern	sich ändern
+rihpa	N	Mist, Müll	Müll, Abfall
+rohkadallat	V	anflehen	beten	anflehen
+rohpi	N	Dach, Obergrenze	Dach	Obergrenze
+rovvá	N	Frau, Weib	Frau
+rulla	N	Walze, Rollen	Rolle, Walze
+ruohtas	N	Radix, Wurzel	Wurzel
+ruonas	N	Grün, Gemüse	Gemüse	Grün
+rusttet	N	Ausrüstung	Anlage, Vorrichtung	Ausrüstung
+ruvdnet	V	krone	krönen
+ruvvet	V	reiben, kratzen	reiben, massieren	kratzen
+rádji	N	Grenze, Begrenzung	Grenze
+rádjá	N	Grenze, Begrenzung	Grenze
+ráfut	V	ruhe	sich beruhigen
+ráhkis	A	lieb, liebling	lieb	liebling
+ráhtis	N	Rad, Radl	Rad
+rávesolmmoš	N	Erwachsene, Erwachsener	Erwachsener
+rávis	A	erwachsene	erwachsen	erwachsene
+rávisolmmoš	N	Erwachsene	Erwachsener
+sajáiduvvat	V	anpassen	sich anpassen
+seaktut	V	köder, lockmittel	ködern	lockmittel
+seamma	Adv	als, gleich	gleich	als
+searvi	N	Gesellschaft	Verein	Gesellschaft
+seavdnjatvuohta	N	Dunkel, Dunkelheit	Dunkelheit
+sihtat	V	wunsch, wollen	wollen, wünschen	wunsch
+siktet	V	ziel, sichten	zielen	ziel
+silta	N	Konfitüre, Marmelade	Marmelade, Konfitüre
+sirdin	N	Bewegung, Übertragung	Übertragung	Bewegung
+sivvat	A	vorsicht, sorgfältig	vorsichtig, sorgfältig	vorsicht
+snuolga	N	Rotz, Rotze	Rotz
+soadji	N	Flügel, Fraktion	Flügel, Ärmel	Fraktion
+soadjá	N	Flügel, Fraktion	Flügel, Ärmel	Fraktion
+somá	A	hübsch	nett, lustig	hübsch
+spiidni	N	Wutz, Schwein	Schwein
+spivka	N	Gag, Spaß	Spaß, Gag
+stirddas	A	fest, starr	steif, starr
+stoagus	N	Spiel, Spielzeug	Spielzeug, Spiel
+stohpu	N	Haus, Wohnzimmer	Stube, Haus
+stuđeanta	N	Schüler	Student	Schüler
+stuđeret	V	lernen, studieren	studieren, lernen
+sugus	N	Hutsche, Schaukel	Schaukel
+suhkká	N	Hutsche, Schaukel	Schaukel
+sulaid	Adv	ca	ungefähr	ca
+sullii	Adv	ca	ungefähr	ca
+suohtas	A	bequem, kommod	lustig, angenehm	bequem, kommod
+suokkardit	V	suchen	untersuchen
+suovvadit	V	rauch	räuchern
+sáhka	N	Sprache	Gespräch, Rede	Sprache
+sálva	N	Creme, Kreme	Salbe, Creme
+sárdni	N	Rede, Sprache	Predigt, Rede	Sprache
+sárdnut	V	sprechen, ansprechen	sprechen, reden
+sárggis	N	Band, Streifen	Streifen, Strich	Band
+sávvat	V	wunsch	wünschen, hoffen
+televišuvdna	N	TV, Fernsehen	Fernsehen, TV
+tiidii	A	abergläubig, abergläubisch	abergläubisch
+tráktor	N	Zugmaschine	Traktor	Zugmaschine
+tuollu	N	Maut, Zoll	Zoll, Maut
+uhccánaš	Adv	klein, wenig	wenig
+uhkádus	N	Risiko, Gefahr	Drohung, Gefahr
+unnitlohku	N	Minorität, Minderheit	Minderheit, Minorität
+vajálduhttit	V	übersehen	vergessen, übersehen
+vardit	V	bluten, blutung	bluten	blutung
+veagalváldin	N	Missbrauch	Vergewaltigung, Missbrauch
+veahkkái	A	hilfreich	hilfsbereit	hilfreich
+viežžat	V	mitbringen	holen	mitbringen
+viidnemuorji	N	Weinbeere, Weintraube	Weintraube, Weinbeere
+visot	Adv	alle	alles
+vuoiddas	N	Creme, Kreme	Salbe, Creme
+vuoigŋat	V	atmen, hauchen	atmen
+vuolláičálus	N	Signatur, Unterschrift	Unterschrift, Signatur
+vuordit	V	warten, harren	warten
+vuosehit	V	anzeigen	zeigen	anzeigen
+vuosttaš	A	zuerst, anfänglich	erste	anfänglich, zuerst
+váidda	N	Klagen, Anklage	Klage, Anklage
+váidut	V	schweigen	nachlassen	schweigen
+váillahit	V	mangeln	vermissen	mangeln
+váivi	N	Problem, Beschwerde	Plage, Beschwerde
+vánis	A	klein	knapp	klein
+áddet	V	erkennen, verstehen	verstehen	erkennen
+áhpeheapme	A	machtlos	schwanger, kraftlos	machtlos
+áibbašit	V	fehlen	vermissen, sich sehnen	fehlen
+áicat	V	sehen, erkennen	bemerken, sehen
+áidna	A	nur, allein	einzig	nur, allein
+áidnu	A	nur, allein	einzig	nur, allein
+álbmot	N	Leute, Bevölkerung	Volk, Bevölkerung
+álggahit	V	anheben, starten	beginnen, starten	anheben
+álgit	V	starten, beginnen	beginnen, starten
+árgi	A	mutlos, verzagt	ängstlich, scheu
+árvvoštallan	N	Kritik, Bewertung	Bewertung, Kritik
+ásahus	N	Institut, Institution	Institution, Institut
+ássat	V	leben, besiedeln	wohnen, besiedeln	leben
+ávžžuhit	V	drängen, empfehlen	auffordern, empfehlen
+áŋkorastit	V	anker, ankern	ankern	anker
+áššáigullevaš	A	aktuell, relevant	relevant, aktuell
+čanastat	N	Bindung	Band	Bindung
+čatnat	V	verbinden	binden, verbinden
+čeavlái	A	stolz	hochmütig, stolz
+čeŋkkeš	N	kleiner Zeh, kleiner Finger	kleiner Finger, kleiner Zeh
+čivga	N	Kind	Junges	Kind
+čohkkedit	V	setzen	sich setzen
+čolga	N	Sabber, Spucke	Spucke, Speichel
+čujuhit	V	anzeigen	hinweisen, zeigen	anzeigen
+čuorpmastit	V	hagel	hageln
+čuovgát	V	glänzen, brillieren	leuchten, glänzen
+čuožžut	V	stehen, widersetzen	stehen	widersetzen
+čálihit	V	drucken, schreiben	schreiben lassen	drucken, schreiben
+šiehttat	V	passen	sich einigen, passen
+šlundi	A	down, bedrückt	bedrückt	down
+šuohkanas	N	Seufzen, Seufzer	Seufzer
+šuohkkit	V	seufzer	seufzen

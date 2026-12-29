@@ -1,0 +1,1078 @@
+# Auta käännöksissä: sanat, joista kysytään saamea osaavilta (aihe, sanakortin kysymys; export_web_data.py: ask_words). Uusia sanoja voi lisätä vapaasti.
+# aihe = linnut, kasvit, hyonteiset, sienet, kalat, nisakkaat, arki. kysytaan = sme (onko saamen sana oikein) tai kielet, joiden käännöstä kysytään.
+# muu = toinen saamen nimi vastausvaihtoehdoksi (Wikidata, CC0). nimet = käännös, jota sanakirjassa ei ole. Rivien järjestys on kysymysjärjestys:
+# ensin epävarmimmat, sitten yleisyys teksteissä (SIKOR), lopuksi teksteissä esiintymättömät satunnaisessa järjestyksessä.
+sme	pos	aihe	kysytaan	laji	muu	nimet
+orohat	N	arki	eng			
+joatkkaskuvla	N	arki	eng			
+boazolohku	N	arki	eng			
+Unjárga	N	arki	fin			
+Gáivuotna	N	arki	eng			
+vuođđoskuvla	N	arki	eng			
+Nordlánda	N	arki	fin			
+Leavdnja	N	arki	fin			
+duojár	N	arki	eng			
+boazoeaiggát	N	arki	eng			
+lávvu	N	arki	eng			
+rehkenastit	V	arki	eng			
+Várjjat	N	arki	eng fin			
+sámeskuvla	N	arki	eng			
+badjeolmmoš	N	arki	eng			
+juoigi	N	arki	eng			
+juogo	Adv	arki	eng			
+juogo	CS	arki	eng			
+Ráisa	N	arki	fin			
+jándor	N	arki	eng			
+juoigan	N	arki	eng			
+Johkamohkki	N	arki	fin			
+gihpa	N	arki	eng			
+Anárjohka	N	arki	eng			
+Várggát	N	arki	fin			
+máddu	N	arki	eng			
+sámemánná	N	arki	eng			
+Gárasavvon	N	arki	eng			
+boazobargu	N	arki	eng			
+duohko	Adv	arki	nob			
+sámemusihkka	N	arki	eng			
+boazobargi	N	arki	eng			
+bievla	N	arki	eng			
+oppas	N	arki	eng			
+Gálddoaivi	N	arki	eng			
+Skiervá	N	arki	fin			
+Báišduottar	N	arki	eng			
+njoarosteapmi	N	arki	eng			
+duos	Adv	arki	eng			
+diibmobealli	N	arki	eng			
+giđđadálvi	N	arki	eng			
+Vuovdaguoika	N	arki	eng			
+dološáigi	N	arki	eng			
+badjemánná	N	arki	eng			
+juovlanigá	N	arki	eng			
+Loabák	N	arki	eng fin			
+miessemearkun	N	arki	eng			
+bivdolohpi	N	arki	eng			
+juovlabeavdi	N	arki	eng			
+skuvlamátki	N	arki	eng			
+njuovvanboazu	N	arki	eng			
+badjenisu	N	arki	eng			
+goavddis	N	arki	eng			
+juovlaluopmu	N	arki	eng			
+geres	N	arki	eng			
+govččas	N	arki	eng			
+guottet	N	arki	eng			
+niesteboazu	N	arki	eng			
+ullobáidi	N	arki	eng			
+Ráhkkerávju	N	arki	fin			
+duoppe	Adv	arki	nob			
+Ivgobahta	N	arki	fin			
+Duortnoseatnu	N	arki	eng fin			
+girdnu	N	arki	eng			
+Álttáeatnu	N	arki	fin			
+galles	Adv	arki	eng nob			
+čoarvegiella	N	arki	eng			
+Fášku	N	arki	eng			
+giehtaváđđu	N	arki	eng			
+njálggus	N	arki	eng			
+rátkka	N	arki	eng			
+badjegánda	N	arki	eng			
+jievja	N	arki	eng			
+sálteluossa	N	arki	eng			
+jieret	N	arki	eng			
+juovlaáddjá	N	arki	eng			
+Háhpárándi	N	arki	fin			
+Iijávri	N	arki	eng			
+spiinnečoarbbealli	N	arki	eng			
+Luiru	N	arki	eng			
+silba-	A	arki	nob			
+Lufuohttá	N	arki	fin			
+meađđemat	N	arki	nob			
+Hámmerfeasta	N	arki	eng			
+sámeguovlu	N	arki	eng			
+Báhcavuonna	N	arki	fin			
+muohcu	N	hyonteiset	sme	Tineola bisselliella		
+huvlučurut	N	hyonteiset	sme	Volucella bombylans		
+stuorra láddoskážas	N	hyonteiset	sme	Leucorrhinia rubicunda		
+polargiehpabeaiveloddi	N	hyonteiset	sme	Erebia medusa		
+duottargirdjabeaiveloddi	N	hyonteiset	sme	Pyrgus andromedae		
+eaktiruossaheavdni	N	hyonteiset	sme	Araneus diadematus		
+sitrovdnabeaiveloddi	N	hyonteiset	sme	Gonepteryx rhamni		
+gáskálasbeaiveloddi	N	hyonteiset	sme	Aglais urticae		
+áitealitsoadjá	N	hyonteiset	sme	Aricia artaxerxes		
+unna láddošskážas	N	hyonteiset	sme	Leucorrhinia dubia		
+jeaggegirdjabeaiveloddi	N	hyonteiset	sme	Pyrgus centaureae		
+livkkárčurut	N	hyonteiset	sme	Rhagio scolopaceus		
+sicca	N	hyonteiset	sme	Culex pipiens		
+čiežadielkogobbá	N	hyonteiset	sme	Coccinella septempunctata		
+stohpučurut	N	hyonteiset	sme	Musca domestica		
+riddárbeaiveloddi	N	hyonteiset	sme	Papilio machaon		
+ealgačurut	N	hyonteiset	sme	Lipoptena cervi		
+gollebaikačurut	N	hyonteiset	sme	Scathophaga stercoraria		
+skoadnjuboaru	N	hyonteiset	sme	Chrysops relictus		
+aurorabeaiveloddi	N	hyonteiset	sme	Anthocharis cardamines		
+skáiddigiehpabeaiveloddi	N	hyonteiset	sme	Erebia disa		
+ehtemasalitsoadjá	N	hyonteiset	sme	Agriades optilete		
+dábálaš vievssis	N	hyonteiset	sme	Vespula vulgaris		
+báikačurut	N	hyonteiset	sme	Fannia canicularis		
+orevievssis	N	hyonteiset	sme	Urocerus gigas		
+alášbeaiveloddi	N	hyonteiset	sme	Oeneis bore		
+báhpagobbá	N	hyonteiset	sme	Callidium violaceum		
+jeaggebeaiveloddi	N	hyonteiset	sme	Coenonympha tullia		
+duottargiehpabeaiveloddi	N	hyonteiset	sme	Erebia pandrose		
+stuorabuokčigobbá	N	hyonteiset	sme	Dytiscus marginalis		
+lukteskážas	N	hyonteiset	sme	Aeshna juncea		
+jeaggesilbabeaiveloddi	N	hyonteiset	sme	Boloria eunomia		
+gáddeheavdni	N	hyonteiset	sme	Dolomedes fimbriatus		
+duottardielkobeaiveloddi	N	hyonteiset	sme	Boloria chariclea, Boloria napaea		
+lastaborriuvlu	N	hyonteiset	sme	Megachile centuncularis		
+luktealášbeaiveloddi	N	hyonteiset	sme	Oeneis norna		
+smávvagollesoadjá	N	hyonteiset	sme	Lycaena phlaeas		
+soahkemihtideaddji	N	hyonteiset	sme	Archiearis parthenias		
+náppošbeaiveloddi	N	hyonteiset	sme	Pieris napi		
+duottarfiskesbeaiveloddi	N	hyonteiset	sme	Colias tyche		
+violasilbabeaiveloddi	N	hyonteiset	sme	Argynnis aglaja		
+čuvjesbeaiveloddi	N	hyonteiset	sme	Vanessa cardui		
+duottarskážas	N	hyonteiset	sme	Aeshna caerulea		
+jeaggefiskesbeaiveloddi	N	hyonteiset	sme	Colias palaeno		
+davvedielkobeaiveloddi	N	hyonteiset	sme	Boloria polaris		
+návrrašbeaiveloddi	N	hyonteiset	sme	Pieris rapae		
+dálvečuoika	N	hyonteiset	sme	Trichocera hiemalis		
+beškkošbáđoš	N	hyonteiset	sme	Papilio machaon		
+vuovdedielkobeaiveloddi	N	hyonteiset	sme	Boloria euphrosyne		
+čáhceheavdni	N	hyonteiset	sme	Argyroneta aquatica		
+lastamuorragobbá	N	hyonteiset	sme	Rhagium mordax		
+deaggadielkobeaiveloddi	N	hyonteiset	sme	Boloria improba		
+duolbadihkki	N	hyonteiset	sme	Phthirus pubis		
+ruostasoadjá	N	hyonteiset	sme	Phragmatobia fuliginosa		
+českesalitsoadjá	N	hyonteiset	sme	Polyommatus icarus		
+gieddeidjadivri	N	hyonteiset	sme	Cerapteryx graminis		
+jeaggerássegobbá	N	hyonteiset	sme	Galerucella nymphaeae		
+vuovdegiehpabeaiveloddi	N	hyonteiset	sme	Erebia ligea		
+fiskesgieddebeaiveloddi	N	hyonteiset	sme	Coenonympha pamphilus		
+luomedielkobeaiveloddi	N	hyonteiset	sme	Boloria freija		
+spártoborri	N	hyonteiset	sme	Decticus verrucivorus		
+jeaggegiehpabeaiveloddi	N	hyonteiset	sme	Erebia embla		
+daŋasbeaiveloddi	N	hyonteiset	sme	Callophrys rubi		
+rávragobbá	N	hyonteiset	sme	Donacia aquatica		
+gieddedielkobeaiveloddi	N	hyonteiset	sme	Boloria selene		
+davvefierbmebeaiveloddi	N	hyonteiset	sme	Euphydryas iduna		
+šibitboaru	N	hyonteiset	sme	Tabanus bovinus		
+fiskesholbi	N	hyonteiset	sme	Nymphalis antiopa		
+ájadielkobeaiveloddi	N	hyonteiset	sme	Boloria thore		
+liirodorski	N	kalat	sme	Pollachius pollachius		
+návlu	N	kalat	sme	Ammodytes tobianus	sivla	
+čoabmamáhttu	N	kalat	sme	Piscicola geometra		
+deabbošilla	N	kalat	sme	Spinachia spinachia		
+dehppedeappu	N	kalat	sme	Acrosiphonia arcta		
+seavnnját	N	kalat	sme	Leuciscus idus		eng=ide
+gáranasruito	N	kalat	sme	Echinus esculentus		
+osttar	N	kalat	sme	Ostrea edulis		
+snárkket	N	kalat	sme	Fucus vesiculosus		
+ruonánjivle	N	kalat	sme	Ulva intestinalis		
+dutnaguolli	N	kalat	sme	Thunnus thynnus		
+dielkobuovla	N	kalat	sme	Anarhichas minor		
+seibmá	N	kalat	sme	Devaleraea ramentacea		
+alitbuovla	N	kalat	sme	Anarhichas denticulatus		
+sidat	N	kalat	sme	Desmarestia aculeata		
+dehppenjivle	N	kalat	sme	Cladophora rupestris		
+dutna	N	kalat	sme	Thunnus thynnus		
+riebannjáŋkkár	N	kalat	sme	Echinococcus multilocularis		
+ránesbuovla	N	kalat	sme	Anarhichas lupus	stáinnir	
+rággánat	N	kalat	sme	Laminaria hyperborea		
+boggi	N	kalat	sme	Calanus finmarchicus		
+alitbálddis	N	kalat	sme	Reinhardtius hippoglossoides		
+gárggoáhkabiddu	N	kalat	sme	Cottus poecilopus		
+stuoraskátna	N	kalat	sme	Balanus crenatus		
+beatnatskálžu	N	kalat	sme	Littorina littorea		
+lastadeappu	N	kalat	sme	Phycodrys rubens		
+fierváassi	N	kalat	sme	Porphyra umbilicalis		
+áhpeággaras	N	kalat	sme	Conger conger		
+gumpeskálžu	N	kalat	sme	Nucella lapillus		
+gáicadeappu	N	kalat	sme	Pelvetia canaliculata		
+johkarávdu	N	kalat	sme	Salvelinus fontinalis		
+skálžoreabbá	N	kalat	sme	Pagurus bernhardus		
+ruonástuollá	N	kalat	sme	Ulva lactuca		
+spiinniskálžu	N	kalat	sme	Mya arenaria		
+dielkoguorpmat	N	kalat	sme	Limanda limanda		
+áhpehirrát	N	kalat	sme	Pandalus borealis		
+áigir	N	kasvit	sme	Myricaria germanica		
+gálbberássi	N	kasvit	sme	Rhodiola rosea		
+miektaullu	N	kasvit	sme	Eriophorum vaginatum	vilgesoairássi	
+akeleija	N	kasvit	sme	Aquilegia vulgaris		
+gieddeullu	N	kasvit	sme	Eriophorum angustifolium		
+gieddedáđir	N	kasvit	sme	Bistorta vivipara	šilljojuopmu	
+giegagáma	N	kasvit	sme	Cypripedium calceolus		
+gieganjuovčča	N	kasvit	sme	Oxalis acetosella		
+soahkedálvvut	N	kasvit	sme	Orthilia secunda	heaŋggolieđga	
+duottarsillan	N	kasvit	sme	Silene acaulis		
+gámasuoinlukti	N	kasvit	sme	Carex aquatilis		
+fierrannárva	N	kasvit	sme	Arenaria norvegica		
+njivlespiinnut	N	kasvit	sme	Senecio viscosus		
+ruossanjivllut	N	kasvit	sme	Lemna trisulca		
+duiskkagearvil	N	kasvit	sme	Myrrhis odorata		
+divgadálvvut	N	kasvit	sme	Pyrola media		
+polardihkkerássi	N	kasvit	sme	Huperzia arctica		
+miektasárremas	N	kasvit	sme	Sagina caespitosa		
+lásurttas	N	kasvit	sme	Salicornia europaea		
+polársuorbmarássi	N	kasvit	sme	Potentilla hyparctica		
+duottarsárremas	N	kasvit	sme	Sagina saginoides		
+guoládagaspiinnut	N	kasvit	sme	Senecio nemorensis		
+čakčaloaŋka	N	kasvit	sme	Callitriche hermaphroditica		
+golbmasuoratrássi	N	kasvit	sme	Sibbaldia procumbens		
+gollečehpor	N	kasvit	sme	Glebionis segetum		
+stuora jeaggejokŋa	N	kasvit	sme	Oxycoccus palustris		
+vilgesdohpi	N	kasvit	sme	Pinguicula alpina	vilgesvuodjalasta	
+riddoluikket	N	kasvit	sme	Eleocharis uniglumis		
+háisoalitrássi	N	kasvit	sme	Geranium robertianum		
+ruksesluffellaš	N	kasvit	sme	Silene dioica	ruksesrássi	
+rukseslinta	N	kasvit	sme	Centaurea jacea		
+romssaboska	N	kasvit	sme	Heracleum persicum		
+sárrečotteš	N	kasvit	sme	Lamium hybridum		
+nástedálvvut	N	kasvit	sme	Moneses uniflora		
+luoddabiššan	N	kasvit	sme	Cirsium vulgare		
+suonjerjiekta	N	kasvit	sme	Juncus triglumis		
+olašdaŋas	N	kasvit	sme	Rhododendron tomentosum		
+vuovdenárva	N	kasvit	sme	Moehringia trinervia		
+selddetjiekta	N	kasvit	sme	Juncus filiformis		
+riddosárremas	N	kasvit	sme	Sagina maritima		
+suhkkessohterássi	N	kasvit	sme	Lycopodium clavatum	idni	
+lávkenellet	N	kasvit	sme	Armeria maritima		
+deaggadohpi	N	kasvit	sme	Pinguicula villosa	guolgavuodjalasta	
+guhkesoailukti	N	kasvit	sme	Carex elongata		
+vuovdehealva	N	kasvit	sme	Arctagrostis latifolia		
+fiskesčehpor	N	kasvit	sme	Cota tinctoria		
+mánnolahvuolpu	N	kasvit	sme	Alchemilla semilunaris		
+herjedálasuoidni	N	kasvit	sme	Poa ×herjedalica		
+jorbanjunbealbbáš	N	kasvit	sme	Alisma plantago-aquatica		
+gáddenjomot	N	kasvit	sme	Lysimachia maritima		
+njeaššeloaŋka	N	kasvit	sme	Callitriche palustris		
+jeaggebihcebáhca	N	kasvit	sme	Calla palustris		
+duottardikkerássi	N	kasvit	sme	Huperzia appressa		
+diliheapmi	N	kasvit	sme	Impatiens noli-tangere		
+tártárgárven	N	kasvit	sme	Conioselinum vaginatum		
+giellasluktoaivi	N	kasvit	sme	Carex simpliciuscula		
+indigonávrraš	N	kasvit	sme	Isatis tinctoria		
+riidebađvvut	N	kasvit	sme	Noccaea caerulescens		
+deaggačalmmon	N	kasvit	sme	Euphrasia salisburgensis		
+niitogusasáhpal	N	kasvit	sme	Melampyrum pratense	gieddesáhpal	
+fiskesdálvvut	N	kasvit	sme	Pyrola chlorantha		
+jorbadálvvut	N	kasvit	sme	Pyrola minor	smávvalieđga	
+jorbabađvvut	N	kasvit	sme	Thlaspi arvense		
+ivdnereseda	N	kasvit	sme	Reseda luteola		
+romssačalmmon	N	kasvit	sme	Euphrasia hyperborea		
+njagoruošši	N	kasvit	sme	Trichophorum pumilum		
+váksalukti	N	kasvit	sme	Carex flacca		
+islánddakrássa	N	kasvit	sme	Rorippa islandica		
+sáttobađvvut	N	kasvit	sme	Arabidopsis arenosa		
+gieddelinta	N	kasvit	sme	Centaurea phrygia		
+guoládagalukti	N	kasvit	sme	Carex ×salina		
+muohtasárremas	N	kasvit	sme	Sagina nivalis		
+sáttonárva	N	kasvit	sme	Arenaria serpyllifolia		
+giđđafiskesrássi	N	kasvit	sme	Ranunculus auricomus	giđđanuorsá	
+skáhpespirea	N	kasvit	sme	Sorbaria sorbifolia		
+giđđaspiinnut	N	kasvit	sme	Senecio leucanthemifolius		
+jáhpanhárjesuoidni	N	kasvit	sme	Bromus japonicus		
+duottargarjágazza	N	kasvit	sme	Antennaria alpina	duottarbusságeahpil	
+ruoŧafivli	N	kasvit	sme	Pilosella dubia		
+sibirjjáajerássi	N	kasvit	sme	Oreomecon crocea		
+ránesčalmmon	N	kasvit	sme	Euphrasia nemorosa		
+stuorrávji	N	kasvit	sme	Agrostis gigantea		
+shetlánddačalmmon	N	kasvit	sme	Euphrasia arctica		
+jiekŋamearajáfon	N	kasvit	sme	Atriplex lapponica	jiekamearajáfon	
+njoammodáđir	N	kasvit	sme	Fallopia convolvulus		
+vuovssáfivli	N	kasvit	sme	Hypochaeris maculata		
+šovkkesdeadjarássi	N	kasvit	sme	Veronica serpyllifolia		
+suorresárremas	N	kasvit	sme	Sagina ×normaniana		
+gottebiellu	N	kasvit	sme	Campanula glomerata		
+málurttas	N	kasvit	sme	Artemisia absinthium		
+ruksesčotteš	N	kasvit	sme	Lamium purpureum		
+vegamáđir	N	kasvit	sme	Galium normanii		
+šilljolasta	N	kasvit	sme	Plantago major		
+uvjolasta	N	kasvit	sme	Plantago media		
+ránescammu	N	kasvit	sme	Erigeron acris		
+guottánlieđđi	N	kasvit	sme	Dracocephalum thymiflorum		
+ruohtastuslukti	N	kasvit	sme	Carex chordorrhiza		
+ruškesgeapman	N	kasvit	sme	Nigritella nigra		
+ráveloaŋka	N	kasvit	sme	Callitriche stagnalis		
+girjegárremas	N	kasvit	sme	Galeopsis speciosa		
+hesperis	N	kasvit	sme	Hesperis matronalis		
+luohtutimoteija	N	kasvit	sme	Phleum alpinum		
+návethilsku	N	kasvit	sme	Stellaria media	hilsku	
+gárdegearvil	N	kasvit	sme	Anthriscus cerefolium		
+riddodáđir	N	kasvit	sme	Polygonum raii		
+miesttadáđir	N	kasvit	sme	Fallopia dumetorum		
+heasttagazzarássi	N	kasvit	sme	Tussilago farfara		
+riesanellet	N	kasvit	sme	Dianthus superbus	riessanellet	
+oarrimuorji	N	kasvit	sme	Maianthemum bifolium		
+bajošlávkenellet	N	kasvit	sme	Armeria scabra		
+jáguspiinnut	N	kasvit	sme	Jacobaea vulgaris		
+hárcaruvsu	N	kasvit	sme	Rosa mollis		
+várrefiski	N	kasvit	sme	Erysimum virgatum		
+ruksesfivli	N	kasvit	sme	Pilosella aurantiaca		
+nelletruohtas	N	kasvit	sme	Geum urbanum		
+gárjamuorji	N	kasvit	sme	Arctostaphylos uva-ursi	gáranasmuorji	
+sáltebittal	N	kasvit	sme	Spergularia marina		
+dipmačotteš	N	kasvit	sme	Lamium amplexicaule		
+lastoaivi	N	kasvit	sme	Lysimachia thyrsiflora		
+polárjiekta	N	kasvit	sme	Juncus arcticus		
+gáddesáltton	N	kasvit	sme	Puccinellia maritima		
+duobusfivli	N	kasvit	sme	Pilosella officinarum		
+luktoaivi	N	kasvit	sme	Carex myosuroides		
+vilgesčotteš	N	kasvit	sme	Lamium album		
+várrehorbmá	N	kasvit	sme	Epilobium hornemannii	rohtohorbmá	
+vilgesgeapman	N	kasvit	sme	Pseudorchis straminea		
+juovkaluikket	N	kasvit	sme	Eleocharis quinqueflora		
+gearbmašdierral	N	kasvit	sme	Euphorbia helioscopia		
+ruoššačehpor	N	kasvit	sme	Anthemis ruthenica		
+spargesuoidni	N	kasvit	sme	Briza media		
+jeamttalukti	N	kasvit	sme	Carex jemtlandica		
+šilljodáđir	N	kasvit	sme	Polygonum aviculare		
+geassefiski	N	kasvit	sme	Barbarea vulgaris		
+gaskačotteš	N	kasvit	sme	Lamium confertum		
+njagoávji	N	kasvit	sme	Agrostis stolonifera		
+jiekŋamearanárva	N	kasvit	sme	Arenaria humifusa		
+guoládagahilsku	N	kasvit	sme	Stellaria hebecalyx		
+sáigoluikket	N	kasvit	sme	Eleocharis acicularis		
+čáhcemáđir	N	kasvit	sme	Galium palustre	riddomáđir	
+njagosárremas	N	kasvit	sme	Sagina procumbens		
+uhcanjivllut	N	kasvit	sme	Lemna minor		
+purporbađvvut	N	kasvit	sme	Braya purpurascens		
+vuovdegusasáhpal	N	kasvit	sme	Melampyrum sylvaticum	vuovdesáhpal	
+suvrračehpor	N	kasvit	sme	Anthemis cotula		
+njagonajáda	N	kasvit	sme	Najas flexilis		
+fiskesloppan	N	kasvit	sme	Nuphar lutea		
+mearrasuoran	N	kasvit	sme	Zannichellia palustris		
+stuorraloaŋka	N	kasvit	sme	Callitriche cophocarpa		
+duottarbađvvut	N	kasvit	sme	Braya linearis		
+kánáriaruošši	N	kasvit	sme	Phalaris canariensis		
+goabbatlasta	N	kasvit	sme	Cryptogramma crispa		
+stargonarti	N	kasvit	sme	Micranthes hieraciifolia		
+indiamiehtaluovvar	N	kasvit	sme	Melilotus indicus		
+deasmeurttas	N	kasvit	sme	Adoxa moschatellina		
+alášnierral	N	kasvit	sme	Andromeda polifolia	alášrássi	
+sibirjjábádderássi	N	kasvit	sme	Ligularia sibirica		
+sáhpánsáhpal	N	kasvit	sme	Vicia cracca	sáhpal	
+bozzevuolpu	N	kasvit	sme	Alchemilla sarmatica		
+uddosárremas	N	kasvit	sme	Sagina nodosa		
+girondáđir	N	kasvit	sme	Koenigia islandica		
+riddoáster	N	kasvit	sme	Tripolium pannonicum		
+gazzaloaŋka	N	kasvit	sme	Callitriche hamulata		
+stuorradáđir	N	kasvit	sme	Persicaria bistorta		
+njealljedearri	N	kasvit	sme	Crassula aquatica		
+gieddejuopmu	N	kasvit	sme	Rumex acetosa		
+ahttalottedolgi	N	kasvit	sme	Polygala amarella		
+dearbmefivli	N	kasvit	sme	Pilosella peleteriana		
+rohtonárva	N	kasvit	sme	Moehringia lateriflora		
+ruksesbittal	N	kasvit	sme	Spergularia rubra		
+ihtositnu	N	kasvit	sme	Festuca vivipara		
+rettet	N	kasvit	sme	Raphanus sativus		
+márjjáčoavdda	N	kasvit	sme	Botrychium lunaria		
+skážerlukti	N	kasvit	sme	Carex bigelowii		
+šluppotlukti	N	kasvit	sme	Carex rostrata		
+giđđasuorbmarássi	N	kasvit	sme	Potentilla crantzii		
+suorrejiekta	N	kasvit	sme	Juncus trifidus		
+giđđalávki	N	kasvit	sme	Gagea lutea		
+gáddelukti	N	kasvit	sme	Carex mackenziei		
+gieračoavdda	N	kasvit	sme	Botrychium lanceolatum		
+áhkáras	N	kasvit	sme	Aconitum septentrionale		
+nuortasiemanásti	N	kasvit	sme	Thalictrum kemense		
+duottarbihkkarássi	N	kasvit	sme	Viscaria alpina		
+gáiságazzabađvi	N	kasvit	sme	Draba cacuminum		
+njeaššelukti	N	kasvit	sme	Carex heleonastes		
+lastalieđđi	N	kasvit	sme	Bidens tripartita		
+suoidnečoavdda	N	kasvit	sme	Botrychium boreale		
+duottarcammu	N	kasvit	sme	Erigeron uniflorus		
+ruksesgeapman	N	kasvit	sme	Dactylorhiza incarnata		
+jeaggečáhput	N	kasvit	sme	Bartsia alpina		
+ruvsocammu	N	kasvit	sme	Erigeron borealis		
+riššanoarsa	N	kasvit	sme	Ranunculus sulphureus		
+ruonáváksi	N	kasvit	sme	Dactylorhiza viridis		
+duottarráktodealgi	N	kasvit	sme	Woodsia alpina		
+čáhppesleaibi	N	kasvit	sme	Alnus glutinosa		
+duottarčikŋa	N	kasvit	sme	Rhododendron lapponicum		
+juolutsieđga	N	kasvit	sme	Salix myrtilloides		
+vilgesluktáš	N	kasvit	sme	Rhynchospora alba		
+idjadávvir	N	kasvit	sme	Solanum nigrum		
+stirdolukti	N	kasvit	sme	Carex stylosa		
+skálžoruohtas	N	kasvit	sme	Mertensia maritima		
+gárdevuolpu	N	kasvit	sme	Alchemilla subcrenata		
+giegaminta	N	kasvit	sme	Clinopodium vulgare		
+gearbmašnjuovčča	N	kasvit	sme	Ophioglossum vulgatum		
+suoidnejuopmu	N	kasvit	sme	Rumex graminifolius		
+bealdoruohtas	N	kasvit	sme	Buglossoides arvensis		
+gárjilruvsu	N	kasvit	sme	Rosa acicularis		
+sáttoguoita	N	kasvit	sme	Elytrigia repens		
+fiskesluovvaraš	N	kasvit	sme	Medicago falcata		
+moalkehávgarássi	N	kasvit	sme	Sparganium gramineum		
+skážergiilu	N	kasvit	sme	Luzula confusa		
+sihtahárjesuoidni	N	kasvit	sme	Bromus hordeaceus		
+soahttolieđđi	N	kasvit	sme	Ajuga pyramidalis		
+girjelukti	N	kasvit	sme	Carex norvegica		
+njeaššeruošši	N	kasvit	sme	Calamagrostis neglecta		
+geahčesuovvi	N	kasvit	sme	Myriophyllum spicatum		
+jassasáhpánrássi	N	kasvit	sme	Cerastium cerastoides		
+rohtoteadjarássi	N	kasvit	sme	Veronica scutellata		
+niitocivzza	N	kasvit	sme	Gentianella amarella		
+stuorračáhcebađvi	N	kasvit	sme	Utricularia vulgaris		
+čáhppeslomot	N	kasvit	sme	Asplenium trichomanes		
+gokšesčáhcebađvi	N	kasvit	sme	Utricularia ochroleuca		
+mohteurttas	N	kasvit	sme	Limosella aquatica		
+šovkeslukti	N	kasvit	sme	Carex pallescens		
+spatnjoteadjarássi	N	kasvit	sme	Veronica persica		
+čáhcenjahku	N	kasvit	sme	Elatine hydropiper		
+gieddeteadjarássi	N	kasvit	sme	Veronica arvensis		
+davveguoita	N	kasvit	sme	Elymus mutabilis		
+vilgesmiehtaluovvar	N	kasvit	sme	Melilotus albus		
+jassahilsku	N	kasvit	sme	Stellaria longipes		
+duktájuopmu	N	kasvit	sme	Rumex obtusifolius		
+heaŋggolukti	N	kasvit	sme	Carex paupercula		
+seakkaráiski	N	kasvit	sme	Ranunculus confervoides		
+riddársiekkis	N	kasvit	sme	Delphinium elatum		
+johkalukti	N	kasvit	sme	Carex rhynchophysa		
+fiskessiemanásti	N	kasvit	sme	Thalictrum flavum		
+rohtosuorbmagoahti	N	kasvit	sme	Cardamine impatiens		
+ruostaluktáš	N	kasvit	sme	Schoenus ferrugineus		
+ruksesruošši	N	kasvit	sme	Blysmopsis rufa		
+niitovuolpu	N	kasvit	sme	Alchemilla monticola		
+vuovdeeamit	N	kasvit	sme	Epipogium aphyllum		
+uhcačáhcebađvi	N	kasvit	sme	Utricularia minor		
+vuovdeidni	N	kasvit	sme	Diphasiastrum complanatum		
+oanehisgieddesuoidni	N	kasvit	sme	Poa humilis		
+jeaggesmierra	N	kasvit	sme	Crepis paludosa		
+várredaŋas	N	kasvit	sme	Phyllodoce caerulea		
+mearrajiekta	N	kasvit	sme	Juncus balticus		
+nuovvesuoidni	N	kasvit	sme	Holcus lanatus		
+dielkolukti	N	kasvit	sme	Carex bicolor		
+várredealggáš	N	kasvit	sme	Oreopteris limbosperma		
+ratnelukti	N	kasvit	sme	Carex paleacea		
+ruoŧaspiinnelasta	N	kasvit	sme	Chenopodium suecicum		
+noaidehorbmá	N	kasvit	sme	Circaea alpina		
+fielmmáčuovga	N	kasvit	sme	Butomus umbellatus		
+ruvttočoavdda	N	kasvit	sme	Botrychium matricariifolium		
+nuortasáhpángáiski	N	kasvit	sme	Diplazium sibiricum		
+fihččolukti	N	kasvit	sme	Carex ornithopoda		
+riddosillan	N	kasvit	sme	Silene uniflora		
+muvralomot	N	kasvit	sme	Asplenium ruta-muraria		
+gironbiellu	N	kasvit	sme	Campanula uniflora		
+jeaggekrássa	N	kasvit	sme	Rorippa palustris		
+ordasáhpángáiski	N	kasvit	sme	Athyrium distentifolium		
+riesavihti	N	kasvit	sme	Stuckenia pectinata		
+sáttolukti	N	kasvit	sme	Carex glareosa		
+ruksesvuolpu	N	kasvit	sme	Alchemilla filicaulis		
+ruostaullu	N	kasvit	sme	Eriophorum russeolum		
+luovvecaggejiekta	N	kasvit	sme	Juncus biglumis		
+ránesvuolpu	N	kasvit	sme	Alchemilla glaucescens		
+jeaggejokŋa	N	kasvit	sme	Oxycoccus microcarpus		
+vuoktalukti	N	kasvit	sme	Carex capillaris		
+rohtogáiski	N	kasvit	sme	Dryopteris carthusiana		
+šilljobiikasiepman	N	kasvit	sme	Lappula squarrosa		
+njoaskeseamul	N	kasvit	sme	Selaginella selaginoides		
+háiskážir	N	kasvit	sme	Anthoxanthum nipponicum		
+riddojámešbátni	N	kasvit	sme	Tripleurospermum maritimum		
+gilvvalupiidna	N	kasvit	sme	Lupinus polyphyllus		
+imašviola	N	kasvit	sme	Viola mirabilis		
+johkaráiski	N	kasvit	sme	Ranunculus trichophyllus		
+dálkkasteadjarássi	N	kasvit	sme	Veronica officinalis		
+njoammeljearjá	N	kasvit	sme	Mycelis muralis		
+riesalasta	N	kasvit	sme	Ceratophyllum demersum		
+spábbalukti	N	kasvit	sme	Carex globularis		
+suoidnehávvar	N	kasvit	sme	Arrhenatherum elatius		
+nuortaguoita	N	kasvit	sme	Elymus fibrosus		
+heartalukti	N	kasvit	sme	Carex viridula		
+vuovdevajálgeahtesnásti	N	kasvit	sme	Myosotis sylvatica		
+riddorissi	N	kasvit	sme	Myrica gale		
+gilvvakrássa	N	kasvit	sme	Lepidium sativum		
+uhcaráktodealgi	N	kasvit	sme	Woodsia glabella		
+truollamuorji	N	kasvit	sme	Actaea spicata		
+gieddebiellu	N	kasvit	sme	Campanula patula		
+moninnarti	N	kasvit	sme	Saxifraga granulata		
+gordnelukti	N	kasvit	sme	Carex panicea		
+vuovdebeaitagaš	N	kasvit	sme	Epipactis helleborine		
+diehppeullu	N	kasvit	sme	Eriophorum scheuchzeri		
+sohkarnáppoš	N	kasvit	sme	Beta vulgaris		
+ordeleagga	N	kasvit	sme	Hypericum maculatum		
+gáhttakrássa	N	kasvit	sme	Lepidium ruderale		
+gáddečikŋa	N	kasvit	sme	Littorella uniflora		
+jeaggečáhcebađvi	N	kasvit	sme	Utricularia stygia		
+stuorrajuopmu	N	kasvit	sme	Rumex thyrsiflorus		
+meahccehoašša	N	kasvit	sme	Equisetum sylvaticum		
+rihccejiekta	N	kasvit	sme	Juncus ranarius		
+nuovvehárjesuoidni	N	kasvit	sme	Bromopsis inermis		
+sahálasta	N	kasvit	sme	Stratiotes aloides		
+varrasuorbmagoahti	N	kasvit	sme	Digitalis purpurea		
+sáhpánlukti	N	kasvit	sme	Carex macloviana		
+geađgesiepman	N	kasvit	sme	Lithospermum officinale		
+divrelieđđi	N	kasvit	sme	Hammarbya paludosa		
+sáltenuorbi	N	kasvit	sme	Honckenya peploides		
+rohtolukti	N	kasvit	sme	Carex tenuiflora		
+sáltelukti	N	kasvit	sme	Carex ×vacillans		
+gožulukti	N	kasvit	sme	Carex fuliginosa		
+sohkarnjaddesáhpal	N	kasvit	sme	Astragalus glycyphyllos		
+lippestihkká	N	kasvit	sme	Levisticum officinale		
+riddocivzza	N	kasvit	sme	Gentianopsis detonsa		
+dohppalukti	N	kasvit	sme	Carex vaginata		
+gollegazzabađvi	N	kasvit	sme	Draba alpina		
+jeaggeliljá	N	kasvit	sme	Narthecium ossifragum		
+giđđasáhpánrássi	N	kasvit	sme	Cerastium semidecandrum		
+smarvejuopmu	N	kasvit	sme	Rumex crispus		
+guolbbadilla	N	kasvit	sme	Arabidopsis thaliana		
+gáddefiskesrássi	N	kasvit	sme	Ranunculus reptans		
+mohterádná	N	kasvit	sme	Gnaphalium uliginosum		
+dávgesuoidni	N	kasvit	sme	Melica nutans		
+rohtositnu	N	kasvit	sme	Vahlodea atropurpurea		
+báktesillan	N	kasvit	sme	Silene wahlbergella		
+cuoppovihti	N	kasvit	sme	Potamogeton natans		
+gieddeurttas	N	kasvit	sme	Succisa pratensis		
+čáhppesvuovssámuorji	N	kasvit	sme	Cotoneaster niger		
+vuovdeeahppelmuorra	N	kasvit	sme	Malus sylvestris		
+divrenađđa	N	kasvit	sme	Ophrys insectifera		
+meahccejieret	N	kasvit	sme	Ribes spicatum		
+jeaggesáltu	N	kasvit	sme	Triglochin palustris		
+devkescivzza	N	kasvit	sme	Gentianella aurea		
+sáttogazzabađvi	N	kasvit	sme	Draba nemorosa		
+vielteruošši	N	kasvit	sme	Calamagrostis chalybaea		
+jeaggesuorbmagoahti	N	kasvit	sme	Cardamine pratensis		
+giđđanuorbi	N	kasvit	sme	Sabulina verna		
+ruškessuovvi	N	kasvit	sme	Myriophyllum alterniflorum		
+sávzzagáiski	N	kasvit	sme	Dryopteris expansa		
+láidonvuolpu	N	kasvit	sme	Alchemilla subglobosa		
+dálkkassennet	N	kasvit	sme	Sisymbrium officinale		
+guolgabullelasta	N	kasvit	sme	Sedum villosum		
+eanahombil	N	kasvit	sme	Glechoma hederacea		
+rohkasáhpal	N	kasvit	sme	Vicia villosa		
+seakkahorbmá	N	kasvit	sme	Epilobium davuricum		
+itáliaráisuoidni	N	kasvit	sme	Lolium multiflorum		
+rohtodealggáš	N	kasvit	sme	Phegopteris connectilis		
+várregazzabađvi	N	kasvit	sme	Draba lactea		
+snuorddomáđir	N	kasvit	sme	Galium aparine		
+vuovssámuorji	N	kasvit	sme	Cotoneaster integerrimus		
+vilgesgiilu	N	kasvit	sme	Luzula luzuloides		
+snárkesáhpánrássi	N	kasvit	sme	Cerastium glomeratum		
+niitolukti	N	kasvit	sme	Carex hostiana		
+gokšesgazzabađvi	N	kasvit	sme	Draba oxycarpa		
+fielbmávihti	N	kasvit	sme	Potamogeton lucens		
+nuortagazzabađvi	N	kasvit	sme	Draba cinerea		
+gastinurttas	N	kasvit	sme	Veratrum album		
+riddosieđga	N	kasvit	sme	Salix arctica		
+stuorrasuoidni	N	kasvit	sme	Poa remota		
+gassabađvvotgiera	N	kasvit	sme	Turritis glabra		
+lulligiđđačalbmi	N	kasvit	sme	Primula elatior		
+oaivegiilu	N	kasvit	sme	Luzula spicata		
+šilljokrássa	N	kasvit	sme	Lepidium densiflorum		
+seakkalukti	N	kasvit	sme	Carex parallela		
+stuorragiilu	N	kasvit	sme	Luzula sylvatica		
+guolbbafiskesrássi	N	kasvit	sme	Ranunculus polyanthemos		
+rievdnelukti	N	kasvit	sme	Carex vesicaria		
+táigalukti	N	kasvit	sme	Carex media		
+korállaruohtas	N	kasvit	sme	Corallorhiza trifida		
+viessosámmál	N	kasvit	sme	Fontinalis antipyretica		
+rihčanjálggis	N	kasvit	sme	Solanum dulcamara		
+gieddeluovvaraš	N	kasvit	sme	Medicago lupulina		
+gulgesvuolpu	N	kasvit	sme	Alchemilla vestita		
+njunnelukti	N	kasvit	sme	Carex lepidocarpa		
+sávzzanjuovčča	N	kasvit	sme	Anchusa arvensis		
+miektalukti	N	kasvit	sme	Carex cespitosa		
+gáddeguoita	N	kasvit	sme	Leymus arenarius		
+hildonarti	N	kasvit	sme	Saxifraga adscendens		
+várreidni	N	kasvit	sme	Diphasiastrum alpinum		
+sálteurttas	N	kasvit	sme	Suaeda maritima		
+sáhpperássi	N	kasvit	sme	Fumaria officinalis		
+mearralukti	N	kasvit	sme	Carex maritima		
+vuoktaviđáš	N	kasvit	sme	Ruppia maritima		
+rihccenoarsa	N	kasvit	sme	Ranunculus sceleratus		
+várrebeahci	N	kasvit	sme	Pinus mugo		
+njoammellukti	N	kasvit	sme	Carex leporina		
+oarjánskáhpi	N	kasvit	sme	Hedlundia hybrida		
+giedderohkarássi	N	kasvit	sme	Centaurea scabiosa		
+jassagiilu	N	kasvit	sme	Luzula nivalis		
+niitohombil	N	kasvit	sme	Prunella vulgaris		
+skážerbađvvotgiera	N	kasvit	sme	Arabis hirsuta		
+nuovvehávvar	N	kasvit	sme	Avenula pubescens		
+giđđagiilu	N	kasvit	sme	Luzula pilosa		
+bealdohárjesuoidni	N	kasvit	sme	Bromus arvensis		
+sáttovajálgeahtesnásti	N	kasvit	sme	Myosotis stricta		
+gáiságarjágazza	N	kasvit	sme	Antennaria nordhageniana		
+rohtospiinneruohtas	N	kasvit	sme	Stachys sylvatica		
+gulgesalitcearki	N	kasvit	sme	Polemonium boreale		
+várrecivzza	N	kasvit	sme	Comastoma tenellum		
+báljesgarjágazza	N	kasvit	sme	Antennaria porsildii		
+láđđegonagasginttal	N	kasvit	sme	Verbascum thapsus		
+ruonálađasrássi	N	kasvit	sme	Scleranthus annuus		
+ruškesruošši	N	kasvit	sme	Calamagrostis phragmitoides		
+fiskesčoalči	N	kasvit	sme	Pedicularis oederi		
+oarjeheartalukti	N	kasvit	sme	Carex demissa		
+joretvuolpu	N	kasvit	sme	Alchemilla propinqua		
+giđđagazzabađvi	N	kasvit	sme	Draba verna		
+šallesvuolpu	N	kasvit	sme	Alchemilla glabra		
+gokšessieđga	N	kasvit	sme	Salix hastata		
+suotnjorávra	N	kasvit	sme	Schoenoplectus lacustris		
+deaggafiskesrássi	N	kasvit	sme	Ranunculus pygmaeus		
+gálkagáiski	N	kasvit	sme	Gymnocarpium robertianum		
+čivhleruohtas	N	kasvit	sme	Scrophularia nodosa		
+dearbmeneillet	N	kasvit	sme	Dianthus deltoides		
+riddoskážir	N	kasvit	sme	Plantago maritima		
+sáttovielggut	N	kasvit	sme	Berteroa incana		
+dearbmesuorbmagoahti	N	kasvit	sme	Cardamine hirsuta		
+duottargiilu	N	kasvit	sme	Luzula wahlenbergii		
+stuorragarjágazza	N	kasvit	sme	Antennaria villifera		
+lásessillan	N	kasvit	sme	Atocion rupestre		
+eaibmelieđđi	N	kasvit	sme	Erythranthe guttata		
+giđđasiekkesrássi	N	kasvit	sme	Corydalis intermedia		
+suotnjolukti	N	kasvit	sme	Carex lapponica		
+divgaalitcearki	N	kasvit	sme	Polemonium acutiflorum		
+ránesgazzabađvi	N	kasvit	sme	Draba incana		
+unnačurrorássi	N	kasvit	sme	Chaenorhinum minus		
+smarbmeviđáš	N	kasvit	sme	Ruppia cirrhosa		
+ruvsonuorbi	N	kasvit	sme	Sabulina rubella		
+ájavuolpu	N	kasvit	sme	Alchemilla borealis		
+mearrasáltu	N	kasvit	sme	Triglochin maritima		
+ruškesjiekta	N	kasvit	sme	Juncus castaneus		
+dearbmeminta	N	kasvit	sme	Acinos arvensis		
+muorjeruvsu	N	kasvit	sme	Rosa vosagiaca		
+suorbmalukti	N	kasvit	sme	Carex digitata		
+jiektalieđđi	N	kasvit	sme	Scheuchzeria palustris		
+eanaluovvar	N	kasvit	sme	Trifolium campestre		
+jiektabohcci	N	kasvit	sme	Aegopodium podagraria		
+jeaggeguppolsuoidni	N	kasvit	sme	Alopecurus geniculatus		
+sáttoruošši	N	kasvit	sme	Calamagrostis epigejos		
+vuovdelukti	N	kasvit	sme	Carex loliacea		
+njoammelluovvar	N	kasvit	sme	Trifolium arvense		
+hildolukti	N	kasvit	sme	Carex glacialis		
+eaŋgalasráisuoidni	N	kasvit	sme	Lolium perenne		
+skurbbetrássi	N	kasvit	sme	Cochlearia officinalis		
+ruossaheasttaseaibi	N	kasvit	sme	Hippuris tetraphylla		
+jassagazzabađvi	N	kasvit	sme	Draba nivalis		
+suorgeruošši	N	kasvit	sme	Calamagrostis canescens		
+hádjamáđir	N	kasvit	sme	Galium odoratum		
+unnavihti	N	kasvit	sme	Potamogeton berchtoldii		
+seakkaullu	N	kasvit	sme	Eriophorum gracile		
+njuorggesjáfon	N	kasvit	sme	Atriplex glabriuscula		
+stargaávji	N	kasvit	sme	Agrostis vinealis		
+lahppálukti	N	kasvit	sme	Carex pulicaris		
+alitbiellu	N	kasvit	sme	Campanula rotundifolia		
+guvgesruošši	N	kasvit	sme	Calamagrostis lapponica		
+šiervvesvihti	N	kasvit	sme	Potamogeton pusillus		
+giegasáhpal	N	kasvit	sme	Lathyrus linifolius		
+guolgaráktodealgi	N	kasvit	sme	Woodsia ilvensis		
+gokšesgiilu	N	kasvit	sme	Luzula pallescens		
+riesalomot	N	kasvit	sme	Asplenium septentrionale		
+gáddekrássa	N	kasvit	sme	Rorippa sylvestris		
+čohkkesgonagasginttal	N	kasvit	sme	Verbascum nigrum		
+sodjegiilu	N	kasvit	sme	Luzula arcuata		
+jorbalukti	N	kasvit	sme	Carex rotundata		
+uhcabullelasta	N	kasvit	sme	Sedum annuum		
+duolbalukti	N	kasvit	sme	Carex diandra		
+gáiccanjunni	N	kasvit	sme	Scutellaria galericulata		
+dearbmeleagga	N	kasvit	sme	Hypericum perforatum		
+sáltejiekta	N	kasvit	sme	Juncus gerardii		
+mearrasennet	N	kasvit	sme	Cakile maritima		
+nuovveleagga	N	kasvit	sme	Hypericum hirsutum		
+smávvalukti	N	kasvit	sme	Carex nigra		
+rievssatlukti	N	kasvit	sme	Carex lachenalii		
+stuorraloppan	N	kasvit	sme	Nymphaea alba		
+gáiccabiellu	N	kasvit	sme	Campanula rapunculoides		
+duottarčoalči	N	kasvit	sme	Pedicularis hirsuta		
+ihtonarti	N	kasvit	sme	Micranthes foliolosa		
+vuovssánjuovčča	N	kasvit	sme	Anchusa officinalis		
+rašesdealgi	N	kasvit	sme	Cystopteris fragilis		
+govdašlubborássi	N	kasvit	sme	Typha latifolia		
+heaŋggosuoidni	N	kasvit	sme	Arctophila fulva		
+ceakkoárennjunni	N	kasvit	sme	Sagittaria sagittifolia		
+duottargazzabađvi	N	kasvit	sme	Draba fladnizensis		
+ruonálomot	N	kasvit	sme	Asplenium viride		
+gáldohilsku	N	kasvit	sme	Stellaria uliginosa		
+čohkkesbeaitagaš	N	kasvit	sme	Epipactis atrorubens		
+guhkolašpárra	N	kasvit	sme	Neottia ovata		
+johkasuorbmagoahti	N	kasvit	sme	Cardamine amara		
+šilljosuoidni	N	kasvit	sme	Poa annua		
+nuortasillan	N	kasvit	sme	Silene tatarica		
+uhcafiskesrássi	N	kasvit	sme	Coptidium lapponicum		
+vuovderádná	N	kasvit	sme	Omalotheca sylvatica		
+johkasieđga	N	kasvit	sme	Salix triandra		
+deaggalukti	N	kasvit	sme	Carex rufina		
+šilljojohtti	N	kasvit	sme	Lepidotheca suaveolens		
+jassarádná	N	kasvit	sme	Omalotheca supina		
+njuovččarássi	N	kasvit	sme	Cynoglossum officinale		
+divrečuolbma	N	kasvit	sme	Malaxis monophyllos		
+johkaháisuoidni	N	kasvit	sme	Hierochloë hirta		
+nástenoarsa	N	kasvit	sme	Ranunculus platanifolius		
+dearbmelávki	N	kasvit	sme	Allium oleraceum		
+gierdosuovvi	N	kasvit	sme	Myriophyllum verticillatum		
+dievváhorbmá	N	kasvit	sme	Epilobium collinum		
+várredealgi	N	kasvit	sme	Cystopteris montana		
+itkoviola	N	kasvit	sme	Viola selkirkii		
+teadjarássi	N	kasvit	sme	Veronica chamaedrys		
+jeaggebeaitagaš	N	kasvit	sme	Epipactis palustris		
+gáicanjávvi	N	kasvit	sme	Tragopogon pratensis		
+rávraruošši	N	kasvit	sme	Phalaris arundinacea		
+vuovdesuorbmagoahti	N	kasvit	sme	Cardamine flexuosa		
+heartapárra	N	kasvit	sme	Neottia cordata		
+mohtečáhcebađvi	N	kasvit	sme	Utricularia intermedia		
+ordadiehppelukti	N	kasvit	sme	Carex adelostoma		
+ruovdelukti	N	kasvit	sme	Carex acuta		
+jeaggedaŋaslieđđi	N	kasvit	sme	Chamaedaphne calyculata		
+šákkošrássi	N	kasvit	sme	Zostera marina		
+vuovderávra	N	kasvit	sme	Scirpus sylvaticus		
+miehtaluovvar	N	kasvit	sme	Melilotus officinalis		
+devkesullu	N	kasvit	sme	Eriophorum brachyantherum		
+fiskesmiehtaluovvar	N	kasvit	sme	Lotus corniculatus		
+sáhpallukti	N	kasvit	sme	Carex pilulifera		
+eaibmegálla	N	kasvit	sme	Hyoscyamus niger		
+ruoššabađvi	N	kasvit	sme	Bunias orientalis		
+rohtoalitcearki	N	kasvit	sme	Polemonium caeruleum		
+giđđasáhpal	N	kasvit	sme	Lathyrus vernus		
+duottarsiemanásti	N	kasvit	sme	Thalictrum alpinum		
+gárggolukti	N	kasvit	sme	Carex nardina		
+mearrajáfon	N	kasvit	sme	Atriplex littoralis		
+hárregiilu	N	kasvit	sme	Luzula parviflora		
+idjalieksi	N	kasvit	sme	Platanthera bifolia		
+jiekŋamearahilsku	N	kasvit	sme	Stellaria humifusa		
+gieddesillan	N	kasvit	sme	Silene vulgaris		
+fiskesbullelasta	N	kasvit	sme	Sedum acre		
+rivotjiekta	N	kasvit	sme	Juncus stygius		
+rihčanjuolas	N	kasvit	sme	Persicaria hydropiper		
+skážerullu	N	kasvit	sme	Eriophorum latifolium		
+ruvsosuoidni	N	kasvit	sme	Knautia arvensis		
+johkahilsku	N	kasvit	sme	Stellaria fennica		
+dohppavihti	N	kasvit	sme	Stuckenia vaginata		
+diehppelukti	N	kasvit	sme	Carex buxbaumii		
+fiskesluovvar	N	kasvit	sme	Trifolium aureum		
+báimmanlávka	N	kasvit	sme	Capsella bursa-pastoris		
+lottedolgi	N	kasvit	sme	Polygala vulgaris		
+oarribivgi	N	kasvit	sme	Hordeum jubatum		
+unnaalitrássi	N	kasvit	sme	Geranium pusillum		
+silkevuolpu	N	kasvit	sme	Alchemilla micans		
+nástelukti	N	kasvit	sme	Carex echinata		
+nuortasáhpánrássi	N	kasvit	sme	Cerastium arcticum		
+silbasuorbmarássi	N	kasvit	sme	Potentilla argentea		
+meahccebeallemas	N	kasvit	sme	Linum catharticum		
+riiderádná	N	kasvit	sme	Omalotheca norvegica		
+jassasuoidni	N	kasvit	sme	Phippsia algida		
+jiekŋamearalukti	N	kasvit	sme	Carex subspathacea		
+gáiccaseamu	N	kasvit	sme	Nardus stricta		
+dearbmelukti	N	kasvit	sme	Carex ericetorum		
+rohtosálvia	N	kasvit	sme	Salvia nemorosa		
+niitohávvar	N	kasvit	sme	Avenula pratensis		
+divrelukti	N	kasvit	sme	Carex rariflora		
+bealdoávji	N	kasvit	sme	Apera spica-venti		
+várrelukti	N	kasvit	sme	Carex holostoma		
+unnajáfon	N	kasvit	sme	Atriplex longipes		
+guppolsuoidni	N	kasvit	sme	Alopecurus pratensis		
+gokšessuovvi	N	kasvit	sme	Myriophyllum sibiricum		
+deaggagazzabađvi	N	kasvit	sme	Draba crassifolia		
+rohkahárjesuoidni	N	kasvit	sme	Bromus secalinus		
+nuortajuopmu	N	kasvit	sme	Rumex confertus		
+čearret	N	linnut	sme	Sterna paradisaea		
+buoidegaccet	N	linnut	sme	Parus major		
+sibirjjárásttis	N	linnut	sme	Geokichla sibirica		
+ruksesčalbmevireo	N	linnut	sme	Vireo olivaceus		
+rásttesruoššehas	N	linnut	sme	Acrocephalus arundinaceus		
+gassanjunruoššehas	N	linnut	sme	Arundinax aedon		
+niillačuonjá	N	linnut	sme	Alopochen aegyptiaca		
+sáttoábegeađgerásttis	N	linnut	sme	Oenanthe deserti		
+fiskesoaitrupiála	N	linnut	sme	Xanthocephalus xanthocephalus		
+vuottasviroš	N	linnut	sme	Calidris pusilla		
+čáhppesoaiskávli	N	linnut	sme	Ichthyaetus ichthyaetus		
+aláskkáčoavžžu	N	linnut	sme	Calidris subruficollis		
+fiskesnjunáhpedovtta	N	linnut	sme	Gavia adamsii	vilgesnjunáhpedoavtta, Vilgesnjunáhpedovtta	
+smarvepelikána	N	linnut	sme	Pelecanus crispus		
+jievjačuonjá	N	linnut	sme	Anser caerulescens	muohtačuonjá	
+tatárfálli	N	linnut	sme	Falco cherrug		
+uhcaflamingo	N	linnut	sme	Phoenicopterus minor		
+luktešurrevizar	N	linnut	sme	Helopsaltes certhiola		
+gorgesákta	N	linnut	sme	Somateria spectabilis	áhpehávda	
+sibirjjábižus	N	linnut	sme	Pluvialis fulva		
+vilgesčargecizáš	N	linnut	sme	Zonotrichia leucophrys		
+chileflamingo	N	linnut	sme	Phoenicopterus chilensis		
+vihčar	N	linnut	sme	Arenaria interpres	geađgejorgu	
+sibirjjálastavizar	N	linnut	sme	Phylloscopus schwarzi	sibirjálastavizar	
+isabellageađgerásttis	N	linnut	sme	Oenanthe isabellina		
+rávrašurrevizar	N	linnut	sme	Locustella luscinioides		
+meaštterjievžžan	N	linnut	sme	Hippolais polyglotta		
+balkánlastavizar	N	linnut	sme	Phylloscopus orientalis	balkanlastavizar	
+sámmetoaivizar	N	linnut	sme	Curruca melanocephala		
+cihcefálli	N	linnut	sme	Accipiter nisus		
+ruksesjuolgahpirbáiski	N	linnut	sme	Leucophaeus pipixcan		
+kanádabuvvedat	N	linnut	sme	Charadrius semipalmatus		
+kanádaguškil	N	linnut	sme	Limosa haemastica		
+johkašurrevizar	N	linnut	sme	Locustella fluviatilis		
+lodnječiksa	N	linnut	sme	Mareca falcata		
+uhcagilljogoaskin	N	linnut	sme	Clanga pomarina		
+ruksesoaifiehta	N	linnut	sme	Netta rufina		
+ránesoaialbatrossa	N	linnut	sme	Thalassarche chrysostoma		
+gassanjunbuokčá	N	linnut	sme	Podilymbus podiceps		
+ruksesoaiskirri	N	linnut	sme	Lanius senator		
+atlánttastoarbmaloddi	N	linnut	sme	Pterodroma mollis		
+mongoliabuvvedat	N	linnut	sme	Anarhynchus mongolus		
+unnajievžžan	N	linnut	sme	Iduna caligata		
+orfeusvizar	N	linnut	sme	Curruca crassirostris		
+kiinnáruškesháigir	N	linnut	sme	Ardeola bacchus		
+kanáriaruoivil	N	linnut	sme	Serinus canaria		
+fiskesnjunalbatrossa	N	linnut	sme	Thalassarche chlororhynchos		
+suotnjoruoššehas	N	linnut	sme	Acrocephalus paludicola		
+čarggesšurrevizar	N	linnut	sme	Locustella lanceolata		
+kanádačuonjá	N	linnut	sme	Branta canadensis		
+unnaguškkástat	N	linnut	sme	Numenius phaeopus	guškkástat	
+mongoliacivkkán	N	linnut	sme	Anthus godlewskii		
+fiskesnjungiehka	N	linnut	sme	Coccyzus americanus		
+fiskesjuolčoavžžu	N	linnut	sme	Tringa flavipes		
+isabellaskirri	N	linnut	sme	Lanius isabellinus	ruksesbađošskirri	
+indigocizáš	N	linnut	sme	Passerina cyanea		
+ránesoaicizáš	N	linnut	sme	Emberiza spodocephala		
+káspiaskávli	N	linnut	sme	Larus cachinnans		
+vievssesfálli	N	linnut	sme	Pernis apivorus	uvlohávut	
+ruškesoaicizáš	N	linnut	sme	Emberiza bruniceps		
+japángassanjunni	N	linnut	sme	Eophona personata		
+mančuriastárra	N	linnut	sme	Agropsar sturninus		
+amerihkábávgoš	N	linnut	sme	Phalaropus tricolor		
+avoseahtta	N	linnut	sme	Recurvirostra avosetta		
+ruoššaleivvoš	N	linnut	sme	Eremophila alpestris	ruoššaállat	
+fiskesjuolskávli	N	linnut	sme	Larus michahellis		
+ruksesoaivizaraš	N	linnut	sme	Seiurus aurocapilla		
+káfferleahttospálfu	N	linnut	sme	Apus caffer		
+stuorrafiskesjuolčoavžžu	N	linnut	sme	Tringa melanoleuca		
+sibirjjácivkkán	N	linnut	sme	Anthus hodgsoni		
+uhcatráhppe	N	linnut	sme	Tetrax tetrax		
+sávjaákta	N	linnut	sme	Polysticta stelleri	goargohaŋŋá	
+sáttoáhpejievžžan	N	linnut	sme	Iduna rama		
+gierdonjunbáiski	N	linnut	sme	Larus delawarensis		
+bohttotrupiála	N	linnut	sme	Icterus galbula		
+káspiabuvvedat	N	linnut	sme	Anarhynchus asiaticus		
+rávraruoššehas	N	linnut	sme	Acrocephalus scirpaceus		
+islánddačoađgi	N	linnut	sme	Bucephala islandica		
+guhkesnjunrivohaš	N	linnut	sme	Limnodromus scolopaceus		
+ruksesčeabečuonjá	N	linnut	sme	Branta ruficollis	ruksesčottačuonjá	
+sultánvuonccis	N	linnut	sme	Porphyrio porphyrio		
+stuora gahpirbáiski	N	linnut	sme	Chroicocephalus philadelphia		
+minervaskuolfi	N	linnut	sme	Athene noctua		
+ruškesoaitrupiála	N	linnut	sme	Molothrus ater		
+amerihkábižus	N	linnut	sme	Pluvialis dominica		
+stuorra turtelduvvá	N	linnut	sme	Streptopelia orientalis		
+indiačuonjá	N	linnut	sme	Anser indicus		
+čohkanjunčielkkis	N	linnut	sme	Uria aalge		
+káhpastoarbmaloddi	N	linnut	sme	Daption capense		
+guhkesjuolviroš	N	linnut	sme	Calidris himantopus		
+skávžátimali	N	linnut	sme	Panurus biarmicus		
+aláskkáviroš	N	linnut	sme	Calidris melanotos		
+suovkaruoššehas	N	linnut	sme	Acrocephalus dumetorum		
+jeaggeruoššehas	N	linnut	sme	Acrocephalus palustris		
+suovragoalsi	N	linnut	sme	Mergus merganser		
+kashmirjievžžan	N	linnut	sme	Phylloscopus humei	kashmirlastavizar	
+duppalboaganbuvvehat	N	linnut	sme	Charadrius vociferus	amerihkábuvvedat	
+vilgespelikána	N	linnut	sme	Pelecanus onocrotalus		
+gassanjunbeibboš	N	linnut	sme	Coccothraustes coccothraustes		
+giedderuoššehas	N	linnut	sme	Acrocephalus agricola		
+seakkanjunviroš	N	linnut	sme	Calidris tenuirostris		
+uhcačearret	N	linnut	sme	Sternula albifrons		
+ruksesfálli	N	linnut	sme	Falco naumanni		
+sopmir	N	linnut	sme	Larus fuscus		
+sáttovizar	N	linnut	sme	Curruca nana		
+toardnaskuolfi	N	linnut	sme	Tyto alba		
+sáttobeibboš	N	linnut	sme	Bucanetes githagineus		
+čáhppesmearabáiski	N	linnut	sme	Ichthyaetus melanocephalus		
+jievjačielčáihni	N	linnut	sme	Dendrocopos leucotos		
+niitojeaggefálli	N	linnut	sme	Circus pygargus		
+oanehisnjunčuonjá	N	linnut	sme	Anser brachyrhynchus		
+ruossaduoršu	N	linnut	sme	Tadorna tadorna		
+alitsoadjačiksa	N	linnut	sme	Spatula discors		
+álpacihran	N	linnut	sme	Tachymarptis melba		
+vilgesbahtaviroš	N	linnut	sme	Calidris fuscicollis		
+vilgessoadjaleivvoš	N	linnut	sme	Alauda leucoptera		
+guškilviroš	N	linnut	sme	Calidris ferruginea		
+veaikegahperfiehta	N	linnut	sme	Oxyura jamaicensis		
+vilgesčottačuohtegielaš	N	linnut	sme	Irania gutturalis		
+uhcajeaggevuonccis	N	linnut	sme	Zapornia parva		
+gaskamearacizáš	N	linnut	sme	Passer hispaniolensis		
+nunnágeađgerásttis	N	linnut	sme	Oenanthe pleschanka		
+vilgesčuonjá	N	linnut	sme	Anser rossii		
+uhcagoaskin	N	linnut	sme	Hieraaetus pennatus		
+pávacizáš	N	linnut	sme	Passerina ciris		
+uhcacizáš	N	linnut	sme	Emberiza pusilla		
+diehppefiehta	N	linnut	sme	Aythya fuligula		
+gožusoadjabáiski	N	linnut	sme	Leucophaeus atricilla		
+stižžá	N	linnut	sme	Cepphus grylle		
+girječiksa	N	linnut	sme	Sibirionetta formosa		
+várrelastavizar	N	linnut	sme	Phylloscopus bonelli		
+vilgesgálloskirri	N	linnut	sme	Lanius nubicus		
+uhcaháigir	N	linnut	sme	Botaurus minutus		
+čahran	N	linnut	sme	Caprimulgus europaeus		
+sieđgacizáš	N	linnut	sme	Emberiza rustica		
+purporháigir	N	linnut	sme	Ardea purpurea		
+girjehaŋŋá	N	linnut	sme	Histrionicus histrionicus		
+uhcarásttis	N	linnut	sme	Catharus ustulatus		
+fiskesruoivil	N	linnut	sme	Serinus serinus		
+ruvsobeibboš	N	linnut	sme	Carpodacus roseus		
+turkosacizáš	N	linnut	sme	Passerina amoena		
+ruškesjeaggefálli	N	linnut	sme	Circus aeruginosus		
+fiskesviroš	N	linnut	sme	Calidris bairdii		
+ruvsostárra	N	linnut	sme	Pastor roseus		
+vilgesčottacizáš	N	linnut	sme	Zonotrichia albicollis		
+ruostasoadjarásttis	N	linnut	sme	Turdus naumanni		
+idjaháigir	N	linnut	sme	Nycticorax nycticorax		
+ruksesčeabeviroš	N	linnut	sme	Calidris ruficollis		
+ruškessuorrehávut	N	linnut	sme	Milvus migrans		
+goalšoruoššehas	N	linnut	sme	Acrocephalus schoenobaenus		
+stuorrabávgoš	N	linnut	sme	Phalaropus fulicarius		
+muorraleivvoš	N	linnut	sme	Lullula arborea		
+eahketbeibboš	N	linnut	sme	Hesperiphona vespertina		
+moarsesuorsá	N	linnut	sme	Aix sponsa		
+čáhppesgulbmealbatrossa	N	linnut	sme	Thalassarche melanophris		
+ruvsočearret	N	linnut	sme	Sterna dougallii		
+vilgesčalbmefiehta	N	linnut	sme	Aythya nyroca		
+keaisárgoaskin	N	linnut	sme	Aquila heliaca		
+ruonáuvloborri	N	linnut	sme	Merops persicus		
+láttočoavžžu	N	linnut	sme	Tringa stagnatilis		
+ruostaculpeskirri	N	linnut	sme	Lanius schach		
+gáddeskirvi	N	linnut	sme	Xenus cinereus		
+gearpmašgoaskin	N	linnut	sme	Circaetus gallicus		
+čáhppesgálloskirri	N	linnut	sme	Lanius minor		
+ránessoadjaskávli	N	linnut	sme	Larus glaucescens		
+riddočearret	N	linnut	sme	Thalasseus sandvicensis		
+láttovuonccis	N	linnut	sme	Gallinula chloropus		
+ruostaduoršu	N	linnut	sme	Tadorna ferruginea		
+čalbmeákta	N	linnut	sme	Somateria fischeri		
+guhkesbađošbeibboš	N	linnut	sme	Carpodacus sibiricus		
+gassajuolgi	N	linnut	sme	Burhinus oedicnemus		
+alitcizáš	N	linnut	sme	Passerina caerulea		
+álparuovdecizáš	N	linnut	sme	Prunella collaris		
+cihrrelastavizar	N	linnut	sme	Phylloscopus sibilatrix		
+ruostaoaifiehta	N	linnut	sme	Aythya affinis		
+japánastoarbmaspálfu	N	linnut	sme	Hydrobates monorhis		
+uhcaskirri	N	linnut	sme	Lanius collurio		
+rivohaš	N	linnut	sme	Limnodromus griseus		
+ruksesraddevizar	N	linnut	sme	Curruca cantillans		
+lávlucizáš	N	linnut	sme	Melospiza melodia		
+amerihkásnárttal	N	linnut	sme	Mareca americana		
+jeaggeláfol	N	linnut	sme	Vanellus leucurus		
+gaskamearageađgerásttis	N	linnut	sme	Oenanthe hispanica		
+čáhppesoaicizáš	N	linnut	sme	Emberiza melanocephala		
+beahcecizáš	N	linnut	sme	Emberiza leucocephalos		
+gahpervizar	N	linnut	sme	Sylvia atricapilla		
+ruostacizáš	N	linnut	sme	Emberiza rutila		
+ruostabađuš	N	linnut	sme	Cercotrichas galactotes		
+ádjogoaskin	N	linnut	sme	Aquila nipalensis		
+ruškesskirri	N	linnut	sme	Lanius cristatus		
+gussaháigir	N	linnut	sme	Ardea ibis		
+suovkacizáš	N	linnut	sme	Emberiza schoeniclus		
+uhcačoađgi	N	linnut	sme	Bucephala albeola		
+kruvdnavizaraš	N	linnut	sme	Setophaga coronata		
+čáhppesčottaruovdecizáš	N	linnut	sme	Prunella atrogularis		
+dielkoviroš	N	linnut	sme	Actitis macularius		
+stuorrasaddi	N	linnut	sme	Ardenna gravis		
+ruškeslastavizar	N	linnut	sme	Phylloscopus fuscatus		
+báktespálfu	N	linnut	sme	Ptyonoprogne rupestris		
+gordnecizáš	N	linnut	sme	Emberiza calandra		
+gollegahpir	N	linnut	sme	Regulus regulus		
+nuortalastavizar	N	linnut	sme	Phylloscopus trochiloides		
+várrevuonccis	N	linnut	sme	Alectoris chukar		
+dollagahpir	N	linnut	sme	Regulus ignicapilla		
+alitbađuš	N	linnut	sme	Tarsiger cyanurus		
+čarggesvizaraš	N	linnut	sme	Setophaga striata		
+vilgesviroš	N	linnut	sme	Calidris alba		
+bealdocizáš	N	linnut	sme	Emberiza hortulana		
+oanehisgazzaleivvoš	N	linnut	sme	Calandrella brachydactyla		
+skiregiehka	N	linnut	sme	Clamator glandarius		
+fiskesrásttis	N	linnut	sme	Zoothera aurea		
+čohkkesduoršu	N	linnut	sme	Anas rubripes		
+durkkaduvvá	N	linnut	sme	Streptopelia decaocto		
+gierdolivkkár	N	linnut	sme	Ficedula albicollis		
+vuovdeduvvá	N	linnut	sme	Columba oenas		
+ruostaspálfu	N	linnut	sme	Cecropis daurica		
+eaidanasčoavžžu	N	linnut	sme	Tringa solitaria		
+girjeruossanjunni	N	linnut	sme	Loxia leucoptera		
+toardnagarjá	N	linnut	sme	Coloeus monedula		
+uhcaráhtogoaskin	N	linnut	sme	Neophron percnopterus		
+spálfogálán	N	linnut	sme	Glareola pratincola		
+vilgessoadjačearret	N	linnut	sme	Chlidonias leucopterus		
+mandarinčiksa	N	linnut	sme	Aix galericulata		
+čuvgescihran	N	linnut	sme	Apus pallidus		
+uhcaleivvoš	N	linnut	sme	Alaudala rufescens		
+deaggabealljeloađgu	N	linnut	sme	Otus scops		
+ruonáháigir	N	linnut	sme	Butorides atricapilla		
+stuorraleivvoš	N	linnut	sme	Melanocorypha bimaculata		
+bajoščoavžžu	N	linnut	sme	Bartramia longicauda		
+deaggaguškkástat	N	linnut	sme	Numenius minutus		
+rubiidnačuohtegielaš	N	linnut	sme	Calliope calliope		
+ruksesvuonccis	N	linnut	sme	Alectoris rufa		
+čohkabađošviroš	N	linnut	sme	Calidris acuminata		
+jievjaháigir	N	linnut	sme	Ardea alba		
+várreruovdecizáš	N	linnut	sme	Prunella montanella		
+stuorrasuorrehávut	N	linnut	sme	Milvus milvus		
+gonagasčearret	N	linnut	sme	Thalasseus maximus		
+duottarbižus	N	linnut	sme	Pluvialis squatarola		
+hárjegoalsi	N	linnut	sme	Lophodytes cucullatus		
+sáttobuvvedat	N	linnut	sme	Anarhynchus leschenaultii		
+sáttočearret	N	linnut	sme	Gelochelidon nilotica		
+ruksesraddekardinála	N	linnut	sme	Pheucticus ludovicianus		
+goaskinboaimmáš	N	linnut	sme	Buteo rufinus		
+gonagaslastavizar	N	linnut	sme	Phylloscopus proregulus		
+ránessaddi	N	linnut	sme	Ardenna grisea		
+biikabađošcihran	N	linnut	sme	Hirundapus caudacutus		
+spoađđoháigir	N	linnut	sme	Platalea leucorodia		
+silkeháigir	N	linnut	sme	Egretta garzetta		
+lulličuohtegielaš	N	linnut	sme	Luscinia megarhynchos		
+gierdofiehta	N	linnut	sme	Aythya collaris		
+uhcasaddi	N	linnut	sme	Puffinus puffinus		
+čáhppesbađošguškil	N	linnut	sme	Limosa limosa		
+beibbošcizáš	N	linnut	sme	Passer montanus		
+rávraháigir	N	linnut	sme	Botaurus stellaris		
+vánddis	N	nisakkaat	sme	Sorex minutus		
+binnáspeaisku	N	nisakkaat	sme	Sorex minutissimus		
+musgus	N	nisakkaat	sme	Ovibos moschatus	muskavuoksá	
+buovja	N	nisakkaat	sme	Delphinapterus leucas		fin=maitovalas;eng=beluga
+duottarspeaisku	N	nisakkaat	sme	Sorex caecutiens		
+lullenjoammil	N	nisakkaat	sme	Lepus europaeus		
+deaggespeaisku	N	nisakkaat	sme	Sorex minutus		
+báhkkebossu	N	nisakkaat	sme	Megaptera novaeangliae		
+kaskelohtta	N	nisakkaat	sme	Physeter macrocephalus		
+vuovdespeaisku	N	nisakkaat	sme	Sorex araneus		
+vuotnabossu	N	nisakkaat	sme	Balaenoptera acutorostrata		
+ránesnjuorju	N	nisakkaat	sme	Halichoerus grypus		
+duottarmuolddat	N	nisakkaat	sme	Microtus oeconomus		
+bealdomuolddat	N	nisakkaat	sme	Microtus agrestis		
+sarvájeagil	N	sienet	sme	Cetraria islandica	islánddajeagil	
+stállobursa	N	sienet	sme	Bovista nigrescens		eng=brown puffball
+gatnaguoppar	N	sienet	sme	Cortinarius caperatus		eng=gypsy mushroom
+ruksesgusaguoppar	N	sienet	sme	Leccinum versipelle		
+stuorasmierra	N	sienet	sme	Russula paludosa		eng=tall russula
+riesaraski	N	sienet	sme	Lactarius torminosus		
+guossamieskaguoppar	N	sienet	sme	Hypholoma capnoides		
+hádjaguoppar	N	sienet	sme	Tricholoma matsutake		
+smárvegadna	N	sienet	sme	Parmelia saxatilis		
+guolbbasmierra	N	sienet	sme	Russula decolorans		eng=copper brittlegill
+guttocatna	N	sienet	sme	Fomitopsis pinicola		
+stohkkecatna	N	sienet	sme	Piptoporus betulinus		
+báhceláhppu	N	sienet	sme	Bryoria fremontii		
+suhperaski	N	sienet	sme	Lactarius trivialis		
+duovlecatna	N	sienet	sme	Fomes fomentarius		
+kantarealla	N	sienet	sme	Cantharellus cibarius	kantarella	
+giehpagusaguoppar	N	sienet	sme	Leccinum variicolor		eng=mottled bolete
+soahkkesmierra	N	sienet	sme	Russula aeruginea		
+vuodjagusaguoppar	N	sienet	sme	Suillus luteus		
+guolbabalsamraski	N	sienet	sme	Lactarius mammosus		
+varraseiddet	N	sienet	sme	Cortinarius sanguineus		
+varalihpeseiddet	N	sienet	sme	Cortinarius ominosus		
+ruksesravddat bohccejeagil	N	sienet	sme	Cladonia coccifera		
+bunceguoppar	N	sienet	sme	Paxillus involutus		eng=brown roll-rim
+herskogusaguoppar	N	sienet	sme	Boletus edulis		
+ruksesseiddet	N	sienet	sme	Cortinarius armillatus		
+oaivejeagil	N	sienet	sme	Cladonia stellaris		
+gumpejeagil	N	sienet	sme	Letharia vulpina		
+biikajeagil	N	sienet	sme	Cladonia uncialis		
+suoksajeagil	N	sienet	sme	Thamnolia vermicularis		
+gaskkasjeagil	N	sienet	sme	Vulpicida juniperinus		
+gonagasbaika	N	sienet	sme	Exidia cartilaginea		
+viidnesmierra	N	sienet	sme	Russula vinosa		
+bismaguoppar	N	sienet	sme	Gyromitra infula		
+vuovdelahppu	N	sienet	sme	Alectoria sarmentosa		
+leahkkaguoppar	N	sienet	sme	Coprinopsis atramentaria		
+bárkojeagil	N	sienet	sme	Hypogymnia physodes		
+fiervábihkka	N	sienet	sme	Hydropunctaria maura		
+soahkelahppu	N	sienet	sme	Usnea subfloridana		
+šluppotgieddespábba	N	sienet	sme	Kuehneromyces mutabilis		
+duolbajeagil	N	sienet	sme	Flavocetraria nivalis		
+spártojeagil	N	sienet	sme	Peltigera aphthosa		
+lastajeagil	N	sienet	sme	Nephroma arcticum		
+njivleguoppar	N	sienet	sme	Gomphidius glutinosus		
+gieddegusaguoppar	N	sienet	sme	Suillus bovinus		
+beahcegusaguoppar	N	sienet	sme	Boletus pinophilus		
+seaidnejeagil	N	sienet	sme	Xanthoria parietina		

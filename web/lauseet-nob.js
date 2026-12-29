@@ -44,7 +44,7 @@ function sentNobForms(toks) {
       return;
     }
     // 3. mu, du … ilman pääsanaa = objekti (Mu ii gánnát hástalit = meg)
-    const OBJ = { mu: "meg", du: "deg", min: "oss", din: "dere", munno: "oss to", dudno: "dere to" }[w];
+    const OBJ = { __proto__: null, mu: "meg", du: "deg", min: "oss", din: "dere", munno: "oss to", dudno: "dere to" }[w];
     if (OBJ && /^(min|mitt|mine|din|ditt|dine|vår|vårt|våre|deres)$/i.test(cur(t)) && (!nx || stop(t) || ["V", "CC", "CS", "Pcle"].includes(pos(nx)) || pos(nx) === "Num")) { set(t, OBJ); return; }
     // 4. olles, oppa + yksikkö = hele + määräinen
     if (/^(olles|oppa)$/.test(w) && pos(nx) === "N" && free(nx) && !stop(t) && /^Sg|^Attr/.test(tags(nx)[0] || "Sg") && nx.ctx.f?.["Sg+Def"]) {
@@ -108,7 +108,7 @@ function sentNobForms(toks) {
 
 // Norja vaatii subjektin: pudonnut subjekti verbin persoonasta (Maid dagat = Hva gjør du, go lea buorre dálki = når det er
 // godt vær, ferte mannat = man må gå, ahte eai boađe = at de ikke kommer) ja muutama kiinteä rakenne
-const NOB_NEG_P = { in: "jeg", it: "du", ii: "Sg3", ean: "vi", eahppi: "dere", eaba: "de", eat: "vi", ehpet: "dere", eai: "de" };
+const NOB_NEG_P = { __proto__: null, in: "jeg", it: "du", ii: "Sg3", ean: "vi", eahppi: "dere", eaba: "de", eat: "vi", ehpet: "dere", eai: "de" };
 function sentNobTail(toks, { low, stop, pos, cur, set, fst }) {
   // Testilauseiden viat 25.12.: Mo don veajat?, … áigi = for … siden, unnán + yksikkö = lite, guđe + paikka = i hvilket …
   const v0 = toks.findIndex((t) => /^ve(aj|adj)/.test(low(t)));
@@ -144,7 +144,7 @@ function sentNobTail(toks, { low, stop, pos, cur, set, fst }) {
   if (typeof senAgoSet === "function") senAgoSet(toks, "nob", cur, set);
 }
 function sentNobSubj(toks, H) {
-  const { low, stop, pos, tags, cur, set, free, fst } = H, PR = { Sg1: "jeg", Sg2: "du", Du1: "vi", Du2: "dere", Du3: "de", Pl1: "vi", Pl2: "dere", Pl3: "de" };
+  const { low, stop, pos, tags, cur, set, free, fst } = H, PR = { __proto__: null, Sg1: "jeg", Sg2: "du", Du1: "vi", Du2: "dere", Du3: "de", Pl1: "vi", Pl2: "dere", Pl3: "de" };
   const PW = /(^|\s)(jeg|du|han|hun|han\/hun|vi|dere|de|det|man|den|som|der|dette|disse|hvem)(\s|$)/i, FINV = /^[VL]\.(Prs|Prt|C)\.((?:Sg|Du|Pl)[123])$/;
   const up = (o, x) => (/^\p{Lu}/u.test(o || "") ? x.charAt(0).toUpperCase() + x.slice(1) : x);
   // orru leamen = ser ut til å være
@@ -156,9 +156,9 @@ function sentNobSubj(toks, H) {
       const a = toks[i + 2]; if (!sb && a?.tg === "A.Sg.Nom" && fst(a.ctx?.f?.Neu)) set(a, fst(a.ctx.f.Neu));
     }
     // mu oaivái = på hodet mitt
-    if (low(t) === "oaivái" && /^PP\.Gen/.test(toks[i - 1]?.tg || "")) { const o = { mu: "mitt", du: "ditt", su: "hans/hennes", min: "vårt", din: "deres", sin: "deres" }[low(toks[i - 1])]; if (o) { set(toks[i - 1], ""); set(t, `på hodet ${o}`); } }
+    if (low(t) === "oaivái" && /^PP\.Gen/.test(toks[i - 1]?.tg || "")) { const o = { __proto__: null, mu: "mitt", du: "ditt", su: "hans/hennes", min: "vårt", din: "deres", sin: "deres" }[low(toks[i - 1])]; if (o) { set(toks[i - 1], ""); set(t, `på hodet ${o}`); } }
     // Pronominiobjekti infinitiivin edellä: du oaidnit = å se deg
-    const O = { mu: "meg", du: "deg", su: "ham/henne", min: "oss", din: "dere", sin: "dem", dan: "det" }[low(t)];
+    const O = { __proto__: null, mu: "meg", du: "deg", su: "ham/henne", min: "oss", din: "dere", sin: "dem", dan: "det" }[low(t)];
     if (O && n?.tg === "V.Inf" && !stop(t) && free(t) && free(n) && /^(å )?\p{L}+$/u.test(cur(n)) && toks[i - 1] && !/^(V|L)\./.test(toks[i - 1].tg || "")) { set(t, ""); set(n, `${/^å /.test(cur(n)) ? "" : "å "}${cur(n)} ${O}`); }
   });
   // Osalauseet: välimerkki, alistuskonjunktio tai relatiivi aloittaa uuden; ja/muhto + oma verbi jatkaa samaa subjektia
@@ -174,7 +174,7 @@ function sentNobSubj(toks, H) {
     if (/^PR.*Nom/.test(C[0].tg || "") || C.slice(0, vi).some((t) => isS(t) || pos(t) === "CC" && k + vi > 0 && toks.slice(0, a + vi).some((x) => FINV.test(x.tg || "")))) return;
     const after = C.slice(vi + 1), hasS = after.some(isS), has = /^(har|hadde)\b/i.test(cur(mv)) && isL; if (has) return;
     // Gievkkanis lea sus beavdi = på kjøkkenet har han/hun et bord
-    const loc = !neg && isL && FINV.test(mv.tg || "") && vi > 0 && after[0] && { mus: "jeg", dus: "du", sus: "han/hun", mis: "vi", dis: "dere", sis: "de" }[low(after[0])];
+    const loc = !neg && isL && FINV.test(mv.tg || "") && vi > 0 && after[0] && { __proto__: null, mus: "jeg", dus: "du", sus: "han/hun", mis: "vi", dis: "dere", sis: "de" }[low(after[0])];
     if (loc && free(after[0]) && after.slice(1).some((t) => /^N\.(Sg|Pl)\.Nom/.test(t.tg || ""))) { const h = /Prt/.test(mv.tg) ? "hadde" : "har"; set(mv, sub ? `${loc} ${h}` : `${h} ${loc}`); set(after[0], ""); return; }
     const de = /^(de|dalle|dasto)$/.test(low(C[0]));
     let p = PR[per] || (neg && per !== "Sg3" ? per : "");
@@ -202,7 +202,7 @@ function sentNobSubj(toks, H) {
     if (p === "det") { let j = vi + 1; while (C[j] && !/^A\.Sg\.Nom/.test(C[j].tg || "")) j++; const A = C[j], nn = C[j + 1]; if (A && free(A) && !(nn && !stop(A) && pos(nn) === "N") && fst(A.ctx?.f?.Neu) && !tags(A).some((x) => /Superl|Comp/.test(x))) set(A, fst(A.ctx.f.Neu)); }
   });
   // Sivulauseen sanajärjestys: subjekti ennen verbiä (Da jeg kom, Hvis det regner), ikke ennen verbiä (som ikke kan, at han ikke kommer)
-  const isAsk = /\?/.test(toks[toks.length - 1].punct || "");
+  const isAsk = /\?/.test(toks[toks.length - 1]?.punct || "");
   st.forEach((a, k) => {
     const b = st[k + 1] ?? toks.length, C = toks.slice(a, b), h = low(C[0]); if (C.length < 2) return;
     if (!(/^(go|jus|ahte|vaikko|ovdalgo|vai)$/.test(h) && pos(C[0]) === "CS" || /^PR\./.test(C[0].tg || "") && a > 0) || isAsk && k === 0 && h !== "jus" && h !== "go") return;
@@ -222,7 +222,7 @@ function sentNobSubj(toks, H) {
     const w = low(t), hum = t.ctx?.human;
     // danin go = fordi; olu jagiid = i mange år; juovllaide = til jul; boahtit fápmui = tre i kraft; muitalit X birra = om X
     if (w === "danin" && low(n) === "go" && free(t)) { set(t, /^\p{Lu}/u.test(cur(t)) ? "Fordi" : "fordi"); set(n, ""); }
-    if (/^(jagiid|beivviid|vahkuid|mánuid|diimmuid|gerddiid)$/.test(w) && /^(olu|ollu|máŋga)$/.test(low(p)) && free(p)) { set(p, `${w === "gerddiid" ? "" : "i "}mange`); set(t, { jagiid: "år", beivviid: "dager", vahkuid: "uker", "mánuid": "måneder", diimmuid: "timer", gerddiid: "ganger" }[w]); }
+    if (/^(jagiid|beivviid|vahkuid|mánuid|diimmuid|gerddiid)$/.test(w) && /^(olu|ollu|máŋga)$/.test(low(p)) && free(p)) { set(p, `${w === "gerddiid" ? "" : "i "}mange`); set(t, { __proto__: null, jagiid: "år", beivviid: "dager", vahkuid: "uker", "mánuid": "måneder", diimmuid: "timer", gerddiid: "ganger" }[w]); }
     if (/^(juovllaide|beassážiidda)$/.test(w) && free(t)) set(t, w[0] === "j" ? "til jul" : "til påske");
     if (w === "fápmui" && free(t)) { const v = toks.slice(0, i).reverse().find((x) => x.ctx?.lemma === "boahtit"); set(t, "i kraft"); if (v && free(v)) { const c = cur(v); set(v, c.replace(/\bkommer\b/i, "trer").replace(/\bkom\b/i, "trådte").replace(/\bkomme\b/i, "tre").replace(/\bkommet\b/i, "trådt")); } }
     if (w === "birra" && /^rundt$/i.test(cur(t)) && pos(t) === "Po" && p && free(p) && pos(p) === "N" && toks.slice(0, i).some((x) => /^(muitalit|hállat|hupmat|lohkat|čállit|ságastallat|diehtit|jurddašit|gullat|oahppat|jearrat|digaštallat|máinnastit)$/.test(x.ctx?.lemma || ""))) { set(p, `om ${cur(p)}`); set(t, ""); }
@@ -276,7 +276,7 @@ function sentNobSubj(toks, H) {
     if (w === "gávdnamis" && i > 0 && /^L\./.test(p?.tg || "")) set(t, "å finne");
     if (w === "eatnasat" && free(t)) set(t, i ? "de fleste" : "De fleste");
     // oažžut, oahppat + iežan áhkus = av min egen bestemor
-    if (/^iež(an|at|as|amet)$/.test(w) && /selv$/.test(cur(t)) && pos(n) === "N" && !stop(t) && /Loc/.test(n.tg || "") && n.ctx?.human && free(n) && toks.slice(0, i).some((x) => /^(oahppat|gullat|oažžut|jearrat|oastit|luoikat)$/.test(x.ctx?.lemma || ""))) { const f = n.ctx.f, neu = /et$/.test(fst(f?.["Sg+Def"])), O = { iežan: ["min", "mitt"], iežat: ["din", "ditt"], iežas: ["sin", "sitt"], iežamet: ["vår", "vårt"] }[w]; set(t, `av ${O[neu ? 1 : 0]} ${neu ? "eget" : "egen"}`); set(n, fst(f?.["Sg+Indef"]) || cur(n).replace(/^(i|på|fra) /, "")); }
+    if (/^iež(an|at|as|amet)$/.test(w) && /selv$/.test(cur(t)) && pos(n) === "N" && !stop(t) && /Loc/.test(n.tg || "") && n.ctx?.human && free(n) && toks.slice(0, i).some((x) => /^(oahppat|gullat|oažžut|jearrat|oastit|luoikat)$/.test(x.ctx?.lemma || ""))) { const f = n.ctx.f, neu = /et$/.test(fst(f?.["Sg+Def"])), O = { __proto__: null, iežan: ["min", "mitt"], iežat: ["din", "ditt"], iežas: ["sin", "sitt"], iežamet: ["vår", "vårt"] }[w]; set(t, `av ${O[neu ? 1 : 0]} ${neu ? "eget" : "egen"}`); set(n, fst(f?.["Sg+Indef"]) || cur(n).replace(/^(i|på|fra) /, "")); }
     // diibmu guđa rádjái = til klokka seks
     if (w === "rádjái" && /^til$/.test(cur(t))) { const k = toks.slice(0, i).findLastIndex((x) => /^(diibmu|diimmu)$/.test(low(x))); if (k >= 0 && i - k <= 3 && free(toks[k])) { set(toks[k], `til ${cur(toks[k])}`); set(t, ""); } }
     // begynte å snø det -> begynte det å snø; det kan være vanskelig (ei "man")
@@ -317,7 +317,7 @@ function sentNobSubj(toks, H) {
     if (t.ctx?.lemma === "atnit" && low(n) === "ahte") set(t, cur(t).replace(/\bbruker$/, "mener").replace(/\bbrukte$/, "mente"));
     if (t.tg === "V.Inf" && p?.ctx?.lemma === "beassat" && /^(får|fikk|få)$/.test(cur(p))) set(t, cur(t).replace(/^å /, ""));
     if (/^PR\.Sg\.Loc/.test(t.tg || "") && /^som$/.test(cur(t)) && /^V\./.test(n?.tg || "") && /^(vi|jeg|du|dere) /.test(cur(n))) set(t, "der");
-    if (w === "gávccis" || /^(ovttas|guovttis|golmmas|njealjis|viđas|guđas|čiežas|ovccis|logis)$/.test(w)) if (low(p) === "diibmu" && free(p) && /personer$/.test(cur(t))) { const K = { ovttas: "ett", guovttis: "to", golmmas: "tre", njealjis: "fire", "viđas": "fem", "guđas": "seks", "čiežas": "sju", "gávccis": "åtte", ovccis: "ni", logis: "ti" }[w]; set(p, "fra klokka"); set(t, K); }
+    if (w === "gávccis" || /^(ovttas|guovttis|golmmas|njealjis|viđas|guđas|čiežas|ovccis|logis)$/.test(w)) if (low(p) === "diibmu" && free(p) && /personer$/.test(cur(t))) { const K = { __proto__: null, ovttas: "ett", guovttis: "to", golmmas: "tre", njealjis: "fire", "viđas": "fem", "guđas": "seks", "čiežas": "sju", "gávccis": "åtte", ovccis: "ni", logis: "ti" }[w]; set(p, "fra klokka"); set(t, K); }
     if (/^(hverdager|søndager|lørdager|mandager|tirsdager|onsdager|torsdager|fredager)$/.test(cur(t)) && i && !/^(på|om)\b/.test(cur(p)) && /beaivvii|beivviid|dagaid|árggaid/.test(w)) set(t, `på ${cur(t)}`);
     if (w === "ahte" && i > 1 && /^(ii|lea|lei|galgá|sáhttá|áigu|háliida|ferte)$/.test(low(n)) && low(toks[0]) === "son" && !toks.slice(i + 1).some((x, q) => /Nom/.test(x.tg || "") && !toks.slice(i + 1, i + 1 + q).some(stop)) && !toks.slice(1, i).some((x) => /Nom/.test(x.tg || "")) && /^at$/.test(cur(t))) set(t, typeof nobFem === "function" && nobFem(toks, i) ? "at hun" : "at han");
     if (w === "buohccin" && /^som syk$/.test(cur(t))) set(t, "syk");
@@ -333,9 +333,9 @@ function sentNobSubj(toks, H) {
     if (/^N\.Sg\.Loc/.test(t.tg || "") && t.ctx?.lemma === "guovlu" && /^(PD|A)\./.test(p?.tg || "") && /^fra /.test(cur(p))) set(p, cur(p).replace(/^fra /, "i "));
     // 25.12. kolmas erä: delta på kurset, for et par år siden, mange eventyr, kortere arbeidsdager, så kaldt, bilen startet ikke
     if (/ i$/.test(cur(t)) && /^(på|til|i) /.test(cur(n)) && t.ctx?.lemma === "oassálastit") { set(t, cur(t).slice(0, -2)); if (!/^i (går|dag|morgen|kveld|natt|fjor|år|sommer|vinter|høst|vår|helg)/.test(cur(n))) set(n, cur(n).replace(/^(til|i) /, "på ")); }
-    if (w === "áigi" && /^(jagi|vahku|mánu|diimmu)$/.test(low(p)) && /siden$/.test(cur(t)) && /^(moadde|máŋga)$/.test(low(toks[i - 2]))) { set(toks[i - 2], low(toks[i - 2]) === "moadde" ? "for et par" : "for mange"); set(p, { jagi: "år", vahku: "uker", "mánu": "måneder", diimmu: "timer" }[low(p)]); set(t, "siden"); }
+    if (w === "áigi" && /^(jagi|vahku|mánu|diimmu)$/.test(low(p)) && /siden$/.test(cur(t)) && /^(moadde|máŋga)$/.test(low(toks[i - 2]))) { set(toks[i - 2], low(toks[i - 2]) === "moadde" ? "for et par" : "for mange"); set(p, { __proto__: null, jagi: "år", vahku: "uker", "mánu": "måneder", diimmu: "timer" }[low(p)]); set(t, "siden"); }
     if (/^N\.Pl\.Acc/.test(t.tg || "") && /enes$/.test(cur(t))) { const f = fst(t.ctx?.f?.["Pl+Indef"]); if (f) set(t, f); }
-    if (/(eabbo|ebbo)$/.test(w) && /^A/.test(t.tg || "A") && pos(t) === "A" && !/(re|r)$/.test(cur(t)) && !/^mer /.test(cur(t))) { const f = fst(t.ctx?.f?.Comp); if (f) set(t, f); else if (/^(kort|lang|stor|ung)e?$/.test(cur(t))) set(t, { kort: "kortere", lang: "lengre", stor: "større", ung: "yngre" }[cur(t).replace(/e$/, "")]); }
+    if (/(eabbo|ebbo)$/.test(w) && /^A/.test(t.tg || "A") && pos(t) === "A" && !/(re|r)$/.test(cur(t)) && !/^mer /.test(cur(t))) { const f = fst(t.ctx?.f?.Comp); if (f) set(t, f); else if (/^(kort|lang|stor|ung)e?$/.test(cur(t))) set(t, { __proto__: null, kort: "kortere", lang: "lengre", stor: "større", ung: "yngre" }[cur(t).replace(/e$/, "")]); }
     if (w === "buolaš" && /^kulde$/.test(cur(t)) && /^(nu|hui|menddo)$/.test(low(p))) { set(t, "kaldt"); if (low(p) === "nu") set(p, "så"); if (/^PD/.test(toks[0]?.tg || "")) set(toks[0], "Det"); }
     if (w === "johtui" && toks.slice(0, i).some((x) => /^(vuolgit)$/.test(x.ctx?.lemma || ""))) set(t, "i gang");
     if (/^til (meg|deg|ham|henne|oss|dere|dem)$/.test(cur(t)) && toks.slice(Math.max(0, i - 2), i).some((x) => /^muitalit$/.test(x.ctx?.lemma || "")) && n && !stop(t) && !toks.slice(Math.max(0, i - 2), i).some((x) => /^N/.test(x.tg || ""))) set(t, cur(t).slice(4));
@@ -357,7 +357,7 @@ function sentNobSubj(toks, H) {
     if (w === "somá" && /^morsom$/.test(cur(t)) && toks.slice(0, i).some((x) => low(x) === "leamaš") && pos(n) !== "N") { set(t, "morsomt"); const h = toks.slice(0, i).find((x) => /\bhatt$/.test(cur(x))); if (h && free(h)) set(h, `${cur(h)} det`); }
     if (/^dat$/.test(w) && low(n) === "mii" && /^den$/i.test(cur(t)) && /^V\..*Sg3/.test(toks[i + 2]?.tg || "")) set(t, i ? "det" : "Det");
     if (w === "mielas" && i === 1 && /^N\.Sg\.Nom/.test(n?.tg || "") && /^L\..*Sg3/.test(toks[i + 2]?.tg || "") && /^(er|var)$/.test(cur(toks[i + 2])) && free(n) && free(toks[i + 2])) { set(n, `${cur(toks[i + 2])} ${cur(n)}`); set(toks[i + 2], ""); }
-    if (/^(mu|du|min|din|su|sin)$/.test(w) && (!n || stop(t)) && p?.ctx?.lemma === "leat" && !/^V/.test(toks[0]?.tg || "")) { const pl = /Pl3/.test(p.tg || "") || /^N\.Pl\.Nom/.test(toks[0]?.tg || ""); set(t, { mu: pl ? "mine" : "min", du: pl ? "dine" : "din", min: pl ? "våre" : "vår", din: "deres", su: typeof nobFem === "function" && nobFem(toks, i) ? "hennes" : "hans", sin: "deres" }[w]); }
+    if (/^(mu|du|min|din|su|sin)$/.test(w) && (!n || stop(t)) && p?.ctx?.lemma === "leat" && !/^V/.test(toks[0]?.tg || "")) { const pl = /Pl3/.test(p.tg || "") || /^N\.Pl\.Nom/.test(toks[0]?.tg || ""); set(t, { __proto__: null, mu: pl ? "mine" : "min", du: pl ? "dine" : "din", min: pl ? "våre" : "vår", din: "deres", su: typeof nobFem === "function" && nobFem(toks, i) ? "hennes" : "hans", sin: "deres" }[w]); }
     if (/čuodjat|čuojahit/.test(t.ctx?.lemma || "") && /^(lydde|lyder)$/.test(cur(t)) && toks.some((x) => /telefov?dna|telefon/.test(x.ctx?.lemma || low(x)))) set(t, cur(t) === "lydde" ? "ringte" : "ringer");
     if (w === "dassái" && /^(jagi|vahku|mánu|diimmu|beaivvi)$/.test(low(p)) && /^(til|dit)/.test(cur(t)) && toks[i - 2] && free(toks[i - 2])) { set(toks[i - 2], `for ${cur(toks[i - 2])}`); set(t, "siden"); }
     if (/^(arvá|arvvii)$/.test(w) && /^våge/.test(cur(t))) { const s0 = (() => { let k = i; while (k > 0 && !stop(toks[k - 1]) && !/^(CS|CC)/.test(toks[k - 1].tg || pos(toks[k - 1]) || "")) k--; return k; })(); if (!toks.slice(s0, i).some((x) => /Nom/.test(x.tg || "")) && !/Nom/.test(n?.tg || "") && n?.tg !== "V.Inf") set(t, `${w === "arvá" ? "det regner" : "det regnet"}`); }
@@ -369,7 +369,7 @@ function sentNobSubj(toks, H) {
     if (!t.tg && pos(t) === "N" && tags(t).includes("Sg+Acc") && /s$/.test(cur(t)) && /^A\.Attr/.test(p?.tg || "") && !stop(p) && /^V\./.test(toks[i - 2]?.tg || "") && (!n || stop(t) || /^(boahtte|mannan|diibmá|dán|ihttin|odne)$/.test(low(n)))) { const f = fst(t.ctx?.f?.["Sg+Indef"]), gg = /t$/.test(fst(t.ctx?.f?.["Sg+Def"]) || "") ? "et" : "en"; if (f) { set(t, f); if (free(p) && !/^(en|et|ei) /.test(cur(p))) { const nt = gg === "et" && fst(p.ctx?.f?.Neu); set(p, `${gg} ${nt || cur(p)}`); } } }
     { const m0 = /^(er|var) det$|^det (er|var)$/.exec(cur(t)), a0 = m0 && toks.findIndex((x, k) => k > i + 1 && k < i + 5 && /^A\.Sg\.Nom/.test(x.tg || "")); if (m0 && a0 > 0 && /^N\.Sg\.Nom/.test(n?.tg || "") && !stop(n) && free(n) && !/^(den|det) |(en|et|a)$/.test(cur(n).replace(/^(en|et|ei) /, "")) && !/^N/.test(toks[a0 + 1]?.tg || "") && !toks.slice(i + 2, a0).some((x) => stop(x) || /^(N|CC|CS|V|L)/.test(x.tg || "")) && !toks.slice(0, i).some((x) => /Loc/.test(x.tg || ""))) { const d = fst(n.ctx?.f?.["Sg+Def"]); if (d) { set(t, m0[1] || m0[2]); set(n, d); } } }
     // orron Romssas = bodd i Tromsø; bosui mearas = fra havet; ollu turisttaid; gii lei cuvken = hvem som hadde
-    if (/^(orron|orru|orui|orrut|orostan)$/.test(w) && /^(vært|været|er|var|være)$/.test(cur(t)) && n && (/^N\.Sg\.Loc/.test(n.tg || "") || tags(n).includes("Sg+Loc")) && (n.name || /^\p{Lu}/u.test(n.clean || ""))) { set(t, { vært: "bodd", "været": "bodd", er: "bor", var: "bodde", være: "bo" }[cur(t)]); if (/^fra /.test(cur(n))) set(n, `i ${cur(n).slice(4)}`); }
+    if (/^(orron|orru|orui|orrut|orostan)$/.test(w) && /^(vært|været|er|var|være)$/.test(cur(t)) && n && (/^N\.Sg\.Loc/.test(n.tg || "") || tags(n).includes("Sg+Loc")) && (n.name || /^\p{Lu}/u.test(n.clean || ""))) { set(t, { __proto__: null, vært: "bodd", "været": "bodd", er: "bor", var: "bodde", være: "bo" }[cur(t)]); if (/^fra /.test(cur(n))) set(n, `i ${cur(n).slice(4)}`); }
     if (t.ctx?.lemma === "bossut" && /^V\./.test(t.tg || "") && /^(mearas|davvin|nuorttas|oarjin|duoddaris)$/.test(low(n)) && /^[ip]å? /.test(cur(n || {}))) set(n, cur(n).replace(/^(i|på) /, "fra "));
     if (/^(ollu|olu)$/.test(w) && /^mye$/.test(cur(t)) && pos(n) === "N" && (tags(n).length && tags(n).every((x) => /^Pl/.test(x)))) { set(t, "mange"); const f = fst(n.ctx?.f?.["Pl+Indef"]); if (f && free(n)) set(n, f); }
     if (w === "gii" && i > 0 && /^hvem$/.test(cur(t)) && /^(jearai|jerre|jearan|jearrá|jearrat|diehtá|dieđán|dieđe|diehtit|muitá)$/.test(low(p)) && /^[VL]\.(Prs|Prt)\.Sg3/.test(n?.tg || "")) set(t, "hvem som");
@@ -385,19 +385,19 @@ function sentNobSubj(toks, H) {
     if (t.tg === "V.Inf" && /^å \p{Ll}+$/u.test(cur(t)) && /^(boađe|mana|vuolgge)$/.test(low(p)) && !stop(p)) { const im = (t.opts || []).find((x) => /^\p{Ll}+!$/u.test(x)), b = cur(t).slice(2); set(t, `og ${im ? im.slice(0, -1) : /[^aeiouyæøå]e$/.test(b) ? b.slice(0, -1).replace(/([lmnst])\1$/, "$1$1").replace(/mm$/, "m") : b}`); }
     if (/^når$/i.test(cur(t)) && (w === "go" && low(p) === "dalle" || w === "dalle" && low(n) === "go") && toks.slice(i + 1, i + 4).some((x) => /^[VL]\.Prt/.test(x.tg || "")) && !toks.slice(i + 1, i + 4).some((x) => /Prs/.test(x.tg || ""))) toks.nobDa = true;
     // de (så) + tekijä + verbi = så + verbi + tekijä; de ii lean mis telefovdna = så hadde vi ikke telefon
-    if (w === "de" && /^så$/.test(cur(t)) && /^N\.(Sg|Pl)\.Nom/.test(n?.tg || "") && !stop(n) && free(n) && /^[VL]\.(Prs|Prt)\./.test(toks[i + 2]?.tg || "") && free(toks[i + 2]) && !toks[i + 2].swapPrev) { const v = toks[i + 2], m = /^(\p{Ll}+)( .*)?$/u.exec(cur(v)); if (m && !/^(jeg|du|han|hun|vi|dere|de|det|den|å)$/.test(m[1])) { const d = /^(elever|barn|folk)$/.test(cur(n)) ? { elever: "elevene", barn: "barna", folk: "folk" }[cur(n)] : cur(n); set(n, `${m[1]} ${d}`); set(v, (m[2] || "").trim()); } }
+    if (w === "de" && /^så$/.test(cur(t)) && /^N\.(Sg|Pl)\.Nom/.test(n?.tg || "") && !stop(n) && free(n) && /^[VL]\.(Prs|Prt)\./.test(toks[i + 2]?.tg || "") && free(toks[i + 2]) && !toks[i + 2].swapPrev) { const v = toks[i + 2], m = /^(\p{Ll}+)( .*)?$/u.exec(cur(v)); if (m && !/^(jeg|du|han|hun|vi|dere|de|det|den|å)$/.test(m[1])) { const d = /^(elever|barn|folk)$/.test(cur(n)) ? { __proto__: null, elever: "elevene", barn: "barna", folk: "folk" }[cur(n)] : cur(n); set(n, `${m[1]} ${d}`); set(v, (m[2] || "").trim()); } }
     if (/^(mus|dus|sus|mis|dis|sis)$/.test(w) && /^hos /.test(cur(t)) && /^N\.Sg\.Nom/.test(n?.tg || "") && toks.slice(Math.max(0, i - 3), i).some((x) => low(x) === "ii")) {
-      const a0 = toks.findIndex((x, k) => k >= i - 3 && k < i && low(x) === "ii"), S = { mus: "jeg", dus: "du", sus: "han", mis: "vi", dis: "dere", sis: "de" }[w], past = toks.slice(a0, i).some((x) => /^(lean|leamaš)$/.test(low(x)));
+      const a0 = toks.findIndex((x, k) => k >= i - 3 && k < i && low(x) === "ii"), S = { __proto__: null, mus: "jeg", dus: "du", sus: "han", mis: "vi", dis: "dere", sis: "de" }[w], past = toks.slice(a0, i).some((x) => /^(lean|leamaš)$/.test(low(x)));
       if (a0 >= 0) { for (let k = a0; k < i; k++) { set(toks[k], ""); toks[k].swapPrev = false; } set(toks[a0], a0 && /^(så|da)$/.test(cur(toks[a0 - 1])) ? `${past ? "hadde" : "har"} ${S} ikke` : `${S} ${past ? "hadde" : "har"} ikke`); set(t, ""); if (free(n) && /^(en|et|ei) /.test(cur(n))) set(n, cur(n).replace(/^(en|et|ei) /, "")); }
     }
-    if (/^bávččagaht/.test(w) && n) { const B = { gieđas: ["kätensä", "hånden", "hand"], juolggis: ["jalkansa", "foten", "foot"], juolggi: ["jalkansa", "foten", "foot"], oaivvis: ["päänsä", "hodet", "head"], "čielggis": ["selkänsä", "ryggen", "back"], suorpmas: ["sormensa", "fingeren", "finger"], "čippis": ["polvensa", "kneet", "knee"] }[low(n)]; if (B && /^(volde smerte|slo seg|voldte|gjorde vondt)/.test(cur(t)) && free(n)) { set(t, "skadet"); set(n, B[1]); } }
+    if (/^bávččagaht/.test(w) && n) { const B = { __proto__: null, gieđas: ["kätensä", "hånden", "hand"], juolggis: ["jalkansa", "foten", "foot"], juolggi: ["jalkansa", "foten", "foot"], oaivvis: ["päänsä", "hodet", "head"], "čielggis": ["selkänsä", "ryggen", "back"], suorpmas: ["sormensa", "fingeren", "finger"], "čippis": ["polvensa", "kneet", "knee"] }[low(n)]; if (B && /^(volde smerte|slo seg|voldte|gjorde vondt)/.test(cur(t)) && free(n)) { set(t, "skadet"); set(n, B[1]); } }
     if (/^stálu|^stállu/.test(w) && /samisk eventyrfigur/.test(cur(t))) set(t, /in$/.test(w) && toks.slice(0, i).some((x) => x.ctx?.lemma === "baldit") ? "med stallo" : /Nom/.test(t.tg || "") ? "stalloen" : "stallo");
     if (/^mánáid$/.test(w) && /^barn$/.test(cur(t)) && p?.ctx?.lemma === "baldit") set(t, "barna");
-    if (t.ctx?.lemma === "bassat" && /^vask/.test(cur(t)) && toks.some((x) => /^(dola|guoli|guolli|biergu|bierggu|márffi|láibbi|ruitui|uvnnas)$/.test(low(x)))) set(t, { vasker: "steker", vasket: "stekte", vaske: "steke", "å vaske": "å steke" }[cur(t)] || cur(t));
+    if (t.ctx?.lemma === "bassat" && /^vask/.test(cur(t)) && toks.some((x) => /^(dola|guoli|guolli|biergu|bierggu|márffi|láibbi|ruitui|uvnnas)$/.test(low(x)))) set(t, { __proto__: null, vasker: "steker", vasket: "stekte", vaske: "steke", "å vaske": "å steke" }[cur(t)] || cur(t));
     if (/^A\.Attr/.test(t.tg || "") && /^A\.Attr/.test(n?.tg || "") && pos(toks[i + 2]) === "N" && /t$/.test(cur(n)) && !/t$/.test(cur(t)) && /^(lang|stor|fin|ny|gammel|varm|kald|god)$/.test(cur(t))) { const f = fst(t.ctx?.f?.Neu); if (f) set(t, f); }
     if (/^orru/.test(w) && t.ctx?.lemma === "orrut" && /^(er|var)$/.test(cur(t)) && /^(gos|dáppe|doppe|dás|das)$/.test(low(toks[i - 2])) && /^PP\.Nom/.test(p?.tg || "")) { set(t, cur(t) === "er" ? "bor" : "bodde"); if (/^L\.(Prs|Prt)/.test(n?.tg || "") && !cur(n)) set(n, /Prt/.test(n.tg) ? "var" : "er"); if (i === 3 && /^N\.Sg\.Nom/.test(toks[0].tg || "")) { const d = fst(toks[0].ctx?.f?.["Sg+Def"]); if (d) set(toks[0], d.charAt(0).toUpperCase() + d.slice(1)); } }
     if (/^(ruhta|ruđat)$/.test(w) && /penger$/.test(cur(t)) && /^å /.test(cur(n || {})) && !stop(t)) set(n, `til ${cur(n)}`);
-    if (w === "geargan" && /^(blitt ferdig|blitt ferdige)$/.test(cur(t)) && /^L\.Prs/.test(p?.tg || "") && free(p)) { const S = { Pl1: "vi er", Pl2: "dere er", Pl3: "de er", Sg1: "jeg er", Sg2: "du er" }[/(Sg|Pl)[123]$/.exec(p.tg)?.[0]], has = /^(PP|N)\..*Nom/.test(toks[i - 2]?.tg || ""); if (S) { set(p, has ? "er" : S); set(t, /Pl/.test(p.tg) ? "ferdige" : "ferdig"); } }
+    if (w === "geargan" && /^(blitt ferdig|blitt ferdige)$/.test(cur(t)) && /^L\.Prs/.test(p?.tg || "") && free(p)) { const S = { __proto__: null, Pl1: "vi er", Pl2: "dere er", Pl3: "de er", Sg1: "jeg er", Sg2: "du er" }[/(Sg|Pl)[123]$/.exec(p.tg)?.[0]], has = /^(PP|N)\..*Nom/.test(toks[i - 2]?.tg || ""); if (S) { set(p, has ? "er" : S); set(t, /Pl/.test(p.tg) ? "ferdige" : "ferdig"); } }
     if (w === "gaskaija" && /^(áigge|áigái)$/.test(low(n)) && !stop(t)) { set(t, "ved midnatt"); set(n, ""); if (/^under$/.test(cur(p || {}))) set(p, ""); }
     if (w === "seavdnjadis" && /^mørk$/.test(cur(t))) set(t, toks.slice(0, i).some((x) => x.ctx?.lemma === "ballat") ? "mørket" : "i mørket");
     if (/^(soađi)$/.test(w) && /^krig$/.test(cur(t)) && /^før$/.test(cur(p || {}))) set(t, "krigen");
@@ -412,13 +412,13 @@ function sentNobSubj(toks, H) {
     if (w === "jikŋii" && /^til isen$/.test(cur(t))) set(t, "på isen");
     // Leago/iigo dus (leat) nealgi = er du (ikke) sulten
     if (/^(mus|dus|sus|mis|dis|sis)$/.test(w) && toks.slice(i + 1, i + 4).some((x) => /^(nealgi|goiku)$/.test(low(x)))) {
-      const z = toks.findIndex((x, k) => k > i && /^(nealgi|goiku)$/.test(low(x))), S = { mus: "jeg", dus: "du", sus: "han", mis: "vi", dis: "dere", sis: "de" }[w], adj = low(toks[z]) === "nealgi" ? "sulten" : "tørst";
+      const z = toks.findIndex((x, k) => k > i && /^(nealgi|goiku)$/.test(low(x))), S = { __proto__: null, mus: "jeg", dus: "du", sus: "han", mis: "vi", dis: "dere", sis: "de" }[w], adj = low(toks[z]) === "nealgi" ? "sulten" : "tørst";
       const ng = toks.slice(Math.max(0, i - 1), z).find((x) => /^(ii|iigo|lean)$/.test(low(x)) && low(x) !== "lean"), q = /go$/.test(low(toks[0])), past = toks.slice(0, z).some((x) => /^(lei|leigo|lean)$/.test(low(x)));
       const A = adj === "sulten" ? (/^(mis|dis|sis)$/.test(w) ? "sultne" : "sulten") : (/^(mis|dis|sis)$/.test(w) ? "tørste" : "tørst");
       if (!toks.slice(0, z).some(stop) && i <= 1) { for (let k = 0; k <= z; k++) { set(toks[k], ""); toks[k].swapPrev = false; } const V = past ? "var" : "er"; set(toks[0], q ? `${V.charAt(0).toUpperCase()}${V.slice(1)} ${S}${ng ? " ikke" : ""} ${A}` : `${S.charAt(0).toUpperCase()}${S.slice(1)} ${V}${ng ? " ikke" : ""} ${A}`); }
     }
     { const SEA = /^(geassit|čakčat|giđđat|dálvit)$/.test(w) && !stop(p || {}) && toks.some((x, k) => k !== i && /^[VL]\.(Prs|Prt)/.test(x.tg || "")) && !/^V\.(Prs|Prt)/.test(t.tg || "") && !(p && /^(galgat|sáhttit|háliidit|dáhttut|ferte|fertet|máhttit|álgit|viggat|oažžut|bivdit|geahččalit)$/.test(p.ctx?.lemma || "")) && !/^N\.(Sg|Pl)\.(Acc|Gen)/.test(n?.tg || "");
-      if (SEA && /trekk|dra|somre|^å /.test(cur(t))) set(t, { geassit: "om sommeren", čakčat: "om høsten", giđđat: "om våren", dálvit: "om vinteren" }[w]); }
+      if (SEA && /trekk|dra|somre|^å /.test(cur(t))) set(t, { __proto__: null, geassit: "om sommeren", čakčat: "om høsten", giđđat: "om våren", dálvit: "om vinteren" }[w]); }
     // Mun livččen boahtán jus mus livččii lean áigi = Jeg ville ha kommet hvis jeg hadde hatt tid
     if (/^L\.C\./.test(t.tg || "") && /^(har|er|hadde|var)$/.test(cur(t)) && free(t)) {
       const z = toks.slice(i + 1, i + 5).find((x) => /^[VL]\.PrfPrc/.test(x.tg || "")), cl = (() => { let k = i; while (k > 0 && !stop(toks[k - 1]) && !/^CS/.test(toks[k].tg || "")) k--; return low(toks[k]); })();
@@ -445,11 +445,11 @@ function sentNobSubj(toks, H) {
     if (w === "juovllaid" && /^juler$/.test(cur(t))) set(t, "jul");
     if (w === "báikki" && low(n) === "namma" && /^sted/i.test(cur(t))) { set(t, i ? "stedsnavnet" : "Stedsnavnet"); set(n, ""); }
     if (/^(sánis)$/.test(w) && low(n) === "mii" && /^fra ordet$/.test(cur(t))) set(t, "fra et ord");
-    if (w === "buorrin" && /gode?$/.test(cur(t)) && /^(mánáid|olbmuid|álbmoga|servodaga|sámiid)$/.test(low(p))) { set(p, `til beste for ${{ mánáid: "barna", olbmuid: "menneskene", álbmoga: "folket", servodaga: "samfunnet", sámiid: "samene" }[low(p)]}`); set(t, ""); t.swapPrev = false; }
+    if (w === "buorrin" && /gode?$/.test(cur(t)) && /^(mánáid|olbmuid|álbmoga|servodaga|sámiid)$/.test(low(p))) { set(p, `til beste for ${{ __proto__: null, mánáid: "barna", olbmuid: "menneskene", álbmoga: "folket", servodaga: "samfunnet", sámiid: "samene" }[low(p)]}`); set(t, ""); t.swapPrev = false; }
     // Buot mánáin lea riekti oahppat = Alle barn har rett til å lære
     if (/^L\.(Prs|Prt)/.test(t.tg || "") && /^(er|var)$/.test(cur(t)) && /^(riekti|vuoigatvuohta|vejolašvuohta|lohpi)$/.test(low(n)) && /^N\.Pl\.Loc/.test(p?.tg || "")) { set(t, /Prt/.test(t.tg) ? "hadde" : "har"); if (low(toks[i - 2]) === "buot") { set(toks[i - 2], i === 2 ? "Alle" : "alle"); const I = fst(p.ctx?.f?.["Pl+Indef"]); if (I) set(p, I); } }
     if (/^(riekti|vuoigatvuohta)$/.test(w) && /^(rett|rettighet)$/.test(cur(t)) && /^(å|til å) /.test(cur(n || {}))) { set(t, "rett"); if (w === "riekti" && /^å /.test(cur(n))) set(n, `til ${cur(n)}`); }
-    { const K = { vielljan: ["veljeni", "broren min", "my brother"], oabbán: ["siskoni", "søsteren min", "my sister"], eadnán: ["äitini", "moren min", "my mother"], "áhččán": ["isäni", "faren min", "my father"], nieidan: ["tyttäreni", "datteren min", "my daughter"], bártnán: ["poikani", "sønnen min", "my son"], "áhkkun": ["isoäitini", "bestemoren min", "my grandmother"], "áddján": ["isoisäni", "bestefaren min", "my grandfather"] }[w]; if (K && !toks.slice(0, i).some((x) => /^(N|PP)\..*Nom/.test(x.tg || "")) && /^(N\.Ess|N\.Sg\.(Gen|Acc)|)$/.test(t.tg || "") && /^[VL]\.(Prs|Prt)\.Sg3/.test(n?.tg || "")) set(t, i === 0 ? K[1].charAt(0).toUpperCase() + K[1].slice(1) : K[1]); }
+    { const K = { __proto__: null, vielljan: ["veljeni", "broren min", "my brother"], oabbán: ["siskoni", "søsteren min", "my sister"], eadnán: ["äitini", "moren min", "my mother"], "áhččán": ["isäni", "faren min", "my father"], nieidan: ["tyttäreni", "datteren min", "my daughter"], bártnán: ["poikani", "sønnen min", "my son"], "áhkkun": ["isoäitini", "bestemoren min", "my grandmother"], "áddján": ["isoisäni", "bestefaren min", "my grandfather"] }[w]; if (K && !toks.slice(0, i).some((x) => /^(N|PP)\..*Nom/.test(x.tg || "")) && /^(N\.Ess|N\.Sg\.(Gen|Acc)|)$/.test(t.tg || "") && /^[VL]\.(Prs|Prt)\.Sg3/.test(n?.tg || "")) set(t, i === 0 ? K[1].charAt(0).toUpperCase() + K[1].slice(1) : K[1]); }
     // Dál galgat mii vázzit: nå skal vi gå (ei vi går)
     if (/^(galgat|galgan|galgá|galggat|galget|sáhttit|sáhtán|fertet|ferten|háliidit|háliidan)$/.test(w) && /^PP\.Nom/.test(n?.tg || "") && !stop(t) && !stop(n)) { const z = toks[i + 2]; if (z?.ctx?.pos === "V" && free(z)) { const inf = (z.opts || []).find((o) => /^å \S+$/.test(o)); if (inf && !/^å /.test(cur(z)) && cur(z) !== inf.slice(2)) set(z, inf.slice(2)); } const pn = cur(n).toLowerCase(); if (pn && new RegExp(`(^| )${pn}( |$)`).test(cur(t))) set(n, ""); }
     if (w === "ala" && /^(šillju|šilju)$/.test(low(p))) { set(p, "inn på gårdsplassen"); set(t, ""); t.swapPrev = false; }
@@ -465,7 +465,7 @@ function sentNobSubj(toks, H) {
     if (w === "birra" && /^rundt$/.test(cur(t)) && /^(mu|du|su|min|din|sin)$/.test(low(p)) && toks.slice(0, i).some((x) => /^(dadjat|muitalit|hupmat|hállat|jurddašit|jearrat|čállit)$/.test(x.ctx?.lemma || ""))) set(t, "om");
     if (w === "luoitádii" && /^steg ned$/.test(cur(t)) && toks.slice(0, i).some((x) => low(x) === "beaivváš")) set(t, "gikk ned");
     if (w === "siidii" && /^(reinby|teltby)$/.test(cur(t))) set(t, "hjem");
-    if (w === "vuolgit" && /^å dra$/.test(cur(t)) && low(p) === "go" && /^(før|når)/.test(cur(p) || cur(toks[i - 2] || {}))) { const P = /tgo$/.test(low(toks[0])) ? "du" : { Sg1: "jeg", Sg2: "du", Pl1: "vi", Pl2: "dere" }[(toks.slice(0, i).find((x) => /^[VL]\.(Prs|Prt)\.(Sg|Pl)[12]/.test(x.tg || ""))?.tg || "").slice(-3)]; if (P) set(t, `${P} drar`); }
+    if (w === "vuolgit" && /^å dra$/.test(cur(t)) && low(p) === "go" && /^(før|når)/.test(cur(p) || cur(toks[i - 2] || {}))) { const P = /tgo$/.test(low(toks[0])) ? "du" : { __proto__: null, Sg1: "jeg", Sg2: "du", Pl1: "vi", Pl2: "dere" }[(toks.slice(0, i).find((x) => /^[VL]\.(Prs|Prt)\.(Sg|Pl)[12]/.test(x.tg || ""))?.tg || "").slice(-3)]; if (P) set(t, `${P} drar`); }
     // Hvis …, så kan vi gå (V2 de-sanan jälkeen)
     if (w === "de" && /^så$/.test(cur(t)) && i > 1 && /^PP\.Nom/.test(n?.tg || "") && /^[VL]\.(Prs|Prt|C)\./.test(toks[i + 2]?.tg || "") && !n.swapPrev && !toks[i + 2].swapPrev && free(n) && free(toks[i + 2]) && cur(n) && /^\S+( (seg|meg|deg|oss))?$/.test(cur(toks[i + 2]))) { const a = cur(n), b = cur(toks[i + 2]).split(" "); if (!/^(jeg|vi|du|dere|de|han|hun) /.test(cur(toks[i + 2]))) { set(n, b[0]); set(toks[i + 2], [a, ...b.slice(1)].join(" ")); } }
     // … før dro -> før han dro (sama tekijä kuin päälauseessa)
@@ -491,7 +491,7 @@ function sentNobSubj(toks, H) {
       if (M && /^siden /.test(cur(p))) { set(p, cur(p).replace(/^siden (.+?)en$/, `${toks.slice(0, i).some((x, k) => /PrfPrc/.test(x.tg || "") || k > 0 && /^(lea|leat|lean|leat|lei)$/.test(low(toks[k - 1])) && ((x.ctx?.tags || []).includes("PrfPrc") || /^V\.Act(Ess|Nom)/.test(x.tg || ""))) ? "siden" : "fra"} $1`)); set(t, ""); }
       else if (/^diibmu$/.test(low(c0 || {})) && /^klokka$/.test(cur(c0)) && /^fra$/.test(cur(t))) { set(c0, "fra klokka"); set(t, ""); t.swapPrev = false; } }
     if (w === "rabas" && /^(den )?åpne$/.test(cur(t)) && /^L\./.test(p?.tg || "") && /Sg/.test(p.tg)) set(t, /^(buvda|gávpi|uksa|girjerájus|skuvla|gáffa|kántuvra)$/.test(L(toks[i - 2])) ? "åpen" : "åpent");
-    if (/^(sámegillii|dárogillii|suomagillii|eaŋgalasgillii|davvisámegillii)$/.test(w) && toks.slice(0, i).some((x) => /^(bálvalit|hállat|hupmat|čállit|vástidit|lohkat|dadjat|oažžut|gávdnot|almmuhit)$/.test(x.ctx?.lemma || ""))) { const G = { "sámegillii": "samisk", "davvisámegillii": "nordsamisk", "dárogillii": "norsk", suomagillii: "finsk", "eaŋgalasgillii": "engelsk" }[w], co = /^(ja|dahje)$/.test(low(p)) && /gillii$/.test(low(toks[i - 2])); set(t, co ? G : `på ${G}`); if (low(p) === "du" && p.tg === "PP.Gen") { set(p, "deg"); const v = toks[i - 2]; if (/^(vi )?tjener$/.test(cur(v))) set(v, cur(v).replace("tjener", "betjener")); } }
+    if (/^(sámegillii|dárogillii|suomagillii|eaŋgalasgillii|davvisámegillii)$/.test(w) && toks.slice(0, i).some((x) => /^(bálvalit|hállat|hupmat|čállit|vástidit|lohkat|dadjat|oažžut|gávdnot|almmuhit)$/.test(x.ctx?.lemma || ""))) { const G = { __proto__: null, "sámegillii": "samisk", "davvisámegillii": "nordsamisk", "dárogillii": "norsk", suomagillii: "finsk", "eaŋgalasgillii": "engelsk" }[w], co = /^(ja|dahje)$/.test(low(p)) && /gillii$/.test(low(toks[i - 2])); set(t, co ? G : `på ${G}`); if (low(p) === "du" && p.tg === "PP.Gen") { set(p, "deg"); const v = toks[i - 2]; if (/^(vi )?tjener$/.test(cur(v))) set(v, cur(v).replace("tjener", "betjener")); } }
     if (/^báttis$/.test(w) && /^i båndet$/.test(cur(t))) set(t, "i bånd");
     if (w === "ruskkaid" && /^rusker$/.test(cur(t))) { set(t, "søppel"); if (low(n || {}) === "lundui" && /^til naturen$/.test(cur(n))) set(n, "i naturen"); if (/^guođe$/.test(low(p)) ) set(p, cur(p).replace(/etterlat/i, (m) => (m[0] === "E" ? "Legg" : "legg"))); }
     if (/^neahtas$/.test(w) && /^fra nettet$/.test(cur(t))) set(t, "på nettet");
@@ -507,7 +507,7 @@ function sentNobSubj(toks, H) {
     if (/^(galgatgo|sáhtátgo|háliidatgo|fertetgo)$/.test(w) && low(n) === "don") { set(t, cur(t).replace(/ (vi|du)$/i, "")); if (!cur(n)) set(n, "du"); }
     if (t.tg === "V.Inf" && /^å \S+$/.test(cur(t)) && toks.slice(0, i).some((x) => x.ctx?.lemma === "oahppat") && /^(ja)$/.test(low(n || {}) || "") && toks[i + 2]?.tg === "V.Inf" && /^V\.Inf$/.test(p?.tg || "")) set(t, cur(t).slice(2));
     if (w === "dálu" && /^gård$/.test(cur(t)) && toks.slice(0, i).some((x) => /^(hukset|huksehit)$/.test(x.ctx?.lemma || ""))) { set(t, "hus"); if (low(p) === "ođđa" && /^ny$/.test(cur(p))) set(p, "et nytt"); }
-    if (/^(joga|jávrri|mearra|vuona)$/.test(w) && low(n) === "gáddái" && /^til stranden$/.test(cur(n))) { set(t, { joga: "ved elva", "jávrri": "ved vannet", mearra: "ved sjøen", vuona: "ved fjorden" }[w]); set(n, ""); n.swapPrev = false; t.swapPrev = false; }
+    if (/^(joga|jávrri|mearra|vuona)$/.test(w) && low(n) === "gáddái" && /^til stranden$/.test(cur(n))) { set(t, { __proto__: null, joga: "ved elva", "jávrri": "ved vannet", mearra: "ved sjøen", vuona: "ved fjorden" }[w]); set(n, ""); n.swapPrev = false; t.swapPrev = false; }
     if (w === "čovdosa" && /^løsning$/.test(cur(t)) && !/^[AP]/.test(p?.tg || "") && p?.ctx?.pos !== "A") { set(t, "en løsning"); if (/^dán$/.test(low(n)) && /^til dette$/.test(cur(n))) set(n, "på dette"); if (/^til dette problemet$/.test(cur(toks[i + 2] || {}))) set(toks[i + 2], "på dette problemet"); }
     if (/^go$/.test(w) && low(p) === "danin" && /^(lei|lea)$/.test(low(n)) && /PrfPrc/.test(toks[i + 2]?.tg || "") && !/^(N|PP)\..*Nom/.test(toks[i + 3]?.tg || "")) { const s = toks.slice(0, i).find((x) => /^(N\.Sg\.Nom|PP\.Nom\.Sg3)/.test(x.tg || "")), q = low(s || {}); if (s && !/^(det|han|hun)\b/.test(cur(n))) set(n, `${q === "mánná" ? "det" : /^(eadni|nieida|áhkku|oabbá)$/.test(q) ? "hun" : "han"} ${cur(n)}`); }
     if (w === "duojis" && /^om håndverket$/.test(cur(t)) && /^bryr seg$/.test(cur(p || {}))) { set(p, "er interessert"); set(t, "i håndverk"); }

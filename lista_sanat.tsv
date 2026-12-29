@@ -1,0 +1,227 @@
+# Sanastojen (Sanastot) käännökset, jotka puuttuivat sanakirjasta (lista_sanat.py; käyttäjä 26.12.2026). Taso A = Wiktionaryn
+# oma pohjoissaamen selitys tai Wikidatan pohjoissaamenkielinen nimi, B = sekä dict-sme-fin että dict-sme-nob ja niiden sanojen
+# englanti Wiktionaryssa tai FinnWordNetissä, L = sovelluksen oma sanasto ja yksi muu lähde (käyttäjä hyväksyi 26.12.), S = Google SMOL ja toinen näistä. Saamenkielinen ei ole tarkistanut.
+sme	pos	kieli	sanat	fi	nb	tapa	merkintä	taso
+guovvamánnu	N	eng	February	helmikuu	februar		Wiktionary	A
+vieljaš	N	eng	little brother	pikkuveli	lillebror		Wiktionary	B
+vahca	N	eng	fresh snow	viti	nysnø		Wiktionary	A
+rávdu	N	eng	Arctic char	rautu	røye		Wiktionary	A
+dápmot	N	eng	trout	tammukka	ørret		Wiktionary	A
+sálaš	N	eng	catch	saalis	bytte		Wiktionary	B
+fuođđu	N	eng	game	riista	vilt dyr		Wiktionary	A
+hurri	N	eng	black grouse	teeri	orrfugl		Wiktionary	A
+geatki	N	eng	wolverine	ahma	jerv		Wiktionary	A
+cuoppu	N	eng	frog	sammakko	frosk		Wiktionary	A
+rievssat	N	eng	willow grouse	riekko	rype		Wiktionary	A
+njukča	N	eng	swan	joutsen	svane		Wiktionary	A
+kálla	N	eng	cabbage	kaali	kål		Wiktionary	B
+ruonas	N	eng	vegetable	vihannes	grønnsak		Wiktionary	A
+máksu	N	eng	payment	maksu	betaling		Wiktionary	B
+olgeš	A	eng	right	oikea	høyre		Wiktionary	A
+lássa	N	eng	glass	lasi	glass	loppuun	Wiktionary	B
+guossa	N	eng	spruce	kuusi	gran		Wiktionary	A
+biellorássi	N	eng	harebell	kissankello	blåklokke		Wiktionary	B
+soffá	N	eng	sofa	sohva	sofa		Wiktionary	B
+mugga	N	eng	mug	muki	mugge		Wiktionary	S
+hivsset	N	eng	toilet	vessa	do		Wiktionary	A
+mális	N	eng	soup	keitto	kokt mat		Wiktionary	B
+čorget	V	eng	to tidy	siivota	gjøre reint	loppuun	Wiktionary	B
+bidjat	V	eng	to put	laittaa	sette		Wiktionary	B
+juohkit	V	eng	to share	jakaa	dele		Wiktionary	B
+álggahit	V	eng	to start	aloittaa	få i gang		Wiktionary	A
+buvssat	N	eng	trousers	housut	bukse		Wiktionary	B
+ráfálaš	A	eng	calm	rauhallinen	fredelig		Wiktionary	A
+luohkká	N	eng	class	luokka	bakke		Wiktionary	B
+juoigat	V	eng	to yoik	joikata	joike		Wiktionary	A
+rumbu	N	eng	drum	rumpu	tromme		Wiktionary	B
+sieidi	N	eng	sieidi	seita	seide		Wiktionary	A
+jeaggi	N	eng	bog	suo	myr		Wiktionary	B
+illu	N	eng	joy	ilo	glede		Wiktionary	S
+likta	N	eng	lantern	lyhty	lykt		Wiktionary	B
+báddi	N	eng	string	naru	tau	loppuun	Wiktionary	S
+ná	Adv	eng	like this	näin	slik		Wiktionary	B
+ii	V	eng	not	ei	ikke		Wiktionary	A
+ođđajagemánnu	N	eng	January	tammikuu	januar		Wiktionary	B
+giđđageassi	N	eng	early summer	alkukesä	forsommer		Wiktionary	B
+gaskabeaivi	N	eng	noon	keskipäivä	midt på dagen		Wiktionary	S
+maŋŋelgaskabeaivi	N	eng	afternoon	iltapäivä	ettermiddag		Wiktionary	B
+kvárta	N	eng	quarter of an hour	vartti	kvarter		Wiktionary	B
+oappáš	N	eng	little sister	pikkusisko	lillesøster		Wiktionary	B
+mánáidmánná	N	eng	grandchild	lapsenlapsi	barnebarn		Wiktionary	B
+muohtačalbmi	N	eng	snowflake	lumihiutale	snøfnugg		Wiktionary	B
+soavvil	N	eng	grayling	harjus	harr		Wiktionary	B
+guolásteaddji	N	eng	fisherman	kalastaja	fisker		Wiktionary	B
+suovastit	V	eng	to smoke	savuttaa	ryke		Wiktionary	B
+bivdi	N	eng	hunter	kalastaja	jeger		Wiktionary	B
+bissu	N	eng	gun	pyssy	børse		Wiktionary	B
+čáhceloddi	N	eng	duck	sorsa	and		Wiktionary	B
+jeaggemuorji	N	eng	cranberry	karpalo	tranebær		Wiktionary	B
+čáhppesjieret	N	eng	blackcurrant	mustaherukka	solbær		Wiktionary	B
+gáiccamuorji	N	eng	raspberry	vadelma	bringebær		Wiktionary	B
+eappel	N	eng	apple	omena	eple		Wiktionary	B
+čirsa	N	eng	cherry	kirsikka	kirsebær		Wiktionary	B
+náppoš	N	eng	rutabaga, swede	lanttu	kålrot		Wiktionary	B
+kontu	N	eng	account	tili	konto		Wiktionary	B
+goarta	N	eng	card	kortti	kort		Wiktionary	B
+rehket	N	eng	bill	lasku	regning		Wiktionary	B
+vuolláičállit	V	eng	to sign	allekirjoittaa	underskrive		Wiktionary	B
+skáhpi	N	eng	rowan	pihlaja	rogn		Wiktionary	B
+boardda	N	eng	stairs	portaat	trapp		Wiktionary	B
+geallir	N	eng	cellar	kellari	kjeller		Wiktionary	B
+sávdni	N	eng	sauna	sauna	badstue		Wiktionary	B
+feaskkir	N	eng	hall	eteinen	bislag		Wiktionary	B
+lihtti	N	eng	container	astia	kar		Wiktionary	B
+lohkki	N	eng	lid	kansi	lokk		Wiktionary	B
+elrávdnji	N	eng	electricity	sähkö	elektrisitet		Wiktionary	B
+bassaladdanmašiidna	N	eng	washing machine	pesukone	vaskemaskin		Wiktionary	B
+šámpu	N	eng	shampoo	shampoo	sjampo		Wiktionary	B
+basttat	N	eng	pliers	pihdit	tang		Wiktionary	B
+margariidna	N	eng	margarine	margariini	margarin		Wiktionary	B
+garraláibi	N	eng	crispbread	näkkileipä	knekkebrød		Wiktionary	B
+keaksa	N	eng	biscuit	keksi	kjeks		Wiktionary	B
+risen	N	eng	rice	riisi	ris		Wiktionary	B
+biergodáigi	N	eng	minced meat	jauheliha	kjøttdeig		Wiktionary	B
+muorjemeastu	N	eng	jam	hillo	syltetøy		Wiktionary	B
+pizza	N	eng	pizza	pizza	pizza		Wiktionary	B
+bisánit	V	eng	to stop	pysähtyä	stoppe		Wiktionary	B
+riŋget	V	eng	to call	soittaa puhelimella	ringe		Wiktionary	S
+guldalit	V	eng	to listen	kuunnella	lytte		Wiktionary	B
+giddet	V	eng	to close	sulkea	feste		Wiktionary	B
+čuojahit	V	eng	to play (an instrument)	soittaa	ringe		Wiktionary	B
+ilolaš	A	eng	glad	iloinen	gledelig		Wiktionary	B
+lihkolaš	A	eng	happy	onnellinen	lykkelig		Wiktionary	B
+udju	A	eng	shy	ujo	sjenert		Wiktionary	B
+guođohit	V	eng	to herd	paimentaa	gjete		Wiktionary	B
+guohtun	N	eng	pasture	laidun	beite		Wiktionary	B
+skuvlamánná	N	eng	schoolchild	koululapsi	skolebarn		Wiktionary	B
+luohkkálatnja	N	eng	classroom	luokkahuone	klasserom		Wiktionary	B
+skuvlabusse	N	eng	school bus	koulubussi	skolebuss		Wiktionary	B
+ruovttubargu	N	eng	homework	läksy	hjemmearbeid		Wiktionary	B
+skuvlagirji	N	eng	schoolbook	koulukirja	skolebok		Wiktionary	B
+kveana	N	eng	Kven	kveeni	kven		Wiktionary	B
+guovttegielat	A	eng	bilingual	kaksikielinen	tospråklig		Wiktionary	B
+Vuohčču	N	eng	Vuotso	Vuotso	Vuotso		Wikidata	A
+Suoločielgi	N	eng	Saariselkä	Saariselkä	Saariselkä		Wikidata	A
+Gáregasnjárga	N	eng	Karigasniemi	Karigasniemi	Karigasniemi		Wikidata	A
+Njuorggán	N	eng	Nuorgam	Nuorgam	Nuorgam		Wikidata	A
+Heahttá	N	eng	Hetta	Hetta	Enontekiö		Wikidata	A
+Veahčat	N	eng	Vetsikko	Vetsikko	Vetsikko		Wikidata	A
+Njunnás	N	eng	Nunnanen	Nunnanen	Nunnanen		Wikidata	A
+Nuvvos	N	eng	Nuvvus	Nuvvus	Nuvvus		Wikidata	A
+Leammi	N	eng	Lemmenjoki	Lemmenjoki	Lemmenjoki		Wikidata	A
+Áŋŋel	N	eng	Angeli		Angeli		Wikidata	A
+Biŧon	N	eng	Piteå	Piitime	Piteå		Wikidata	A
+Hárstták	N	eng	Harstad		Harstad		Wikidata	A
+Áhkánjárga	N	eng	Narvik		Narvik		Wikidata	A
+Deanušaldi	N	eng	Tana bru		Tana bru		Wikidata	A
+Vuonnabahta	N	eng	Varangerbotn		Varangerbotn		Wikidata	A
+Leavdnja	N	eng	Lakselv		Lakselv		Wikidata	A
+Báhcavuonna	N	eng	Båtsfjord		Båtsfjord		Wikidata	A
+Ávanuorri	N	eng	Havøysund		Havøysund		Wikidata	A
+Ivgu	N	eng	Lyngen	Yykeä	Lyngen		Wikidata	A
+Ivgobahta	N	eng	Skibotn		Skibotn		Wikidata	A
+Ráisa	N	eng	Nordreisa		Nordreisa		Wikidata	A
+Skiervá	N	eng	Skjervøy		Skjervøy		Wikidata	A
+Viestterálas	N	eng	Vesterålen		Vesterålen		Wikidata	A
+Gilbbesjávri	N	eng	Kilpisjärvi	Kilpisjärvi	Kilpisjärvi		Wikidata	A
+Menešjávri	N	eng	Menesjärvi	Menesjärvi	Menesjärvi		Wikidata	A
+Njižžejávri	N	eng	Nitsijärvi	Nitsijärvi	Nitsijärvi		Wikidata	A
+Mierašjávri	N	eng	Mierasjärvi	Mierasjärvi	Mierasjärvi		Wikidata	A
+Veahčajávri	N	eng	Vetsijärvi	Vetsijärvi	Vetsijärvi		Wikidata	A
+Vuottesjávri	N	eng	Vuontisjärvi	Vuontisjärvi	Vuontisjärvi		Wikidata	A
+Máttajávri	N	eng	Mantojärvi	Mantojärvi	Mantojärvi		Wikidata	A
+Leahttáseatnu	N	eng	Lätäseno	Lätäseno	Lätäseno		Wikidata	A
+Ovnnesjohka	N	eng	Ounasjoki	Ounasjoki	Ounasjoki		Wikidata	A
+Giemajohka	N	eng	Kemijoki	Kemijoki	Kemijoki		Wikidata	A
+Álttáeatnu	N	eng	Altaelva		Altaelva		Wikidata	A
+Háldi	N	eng	Halti	Halti	Halti		Wikidata	A
+Bállasduottar	N	eng	Pallastunturi	Pallastunturi	Pallastunturi		Wikidata	A
+Bátneduottar	N	eng	Hammastunturi	Hammastunturi	Hammastunturi		Wikidata	A
+hearva	N	eng	decoration	koriste	stas		Wiktionary	B
+láigi	N	eng	yarn	lanka	garn		Wiktionary	B
+čiŋahit	V	eng	to decorate	koristella	pynte		Wiktionary	B
+njárga	N	eng	headland	niemi	nes		Wiktionary	B
+guolbba	N	eng	heath	kangas	slette		Wiktionary	B
+juovlaruohtta	N	eng	Christmas Eve	jouluaatto	julaften		Wiktionary	B
+gálkon	N	eng	turkey	kalkkuna	kalkun		Wiktionary	B
+juovlamuorra	N	eng	Christmas tree	joulukuusi	juletre		Wiktionary	B
+beavdeliidni	N	eng	tablecloth	pöytäliina	bordduk		Wiktionary	B
+ginttaljuolgi	N	eng	candlestick	kynttilänjalka	lysestake		Wiktionary	B
+juovlaskeaŋka	N	eng	Christmas present	joululahja	julegave		Wiktionary	B
+pakeahtta	N	eng	parcel	paketti	pakke		Wiktionary	B
+juovlagoarta	N	eng	Christmas card	joulukortti	julekort		Wiktionary	B
+diekko	Adv	eng	there	siinä	der		Wiktionary	B
+goassege	Adv	eng	ever	koskaan	noensinne		Wiktionary	B
+Sámediggi	N	eng	Sámi Parliament				Wikidata	A
+Avviljohka	N	eng	Ivalojoki, Ivalo River				Wikidata	A
+Avviljohka	N	fin	Ivalojoki				Wikidata	A
+Avviljohka	N	nob	Ivalojoki				Wikidata	A
+Muoná	N	nob	Muonio				Wikidata	A
+Gihttel	N	nob	Kittilä				Wikidata	A
+Čeavetjávri	N	fin	Sevettijärvi				Wikidata	A
+Áŋŋel	N	fin	Angeli				Wikidata	A
+Luleju	N	fin	Luulaja				Wikidata	A
+Ubmi	N	fin	Uumaja				Wikidata	A
+Hárstták	N	fin	Harstad				Wikidata	A
+Áhkánjárga	N	fin	Narvik				Wikidata	A
+Deanušaldi	N	fin	Tana bru				Wikidata	A
+Vuonnabahta	N	fin	Varangerbotn				Wikidata	A
+Bearalváhki	N	fin	Berlevåg				Wikidata	A
+Ávanuorri	N	fin	Havøysund				Wikidata	A
+Njávdán	N	fin	Näätämö				Wikidata	A
+Viestterálas	N	fin	Vesterålen				Wikidata	A
+golggotmánnu	N	eng	October			korvaa	Wiktionary	käyttäjä
+čakčamánnu	N	eng	September			korvaa	Wiktionary	käyttäjä
+čakča	N	fin	syksy, syys			korvaa		käyttäjä
+čakčageassi	N	eng	late summer	syyskesä	ettersommer		Sátni	L
+čakčadálvi	N	eng	early winter	alkutalvi	forvinter		Sátni	L
+easkka	Adv	eng	just now, only just	vasta	nettopp		Sátni	L
+jieŋas	N	eng	ice road	jääsilta	isvei		Sátni	L
+stággu	N	eng	fishing rod	onki	stang		Sátni	L
+bivddus	N	eng	fishing gear, trap	pyydys	fangstredskap		Sátni	L
+luossajohka	N	eng	salmon river	lohijoki	lakseelv		Sátni	L
+goabbá	Pron	eng	which	kumpi	hvilken av de to		Sátni	L
+beahceloddi	N	eng	capercaillie	metso	storfugl		Sátni	L
+gollerássi	N	eng	marsh marigold	rentukka	bekkeblom		Sátni	L
+báhpačehporas	N	eng	oxeye daisy	päivänkakkara	prestekrage		Sátni	L
+málesruitu	N	eng	pot	kattila	middagsgryte		Sátni	L
+ruskalihtti	N	eng	wastebasket	roskakori	søppelkurv		Sátni	L
+bipmi	N	eng	buttermilk	piimä	surmelk		Sátni	L
+hillagáhkku	N	eng	flatbread	rieska	hellekake		Sátni	L
+bohccobiergu	N	eng	reindeer meat	poronliha	reinkjøtt		Sátni	L
+čohkkedit	V	eng	to sit down	istahtaa	sette seg		Sátni	L
+čuožžilit	V	eng	to stand up	nousta seisomaan	reise seg opp		Sátni	L
+surgat	A	eng	sad	surullinen	sørgelig		Sátni	L
+guođoheaddji	N	eng	herder	paimen	gjeter		Sátni	L
+boazobeana	N	eng	reindeer dog	porokoira	reinhund		Sátni	L
+boazoáidi	N	eng	reindeer fence	poroaita	reingjerde		Sátni	L
+bealljemearka	N	eng	earmark	korvamerkki	øremerke		Sátni	L
+mearkut	V	eng	to mark	merkitä merkillä	merke		Sátni	L
+dálveguohtun	N	eng	winter pasture	talvilaidun	vinterbeite		Sátni	L
+geasseguohtun	N	eng	summer pasture	kesälaidun	sommerbeite		Sátni	L
+goikebiergu	N	eng	dried meat	kuivaliha	tørrkjøtt		Sátni	L
+rektor	N	eng	head teacher	rehtori	rektor		Sátni	L
+boradanbáiki	N	eng	dining hall	ruokala	spisested		Sátni	L
+skuvlabeaivi	N	eng	school day	koulupäivä	skoledag		Sátni	L
+eksámen	N	eng	exam	tentti	eksamen		Sátni	L
+geasseluopmu	N	eng	summer holiday	kesäloma	sommerferie		Sátni	L
+skuvlajahki	N	eng	school year	kouluvuosi	skoleår		Sátni	L
+rehkenastit	V	eng	to do sums	laskea	regne		Sátni	L
+Čohkkiras	N	eng	Jukkasjärvi	Jukkasjärvi	Jukkasjärvi		Sátni	L
+Lufuohttá	N	eng	Lofoten		Lofoten		Sátni	L
+čáhcerávga	N	eng	water spirit	vesihiisi	draug		Sátni	L
+árbediehtu	N	eng	traditional knowledge	perinnetieto	tradisjonell kunnskap		Sátni	L
+čázádat	N	eng	water system	vesistö	vassdrag		Sátni	L
+juovlabeaivi	N	eng	Christmas day	joulupäivä	juledag		Sátni	L
+juovlafeasta	N	eng	Christmas party	joulujuhla	julefest		Sátni	L
+juovlasálbma	N	eng	Christmas hymn	jouluvirsi	julesalme		Sátni	L
+meađđemat	N	eng	roe	mäti			Sátni	L
+bihpporgáhkku	N	eng	gingerbread biscuit	piparkakku	pepperkake		Sátni	L
+marsipána	N	eng	marzipan	marsipaani	marsipan		Sátni	L
+risenbuvru	N	eng	rice pudding	riisipuuro	risengrynsgrøt		Sátni	L
+juovlaguossa	N	eng	Christmas tree	joulukuusi	julegran		Sátni	L
+juovlanásti	N	eng	Christmas star	joulutähti	julestjerne		Sátni	L
+silba-	A	eng	silver	hopeinen			Sátni	L
+duoppe	Adv	eng	over there	tuolla			Sátni	L
+goit	Pcle	eng	at least	kuitenkin	i alle fall		Sátni	L
+baicce	Adv	eng	instead, rather	sen sijaan	heller		Sátni	L

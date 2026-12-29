@@ -20,14 +20,17 @@ const PAIVAN_SANA = {
 // Merkkipäivät: uusivuosi, saamelaisten kansallispäivä (6.2.) ja jouluaatto
 const PAIVAN_SANA_PV = { "1-1": "ođđajahki", "2-6": "leavga", "12-24": "juovllat" };
 function homeWord(d = new Date()) {
-  const list = [...(PAIVAN_SANA_PV[`${d.getMonth() + 1}-${d.getDate()}`] ? [PAIVAN_SANA_PV[`${d.getMonth() + 1}-${d.getDate()}`]] : []), ...(PAIVAN_SANA[d.getMonth() + 1] || [])];
-  if (list.length > (PAIVAN_SANA[d.getMonth() + 1] || []).length) { const r = db && all("SELECT * FROM dictionary WHERE sme_lemma = ? ORDER BY COALESCE(freq, 0) DESC LIMIT 1", [list[0]])[0]; if (r && translationOf(r, 1)) return r; list.shift(); }
-  for (let k = 0; k < list.length; k++) {
-    const w = list[(d.getDate() - 1 + k) % list.length];
-    const r = db && all("SELECT * FROM dictionary WHERE sme_lemma = ? ORDER BY COALESCE(freq, 0) DESC LIMIT 1", [w])[0];
-    if (r && translationOf(r, 1)) return r;
-  }
-  return null;
+  const M = d.getMonth() + 1, day = d.getDate() - 1, list = PAIVAN_SANA[M] || [];
+  const row = (w) => { const r = w && db && all("SELECT * FROM dictionary WHERE sme_lemma = ? ORDER BY COALESCE(freq, 0) DESC LIMIT 1", [w])[0]; return r && translationOf(r, 1) ? r : null; };
+  // Merkkipäivän sana on listallakin: sen oma päivä saa merkkipäivältä syrjäytyneen sanan (uudenvuoden sana ei toistu 2.1.)
+  const pvDay = Object.keys(PAIVAN_SANA_PV).filter((k) => k.startsWith(`${M}-`)).map((k) => [+k.split("-")[1] - 1, PAIVAN_SANA_PV[k]]);
+  const plan = list.slice(); for (const [k, w] of pvDay) { const o = plan.indexOf(w); if (o >= 0 && o !== k) plan[o] = plan[k]; plan[k] = w; }
+  const own = row(plan[day]);
+  if (own) return own;
+  // Sana ilman käännöstä: toinen saman kuun sana puolen kuun päästä, ei huomisen sanaa (englanniksi sama sana toistui ~31 kertaa vuodessa; testaus 26.12.)
+  const n = plan.length, near = new Set([-2, -1, 1, 2].map((k) => plan[(day + k + n) % n]));
+  const spare = plan.filter((w) => !near.has(w) && row(w)), miss = plan.slice(0, day).filter((w) => !row(w)).length;
+  return n && spare.length ? row(spare[(day + (spare.length >> 1) + miss) % spare.length]) : null;
 }
 const HOME_ICO = {
   sanasto: '<path d="M3 5.5C5.6 4 9 4 12 6c3-2 6.4-2 9-.5V19c-2.6-1.5-6-1.5-9 .5-3-2-6.4-2-9-.5z"/><path d="M12 6v13.5"/>',
@@ -101,7 +104,7 @@ function renderHome() {
   // Tasaiset rivit (käyttäjä 04.12.): enintään kolme riviin, rivit yhtä täysiä, jokainen rivi koko leveydeltä (6 saraketta)
   const n = homeActs.length, rows = Math.ceil(n / 3), spans = [];
   for (let r = 0, left = n; r < rows; r++) { const k = Math.ceil(left / (rows - r)); for (let j = 0; j < k; j++) spans.push(6 / k); left -= k; }
-  box.innerHTML = `${homeMoveCard()}${betaUpdCard()}${nd ? `<div class="home-nd" role="note"><svg class="nd-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="13" height="24" fill="#d11231"/><rect x="13" width="3" height="24" fill="#007c40"/><rect x="16" width="3" height="24" fill="#ffc61e"/><rect x="19" width="17" height="24" fill="#005bbb"/><path d="M14.500 5.500a6.500 6.500 0 0 0 0 13" fill="none" stroke="#005bbb" stroke-width="2.200"/><path d="M14.500 5.500a6.500 6.500 0 0 1 0 13" fill="none" stroke="#d11231" stroke-width="2.200"/></svg><div><b lang="se">Sámi álbmotbeaivi</b><small>${esc(t("homeNd"))}</small></div></div>` : ""}${w ? `<div class="home-card home-wod" data-home-word="${esc(w.sme_lemma)}"><div class="home-lh"><p class="home-lbl">${esc(t("homeWod"))}</p><span class="home-open" aria-hidden="true">${esc(t("homeOpenCard"))} ›</span></div>
+  box.innerHTML = `${window.laHomeCard?.() || ""}${homeMoveCard()}${betaUpdCard()}${nd ? `<div class="home-nd" role="note"><svg class="nd-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="13" height="24" fill="#d11231"/><rect x="13" width="3" height="24" fill="#007c40"/><rect x="16" width="3" height="24" fill="#ffc61e"/><rect x="19" width="17" height="24" fill="#005bbb"/><path d="M14.500 5.500a6.500 6.500 0 0 0 0 13" fill="none" stroke="#005bbb" stroke-width="2.200"/><path d="M14.500 5.500a6.500 6.500 0 0 1 0 13" fill="none" stroke="#d11231" stroke-width="2.200"/></svg><div><b lang="se">Sámi álbmotbeaivi</b><small>${esc(t("homeNd"))}</small></div></div>` : ""}${w ? `<div class="home-card home-wod" data-home-word="${esc(w.sme_lemma)}"><div class="home-lh"><p class="home-lbl">${esc(t("homeWod"))}</p><span class="home-open" aria-hidden="true">${esc(t("homeOpenCard"))} ›</span></div>
       <div class="home-wod-row"><button type="button" class="home-wod-w" data-home-word="${esc(w.sme_lemma)}"><b lang="se">${esc(w.sme_lemma)}</b><em>${esc(translationOf(w, 1))}${w.pos ? ` · ${esc(wordClassLabel(w.pos, w.subtype).toLowerCase())}` : ""}</em></button>
       <button type="button" class="speak-btn home-spk" data-home-say="${esc(w.sme_lemma)}" title="${esc(t("listen"))}" aria-label="${esc(t("listen"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7"/><path d="M18.500 5.500a9 9 0 0 1 0 13"/></svg></button></div>${forms.length ? `<div class="home-forms">${forms.map(([s, l]) => `<button type="button" class="home-form" data-home-form="${esc(s)}" data-home-lemma="${esc(w.sme_lemma)}"><b lang="se">${esc(s)}</b><small>${esc(l)}</small></button>`).join("")}</div>` : ""}</div>` : ""}
     ${nx ? `<button type="button" class="home-card home-next" data-home-next><span class="home-ic i-${nx.ic}">${svg(nx.ic)}</span><span class="home-nx"><small>${esc(nx.lbl)}</small><b>${esc(nx.name)}</b>${nx.sub ? `<small>${esc(nx.sub)}</small>` : ""}</span>${nx.play ? `<span class="home-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg></span>` : `<span class="home-ar" aria-hidden="true">›</span>`}</button>` : ""}
@@ -122,7 +125,7 @@ function homePxCard() {
   const s = fmtBytes(PX_SIZE);
   // Latauksen aikana edistymispalkki (automaattinen lataus ensikäynnillä ja päivityksen jälkeen, käyttäjä 10.12.)
   const row = homePxBusy
-    ? `<div class="progress home-px-bar"><div style="width:${homePxPct}%"></div></div><p class="muted small home-px-txt">${esc(homePxBusy)}</p>`
+    ? `<div class="progress home-px-bar"><div style="width:${homePxPct}%"></div></div><p class="muted small home-px-txt">${esc(t("pxCardProg", homePxPct))}</p>`
     : `<p class="home-px-row"><button type="button" class="chip-btn primary" data-home-px>${esc(t("pxCardBtn", s))}</button></p>`;
   return `<div class="home-card home-px"><p class="home-lbl">${esc(t("pxCardT"))}</p><p class="muted small">${esc(t("pxCardD", s))}</p>${row}</div>`;
 }
@@ -144,8 +147,8 @@ async function homePxRun(b, auto) {
   const fr = $("first-run");
   // Toinen ilmoitus näkyvissä (esim. jaetun linkin viesti ensikäynnillä): tämä vasta sen jälkeen, ei päälle (verkkotesti 18.12.)
   let waits = 0;
-  const say = () => { const el = $("toast"); if (el && !el.hidden && waits++ < 10) { setTimeout(say, 1500); return; } toast(t(ok ? "pxCardDone" : "pxCardFail")); };
-  if (ok || !auto) { if (fr?.open) fr.addEventListener("close", say, { once: true }); else say(); }
+  const say = () => { const el = $("toast"); if ((el && !el.hidden || !$("menu-tip").hidden) && waits++ < 10) { setTimeout(say, 1500); return; } toast(t(ok ? "pxCardDone" : "pxCardFail")); };
+  if (ok || !auto) { if (fr?.open) fr.addEventListener("close", () => setTimeout(say, 500), { once: true }); else say(); }
   if (ok && typeof pxRefresh === "function") pxRefresh();
   if ($("home-box")) renderHome();
 }
@@ -204,7 +207,7 @@ bindHome();
   const openViews = () => [...document.querySelectorAll("[id$='-view']")].filter((v) => !v.hidden).map((v) => v.id);
   const restore = () => {
     const r = menuReturn; menuReturn = null;
-    for (const id of r.views) { const v = $(id); if (v && v.hidden) { v.hidden = false; overlayOpened(); } }
+    for (const id of r.views) { if (id === "sapmi-view") { openSapmi({ palaa: true }); continue; } const v = $(id); if (v && v.hidden) { v.hidden = false; overlayOpened(); } }
     // Kielioppi sulkee itsensä historian palatessa: avataan uudelleen samaan osaan
     if (r.views.includes("kielioppi-view")) setTimeout(() => { if ($("kielioppi-view").hidden && typeof openKielioppi === "function") openKielioppi(r.kg || "T"); }, 0);
   };
@@ -311,7 +314,7 @@ const BETA_GUIDE_KEY = "satni-beta-upd-guide";
 function betaGuide(tries = 0) {
   if (!betaNative() || settings.betaUpd) return;
   try { if (localStorage.getItem(BETA_GUIDE_KEY)) return; } catch (e) { return; }
-  if (!db || document.querySelector("dialog[open]") || document.querySelector(".tour, .help-tour:not([hidden])")) {
+  if (!db || typeof searchBusy === "function" && searchBusy() || document.querySelector("dialog[open]") || document.querySelector(".tour, .help-tour:not([hidden])")) {
     if (tries < 40) setTimeout(() => betaGuide(tries + 1), 3000);
     return;
   }

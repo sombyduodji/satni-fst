@@ -187,6 +187,45 @@ English translations from Google SMOL (smol_sanat.py, smol_sanat.tsv)
   verbs; existing English was kept. No Sámi speaker has checked these
   words.
 
+Translations of word list words (lista_sanat.py, lista_sanat.tsv)
+  Added only when human-made sources agree: Wiktionary (CC BY-SA 4.0,
+  CC-BY-SA-4.0.txt), GiellaLT dict-sme-fin and dict-sme-nob (CC BY 4.0,
+  CC-BY-4.0.txt), FinnWordNet 2.0 (CC-BY-3.0.txt), Google SMOL
+  (CC BY 4.0), and Wikidata for place names (CC0,
+  https://www.wikidata.org/); for 52 plain words, the app's own list and
+  one other source. No Sámi speaker has checked these words.
+
+Norwegian species names (lista_sanat.py, lajinimet.tsv)
+  Norwegian names of animals and plants for 520 Northern Sami words
+  Artsnavnebasen, Artsdatabanken (Norwegian Biodiversity Information
+  Centre)
+  Source: https://www.artsdatabanken.no/
+  Licence: CC BY 4.0
+  (CC-BY-4.0.txt, https://creativecommons.org/licenses/by/4.0/)
+  Changes: selected names only, one per word, included when the Finnish
+  name of the same species in Wikidata (CC0) matches the dictionary's
+  Finnish.
+
+Names of Nordic species (uudet_lajit.py, uudet_lajit.tsv)
+  966 Northern Sami names of animals, plants and fungi with Norwegian
+  Artsnavnebasen, Artsdatabanken (Norwegian Biodiversity Information
+  Centre)
+  Source: https://www.artsdatabanken.no/
+  Licence: CC BY 4.0
+  (CC-BY-4.0.txt, https://creativecommons.org/licenses/by/4.0/)
+  Changes: only recommended names of species found in Norway. Finnish,
+  English, German and Spanish names: Wikidata (CC0), by the scientific
+  name. The same source gives English, Spanish and German names to other
+  species words (lista_sanat.py, lajinimet_wikidata.tsv).
+
+German and Spanish words (northeuralex.py, northeuralex.tsv)
+  Dellert, J. et al. (2020), NorthEuraLex (Version 0.9)
+  Source: https://doi.org/10.1007/s10579-019-09480-6
+  Licence: CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/)
+  Changes: selected and changed; only concepts whose Finnish word matches
+  the dictionary's Finnish. The selected list is under CC BY-SA 4.0 too.
+
 English machine translations (experimental, off by default; eng_mt.py, eng_mt.tsv)
   For words with no English in the dictionaries, shown only when at least
   two of three routes give the same English word, and marked as machine
@@ -202,6 +241,8 @@ English machine translations (experimental, off by default; eng_mt.py, eng_mt.ts
   - Wiktionary via kaikki.org (CC-BY-SA-4.0.txt, as above)
   - Apertium apertium-fin-eng (GPL-3.0.txt),
     https://github.com/apertium/apertium-fin-eng
+  - Poro 3 35B-A3B (Apache-2.0.txt), for 902 words (eng_poro.tsv): only
+    when smi-mt or opus-mt gives the same word or a synonym
   Only the resulting English words are included, not the models or the
   dictionaries.
 
@@ -238,6 +279,22 @@ German machine translations (BETA, off by default; deu_mt.py, deu_mt.tsv)
   © Flammie A Pirinen, Francis Tyers, lynnda-hill and the Apertium
   contributors, https://github.com/apertium/apertium-sme-deu). Only the
   resulting German words are included.
+
+Swedish and Estonian words (experimental, off by default; ruotsi_viro.py,
+ruotsi_viro.tsv, ruotsi_viro_mt.py, swe_mt.tsv, est_mt.tsv)
+  Human-made words: Dellert, J. et al. (2020), NorthEuraLex (Version 0.9),
+  https://doi.org/10.1007/s10579-019-09480-6, CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/), and species names from
+  Wikidata (CC0). Changes: selected and changed; the list is under
+  CC BY-SA 4.0 too.
+  Machine translations: shown only when at least three independent sources
+  give the same word, some corrected by hand. Made with smi-mt (as above),
+  Helsinki-NLP opus-mt-fi-sv, opus-mt-en-sv, opus-mt-no-sv, opus-mt-fi-et
+  and opus-mt-en-et (Apache-2.0.txt), Wiktionary (CC-BY-SA-4.0.txt, as
+  above), Lexin Swedish-Finnish and GiellaLT dict-est-nob
+  (CC-BY-4.0.txt), and Apertium apertium-swe-nor and apertium-sme-est
+  (GPL-3.0.txt, https://github.com/apertium). Only the resulting words
+  are included.
 
 Corpus frequencies: SIKOR North Saami lemma frequency
 list 2015-10-10
@@ -284,6 +341,35 @@ Sámi place names in Norway: Stedsnavn
   Changes: only places with both a North Sámi and a Norwegian name
   (main and side names, not historical) are kept, with Lule and South
   Sámi names where they exist.
+  The map of Sámi place names (kartta.json) uses the same data, extract
+  of 13.11.2026: only places with a Sámi name, without streets and
+  buildings; types are grouped and duplicate records joined.
+
+Sámi place names in Finland (map): Paikannimet (Place Names), 03/2020
+  © Maanmittauslaitos (National Land Survey of Finland)
+  https://www.maanmittauslaitos.fi/en/maps-and-spatial-data
+  Licence: Creative Commons Attribution 4.0 (CC-BY-4.0.txt)
+  Changes: only places with a Sámi name; types are grouped and duplicate
+  records joined.
+
+Base map (simplified and combined): N250 Kartdata, (c) Kartverket, CC BY 4.0;
+Yleiskartta 1:250 000 (2025), (c) Maanmittauslaitos, CC BY 4.0;
+Natural Earth 1:10m, https://www.naturalearthdata.com
+  Public domain. Changes: cropped, projected and simplified.
+
+Place stories on the map: written for this app. Facts from Suomalainen paikannimikirja
+  and Kielikello (Institute for the Languages of Finland), Store norske leksikon,
+  Lokalhistoriewiki, Wikipedia, Explore Utsjoki, the municipality of Utsjoki and
+  Jokkmokks marknad. Each story names its own sources.
+
+Positions of places in Sweden and Russia, sights and some North Sámi names (map): Wikidata
+  https://www.wikidata.org, CC0 1.0. Selected and checked.
+
+Traditional places (map), a selection matched to places on the map:
+  RKY, nationally significant built cultural environments, (c) Museovirasto
+  (Finnish Heritage Agency), CC BY 4.0, https://www.rky.fi
+  Kulturmiljøer, (c) Riksantikvaren (Norway), NLOD 2.0,
+  https://data.norge.no/nlod/no/2.0
 
 Norwegian inflection: Norsk ordbank – bokmål 2005 (dump of 2022-02-01)
   © Språkbanken / Nasjonalbiblioteket
@@ -632,6 +718,12 @@ PaddleOCR PP-OCRv6 small models (photo search, main reader for Sámi)
   Changes: converted from ONNX to ONNX Runtime's ORT format (det.ort, rec.ort)
   with onnxruntime 1.32.0; the weights are not changed.
 
+Pictures of the picture games (web/kuvat/peli/) and menus (web/kuvat/osiot/)
+  Made for the app with the image model Z-Image-Turbo (Tongyi-MAI)
+  Licence of the model: Apache License 2.0 (Apache-2.0.txt)
+  Source: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo
+  The app doesn't include the model.
+
 ONNX Runtime 1.32.0 for Android (runs the PaddleOCR models), built from source
 with only the operators these models use and without telemetry
 (packaging/onnxruntime-slim in the source code)
@@ -675,6 +767,15 @@ English practice audio (Practice in English)
   Voice: Resemble AI Chatterbox (https://github.com/resemble-ai/chatterbox),
   MIT licence, built-in default voice. Clips generated offline.
 
+Newer Finnish and English speech (the newest downloadable Finnish words, and
+the Finnish and English names in the nature practice lists)
+  Generated offline with VoxCPM2 (OpenBMB), Apache License 2.0
+  (Apache-2.0.txt). The app doesn't include the model. The Finnish voice is
+  modelled on Harri Tapani Ylilammi's LibriVox reading (as above), the English
+  voice on David Clarke's LibriVox reading of The Adventures of Sherlock
+  Holmes, version 4 (public domain).
+  https://huggingface.co/openbmb/VoxCPM2
+
 Norwegian practice audio and verb forms (Harjoittele / Øv in Norwegian)
   Voice: Piper no_NO-talesyntese-medium (rhasspy/piper-voices), voice model
   MIT, training data Språkbanken NST talesyntese, CC0. Clips generated offline.
@@ -686,8 +787,8 @@ Downloadable word audio and voice packs (not part of the app; downloaded on
 request from https://sombyduodji.github.io/satni-audio/ (Finnish, Norwegian
 and English) and https://sombyduodji.github.io/satni-audio-sme/ (North Sámi))
   Finnish, Norwegian and English word clips: Sátni FST word audio, CC BY 4.0
-  (CC-BY-4.0.txt). Voices: Chatterbox Finnish (Finnish-NLP, MIT; voice after
-  Harri Tapani Ylilammi's LibriVox reading, public domain), Piper
+  (CC-BY-4.0.txt). Voices: Chatterbox Finnish (Finnish-NLP, MIT) and VoxCPM2
+  (OpenBMB, Apache 2.0; both after Harri Tapani Ylilammi's LibriVox reading, public domain), Piper
   no_NO-talesyntese-medium (MIT, data CC0), Chatterbox (Resemble AI, MIT).
   Máhtte and Sunná: Divvun's and Giellatekno's speech synthesis (UiT The
   Arctic University of Norway), used with their permission.

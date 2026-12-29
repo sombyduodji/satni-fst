@@ -1,4 +1,4 @@
-"""Puuttuvat käännökset -näkymän ehdotukset (käyttäjä 2026-12-01: "ehdotus + Oikein"): tarkistamattomat vihjeet
+"""Puuttuvat käännökset -näkymän ehdotukset (käyttäjä 2026-12-01): tarkistamattomat vihjeet
 käännöksettömille sanoille. Ihminen hyväksyy tai korjaa; mitään ei lisätä sanakirjaan sellaisenaan.
 
 Lähteet kielittäin (ensimmäinen ehdokas ensin):

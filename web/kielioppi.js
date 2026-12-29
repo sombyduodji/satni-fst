@@ -241,7 +241,7 @@ const tile = (ids) => ids.map((d) => `<button type="button" class="kg-sug" data-
 function render() {
   tapGuard();
   const keep = $k("kg-body").scrollTop;
-  $k("kg-title").textContent = sec === "A" ? L("Astevaihtelu") : L("Taivutus"); $k("kg-title").dataset.sec = sec; $k("kg-dlg").setAttribute("aria-label", L("Kokeile omaa sanaa"));
+  $k("kg-title").textContent = sec === "A" ? L("Astevaihtelu") : L("Taivutus"); $k("kg-title").dataset.sec = sec; if ($k("kg-ico") && $k("kg-ico").dataset.sec !== sec) { $k("kg-ico").innerHTML = osioKuva(sec === "A" ? "aste" : "taivutus"); $k("kg-ico").dataset.sec = sec; } $k("kg-dlg").setAttribute("aria-label", L("Kokeile omaa sanaa"));
   $k("kg-body").innerHTML = `<div id="kg-main"></div>`;
   if (sec === "A") renderA(); else renderT();
   $k("kg-body").scrollTop = keep;
@@ -392,9 +392,9 @@ window.sanastoTop = () => {
     return `<div class="kg-form"><input id="san-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${L("Etsi aihetta tai sanaa")}" placeholder="${L("Etsi aihetta tai sanaa")}"></div><div id="san-res" class="san-res" aria-live="polite"></div>`;
   }
   relang();
-  const b = (part, icon, l) => `<button type="button" class="sanasto-tile" data-kg-open="${part}" style="--tc: var(--flag-red); --tb: var(--btn-red)"><span class="st-ico">${icon}</span><span class="st-txt"><span class="st-title">${l}</span></span></button>`;
+  const b = (part, icon, l) => `<button type="button" class="sanasto-tile" data-kg-open="${part}" style="--tc: var(--flag-red); --tb: var(--btn-red)"><span class="st-ico on-kuva" aria-hidden="true">${osioKuva(icon)}</span><span class="st-txt"><span class="st-title">${tavut(l)}</span></span></button>`;
   return `<div class="kg-form"><input id="san-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${L("Etsi aihetta, sanaa tai sääntöä")}" placeholder="${L("Etsi aihetta, sanaa tai sääntöä")}"></div><div id="san-res" class="san-res" aria-live="polite"></div>
-    <section class="sanasto-group" style="--tc: var(--flag-red); --tb: var(--btn-red)"><h3>${L("Kielioppi")}</h3><div class="sanasto-grid">${available() ? b("T", ICO_T, L("Taivutus")) : ""}${b("A", ICO_A, L("Astevaihtelu"))}</div></section>`;
+    <section class="sanasto-group os-sec" style="--tc: var(--flag-red); --tb: var(--btn-red)">${osioOtsikko("grammar", L("Kielioppi"))}<div class="sanasto-grid">${available() ? b("T", "taivutus", L("Taivutus")) : ""}${b("A", "aste", L("Astevaihtelu"))}</div></section>`;
 };
 // Harjoittele otsikkorivillä vain etusivulla. Asettuu paikalleen puolessa sekunnissa, jotta siirron huomaa; enintään viisi
 // ensimmäistä kertaa, eikä lainkaan, jos puhelin vähentää animaatioita (styles.css)

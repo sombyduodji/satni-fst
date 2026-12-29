@@ -5,6 +5,11 @@ Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/so
 
 ## 1.7.0 — julkaisematta
 
+- **Sápmi**, uusi osio *Lisää*-valikossa: kartta, jossa paikkojen nimet ovat saameksi. Lähennä kahdella sormella, kaksoisnapautuksella tai painikkeilla, niin nimiä tulee lisää: noin 39 000 paikkaa Norjasta ja Suomesta sekä Ruotsin suurimmat. Napauta nimeä, niin näet, mikä paikka on, tai etsi paikkaa nimellä. *Karttapelissä* etsit paikan kartalta tai valitset sen saamenkielisen nimen. Kerrospainikkeesta valitset, näkyykö nimiä vähän, sopivasti vai paljon, ja mitkä näkyvät: kylät, vedet, tunturit tai niemet ja saaret. Punainen nuppineula paikannimen vieressä sanakortilla tai kuvan sanan paneelissa avaa kartan siihen paikkaan. Pohjois-Norjan, Trøndelagin ja Pohjois-Suomen rannikko, järvet, joet ja tiet näkyvät tarkasti. Kartta toimii ilman verkkoa. Nimet ovat ensin pohjoissaameksi; jos pohjoissaamen nimeä ei ole, kartta näyttää inarin-, koltan-, luulajan- tai eteläsaamen nimen, jonka alla on pisteviiva. Kerrospainikkeesta voit myös valita nämä kielet päälle tai pois. *Nähtävyydet* näyttää kirkot, museot, saamelaiset kulttuuritalot, puistot ja perinteiset paikat, monet virallisen sivun linkin kanssa; mukana ovat myös Siida ja Sajos Inarissa. Kuntakeskukset ja tutut kylät näkyvät ensin. Nimen vieressä oleva pieni sininen (i) kertoo, että paikalla on tarina: napauta sitä, niin saat lukea, mitä nimi tarkoittaa ja vähän paikasta (ensimmäiset kymmenen paikkaa).
+- **Pienempi sovellus:** sanastojen ja harjoitusten suomen, norjan ja englannin äänet ovat nyt erillinen lataus (noin 17–21 Mt kieltä kohden). Sovellus kysyy ensimmäisellä käynnistyksellä, ja äänet voi ladata tai poistaa myöhemmin kohdassa *Asetukset → Äänet ja lataukset*. Saamen äänet ovat yhä mukana, ja harjoitus toimii myös ilman muita: sana näkyy silloin tekstinä.
+- **Ladattujen äänten tarkistus:** *Asetukset → Äänet ja lataukset → Tarkista ladatut äänet* poistaa rikkinäiset, vanhentuneet ja kahteen kertaan tallennetut äänet. Sovellus tekee tarkistuksen myös itse kerran päivityksen jälkeen, ilman verkkoa. Omiin äänityksiin ei kosketa, ja epäselvät äänet jäävät.
+- **Kielet:** ensimmäisellä käynnistyksellä valitset, millä kielillä haluat hakea: suomi, norja, englanti, saksa ja espanja, yksi tai useampi. Pohjoissaame ja valikkojen kieli ovat aina käytössä. Suomi, norja ja englanti saavat kukin täyden haun, myös taivutetuille sanoille (*husene*, *houses* → *viessu*). Asetuksissa on yksi *Kielet*-sivu valikkojen kielelle, käännöskielille, saamen kielille ja konekäännöksille. Jos sana löytyi muulla valitsemallasi kielellä, sovellus kertoo sen (*Löytyi saksaksi*). Nykyiset valintasi säilyvät, ja jos vaihdat valikkojen kieltä, vanhat hakukielet jäävät käyttöön.
+- **Ruotsi ja viro (kokeellinen):** kaksi uutta käännöskieltä, oletuksena pois. Ota ne käyttöön ensimmäisellä käynnistyksellä tai kohdassa *Asetukset → Kielet*. Silloin sanakortilla näkyy ruotsi noin 9 800 sanalle ja viro noin 7 600:lle, ja niillä voi myös hakea. Kummassakin noin 2 000 sanaa tulee ihmisten tekemistä listoista; muut ovat konekäännöksiä, jotka on merkitty kortille ja joissa voi olla virheitä.
 - **Kuva (Android):** pohjois-, inarin- ja koltansaamen teksti luetaan tarkemmin. Kahden aiemman lukijan rinnalla toimii kolmas, PaddleOCR, puhelimessa ja ilman verkkoa. Ensimmäiset sanat näkyvät heti, ja tarkempi luku jatkuu taustalla.
 - **Kuva:** *Näytä käännös* tuo käännöksen jokaisen löydetyn sanan päälle. Pidä painiketta pohjassa, kun haluat vain vilkaista, tai napauta, niin käännökset jäävät näkyviin.
 - **Kuva:** vaiheet näyttävä kortti ja liikkuva viiva kertovat, että kuvaa luetaan. Löydetyt sanat alleviivataan nyt kehysten sijaan. Jos pidät enemmän kehyksistä, valitse ne uudelleen *Kuva-asetuksista*.
@@ -12,6 +17,9 @@ Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/so
 - **Lause, suomi → pohjoissaame:** tunnistaa paljon enemmän taivutettuja suomen sanoja, esimerkiksi *kaikkien*, *jokaisella*, *monissa* ja *saamelaiskäräjien*.
 - **Käännökset** eivät enää katkea sulkeiden sisällä olevaan pilkkuun (sanakortti, kuva, pelit, omat listat).
 - **Sanakirja:** uudet sanat *mánáidráidu* (lastensarja) ja *báhtaranlatnja* (pakohuone) sekä lisää käännöksiä sanoille *ráidu* ja *prográmmaráidu*.
+- **Ulkoasu:** Sanastot, Harjoitus ja Pelit on jaettu kortteihin, joissa on aiheryhmän kuva ja nimi. Myös Asetuksissa, *Auta käännöksissä* -aiheissa ja sääsanoissa on kuvat, ja *Auta käännöksissä* näyttää sanan samanlaisella kortilla kuin sanakirja.
+- **Taivutustaulukko:** muotojen käännökset ovat uusilla käyttäjillä valmiiksi päällä. Aiemmin asennetussa sovelluksessa oma asetuksesi säilyy, ja kytkin on kohdassa *Asetukset → Kielet*. Passiivi on nyt suomeksi ilman persoonaa (*čuovvoluvvui* – seurattiin, ei enää ”hän seurattiin”).
+- **Englanti (konekäännökset):** 902 yleistä sanaa sai konekäännetyn englannin, ja noin 200 konekäännöstä on siistitty: sama sana ei enää ole kahdesti (*parent, parents*) ja vääriä sanoja on korjattu tai poistettu. Saamenkielinen ei ole tarkistanut niitä. Ne näkyvät ≈-merkillä vain, kun konekäännökset ovat päällä.
 - **Englanti:** taivutustaulukko voi näyttää muotojen käännökset myös englanniksi (*boađán* – I come), ja kuvan käännökset seuraavat sanan muotoa. Sijojen nimet ovat englanniksi Gen/Acc, Loc ja Com.
 - **Englannin sanakirja:** noin 250 yleistä sanaa sai englanninnoksen tai paremman englanninnoksen, ja peleissä on englanniksi lähes yhtä paljon sanoja kuin suomeksi ja norjaksi.
 - **Englannin sanakirja:** 474 sanaa sai uuden englanninnoksen Googlen SMOL-sanalistasta. Jokainen on varmistettu Wiktionarysta tai sekä suomen että norjan sanakirjasta, mutta saamenkielinen ei ole tarkistanut niitä. Sanakortin *Merkitykset*-välilehdellä niissä on merkintä *Google SMOL*.
@@ -19,20 +27,109 @@ Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/so
 - **Kuva:** käännökset valmistellaan heti, kun kuva on luettu, joten *Näytä käännös* vastaa nopeammin. Kuva palaa paikalleen, kun sanakortti suljetaan, ja sovellus kertoo, jos teksti näyttää suomelta, norjalta tai englannilta.
 - **Norja:** käännökset ilmauksille kuten *dan láhkái* ja *maŋŋel go* sekä järjestysluvut yli 20:n.
 - **Kuva:** napautetun sanan paneelista pääsee sanakorttiin kaiuttimen vieressä olevasta sinisestä painikkeesta, kuten sanastoissa, tai alleviivatusta perusmuodosta.
+- **Täyden levyn jälkeen:** jos tietokoneen levy oli täyttynyt kokonaan, juuri ennen sulkemista tehdyt muutokset, kuten uusi tai poistettu oma lista, saattoivat kadota myös silloin, kun tilaa oli taas. Nyt sovellus tallentaa kopion omista tiedoistasi ennen sulkeutumista ja korjaa vioittuneen tallennustilan itse seuraavilla käynnistyksillä.
+- **BETA-merkintä:** Lausekääntäjässä ja Valokuvahaussa on nyt merkintä BETA, koska tulokset voivat vielä olla väärin.
 - **Lause:** saamelaiset nimet saavat oikean päätteen kaikilla kolmella kielellä (*Máhttelle* → *Máhttii*, *Biretin kanssa* → *Birehiin*), päivämäärät ja päivävälit tulevat oikein, ja arkilauseet kuten *Gos leat dii?* ja *Mo don veajat?* kääntyvät luontevasti.
 - **Lause:** yhteen kuuluvat substantiivit tulevat saameksi yhdeksi sanaksi kaikilla kolmella kielellä (*keskustelutyökalut* → *digaštallanreaiddut*, *kalakeitto* → *guollemálli*), myös kun koko sanaa ei ole sanakirjassa.
 - **Lause:** aikarajat, nimet ja omistajat kääntyvät oikein kaikilla kolmella kielellä molempiin suuntiin (*maanantaihin asti*, *Birehis lea biila* → *Biretillä on auto*, *eadnán luhtte* → *äitini luona*, *Leatgo mánát borran?* → *Ovatko lapset syöneet?*).
+- **Lause:** *toistensa kanssa* ja *toisilleen* saavat oikean muodon kaikilla kolmella kielellä (*guhtet guimmiideasetguin*), oma asia saa omistusliitteen (*iežan girji* → *oma kirjani*), ja yleiset adjektiivit ovat osuvampia (*lapset ovat pieniä* → *mánát leat smávvát*). Norjan *vi to leser* on nyt verbi (*moai lohke*).
+- **Lause:** kalan saaminen on nyt *goddit* (*Mun godden luosa* → *Minä sain lohen*, ei enää ”tapoin”), ja juhlapäivien toivotukset ovat oikein, esimerkiksi *Hyvää ystävänpäivää!* → *Buori ustitvuođabeaivvi!*
+- **Haku:** kirjoittaessa näkyvät ehdotukset kattavat nyt myös saksan, ruotsin ja viron, jos olet valinnut ne.
+- **Myös hakutulokset näyttävät muodon:** haun kaikkien osumien luettelo on nyt samanlainen kuin ehdotukset, esimerkiksi *talossa* → **viesus** ← viessu (talo). Omistusliite näkyy myös saameksi (*talossani* → **viesustan**).
+- **Kuvat** myös sanastojen väliotsikoissa ja paremmat kuvat joissakin aiheissa.
+- **Iijärvi** on paikkojen listoissa nyt *Idjajávri*, järven virallinen pohjoissaamen nimi. Sanakortti *Iijávri* on yhä tallella.
+- **Haku usealla kielellä** on moninkertaisesti nopeampi.
+- **Hakuehdotukset näyttävät oikean muodon:** kun kirjoitat taivutetun sanan, sen saamenkielinen muoto on ensin ja perusmuoto sen perässä (*missä* → **mas** ← mii, *talossa* → **viesus** ← viessu). Hakua vastaava käännös on listassa ensimmäisenä. Myös englannin verbimuodot (*went*, *said*) antavat ehdotuksia, *bird* löytää ensin sanan *loddi*, ja *huomenta* löytää tervehdyksen *buorre iđit*.
+- **Haku:** selvästi nopeampi vanhemmissa puhelimissa (OnePlus Nord N10:llä tavallinen haku vie alle puolet entisestä ajasta).
+- **Samalla tavalla kirjoitetut sanat:** 15 sanakortin englanti tai espanja kuului toiselle samannimiselle sanalle ja on nyt oikealla kortilla. *Vuovdi* (metsä) ei enää näytä käännöstä "seller".
+- **Lause:** *vanhimmalle*, *nuoremmalle* ja muut vertailumuodot saavat oikean päätteen (*boarrásamosii*, *nuorabui*), ja *jolla*, *joilla* ja *jolle* ovat oikein (*Tyttö, jolla on koira, on iloinen* → *Nieida, geas lea beana, lea ilolaš*). *Kiitos, että tulit* on *Giitu go bohtet*, ja *viisi astetta lämmintä* on *vihtta lieggagráda*.
+- **Lause:** nälkä, jano, silmälasit ja vanhemmat tulevat oikein (*Lapset ovat nälkäisiä* → *Mánát leat nelgon*, *Koira on janoinen* → *Beatnagis lea goiku*, *Missä silmälasini ovat?* → *Gos mu čalbmeláset leat?*), ja verbi on luvun jälkeen monikossa (*Kaksi koiraa juoksee* → *Guokte beatnaga vihket*). Myös saamesta suomeksi: *Mánát leat nelgon* → *Lapset ovat nälkäisiä*, *Guokte beatnaga vihket* → *Kaksi koiraa juoksee*, *Beatnagis lea goiku* → *Koiralla on jano*, *Mánáin leat girjjit* → *Lapsilla on kirjoja*.
+- **Pieni näyttö ja suuri teksti:** sivujen otsikot sekä pelien ja harjoitusaiheiden nimet eivät enää katkea keskeltä sanaa.
+- **Äänien lataus:** jäätynyt yhteys ei enää jätä latausta seisomaan. Hidasta latausta, joka etenee, ei katkaista.
+- **Tietokoneversiot:** viimeiset muutokset (omat listat, suosikit, *Auta käännöksissä* -vastaukset) tallentuvat nyt myös silloin, kun järjestelmä sulkee ohjelman, esimerkiksi uloskirjautuessa.
+- **Lauseet suomeksi:** vain monikossa olevat sanat taipuvat nyt oikein, myös saameksi käännettäessä (*häihin*, *häissä*, *hääni*, *viranomaisille*).
+- **Tekstin jakaminen sovellukseen:** pitkä teksti ei enää jumita sovellusta useaksi sekunniksi, kun sovelluksen kieli on suomi.
+- **Käynnistys:** "Yritä uudelleen" -painike tulee 20 sekunnin jälkeen, jos lataus pysähtyy, ja Takaisin toimii kielivalinnan jokaisessa vaiheessa.
+- **Käynnistys:** jos sovelluksen osan lataus jää kesken, sovellus avautuu muutaman sekunnin kuluttua tallennetusta kopiosta eikä jää odottamaan.
+- **Sanakortti:** merkityksen 🔈 tulee näkyviin myös heti käynnistyksen jälkeen avatulla kortilla.
 - **Lause:** *pussi* on nyt *seahkka* eikä *busse*, joka tarkoittaa yleensä bussia (*Minulla on pussi* → *Mus lea seahkka*). Myös lyhyt väärään suuntaan kirjoitettu saamenkielinen lause saa suunnanvaihtovihjeen.
 - **Lause:** tulosuunta ja omistus kääntyvät oikein: *Mun boađán eatnán luhtte* → *Minä tulen äitini luota*, *Asun omassa talossani* → *Orun iežan viesus*. Verbi taipuu oikein myös nimen Máhtte jälkeen (*Máhtte ostaa auton* → *Máhtte oastá biilla*).
 - **Lause:** monet arkiset lauseet ovat nyt oikein kumpaankin suuntaan: *toisiaan*, *oma*, *ilman minua*, *työn jälkeen*, *Kuinka kauan* → *Man guhká*, *Näissä taloissa asuu ihmisiä* → *Dáin viesuin orrot olbmot*, *Puhun suomeksi* → *Human suomagillii*, *Girji gullá Birehii* → *Kirja kuuluu Biretille*. Nimet taipuvat myös suomessa (*Ánnen äiti*, *näin Ántten*).
 - **Lause:** sanan valikossa on vain sanan omia merkityksiä, valinta ei enää riko lausetta, ja nimen saa takaisin. *Niillasta puri kissa* → *Niillasa gáskkii gáhttu*, *Hän lukee omaa kirjaansa* → *Son lohká iežas girjji*, *Juhkot gáfe!* → *Juokaamme kahvia!*
-- **Haku:** jotkin tavalliset sanat avasivat ensin harvinaisen tai väärän sanan. Nyt *itä* avaa sanan *nuorta*, *länsi* *oarji*, *leuka* *gáibi* ja *tonttu* *donto*.
+- **Lause:** vastaus ei enää riipu siitä, mitä kieltä käytit aiemmin. Suomen käytön jälkeen *Feaskkeruksa lei lásas* saattoi olla norjaksi *Gangdøren var i glasset*; nyt se on aina *Gangdøren var låst*.
+- **Lause:** suomenkieliset paikannimet taipuvat saameksi (*Uumajassa* → *Ubmis*, *Narvikiin* → *Áhkánjárgii*), ja *He näkevät toisensa* → *Sii oidnet guhtet guimmiideaset*. Norjan *folk* ja *barn* saavat verbin monikossa (*Folk snakker samisk* → *Olbmot hállet sámegiela*), ja *Her bor det mange folk*, *Kom med meg* ja englannin *Happy New Year to everyone* ovat oikein.
+- **Haku:** jotkin tavalliset sanat avasivat ensin harvinaisen tai väärän sanan. Nyt *itä* avaa sanan *nuorta*, *länsi* *oarji*, *leuka* *gáibi* ja *tonttu* *donto*. Taivutettu muoto avaa nyt saman sanan kuin perusmuoto (*teen* → *dahkat*, kuten *tehdä*). Tavallinen sana tulee myös ennen samannäköistä nimeä (*joen* → *johka* eikä nimi *Joe*). Norjan muodot *hånden*, *broen* ja *reven* löytyvät nyt.
+- **Haku:** oman kielesi tavallinen sana tulee nyt ennen samannäköistä saamen taivutusmuotoa (*illasta* → *eahket*, *arvon* → *árvu*; norjan *mat* → *biebmu*, *mannen* → *almmáiolmmoš*). Saamen sana on heti sen jälkeen.
+- **Lause, suomi → pohjoissaame:** tuntematon sana jää hakasulkeisiin ja muu lause käännetään silti, kuten norjasta ja englannista (*Minulla on uusi drooni* → *Mus lea ođđa [drooni]*).
+- **Sanakirja:** yli 150 tavallista sanaa ja paikannimeä sanastoista sai puuttuneen englanninnoksen, ja osa paikannimistä suomen- tai norjankielisen nimen (*eappel* – apple, *luohkká* – class, *Ubmi* – Uumaja). *Golggotmánnu* on nyt vain October ja *čakčamánnu* vain September, ja *čakča* on ensin *syksy*. Jokainen on varmistettu ihmisten tekemistä lähteistä, mutta saamenkielinen ei ole tarkistanut niitä.
 - **Kuva:** napautetun sanan voi tallentaa omaan listaan (perusmuodossa) tai kopioida.
 - **Lause:** pitkät lauseet kääntyvät tarkemmin, etenkin pohjoissaamesta: sovellus katsoo nyt koko lausetta, kun sanalla on useita merkityksiä. Verkkoversiossa ensimmäinen kirjoitettu saamenkielinen lause lataa taustalla noin 16 Mt suomen sanapareja.
 - **Lause- ja Kuva-näkymissä** on vaiheittainen opas.
-- **Lause:** vähemmän vääriä merkityksiä kaikilla kolmella kielellä, molempiin suuntiin (*Äiti odottaa lasta* → *Eadni vuordá máná*, *Tulen äidiltäni* → *Boađán mu eatni luhtte*, *Máhte biila* → *Máhtten auto*, *Beana gáskkii bártni* → *Koira puri poikaa*).
+- **Lause:** vähemmän vääriä merkityksiä kaikilla kolmella kielellä, molempiin suuntiin (*Äiti odottaa lasta* → *Eadni vuordá máná*, *Tulen äidiltäni* → *Boađán iežan eatni luhtte*, *Máhte biila* → *Máhtten auto*, *Beana gáskkii bártni* → *Koira puri poikaa*).
 - **Äänten lataus** odottaa ja jatkuu itsestään, jos palvelin pyytää hidastamaan.
-- Mukana ovat kaikki 1.6.1:n, 1.6.2:n ja 1.6.3:n korjaukset.
+- Mukana ovat kaikki versioiden 1.6.1–1.6.5 korjaukset.
+- **Haku:** tavallinen sana tulee nyt ennen harvinaista saamen sanaa, joka kirjoitetaan samalla tavalla (*silta* → *šaldi*, *savu* → *suovva*; norjan *min* → *mu*, *dette* → *dát*). Saamen sana on heti sen alla.
+- **Sanakirja:** 966 uutta saamenkielistä nimeä Pohjoismaiden eläimille, kasveille ja sienille (Artsdatabankenilta; *ránesnjuorju* – halli) ja norjankielinen nimi 520:lle, jotka olivat jo mukana. Englanninnos 52 tavalliselle sanalle.
+- **Saksa ja espanja (konekäännökset):** noin 260 konekäännöstä on siistitty: sama sana ei enää ole kahdesti, ja vääriä sanoja on korjattu (*hukset* – bauen, *bohtás* – Kartoffel, *gurká* – pepino). Äidinkielinen ei ole tarkistanut niitä.
+- **Saksa ja espanja:** noin 750 tavallista sanaa saksaksi ja 125 espanjaksi tulee nyt ihmisten tekemästä sanalistasta (NorthEuraLex) eikä konekäännöksestä.
+- **Lajien nimet:** eläimet ja kasvit saivat englannin (445 sanaa), espanjan (290) ja saksan (586) nimiä tieteellisen nimen mukaan (Wikidatasta).
+- **Lause:** omistaja on nyt *iežan* ja *iežat* kuten luontevassa saamessa (*Luen kirjaani* → *Logan iežan girjji*, *Hae autosi!* → *Viečča iežat biilla!*), kaikista kolmesta kielestä. *Minä ja Kari* → *Mun ja Kari orro*, ja etunimi *Kari* ei enää ole kivi. Objekti saa oikean muodon myös sovellukselle tuntemattoman verbin jälkeen.
+- **Pelit:** uusi *Kuvat*-osio ja kuvapelit *Eläimet*, *Ruoka*, *Koti* ja *Vaatteet*. Valitse kuvalle saamenkielinen nimi tai nimelle oikea kuva. Samat 137 kuvaa ovat myös muistipelissä (Muitte).
+- **Kuvat aiheille:** Sanastojen, Harjoituksen ja Pelien aiheilla on nyt omat kuvat, myös kun aihe on auki, harjoituksessa ja jaettavassa pelissä. Kuvia on myös sivuilla *Vuodenajat*, *Lähellä ja kaukana*, *Perhe ja suku*, *Eläimet* ja *Sää ja lumi*.
+- **Sanakirja:** 20 sanan väärä suomennos on korjattu, esimerkiksi *dearvvuohta* on *tervehdys* (ei terveys) ja *ovddidanbargu* *kehittämistyö* (ei yhteistyö). Korjaus näkyy myös haussa ja Lauseessa. Viisi epävarmaa suomennosta voit tarkistaa *Auta käännöksissä*.
+- **Sanastot:** *Luohti ja kertomukset* on suomeksi nyt *Joiku ja kertomukset*, ja peleissä *Duodji ja luohti* on *Duodji ja joiku*.
+- **Äänet:** sovellus osaa ladata äänet isompina yhdistettyinä tiedostoina sitten, kun ne ovat palvelimella; siihen asti äänet latautuvat yksitellen kuten ennen. Jo ladatut äänet säilyvät. Sovelluksen omien äänten korjauksista näkyy määrä ja koko ennen latausta.
+- **Käynnistys:** jos sovelluksen avaaminen pysähtyy, esimerkiksi heti päivityksen jälkeen, se yrittää nyt itse uudelleen ja näyttää sitten *Yritä uudelleen* -painikkeen. Palvelin, joka ei vastaa, ei enää jätä sivua tyhjäksi.
+- **Kuva:** lause taipuu oikein myös silloin, kun kuvan käännöskieli on eri kuin sovelluksen kieli (esimerkiksi norjankielinen sovellus ja käännös suomeksi). Ennen sanat jäivät perusmuotoihin.
+- **Suosikit ja historia** säilyvät, vaikka sovellus on auki kahdessa selaimen välilehdessä.
+- **Auta käännöksissä:** valitse aihe, jonka tunnet: linnut, kasvit, hyönteiset, sienet ja jäkälät, kalat ja meri, nisäkkäät tai arjen sanat. Kerro, käytätkö saamen sanaa vai sanoisitko sen toisin. Vanhat tehtävät ja vastaukset ovat ennallaan.
+- **Sanakortti:** jos sanaa ei ole vielä tarkistettu, merkityksen alla on pieni kysymys *Onko tämä oikein?* Sen voi piilottaa. Vastaus pysyy laitteella, kunnes lähetät sen itse sähköpostilla.
+- **Sanastot:** viisi uutta luontosanastoa: Linnut, Villieläimet, Kukat ja luonnonkasvit, Kalat sekä Hyönteiset ja hämähäkit, myös Harjoittelussa. Osalla sanoista ei ole vielä ääntä.
+- **Sanakirja:** 89 uutta merkitystä arjen sanoille ja paikannimille suomeksi, norjaksi ja englanniksi.
+- **Lause:** *Leat leamaš váttisvuođat* → *On ollut ongelmia*, *Mun jurddašan mu mánáid birra* → *Minä ajattelen lapsiani*, *Juon tuota kahvia* → *Jugan duon gáfe*, *tätä aluetta* → *dán guovllu*.
+- **Kuvapeli:** kuva ja kaikki vastaukset mahtuvat pienelle näytölle.
+- **Äänet:** *Tarkista uudet äänet* korjaa nyt myös sovelluksen omat äänet (Biret, suomi, norja ja englanti) ilman sovelluspäivitystä.
+- **Lause ja kuva:** monta pientä virhettä on korjattu. *Uutiset* on nyt *ođđasat* (käyttäjän ilmoitus), *buohcci vuoigatvuođat* on potilaan oikeudet, *dan guokte beatnaga* on "ne kaksi koiraa" ja *uusi autoni* on *mu ođđa biila*, omistaja ensin.
+- **Suuri teksti (200 %):** hakukenttä ja äänten ikkunoiden painikkeet mahtuvat puhelimen näytölle. Myös aloitussivu, kartan suurennusnapit ja kuvanäkymän ohje mahtuvat pienelle näytölle.
+- **Lause:** vertailut ja adjektiivit substantiivin edellä menevät oikein: *Näin suurimman talon* → *Oidnen stuorámus viesu*, *Ostin kuivat vaatteet* → *Osten goike biktasiid*. Substantiivia ei enää lueta verbiksi (*Katsoin kartat* → *Gehččen kárttaid*), ja *eilen* antaa menneen ajan (*Eilen etsin avaimia* → *Ikte ohcen čoavdagiid*).
+- **Kartta:** linkit avautuvat valikkojen kielellä, jos sivu on sillä kielellä, haku löytää kokonaisen nimen ensin (*Siida*), ja Máze girku on uusi.
+- **Täynnä oleva tallennustila:** jos puhelimen tai tietokoneen tallennustila täyttyi kokonaan, sovellus saattoi kadottaa omat listat, suosikit, asetukset ja muut tallennetut tiedot. Nyt sovellus pitää niistä toisen kopion laitteella ja palauttaa puuttuvat tiedot seuraavalla käynnistyksellä. Ilmoitus kertoo, jos muutosta ei voitu tallentaa.
+- **Lause, lisää:** *Puhumme koirista ja kissoista* → *Hupmat beatnagiid ja gáhtuid birra*, *säästä* tarkoittaa säätä, *Vi snakker om barn* on monikossa, *dyr og planter* → *eallit ja šattut*, ja *De eldste sover* ja *The oldest are sleeping* → *Boarrásamosat ođđet*. *I see dogs and cats* → *Mun oainnán beatnagiid ja gáhtuid*, ja *Barn leker* → *Mánát stohket*.
+- **Lause, pukeminen ja "ei enää":** *Pue takki päälle* → *Cokka jáhka*, *Ota kengät pois jalasta* → *Nuola gápmagiid*. Norjan *Ta på deg jakken* ja englannin *We have no more milk* eivät enää tarkoita päinvastaista. *Viisi astetta pakkasta* → *vihtta buolašgráda*, *Mihin aikaan* → *goas*, *Joulu tulee pian* → *Juovllat bohtet fargga*, ja saamesta *Juovllat bohtet* → *Joulu tulee*. *Boka handler om dyr* → *Girji lea elliid birra*.
+- **Luontosanastot:** 67 linnulla, eläimellä, kalalla, hyönteisellä ja kukalla on nyt saamenkielinen ääni sovelluksessa, joten Harjoitus toimii ilman verkkoa.
+
+## 1.6.6 — 2026-12-28
+
+- **Täynnä oleva tallennustila:** jos puhelimen tai tietokoneen tallennustila täyttyi kokonaan, sovellus saattoi kadottaa omat listat, suosikit, asetukset ja muut tallennetut tiedot. Nyt sovellus pitää niistä toisen kopion laitteella ja palauttaa puuttuvat tiedot seuraavalla käynnistyksellä. Ilmoitus kertoo, jos muutosta ei voitu tallentaa.
+- **Tietokoneversiot:** viimeisimmät muutokset tallentuvat myös silloin, kun suljet ohjelman heti muutoksen jälkeen, ja kun järjestelmä sulkee sen, esimerkiksi uloskirjautumisessa.
+- **Lause saameksi:** osa lauseista kääntyi päinvastaiseksi. Englannin *We have no more milk* on nyt *Mis ii leat šat mielki*, *Pue takki päälle* ja norjan *Ta på deg jakken* ovat *Cokka jáhka*, ja *Ta av deg skoene* on *Nuola gápmagiid*.
+- **Lause saameksi:** monia monikoita ja arkisanoja korjattu: *uutiset* → *ođđasat*, *häihin* → *heajaide*, norjan *øya* → *suolu*, *dyr og planter* ja *Barn leker* → *Mánát stohket*, englannin *cats and dogs*, *experiences* ja *works*. Lisäksi *isompi* ja *isoin*, *toisiaan*, *pakkasasteet* ja *Mihin aikaan?*
+- **Lause saamesta:** *Juovllat bohtet* on *Joulu tulee*. Norjaksi ja englanniksi *lea cuovkkas* on *er i stykker* / *is broken*, *lea buozus* on *er syk* / *is sick* ja *Mus lea eará biila* on *Jeg har en annen bil* / *I have another car*.
+- **Haku:** *huomenta* löytää sanan *buorre iđit*, ja englannin *bird* avaa ensin sanan *loddi*. Ehdotusten pitkät käännökset eivät enää katkea kapealla näytöllä.
+- **Tekstin jakaminen sovellukseen:** pitkä teksti ei enää jumita suomenkielistä sovellusta moneksi sekunniksi.
+- **Sanakortti:** merkityksen 🔈 näkyy myös kortilla, joka avataan heti käynnistyksen jälkeen. Hyvin suurella tekstillä hakukenttä ja ikkunoiden painikkeet mahtuvat näytölle.
+- **Linux (AppImage):** mukana olevissa järjestelmäkirjastoissa on uusimmat tietoturvakorjaukset.
+
+## 1.6.5 — 2026-12-26
+
+- **Verkkosovellus:** suosikit ja hakuhistoria eivät enää katoa, kun sovellus on auki kahdessa välilehdessä, eikä kieli vaihdu takaisin.
+- **Verkkosovellus:** sanakirja avautuu ilman verkkoa myös heti päivityksen jälkeen.
+- **Lause, pohjoissaameksi:** *Otan takkini mukaan* on nyt *Válddán iežan jáhka mielde*: oma asia on *iežan* tai *iežat*. Korjattu myös *Haluan tuota kahvia*, *tätä aluetta*, *He näkevät toisensa*, englannin *Come to me* ja *in our house* sekä norjan *Mandag begynner skolen* ja *Kom uten meg*. Suomen lauseessa tuntematon sana jää hakasulkeisiin ja muu lause käännetään.
+- **Lause, pohjoissaamesta:** vastaus ei enää riipu siitä, mitä kieltä käytit aiemmin. *Mun logan iežan girjji* on *Minä luen minun kirjani*, ja *manaime* on *menimme*.
+- **Lause ja sanakortti, suomeksi:** *Mu eadni* on *Minun äitini* eikä *Minun äidini*, samoin *poikani*, *kattoni* ja *käteni*.
+- **Kuva:** kuvan lause taipuu oikein myös silloin, kun se käännetään eri kielelle kuin sovelluksen kieli.
+- **Haku:** tavallinen sana tulee ennen samannäköistä harvinaista saamen sanaa (*silta* → *šaldi*, norjan *bordet* → *beavdi*).
+- **Lataukset:** kun äänipalvelin rajoittaa latauksia, sovellus odottaa ja jatkaa itsestään.
+- **Pelit:** väärä vaihtoehto ei ole enää joskus myös oikea vastaus, ja asetuspainike pysyy ruudulla suurellakin tekstillä.
+- Saamelainen nimi jaetussa lauseessa ei enää käännä suuntaa väärin päin, sanakortin huomautukset ovat sovelluksen kielellä eikä päivän sana toistu seuraavana päivänä.
+
+## 1.6.4 — 2026-12-26
+
+- **Haku:** arkisanat avaavat ensin oikean sanan. Taivutusmuoto avaa saman sanan kuin perusmuoto (*joen* → *johka*, *veden* → *čáhci*, norjan *barna* → *mánná*), ja tavallinen sana tulee ennen samannäköistä nimeä. Englannin *cat* avaa nyt sanan *bussá* ja *church* sanan *girku*.
+- **Haku:** nopea Enter avaa saman sanan kuin ehdotusten odottaminen. Englannin *my*, *their*, *she* ja *him* avaavat oikean pronominin, ja ilman saamen kirjaimia kirjoitettu saamen sana löytyy useammin (*cuojahit* → *čuojahit*).
+- **Lause, pohjoissaameksi:** monet arkilauseet kääntyvät nyt oikein suomesta, norjasta ja englannista: nimet (*odottaa Biretiä* → *vuordit Bireha*), viikonpäivät, *oma*, *ilman minua* ja yhdyssanat. *Laukku* ja *kassi* ovat kaikilla kielillä *lávka* tai *seahkka* eivätkä *busse*, joka tarkoittaa yleensä bussia.
+- **Lause:** sana *constructor* ei enää sotke käännöstä.
+- **Verkkosovellus:** käynnistys ilman verkkoa ei enää yritä ladata kaikkia ääniä uudelleen.
 
 ## 1.6.3 — 2026-12-25
 

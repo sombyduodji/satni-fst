@@ -92,6 +92,8 @@ final class Ocr {
     /** Paddle omassa säikeessään (malli ei ole säieturvallinen; vain tässä säikeessä). */
     private final ExecutorService paddleWorker = Executors.newSingleThreadExecutor();
     private PaddleOcr paddle;
+    /** ARM-paketti Intel-laitteella (Chromebook, emulaattori): ONNX Runtime kaatuu ARM-tulkissa jo latautuessaan, joten
+     *  luetaan pelkällä ML Kitillä kuten 1.6.5 (B170-118). Oma x86_64-kirjasto (kehitysversio) toimii. */
     private volatile boolean paddleFailed;
     private volatile long paddleUse;
     /** Varmistus: web-näkymä vapauttaa lukijat heti kuvan jälkeen (release); jos sitä ei tule, 30 s kuluttua. */
@@ -117,6 +119,8 @@ final class Ocr {
 
     Ocr(Activity activity, WebView web) {
         this.activity = activity;
+        String abi = android.os.Build.SUPPORTED_ABIS[0], libs = activity.getApplicationInfo().nativeLibraryDir;
+        paddleFailed = abi.startsWith("x86") && (libs == null || !libs.contains("x86"));
         this.web = web;
         for (int i = 0; i < LANES; i++) {
             lanes[i] = Executors.newSingleThreadExecutor();

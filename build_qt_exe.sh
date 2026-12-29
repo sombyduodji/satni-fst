@@ -84,10 +84,13 @@ if [ "$1" = "--beta" ]; then
 fi
 [ -f web/data/satni-web.db.gz ] || python3 export_web_data.py || exit 1
 python3 check_web_data.py || exit 1
+python3 lista_aanet.py || exit 1
 
 # Lähdekoodi Windows-koneelle (vain sovelluksen tarvitsemat tiedostot)
 SRC_TAR="${XDG_CACHE_HOME:-$HOME/.cache}/satni-fst-build/satni-src.tar"
-tar -cf "$SRC_TAR" satni_desktop.py desktop_files.py tts.py version.py sami_icon.ico web || exit 1
+# Ladattavat äänet pois paketista, kun latausosoite on julkaistu (web/aani-lataukset.json)
+EXCL=$(python3 aani_lataukset.py pois | sed 's#^#--exclude=web/#') || exit 1
+tar $EXCL -cf "$SRC_TAR" satni_desktop.py desktop_files.py tts.py version.py sami_icon.ico web || exit 1
 ssh $SSH_OPTS "$WIN_USER@$IP" "Remove-Item -Recurse -Force C:\satni-build\src -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force C:\satni-build\src | Out-Null" || exit 1
 scp -q $SSH_OPTS "$SRC_TAR" "$WIN_USER@$IP":C:/satni-build/satni-src.tar || exit 1
 

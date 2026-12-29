@@ -18,4 +18,9 @@ window.TARKISTETTAVAT = {
     // 16.12.: norjannos puuttuu Sanastojen Poroihmiset-listalta (piilossa norjaksi, kunnes löytyy)
     { w: "badjealmmái", opts: ["reindriftssame"], both: false, fi: ["Mikä on badjealmmái norjaksi?", "Suomeksi poromies. Sanakirjassa on reindriftssame, mutta se on myös badjeolmmoš. Kirjoita parempi, jos tiedät."], nb: ["Hva er badjealmmái på norsk?", "På finsk poromies. Ordboka har reindriftssame, men det er også badjeolmmoš. Skriv et bedre ord hvis du vet."], en: ["What is badjealmmái in Norwegian?", "In English reindeer man. The dictionary has reindriftssame, but that is also badjeolmmoš. Type a better word if you know one."] },
   ],
+  // 27.12. (käyttäjä: epävarmat suomennokset tänne): sanat kuten yllä, mutta aina vanhojen rivien jälkeen. Tyhjä ehdotus: vain oma teksti
+  lisaa: [
+    ["smáiti", "A", "fin", "heikko"], ["vuordu", "N", "fin", "odotus, ennuste"], ["dagadit", "V", "fin", "aiheuttaa"],
+    ["bolget", "V", "fin", ""], ["boalggahuhttit", "V", "fin", "saattaa huonoon huutoon"],
+  ],
 };

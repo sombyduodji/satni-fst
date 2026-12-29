@@ -5,13 +5,23 @@ Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.c
 
 ## 1.7.0 — ikke utgitt
 
+- **Sápmi**, en ny del i menyen *Mer*: et kart med stedsnavn på samisk. Zoom inn med to fingre, dobbelttrykk eller knappene for å se flere navn, omtrent 39 000 steder i Norge og Finland og de største i Sverige. Trykk på et navn for å se hva stedet er, eller søk etter det. I *Kartspill* finner du stedet på kartet eller velger det samiske navnet. Med lagknappen velger du få, passe eller mange navn, og hvilke som vises: bygder, vann, fjell eller nes og øyer. En rød kartnål ved siden av et stedsnavn på ordkortet, eller i panelet for et ord i bildet, åpner kartet på det stedet. Kyst, innsjøer, elver og veier i Nord-Norge, Trøndelag og Nord-Finland vises i detalj. Kartet virker uten nett. Navnene er først på nordsamisk; der det ikke finnes noe nordsamisk navn, viser kartet det enaresamiske, skoltesamiske, lulesamiske eller sørsamiske navnet med en prikket linje under. Med lagknappen slår du også disse språkene av og på. *Severdigheter* viser kirker, museer, samiske kulturhus, parker og tradisjonelle steder, mange med lenke til den offisielle siden; også Siida og Sajos i Inari er med. Kommunesentre og kjente bygder vises først. En liten blå (i) ved siden av navnet betyr at stedet har en historie: trykk på den for å lese hva navnet betyr og litt om stedet (de ti første stedene).
+- **Mindre app:** de finske, norske og engelske lydene til ordlister og øvelser er nå en egen nedlasting (omtrent 17–21 MB for hvert språk). Appen spør ved første start, og du kan laste ned eller fjerne lydene senere under *Innstillinger → Lyd og nedlastinger*. De samiske lydene følger fortsatt med, og øvelsene virker også uten de andre: da vises ordet som tekst.
+- **Kontroll av nedlastede lyder:** *Innstillinger → Lyd og nedlastinger → Kontroller nedlastede lyder* fjerner ødelagte, utdaterte og dobbeltlagrede lyder. Appen gjør også kontrollen selv én gang etter en oppdatering, uten nett. Egne opptak røres ikke, og uklare lyder beholdes.
+- **Språk:** ved første oppstart velger du hvilke språk du vil søke med: finsk, norsk, engelsk, tysk og spansk, ett eller flere. Nordsamisk og menyspråket er alltid på. Finsk, norsk og engelsk får hvert sitt fulle søk, også for bøyde ord (*taloissa*, *houses* → *viessu*). Innstillingene har én *Språk*-side for menyspråk, oversettelsesspråk, samiske språk og maskinoversettelser. Hvis et ord ble funnet på et annet språk du har valgt, sier appen det (*Funnet på tysk*). Valgene du har nå, blir som de er, og hvis du bytter menyspråk, beholder du de gamle søkespråkene.
+- **Svensk og estisk (eksperimentelt):** to nye oversettelsesspråk, av som standard. Slå dem på ved første oppstart eller i *Innstillinger → Språk*. Ordkortet viser da svensk for rundt 9 800 ord og estisk for rundt 7 600, og du kan søke på dem. Rundt 2 000 ord i hvert språk kommer fra lister laget av mennesker; resten er maskinoversettelser, som er merket på kortet og kan inneholde feil.
 - **Bilde (Android):** nord-, enare- og skoltesamisk tekst leses mer nøyaktig. En tredje tekstleser, PaddleOCR, arbeider sammen med de to tidligere, på telefonen og uten nett. De første ordene vises med en gang, og den nøyere lesingen fortsetter i bakgrunnen.
 - **Bilde:** *Vis oversettelse* legger en oversettelse over hvert ord som blir funnet. Hold knappen inne for å se den et øyeblikk, eller trykk for å la oversettelsene bli stående.
 - **Bilde:** et kort med trinn og en linje i bevegelse viser at bildet leses. Ordene som blir funnet, understrekes nå i stedet for å rammes inn. Liker du rammer bedre, kan du velge dem igjen i *Bildeinnstillinger*.
 - **Bilde:** et bilde som er for lite til å leses, får en egen melding, og et mislykket bilde lar ikke lenger ordene fra forrige bilde stå igjen. Bilder med mest finsk tekst får riktig språk raskere.
+- **Etter full disk:** hvis disken på datamaskinen hadde vært helt full, kunne endringer gjort rett før du lukket appen, for eksempel en ny eller slettet egen liste, gå tapt også når det var plass igjen. Nå lagrer appen en kopi av dataene dine før den lukkes, og reparerer selv et skadet lager ved de neste oppstartene.
+- **BETA-merke:** Setningsoversetteren og Bildesøk har nå merket BETA, fordi resultatene fortsatt kan være feil.
 - **Setning, finsk → nordsamisk:** mange flere bøyde finske ord gjenkjennes, for eksempel *kaikkien*, *jokaisella*, *monissa* og *saamelaiskäräjien*.
 - **Oversettelser** kuttes ikke lenger ved et komma inne i parentes (ordkort, bilde, spill, egne lister).
 - **Ordbok:** nye ord *mánáidráidu* (barneserie) og *báhtaranlatnja* (escape room), og flere oversettelser av *ráidu* og *prográmmaráidu*.
+- **Utseende:** Ordlister, Øving og Spill er delt inn i kort med bilde og navn for hver emnegruppe. Innstillinger, emnene i *Hjelp med oversettelser* og værordene har også bilder, og *Hjelp med oversettelser* viser ordet på et kort som ligner ordbokens.
+- **Bøyingstabellen:** oversettelser av formene er nå på fra starten for nye brukere. Har du appen fra før, beholder du din egen innstilling, og bryteren finnes under *Innstillinger → Språk*. På finsk står passiv nå uten pronomen (*čuovvoluvvui* – seurattiin).
+- **Engelsk (maskinoversettelser):** 902 vanlige ord har fått engelsk maskinoversettelse, og omtrent 200 maskinoversettelser er ryddet: samme ord står ikke lenger to ganger (*parent, parents*), og feil ord er rettet eller fjernet. Ingen samiskspråklig har kontrollert dem. De vises med ≈, og bare når maskinoversettelser er på.
 - **Engelsk:** bøyningstabellen kan også vise oversettelser av formene på engelsk (*boađán* – I come), og oversettelsene i bildet følger ordformen. Kasusene heter Gen/Acc, Loc og Com på engelsk.
 - **Engelsk ordbok:** omtrent 250 vanlige ord har fått en engelsk oversettelse eller en bedre en, og spillene har nesten like mange ord på engelsk som på finsk og norsk.
 - **Engelsk ordbok:** 474 ord har fått en ny engelsk oversettelse fra Googles ordliste SMOL. Hvert av dem er bekreftet i Wiktionary eller i både den finske og den norske ordboken, men ingen samiskspråklig har kontrollert dem. I fanen *Betydninger* på ordkortet er de merket *Google SMOL*.
@@ -22,17 +32,104 @@ Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.c
 - **Setning:** samiske navn får riktig endelse på alle tre språk (*til Máhtte* → *Máhttii*, *med Biret* → *Birehiin*), datoer fra–til kommer riktig, og hverdagssetninger som *Gos leat dii?* og *Mo don veajat?* blir naturlige.
 - **Setning:** substantiver som hører sammen, blir ett samisk ord på alle tre språkene (*diskusjonsverktøy* → *digaštallanreaiddut*, *fiskesuppe* → *guollemálli*), også når hele ordet ikke finnes i ordboka.
 - **Setning:** tidsgrenser, navn og eiere blir riktige på alle tre språkene, begge veier (*til mandag*, *Birehis lea biila* → *Biret har bil*, *eadnán luhtte* → *hos moren min*, *Leatgo mánát borran?* → *Har barna spist?*).
+- **Setning:** *med hverandre* og *til hverandre* får riktig form på alle tre språkene (*guhtet guimmiideasetguin*), *vi to leser* er nå et verb (*moai lohke*), *det samiske språket* står i entall, og vanlige adjektiver treffer bedre (*barna er små* → *mánát leat smávvát*, *dyp* → *čieŋal*).
+- **Setning:** å fange fisk er nå *goddit* (*Jeg fanget en laks* → *Mun godden luosa*), alder blir riktig (*Hun fyller fem på mandag* → *Son deavdá vihtta jagi vuossárgga*), og det samme gjelder hilsener på merkedager, for eksempel *God valentinsdag!* → *Buori ustitvuođabeaivvi!*
+- **Søk:** forslagene mens du skriver, dekker nå også tysk, svensk og estisk hvis du har slått dem på.
+- **Søkeresultatene viser også formen:** lista over alle treff ser nå ut som forslagene, for eksempel *barna* → **mánát** ← mánná (barn). Finske ord med eiendomsendelse får den også på samisk (*talossani* → **viesustan**).
+- **Bilder** også ved overskriftene inne i ordlistene, og bedre bilder for noen temaer.
+- **Innsjøen Iijärvi** heter nå *Idjajávri* i stedslistene, det offisielle nordsamiske navnet. Ordkortet *Iijávri* finnes fortsatt.
+- **Søk med flere språk** er flere ganger raskere.
+- **Søkeforslagene viser riktig form:** når du skriver et bøyd ord, står den samiske formen først og grunnformen etter den (*barna* → **mánát** ← mánná, *hundene* → **beatnagat** ← beana). Oversettelsen som passer til søket, står først i listen. Engelske verbformer (*went*, *said*) gir nå også forslag, *bird* finner *loddi* først, og finsk *huomenta* finner *buorre iđit*.
+- **Søk:** mye raskere på eldre telefoner (på en OnePlus Nord N10 tar vanlige søk under halvparten av tiden).
+- **Ord som skrives likt:** engelsk eller spansk på 15 ordkort hørte til et annet ord med samme skrivemåte, og står nå på riktig kort. *Vuovdi* (skog) viser ikke lenger «seller».
+- **Setning:** *som har* og *det som* blir riktige (*Jenta som har en hund, er glad* → *Nieida geas lea beana, lea ilolaš*, *Det som jeg kjøpte, er rødt* → *Dat maid mun osten, lea ruoksat*). *Til den eldste* og *til den yngre* får riktig endelse (*boarrásamosii*, *nuorabui*), og *Takk for at du kom* er *Giitu go don bohtet*.
+- **Setning:** sult, tørst og briller blir riktige (*Barna er sultne* → *Mánát leat nelgon*, *Hunden er tørst* → *Beatnagis lea goiku*, *Epletrærne er grønne* → *Eappelmuorat leat ruonát*), og på finsk står verbet i flertall etter et tall (*Kaksi koiraa juoksee* → *Guokte beatnaga vihket*). Det gjelder også fra samisk: *Mánát leat nelgon* → *Barnene er sultne*, *Leatgo mánát nelgon?* → *Er barnene sultne?*, *Beatnagis lea goiku* → *Hunden er tørst*, *Beatnagis lea biebmu* → *Hunden har mat*, *Gos mu čalbmeláset leat?* → *Hvor er brillene mine?*
+- **Liten skjerm med stor tekst:** sidetitler og navn på spill og øvingstemaer deles ikke lenger midt i et ord.
+- **Nedlasting av lyd:** en forbindelse som fryser, lar ikke lenger nedlastingen bli hengende. En treg nedlasting som fortsatt går framover, blir ikke avbrutt.
+- **Datamaskinversjonene:** de siste endringene (egne lister, favoritter, svar i *Hjelp med oversettelser*) lagres nå også når systemet lukker programmet, for eksempel når du logger ut.
+- **Setninger på finsk:** ord som bare finnes i flertall, bøyes nå riktig, også ved oversettelse til samisk (*häihin*, *häissä*, *hääni*, *viranomaisille*).
+- **Dele tekst til appen:** en lang tekst fryser ikke lenger appen i flere sekunder når appen er på finsk.
+- **Oppstart:** «Prøv igjen» vises etter 20 sekunder hvis lastingen stopper, og Tilbake virker i alle trinn av språkvalget.
+- **Oppstart:** hvis nedlastingen av en del av appen stopper halvveis, åpnes appen fra den lagrede kopien etter noen sekunder i stedet for å bli stående og vente.
+- **Ordkort:** 🔈 ved en betydning vises nå også på et kort som åpnes rett etter oppstart.
 - **Setning:** *pose* er nå *seahkka* og ikke *busse*, som oftest betyr buss (*Jeg har en pose* → *Mus lea seahkka*). *Mii viessu dat lea?* → *Hvilket hus er det?* Også en kort samisk setning skrevet i feil retning får hintet om å bytte retning.
 - **Setning:** det er nå tydelig hvem som gjør hva og hvilken vei noen går: *Bártni veahkeha áhčči* → *Faren hjelper gutten*, *Mun boađán eatnán luhtte* → *Jeg kommer fra moren min*. *Hunden bet Máhtte* → *Beana gáskkii Máhte* (ikke lenger «spiste»), og *mitt eget hus* og *til den store butikken* får riktig form.
 - **Setning:** mange hverdagslige setninger blir nå riktige begge veier: *hverandre*, *eget*, *uten meg*, *etter arbeidet*, *Boka til Máhtte* → *Máhte girji*, *De to bor i Utsjok* → *Soai orruba Ohcejogas*, *Mor vasket opp* → *Eadni basai lihtiid*, *Mun lihkan diibmu čieža* → *Jeg står opp klokka sju*. Navn får riktig form (*Ánnes mor*).
 - **Setning:** menyen under et ord viser bare ordets egne betydninger, et valg ødelegger ikke lenger setningen, og et navn kan hentes tilbake. *Áhku veahkeha mánná* → *Barnet hjelper bestemoren*, *Gean vuordá Máhtte?* → *Hvem venter Máhtte på?*, *Juhkot gáfe!* → *La oss drikke kaffe!*
-- **Søk:** noen vanlige ord åpnet først et sjeldent eller feil ord. Nå åpner *hylle* *hildu* og *rose* *ruvsu*.
+- **Setning:** svaret avhenger ikke lenger av hvilket språk du brukte tidligere. Etter bruk på finsk kunne *Feaskkeruksa lei lásas* bli *Gangdøren var i glasset* på norsk; nå blir det alltid *Gangdøren var låst*.
+- **Setning:** *folk* og *barn* får verbet i flertall (*Folk snakker samisk* → *Olbmot hállet sámegiela*), og *Her bor det mange folk* og *Kom med meg* blir riktige. Finske stedsnavn får samisk endelse (*Uumajassa* → *Ubmis*), og *He näkevät toisensa* og *Happy New Year to everyone* er også rettet.
+- **Søk:** noen vanlige ord åpnet først et sjeldent eller feil ord. Nå åpner *hylle* *hildu* og *rose* *ruvsu*. En bøyd form åpner nå samme ord som grunnformen (*huset* → *viessu*, som *hus*). Vanlige ord kommer også før navn som ser like ut (*døra* → *uksa*, ikke et fjellnavn). Formene *hånden*, *broen* og *reven* blir nå funnet.
+- **Søk:** et vanlig ord på ditt eget språk kommer nå før en bøyd samisk form som skrives likt (*mat* → *biebmu*, *mus* → *sáhpán*, *mannen* → *almmáiolmmoš*, *bordet* → *beavdi*). Det samiske ordet kommer rett etter.
+- **Setning, finsk → nordsamisk:** et ord appen ikke kjenner, blir stående i hakeparentes, og resten av setningen oversettes likevel, som fra norsk og engelsk (*Minulla on uusi drooni* → *Mus lea ođđa [drooni]*).
+- **Ordbok:** over 150 vanlige ord og stedsnavn fra ordlistene har fått en engelsk oversettelse som manglet, og noen stedsnavn en finsk eller norsk (*eappel* – apple, *luohkká* – class, *Muoná* – Muonio). *Golggotmánnu* er nå bare October og *čakčamánnu* bare September. Hvert av dem er bekreftet i kilder laget av mennesker, men ingen samiskspråklig har kontrollert dem.
 - **Bilde:** trykk på et ord for å lagre det i din egen liste (i grunnform) eller kopiere det.
 - **Setning:** lange setninger oversettes mer nøyaktig, særlig fra nordsamisk: appen ser nå på hele setningen når et ord har flere betydninger. I nettversjonen laster den første samiske setningen du skriver, ned omtrent 16 MB finske ordpar i bakgrunnen.
 - **Setning og Bilde** har en trinnvis veiledning.
-- **Setning:** færre feil betydninger på alle tre språk, begge veier (*Biret så Máhtte* → *Biret oinnii Máhte*, *Jeg kommer fra moren min* → *Mun boađán mu eatni luhtte*, *før meg* → *ovdal mu*, *Máhte biila* → *Máhttes bil*).
+- **Setning:** færre feil betydninger på alle tre språk, begge veier (*Biret så Máhtte* → *Biret oinnii Máhte*, *Jeg kommer fra moren min* → *Mun boađán iežan eatni luhtte*, *før meg* → *ovdal mu*, *Máhte biila* → *Máhttes bil*).
 - **Nedlasting av stemmer** venter og fortsetter av seg selv hvis serveren ber appen om å ta det roligere.
-- Alle rettelsene i 1.6.1, 1.6.2 og 1.6.3 er med.
+- Alle rettelsene i 1.6.1–1.6.5 er med.
+- **Søk:** det vanlige ordet kommer nå før et sjeldent samisk ord med samme skrivemåte (*min* → *mu*, *dette* → *dát*; finsk *silta* → *šaldi*, *savu* → *suovva*). Det samiske ordet står rett under.
+- **Ordbok:** 966 nye samiske navn på nordiske dyr, planter og sopper (fra Artsdatabanken; *ránesnjuorju* – havert), og norske navn på 520 som allerede var med. Engelsk oversettelse av 52 vanlige ord.
+- **Tysk og spansk (maskinoversettelser):** omtrent 260 maskinoversettelser er ryddet: samme ord står ikke lenger to ganger, og feil ord er rettet (*hukset* – bauen, *bohtás* – Kartoffel, *gurká* – pepino). Ingen med språket som morsmål har kontrollert dem.
+- **Tysk og spansk:** rundt 750 vanlige ord på tysk og 125 på spansk kommer nå fra en ordliste laget av mennesker (NorthEuraLex) i stedet for maskinoversettelse.
+- **Artsnavn:** dyr og planter fikk engelske (445 ord), spanske (290) og tyske (586) navn, koblet med det vitenskapelige navnet (fra Wikidata).
+- **Setning:** det man selv eier, er nå *iežan* og *iežat*, som i naturlig samisk (*Jeg vasker hendene mine* → *Mun basan iežan gieđaid*, *Hent bilen din!* → *Viečča iežat biilla!*), fra alle tre språk. *I vår leilighet* betyr ikke lenger «denne våren», *Mandag begynner skolen* → *Skuvla álgá vuossárgga*, og objektet får riktig form også etter et verb appen ikke kjenner.
+- **Spill:** ny del, *Bilder*, med bildespillene *Dyr*, *Mat*, *Hjem* og *Klær*. Velg det samiske navnet til bildet, eller riktig bilde til navnet. De samme 137 bildene er også med i huskespillet (Muitte).
+- **Bilder for emner:** emnene i Ordlister, Øving og Spill har nå egne bilder, også når emnet er åpent, i øvingen og når du deler et spill. Det er også bilder på sidene *Årstider*, *Nær og fjern*, *Familie og slekt*, *Dyr* og *Vær og snø*.
+- **Ordbok:** feil finsk oversettelse av 20 ord er rettet, for eksempel er *dearvvuohta* *tervehdys* (hilsen, ikke helse) og *ovddidanbargu* *kehittämistyö* (utviklingsarbeid, ikke samarbeid). Søket og Setning bruker også de rettede ordene. Fem usikre finske oversettelser kan du kontrollere i *Hjelp med oversettelser*.
+- **Ordlister:** *Joik og fortellinger* heter nå *Joiku ja kertomukset* på finsk, og *Duodji og joik* i Spill heter *Duodji ja joiku*.
+- **Lyder:** appen kan laste ned lyder i større, samlede filer når de er på serveren; til da lastes de ned én og én som før. Lyder du allerede har lastet ned, beholdes. For rettelser av appens egne lyder ser du antall og størrelse før nedlasting.
+- **Oppstart:** hvis appen stopper mens den starter, for eksempel rett etter en oppdatering, prøver den nå selv på nytt og viser så knappen *Prøv igjen*. En server som ikke svarer, gjør ikke lenger siden tom.
+- **Bilde:** setningen bøyes riktig også når bildet oversettes til et annet språk enn appens språk (for eksempel norsk app og oversettelse til finsk). Før ble ordene stående i grunnform.
+- **Favoritter og historikk** blir bevart selv om appen er åpen i to nettleserfaner.
+- **Hjelp med oversettelser:** velg et tema du kan godt: fugler, planter, insekter, sopp og lav, fisk og hav, pattedyr eller hverdagsord. Fortell om du bruker det samiske ordet, eller om du ville sagt noe annet. De gamle oppgavene og svarene er som før.
+- **Ordkort:** hvis et ord ikke er kontrollert ennå, står det et lite spørsmål under betydningen, *Er dette riktig?* Du kan skjule det. Svaret blir på enheten til du selv sender det på e-post.
+- **Ordlister:** fem nye naturlister: Fugler, Ville dyr, Blomster og ville planter, Fisker og Insekter og edderkopper, også i Øving. Noen av ordene har ikke lyd ennå.
+- **Ordbok:** 89 nye betydninger for hverdagsord og stedsnavn på finsk, norsk og engelsk.
+- **Setning:** *Leat leamaš váttisvuođat* → *Det har vært problemer*, *Mandag begynner skolen* → *Skuvla álgá vuossárgga*, *Møtet starter på fredag* → *Čoahkkin álgá bearjadaga*.
+- **Bildespill:** bildet og alle svarene får plass på en liten skjerm.
+- **Lyder:** *Se etter nye lyder* retter nå også lydene som følger med appen (Biret, finsk, norsk og engelsk), uten en appoppdatering.
+- **Setning og bilde:** mange små feil er rettet. *Uutiset* (nyheter) er nå *ođđasat* (meldt av en bruker), *buohcci vuoigatvuođat* er pasientens rettigheter, *dan guokte beatnaga* er «de to hundene», og *Snakker vi to?* blir *Hállego moai?*
+- **Stor tekst (200 %):** søkefeltet og knappene i lydvinduene får plass på telefonskjermen. Startsiden, zoomknappene på kartet og teksten i bildevisningen får også plass på små skjermer.
+- **Setning:** adjektiver foran substantiv blir riktige: *Jeg kjøpte tørre klær* → *Mun osten goike biktasiid*, *Jeg så trette menn* → *Mun oidnen váiban almmáiolbmuid*, *Hun er den eldste* → *Son lea boarrásamos*. Fra samisk: *Bireha vieljas lea biila* → *Birets bror har en bil*.
+- **Kart:** lenkene åpnes på menyspråket når siden finnes på det språket, søket finner hele navnet først (*Siida*), og Máze girku er ny.
+- **Full lagringsplass:** hvis lagringsplassen på telefonen eller datamaskinen ble helt full, kunne appen miste egne lister, favoritter, innstillinger og andre lagrede data. Nå har appen en ekstra kopi på enheten og legger tilbake det som mangler, neste gang den starter. En melding sier fra når en endring ikke kunne lagres.
+- **Setning, mer:** *Vi snakker om barn* blir flertall (*mánáid birra*), *Vi snakker om dyr og planter* → *Mii hállat elliid ja šattuid birra*, *Barn leker* → *Mánát stohket*, *Vi snakker om ham og Mari* → *Mii hállat su ja Mari birra*, *De eldste sover* → *Boarrásamosat ođđet*, *Foreldre* blir oversatt, og på finsk betyr *säästä* været.
+- **Setning, ta på og ikke mer:** *Ta på deg jakken* → *Cokka jáhka* og *Ta av deg skoene* → *Nuola gápmagiid* betyr ikke lenger det motsatte. *Fem grader under null* → *vihtta buolašgráda*, *Julen kommer snart* → *Juovllat bohtet fargga*, og fra samisk *Juovllat bohtet* → *Julen kommer*. *Boka handler om dyr* → *Girji lea elliid birra*, *Barn og voksne leker* → *Mánát ja rávisolbmot stohket*, *Hunder er dyr* → *Beatnagat leat eallit*.
+- **Naturordlistene:** 67 fugler, dyr, fisker, insekter og blomster har nå samisk lyd i appen, så Øving virker uten nett.
+
+## 1.6.6 — 2026-12-28
+
+- **Full lagringsplass:** hvis lagringsplassen på telefonen eller datamaskinen ble helt full, kunne appen miste egne lister, favoritter, innstillinger og andre lagrede data. Nå har appen en ekstra kopi på enheten og legger tilbake det som mangler, neste gang den starter. En melding sier fra når en endring ikke kunne lagres.
+- **Datamaskinversjonene:** de siste endringene lagres nå også når du lukker programmet rett etter en endring, og når systemet lukker det, for eksempel når du logger ut.
+- **Setning, til nordsamisk:** noen setninger fikk motsatt betydning. *Ta på deg jakken* er nå *Cokka jáhka*, *Ta av deg skoene* er *Nuola gápmagiid*, og engelsk *We have no more milk* er *Mis ii leat šat mielki*.
+- **Setning, til nordsamisk:** mange flertallsformer og dagligdagse ord er rettet: *øya* → *suolu*, *dyr og planter*, *Barn leker* → *Mánát stohket*, finsk *uutiset* → *ođđasat* og *häihin* → *heajaide*, engelsk *cats and dogs*, *experiences* og *works*. Også *større* og *størst*, *hverandre*, *kuldegrader* og finsk *Mihin aikaan?*
+- **Setning, fra nordsamisk:** *lea cuovkkas* er *er i stykker*, *lea buozus* er *er syk*, *Mus lea eará biila* er *Jeg har en annen bil*, og *Juovllat bohtet* er *Julen kommer*.
+- **Søk:** finsk *huomenta* finner *buorre iđit*, og engelsk *bird* åpner *loddi* først. Lange oversettelser i forslagene blir ikke lenger kuttet på smale telefoner.
+- **Dele tekst til appen:** en lang tekst fryser ikke lenger appen i flere sekunder når appen er på finsk.
+- **Ordkortet:** 🔈 ved siden av en betydning vises nå også på et kort som åpnes rett etter at appen starter. Med svært stor tekst får søkefeltet og knappene i vinduene plass på skjermen.
+- **Linux (AppImage):** de medfølgende systembibliotekene har de nyeste sikkerhetsrettelsene.
+
+## 1.6.5 — 2026-12-26
+
+- **Nettappen:** favoritter og søkehistorikk forsvinner ikke lenger når appen er åpen i to faner, og språket skifter ikke tilbake.
+- **Nettappen:** ordboken åpnes uten nett også rett etter en oppdatering.
+- **Setning, til nordsamisk:** *Jeg vasker hendene mine* er nå *Mun basan iežan gieđaid*: egne ting får *iežan* eller *iežat*. Også rettet: *Mandag begynner skolen*, *Kom til meg*, *Kom uten meg*, *Lørdag er det fest*, engelsk *Come to me* og *in our house*, og finsk *Haluan tuota kahvia*. Et ukjent ord i en finsk setning blir stående i klammer, og resten oversettes.
+- **Setning, fra nordsamisk:** *mu mánáid birra* er *om barnene mine*. Svaret avhenger ikke lenger av hvilket språk du brukte før.
+- **Setning og ordkort, på finsk:** *Mu eadni* er *Minun äitini*, ikke *Minun äidini*; det samme gjelder *poikani*, *kattoni* og *käteni*.
+- **Bilde:** en setning i et bilde bøyes riktig også når den oversettes til et annet språk enn appens.
+- **Søk:** et vanlig ord kommer før et sjeldent samisk ord som skrives likt (*bordet* → *beavdi*, finsk *silta* → *šaldi*).
+- **Nedlastinger:** når lydserveren begrenser antall nedlastinger, venter appen og fortsetter av seg selv.
+- **Spill:** et galt alternativ er ikke lenger av og til også et riktig svar, og innstillingsknappen blir på skjermen med stor tekst.
+- Et samisk navn i en delt setning snur ikke lenger oversettelsen feil vei, merknadene på ordkortet er på appens språk, og dagens ord gjentas ikke neste dag.
+
+## 1.6.4 — 2026-12-26
+
+- **Søk:** hverdagsord åpner riktig ord først. Bøyde former åpner samme ord som grunnformen (*barna* → *mánná*, *spiser* → *borrat*, finsk *joen* → *johka*), og vanlige ord kommer før navn som ser like ut (*døra* → *uksa*, *været* → *dálki*). Engelsk *cat* åpner nå *bussá* og *church* *girku*.
+- **Søk:** et raskt trykk på Enter åpner samme ord som når du venter på forslagene. Engelsk *my*, *their*, *she* og *him* åpner riktig pronomen, og samiske ord skrevet uten samiske bokstaver blir oftere funnet (*cuojahit* → *čuojahit*).
+- **Setning, til nordsamisk:** mange hverdagssetninger blir nå riktige fra finsk, norsk og engelsk: navn (*vente på Biret* → *vuordit Bireha*), ukedager, *min egen*, *hverandre*, *uten meg* og sammensatte ord. *Pose* er nå *seahkka* og engelsk *bag* *lávka* i stedet for *busse*, som vanligvis betyr en buss.
+- **Setning:** ordet *constructor* ødelegger ikke lenger oversettelsen.
+- **Nettappen:** oppstart uten nett prøver ikke lenger å laste ned alle lydene på nytt.
 
 ## 1.6.3 — 2026-12-25
 

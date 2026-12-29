@@ -3,14 +3,15 @@
 // luokkaosuudet, Viterbi) valitsee todennäköisimmän ketjun. Malli lauseet-tagi.json on laskettu ihmisten kirjoittamista
 // saamen teksteistä (ltg/saami-web, CC0), jotka GiellaLT:n jäsennin (lang-sme) on merkinnyt; ei konekäännöksiä.
 let smeTagModel = null, smeTagLoad = null;
-const SME_TAG_PP = { mun: "Sg1", mon: "Sg1", don: "Sg2", son: "Sg3", moai: "Du1", doai: "Du2", soai: "Du3", mii: "Pl1", dii: "Pl2", sii: "Pl3" };
-const SME_TAG_NEG = { in: "NEG.Sg1", it: "NEG.Sg2", ii: "NEG.Sg3", ean: "NEG.Du1", eahppi: "NEG.Du2", eaba: "NEG.Du3", eat: "NEG.Pl1", ehpet: "NEG.Pl2", eai: "NEG.Pl3",
+const SME_TAG_PP = { __proto__: null, mun: "Sg1", mon: "Sg1", don: "Sg2", son: "Sg3", moai: "Du1", doai: "Du2", soai: "Du3", mii: "Pl1", dii: "Pl2", sii: "Pl3" };
+const SME_TAG_NEG = { __proto__: null, in: "NEG.Sg1", it: "NEG.Sg2", ii: "NEG.Sg3", ean: "NEG.Du1", eahppi: "NEG.Du2", eaba: "NEG.Du3", eat: "NEG.Pl1", ehpet: "NEG.Pl2", eai: "NEG.Pl3",
   iige: "NEG.Sg3", inge: "NEG.Sg1", itge: "NEG.Sg2", eaige: "NEG.Pl3", eatge: "NEG.Pl1", ale: "NEGI", alle: "NEGI", allet: "NEGI", allot: "NEGI", alli: "NEGI", allos: "NEGI" };
 const SME_TAG_CASE = /^(Nom|Gen|Acc|Ill|Loc|Com|Ess)$/;
 function smeTagLoadModel() {
   return smeTagLoad ||= fetch("lauseet-tagi.json").then((r) => (r.ok ? r.json() : null)).then((m) => { if (m) smeTagSet(m); }).catch(() => { smeTagLoad = null; });
 }
-function smeTagSet(m) { m.ix = new Map(m.c.map((c, i) => [c, i])); smeTagModel = m; }
+function smeTagSet(m) { for (const t of [m.w, m.l]) if (t) Object.setPrototypeOf(t, null);  // sana "constructor"
+   m.ix = new Map(m.c.map((c, i) => [c, i])); smeTagModel = m; }
 // Sovelluksen sanaluokka + tagi -> mallin luokka (sama jako kuin mallin laskennassa)
 function smeTagClass(pos, sub, lemma, tag) {
   const T = tag ? tag.split("+") : [], c0 = T.find((x) => SME_TAG_CASE.test(x));

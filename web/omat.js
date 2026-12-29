@@ -429,25 +429,27 @@ window.omSyncPeli = omSyncPeli;
 
 // Harjoittelu: rivit { fi, sme, nb, en, d, dn, de, src: {fi, nb, en}, v } (harjoitus.js harjSides: src ja tts:-osoite)
 let omHarjAudio = null;  // valmiiden harjoitusäänien hakemisto: teksti -> [tiedosto, kesto] kielittäin
+// Valmis harjoitusääni tekstille; ei, jos kielen ääniä ei ole vielä ladattu (listaaanet.js)
+const omHA = (lang, text) => { const a = omHarjAudio?.[lang]?.[text]; return a && !window.laGone?.(a[0]) ? a : null; };
 function omHarjAudioMap(all) {
   if (omHarjAudio) return omHarjAudio;
   const m = { fi: {}, nb: {}, en: {}, sme: {} };
   for (const l of all.lists) {
     if (l.id.startsWith("oma-") || l.id === "kello") continue;
-    l.rows.forEach((r, k) => {
-      const kk = r.k ?? k;
-      if (r.fi && r.d && !m.fi[r.fi] && !r.nofi) m.fi[r.fi] = [`audio/w/${l.id}-${kk}-fi.ogg`, r.d[0]];
-      if (r.nb && r.dn && !m.nb[r.nb]) m.nb[r.nb] = [`audio/w/${l.id}-${kk}-nb.ogg`, r.dn];
-      if (r.en && r.de && !m.en[r.en]) m.en[r.en] = [`audio/w/${l.id}-${kk}-en.ogg`, r.de];
+    l.rows.forEach((r) => {
+      if (r.src) { for (const g of ["fi", "nb", "en"]) if (r[g] && r.src[g] && !m[g][r[g]]) m[g][r[g]] = r.src[g]; return; }  // luontosanastot: tiedosto rivillä
+      if (r.fi && r.d && !m.fi[r.fi] && !r.nofi && !r.an?.fi) m.fi[r.fi] = [window.laSrc("fi", r.fi), r.d[0]];  // rivin oma äänen nimi (an) ei käy muille samoin kirjoitetuille
+      if (r.nb && r.dn && !m.nb[r.nb] && !r.an?.nb) m.nb[r.nb] = [window.laSrc("nb", r.nb), r.dn];
+      if (r.en && r.de && !m.en[r.en] && !r.an?.en) m.en[r.en] = [window.laSrc("en", r.en), r.de];
     });
   }
   return (omHarjAudio = m);
 }
-function omHarjLists(all) {
+function omHarjLists(all, lists = omSanastot(), own = true) {
   const audio = omHarjAudioMap(all);
   const idx = (typeof sayIndex !== "undefined" && sayIndex) || {};
-  return omSanastot().map((l) => ({
-    id: l.id, own: true,
+  return lists.map((l) => ({
+    id: l.id, ...(own ? { own: true } : {}),
     rows: l.rows.filter((r) => r.sme[0].w[0] && (r.fi[0] || r.nb[0] || r.en[0])).map((r, k) => {
       const sme = r.sme[0].w[0];
       const v = {};
@@ -522,7 +524,7 @@ async function omRemoteFetch() {
 function omWordsNeed(listId, lang) {
   const l = omSanastot().find((x) => x.id === listId);
   if (!l || !omRemoteAudio) return [];
-  return [...new Set(l.rows.map((r) => om1(r[lang]?.[0])).filter((t) => t && !omHarjAudio?.[lang]?.[t] && !omWordAudio?.[lang]?.[t] && omRemoteAudio[lang]?.[t]))];
+  return [...new Set(l.rows.map((r) => om1(r[lang]?.[0])).filter((t) => t && !omHA(lang, t) && !omWordAudio?.[lang]?.[t] && omRemoteAudio[lang]?.[t]))];
 }
 async function omWordsDownload(texts, lang, signal, prog) {
   window.audHoldReset?.();
@@ -534,6 +536,9 @@ async function omWordsDownload(texts, lang, signal, prog) {
   const dead = () => streak >= 24 || navigator.onLine === false;
   // Ladatut avaimet kerran (ennen: ignoreSearch-poisto jokaiselle leikkeelle kävi koko välimuistin läpi, käyttäjä 12.12.)
   const km = new Map((await c.keys()).map((r) => [r.url.split("?")[0], r.url]));
+  const prog0 = prog; let top = 0; prog = (a, b) => prog0(top = Math.max(top, a), b);  // ei taaksepäin, kun yksittäiset alkavat
+  // Yhdistetyt tiedostot ensin (aanitiedostot.js); mitä niissä ei ole, haetaan yksitellen kuten ennen
+  if (window.pkFetch) for (const u of await window.pkFetch(OM_WORDS_CACHE, lang, texts.map((t) => omWUrl(omRemoteAudio[lang][t])), { signal, oldOf: (b) => km.get(b), prog: (n) => prog(n, texts.length) })) { km.set(u.split("?")[0], u); }
   const work = async () => {
     while (i < list.length && !signal.aborted && !dead()) {
       const t = list[i++], u = omWUrl(omRemoteAudio[lang][t]), b0 = u.split("?")[0], old = km.get(b0);
@@ -575,6 +580,14 @@ async function omHarjInject(all) {
   all.lists.unshift(...omHarjLists(all));
 }
 window.omHarjInject = omHarjInject;
+// Valmiit sanastot, joilla ei ole vielä omia harjoitusääniä (luontosanastot 26.12.): samat rivit kuin omilla listoilla, eli valmis ääni,
+// jos sanalla on sellainen, muuten laitteen puhe tai teksti hetken näkyvissä. Listan omat äänet (harjoitus.json) ohittavat tämän.
+window.omHarjFill = async (all, lists) => {
+  const add = lists.filter((l) => l && !all.lists.some((x) => x.id === l.id)); if (!add.length) return;
+  await omWordAudioLoad();
+  try { if (typeof sayIndexReady === "function") await sayIndexReady(); } catch (e) { /* ilman valmiita ääniä tts */ }
+  all.lists.push(...omHarjLists(all, add, false));
+};
 // Laitteen puhesynteesi käyntiin jo harjoituksen valikossa, jos omia listoja on (ensimmäinen sana ehtii soida)
 let omHasStored = false; try { omHasStored = !!localStorage.getItem("satni-omat"); } catch (e) { /* sivuston tiedot estetty (turvatesti 10.12.: kaatoi käynnistyksen) */ }
 if (omHasStored) setTimeout(() => { try { window.SatniApp?.sayPrepare?.(); } catch (e) { /* ei siltaa */ } }, 3000);
@@ -874,7 +887,7 @@ async function omVoiceStatus(o, remote) {
   for (const w of smeW) if (idx.biret?.[w] == null && !(await omTtsHave(voice, w))) smeNeed.push(w);
   const lang = omLang(), l = omSanastot().find((x) => x.id === omId(o));
   const texts = [...new Set((l?.rows || []).map((r) => om1(r[lang]?.[0])).filter(Boolean))];
-  const miss = texts.filter((t) => !omHarjAudio?.[lang]?.[t] && !omWordAudio?.[lang]?.[t]);
+  const miss = texts.filter((t) => !omHA(lang, t) && !omWordAudio?.[lang]?.[t]);
   // Laitteen ääni latauksen sijaan (käyttäjä 10.12.): puuttuvat sanat puhuu puhelimen tai tietokoneen ääni
   if (omUiLocal(lang)) return { voice, sme: { total: smeW.length, need: smeNeed }, ui: { lang, total: texts.length, need: [], none: [], local: miss.length } };
   return { voice, sme: { total: smeW.length, need: smeNeed }, ui: { lang, total: texts.length, need: miss.filter((t) => omRemoteAudio?.[lang]?.[t]), none: miss.filter((t) => !omRemoteAudio?.[lang]?.[t]) } };
@@ -1483,6 +1496,7 @@ function omAudioMaps() {
     try {
       const all = (typeof harjAll !== "undefined" && harjAll) || await (await fetch("audio/w/harjoitus.json")).json();
       omHarjAudioMap(all); await omWordAudioLoad();
+      for (const b of document.querySelectorAll(".tr-say[data-wait]")) if (omTrRec(b.dataset.l, b.dataset.t)) { b.hidden = false; b.removeAttribute("data-wait"); }  // B170-100
       omCache = null; if (typeof sanastoAuki !== "undefined" && sanastoAuki?.startsWith("oma-")) omSync();
     } catch (e) { /* ei ääniluetteloa: ei ilmoitusta */ }
   })();
@@ -1492,7 +1506,7 @@ function omNoAudio(listId) {
   if (!omAudioMaps()) return null;
   const lang = omLang(), l = omSanastot().find((x) => x.id === listId);
   if (!l) return [];
-  return l.rows.map((r) => [r.sme[0].w[0], om1(r[lang]?.[0])]).filter(([, t]) => t && !omHarjAudio[lang]?.[t] && !omWordAudio?.[lang]?.[t]);
+  return l.rows.map((r) => [r.sme[0].w[0], om1(r[lang]?.[0])]).filter(([, t]) => t && !omHA(lang, t) && !omWordAudio?.[lang]?.[t]);
 }
 // Pyyntö vain sanoista, joille GitHubissakaan ei ole ääntä (käyttäjä 10.12.); edellyttää tarkistusta (luettelo laitteella)
 function omNoRemote(listId) {
@@ -1572,20 +1586,25 @@ async function omNoAudioDialog(uid) {
 const OM_TR_LANG = { fin: "fi", nob: "nb", eng: "en" };
 const omTrSpoken = (s) => om1(s).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
 function omTrRec(lang, text) {
-  const a = omHarjAudio?.[lang]?.[text] || omWordAudio?.[lang]?.[text];
+  const a = omHA(lang, text) || omWordAudio?.[lang]?.[text];
   return a ? (Array.isArray(a) ? a[0] : a) : null;
 }
 window.omTrSayBtn = (mlang, translations) => {
   const lang = OM_TR_LANG[mlang], text = om1(translations);
+  let wait = "";
   if (!lang || !omTrSpoken(text)) return "";
   omAudioMaps();
   // Yksittäinen sana GitHubista napautuksella, jos luettelo on jo haettu (käyttäjä 10.12.)
-  if (!omTrRec(lang, text) && !omDeviceVoice(lang) && !omRemoteAudio?.[lang]?.[text]) return "";
-  return ` <button type="button" class="icon-btn tr-say" data-l="${lang}" data-t="${esc(text)}" aria-label="${esc(omT("tryVoiceTr"))}" title="${esc(omT("tryVoiceTr"))}">${OM_I.speak}</button>`;
+  // Yhdistetyillä tiedostoilla (DEV) painike näkyy myös ennen luettelon hakua: yksi sana haetaan ilman koko ääntä
+  if (!omTrRec(lang, text) && !omDeviceVoice(lang) && !(omRemoteAudio ? omRemoteAudio[lang]?.[text] : PK_BASE && navigator.onLine !== false)) {
+    if (omHarjAudio && omWordAudio) return "";
+    wait = " hidden data-wait";  // ääniluettelot vielä latautumassa: painike esiin, kun ne ovat valmiit (B170-100)
+  }
+  return ` <button type="button"${wait} class="icon-btn tr-say" data-l="${lang}" data-t="${esc(text)}" aria-label="${esc(omT("tryVoiceTr"))}" title="${esc(omT("tryVoiceTr"))}">${OM_I.speak}</button>`;
 };
 let omTrPlayer = null;
 window.omTrStop = () => { try { omTrPlayer?.pause(); } catch (e) { /* ei ääntä */ } };
-document.addEventListener("click", (e) => {
+document.addEventListener("click", async (e) => {
   const b = e.target.closest?.(".tr-say");
   if (!b) return;
   e.preventDefault(); e.stopPropagation();
@@ -1594,6 +1613,7 @@ document.addEventListener("click", (e) => {
   // Ääni vain verkosta eikä laitteen ääntä: kerrotaan verkon tarve, ei "ei ääntä" (Windows-testi 18.12.)
   const needNet = () => { if (!omDeviceVoice(lang)) toast(omT("trNeedNet")); else omSayTest(lang, omTrSpoken(text)); };
   if (!rec && navigator.onLine === false && omRemoteAudio?.[lang]?.[text]) { needNet(); return; }
+  if (!rec && !omRemoteAudio && PK_BASE && navigator.onLine !== false) { b.disabled = true; try { await omRemoteFetch(); } finally { b.disabled = false; } if (!b.isConnected) return; }
   const remote = !rec && navigator.onLine !== false && omRemoteAudio?.[lang]?.[text];
   if (remote) {
     omWordsDownload([text], lang, new AbortController().signal, () => {}).then((r) => {
@@ -1842,7 +1862,7 @@ function omOpenLinkText(text) {
     let w; try { w = decodeURIComponent(sw[1]); } catch (e) { return false; }
     w = omClean(w).slice(0, 100);
     if (!w || typeof search !== "function") return false;
-    while (typeof closeOpenDialog === "function" && closeOpenDialog()) { /* sanakortti edelle */ }
+    while (typeof closeOpenDialog === "function" && closeOpenDialog(true)) { /* sanakortti edelle */ }
     if (typeof closeAllViews === "function") closeAllViews();
     setTimeout(() => search(w), 350);  // näkymien sulkeminen palaa historiassa taaksepäin: haku vasta sen jälkeen
     return true;

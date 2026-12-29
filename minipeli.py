@@ -73,6 +73,7 @@ def english(db, data, lists):
     """Englanninkielinen käyttöliittymä (2026-11-21): saamen sana -> englanti. Sanastojen sanoille sanastojen englanti,
     muille sanakirjan englanti ja sen puuttuessa konekäännös, jos kaikki kolme reittiä ovat samaa mieltä (eng_mt.tsv,
     taso 3). Sana ilman englantia jää englanniksi pois pelistä."""
+    import konekaannos
     import sanastot_en
     from_lists = {}
     for l in lists.values():
@@ -80,13 +81,9 @@ def english(db, data, lists):
             if r.get("en") and r["en"][0]:
                 from_lists.setdefault(r["sme"][0]["w"][0], first(r["en"][0], 1))
     mt = {}
-    mt_path = os.path.join(SCRIPT_DIR, "eng_mt.tsv")
-    if os.path.exists(mt_path):
-        for line in open(mt_path, encoding="utf-8"):
-            if not line.startswith("#"):
-                c = line.rstrip("\n").split("\t")
-                if c[3] == "3":
-                    mt.setdefault(c[0], first(c[2], 1))
+    for c in konekaannos.rivit("eng"):
+        if c[3] == "3":
+            mt.setdefault(c[0], first(c[2], 1))
 
     def dict_en(sme, pos):
         row = db.execute("""SELECT eng_translation FROM dictionary WHERE (sme_lemma = ? OR dial_same = ?)

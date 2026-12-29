@@ -1,6 +1,6 @@
 """Koti (käyttäjä 2026-12-05, 1.4.0): kodin sanastot, rakenne kuten arki.py ja kasvit.py.
 
-Vain varmat sanat (käyttäjä: "only certain words"): jokainen saamen sana on sanakirjassa (satni.db) tällä suomen ja
+Vain varmat sanat (käyttäjä): jokainen saamen sana on sanakirjassa (satni.db) tällä suomen ja
 norjan merkityksellä, Divvunin oikoluku hyväksyy sen, ja sana esiintyy SIKOR-korpuksessa tai rinnakkaisteksteissä.
 Sanakirjakysely tehty 05.12.; Epävarmat ja puuttuvat (kodinkoneet ym.) odottavat
 äidinkielisen puhujan vastauksia; vahvistetut lisätään myöhemmin.

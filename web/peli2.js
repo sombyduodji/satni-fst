@@ -19,7 +19,7 @@ const P2_TEXTS = {
     gArvText: "Arvaa päivän viisikirjaiminen saamen sana kuudella yrityksellä: vihreä = oikea kirjain oikeassa paikassa, oranssi = kirjain on sanassa, harmaa = ei sanassa. Sama sana kaikille, uusi joka päivä; tuloksen voi jakaa.",
     gRecords: "Ennätykset pidetään erikseen jokaiselle pelitavalle ja muodolle.",
     settings: "Peliasetukset", settingsBtn: "Peliasetukset", done: "Valmis", results: "Tulokset", rulesHead: "Säännöt", langShort: { sme: "pohjoissaame", smn: "inarinsaame" },
-    secVocab: "Sanavarasto", playedShort: "pelattu", secArki: "Arki, ruoka ja koti", secGrammar: "Kielioppi", secOther: "Muut", played: (a, b) => `${a}/${b} pelattu`, memory: "Muitte", memorySub: "muista", bestMovesShort: (n) => `${n} siirtoa`,
+    secVocab: "Sanavarasto", playedShort: "pelattu", secArki: "Arki, ruoka ja koti", secGrammar: "Kielioppi", secKuvat: "Kuvat", secOther: "Muut", played: (a, b) => `${a}/${b} pelattu`, memory: "Muitte", memorySub: "muista", bestMovesShort: (n) => `${n} siirtoa`,
     pairs: "Muistipeli", pairsSub: "Valitse aihe ja koko", pairsPick: "Valitse aihe", size: "Koko", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} paria`, tooFew: (n) => `${n} ${n === 1 ? "sana" : "sanaa"} · tarvitaan ${P2_SIZES[0]}`, pairsHelp: "Käännä kaksi korttia: saamen sana ja sen merkitys. Oikea pari jää näkyviin.",
     moves: "Siirrot", found: "Parit", best: "Ennätys", bestMoves: (n) => `ennätys ${n} siirtoa`, pairsCount: (n) => `${n} paria`,
     pairsDone: "Kaikki parit löytyivät!", pairsResult: (m, t) => `${m} siirtoa · ${t}`, newBest: "Uusi ennätys!", again: "Pelaa uudelleen", other: "Toinen aihe",
@@ -48,7 +48,7 @@ const P2_TEXTS = {
     gArvText: "Gjett dagens samiske ord på fem bokstaver på seks forsøk: grønn = riktig bokstav på riktig plass, oransje = bokstaven er i ordet, grå = ikke i ordet. Samme ord for alle, nytt hver dag; resultatet kan deles.",
     gRecords: "Rekordene holdes for hver spillmåte og variant for seg.",
     settings: "Spillinnstillinger", settingsBtn: "Spillinnstillinger", done: "Ferdig", results: "Resultater", rulesHead: "Regler", langShort: { sme: "nordsamisk", smn: "enaresamisk" },
-    secVocab: "Ordforråd", playedShort: "spilt", secArki: "Hverdag, mat og hjem", secGrammar: "Grammatikk", secOther: "Andre", played: (a, b) => `${a}/${b} spilt`, memory: "Muitte", memorySub: "husk", bestMovesShort: (n) => `${n} trekk`,
+    secVocab: "Ordforråd", playedShort: "spilt", secArki: "Hverdag, mat og hjem", secGrammar: "Grammatikk", secKuvat: "Bilder", secOther: "Andre", played: (a, b) => `${a}/${b} spilt`, memory: "Muitte", memorySub: "husk", bestMovesShort: (n) => `${n} trekk`,
     pairs: "Memory", pairsSub: "Velg emne og størrelse", pairsPick: "Velg emne", size: "Størrelse", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} par`, tooFew: (n) => `${n} ord · trenger ${P2_SIZES[0]}`, pairsHelp: "Snu to kort: det samiske ordet og betydningen. Et riktig par blir liggende med forsiden opp.",
     moves: "Trekk", found: "Par", best: "Rekord", bestMoves: (n) => `rekord ${n} trekk`, pairsCount: (n) => `${n} par`,
     pairsDone: "Alle parene er funnet!", pairsResult: (m, t) => `${m} trekk · ${t}`, newBest: "Ny rekord!", again: "Spill igjen", other: "Annet emne",
@@ -77,7 +77,7 @@ const P2_TEXTS = {
     gArvText: "Guess today's five-letter Sámi word in six tries: green = right letter in the right place, orange = the letter is in the word, grey = not in the word. The same word for everyone, a new one every day; you can share your result.",
     gRecords: "Records are kept separately for each way to play and variant.",
     settings: "Game settings", settingsBtn: "Game settings", done: "Done", results: "Results", rulesHead: "Rules", langShort: { sme: "North Sámi", smn: "Inari Sámi" },
-    secVocab: "Vocabulary", playedShort: "played", secArki: "Everyday, food and home", secGrammar: "Grammar", secOther: "Other", played: (a, b) => `${a}/${b} played`, memory: "Muitte", memorySub: "remember", bestMovesShort: (n) => `${n} moves`,
+    secVocab: "Vocabulary", playedShort: "played", secArki: "Everyday, food and home", secGrammar: "Grammar", secKuvat: "Pictures", secOther: "Other", played: (a, b) => `${a}/${b} played`, memory: "Muitte", memorySub: "remember", bestMovesShort: (n) => `${n} moves`,
     pairs: "Memory", pairsSub: "Choose a topic and size", pairsPick: "Choose a topic", size: "Size", sizes: ["4 × 4", "4 × 5", "4 × 6"], sizeSub: (n) => `${n} pairs`, tooFew: (n) => `${n} ${n === 1 ? "word" : "words"} · needs ${P2_SIZES[0]}`, pairsHelp: "Turn over two cards: the Sámi word and its meaning. A matching pair stays face up.",
     moves: "Moves", found: "Pairs", best: "Record", bestMoves: (n) => `record ${n} moves`, pairsCount: (n) => `${n} pairs`,
     pairsDone: "All pairs found!", pairsResult: (m, t) => `${m} moves · ${t}`, newBest: "New record!", again: "Play again", other: "Another topic",
@@ -111,6 +111,7 @@ const p2Time = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `$
 
 // --- Uusi pelivalikko (käyttäjä 06.12.: layout A + Muitte neljäntenä pelitapana) ---
 const PELI_SECTIONS = [
+  { id: "kuvat", color: "green", modes: ["picAll", "pictures", "picFood", "picHome", "picClothes"] },  // kuvapeli.js (käyttäjä 26.12.)
   { id: "vocab", color: "yellow", modes: ["beginner", "advanced"] },
   // Ryhmät kuten Sanastoissa (aiheiden uudistus 15.12.)
   { id: "perus", color: "yellow", modes: ["ordinals", "colours", "questions", "greetings", "verbs", "smallwords"] },
@@ -128,7 +129,7 @@ const PELI_SECTIONS = [
 ];
 const peliMemoryOn = (sami = p2Sami()) => !!peliStore.get("satni-peli-memory", false) && !peliListenOn(sami) && !peliWrite;
 window.peliMemoryOn = peliMemoryOn;
-const p2SecName = (id) => { const P = p2t(); return { vocab: P.secVocab, arki: P.secArki, grammar: P.secGrammar, other: P.secOther }[id] || t("sanastoGroup_" + id); };
+const p2SecName = (id) => { const P = p2t(); return { vocab: P.secVocab, arki: P.secArki, grammar: P.secGrammar, kuvat: P.secKuvat, other: P.secOther }[id] || t("sanastoGroup_" + id); };
 const PS_MEM_ART = '<span class="ps-mem" aria-hidden="true"><i></i><i class="on"></i><i class="on"></i><i></i></span>';
 function peliMenuV3({ T, sami, modes, bests, row, rules }) {
   const P = p2t(), mem = peliMemoryOn(sami), L = PELI_SAMI[sami];
@@ -147,9 +148,9 @@ function peliMenuV3({ T, sami, modes, bests, row, rules }) {
     const size = p2Size(), bm = peliStore.get("satni-p2-pairs", {}), have = new Set(p2PairModes(sami).map((m) => m.id));
     const sizes = `<div class="pm3-size" role="radiogroup" aria-label="${esc(P.size)}">${P2_SIZES.map((n, i) => `<button type="button" role="radio" class="pm3-sz" data-p2size="${n}" aria-checked="${n === size}"><b>${esc(P.sizes[i])}</b><small>${esc(P.sizeSub(n))}</small></button>`).join("")}</div>`;
     const tile = (m) => { const n = p2PairPool(m.id, sami).length, fit = p2FitSize(n, size), off = !fit, b = bm[p2BestKey(m.id, fit || size, sami)];
-      return `<button type="button" class="pm3-tile p2-mode${off ? " p2-off" : ""}" data-p2mode="${m.id}"${off ? ' aria-disabled="true"' : ""} style="--tc: var(--flag-${m.color}); --tb: var(--btn-${m.color})">` +
-        `<span class="pt-ico">${peliModeIcon(m.id)}</span>${b ? `<span class="pm3-best">${esc(P.bestMovesShort(b.m))}</span>` : ""}` +
-        `<span class="pm3-name">${esc(T.modes[m.id][0])}</span><small>${esc(off ? P.tooFew(n) : P.pairsCount(fit))}</small></button>`; };
+      return `<button type="button" class="pm3-tile p2-mode${peliIsPic(m.id) ? " pm-pics" + (m.id === "picAll" ? " wide" : "") : ""}${off ? " p2-off" : ""}" data-p2mode="${m.id}"${off ? ' aria-disabled="true"' : ""} style="--tc: var(--flag-${m.color}); --tb: var(--btn-${m.color})">` +
+        `${peliIsPic(m.id) ? peliPicArt(m.id) : aiheIco("pt-ico", m.id, peliModeIcon(m.id))}${b ? `<span class="pm3-best">${esc(P.bestMovesShort(b.m))}</span>` : ""}` +
+        `<span class="pm3-name">${esc(tavut(peliHeadName(m.id)))}</span><small>${esc(off ? P.tooFew(n) : P.pairsCount(fit))}</small></button>`; };
     const pm = p2PairModes(sami).concat(modes.filter((m) => !have.has(m.id) && m.group === "cats" && !peliIsClock(m.id) && p2PairPool(m.id, sami).length >= 4));
     return top + arv + styles + sizes + rulesHtml + p2Sections(pm, tile, () => "");
   }
@@ -198,7 +199,7 @@ let pm3SetOpen = false, pm3SetAnim = false;
 function pm3SettingsHtml({ T, sami, mem, best, tried, total, rules }) {
   const P = p2t(), lives = peliLives();
   const seg = (label, items) => `<div class="pm3-set-l">${esc(label)}</div><div class="pm3-seg" role="radiogroup" aria-label="${esc(label)}">${items}</div>`;
-  const lang = peliSamiEnabled() ? seg(T.samiLang, ["sme", "smn"].map((id) => `<button type="button" role="radio" class="pl-opt" data-sami="${id}" aria-checked="${id === sami}" lang="${id === "smn" ? "smn" : "se"}">${PELI_SAMI[id].name}${id === "smn" ? ` <small title="${esc(T.experimental)}">BETA</small>` : ""}</button>`).join("")) : "";
+  const lang = peliSamiEnabled() ? seg(T.samiLang, ["sme", "smn"].map((id) => `<button type="button" role="radio" class="pl-opt" data-sami="${id}" aria-checked="${id === sami}" lang="${id === "smn" ? "smn" : "se"}">${kieliHy(PELI_SAMI[id].name)}${id === "smn" ? ` <small title="${esc(T.experimental)}">BETA</small>` : ""}</button>`).join("")) : "";
   const lv = mem ? "" : seg(T.livesLabel, [[3, PELI_HEART.repeat(3), T.lives3], [1, PELI_HEART, T.lives1]].map(([k, h, l]) =>
     `<button type="button" role="radio" class="pli-opt" data-act="lives" data-n="${k}" aria-checked="${k === lives}"><span class="pli-h">${h}</span> ${esc(l)}</button>`).join(""));
   const st = (n, l, ico = "") => `<div class="pm3-set-st">${ico}<b>${n}</b><small>${esc(l)}</small></div>`;
@@ -268,7 +269,7 @@ function p2Sections(list, tile, sub, few = false) {
     const extra = sec.id === "omat" ? fw : [];
     if (!ms.length && !extra.length) continue;
     ms.forEach((m) => used.add(m.id));
-    out.push(`<section class="pm3-sec" style="--sc: var(--flag-${sec.color})"><div class="pm3-sh"><h3>${esc(p2SecName(sec.id))}</h3><small>${ms.length ? sub(ms) : ""}</small></div>` +
+    out.push(`<section class="pm3-sec os-sec" style="--sc: var(--flag-${sec.color})"><div class="pm3-sh">${osioOtsikko(sec.id, p2SecName(sec.id))}<small>${ms.length ? sub(ms) : ""}</small></div>` +
       `<div class="pm3-grid">${ms.map(tile).join("")}${extra.map(fewTile).join("")}</div></section>`);
   }
   return out.join("");
@@ -314,7 +315,7 @@ function p2PairModes(sami = p2Sami()) {
 // Sanat, joiden saame ja merkitys ovat aiheessa ainutkertaisia (muuten kaksi korttia kävisi samaan pariin)
 function p2PairPool(mode, sami = p2Sami()) {
   const ui = peliUi(), seenS = new Set(), seenM = new Set();
-  return peliPool(mode, sami).filter((w) => { const m = (splitList(w[ui])[0] || ""); if (!m || seenS.has(w[0]) || seenM.has(m)) return false; seenS.add(w[0]); seenM.add(m); return true; })
+  return (peliIsPic(mode) ? peliPicOnePerLook(shuffle(peliPool(mode, sami).slice())) : peliPool(mode, sami)).filter((w) => { const m = (splitList(w[ui])[0] || ""); if (!m || seenS.has(w[0]) || seenM.has(m)) return false; seenS.add(w[0]); seenM.add(m); return true; })
     .map((w) => [w[0], splitList(w[ui])[0]]);
 }
 function p2PairsMenu() {
@@ -329,7 +330,7 @@ function p2PairsMenu() {
     `<h3>${esc(T.pairsPick)}</h3><div class="pm-list">` +
     // Aihe vain kokoihin, jotka se täyttää (käyttäjä 06.12.: Värit 9 sanaa ei täytä 4 x 6:ta, rivi jäi vajaaksi)
     p2PairModes().map((m) => { const have = p2PairPool(m.id).length, fit = p2FitSize(have, size), off = !fit, b = best[p2BestKey(m.id, fit || size)];
-      return `<button type="button" class="peli-tile pm-row p2-mode${off ? " p2-off" : ""}" data-p2mode="${m.id}"${off ? ' aria-disabled="true"' : ""} style="--tc: var(--flag-${m.color}); --tb: var(--btn-${m.color})"><span class="pt-ico">${peliModeIcon(m.id)}</span>` +
+      return `<button type="button" class="peli-tile pm-row p2-mode${off ? " p2-off" : ""}" data-p2mode="${m.id}"${off ? ' aria-disabled="true"' : ""} style="--tc: var(--flag-${m.color}); --tb: var(--btn-${m.color})">${peliIco(m.id)}` +
         `<span class="pm-text"><span class="pt-name">${esc(PT.modes[m.id][0])} <small class="pm-n">· ${esc(off ? T.tooFew(have) : T.pairsCount(fit))}</small></span></span>` +
         `<span class="pm-best${b ? "" : " none"}"><small>${esc(T.best)}</small><b>${b ? b.m : PT.none}</b></span></button>`; }).join("") + `</div></div>`;
 }
@@ -337,13 +338,13 @@ function p2PairsStart(mode) {
   p2Stop();
   const sami = p2Sami(), all = shuffle(p2PairPool(mode, sami).slice()), n = p2FitSize(all.length), pick = all.slice(0, n);
   if (!n) return p2PairsMenu();  // ei vajaata ruudukkoa: pienempi koko, jos sanat eivät riitä valittuun
-  const cards = shuffle(pick.flatMap((p, k) => [{ k, s: true, t: p[0] }, { k, s: false, t: p[1] }]));
+  const cards = shuffle(pick.flatMap((p, k) => [{ k, s: true, t: p[0] }, { k, s: false, t: p[1], ...(peliIsPic(mode) ? { img: peliPicSrc(p[0]) } : {}) }]));
   p2 = { kind: "pairs", mode, sami, cards, open: [], done: new Set(), moves: 0, start: 0, end: 0, n, timer: null, tick: null };
   p2PairsRender();
 }
 function p2PairsRender() {
   const T = p2t(), PT = pt(), g = p2, m = PELI_MODES.find((x) => x.id === g.mode) || { color: "blue" };
-  peliHead(T.pairs + " · " + PT.modes[g.mode][0], true);
+  peliHead(T.pairs + " · " + peliHeadShort(g.mode), true);
   const cols = 4, rows = Math.ceil(g.cards.length / cols);
   $("peli-body").innerHTML = `<div class="peli-play p2-pairs" style="--tc: var(--flag-${m.color}); --tb: var(--btn-${m.color}); --rows:${rows}; --ar:${rows >= 6 ? 1 : 5 / 6}">` +
     `<div class="peli-meta p2-meta"></div><div class="p2-grid${rows >= 6 ? " r6" : ""}">` +
@@ -351,19 +352,23 @@ function p2PairsRender() {
   p2PairsHead();
   $("peli-body").querySelectorAll(".p2-card.up").forEach(p2Fit);
 }
-// Pitkä sana pienemmällä tekstillä kortin levyiseksi (vähintään 10 px); yksittäinen sana ei katkea kesken, ellei pakko
+// Pitkä sana pienemmällä tekstillä kortin levyiseksi (vähintään 9 px); yksittäinen sana ei katkea kesken, ellei pakko
 function p2Fit(b) {
   const s = b.querySelector("span");
   if (!s || !s.textContent) return;
   let fs = parseFloat(getComputedStyle(b).fontSize);
   const room = () => b.clientWidth - 6;
   s.style.whiteSpace = /\s/.test(s.textContent) ? "normal" : "nowrap";
-  for (let k = 0; k < 12 && s.scrollWidth > room() && fs > 10; k++) { fs -= 0.5; s.style.fontSize = fs + "px"; }
-  if (s.scrollWidth > room()) { s.style.whiteSpace = "normal"; s.style.overflowWrap = "anywhere"; }
+  for (let k = 0; k < 12 && s.scrollWidth > room() && fs > 9; k++) { fs -= 0.5; s.style.fontSize = fs + "px"; }
+  if (s.scrollWidth > room()) {  // tavuviivat vasta, kun sana ei mahdu (bas-sa-lad-dan-mašiidna; B170-109)
+    s.textContent = peliHy(s.textContent); s.style.whiteSpace = "normal"; s.style.hyphens = "manual";
+    if (s.scrollWidth > room()) s.style.overflowWrap = "anywhere";
+  }
 }
 function p2CardHtml(c, i) {
   const T = p2t(), g = p2, up = g.open.includes(i) || g.done.has(c.k);
-  const cls = "p2-card" + (up ? " up" : "") + (g.done.has(c.k) ? " ok" : "") + (c.s ? " sme" : "") + (String(c.t).length > 9 ? " long" : "");
+  const cls = "p2-card" + (up ? " up" : "") + (g.done.has(c.k) ? " ok" : "") + (c.s ? " sme" : "") + (up && c.img ? " pic" : "") + (String(c.t).length > 9 ? " long" : "");
+  if (up && c.img) return `<button type="button" class="${cls}" data-p2card="${i}" aria-label="${esc(c.t)}"${g.done.has(c.k) ? ' aria-disabled="true"' : ""}><img src="${c.img}" alt="" draggable="false"></button>`;
   return `<button type="button" class="${cls}" data-p2card="${i}" aria-label="${esc(up ? c.t : T.cardHidden(i + 1))}"${g.done.has(c.k) ? ' aria-disabled="true"' : ""}>` +
     `<span${c.s ? ` lang="${g.sami === "smn" ? "smn" : "se"}"` : ""}>${up ? esc(c.t) : ""}</span></button>`;
 }
@@ -687,7 +692,7 @@ function pgwRender() {
   let body = "", title = "";
   if (st.step === 1) {
     title = W.style;
-    if (peliSamiEnabled()) body += `<div class="pgw-lang" role="radiogroup" aria-label="${esc(W.lang)}">${["sme", "smn"].map((k) => `<button type="button" role="radio" class="pgw-chip" data-pgw="sami" data-pgv="${k}" aria-checked="${k === st.sami}" lang="${k === "smn" ? "smn" : "se"}">${esc(PELI_SAMI[k].name)}</button>`).join("")}</div>`;
+    if (peliSamiEnabled()) body += `<div class="pgw-lang" role="radiogroup" aria-label="${esc(W.lang)}">${["sme", "smn"].map((k) => `<button type="button" role="radio" class="pgw-chip" data-pgw="sami" data-pgv="${k}" aria-checked="${k === st.sami}" lang="${k === "smn" ? "smn" : "se"}">${esc(kieliHy(PELI_SAMI[k].name))}</button>`).join("")}</div>`;
     body += btn("style", "choose", { t: L.choose, lang }, T.choose, st.style === "choose") + btn("style", "write", { t: L.write, lang }, T.write, st.style === "write") +
       (L.listen ? btn("style", "listen", { t: L.listen, lang }, T.listen, st.style === "listen") : "") + btn("style", "memory", { t: P.memory }, P.memorySub, st.style === "memory");
   } else if (st.step === 2) {
@@ -698,12 +703,12 @@ function pgwRender() {
   } else if (st.step === 3) {
     title = W.topic;
     const ms = pgwModes(st);
-    body = ms.length ? `<div class="pgw-topics">${ms.map((m) => `<button type="button" class="pgw-topic" data-pgw="mode" data-pgv="${m.id}" style="--tc: var(--flag-${m.color}); --tb: var(--btn-${m.color})"><span class="pt-ico">${peliModeIcon(m.id)}</span><span>${esc(T.modes[m.id][0])}</span></button>`).join("")}</div>` : `<p class="muted">${esc(W.none)}</p>`;
+    body = ms.length ? `<div class="pgw-topics">${ms.map((m) => `<button type="button" class="pgw-topic" data-pgw="mode" data-pgv="${m.id}" style="--tc: var(--flag-${m.color}); --tb: var(--btn-${m.color})">${peliIco(m.id)}<span>${esc(tavut(T.modes[m.id][0]))}</span></button>`).join("")}</div>` : `<p class="muted">${esc(W.none)}</p>`;
   } else {
     title = W.ready;
     const styleName = { choose: L.choose, write: L.write, listen: L.listen, memory: P.memory }[st.style];
     const vName = st.style === "memory" ? P.sizes[P2_SIZES.indexOf(st.size)] : { normal: P.vNormal, timed: P.vTimed, meaning: P.vMeaning, dict: P.vDict }[st.v];
-    body = `<div class="pgw-sum"><span class="pt-ico">${peliModeIcon(st.mode)}</span><div><b>${esc(T.modes[st.mode][0])}</b><small><span lang="${st.style === "memory" ? "se" : lang}">${esc(styleName)}</span> · ${esc(vName)}${peliSamiEnabled() ? " · " + esc(L.name) : ""}</small></div></div>` +
+    body = `<div class="pgw-sum">${peliIco(st.mode)}<div><b>${esc(T.modes[st.mode][0])}</b><small><span lang="${st.style === "memory" ? "se" : lang}">${esc(styleName)}</span> · ${esc(vName)}${peliSamiEnabled() ? " · " + esc(L.name) : ""}</small></div></div>` +
       `<p class="pgw-hint">${esc(W.hint)}</p><button type="button" class="peli-primary pgw-go" data-pgw="share">${esc(W.share)}</button><button type="button" class="peli-secondary pgw-go" data-pgw="try">${esc(W.tryIt)}</button>`;
   }
   let sh = $("peli-body").querySelector(".pgw");

@@ -1,0 +1,11 @@
+# Konekäännös samannimisille sanoille, joilla on eri merkitys (vuovdi = metsä / myyjä): kieli, saame, sanaluokka, sanakirjan
+# suomennoksen ensimmäinen sana, käännös. Korvaa X_mt.tsv:n rivin vain tältä sanalta. Tekoälymallin lisäämiä, ei äidinkielinen. - = ei käännöstä.
+deu	vuovdi	N	myyjä	Verkäufer
+deu	dikšu	N	hoitaja	Pfleger
+deu	bassi	N	siivoja	Reinigungskraft
+deu	lávlu	N	laulaja	Sänger
+deu	beassi	N	tuohi	Birkenrinde
+deu	rišša	N	tulitikku	Streichholz, Schwefel
+deu	rišša	N	ryöppy	Spritzer
+spa	lávlu	N	laulu	canción
+spa	rišša	N	ryöppy	-

@@ -30,5 +30,6 @@
 # 1.7.0-beta.2: English inflected forms, 259 English and 14 Norwegian translations, more English game words.
 # 1.7.0-beta.3: 474 English translations from Google SMOL, other meanings kept as marked suggestions, unconfirmed ones removed.
 # 1.7.0-beta.4: same data as beta.3 (beta.3 was never published).
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.7.0-beta.4/satni-fst-web-data-1.7.0-beta.4.tar
-sha256=3574e5173b960d1847305450a6987c6dbc67ff315891b4692e1c27897b79c5e2
+# 1.7.0-beta.5: Swedish and Estonian (experimental), 966 names of Nordic animals, plants and fungi, 902 machine-made English translations, corrections.
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.7.0-beta.5/satni-fst-web-data-1.7.0-beta.5.tar
+sha256=0473895b1cf8a1c4bda7b3560e716595b800aaef998c68580fc5c3d88c3aaccf

@@ -2,6 +2,7 @@
 # Viimeinen sarake: inarinsaamen sana = käyttöön, '-' = ei käyttöön (tarkistettu), tyhjä = vielä tarkistamatta.
 # pivot = dict-sme-smn:n käännös pohjoissaamen sanalle; suora = dict-fin-smn/dict-smn-fin suomennoksen perusteella.
 pohjoissaame	suomi	norja	pivot	suora sanakirja	inarinsaame (tarkistettu)
+gulaskuddan	kuuleminen				-
 gurká	kurkku				kurkkâ
 gáiccamuorji	vadelma				vađukkâš
 jieret	punainen viinimarja				jiereeh
@@ -38,7 +39,7 @@ dihto	tietty	viss, bestemt	tiätu	tiätu-
 guorahallat	tutkia	undersøke	kieđâvuššâđ	tutkâđ, usâttâllâđ	
 ráđđehus	hallitus	regjering	haldâttâh	haldâttâs, hallittâs, háldáttâs, stivrâ	
 iešguđetlágan	monenlainen, erilainen	forskjellige slags	jieškote-uvlágán	ereslágán, eresláván, eresmuáđusâš, maaŋgâlágán, maaŋgâmuáđusâš, maaŋgâmuđusâš	
-geavvat	nousta	heve seg, gjære	keevvâđ	acceeđ, alaniđ, almâsiđ, ceggâniđ, kaggâsiđ, korŋiđ	
+geavvat	nousta, tapahtua	heve seg, gjære	keevvâđ	acceeđ, alaniđ, almâsiđ, ceggâniđ, heeviđ, kaggâsiđ	
 ávvir	huolenpito, huoli	oppmerksomhet, omsorg		huolâ, huolâ anneem, huolâttem, huolâttim, iätáduddâđ	
 doarvi	riittävä määrä	tilstrekkelig mengde	tuárvi		
 vearrái	paha, häijy	vrien, vrang	viärráá	ilgâd, niävráá, olmoošmettum, paa, paast, paastaho	
@@ -102,7 +103,6 @@ vuorjat	vaivata toista, ruinata	plage, sjenere	vuorjâđ
 njeaidit	kaataa, pudottaa	velte, felle		hurtádiđ, joŋgâliđ, järdiđ, komettiđ, kočâttiđ, ledâgittiđ	
 loahpaheapmi	lopetus, päätös	avslutning	lopâttem	lopâttâs, miärádâs	
 jearahallan	haastattelu	intervju, utspørring	koijâdâllâm	sahhiittâllâm	
-gulaskuddan	kuulustelu	forespørsel, høring			
 bearráigeahččat	valvoa, holhota	inspisere	piäránkeččâđ	holhođ, kocceeđ, vakšuđ	
 fágaolmmoš	ammattilainen	fagperson		áámmátlâš	
 lohkki	kansi	lokk	lohhee	lokke, olgooš, tekkâ, uulguš	
@@ -140,7 +140,7 @@ bearráigeahččan	valvonta, kontrolli	kontroll		kocceem, kontrol, vakšum
 giđđageassi	alkukesä	forsommer			
 mii	mikä	hva		aa-a, koggoon, kogo, kotemuš, maid, mađe - tađe	
 goabbá	kumpi	hvilken av de to	kuábáš	kuábbáš, kuábbáš peri, kuábbáš váá, kuábás	
-galles	monelta	hva tid			
+galles	monelta	hva tid?			
 gáhttu	kissa	katt	káttu	kaasi, kissá	
 beahceloddi	metso	storfugl		kuáppil, čuhčá	
 eanamuorji	mansikka	jordbær	eennâmmyerji	mansik, mansikka	
@@ -506,7 +506,7 @@ Gilbbesjávri	Kilpisjärvi	Kilpisjärvi	kilbisjävri
 Menešjávri	Menesjärvi	Menesjärvi			
 Njižžejávri	Nitsijärvi	Nitsijärvi	njižžjävri		
 Mierašjávri	Mierasjärvi	Mierasjärvi	mierâšjävri		
-Iijávri	Iijärvi	Iijärvi			
+Idjajávri	Iijärvi	Iijärvi	ijjävri		
 Veahčajávri	Vetsijärvi	Vetsijärvi	veččâjävri		
 Vuottesjávri	Vuontisjärvi	Vuontisjärvi	vuodâsjävri		
 Máttajávri	Mantojärvi	Mantojärvi	maadâjävri		

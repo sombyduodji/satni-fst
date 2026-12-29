@@ -1,0 +1,32 @@
+# Samannimiset sanat: ihmisen tekemä käännös oikealle sanalle (samannimiset.py). Tuonti antaa Wiktionaryn ja joidenkin sanakirjojen kaikki
+# merkitykset ensimmäiselle samannimiselle (vuovdi "metsä" sai myös sanan myyjä käännöksen seller). Luettu käsin 27.12.2026.
+# Sarakkeet: kieli, saame, sanaluokka, suomennos, norjannos (sana, joka kortilla on; - = ei norjaa), pois, lisää tai haku (vain haku löytää,
+# ei näy kortilla), käännökset ( | ), lähde
+eng	gaskkas	Po	välissä	mellom	pois	juniper (Juniperus communis)	
+eng	vuostá	Po	vastaan	mot	pois	cheese	
+eng	várra	Adv	ehkä	kanskje	pois	care	
+eng	vuovdi	N	metsä	skog	pois	seller | vendor	
+eng	vuovdi	N	myyjä	selger	lisää	seller | vendor	Wiktionary
+eng	vuovdi	N	myyjä	selger	haku	salesperson	
+eng	oainnus	A	näkyvä	synlig	pois	view	
+eng	bassi	N	pyhä	helligdag	pois	cleaner | janitor	
+eng	bassi	N	siivoja	vasker	lisää	cleaner | janitor	Wiktionary
+eng	vašálaš	N	vihollinen	fiende	pois	hostile	
+eng	jámas	A	eloton	livløs	pois	to death	
+eng	jámas	Adv	kuoliaaksi	i hjel	lisää	to death	
+eng	beassi	N	pesä	reir	pois	birch bark	
+eng	beassi	N	tuohi	never	lisää	birch bark	Wiktionary
+eng	beassi	N	tuohi	never	haku	birchbark	
+eng	rišša	N	ryöppy	skvett	pois	sulfur | match	
+eng	rišša	N	tulitikku	fyrstikk	haku	sulfur | match	
+eng	gárri	N	kaara	trau	pois	narrow (of cloth)	
+eng	gárri	A	kapea	-	lisää	narrow (of cloth)	
+eng	juhkki	A	juovainen	drikkfeldig	pois	drunkard	
+eng	juhkki	N	juoppo	dranker	lisää	drunkard	
+spa	lohkki	N	kansi	lokk	pois	estudiante | lector	
+spa	lohkki	N	lukija	leser	lisää	estudiante | lector	
+spa	lávlu	N	laulu	sang	pois	cantante | cantor	
+spa	lávlu	N	laulaja	sanger	lisää	cantante | cantor	
+spa	rišša	N	ryöppy	skvett	pois	azufre	
+spa	mii	Pron	mikä	hva	pois	nosotros | nosotras	
+spa	mii	Pron	me	vi	lisää	nosotros | nosotras	

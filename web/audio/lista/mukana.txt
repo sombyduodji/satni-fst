@@ -1,0 +1,1 @@
+Sanastojen ja harjoitusten aanet ovat tassa paketissa (listaaanet.js).

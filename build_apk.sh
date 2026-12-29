@@ -29,8 +29,17 @@ else
     [ "$1" = "--beta" ] && { TASK=assembleBeta; APK=beta/app-beta.apk; OUT=dist/satni-fst-beta.apk; }
 fi
 
+# Koko web/ pakataan sovellukseen: gitiin kuulumaton tiedosto (kuvakaappaus, kokeilu) ei saa päätyä julkaisuun
+EXTRA=$(git status --porcelain --untracked-files=all -- web 2>/dev/null | grep '^??')
+[ -z "$EXTRA" ] || { echo "web/-kansiossa on tiedostoja, jotka eivät ole gitissä (lisää git add tai siirrä pois):"; echo "$EXTRA"; exit 1; }
 [ -f web/data/satni-web.db.gz ] || python3 export_web_data.py || exit 1
 python3 check_web_data.py || exit 1
+python3 lista_aanet.py || exit 1
+# Ladattavat äänet pois paketista, kun sovellus tietää latausosoitteen (web/aani-lataukset.json). DEV-APK lataa ne
+# testipalvelimelta, jos sen osoite on test-hosts.properties-tiedostossa
+DEV_FLAG=; [ "$1" = "--debug" ] && grep -q '^devHost=' "$SIGNING_DIR/test-hosts.properties" 2>/dev/null && DEV_FLAG=--dev
+POIS=$(python3 aani_lataukset.py pois $DEV_FLAG) || exit 1
+POIS=$(for d in $POIS; do basename "$d"; done | paste -sd,)
 # --debug: yli 99 päivän commitissa versionCode jää päivän 99:ään (versionimessä oikea numero), ks. bump_version.py
 [ "$1" = "--debug" ] && export SATNI_DEV_CODE_CAP=1
 [ -n "$SKIP_VERSION_BUMP" ] || python3 bump_version.py || exit 1
@@ -59,13 +68,14 @@ docker run --rm \
     -w /src/android \
     satni-fst-android-build \
     gradle --quiet --no-daemon --project-cache-dir /work/project-cache \
-        -PsatniVersionName="$VERSION" -PsatniVersionCode="$VERSION_CODE" ${ABIS:+-PsatniAbis=$ABIS} "$TASK" || exit 1
+        -PsatniVersionName="$VERSION" -PsatniVersionCode="$VERSION_CODE" ${ABIS:+-PsatniAbis=$ABIS} ${POIS:+-PsatniPois=$POIS} "$TASK" || exit 1
 
 # Kaikki APK:t allekirjoitetaan julkaisuavaimella (DEV ja BETA 2026-11-22). Koventaminen (yötesti 23.11.): tarkistetaan
 # allekirjoitus (apksigner verify, varmenteen SHA-256 = julkaisuavain) ja ettei APK ole debuggable; muuten koonti
 # keskeytyy eikä APK:ta kopioida dist/:iin.
 RELEASE_CERT_SHA256=727296764281e20146f999a54636265a799ef4c4a21f3f23f7320c4620b1587d
 BUILT="$CACHE_DIR/build/app/outputs/apk/$APK"
+python3 -c "import sys, zipfile; print(*zipfile.ZipFile(sys.argv[1]).namelist(), sep=chr(10))" "$BUILT" | sed -n 's#^assets/##p' | python3 aani_lataukset.py tarkista - $DEV_FLAG || exit 1
 CHECK=$(docker run --rm -v "$(dirname "$BUILT")":/apk:ro satni-fst-android-build sh -c \
     "BT=\$(ls -d /opt/android-sdk/build-tools/* | sort -V | tail -1); \$BT/apksigner verify --print-certs /apk/$(basename "$BUILT") && \$BT/aapt dump badging /apk/$(basename "$BUILT") | grep -c application-debuggable" 2>&1)
 if ! echo "$CHECK" | grep -qi "certificate SHA-256 digest: $RELEASE_CERT_SHA256"; then
