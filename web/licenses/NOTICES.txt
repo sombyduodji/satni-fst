@@ -722,6 +722,8 @@ Pictures of the picture games (web/kuvat/peli/) and menus (web/kuvat/osiot/)
   Made for the app with the image model Z-Image-Turbo (Tongyi-MAI)
   Licence of the model: Apache License 2.0 (Apache-2.0.txt)
   Source: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo
+  The picture puuttuva.webp was put together and partly recoloured by a script
+  from parts drawn with the same model.
   The app doesn't include the model.
 
 ONNX Runtime 1.32.0 for Android (runs the PaddleOCR models), built from source

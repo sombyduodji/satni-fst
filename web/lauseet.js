@@ -148,7 +148,29 @@ const lauseKey = (dir) => (dir === "sme" ? "satni-lause-sme" : settings.uiLang =
 function lauseSavePrev(dir, text) {
   if (text && text.trim()) try { localStorage.setItem(lauseKey(dir) + "-prev", text); } catch (e) { /* yksityinen tila */ }
 }
+// Tyhjän sivun esimerkit. Kaksi ensimmäistä ovat Sanastojen tarkistettuja rivejä, joille kääntäjä antaa molempiin suuntiin
+// saman lauseen kuin sanasto (testi: julkaisutestit/pelisivu-1.7.0/lausesivu.py); kolmas on käyttäjän valitsema (30.12.).
+const LAUSE_ESIM = {
+  se: ["Gos don orut?", "Mus leat dušše guokte máná.", "In oaidnán bohccuid ikte."],
+  fi: ["Missä sinä asut?", "Minulla on vain kaksi lasta.", "En nähnyt poroja eilen."],
+  nb: ["Hvor bor du?", "Jeg har bare to barn.", "Jeg så ikke reinen i går."],
+  en: ["Where do you live?", "I have only two children.", "I didn't see the reindeer yesterday."],
+};
+function lauseEsim() {
+  const el = $("lause-esim"), input = $("lause-input"); if (!el) return;
+  el.hidden = !!input.value.trim();
+  if (el.hidden) return;
+  const k = lauseDir() === "sme" ? "se" : LAUSE_ESIM[settings.uiLang] ? settings.uiLang : "en", ul = el.querySelector("ul");
+  if (ul.dataset.k !== k) { ul.dataset.k = k; ul.innerHTML = LAUSE_ESIM[k].map((x) => `<li><button type="button" lang="${k}"><span>${esc(x)}</span>${typeof MV_NUOLI === "string" ? MV_NUOLI : ""}</button></li>`).join(""); }
+}
+// Kentän teksti ohjelmasta (esimerkki, edellinen lause) kuin kirjoitettuna
+function lauseAseta(text) {
+  const input = $("lause-input");
+  input.value = text.slice(0, lauseMax()); input.dataset.dir = lauseDir();
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}
 function lausePrevShow() {
+  lauseEsim();
   const row = $("lause-prev"), input = $("lause-input");
   if (!row || !input) return;
   let p = "";
@@ -182,6 +204,7 @@ function renderLauseNb(force) {
   $("lause-chips").innerHTML = out ? lauseNbLast.map((x, i) => `<button type="button" class="lause-chip lnb-chip${x.cands.length > 1 ? "" : " one"}" data-nb="${i}">` +
     `<span class="lc-fin" lang="${en ? "en" : "nb"}">${esc(!text.includes(x.raw) && LAUSE_PLACE_RAW.get(x.raw) || x.raw)}</span><span class="lc-sme" lang="se">${esc((x.mod || "").toLowerCase() + x.chosen.sme_lemma)}</span>` +
     `<span class="lc-base">${esc(x.cands.length > 1 ? t("lauseNbAlts", x.cands.length - 1) : "")}</span></button>`).join("") : "";
+  $("lause-sanat").hidden = !$("lause-chips").firstChild;
   try { localStorage.setItem(lauseKey("fi"), text); } catch (e) { /* yksityinen tila */ }
 }
 function renderLauseDir() {
@@ -189,7 +212,10 @@ function renderLauseDir() {
   lausePrevShow();
   $("lause-dir").hidden = !fi;
   if (d !== "sme" && $("lause-go-row")) $("lause-go-row").hidden = true;
-  for (const b of $("lause-dir").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.dir === d));
+  const [a, b] = t(d === "sme" ? "lauseDirSme" : "lauseDirFi").split(" → "), sw = $("lause-swap");
+  $("lause-from").textContent = a; $("lause-to").textContent = b;
+  sw.dataset.dir = d === "sme" ? "fi" : "sme"; sw.title = t("lauseDirLabel"); sw.setAttribute("aria-label", t("lauseSwap", a, b));
+  lauseEsim();
   $("lause-hint").textContent = t(d === "fi" ? "lauseHint" : "lauseHintSme");
   $("lause-input").placeholder = t(d === "fi" ? "lausePlaceholder" : "lausePlaceholderSme");
   $("lause-input").lang = d === "fi" ? (settings.uiLang === "nb" ? "nb" : settings.uiLang === "en" ? "en" : "fi") : "se";
@@ -264,7 +290,7 @@ function lauseCancel(silent) {
   if (busy && $("lause-input").value.trim()) { $("lause-view").classList.add("lause-stale"); $("lause-go-row").querySelector("span").textContent = t("lauseCancelled"); $("lause-go-row").hidden = false; lause.goText = $("lause-input").value; }
 }
 // Edellinen valmis käännös (suunta, kieli, teksti ja näkymän HTML) näytetään heti avattaessa
-const LAUSE_ENGINE = 92;  // kasvata, kun käännössäännöt muuttuvat: tallennettu vanha käännös ei saa jäädä näkyviin
+const LAUSE_ENGINE = 97;  // kasvata, kun käännössäännöt muuttuvat: tallennettu vanha käännös ei saa jäädä näkyviin
 const lauseCacheKey = (dir, text) => `${LAUSE_ENGINE}\u0000${dir}\u0000${settings.uiLang}\u0000${settings.lang}\u0000${text}`;
 function lauseCacheSave() {
   const dir = lauseDir(), text = $("lause-input").value;
@@ -1184,6 +1210,14 @@ function lauseParse(text) {
     if (/^tuk(i|in|it|imme)$/.test(w) && /(?:^| )(reikä|reiän|reiät|vuodon|vuoto|aukko|aukon)(?: |$)/.test(sent)) pickBase("tukkia", start && w === "tuki" ? /^Imprt/ : w === "tuki" ? /./ : /^Prt/);
     if (/^sovi(n|t|mme|tte)$/.test(w) && /(?:^| )(siitä|tapaami|kokou|treffi|hinnasta|asiasta|ajan|ajasta|riidan|riitamme|riitani)/.test(sent) && !/(?:^| )(huomenna|nyt|pian)(?: |$)/.test(sent)) pickBase("sopia", /^Prt/);
   });
+  // En lukenut (kirjaa): kieltoverbin jälkeen partisiippi, ei adjektiivi; kirjaa on kirja, ei kirjata
+  tokens.forEach((t, i) => {
+    if (t.word === "pieni" && t.pick?.pos === "V") { const a = t.analyses.find((x) => x.pos === "A"); if (a) t.pick = a; return; }  // pieni punainen talo: ei pieniä-verbi
+    if (!/^luken(ut|eet)$/.test(t.word || "") || t.pick?.pos === "V") return;
+    const k = tokens.slice(Math.max(0, i - 4), i), v = t.analyses.find((a) => a.pos === "V" && /^PrfPrc/.test(a.cell || "")) || (t.word === "lukeneet" && { base: "lukea", pos: "V", cell: "PrfPrc" }), n = tokens[i + 1];
+    if (!v || (t.word === "lukeneet" ? !k.some((x) => x.neg || x.pick?.base === "olla") : !k.some((x) => x.neg) || k.some((x) => /^(ole|olisi|ollut)$/.test(x.word || "")))) return;
+    t.pick = v; const kn = n?.word === "kirjaa" && !t.punct && n.analyses?.find((a) => a.base === "kirja" && a.cell === "Sg+Par"); if (kn) n.pick = kn;
+  });
   // Syö! ja Istu ja syö = käsky, ei 3. persoona (Bora!, ennen "Borrá!")
   tokens.forEach((t, i) => {
     if (t.pick?.cell !== "Prs+Sg3" || t.clitic || tokens.some((x) => /\?/.test(x.punct || ""))) return;
@@ -1591,7 +1625,7 @@ function lauseCommon(t, tokens) {
       if (/^(ovat|olivat)$/.test(w) && /^sekä [^,]+ että /.test(s)) { t.pickWas = t.pick; t.pick = null; return form(t, w === "ovat" ? "leat" : "ledje"); }
       if (w === "maksaa" && b === "maksaa" && /(?:^| )(syön|syöt|syö|syömme|syötte|syövät|söin|söit|söimme|söitte|söivät|syödä|syönyt|syöneet|paistan|paistoin|paistaa|ostin|ostan)(?: [\p{L}]+)? maksaa(?: |$)/u.test(s) && !/(?:^| )(paljonko|mitä|kuinka) /.test(s)) { t.pickWas = t.pick; t.pick = null; return form(t, "vuoivasa"); }
       { const k = { __proto__: null, viittasi: "seavvit", viitasin: "seavvit", viittaa: "seavvit" }[w]; if (k && /^(minulle|sinulle|hänelle|meille|teille|heille)$/.test(nx)) { t.pickWas = t.pick; t.pick = null; return form(t, up(w === "viitasin" ? "sevven" : w === "viittasi" ? "sevii" : "seavvá")); } }
-      if (/^(Prs|Prt)\+Pl1$/.test(t.pick?.cell || "") && !t.neg && /(?:^| )minä (ja|että) sinä \S+mme(?: |$)/.test(s)) t.forceTag = `Ind+${t.pick.cell.slice(0, 3)}+Du1`;
+      if (/^(Prs|Prt)\+Pl1$/.test(t.pick?.cell || "") && !t.neg && /(?:^| )(?:minä (?:ja|että) (?:sinä|hän|isä|äiti|isäni|äitini|veljeni|siskoni|vaimoni|mieheni|ystäväni)|(?:sinä|hän|isä|äiti|isäni|äitini|veljeni|siskoni|vaimoni|mieheni|ystäväni) (?:ja|että) minä) \S+mme(?: |$)/.test(s)) t.forceTag = `Ind+${t.pick.cell.slice(0, 3)}+Du1`;
       if (/^jahta(si|sivat|a|avat)$/.test(w)) return form(t, { jahtasi: "doarridii", jahtasivat: "doarridedje", jahtaa: "doarrida", jahtaavat: "doarridit" }[w]);
       if (w === "alusta" && /^(loppuun|asti|saakka|lähtien)$/.test(nx)) return form(t, up(nx === "loppuun" ? "álggus" : "álggu"));
       if (w === "ajan" && /^(vuoden|viikon|kuukauden|päivän|tunnin|minuutin|hetken)$/.test(pv) && !tokens.some((x) => x !== t && /^(Prs|Prt|Cond)/.test(x.pick?.cell || "") && x.pick?.pos === "V")) { t.pickWas = t.pick; t.pick = null; return form(t, "áiggi"); }
@@ -1603,6 +1637,20 @@ function lauseCommon(t, tokens) {
       if (w === "muut" && pv === "kuin") return form(t, "earát");
       if (w === "ajan" && b !== "ajaa" && /(?:^| )(mieluummin|ennemmin|enemmän) kuin ajan$/.test(s.trim())) { t.pickWas = t.pick; t.pick = null; return form(t, "vuoján"); }
       if (w === "mieluummin" && nx === "kuin") return form(t, up("baicca"));
+      // Pienet viat (29.12.): Mieluummin kahvia kuin teetä, viitata, ennen nukkumaanmenoa, loppuunmyyty, eräänä päivänä, auki koko vuoden, matikan koe
+      if (w === "mieluummin" && ti === 0 && !tokens.some((x) => x.pick?.pos === "V" || x.neg)) for (const x of tokens) if (x.pick?.pos === "N" && /\+Par$/.test(x.pick.cell || "") && !x.fix) x.forceTag = x.pick.cell.replace("Par", "Acc");
+      { const V = { __proto__: null, viittasi: ["čujuhii", "sevii"], viittasivat: ["čujuhedje", "sevve"], viittaa: ["čujuha", "seavvá"], viittaavat: ["čujuhit", "sevvet"], viittaan: ["čujuhan", "sevven"], viittasin: ["čujuhin", "sevven"] }[w];
+        if (V && !t.neg) { const r = lauseClause(tokens, ti).filter((x) => tokens.indexOf(x) > ti), ill = r.find((x) => /^(Sg|Pl)\+Ill$/.test(x.pick?.cell || "") && x.pick.pos === "N") || r.find((x) => /^(siihen|tähän|tuohon|niihin|näihin|minuun|sinuun|häneen|meihin|teihin|heihin|kirjaan)$/.test(x.word || ""));
+          const who = /^(minua|sinua|häntä|meitä|teitä|heitä)$/.test(nx) && /maan$|mään$/.test(tokens[ti + 2]?.word || "") && /^sev[iv]/.test(V[1]) || /^(minut|sinut|hänet|meidät|teidät|heidät)$/.test(nx) && /^luokse/.test(tokens[ti + 2]?.word || "");
+          if (who || ill && !/^(kädellä|kädellään|minua|sinua|häntä|meitä|teitä|heitä)$/.test(nx)) { t.pickWas = t.pick; t.pick = null; t.px = null; return form(t, up(who ? V[1] : V[0])); } } }
+      if (w === "kirjaan" && t.pick?.pos === "V" && /(?:^| )(viittaa|viittaan|viittasi|viittasin|viittaavat|viittasivat) /.test(s)) { t.pickWas = t.pick; t.pick = null; t.px = null; return form(t, "girjái"); }
+      // Lähetin sen postissa = poastta mielde (Kirje on postissa, tuli postissa ennallaan)
+      if (/^(postissa|postilla)$/.test(w) && /(?:^| )(lähet(än|ät|ämme|ätte|in|it|imme|itte|ä|tää|ti|ivät|tävät|etään|ettiin|etty|tänyt|täneet|tää)) /.test(s)) return form(t, "poastta mielde");
+      if (/^kannettav(?:a|an|aa|at|ia|ien|assa|asta|alla|alta|alle|aan|issa|illa)$/.test(w) && tokens[ti + 1]?.pick?.base === "tietokone") { lauseUse(tokens[ti + 1], "mátkedihtor", "N"); return form(t, ""); }
+      if (w === "nukkumaanmenoa" && pv === "ennen") return form(t, "nohkkama");
+      if (/^loppuunmyy(ty|tyjä|dyt|tynä)$/.test(w) && ti > 0 && /(?:^| )(on|ovat|oli|olivat|olleet|ollut|ole) /.test(s)) { const l = tokens.slice(0, ti).find((x) => /^(lippu|liput|lipun)$/.test(x.word || "")); if (l) form(l, tokens.indexOf(l) ? (l.word === "liput" ? "bileahtat" : "bileahtta") : (l.word === "liput" ? "Bileahtat" : "Bileahtta")); return form(t, "vuvdojuvvon lohppii"); }
+      if (w === "eräänä") { const n = { __proto__: null, "päivänä": "beaivve", iltana: "eahkeda", aamuna: "iđida", "yönä": "ija", talvena: "dálvvi", "kesänä": "geasi", "syksynä": "čavčča" }[nx]; if (n) { form(tokens[ti + 1], n); t.name = false; return form(t, up("muhtun")); } }
+      if (t.pick?.base === "matikka" && !/(?:^| )(kala|pyyd|pyys|verko|keit|syö|söi|järv|onk|pilk|sai|made|matee)/.test(s)) lauseUse(t, "matematihkka", "N");
       if (w === "syö" && ti === 0 && /^(ennen|ensin|nyt|hitaasti|rauhassa|kunnolla|lisää)$/.test(nx)) { t.pickWas = t.pick; t.pick = null; return form(t, "Bora"); }
     }
     if (w === "kirkkaasti" && /(?:^| )(loista|paista|valais)/.test(s)) return form(t, "čielgasit"); if (w === "shakissa") return form(t, "šáhkas");
@@ -2223,10 +2271,16 @@ function lauseUsage(tokens) {
       if (jj > 0 && between[jj - 1].wasNom) between = between.slice(jj + 1);
       const plain = between.every((x) => !x.punct && !LAUSE_CONJ.includes(x.word) && x.word !== "kuin" && (x.pick?.pos === "A" || x.pick?.pos === "Pron" || /^(Adv|Pcle)$/.test(x.choice?.pos || "") || /^(vielä|taas|myös|jo|aina|usein|eilen|tänään|huomenna|nyt)$/.test(x.word || "") || /(Gen|All|Abl)$/.test(cellOf(x))));
       const must = before.some((x) => x.pick?.pos === "V" && ["pitää", "täytyä"].includes(x.pick.base));
-      const nounOk = t.pick.pos === "N" || next?.pick?.pos === "N" && cellOf(next) === cellOf(t);
-      if (v && plain && nounOk && !own && !INTR.includes(v.pick.base) && (vc === "Inf" && (must || /^Pl/.test(cellOf(t))) || /^Imprt\+/.test(vc) || (/^(Prs|Prt|Cond)\+(Sg|Pl)[12]$/.test(vc) || /^(Prs|Prt|Cond)\+(Sg|Pl)3$/.test(vc) && /^(hän|he)$/.test(before[vi - 1]?.word || "")) && /^Pl/.test(cellOf(t)))) {
+      const plOnly = (x) => x?.pick?.pos === "N" && cellOf(x) === "Sg+Nom" && lauseFinPlOnly(x.pick.base), isPl = /^Pl/.test(cellOf(t)) || plOnly(t);  // housut, häät, sakset
+      const nounOk = t.pick.pos === "N" || ((q) => q?.pick?.pos === "N" && (cellOf(q) === cellOf(t) || cellOf(t) === "Pl+Nom" && plOnly(q)))((() => { let j = i + 1; while (tokens[j]?.pick?.pos === "A" && !tokens[j].punct && cellOf(tokens[j]) === cellOf(t) && tokens[j + 1]) j++; return tokens[j]?.pick?.pos === "N" ? tokens[j] : next; })());
+      if (v && plain && nounOk && !own && !INTR.includes(v.pick.base) && (vc === "Inf" && (must || isPl) || /^Imprt\+/.test(vc) || (/^(Prs|Prt|Cond)\+(Sg|Pl)[12]$/.test(vc) || /^(Prs|Prt|Cond)\+(Sg|Pl)3$/.test(vc) && /^(hän|he)$/.test(before[vi - 1]?.word || "")) && isPl)) {
         t.pick = { ...t.pick, cell: cellOf(t).replace("Nom", "Gen") };
         t.wasNom = true;
+        // Luin norjalaisten hyvät kirjat: genetiivi nominatiivimuotoisen kohteen edellä on omistaja (substantiivi), ei määrite
+        for (const x of between) if (!x.wasNom && x.pick?.pos === "A" && /l[aä]is(?:t?en)$/.test(x.word || "")) {
+          const n = x.analyses.find((a) => a.pos === "N" && a.cell === cellOf(x)), c = n && lauseCandidates(n.base, "N").filter((y) => y.pos === "N");
+          if (c?.length) { x.pick = n; x.candidates = c; x.choice = c.find((y) => /laš$/.test(y.sme_lemma)) || c[0]; }
+        }
       }
     }
     if (t.word === "uudelleen" && lauseUse(t, "ođđasit", "Adv")) { t.px = null; t.pick = { base: t.word, cell: null, pos: null }; }
@@ -2243,7 +2297,7 @@ function lauseUsage(tokens) {
     if (base === "ystävä" && t.pick.pos === "N") lauseUse(t, "ustit", "N");
     if ((base === "parempi" && t.pick.pos !== "N") || (/^parem[pm]/.test(t.word) && next?.pick?.pos === "N" && cellOf(next).slice(-3) === cellOf(t).slice(-3))) { if (lauseUse(t, "buoret", "A")) fix(t, "buoret"); }
     // koko + substantiivi = olles (koko päivän = olles beaivvi), ei koko "sturrodat"
-    if (t.word === "koko" && next && !next.punct && (next.pick?.pos === "N" && next.pick.cell !== "Sg+Nom" || next.name) && lauseUse(t, "olles", "A")) fix(t, "olles");
+    if (t.word === "koko" && next && !next.punct && (next.pick?.pos === "N" && next.pick.cell !== "Sg+Nom" || next.name) && lauseUse(t, "olles", "A")) fix(t, next.word === "vuoden" && tokens.slice(0, i).some((x) => /^(auki|avoinna)$/.test(x.word || "")) ? "birra" : "olles");
     // varoa jotakin = váruhit + lokatiivi (Varo koiraa = Várut beatnagis; korpus: Várut mastamis, várut heavvaneames; yötyö 10.12.)
     if (base === "varoa" && t.pick.pos === "V") for (const x of after) {
       if (/(^|\+)Par$/.test(cellOf(x)) && ["N", "Pron"].includes(x.pick.pos)) x.forceTag = x.pick.pos === "Pron" && LAUSE_PRONOUN[x.pick.base] ? "Loc" : (cellOf(x).startsWith("Pl") ? "Pl" : "Sg") + "+Loc";
@@ -2846,7 +2900,7 @@ function lauseAttrPos(tokens, i) {
   let j = i + 1; while (tokens[j] && !tokens[j].punct && tokens[j].pick?.pos === "A" && c(tokens[j]) === k && tokens[j + 1]) j++;
   const nx = tokens[j];
   return !!(nx && !nx.punct && nx.pick?.pos === "N" && nx.choice && (c(nx) === k || k === "Pl+Nom" && c(nx) === "Pl+Gen" && (nx.analyses || []).some((x) => x.cell === "Pl+Nom")  // Näin isoimmat talot: kohteen sija vaihdettu vain substantiiviin
-    || lauseFinPlOnly(nx.pick.base) && c(nx).replace(/^Sg/, "Pl") === k));
+    || lauseFinPlOnly(nx.pick.base) && c(nx).replace(/^Sg/, "Pl") === k && (!nx.wasNom || tokens[i].wasNom)));  // saamelaisten uutiset: omistaja, ei määrite
 }
 function lauseSamiTag(tokens, i) {
   const r = lauseSamiTagOf(tokens, i), t = tokens[i];
@@ -2881,9 +2935,10 @@ function lauseSamiTagOf(tokens, i) {
     }
   }
   if (pos === "A" && !/Comp|Superl/.test(cell)) {
-    const nx = tokens.slice(i + 1).find((x) => !x.punct);
+    let nj = i + 1; while (tokens[nj]?.pick?.pos === "A" && !tokens[nj].punct && !tokens[nj - 1].punct && tokens[nj].pick.cell === cell && tokens[nj + 1]?.pick) nj++;  // uudet norjalaiset sukset: ensimmäinenkin on määrite
+    const nx = tokens[nj]?.pick?.pos === "N" ? tokens[nj] : tokens.slice(i + 1).find((x) => !x.punct);
     // vain kun adjektiivi kongruoi substantiivin kanssa (suomessa sama sija ja luku): ei predikatiivia (olla varovaisia tulen kanssa)
-    if (nx?.pick?.pos === "N" && nx.choice && ((nx.pick.cell || "") === cell || lauseFinPlOnly(nx.pick.base) && (nx.pick.cell || "").replace(/^Sg/, "Pl") === cell) && loadWord(t.choice.id).paradigm.has("Attr")) return "Attr";
+    if (nx?.pick?.pos === "N" && nx.choice && ((nx.pick.cell || "") === cell || lauseFinPlOnly(nx.pick.base) && (!nx.wasNom || t.wasNom) && (nx.pick.cell || "").replace(/^Sg/, "Pl") === cell) && loadWord(t.choice.id).paradigm.has("Attr")) return "Attr";
     // Ei Attr-muotoa aineistossa (kuivat vaatteet, sairaan koiran): perusmuoto, ei koskaan objektin päätettä (B170-130)
     // buorre taipuu substantiivin mukana (buori gáldu, buorrin doarjjan)
     if (t.choice.sme_lemma === "buorre" && cell === "Pl+Nom" && nx?.pick?.pos === "N" && nx.pick.cell === "Pl+Gen" && lauseAttrPos(tokens, i)) return "Pl+Acc";  // Luin hyvät uutiset = buriid ođđasiid
@@ -3049,9 +3104,13 @@ function lauseSamiForm0(tokens, i) {
   // (vain paikannimi Sápmi). Valinta sápmi (saamelainen, saamenmaa, saame) tulee yleisyydestä.
   // Ehdokkaiden järjestys (sápmi / sápmelaš) vaihtelee sanakirjan tunnisteiden mukaan (tuonti 2026-12-01), joten sääntö
   // kummallekin; käyttäjän oma valinta (vaihda, Lauseen valikko) pysyy
+  // suomalainen substantiivin edellä ei taivu: suomalaiset autot = suopmelaš biillat, suomalaisille opettajille = suopmelaš oahpaheddjiide
+  if (t.pick?.base === "suomalainen" && t.choice.sme_lemma === "suopmelaš" && !t.punct && !t.smeTag) {
+    const nx = tokens[i + 1]; if (nx?.pick?.pos === "N" && nx.choice && (!nx.wasNom || t.wasNom) && ((nx.pick.cell || "") === (t.pick.cell || "") || lauseFinPlOnly(nx.pick.base) && (nx.pick.cell || "").replace(/^Sg/, "Pl") === t.pick.cell)) return { form: "suopmelaš", base: "suopmelaš", tag: "Attr", exact: true };
+  }
   if (t.pick?.base === "saamelainen" && !t.userChoice && /^(sápmi|sápmelaš)$/.test(t.choice.sme_lemma)) {
     const nx = tokens.slice(i + 1).find((x) => !x.punct);
-    if (nx?.pick?.pos === "N" && nx.choice && (nx.pick.cell || "") === (t.pick.cell || "")) return { form: "sámi", base: "sápmi", tag: "Attr", exact: true };
+    if (nx?.pick?.pos === "N" && nx.choice && (!nx.wasNom || t.wasNom) && ((nx.pick.cell || "") === (t.pick.cell || "") || lauseFinPlOnly(nx.pick.base) && (nx.pick.cell || "").replace(/^Sg/, "Pl") === t.pick.cell)) return { form: "sámi", base: "sápmi", tag: "Attr", exact: true };
     // vain yksikkö: monikossa sámit (Sámit orrot njealji riikkas) on yhtä tavallinen kuin sápmelaččat, ja testilauseiden
     // ihmiskäännökset käyttävät sitä
     const want = /^Pl/.test(t.pick.cell || "") ? "sápmi" : "sápmelaš";
@@ -3282,6 +3341,8 @@ function openLause() {
   }
   input.dataset.dir = dir;
   lauseLimitNote();
+  const yla = $("lause-view").querySelector(".pl-nayttamo");
+  if (!yla.querySelector(".pl-maisema")) yla.insertAdjacentHTML("afterbegin", mvMaisema());
   $("lause-view").hidden = false;
   overlayOpened();  // verkkoversion Takaisin sulkee lauseen (app.js)
   if (!smeTagModel) smeTagLoadModel();
@@ -3335,8 +3396,8 @@ function renderLause() {
   $("lause-chips").innerHTML = tokens.map((tok, i) => {
     if (tok.punct) return "";
     const s = lauseSamiForm(tokens, i);
-    const cls = !tok.known ? "unk" : s && !s.exact ? "approx" : "";
-    return `<button class="lause-chip ${cls}" data-i="${i}"><span class="lc-fin">${esc(tok.raw)}</span>` +
+    const cls = !tok.known ? "unk" : s && !s.exact ? "approx" : "";  // epävarmalla myös merkki, ei vain väri
+    return `<button type="button" class="lause-chip ${cls}" data-i="${i}"><span class="lc-fin">${esc(tok.raw)}${cls === "approx" ? `<span class="lc-m" title="${esc(t("lauseApprox"))}"><span aria-hidden="true">≈</span><span class="sr-only"> (${esc(t("lauseApprox"))})</span></span>` : ""}</span>` +
       (s ? `<span class="lc-sme">${esc(s.form || "–")}</span><span class="lc-base">${esc(s.base)}</span>`
          : `<span class="lc-sme">?</span><span class="lc-base">${esc(t("lauseUnknown"))}</span>`) + "</button>";
   }).join("");
@@ -3347,11 +3408,12 @@ function renderLause() {
   const ready = tokens.some((tok) => !tok.punct && !tok.skip && (tok.neg || tok.name || tok.num || tok.post != null || tok.fix || tok.choice));  // fix ilman sanakirjan vastinetta: huomenta = iđit, vuonna = jagi (yötesti 2026-12-03)
   $("lause-result").hidden = !ready;
   if (ready) $("lause-sme").textContent = lauseSentence(tokens.filter((tok) => !tok.skip));
+  $("lause-sanat").hidden = !$("lause-chips").firstChild;
   $("lause-pop").hidden = true;
 }
 
 function lauseOpenChip(i) {
-  const tok = lause.tokens[i], pop = $("lause-pop");
+  const tok = lause.tokens[i], pop = $("lause-pop"), sama = pop.dataset.i === String(i) && lause.popVal;
   // Vanha siru (lause jäsennettiin uudelleen ennen sirujen piirtoa): ei sanaa tällä paikalla (yötesti 06.12.: kestotestin TypeError)
   if (!tok) { lauseClosePop(); return; }
   let html = "";
@@ -3362,12 +3424,12 @@ function lauseOpenChip(i) {
       ? `<p class="lp-sub">${esc(t("lauseReading"))}</p>` + tok.analyses.map((a, k) =>
           `<label><input type="radio" name="lp-reading" value="${k}"${a === tok.pick ? " checked" : ""}> ${esc(a.base)} · ${esc(lauseCellLabel(a.cell))}</label>`).join("") : "";
     const muoto = lauseMuotoHtml(i) + lauseFormHtml(i);
-    html = lauseHead(`${esc(tok.raw)} = ${esc(tok.pick.base)}${esc(cell)}${tok.clitic ? " + -" + esc(tok.clitic) : ""}`) + muoto + readings +
+    html = lauseHead(`${esc(tok.raw)} = ${esc(tok.pick.base)}${esc(cell)}${tok.clitic ? " + -" + esc(tok.clitic) : ""}`, tok.choice ? lauseSamiForm(lause.tokens, i)?.form : "") + muoto + readings +
       (muoto || readings ? `<p class="lp-sub">${esc(t("lauseSamiWord"))}</p>` : "") +
       tok.candidates.map((c, k) => `<div class="lp-row"><label><input type="radio" name="lp" value="${k}"${c === tok.choice ? " checked" : ""}>` +
         `<span><b>${esc(c.sme_lemma)}</b> <span class="muted small">${esc(c.pos)}</span>` +
         `<span class="lp-gloss">${esc(lauseGloss(c.id))}</span></span></label>` +
-        `<button type="button" class="lp-info" data-k="${k}" aria-label="${esc(t("lauseCheckWord"))}" title="${esc(t("lauseCheckWord"))}">i</button></div>`).join("");
+        `<button type="button" class="lp-info" data-k="${k}" aria-label="${esc(t("lauseCheckWord"))}" title="${esc(t("lauseCheckWord"))}">i</button></div>`).join("") + (tok.choice ? lauseKorttiRivi(tok.choice) : "");
   } else {
     const sug = lauseSuggestions(tok.word);
     html = lauseHead(`${esc(tok.raw)}: ${esc(t("lauseDidYouMean"))}`) +
@@ -3376,8 +3438,12 @@ function lauseOpenChip(i) {
       `<button type="button" class="chip-btn lp-search" data-q="${esc(tok.raw)}">${esc(t("lauseSearchWord", tok.raw))}</button>`;
   }
   pop.innerHTML = html;
-  pop.dataset.i = i;
+  pop.dataset.i = i; delete pop.dataset.nb;
+  pop.setAttribute("aria-label", tok.raw);
   pop.hidden = false;
+  // Valinnan jälkeen valikko piirtyy uudelleen: sama kohta ja sama valinta kohdistettuna
+  if (sama) { pop.scrollTop = sama.y; pop.querySelector(`[name="${sama.nimi}"]:checked, select[name="${sama.nimi}"]`)?.focus({ preventScroll: true }); }
+  lause.popVal = null;
   for (const b of document.querySelectorAll(".lause-chip")) b.classList.toggle("open", Number(b.dataset.i) === i);
 }
 
@@ -3450,7 +3516,8 @@ function lauseGuess(text) {
 function lauseNoteLater(id) {
   const text = $("lause-input").value;
   if (!lauseNbOwn() || !text.trim() || /[áčđŋšŧžæøå]/i.test(text)) { lauseSwitchNote(); return; }
-  setTimeout(() => { if (id === lauseJob && $("lause-input").value === text) lauseSwitchNote(); }, 60);
+  // Vasta, kun kirjoitus on tauolla: arvaus vie hitaalla puhelimella lähes sekunnin (B170-172)
+  setTimeout(() => rauhassa(() => { if (id === lauseJob && $("lause-input").value === text) lauseSwitchNote(); }, 900), 60);
 }
 function lauseSwitchNote() {
   const el = $("lause-switch");
@@ -3463,7 +3530,7 @@ function lauseSwitchNote() {
   }
   el.hidden = !g || g === lauseDir();
   // Väärän suunnan käännös on hölynpölyä (Motorola 18.12.: "Minä vahvenen Helsingissä…"): piiloon, kunnes suunta vaihtuu
-  el.parentElement?.classList.toggle("lause-wrongdir", !el.hidden);
+  $("lause-view").classList.toggle("lause-wrongdir", !el.hidden);
   if (el.hidden) return;
   el.querySelector("span").textContent = t(g === "sme" ? "lauseLooksSme" : "lauseLooksFi");
   const b = el.querySelector("button");
@@ -3479,6 +3546,7 @@ function lauseLimitNote() {
   const el = $("lause-input"), max = lauseMax();
   if (el.maxLength !== max) el.maxLength = max;
   if (el.value.length > max) el.value = el.value.slice(0, max);
+  if ($("lause-count")) $("lause-count").textContent = `${lauseMaxText(el.value.length)} / ${lauseMaxText(max)}`;
   if ($("lause-limit")) { $("lause-limit").textContent = t("lauseLimit", lauseMaxText(max)); $("lause-limit").hidden = el.value.length < max; }
 }
 // Tekstikenttä kasvaa tekstin mukana (pitkä lause ei katkea), enintään 40 % näytön korkeudesta
@@ -3539,15 +3607,36 @@ function lauseFormHtml(i) {
     row("", auto?.form || "", t("lauseAuto")) + opts.map((x) => row(x, formOf(x), lauseCellLabel(x.replace(/^Ind\+/, "")))).join("") + `</select>`;
 }
 
-// Valikon otsikkorivi ja sulkemisrasti
-function lauseHead(html) {
-  return `<div class="lp-top"><p class="lp-head">${html}</p><button type="button" class="lp-close" aria-label="${esc(t("close"))}" title="${esc(t("close"))}">×</button></div>`;
+// Valikon otsikkorivi: saamen muoto lauseessa, sanan tulkinta, kaiutin ja sulkemisrasti
+function lauseHead(html, form = "") {
+  return `<div class="lp-top"><div class="lp-t">${form ? `<b class="lp-muoto" lang="se">${esc(form)}</b>` : ""}<p class="lp-head">${html}</p></div>` +
+    (form ? `<button type="button" class="speak-btn lp-speak" data-say="${esc(form)}" title="${esc(t("listen"))}" aria-label="${esc(`${t("listen")}: ${form}`)}">${SPEAK_ICON}</button>` : "") +
+    `<button type="button" class="lp-close" aria-label="${esc(t("close"))}" title="${esc(t("close"))}">×</button></div>`;
+}
+const lauseKorttiRivi = (c) => `<button type="button" class="lp-kortti" data-id="${c.id}" data-w="${esc(c.sme_lemma)}"><span class="ark-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg></span>` +
+  `<span class="ark-t"><b>${esc(t("lauseFullCard"))}</b><small><span lang="se">${esc(c.sme_lemma)}</span> · ${esc(t("lauseCardAll"))}</small></span>${typeof MV_NUOLI === "string" ? MV_NUOLI : ""}</button>`;
+// Koko sanakortti; takaisin-ele palaa lauseeseen
+function lauseAvaaKortti(id, lemma) {
+  $("lause-card").hidden = true;
+  $("lause-view").hidden = true;
+  search(lemma, Math.max(queryDatabase(lemma).findIndex((r) => r.id === id), 0));
+  lauseReturnHash = location.hash;
 }
 
 // Sanan valikko kiinni: sama sana uudelleen, rasti, tekstikenttä tai tyhjä kohta näkymässä
 function lauseClosePop() {
+  const b = $("lause-pop").contains(document.activeElement) && document.querySelector(".lause-chip.open");
   $("lause-pop").hidden = true;
-  for (const b of document.querySelectorAll(".lause-chip.open")) b.classList.remove("open");
+  for (const x of document.querySelectorAll(".lause-chip.open")) x.classList.remove("open");
+  if (b) b.focus({ preventScroll: true });
+}
+// Napautettu sana jää näkyviin alareunan ikkunan yläpuolelle: sivulle tilaa ikkunan verran ja vieritys tarvittaessa
+function lauseNakyviin() {
+  const view = $("lause-view"), sh = [$("lause-pop"), $("sent-sheet")].find((x) => !x.hidden && view.contains(x));
+  view.style.paddingBottom = sh ? sh.offsetHeight + "px" : "";
+  const b = sh && view.querySelector(".lause-chip.open, .sent-chip.on"); if (!b) return;
+  const k = view.getBoundingClientRect().height / view.offsetHeight || 1, yli = b.getBoundingClientRect().bottom - sh.getBoundingClientRect().top;
+  if (yli > -10) view.scrollBy({ top: yli / k + 12 });
 }
 
 // Saamen sanan lyhyt käännös valikkoon (käyttöliittymän kieli, varalla suomi): galles  mihin kellonaikaan, monelta
@@ -3593,13 +3682,7 @@ function lauseShowCard(i, k) {
   card.onclick = (e) => { if (e.target === card) card.hidden = true; };
   const pick = card.querySelector(".lcard-pick");
   if (pick) pick.onclick = () => { tok.choice = c; card.hidden = true; renderLause(); lauseSave(); lauseOpenChip(i); };
-  card.querySelector(".lcard-open").onclick = () => {
-    card.hidden = true;
-    $("lause-view").hidden = true;
-    const index = queryDatabase(word.sme_lemma).findIndex((r) => r.id === c.id);
-    search(word.sme_lemma, Math.max(index, 0));
-    lauseReturnHash = location.hash;
-  };
+  card.querySelector(".lcard-open").onclick = () => lauseAvaaKortti(c.id, word.sme_lemma);
 }
 
 let lauseReturnHash = null;  // lauseesta avatun sanakortin osoite: takaisin-ele palaa siitä lauseeseen
@@ -3679,6 +3762,9 @@ function bindLause() {
     }
   });
   $("lause-pop").addEventListener("click", (e) => {
+    const say = e.target.closest("[data-say]"), k = e.target.closest(".lp-kortti");
+    if (say) speak(say.dataset.say, say);
+    if (k) { lauseClosePop(); return lauseAvaaKortti(Number(k.dataset.id), k.dataset.w); }
     const b = e.target.closest(".lp-info");
     if (b) lauseShowCard(Number($("lause-pop").dataset.i), Number(b.dataset.k));
     // Tuntematon sana: haku sanakirjasta (esim. saamenkielinen sana tai kirjoitusvirhe); takaisin-ele palaa lauseeseen
@@ -3731,10 +3817,9 @@ function bindLause() {
     let p = "";
     try { p = localStorage.getItem(lauseKey(lauseDir()) + "-prev") || ""; } catch (e) { /* yksityinen tila */ }
     if (!p.trim()) return;
-    const input = $("lause-input");
-    input.value = p.slice(0, lauseMax()); input.dataset.dir = lauseDir();
-    input.dispatchEvent(new Event("input", { bubbles: true }));
+    lauseAseta(p);
   };
+  $("lause-esim").onclick = (e) => { const b = e.target.closest("button"); if (b) { lauseAseta(b.textContent); tapGuard(); } };
   // × tyhjentää lauseen, sanojen valinnat ja tallennetun lauseen; kenttä saa kohdistuksen (näppäimistö auki)
   $("lause-go").onclick = () => {  // Käännä: pitkä teksti tai peruttu käännös; latausmerkki näkyy ennen raskasta käännöstä
     clearTimeout(timer);
@@ -3774,11 +3859,13 @@ function bindLause() {
     const nb = e.target.closest(".lnb-chip");
     if (nb) {
       const x = lauseNbLast[Number(nb.dataset.nb)], pop = $("lause-pop");
-      if (!x || x.cands.length < 2) return;
-      if (!pop.hidden && pop.dataset.nb === nb.dataset.nb) { pop.hidden = true; return; }
-      pop.dataset.nb = nb.dataset.nb;
-      pop.innerHTML = `<p class="muted small">${esc(t("lauseNbPick", x.raw))}</p>` + x.cands.map((c) =>
-        `<button type="button" class="chip-btn lnb-alt" data-id="${c.id}" aria-pressed="${c.id === x.chosen.id}" lang="se">${esc(c.sme_lemma)}</button>`).join(" ");
+      if (!x || x.cands.length < 2 && !x.chosen?.id) return;
+      if (!pop.hidden && pop.dataset.nb === nb.dataset.nb) { lauseClosePop(); return; }
+      pop.dataset.nb = nb.dataset.nb; delete pop.dataset.i;
+      pop.setAttribute("aria-label", x.raw);
+      pop.innerHTML = lauseHead(esc(x.raw), x.chosen.sme_lemma) + (x.cands.length > 1 ? `<p class="lp-sub">${esc(t("lauseNbPick", x.raw))}</p><div class="lp-vaihto">` + x.cands.map((c) =>
+        `<button type="button" class="chip-btn lnb-alt" data-id="${c.id}" aria-pressed="${c.id === x.chosen.id}" lang="se">${esc(c.sme_lemma)}</button>`).join("") + `</div>` : "") + (x.chosen.id ? lauseKorttiRivi(x.chosen) : "");
+      for (const b of document.querySelectorAll(".lause-chip")) b.classList.toggle("open", b === nb);
       pop.hidden = false;
       return;
     }
@@ -3790,6 +3877,10 @@ function bindLause() {
     else lauseOpenChip(i);
   };
   $("lause-input").addEventListener("focus", lauseClosePop);
+  // Näppäimistöllä avattu valikko saa kohdistuksen; tila sivun alareunaan valikon mukaan
+  $("lause-chips").addEventListener("click", (e) => { if (!e.detail && !$("lause-pop").hidden) $("lause-pop").focus({ preventScroll: true }); });
+  const mo = new MutationObserver(lauseNakyviin);
+  for (const x of [$("lause-pop"), $("sent-sheet")]) mo.observe(x, { attributes: true, attributeFilter: ["hidden"], childList: true });
   $("lause-pop").addEventListener("click", (e) => {
     const a = e.target.closest(".lnb-alt");
     if (!a || !lauseNbOwn()) return;
@@ -3804,6 +3895,7 @@ function bindLause() {
   });
   $("lause-pop").onchange = (e) => {
     const t = lause.tokens[Number($("lause-pop").dataset.i)], r = e.target;
+    lause.popVal = { y: $("lause-pop").scrollTop, nimi: r.name };
     if (r.name === "lp-form") {
       t.smeTag = r.value || null;
       renderLause();

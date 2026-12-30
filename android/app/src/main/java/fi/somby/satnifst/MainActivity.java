@@ -159,16 +159,19 @@ public class MainActivity extends Activity {
         // ja käyttäjän paikka (restoreState) jäi palauttamatta. Viimeisimmistä avattu tai palautettu ikkuna ei jaa uudelleen.
         boolean fresh = savedInstanceState == null
                 && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0;
-        String shared = fresh ? sharedText(getIntent()) : null;
-        boolean voices = fresh && voicesFile(getIntent());
-        pendingFile = fresh && !voices ? fileText(getIntent()) : null;
+        pendingPhoto = fresh && sharedPhoto(getIntent());
+        String shared = fresh && !pendingPhoto ? sharedText(getIntent()) : null;
+        boolean voices = fresh && !pendingPhoto && voicesFile(getIntent());
+        pendingFile = fresh && !pendingPhoto && !voices ? fileText(getIntent()) : null;
+        // Sivu ei silloin avaa painiketta, jota napautettiin käynnistyksen aikana (web/alku.js)
+        boolean opens = pendingPhoto || voices || pendingFile != null;
         // Sivu ladataan vasta, kun verkkorajaus on voimassa (muuten ensimmäinen kysely ehtii ulos)
         guardNetwork(() -> {
             if (isFinishing() || isDestroyed()) return;
             if (shared != null) {
                 web.loadUrl(START_URL + "?text=" + Uri.encode(shared));
             } else if (savedInstanceState == null) {
-                web.loadUrl(START_URL);
+                web.loadUrl(START_URL + (opens ? "?avaus" : ""));
             } else if (web.restoreState(savedInstanceState) == null) {
                 // Koko tila jäi pois (liian iso, pitkä istunto): ainakin sama sivu (#/sana/...) takaisin (puhelintesti 18.12.)
                 String last = savedInstanceState.getString(STATE_URL);
@@ -232,6 +235,11 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        if (sharedPhoto(intent)) {
+            if (pageReady) openPhoto();
+            else pendingPhoto = true;
+            return;
+        }
         if (voicesFile(intent)) return;  // kopioidaan taustalla, sivu avaa sen kun kopio on valmis
         String file = fileText(intent);
         if (file != null) {
@@ -245,6 +253,40 @@ public class MainActivity extends Activity {
         String text = JSONObject.quote(shared);
         web.evaluateJavascript("window.openShared ? openShared(" + text + ")"
                 + " : location.replace('index.html?text=' + encodeURIComponent(" + text + "))", null);
+    }
+
+    /** Jaettu kuva odottaa sivun latausta (sivu kertoo itse, milloin luku voi alkaa: Ocr.readShared). */
+    private boolean pendingPhoto;
+    private boolean photoMany;
+
+    /** Kuva jaettiin toisesta sovelluksesta (SEND tai SEND_MULTIPLE, tyyppi image/*): osoite talteen Ocr:lle. Tyyppi ratkaisee:
+     *  teksti, jonka mukana on kuva (text/plain), haetaan tekstinä kuten ennenkin. Vain toisen sovelluksen content-osoite kelpaa;
+     *  muusta tulee ilmoitus. Lähettäjän antamaa tiedostonimeä tai polkua ei käytetä. */
+    private boolean sharedPhoto(Intent intent) {
+        if (intent == null || intent.getType() == null || !intent.getType().toLowerCase(java.util.Locale.ROOT).startsWith("image/")) return false;
+        boolean many = Intent.ACTION_SEND_MULTIPLE.equals(intent.getAction());
+        if (!many && !Intent.ACTION_SEND.equals(intent.getAction())) return false;
+        Uri u = null;
+        photoMany = false;
+        try {
+            if (many) {
+                java.util.ArrayList<?> list = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+                if (list != null && !list.isEmpty() && list.get(0) instanceof Uri) u = (Uri) list.get(0);
+                photoMany = list != null && list.size() > 1;
+            } else {
+                Object o = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+                if (o instanceof Uri) u = (Uri) o;
+            }
+            if (u == null && intent.getClipData() != null && intent.getClipData().getItemCount() > 0) u = intent.getClipData().getItemAt(0).getUri();
+        } catch (RuntimeException e) {
+            u = null;  // vioittunut intentti
+        }
+        ocr.offer(foreignUri(u) ? u : null);
+        return true;
+    }
+
+    private void openPhoto() {
+        web.evaluateJavascript("window.ocrShared && ocrShared(" + photoMany + ")", null);
     }
 
     /** Omien listojen tiedosto (.satni), joka avattiin tai jaettiin sovellukseen: sivu avaa sen, kun se on ladattu. */
@@ -795,6 +837,10 @@ public class MainActivity extends Activity {
         public void onPageFinished(WebView view, String url) {
             pageReady = true;
             showVersion(view);
+            if (pendingPhoto) {
+                pendingPhoto = false;
+                openPhoto();
+            }
             if (pendingFile != null) {
                 openListFile(pendingFile);
                 pendingFile = null;
@@ -849,6 +895,8 @@ public class MainActivity extends Activity {
 
     /** Tilarivi ja navigointipalkki sovelluksen omalla teemalla (25.12., Samsung: tumma sovellus vaaleassa puhelimessa jätti
      *  ylä- ja alareunaan valkoiset palkit; järjestelmän teeman vaihto sovelluksen ollessa auki samoin). */
+    private Integer barColor;  // sivun yläreunan väri (setBarColor); null = teeman oma
+
     private void applyBars() {
         String theme = getPreferences(MODE_PRIVATE).getString(PREF_THEME, "auto");
         android.content.res.Configuration conf = new android.content.res.Configuration(getResources().getConfiguration());
@@ -858,17 +906,23 @@ public class MainActivity extends Activity {
         conf.uiMode = (conf.uiMode & ~mask) | (dark ? android.content.res.Configuration.UI_MODE_NIGHT_YES
                 : android.content.res.Configuration.UI_MODE_NIGHT_NO);
         android.content.Context themed = createConfigurationContext(conf);
-        int top = themed.getColor(R.color.topbar), bottom = themed.getColor(R.color.background);
+        int bottom = themed.getColor(R.color.background), top = barColor != null ? barColor : bottom;  // ennen sivua ei erillistä palkkia
         if (statusBar != null) statusBar.setBackgroundColor(top);
+        if (web != null) web.setBackgroundColor(bottom);  // ei valkoista välähdystä ennen sivua, kun sovellus on tumma ja puhelin vaalea
         android.view.Window w = getWindow();
         w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(bottom));
-        w.setStatusBarColor(top);
+        // Android 15+ piirtää sovelluksen reunasta reunaan, eikä palkkien värin asetus tee mitään: tausta tulee statusBarista ja
+        // ikkunan taustaväristä (Google Playn suositus 28.12.)
+        if (Build.VERSION.SDK_INT < 35) w.setStatusBarColor(top);
         View decor = w.getDecorView();
-        int flags = decor.getSystemUiVisibility(), light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        // Tilarivin kuvakkeet taustan kirkkauden mukaan, navigointipalkin kuvakkeet teeman mukaan
+        double lum = 0.299 * android.graphics.Color.red(top) + 0.587 * android.graphics.Color.green(top) + 0.114 * android.graphics.Color.blue(top);
+        int flags = decor.getSystemUiVisibility(), status = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR, light = 0;
+        flags = lum < 140 ? flags & ~status : flags | status;
         if (Build.VERSION.SDK_INT >= 26) {  // vanhemmissa navigointipalkin kuvakkeet ovat aina valkoisia
-            light |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-            w.setNavigationBarColor(bottom);
-        }
+            light = View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            if (Build.VERSION.SDK_INT < 35) w.setNavigationBarColor(bottom);
+        } else w.setNavigationBarColor(dark ? bottom : 0xFF171E27);  // tumma palkki valkoisille painikkeille (B170-199)
         decor.setSystemUiVisibility(dark ? flags & ~light : flags | light);
     }
 
@@ -891,6 +945,18 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (t.equals(getPreferences(MODE_PRIVATE).getString(PREF_THEME, "auto"))) return;
                 getPreferences(MODE_PRIVATE).edit().putString(PREF_THEME, t).apply();
+                applyBars();
+            });
+        }
+
+        /** Tilarivin väri: sivun yläreunan väri "#rrggbb" (app.js: tilarivi). */
+        @android.webkit.JavascriptInterface
+        public void setBarColor(String color) {
+            if (color == null || !color.matches("#[0-9a-f]{6}")) return;
+            int c = android.graphics.Color.parseColor(color);
+            runOnUiThread(() -> {
+                if (barColor != null && barColor == c) return;
+                barColor = c;
                 applyBars();
             });
         }

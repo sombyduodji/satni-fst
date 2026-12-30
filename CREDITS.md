@@ -309,7 +309,8 @@ Downloaded by [`hae_lahteet.sh`](hae_lahteet.sh) from the publishers' own addres
   - Base map (`web/kartta-pohja.json`), simplified and combined: Norway: [N250 Kartdata](https://kartkatalog.geonorge.no/metadata/442cae64-b447-478d-b384-545bc1d9ab48), © Kartverket, CC BY 4.0. Northern Finland: Yleiskartta 1:250 000 (2025), © Maanmittauslaitos / National Land Survey of Finland, CC BY 4.0. Elsewhere: [Natural Earth](https://www.naturalearthdata.com/) 1:10m (public domain).
 - **Place stories on the map** (`web/kartta-tarinat.json`): written for this app. The facts come from *Suomalainen paikannimikirja* and
   *Kielikello* (Institute for the Languages of Finland), *Store norske leksikon*, *Lokalhistoriewiki*, *Wikipedia*, *Explore Utsjoki*,
-  the municipality of Utsjoki and *Jokkmokks marknad*. Each story names its own sources. No text is copied from them.
+  the municipality of Utsjoki, *Jokkmokks marknad*, *Sametinget*, *Länsstyrelsen Norrbotten*, UNESCO's Memory of the World programme and
+  *Barents Observer*. Events come from the organisers' own pages, which the cards link to. Each story names its own sources. No text is copied from them.
 
 ## Norwegian inflection — Norsk ordbank, CC BY
 
@@ -409,9 +410,12 @@ are the same as in the Máhtte learning game. The spoken feedback for weekdays, 
 Divvun's speech synthesis, voices Biret, Máhtte and Sunná (the game plays the voice chosen in the settings), with Divvun's permission. The topic games also play the North Sámi word itself from the bundled
 single-word clips (see Spoken word lists).
 
-The 137 pictures (animals, food, home and clothes) of the picture games (`web/kuvat/peli/`) and the 196 topic and heading pictures of the menus
+The 137 pictures (animals, food, home and clothes) of the picture games (`web/kuvat/peli/`) and the 207 topic and heading pictures of the menus
 (`web/kuvat/osiot/`) were made for the app with the image model
 [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (Tongyi-MAI, Apache-2.0). The app doesn't include the model.
+The picture of *Missing word* was put together and partly recoloured by a script from parts drawn with the same model.
+The Sámi flag in two of them (*Sámi National Day*, *The day and the flag*) is not made with a model: it is drawn from the
+Sámi Parliament's official measurements and colours. The flag was designed by Astrid Båhl.
 
 The clock game and the clock times in listening practice ([`kello.py`](kello.py), `web/data/kello.json`) use the North
 Sámi time expressions of GiellaLT's clock transducer in lang-sme (`transcriptor-clock-digit2text`, GPL-3.0): *beal

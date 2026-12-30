@@ -64,8 +64,8 @@ import java.util.concurrent.Executors;
  *
  * Paddle (2026-12-23): ML Kitin tuloksen jälkeen sama kuva luetaan PaddleOCR PP-OCRv6 small -mallilla (PaddleOcr,
  * Apache-2.0; ONNX Runtime, MIT) omassa säikeessään, ja tulos palaa funktiolle ocrPaddleResult({serial, words}) samassa
- * muodossa kuin ML Kitin sanat. Web-näkymä yhdistää lukijat: saamessa Paddle ensin ja ML Kit varalla, suomessa ja
- * norjassa päinvastoin; sen jälkeen Tesseract lukee yhä tuntemattomat (ocr-tutkimus 23.12.: Yle pohjoissaame
+ * muodossa kuin ML Kitin sanat. Web-näkymä yhdistää lukijat: Paddle ensin ja ML Kit varalla (suomessa,
+ * norjassa ja englannissa 29.12. alkaen, B170-173); sen jälkeen Tesseract lukee yhä tuntemattomat (ocr-tutkimus 23.12.: Yle pohjoissaame
  * 87,0 -> 89,0 %, koltta 53,6 -> 56,6 %, suomi 78,2 -> 81,3 %). Mallit assets/paddle (31 Mt), ladataan ensimmäisellä
  * kerralla ja vapautetaan minuutin käyttämättömyyden jälkeen.
  *
@@ -184,11 +184,12 @@ final class Ocr {
         }
         // Kuva valittu: lukemisen animaatio alkaa vasta nyt, ei valitsimen takana (käyttäjä 24.12.)
         send("null", "ocrPicked");
+        shareId++;  // vanha jaetun kuvan luku ei enää kelpaa
         worker.execute(() -> {
             Bitmap bitmap;
             try {
                 bitmap = load(uri);
-            } catch (IOException | RuntimeException e) {
+            } catch (IOException | RuntimeException | OutOfMemoryError e) {
                 last = null;
                 sendError("image");
                 return;
@@ -196,6 +197,111 @@ final class Ocr {
             recognize(bitmap, true);
         });
         return true;
+    }
+
+    /** Toisesta sovelluksesta jaettu kuva (1.7.0): osoite odottaa, kunnes sivu on valmis lukemaan (readShared). null = kelvoton. */
+    private Uri offered;
+    private boolean offerWaits;
+    /** Jaetun kuvan järjestysnumero: uudempi kuva tai aikaraja hylkää vanhan luvun. */
+    private volatile int shareId;
+    private static final long SHARE_TIMEOUT_MS = 30_000;
+    /** Tiedoston enimmäiskoko ja kuvapisteet ennen purkamista (suurimmat puhelinkamerat noin 200 Mpx). */
+    private static final long SHARE_MAX_BYTES = 100_000_000L, SHARE_MAX_PIXELS = 250_000_000L;
+
+    void offer(Uri uri) {
+        offered = uri;
+        offerWaits = true;
+    }
+
+    /** Sivu (app.js ocrShared): Kuva on auki, luku voi alkaa. Tiedosto luetaan suoraan, kopiota ei tehdä. Hidas lähettäjä
+     *  (pilvikuva) lukee omassa säikeessään, ettei se estä seuraavaa kuvaa. */
+    @JavascriptInterface
+    public void readShared() {
+        activity.runOnUiThread(() -> {
+            if (!offerWaits) return;  // kuva on jo otettu luettavaksi
+            offerWaits = false;
+            Uri uri = offered;
+            offered = null;
+            int id = ++shareId;
+            if (uri == null) {
+                sharedError(id, "sharedBad");
+                return;
+            }
+            send("null", "ocrPicked");
+            main.postDelayed(() -> sharedError(id, "sharedGone"), SHARE_TIMEOUT_MS);
+            Thread reader = new Thread(() -> {
+                Bitmap bitmap = null;
+                String error = null;
+                try {
+                    bitmap = load(uri, true);
+                } catch (TooBigException | OutOfMemoryError e) {
+                    error = "sharedBig";
+                } catch (java.io.FileNotFoundException | SecurityException e) {
+                    error = "sharedGone";
+                } catch (IOException | RuntimeException e) {
+                    error = "sharedBad";
+                }
+                Bitmap photo = bitmap;
+                String fault = error;
+                main.post(() -> {
+                    if (id != shareId || worker.isShutdown()) return;
+                    if (fault != null) {
+                        sharedError(id, fault);
+                        return;
+                    }
+                    shareId++;  // aikaraja ei enää koske
+                    worker.execute(() -> recognize(photo, true));
+                });
+            }, "photo-share");
+            reader.setDaemon(true);
+            reader.start();
+        });
+    }
+
+    private void sharedError(int id, String error) {
+        if (id != shareId) return;
+        shareId++;
+        last = null;
+        sendError(error);
+    }
+
+    private static final class TooBigException extends IOException { }
+
+    /** Lukee enintään SHARE_MAX_BYTES tavua: lähettäjän ilmoittamaan kokoon ei luoteta. */
+    private static final class LimitedStream extends java.io.FilterInputStream {
+        private long left = SHARE_MAX_BYTES;
+        boolean over;
+
+        LimitedStream(InputStream in) { super(in); }
+
+        @Override public int read() throws IOException {
+            check();
+            int b = super.read();
+            if (b >= 0) left--;
+            return b;
+        }
+
+        @Override public int read(byte[] b, int off, int len) throws IOException {
+            check();
+            int n = super.read(b, off, len);
+            if (n > 0) left -= n;
+            return n;
+        }
+
+        @Override public long skip(long n) throws IOException {
+            check();
+            long k = super.skip(n);
+            left -= k;
+            return k;
+        }
+
+        @Override public boolean markSupported() { return false; }
+
+        private void check() throws IOException {
+            if (left > 0) return;
+            over = true;
+            throw new TooBigException();
+        }
     }
 
     /** Vain kehitysversiossa (debuggable): kuvatiedosto sovelluksen omasta kansiosta (Android/data/…/files/ocrbench)
@@ -279,9 +385,11 @@ final class Ocr {
             recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
         }
         recognizing = true;
+        int share = shareId;
         recognizer.process(InputImage.fromBitmap(bitmap, 0))
                 .addOnSuccessListener(worker, text -> {
                     recognizing = false;
+                    if (share != shareId) return;  // uusi kuva tuli lukemisen aikana
                     int turn = autoRotate ? uprightTurn(text) : 0;
                     if (turn != 0) {
                         recognize(rotated(bitmap, turn), false);
@@ -297,7 +405,7 @@ final class Ocr {
                 })
                 .addOnFailureListener(worker, e -> {
                     recognizing = false;
-                    sendError("ocr");
+                    if (share == shareId) sendError("ocr");
                 });
     }
 
@@ -337,10 +445,19 @@ final class Ocr {
 
     /** Kuva pienennettynä (pidempi sivu enintään MAX_SIDE) ja EXIF-tiedon mukaan oikein päin käännettynä. */
     private Bitmap load(Uri uri) throws IOException {
+        return load(uri, false);
+    }
+
+    /** shared: toisen sovelluksen antama tiedosto, johon ei luoteta (koko ja kuvapisteet rajataan ennen purkamista). */
+    private Bitmap load(Uri uri, boolean shared) throws IOException {
         BitmapFactory.Options bounds = new BitmapFactory.Options();
         bounds.inJustDecodeBounds = true;
         try (InputStream in = open(uri)) {
-            BitmapFactory.decodeStream(in, null, bounds);
+            BitmapFactory.decodeStream(shared ? new LimitedStream(in) : in, null, bounds);
+        }
+        if (shared) {
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw new IOException("not a picture");
+            if ((long) bounds.outWidth * bounds.outHeight > SHARE_MAX_PIXELS) throw new TooBigException();
         }
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inSampleSize = 1;
@@ -349,7 +466,10 @@ final class Ocr {
         }
         Bitmap bitmap;
         try (InputStream in = open(uri)) {
-            bitmap = BitmapFactory.decodeStream(in, null, options);
+            // BitmapFactory nielee virran virheen: raja luetaan virrasta
+            LimitedStream limited = shared ? new LimitedStream(in) : null;
+            bitmap = BitmapFactory.decodeStream(shared ? limited : in, null, options);
+            if (shared && limited.over) throw new TooBigException();
         }
         if (bitmap == null) {
             throw new IOException("decode");
@@ -365,13 +485,13 @@ final class Ocr {
         }
         int rotation = 0;
         try (InputStream in = open(uri)) {
-            switch (new ExifInterface(in).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
+            switch (new ExifInterface(shared ? new LimitedStream(in) : in).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
                 case ExifInterface.ORIENTATION_ROTATE_90: rotation = 90; break;
                 case ExifInterface.ORIENTATION_ROTATE_180: rotation = 180; break;
                 case ExifInterface.ORIENTATION_ROTATE_270: rotation = 270; break;
                 default: break;
             }
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
             // Ei EXIF-tietoa: kuva sellaisenaan
         }
         float scale = Math.min(1f, (float) MAX_SIDE / Math.max(bitmap.getWidth(), bitmap.getHeight()));

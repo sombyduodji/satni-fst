@@ -190,7 +190,9 @@ final class PaddleOcr implements AutoCloseable {
         int[] label = new int[rh * rw];
         int[] stack = new int[rh * rw];
         int comps = 0;
-        for (int start = 0; start < mask.length && comps < MAX_CANDIDATES; start++) {
+        // Raja koskee hyväksyttyjä rivejä, ei alueita (B170-175): tekstitön, rakeinen pala antaa heikkoa usvaa, joka hajoaa
+        // yli tuhanneksi pikkualueeksi, ja haku loppui ennen kuvan tekstiä (kamerakuvat noin 2000 px).
+        for (int start = 0; start < mask.length && boxes.size() < MAX_CANDIDATES; start++) {
             if (!mask[start] || label[start] != 0) continue;
             comps++;
             // 8-yhtenäinen alue; reunapikselit (4-naapuri alueen ulkopuolella) kuperaa verhoa varten

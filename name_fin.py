@@ -19,6 +19,10 @@ GEO = {"joki", "järvi", "lahti", "salmi", "niemi", "vaara", "tunturi", "laakso"
        "lampi", "koski", "oja", "maa", "meri", "kylä", "kenttä", "harju", "selkä", "ranta", "kangas", "suo", "jänkä",
        "kota", "kirkko", "satama", "vuori", "kallio", "pää", "luoto", "virta", "kumpu", "kivi", "aapa", "rinne"}
 
+# Osista muodostettu nimi poikkeaa oikeasta tai sitä ei voi varmistaa (29.12.2026): ei suomennosta. Njávdánjohka on Näätämöjoki,
+# Leavdnjajohka Lemmijoki eikä "Lemminjoenjoki", Ubmi eatnu Uumajajoki.
+SKIP = {"Leavdnjajohka", "Leavdnjavuotna", "Loabákvuotna", "Njávdánjohka", "Njávdánvuotna", "Ubmieatnu", "Áŋŋelvárri"}
+
 
 def rows(src):
     props = src.execute("SELECT id, sme_lemma, COALESCE(finnish_translation, '') FROM dictionary WHERE subtype = 'Prop'").fetchall()
@@ -48,7 +52,7 @@ def rows(src):
 
     out = []
     for wid, lemma, fi in props:
-        if fi:
+        if fi or lemma in SKIP:
             continue
         for k in range(3, len(lemma) - 3):
             last = lemma[k:].lower()

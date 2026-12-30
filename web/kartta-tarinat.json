@@ -26,6 +26,22 @@
   "s": [
    "Kielikello",
    "Suomalainen paikannimikirja"
+  ],
+  "tap": [
+   {
+    "nimi": "Skábmagovat",
+    "fi": "Alkuperäiskansojen elokuvafestivaali tammikuun lopussa.",
+    "nb": "Filmfestival for urfolk i slutten av januar.",
+    "en": "Indigenous peoples' film festival at the end of January.",
+    "url": "https://skabmagovat.fi/"
+   },
+   {
+    "nimi": "Ijahis idja",
+    "fi": "Alkuperäiskansojen musiikkifestivaali elokuussa. Järjestetty vuodesta 2004.",
+    "nb": "Musikkfestival for urfolk i august. Arrangert siden 2004.",
+    "en": "Indigenous peoples' music festival in August. Held since 2004.",
+    "url": "https://www.ijahisidja.fi/"
+   }
   ]
  },
  "Anárjávri|4|F": {
@@ -38,12 +54,14 @@
   ]
  },
  "Čeavetjávri|2|F": {
-  "fi": "Seutu oli Näätämön kolttasaamelaisten talvialuetta vielä 1800-luvulla. Vuonna 1949 tänne asutettiin kolttasaamelaisia, jotka olivat sodan takia joutuneet lähtemään Petsamosta, etenkin Suonikylästä.",
-  "nb": "Området var vinterland for skoltesamene i Neiden-siidaen til ut på 1800-tallet. I 1949 ble skoltesamer som hadde måttet forlate Petsamo på grunn av krigen, bosatt her. De fleste kom fra Suonikylä.",
-  "en": "The area was the winter land of the Skolt Sámi of the Näätämö siida until the 1800s. In 1949, Skolt Sámi who had been forced to leave Petsamo because of the war were settled here, most of them from Suonikylä.",
+  "fi": "Seutu oli Näätämön kolttasaamelaisten talvialuetta vielä 1800-luvulla. Vuonna 1949 tänne asutettiin kolttasaamelaisia, jotka olivat sodan takia joutuneet lähtemään Petsamosta, etenkin Suonikylästä.\nSuonikylän kolttasaamelaisten arkistossa on asiakirjoja 1600- ja 1700-luvuilta, vanhin vuodelta 1601. Ne vahvistivat kylän oikeudet kalavesiin ja poromaihin. Asiakirjat oli liimattu yli yhdeksän metrin pituiseksi kääröksi, jota säilytettiin puusta kaiverretussa kotelossa. Arkisto on nyt Inarissa ja kuuluu Unescon Maailman muisti -rekisteriin.",
+  "nb": "Området var vinterland for skoltesamene i Neiden-siidaen til ut på 1800-tallet. I 1949 ble skoltesamer som hadde måttet forlate Petsamo på grunn av krigen, bosatt her. De fleste kom fra Suonikylä.\nArkivet til skoltesamene fra Suonikylä har dokumenter fra 1600- og 1700-tallet, det eldste fra 1601. De bekreftet bygdas rett til fiskevann og reinbeite. Dokumentene var limt sammen til en over ni meter lang rull, som ble oppbevart i et utskåret treskrin. Arkivet er nå i Enare og står i Unescos register Verdens hukommelse.",
+  "en": "The area was the winter land of the Skolt Sámi of the Näätämö siida until the 1800s. In 1949, Skolt Sámi who had been forced to leave Petsamo because of the war were settled here, most of them from Suonikylä.\nThe archive of the Skolt Sámi of Suonikylä has documents from the 1600s and 1700s, the oldest from 1601. They confirmed the village's rights to fishing waters and reindeer land. The documents were glued into a scroll over nine metres long, which was kept in a carved wooden case. The archive is now in Inari and is on UNESCO's Memory of the World Register.",
   "s": [
    "Kielikello",
-   "Wikipedia"
+   "Wikipedia",
+   "Unescon Maailman muisti -ohjelma",
+   "Barents Observer"
   ]
  },
  "Áilegas|12|F": {
@@ -65,11 +83,12 @@
   ]
  },
  "Kárášjohka|2|N": {
-  "fi": "Johka tarkoittaa jokea. Alkuosa voi tulla saamen sanasta káráš ’puinen ruoka-astia’ tai suomen sanasta kara, mutta varmaa selitystä ei ole. Vuonna 1807 rakennettu vanha kirkko on Finnmarkin vanhin säilynyt kirkko. Norjan Saamelaiskäräjät toimii täällä.",
-  "nb": "Johka betyr elv. Første ledd kan komme av det samiske ordet káráš, «matfat av tre», eller av det finske ordet kara, men ingen forklaring er sikker. Den gamle kirken fra 1807 er den eldste bevarte kirken i Finnmark. Sametinget i Norge holder til her.",
-  "en": "Johka means river. The first part may come from the Sámi word káráš, \"wooden food dish\", or from the Finnish word kara, but no explanation is certain. The old church, built in 1807, is the oldest surviving church in Finnmark. The Sámi Parliament of Norway is based here.",
+  "fi": "Johka tarkoittaa jokea. Alkuosa voi tulla saamen sanasta káráš ’puinen ruoka-astia’ tai suomen sanasta kara, mutta varmaa selitystä ei ole. Vuonna 1807 rakennettu vanha kirkko on Finnmarkin vanhin säilynyt kirkko. Norjan Saamelaiskäräjät toimii täällä.\nKuningas Olavi V avasi Norjan Saamelaiskäräjät 9. lokakuuta 1989. Nykyinen käräjätalo avattiin vuonna 2000. Käräjillä on 39 edustajaa, ja vaalit pidetään joka neljäs vuosi.",
+  "nb": "Johka betyr elv. Første ledd kan komme av det samiske ordet káráš, «matfat av tre», eller av det finske ordet kara, men ingen forklaring er sikker. Den gamle kirken fra 1807 er den eldste bevarte kirken i Finnmark. Sametinget i Norge holder til her.\nKong Olav V åpnet Sametinget 9. oktober 1989. Dagens sametingsbygg åpnet i 2000. Sametinget har 39 representanter, og det er valg hvert fjerde år.",
+  "en": "Johka means river. The first part may come from the Sámi word káráš, \"wooden food dish\", or from the Finnish word kara, but no explanation is certain. The old church, built in 1807, is the oldest surviving church in Finnmark. The Sámi Parliament of Norway is based here.\nKing Olav V opened the Sámi Parliament of Norway on 9 October 1989. The present parliament building opened in 2000. The parliament has 39 members, and elections are held every four years.",
   "s": [
-   "Store norske leksikon"
+   "Store norske leksikon",
+   "Sametinget"
   ]
  },
  "Guovdageaidnu|2|N": {
@@ -80,16 +99,93 @@
    "Store norske leksikon",
    "Lokalhistoriewiki",
    "Wikipedia"
+  ],
+  "tap": [
+   {
+    "nimi": "Sámi beassášmárkanat",
+    "fi": "Saamelainen pääsiäisfestivaali. Ohjelmassa on muun muassa poroajoja, konsertteja ja musiikkikilpailu Sámi Grand Prix. Järjestetty vuodesta 1971.",
+    "nb": "Samisk påskefestival med blant annet reinkappkjøring, konserter og musikkonkurransen Sámi Grand Prix. Arrangert siden 1971.",
+    "en": "Sámi Easter festival with reindeer racing, concerts and the Sámi Grand Prix music contest, among other things. Held since 1971.",
+    "url": "https://www.samieasterfestival.com/en"
+   }
   ]
  },
  "Johkamohkki|1|S": {
-  "fi": "Talvimarkkinoita on pidetty vuodesta 1605. Ruotsin kuningas perusti markkinapaikan muun muassa verojen keräämistä varten. Nimi on tavallisesti selitetty ’joenmutkaksi’, mutta sekin on kiistetty. Paikan toinen saamenkielinen nimi Dálvvadis tarkoittaa talvipaikkaa.",
-  "nb": "Vintermarkedet har vært holdt siden 1605. Den svenske kongen opprettet markedsplassen blant annet for å kreve inn skatt. Navnet blir vanligvis forklart som «elvesving», men også det er omstridt. Stedets andre samiske navn, Dálvvadis, betyr vinterplass.",
-  "en": "The winter market has been held since 1605. The Swedish king set up the market place, among other things to collect taxes. The name is usually explained as \"river bend\", but even that is disputed. The place's other Sámi name, Dálvvadis, means winter place.",
+  "fi": "Talvimarkkinoita on pidetty vuodesta 1605. Ruotsin kuningas perusti markkinapaikan muun muassa verojen keräämistä varten. Nimi on tavallisesti selitetty ’joenmutkaksi’, mutta sekin on kiistetty. Paikan toinen saamenkielinen nimi Dálvvadis tarkoittaa talvipaikkaa.\nSaamelaiset toivat markkinoille nahkoja, turkiksia ja kalaa ja vaihtoivat niitä muun muassa kankaaseen ja suolaan.",
+  "nb": "Vintermarkedet har vært holdt siden 1605. Den svenske kongen opprettet markedsplassen blant annet for å kreve inn skatt. Navnet blir vanligvis forklart som «elvesving», men også det er omstridt. Stedets andre samiske navn, Dálvvadis, betyr vinterplass.\nSamene hadde med skinn, pels og fisk til markedet og byttet det blant annet mot tøy og salt.",
+  "en": "The winter market has been held since 1605. The Swedish king set up the market place, among other things to collect taxes. The name is usually explained as \"river bend\", but even that is disputed. The place's other Sámi name, Dálvvadis, means winter place.\nThe Sámi brought hides, furs and fish to the market and exchanged them for cloth and salt, among other things.",
   "s": [
    "Jokkmokks marknad",
    "Store norske leksikon",
+   "Wikipedia",
+   "Länsstyrelsen Norrbotten"
+  ],
+  "tap": [
+   {
+    "nimi": {
+     "fi": "Jokkmokkin markkinat",
+     "nb": "Jokkmokk vintermarked",
+     "en": "Jokkmokk Market"
+    },
+    "fi": "Talvimarkkinat helmikuun alussa.",
+    "nb": "Vintermarked i begynnelsen av februar.",
+    "en": "Winter market at the beginning of February.",
+    "url": "https://jokkmokksmarknad.se/"
+   }
+  ]
+ },
+ "Tråante|1|N": {
+  "fi": "Täällä pidettiin 6.–9. helmikuuta 1917 kokous, johon tuli saamelaisia sekä Norjasta että Ruotsista. Se oli ensimmäinen suuri valtionrajan ylittänyt saamelaisten poliittinen kokous. Ehdotuksen teki Elsa Laula Renberg, ja paikkana oli metodistikirkko. Kokouksen muistoksi saamelaisten kansallispäivää vietetään 6. helmikuuta.",
+  "nb": "Her ble det 6.–9. februar 1917 holdt et møte med samer fra både Norge og Sverige. Det var det første store samepolitiske møtet på tvers av riksgrensen. Elsa Laula Renberg foreslo møtet, og det ble holdt i metodistkirken. Til minne om møtet feires samenes nasjonaldag 6. februar.",
+  "en": "On 6–9 February 1917, Sámi from both Norway and Sweden met here. It was the first large political meeting of the Sámi across the national border. Elsa Laula Renberg proposed it, and it was held in the Methodist church. The Sámi National Day, 6 February, commemorates the meeting.",
+  "s": [
+   "Store norske leksikon",
    "Wikipedia"
+  ]
+ },
+ "Mussere|1|N": {
+  "fi": "Kaupungissa on Elsa Laula Renbergin patsas, joka paljastettiin saamelaisten kansallispäivänä 2019. Renberg (1877–1931) puolusti saamelaisten oikeutta maahan ja koulutukseen ja oli vuoden 1917 saamelaiskokouksen pääjärjestäjä. Naimisiin mentyään vuonna 1908 hän asui Vefsnin seudulla ja harjoitti poronhoitoa.",
+  "nb": "I byen står en statue av Elsa Laula Renberg, avduket på samenes nasjonaldag i 2019. Renberg (1877–1931) kjempet for samenes rett til jord og utdanning og var hovedarrangør av samemøtet i 1917. Etter at hun giftet seg i 1908, bodde hun i Vefsn-området og drev med rein.",
+  "en": "The town has a statue of Elsa Laula Renberg, unveiled on the Sámi National Day in 2019. Renberg (1877–1931) defended the Sámi people's right to land and education and was the main organiser of the 1917 Sámi congress. After marrying in 1908 she lived in the Vefsn area and herded reindeer.",
+  "s": [
+   "Store norske leksikon",
+   "Lokalhistoriewiki",
+   "Wikipedia"
+  ]
+ },
+ "Máze|2|N": {
+  "fi": "Kylää uhkasi vuosikymmenien ajan jääminen voimalaitoksen tekojärven alle. Asukkaat vastustivat hanketta, ja Norjan suurkäräjät päätti vuonna 1973 suojella Mázen pysyvästi. Voimalaitos rakennettiin lopulta alemmas joen varrelle suurista mielenosoituksista huolimatta. Kiista johti Norjan saamelaispolitiikan uudistamiseen.",
+  "nb": "I flere tiår var bygda truet av å bli lagt under vann av et kraftverk. Innbyggerne protesterte, og i 1973 vedtok Stortinget å verne Máze varig. Til slutt ble kraftverket bygd lenger ned i elva, til tross for store demonstrasjoner. Striden førte til en reform av norsk samepolitikk.",
+  "en": "For decades the village was under threat of being flooded for a power station. The villagers protested, and in 1973 the Norwegian parliament decided to protect Máze permanently. In the end the power station was built further down the river, despite large demonstrations. The conflict led to a reform of Norway's Sámi policy.",
+  "s": [
+   "Store norske leksikon",
+   "Sametinget"
+  ]
+ },
+ "Romsa|1|N": {
+  "tap": [
+   {
+    "nimi": {
+     "fi": "Saamelaisviikko",
+     "nb": "Samisk uke",
+     "en": "Sámi Week"
+    },
+    "fi": "Viikko saamelaisten kansallispäivän 6. helmikuuta ympärillä. Ohjelmassa on muun muassa poroajojen ja suopunginheiton Norjan mestaruuskilpailut.",
+    "nb": "En uke rundt samenes nasjonaldag 6. februar, blant annet med NM i reinkappkjøring og lassokasting.",
+    "en": "A week around the Sámi National Day on 6 February, with the Norwegian championships in reindeer racing and lasso throwing.",
+    "url": "https://msm.no/en/sami-week/"
+   }
+  ]
+ },
+ "Olmmáivággi|2|N": {
+  "tap": [
+   {
+    "nimi": "Riddu Riđđu",
+    "fi": "Saamelaisten ja muiden alkuperäiskansojen festivaali heinäkuussa.",
+    "nb": "Festival for samer og andre urfolk i juli.",
+    "en": "Festival of the Sámi and other indigenous peoples in July.",
+    "url": "https://riddu.no/en"
+   }
   ]
  }
 }

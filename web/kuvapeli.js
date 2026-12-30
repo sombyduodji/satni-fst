@@ -55,7 +55,7 @@ const PELI_PIC_TOPICS = {
   "picFood": [
     ["sarrit", "sarrit", "mustikka", "blåbær", "bilberry, blueberry"],
     ["jokŋa", "jokna", "puolukka", "tyttebær", "lingonberry"],
-    ["jieret", "jieret", "punainen viinimarja", "villrips", "redcurrant"],
+    ["jieret", "jieret", "punaherukka", "rips", "redcurrant"],
     ["gáiccamuorji", "gaiccamuorji", "vadelma", "bringebær", "raspberry"],
     ["eanamuorji", "eanamuorji", "mansikka", "jordbær", "strawberry"],
     ["eappel", "eappel", "omena", "eple", "apple"],
@@ -157,6 +157,29 @@ for (const g of PELI_PIC_ALIKE) for (const w of g) peliPicAlike[w] = (peliPicAli
 const peliPicClash = (a, b) => !!peliPicAlike[a] && peliPicAlike[a].includes(b);
 const PELI_PIC_FILE = Object.assign(Object.create(null), Object.fromEntries(Object.values(PELI_PIC_TOPICS).flat().map((r) => [r[0], r[1]])));
 const peliPicSrc = (sme) => (PELI_PIC_FILE[sme] ? `kuvat/peli/${PELI_PIC_FILE[sme]}.webp` : "");
+// Čále (käyttäjä 29.12.2026): kuvan muut oikeat nimet sanakirjasta (sama merkitys kuin kuvan sanalla) ja toisena yleisemmät tai
+// lähellä olevat nimet, joista saa pisteen vähemmän ja näkee kuvan sanan. Vain nämä: käännöksen mukaan kelpaisi kurkun kuvalle myös nielu
+const PELI_PIC_ALSO = { __proto__: null,
+  "guovža": ["bierdna áddjá muoddááddjá"], "gumpe": ["návdi ruomas"], "cuoppu": ["rihcit rihccecuoppu"], "jievjaskuolfi": ["vilgesskuolfi", "skuolfi"],
+  "ealga": ["sarvva"], "biikagoašku": ["sággespiidni"], "sáhpán": ["sábin", "njierrá šnjierrá"], "gáhttu": ["bussá busegáhttu gissi"],
+  "beaiveloddi": ["beaivelottáš"], "meahccespiidni": ["villaspiidni"], "girdisáhpán": ["soadjesáhpán soadjasáhpán náhkkesoadji"], "fáhkan": ["fahkon"],
+  "skire": ["ruoššaskire ruoššagáranas"], "gáranas": ["bulddogas buldugas ruŋka ruŋku goarpa"], "luossa": ["luossaguolli"], "beahceloddi": ["čukčá"],
+  "vuoskku": ["vuskkon"], "boazu": ["", "heargi sarvvis"], "beana": ["", "ráhkká"], "sarrit": ["", "alitmuorji"],
+  "jieret": ["jeret"], "gáiccamuorji": ["váran gahpermuorji"], "eanamuorji": ["eatnanmuorji eananmuorji"], "eappel": ["ebel eahppel eppel"],
+  "appelsiidna": ["ebelsiidna"], "čirsa": ["kirsamuorji"], "buđet": ["bohtás buđeita bohtehtos botehtos buhtat buđeahtta"], "rušpi": ["fiskesruohtas golleruohtas"],
+  "earta": ["hearta"], "gurká": ["agurka"], "tomáhtta": ["tomáhta"], "láibi": ["", "stumpa"],
+  "buvru": ["suohkat"], "mális": ["málli"], "monni": ["manni"], "honnet": ["miehta"],
+  "šuhkoláda": ["šuhkoláde šukkoláda šukkoláde"], "gáffe": ["káffe gáfet káfet"], "luomi": ["láttat"], "viessu": ["dállu", "visti stohpu"],
+  "láse": ["glássa láseráigi", "lássa"], "boardda": ["tráhppa ráhppa", "ráidalas"], "áidi": ["", "gárdi"], "stuollu": ["", "stovla"],
+  "soffá": ["suffá"], "geaŧŧu": ["geahttu geaktu geŧo"], "beavdi": ["bordi"], "skábe": ["skáhppe skáhppa gábe"],
+  "girjehildu": ["girjeildu"], "lámpá": ["lámpu", "goallu"], "speajal": ["speadjal"], "láseliidni": ["lássaliidni glássaliidni gardiidna"],
+  "omman": ["oapman uvdna"], "bánno": ["", "gieđbmi"], "málesruitu": ["ruitu vuoššanruitu kástarulla gieđbmi", "máleslihtti"], "bohtal": ["boahtal flásku lásku"],
+  "giehtatelefovdna": ["mobiilatelefovdna mátketelefovdna mobiila"], "boallobeavdi": ["tastatuvra"], "sáibu": ["sovppá sáibbo"], "bátnegusta": ["bátnekusta"],
+  "čohkun": ["gálggan gálgan čogu"], "suohpal": ["luvdá"], "spiikkár": ["spigir spihkár", "návli"], "skruva": ["sruva"],
+  "basttat": ["doaŋggat táŋggat"], "skárrit": ["skierat"], "goaivu": ["spáđđa spoađđu"], "bliánta": ["liánta blyánta"],
+  "jáhkka": ["readdju"], "báidi": ["skirtu"], "buvssat": ["buksa"], "skuovva": ["", "gáma"],
+  "fáhcca": ["fáhccabealli váhcca"], "gahpir": ["spupma", "šávká"], "čeabetliidni": ["kuššát šearfa"], "suorbmafáhcca": ["suorpmahat suorpmat"],
+  "gummestevvel": ["gummesáppat gummisáppat gummistevvel gummegáma"] };
 const PELI_PIC_MIN = 8;  // aihe näkyy vasta, kun kuvia on tarpeeksi vaihteleviin vääriin vaihtoehtoihin
 const peliIsPic = (mode) => mode === "picAll" || mode in PELI_PIC_TOPICS;
 const peliPicLang = () => ({ fi: 2, en: 4 }[sanastoLang()] || 3);

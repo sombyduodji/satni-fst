@@ -71,6 +71,7 @@ const SANASTO_ICON = {
   school: '<path d="M3 10l9-5.5 9 5.5"/><path d="M5 9v10.5h14V9"/><path d="M10 19.5v-4.5h4v4.5"/><path d="M12 4.5V2"/><path d="M12 2h3v2h-3"/>',
   book: '<path d="M4 5.5c2.5-1 5.5-1 8 .5v14c-2.5-1.5-5.5-1.5-8-.5z"/><path d="M20 5.5c-2.5-1-5.5-1-8 .5v14c2.5-1.5 5.5-1.5 8-.5z"/>',
   fish: '<path d="M21 12c-2.5-3.5-5.5-5-9-5-2.6 0-4.6 1.3-6 3L3 8v8l3-2c1.4 1.7 3.4 3 6 3 3.5 0 6.5-1.5 9-5z"/><circle cx="16.5" cy="11" r="1" fill="currentColor" stroke="none"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>',
   snow: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/>',
   person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
   question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17v.5"/>',
@@ -153,6 +154,8 @@ function hideSanastot() {
   window.sanastoFromGame = false;
   sanastoStopAudio();
   const was = !$("sanasto-view").hidden;
+  // Etusivulta poistuttiin: seuraavalla kerralla alusta. Listasta ja sanakortilta palatessa sama osio on auki
+  if (was && !sanastoAuki) { sanastoOsio = ""; $("sanasto-body").querySelector(".ss-sivu")?.remove(); }
   $("sanasto-view").hidden = true;
   if (was) overlayClosed();
   const card = sanastoCardHash;
@@ -174,7 +177,7 @@ const SANASTO_GROUPS = [
   { id: "lauseet", color: "red", lists: ["pronominit", "omistus", "leat", "tamajase", "lahellajakaukana", "taallajatuolla", "suunnat"] },
   { id: "aika", color: "blue", lists: ["viikonpaivat", "kuukaudet", "vuodenajat", "aika", "kellonajat", "aikasanat"] },
   { id: "ihmiset", color: "red", lists: ["suku", "keho", "vaatteet", "tunteet"] },
-  { id: "luonto", color: "green", lists: ["saa", "elaimet", "linnut", "villielaimet", "kalat", "hyonteiset", "kasvit", "kukat", "maisema"] },
+  { id: "luonto", color: "green", lists: ["saa", "lumi", "elaimet", "linnut", "villielaimet", "kalat", "hyonteiset", "kasvit", "kukat", "maisema"] },
   { id: "sapmi", color: "blue", lists: ["sapmi", "kielet", "paikat", "luontopaikat"] },
   { id: "porot", color: "red", lists: ["porot", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta"] },
   { id: "perinteet", color: "blue", lists: ["kalastus", "duodji", "luohti"] },
@@ -185,19 +188,19 @@ const SANASTO_GROUPS = [
   { id: "ruoka", color: "yellow", lists: ["maito", "leipa", "liha", "kuivat", "juomat", "marjat", "syominen"] },
   // Koti (koti.py, 1.4.0): vain varmat sanat
   { id: "koti", color: "red", lists: ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut"] },
-  // Juhlat (joulu.py, opettajan lista, käyttäjä 2026-12-09)
-  { id: "juhlat", color: "green", lists: ["joulu", "jouluruoka", "joulukoriste"] },
+  // Juhlat (joulu.py, opettajan lista, käyttäjä 2026-12-09; juhlat.py 28.12.)
+  { id: "juhlat", color: "green", lists: ["kansallispaiva", "vuodenjuhlat", "perhejuhlat", "joulu", "jouluruoka", "joulukoriste"] },
 ];
 // Kuvat osioille ja aiheille (käyttäjä 26.12.: malli "1: section cards"): Sanastot, Harjoitus, Pelit ja Auta käännöksissä.
 // Osion tunnus -> tiedosto kansiossa kuvat/osiot; osio ilman kuvaa näkyy pelkkänä otsikkona
-const OSIO_KUVAT = { __proto__: null, grammar: "kortti", omat: "omat", perus: "perus", lauseet: "lauseet", aika: "historia", ihmiset: "ihmiset", luonto: "maisema", sapmi: "sapmi",
+const OSIO_KUVAT = { __proto__: null, grammar: "kortti", omat: "omat", perus: "perus", lauseet: "lauseet", gap: "puuttuva", aika: "historia", ihmiset: "ihmiset", luonto: "maisema", sapmi: "sapmi",
   porot: "porot", perinteet: "tyo", koulu: "koulu", arki: "arki", ruoka: "syominen", koti: "talo", juhlat: "juhlat", kuvat: "kuvat", vocab: "sanavarasto" };
 // Aiheen tunnus (listan id Sanastoissa ja Harjoituksessa, pelin id Peleissä, sama id = sama kuva) -> tiedosto. Kuvat lisätään
 // tähän ja sw.js:n luetteloon, kun käyttäjä on hyväksynyt ne; siihen asti laatassa on viivakuvake.
 // Käyttäjä hyväksyi 64 aihekuvaa 27.12. Kieliopin laatat (kielioppi.js, data-kg-open): Taivutus "taivutus", Astevaihtelu "aste".
-const AIHE_KUVAT = { __proto__: null, kgN: "taivutus", kgV: "taivutus", saa: "saa", elaimet: "elaimet", linnut: "linnut", villielaimet: "nisakkaat", kalat: "kalat", hyonteiset: "hyonteiset", kasvit: "kasvit", kukat: "kukat", maisema: "maisema", talo: "talo2", huonekalut: "huonekalut", keittio: "keittio", sahko: "sahko", kylpyhuone: "kylpyhuone", tyokalut: "tyokalut2", maito: "maito", leipa: "leipa", liha: "liha", kuivat: "kuivat", juomat: "juomat2", marjat: "marjat", syominen: "syominen2", luvut: "luvut", varit: "ulkoasu", kysymykset: "kysymykset", tervehdykset: "tervehdykset", verbit: "verbit", sidesanat: "sidesanat", pronominit: "pronominit", omistus: "omistus", leat: "leat", tamajase: "tamajase", lahellajakaukana: "lahellajakaukana", taallajatuolla: "taallajatuolla", suunnat: "suunnat", viikonpaivat: "viikonpaivat", kuukaudet: "kuukaudet", vuodenajat: "vuodenajat", aika: "aika", kellonajat: "kellonajat", aikasanat: "aikasanat", suku: "suku", keho: "keho", vaatteet: "vaatteet", tunteet: "tunteet", sapmi: "sapmi", kielet: "kielet2", paikat: "paikat", luontopaikat: "luontopaikat", porot: "porot2", poronimet: "poronimet", badjeolbmot: "badjeolbmot", suopunki: "suopunki", laidun: "laidun", porosta: "porosta", kalastus: "kalastus", duodji: "duodji", luohti: "luohti", koulu: "koulu2", koulupaiva: "koulupaiva", koulutavarat: "koulutavarat", kouluverbit: "kouluverbit", kaupassa: "kaupassa", pankissa: "pankissa", liikkeella: "liikkeella", joulu: "joulu", jouluruoka: "jouluruoka", joulukoriste: "joulukoriste", ordinals: "ordinals", beginner: "beginner", advanced: "advanced", colours: "ulkoasu", questions: "kysymykset", greetings: "tervehdykset", verbs: "verbit", smallwords: "sidesanat", pronouns: "pronominit", possessive: "omistus", tobe: "leat", nearfar: "lahellajakaukana", herethere: "taallajatuolla", time: "viikonpaivat", daytime: "aika", beforeafter: "aikasanat", clock: "kellonajat", family: "suku", body: "keho", weather: "saa", animals: "elaimet", plants: "kasvit", landscape: "maisema", reindeer: "porot", fishing: "kalastus", traditions: "duodji", school: "koulu2", arki: "kaupassa", ruoka: "leipa", berries: "marjat", koti: "talo2", christmas: "joulu", jarjestysluvut: "ordinals", kello: "kellonajat" };
+const AIHE_KUVAT = { __proto__: null, kansallispaiva: "kansallispaiva", vuodenjuhlat: "vuodenjuhlat", perhejuhlat: "perhejuhlat", gapBoth: "puuttuva", gapLeat: "puuttuva", gapNeg: "puuttuva", gapPlace: "puuttuva", gapPast: "puuttuva", gapVerb: "puuttuva", kgN: "taivutus", kgV: "taivutus", saa: "saa", lumi: "h-lumi", elaimet: "elaimet", linnut: "linnut", villielaimet: "nisakkaat", kalat: "kalat", hyonteiset: "hyonteiset", kasvit: "kasvit", kukat: "kukat", maisema: "maisema", talo: "talo2", huonekalut: "huonekalut", keittio: "keittio", sahko: "sahko", kylpyhuone: "kylpyhuone", tyokalut: "tyokalut2", maito: "maito", leipa: "leipa", liha: "liha", kuivat: "kuivat", juomat: "juomat2", marjat: "marjat", syominen: "syominen2", luvut: "luvut", varit: "ulkoasu", kysymykset: "kysymykset", tervehdykset: "tervehdykset", verbit: "verbit", sidesanat: "sidesanat", pronominit: "pronominit", omistus: "omistus", leat: "leat", tamajase: "tamajase", lahellajakaukana: "lahellajakaukana", taallajatuolla: "taallajatuolla", suunnat: "suunnat", viikonpaivat: "viikonpaivat", kuukaudet: "kuukaudet", vuodenajat: "vuodenajat", aika: "aika", kellonajat: "kellonajat", aikasanat: "aikasanat", suku: "suku", keho: "keho", vaatteet: "vaatteet", tunteet: "tunteet", sapmi: "sapmi", kielet: "kielet2", paikat: "paikat", luontopaikat: "luontopaikat", porot: "porot2", poronimet: "poronimet", badjeolbmot: "badjeolbmot", suopunki: "suopunki", laidun: "laidun", porosta: "porosta", kalastus: "kalastus", duodji: "duodji", luohti: "luohti", koulu: "koulu2", koulupaiva: "koulupaiva", koulutavarat: "koulutavarat", kouluverbit: "kouluverbit", kaupassa: "kaupassa", pankissa: "pankissa", liikkeella: "liikkeella", joulu: "joulu", jouluruoka: "jouluruoka", joulukoriste: "joulukoriste", ordinals: "ordinals", beginner: "beginner", advanced: "advanced", colours: "ulkoasu", questions: "kysymykset", greetings: "tervehdykset", verbs: "verbit", smallwords: "sidesanat", pronouns: "pronominit", possessive: "omistus", tobe: "leat", nearfar: "lahellajakaukana", herethere: "taallajatuolla", time: "viikonpaivat", daytime: "aika", beforeafter: "aikasanat", clock: "kellonajat", family: "suku", body: "keho", weather: "saa", animals: "elaimet", plants: "kasvit", landscape: "maisema", reindeer: "porot", fishing: "kalastus", traditions: "duodji", school: "koulu2", arki: "kaupassa", ruoka: "leipa", berries: "marjat", koti: "talo2", christmas: "joulu", jarjestysluvut: "ordinals", kello: "kellonajat" };
 // Aiheen sisäisten väliotsikoiden kuvat järjestyksessä (käyttäjä hyväksyi 88 kuvaa 27.12.); null = pelkkä teksti. "peli/…" = kuvapelin kuva
-const OTSIKKO_KUVAT = { __proto__: null, kysymykset: ["h-kuka", "h-missa", "h-miksi"], tervehdykset: ["h-tervehdys", "h-tavatessa", "h-kiitos", "h-hyvastit", "h-terveiset", "joulu", "h-onnittelut", "h-surussa"], verbit: ["verbit", "syominen2", "kielet2", "h-aistit", "tyokalut", "h-tahtominen", "h-osata"], sidesanat: ["sidesanat", "h-etta", "h-pikku", "h-apuverbit"], pronominit: ["h-yksikko", "h-kaksikko", "h-monikko"], omistus: ["omistus", "h-minun", "h-sinun", "h-hanen"], leat: ["leat-plus", "leat-miinus"], tamajase: ["tamajase", "h-tallainen"], taallajatuolla: ["taallajatuolla", "suunnat", "h-nain"], aika: ["aika", "viikonpaivat", "h-aikaisin", "kellonajat"], aikasanat: ["h-silloin", "h-jo", "h-kuinka"], keho: ["h-paa", "h-vartalo", "h-sisalla"], vaatteet: ["vaatteet", "h-jalassa", null], tunteet: ["tunteet", "h-olo"], saa: ["saa"], linnut: ["peli/goaskin", "linnut", "peli/njukca"], villielaimet: ["peli/gumpe", "peli/ealga", "peli/njuorju"], kalat: ["h-jarvi", "h-meri"], kasvit: ["h-puut", "kukat", "kasvit"], kukat: ["h-niitty", "h-metsakukka", "h-suokukka", "h-tunturikukka"], maisema: ["maisema", "luontopaikat", "h-ranta"], sapmi: ["sapmi", "ihmiset", "kielet"], kielet: ["kielet2", "h-muutkielet", "h-kieli"], paikat: ["h-kunnat", "h-kylat", "h-ruotsi", "h-norja", "h-finnmark", "h-troms", "h-venaja", "h-alueet"], luontopaikat: ["h-jarvet", "luontopaikat", "maisema"], porot: ["porot2", "poronimet"], poronimet: ["h-kaytto", "h-vari"], badjeolbmot: ["badjeolbmot", "peli/beana"], suopunki: ["suopunki", "h-erotus", null], laidun: ["laidun", null, "h-muutto"], porosta: ["h-lihakuiva", "h-nahka"], kalastus: ["kalat", "kalastus", "h-metsastys"], duodji: ["duodji", "h-aineet", null, "h-tekeminen"], luohti: ["luohti", "h-kertomukset", "h-perinteet"], koulu: ["h-kouluihmiset", "koulu2"], koulupaiva: ["koulupaiva", "h-lomat", "kouluverbit"], koulutavarat: ["koulutavarat", "koulu", "kysymykset"], kouluverbit: ["kortti", "h-oppia"], kaupassa: ["kaupassa", "arki"], pankissa: ["h-pankki", "pankissa"], liikkeella: ["verbit", "liikkeella", "suunnat"], maito: ["maito"], leipa: ["leipa", "kuivat2"], liha: ["liha", "peli/luossa"], kuivat: ["peli/suhkolada", "juomat"], juomat: ["h-juomat", "peli/malis"], marjat: ["marjat", "peli/eappel", "peli/ruspi"], syominen: ["syominen", "syominen2", "h-astiat"], talo: ["talo", "talo2"], huonekalut: ["huonekalut", "h-kaapit", "h-huone"], keittio: ["keittio"], sahko: ["h-laitteet"], kylpyhuone: ["kylpyhuone", "h-siivous"], tyokalut: ["tyokalut2"], joulu: ["h-paivat", "joulu", "h-toiveet", "h-toivotukses"], jouluruoka: ["h-glogi", "peli/malis", "jouluruoka", "peli/suhkolada"], joulukoriste: ["joulukoriste", "juhlat", "h-lahjat", "h-pukki"] };
+const OTSIKKO_KUVAT = { __proto__: null, kansallispaiva: ["h-lippu", "h-juhlinta"], vuodenjuhlat: ["h-talvikevat", "h-juhannus", "h-syysjuhlat"], perhejuhlat: ["h-onnittelut", "h-kaste", "h-haat"], kysymykset: ["h-kuka", "h-missa", "h-miksi"], tervehdykset: ["h-tervehdys", "h-tavatessa", "h-kiitos", "h-hyvastit", "h-terveiset", "joulu", "h-onnittelut", "h-surussa"], verbit: ["verbit", "syominen2", "kielet2", "h-aistit", "tyokalut", "h-tahtominen", "h-osata"], sidesanat: ["sidesanat", "h-etta", "h-pikku", "h-apuverbit"], pronominit: ["h-yksikko", "h-kaksikko", "h-monikko"], omistus: ["omistus", "h-minun", "h-sinun", "h-hanen"], leat: ["leat-plus", "leat-miinus"], tamajase: ["tamajase", "h-tallainen"], taallajatuolla: ["taallajatuolla", "suunnat", "h-nain"], aika: ["aika", "viikonpaivat", "h-aikaisin", "kellonajat"], aikasanat: ["h-silloin", "h-jo", "h-kuinka"], keho: ["h-paa", "h-vartalo", "h-sisalla"], vaatteet: ["vaatteet", "h-jalassa", null], tunteet: ["tunteet", "h-olo"], linnut: ["peli/goaskin", "linnut", "peli/njukca"], villielaimet: ["peli/gumpe", "peli/ealga", "peli/njuorju"], kalat: ["h-jarvi", "h-meri"], kasvit: ["h-puut", "kukat", "kasvit"], kukat: ["h-niitty", "h-metsakukka", "h-suokukka", "h-tunturikukka"], maisema: ["maisema", "luontopaikat", "h-ranta"], sapmi: ["sapmi", "ihmiset", "kielet"], kielet: ["kielet2", "h-muutkielet", "h-kieli"], paikat: ["h-kunnat", "h-kylat", "h-ruotsi", "h-norja", "h-finnmark", "h-troms", "h-venaja", "h-alueet"], luontopaikat: ["h-jarvet", "luontopaikat", "maisema"], porot: ["porot2", "poronimet"], poronimet: ["h-kaytto", "h-vari"], badjeolbmot: ["badjeolbmot", "peli/beana"], suopunki: ["suopunki", "h-erotus", null], laidun: ["laidun", null, "h-muutto"], porosta: ["h-lihakuiva", "h-nahka"], kalastus: ["kalat", "kalastus", "h-metsastys"], duodji: ["duodji", "h-aineet", null, "h-tekeminen"], luohti: ["luohti", "h-kertomukset", "h-perinteet"], koulu: ["h-kouluihmiset", "koulu2"], koulupaiva: ["koulupaiva", "h-lomat", "kouluverbit"], koulutavarat: ["koulutavarat", "koulu", "kysymykset"], kouluverbit: ["kortti", "h-oppia"], kaupassa: ["kaupassa", "arki"], pankissa: ["h-pankki", "pankissa"], liikkeella: ["verbit", "liikkeella", "suunnat"], maito: ["maito"], leipa: ["leipa", "kuivat2"], liha: ["liha", "peli/luossa"], kuivat: ["peli/suhkolada", "juomat"], juomat: ["h-juomat", "peli/malis"], marjat: ["marjat", "peli/eappel", "peli/ruspi"], syominen: ["syominen", "syominen2", "h-astiat"], talo: ["talo", "talo2"], huonekalut: ["huonekalut", "h-kaapit", "h-huone"], keittio: ["keittio"], sahko: ["h-laitteet"], kylpyhuone: ["kylpyhuone", "h-siivous"], tyokalut: ["tyokalut2"], joulu: ["h-paivat", "joulu", "h-toiveet", "h-toivotukses"], jouluruoka: ["h-glogi", "peli/malis", "jouluruoka", "peli/suhkolada"], joulukoriste: ["joulukoriste", "juhlat", "h-lahjat", "h-pukki"] };
 // Omapohjaisten sivujen pikkukuvat (Vuodenajat, Lähellä ja kaukana, Perhe ja suku, Eläimet, Lumi ja jää; käyttäjä hyväksyi 27.12.)
 const omaKuva = (f, cls, px, lazy = "") => `<img class="${cls}" src="kuvat/${f}.webp" alt="" aria-hidden="true" width="${px}" height="${px}" decoding="async"${lazy}>`;
 const ELAIN_KUVAT = { __proto__: null, geatki: "geatki", "sáhpán": "sahpan", albbas: "albbas", "njukča": "njukca", njoammil: "njoammil", "guovža": "guovza", rieban: "rieban", "gáhttu": "gahttu",
@@ -206,12 +209,12 @@ const ELAIN_KUVAT = { __proto__: null, geatki: "geatki", "sáhpán": "sahpan", a
 const DIST_KUVAT = ["h-lahella", "h-lahella2", "h-tuolla", "h-kauempana", "h-se"];
 function otsikkoKuvat(id) {
   const pics = OTSIKKO_KUVAT[id], hs = [...$("sanasto-body").querySelectorAll(".sl-sec > h3")];
-  if (!pics || (hs.length !== pics.length && id !== "saa")) return;  // inarinsaamessa voi puuttua osioita: ei väärää kuvaa
+  if (!pics || (hs.length !== pics.length)) return;  // inarinsaamessa voi puuttua osioita: ei väärää kuvaa
   pics.forEach((f, i) => { if (f && hs[i]) { hs[i].classList.add("ot-kuva"); hs[i].insertAdjacentHTML("afterbegin", `<img src="kuvat/${f.startsWith("peli/") ? f : "osiot/" + f}.webp" alt="" aria-hidden="true" width="40" height="40" decoding="async">`); } });
 }
 // Pitkät sanat kapeissa laatoissa katkeavat yhdyssanan tai tavun rajalta (pehmeä tavuviiva), ei mistä sattuu: kaikki selaimet
 // eivät tavuta suomea ja norjaa itse. Vain näyttö; nimi ennallaan muualla
-const TAVUT = new Map("Aloit|telija Edis|tynyt substan|tiivit kuu|kaudet Aste|vaihtelu Huone|kalut Hyön|teiset Ilman|suunnat Joulu|ruoka Järjestys|luvut Kellon|ajat Koulu|päivä Koulu|tavarat Kylpy|huone Kysymys|sanat Liik|keellä Omistus|liitteet Perus|sanat Poro|ihmiset Prono|minit Sana|varasto Terveh|dykset Viikon|päivät Villi|eläimet Vuoden|ajat Vuoro|kausi kerto|mukset lausei|siin luonnon|kasvit nimi|tyksiä pikku|sanat poron|hoito valmis|ruoka Eiendoms|suffiks Gram|matikk Himmel|retninger Klokke|slett Ny|begynner Ordens|tall Reindrifts|folk Skole|dagen Skole|saker Stadie|veksling Videre|kommen edder|kopper for|tellinger grønn|saker ren|gjøring tradi|sjoner Conjunc|tions Electri|city Posses|sive Vocabu|lary tradi|tions vege|tables Kartta|peli Kart|spill".split(" ").map((w) => [w.replace("|", "").toLowerCase(), w.indexOf("|")]));
+const TAVUT = new Map("Aloit|telija Edis|tynyt substan|tiivit kuu|kaudet Aste|vaihtelu Huone|kalut Hyön|teiset Ilman|suunnat Joulu|ruoka Järjestys|luvut Kellon|ajat Koulu|päivä Koulu|tavarat Kylpy|huone Kysymys|sanat Liik|keellä Omistus|liitteet Perhe|juhlat Perus|sanat Poro|ihmiset Prono|minit Saame|laisten Sana|varasto Terveh|dykset Viikon|päivät Villi|eläimet Vuoden|ajat Vuoro|kausi kansallis|päivä kerto|mukset lausei|siin luonnon|kasvit nimi|tyksiä pikku|sanat poron|hoito valmis|ruoka Eiendoms|suffiks Familie|fester Gram|matikk Himmel|retninger Klokke|slett nasjonal|dag Ny|begynner Ordens|tall Reindrifts|folk Skole|dagen Skole|saker Stadie|veksling Videre|kommen edder|kopper for|tellinger grønn|saker ren|gjøring tradi|sjoner Conjunc|tions Electri|city Posses|sive Vocabu|lary Cele|brations tradi|tions vege|tables Kartta|peli Kart|spill".split(" ").map((w) => [w.replace("|", "").toLowerCase(), w.indexOf("|")]));
 const tavut = (s) => String(s).replace(/\p{L}{9,}/gu, (w) => { const n = TAVUT.get(w.toLowerCase()); return n ? w.slice(0, n) + "\u00AD" + w.slice(n) : w; });
 const osioKuva = (f) => `<img src="kuvat/osiot/${f}.webp" alt="" width="144" height="144" decoding="async">`;
 const osioOtsikko = (id, name, sub = "") => `<h3 class="os-h">${OSIO_KUVAT[id] ? `<span class="os-kuva" aria-hidden="true">${osioKuva(OSIO_KUVAT[id])}</span>` : ""}<span class="os-t">${esc(tavut(name))}${sub ? `<small>${esc(sub)}</small>` : ""}</span></h3>`;
@@ -237,8 +240,6 @@ function kelloSvg(h, m, cls = "kello", anim = false) {
       : hand(((h % 12) + m / 60) * 30, 21, 4.2, "var(--text)") + hand(m * 6, 34, 2.6, "var(--tb, var(--accent))")) +
     `<circle cx="50" cy="50" r="2.8" fill="var(--text)"/></svg>`;
 }
-// Esikatselussa kolme eri sanaa (Tämä ja se: dát, dat, diet eikä dát, dát, dat; käyttäjätesti 2026-11-30)
-const sanastoPreview = (l) => [...new Set(l.rows.map((r) => (l.kind === "numbers" ? r.card : r.sme[0].w[0])))].slice(0, 3).join(", ");
 
 // Kielivalinta yleisnäkymässä, kun inarinsaame on otettu käyttöön asetuksista (sama ulkoasu kuin minipelissä)
 function sanastoSamiSwitch() {
@@ -249,10 +250,20 @@ function sanastoSamiSwitch() {
   return `<div class="peli-sami sanasto-sami" role="radiogroup">${b("sme", "Davvi\u00ADsámegiella")}${b("smn", "Anarâš\u00ADkielâ")}</div>`;
 }
 
-// Laatan merkki: aiheella on valmis äänilista (suomi + saame); inarinsaamessa ei ääntä
-const sanastoHasAudio = (l) => canOpus && sanastoSami() !== "smn" && !!(l.audio || (l.numSections && l.numSections.some((x) => x.card)));
-const SANASTO_AUDIO_MARK = '<svg class="st-aud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-  '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+// Etusivun osiot riveinä kuten Pelit-sivulla (maisema.js; käyttäjä 29.12.2026). sanastoOsio = avattu osio tai ""
+let sanastoOsio = "", sanastoRyhmat = [];
+const SANASTO_VARIT = { __proto__: null, grammar: 5, omat: 2, perus: 3, lauseet: 4, aika: 5, ihmiset: 6, luonto: 6, sapmi: 3, porot: 2, perinteet: 5, koulu: 4, arki: 2, ruoka: 1, koti: 6, juhlat: 4 };
+const sanastoLaatta = ({ attr, kuva, nimi, ali = "", cls = "" }) => `<button type="button" class="pl-laatta${cls}" ${attr}><span class="pl-lk">${kuva}</span><b>${esc(tavut(nimi))}</b>${ali ? `<span class="sr-only">, </span><small class="pl-maara">${esc(ali)}</small>` : ""}</button>`;
+const sanastoRiviTeksti = (r, auki) => (auki && r.n ? esc(t("sanastoTopics", r.n)) : r.nimet.map((x) => esc(x)).join(", "));
+const sanastoLaatat = (r) => `<div class="pl-pelit" id="ss-listat" role="group" aria-label="${esc(r.nimi)}" style="--t: var(--t${SANASTO_VARIT[r.id] || 1})"><div class="pl-ruudut">${r.laatat()}</div></div>`;
+const sanastoRivi = (r) => { const auki = r.id === sanastoOsio; return mvRivi({ id: r.id, data: "ss", nimi: r.nimi, kuva: OSIO_KUVAT[r.id] ? osioKuva(OSIO_KUVAT[r.id]) : "", teksti: sanastoRiviTeksti(r, auki), auki, ohjaa: "ss-listat", sisus: auki ? sanastoLaatat(r) : "" }); };
+function sanastoAvaa(id) {
+  const vanha = sanastoOsio, r = (x) => sanastoRyhmat.find((y) => y.id === x);
+  sanastoOsio = vanha === id ? "" : id;
+  mvAvaa($("sanasto-body"), { id, vanha, uusi: sanastoOsio, ohjaa: "ss-listat", teksti: (x, auki) => r(x) && sanastoRiviTeksti(r(x), auki), sisus: (x) => sanastoLaatat(r(x)) });
+}
+const sanastoKoot = () => mvKoot($("sanasto-view"), $("sanasto-body"));
+if ($("sanasto-body")) new ResizeObserver(sanastoKoot).observe($("sanasto-body"));
 function renderSanastoGrid() {
   sanastoFromCard = false; window.sanastoFromGame = false;  // yleisnäkymään siirrytty: listat palaavat taas yleisnäkymään
   sanastoStopAudio();
@@ -261,7 +272,7 @@ function renderSanastoGrid() {
   $("sanasto-title").textContent = t("sanastot");
   $("sanasto-body").classList.remove("searching");
   $("sanasto-ico").hidden = true;
-  $("sanasto-back").hidden = true;
+  $("sanasto-back").hidden = true; $("sanasto-ohje").hidden = false;
   $("sanasto-speak").hidden = true;
   $("sanasto-body").onscroll = null;
   const all = sanastoLists().map((l) => sanastoForLang(l, lang));
@@ -271,17 +282,22 @@ function renderSanastoGrid() {
   const rest = all.filter((l) => !listed.has(l.id)).map((l) => l.id);  // uusi lista ilman ryhmää: viimeiseen
   if (rest.length) groups[groups.length - 1].lists.push(...rest);
   const words = all.reduce((n, l) => n + (l.kind === "clock" ? 0 : l.rows.length), 0);  // kellonajat eivät ole sanoja
-  const tile = (l, color) => `<button type="button" class="sanasto-tile" data-list="${esc(l.id)}" style="--tc: var(--flag-${color}); --tb: var(--btn-${color})">` +
-    `${aiheIco("st-ico", l.id, sanastoSvg(l.icon))}<span class="st-txt"><span class="st-title">${esc(tavut(l.title[lang]))}</span>` +
-    `<span class="st-prev" lang="${sanastoSami() === "smn" ? "smn" : "se"}">${esc(sanastoPreview(l))}</span></span><span class="st-n">${esc(t(l.kind === "clock" ? "sanastoTileClock" : "sanastoTileN", l.rows.length))}${sanastoHasAudio(l) ? SANASTO_AUDIO_MARK : ""}</span></button>`;
-  // Määrä otsikkorivillä; inarinsaamessa lisäksi selite (perusmuodot, ei ääntä)
-  $("sanasto-pos").textContent = t("sanastoCount", all.length, words);
-  $("sanasto-body").innerHTML = sanastoSamiSwitch() + (sanastoSami() === "smn" ? `<p class="sanasto-intro">${esc(t("sanastoIntroSmn", all.length, words))}</p>` : "") +
-    // Yleinen Harjoittele-laatta pois (käyttäjä 07.12.): se on Pelit-välilehdellä; listan oma painike jää
-    ((typeof sanastoTop === "function" && sanastoTop()) || "") +
-    // Omat listat aina ensimmäisenä (myös tyhjänä: Uusi lista ja Avaa tiedosto, omat.js), inarinsaamessa ei
-    groups.filter((g) => g.lists.length || (g.id === "omat" && sanastoSami() === "sme" && window.omGridExtra)).map((g) => `<section class="sanasto-group os-sec${g.id === "omat" ? " om-group" : ""}" style="--tc: var(--flag-${g.color}); --tb: var(--btn-${g.color})">` +
-      `${osioOtsikko(g.id, t("sanastoGroup_" + g.id), g.id === "omat" ? "" : t("sanastoTopics", g.lists.length))}<div class="sanasto-grid">${g.lists.map((id) => tile(byId[id], g.color)).join("")}${g.id === "omat" && window.omGridExtra ? window.omGridExtra() : ""}</div></section>`).join("");
+  // Määrä maisemassa; inarinsaamessa lisäksi selite (perusmuodot, ei ääntä)
+  $("sanasto-pos").textContent = "";
+  const haku = (typeof sanastoHaku === "function" && sanastoHaku()) || "", kg = typeof sanastoKg === "function" && sanastoKg(), body = $("sanasto-body");
+  sanastoRyhmat = [...(kg ? [{ id: "grammar", nimi: kg.nimi, nimet: kg.laatat.map((x) => x.nimi), laatat: () => kg.laatat.map(sanastoLaatta).join("") }] : []),
+    // Omat listat ennen valmiita (myös tyhjänä: Uusi lista, omat.js), inarinsaamessa ei
+    ...groups.filter((g) => g.lists.length || (g.id === "omat" && sanastoSami() === "sme" && window.omGridExtra)).map((g) => ({ id: g.id, nimi: t("sanastoGroup_" + g.id),
+      nimet: g.lists.length ? g.lists.map((id) => byId[id].title[lang]) : [omT("makeOwn")], n: g.lists.length,
+      laatat: () => g.lists.map((id) => { const l = byId[id]; return sanastoLaatta({ attr: `data-list="${esc(l.id)}"`, kuva: aiheIco("pl-kuva", l.id, sanastoSvg(l.icon)), nimi: l.title[lang], ali: t(l.kind === "clock" ? "sanastoTileClock" : "sanastoTileN", l.rows.length) }); }).join("") +
+        (g.id === "omat" && window.omGridExtra ? window.omGridExtra() : "") }))];
+  if (!sanastoRyhmat.some((r) => r.id === sanastoOsio)) sanastoOsio = "";
+  // Sama sivu piirretään uudelleen (kieli, omat listat): vieritys säilyy
+  if (body.querySelector(".ss-sivu") && sanastoScroll.grid === undefined) sanastoKeepScroll("grid");
+  $("sanasto-view").classList.add("pl-etu");
+  body.innerHTML = `<div class="pl-sivu ss-sivu"><div class="pl-nayttamo pl-matala">${mvMaisema()}<div class="pl-teksti"><p class="pl-hei" aria-hidden="true">${esc(t("sanastot"))}</p><p class="pl-mika">${esc(t("sanastoCount", all.length, words.toLocaleString(lang)))}</p>${haku}</div></div>` +
+    `<div class="pl-paneeli">${sanastoSamiSwitch()}${sanastoSami() === "smn" ? `<p class="sanasto-intro">${esc(t("sanastoIntroSmn", all.length, words))}</p>` : ""}${haku ? `<div id="san-res" class="san-res" aria-live="polite"></div>` : ""}<div class="pl-rivit">${sanastoRyhmat.map(sanastoRivi).join("")}</div></div></div>`;
+  sanastoKoot();
   if (typeof sanastoHead === "function") sanastoHead(true);
   sanastoRestoreScroll("grid");
 }
@@ -391,6 +407,7 @@ function renderSanasto(listId) {
   const lang = sanastoLang();
   const l0 = sanastoLists().find((x) => x.id === listId);
   if (!l0) { sanastoAuki = null; return renderSanastoGrid(); }
+  $("sanasto-view").classList.remove("pl-etu");
   // Sana ilman varmistettua käännöstä valitulla kielellä piiloon (käyttäjä 16.12.: badjealmmái norjaksi, Auta-kysymys)
   const l = sanastoForLang(l0, lang);
   if (sanastoAuki !== listId) sanastoLastWord = null;
@@ -409,7 +426,7 @@ function renderSanasto(listId) {
   $("sanasto-ico").setAttribute("aria-hidden", "true");
   $("sanasto-ico").innerHTML = AIHE_KUVAT[listId] ? osioKuva(AIHE_KUVAT[listId]) : sanastoSvg(l.icon);
   $("sanasto-ico").hidden = false;
-  $("sanasto-back").hidden = false;
+  $("sanasto-back").hidden = false; $("sanasto-ohje").hidden = true;
   sanastoStopAudio();
   // Inarinsaamessa ei ääntä: ei kaiutinta (Biret ja äänilistat ovat pohjoissaamea)
   // Koko listan kaiutin poistettu 2026-11-19: sanat soivat yksitellen (paketoidut äänet) ja harjoituksessa
@@ -566,7 +583,7 @@ function renderSanasto(listId) {
         `<div class="kt-sides"><div class="kt-side f">${cap("fs")}${node("áhčči", "parent")}<div class="kt-sib">${node("siessá")}${node("eahki")}${node("čeahci")}</div></div>` +
         `<div class="kt-side m">${cap("ms")}${node("eadni", "parent")}<div class="kt-sib">${node("goaski")}${node("muoŧŧá")}${node("eanu")}</div></div></div>` +
         `<div class="kt-level">${cap("me")}<div class="kt-row wrap"><div class="kt-node you"><span class="kt-sme">${esc(CAP.you[nbi])}</span></div>` +
-        `${node("oabbá")}${node("viellja")}${node("oappáš")}${node("vieljaš")}</div></div>` +
+        `${node("oabbá")}${node("viellja")}${node("unnaoappáš")}${node("unnavieljaš")}</div></div>` +
         `<div class="kt-level">${cap("kids")}<div class="kt-row">${node("mánná")}${node("nieida")}${node("bárdni")}</div></div>` +
         `<div class="kt-level">${cap("gk")}<div class="kt-row">${node("mánáidmánná")}</div></div></div>`;
       return finish();
@@ -615,18 +632,18 @@ function renderSanasto(listId) {
         `<section class="sl-sec"><h3>${esc(CAP.herd[nbi])}</h3><div class="ico-grid">${["boazu", "eallu", "gárdi"].map((w) => node(w).replace("rd-node", "ico-tile rd-herd")).join("")}</div></section>`;
       return finish();
     }
-    // Sää ja lumi: säätiilet kuvakkeineen ja lumisanat omana sinisenä korttinaan
+    // Sää: säätiilet kuvineen. Lumi ja jää on oma aiheensa (käyttäjä 28.12.): vain sanat sinisellä kortilla
     if (l.id === "saa") {
       const W = { __proto__: null, "dálki": "saa", "beaivváš": "h-kesa", balva: "w-balva", arvi: "w-arvi", biegga: "w-biegga", stoarbma: "w-stoarbma", "baján": "w-bajan",
         "mierká": "w-mierka", "njáhcu": "w-njahcu", "buolaš": "w-buolas", liekkas: "w-liekkas", galmmas: "w-galmmas" };
-      const tile = (r, snow) => `<div class="ico-tile${snow ? " snow" : ""}">${W[sanastoKey(r.sme[0])] ? omaKuva("osiot/" + W[sanastoKey(r.sme[0])], "oma-kuva", 44) : ""}<span class="it-txt">` +
+      const tile = (r) => `<div class="ico-tile">${W[sanastoKey(r.sme[0])] ? omaKuva("osiot/" + W[sanastoKey(r.sme[0])], "oma-kuva", 44) : ""}<span class="it-txt">` +
         `<span class="it-sme">${tapX(r.sme[0], r.sme[0].w[0], true)}</span><span class="it-fi">${esc(uiOf(r)[0] || "")}</span></span></div>`;
-      const secs = l.sections || [{}, {}];
-      html += `<section class="sl-sec"><h3>${esc(secs[0][lang] || "")}</h3><div class="ico-grid saa">${l.rows.filter((r) => !r.sec).map((r) => tile(r)).join("")}</div></section>` +
-        `<section class="snow-card"><h3>${omaKuva("osiot/h-lumi", "oma-kuva", 34)}` +
-        `${esc(secs[1][lang] || "")}</h3>` +
-        `<div class="snow-grid">${l.rows.filter((r) => r.sec === 1).map((r) => `<div class="snow-w"><span class="it-sme">${tapX(r.sme[0], r.sme[0].w[0], true)}</span>` +
-          `<span class="it-fi">${esc(uiOf(r)[0] || "")}</span></div>`).join("")}</div></section>`;
+      html += `<section class="sl-sec"><div class="ico-grid saa">${l.rows.map((r) => tile(r)).join("")}</div></section>`;
+      return finish();
+    }
+    if (l.id === "lumi") {
+      html += `<section class="snow-card"><div class="snow-grid">${l.rows.map((r) => `<div class="snow-w"><span class="it-sme">${tapX(r.sme[0], r.sme[0].w[0], true)}</span>` +
+        `<span class="it-fi">${esc(uiOf(r)[0] || "")}</span></div>`).join("")}</div></section>`;
       return finish();
     }
     // Kellonajat (2026-11-23): kellot ruudukkona osioittain; napautus soittaa Biretin lauseen "Diibmu lea …"
@@ -700,10 +717,11 @@ function renderSanasto(listId) {
       const rows = l.rows.filter((r) => (r.sec || 0) === i);
       if (!rows.length) return "";
       // Parittoman yhden muodon jakson viimeinen solu koko leveydelle, ettei ruudukkoon jää tyhjää koloa
-      const wide = rows.map(() => false);
-      for (let k = 0, run = 0; k <= rows.length; k++) {
-        if (k < rows.length && isOne(rows[k])) { run++; continue; }
-        if (run % 2) wide[k - 1] = true;
+      // Pitkä sana (riegádanbeaiskeaŋka) saa koko leveyden: puolikkaassa solussa se katkesi 360 px:n näytöllä
+      const wide = rows.map((r) => isOne(r) && r.sme[0].w[0].split(/[\s-]+/).some((w) => w.length > 16));
+      for (let k = 0, run = 0, last = 0; k <= rows.length; k++) {
+        if (k < rows.length && isOne(rows[k])) { if (!wide[k]) { run++; last = k; } continue; }
+        if (run % 2) wide[last] = true;
         run = 0;
       }
       // Päivät aikajanana: eilen → tänään (korostettu) → huomenna, ja "nyt" omana sirunaan
@@ -941,13 +959,13 @@ async function sanastoPlayClips(words, b) {
 // Listan yläreunan painikkeet (2026-11-23): Harjoittele kuunnellen ja Pelaa (jos listalle on pelitila)
 const SANASTO_GAME = { varit: "colours", kysymykset: "questions", viikonpaivat: "time", kuukaudet: "time", vuodenajat: "time",
   luvut: "ordinals", elaimet: "animals", marjat: "berries", kellonajat: "clock", lahellajakaukana: "nearfar",
-  maito: "ruoka", leipa: "ruoka", liha: "ruoka", kuivat: "ruoka", juomat: "ruoka", joulu: "christmas", jouluruoka: "christmas", joulukoriste: "christmas", talo: "koti", huonekalut: "koti", keittio: "koti", sahko: "koti", kylpyhuone: "koti", tyokalut: "koti", aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "reindeer", poronimet: "reindeer", badjeolbmot: "reindeer", suopunki: "reindeer", laidun: "reindeer", porosta: "reindeer", koulu: "school", sapmi: "sapmi", kielet: "sapmi", paikat: "sapmi", luontopaikat: "landscape", duodji: "traditions", luohti: "traditions", maisema: "landscape", koulupaiva: "school", koulutavarat: "school", kouluverbit: "school", saa: "weather", taallajatuolla: "herethere", tamajase: "nearfar", sidesanat: "smallwords", kaupassa: "arki", pankissa: "arki", liikkeella: "arki", syominen: "ruoka", kasvit: "plants", kalastus: "fishing", verbit: "verbs", keho: "body", vaatteet: "body", tunteet: "body" };  // yhdistetyt pelit 05.12. (Ruoka, Koti, Arki, Eläimet, Lähellä ja kaukana) ja 1.4.0:n listat (audit 07.12.)
+  maito: "ruoka", leipa: "ruoka", liha: "ruoka", kuivat: "ruoka", juomat: "ruoka", kansallispaiva: "kansallispaiva", vuodenjuhlat: "vuodenjuhlat", perhejuhlat: "perhejuhlat", joulu: "christmas", jouluruoka: "christmas", joulukoriste: "christmas", talo: "koti", huonekalut: "koti", keittio: "koti", sahko: "koti", kylpyhuone: "koti", tyokalut: "koti", aika: "daytime", aikasanat: "beforeafter", suku: "family", pronominit: "pronouns", omistus: "possessive", leat: "tobe", tervehdykset: "greetings", porot: "reindeer", poronimet: "reindeer", badjeolbmot: "reindeer", suopunki: "reindeer", laidun: "reindeer", porosta: "reindeer", koulu: "school", sapmi: "sapmi", kielet: "sapmi", paikat: "sapmi", luontopaikat: "landscape", duodji: "traditions", luohti: "traditions", maisema: "landscape", koulupaiva: "school", koulutavarat: "school", kouluverbit: "school", saa: "weather", lumi: "weather", taallajatuolla: "herethere", tamajase: "nearfar", sidesanat: "smallwords", kaupassa: "arki", pankissa: "arki", liikkeella: "arki", syominen: "ruoka", kasvit: "plants", kalastus: "fishing", verbit: "verbs", keho: "body", vaatteet: "body", tunteet: "body" };  // yhdistetyt pelit 05.12. (Ruoka, Koti, Arki, Eläimet, Lähellä ja kaukana) ja 1.4.0:n listat (audit 07.12.)
 const SANASTO_GAME_SMN = ["time", "colours", "questions", "animals", "berries"];
 function sanastoActions(listId) {
   // Tyhjälle omalle listalle ei Harjoittele-painiketta (omat.js)
   const emptyOwn = listId.startsWith("oma-") && !(sanastoLists().find((l) => l.id === listId)?.rows.length);
   const harj = typeof harjListButton === "function" && !emptyOwn ? harjListButton(listId === "kellonajat" ? "kello" : listId) : "";
-  const mode = SANASTO_GAME[listId];
+  const mode = settings.game === false ? null : SANASTO_GAME[listId];  // Pelit pois Työkaluista: ei Pelaa-painiketta
   // Inarinsaameksi vain pelit, joilla on inarin sanat (minipeli.json smn.cats); muuten painike avaisi vain pelivalikon
   // (Lähellä ja kaukana, järjestysluvut, kello). Ennen pelidatan latausta tunnettu luettelo.
   const smnOk = (m) => (typeof peli !== "undefined" && peli && peli.smn ? (peli.smn.cats[m] || []).length > 0 : SANASTO_GAME_SMN.includes(m));
@@ -1077,6 +1095,7 @@ function bindSanastot() {
   $("sanasto-btn").onclick = openSanastot;
   // Harjoitus yläpalkissa (leveä näyttö, käyttäjä 07.12.), kuten alapalkissa
   if ($("harj-btn")) $("harj-btn").onclick = () => { if ($("harj") && !$("harj").hidden) return; closeAllViews(); openHarjAlone(); };
+  $("sanasto-ohje").onclick = () => { const O = t("ssOhje"); mvOhje({ otsikko: O.o, rivit: [[MV_OI.lista, "b"], [MV_OI.sormi, "v"], [MV_OI.kuul, "g"], [MV_OI.plus, "r"]].map((x, i) => (i === 1 && sanastoSami() === "smn" ? [...x, O.r[1][0], t("sanastoHelpSmn")] : i === 2 && settings.game === false ? [...x, ...O.h] : [...x, ...O.r[i]])) }); };
   $("sanasto-close").onclick = () => { sanastoStopAudio(); closeFormPop(); hideSanastot(); };
   $("sanasto-back").onclick = () => { sanastoStopAudio(); sanastoAuki = null; renderSanastoGrid(); };
   $("sanasto-speak").onclick = sanastoSpeakAll;
@@ -1134,7 +1153,9 @@ function bindSanastot() {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".sw[role=button]")) { e.preventDefault(); e.target.click(); }
   });
   body.addEventListener("click", (e) => {
-    const tile = e.target.closest(".sanasto-tile[data-list], .sn-btn[data-list], .kg-sug[data-list]");
+    const osio = e.target.closest("[data-ss]");
+    if (osio) return sanastoAvaa(osio.dataset.id);
+    const tile = e.target.closest(".pl-laatta[data-list], .sn-btn[data-list], .kg-sug[data-list]");
     if (tile) { if (!sanastoAuki) sanastoKeepScroll("grid"); return renderSanasto(tile.dataset.list); }
     const lang = e.target.closest(".pl-opt");
     if (lang) { try { localStorage.setItem("satni-peli-sami", JSON.stringify(lang.dataset.sami)); } catch (err) { /* ei tallennusta */ } if (typeof syncBottomNav === "function") syncBottomNav(); return renderSanastoGrid(); }

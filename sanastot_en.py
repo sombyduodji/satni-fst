@@ -7,7 +7,7 @@ lopussa ongelmana. Käännökset on kirjoitettu käsin sanakirjan suomen- ja nor
 
 TITLES = {"luvut": "Numbers and ordinals", "viikonpaivat": "Days of the week", "kuukaudet": "Months",
           "vuodenajat": "Seasons", "aika": "Times of day", "suunnat": "Points of the compass", "suku": "Family and relatives",
-          "varit": "Colours", "porot": "Reindeer", "saa": "Weather and snow", "pronominit": "Pronouns",
+          "varit": "Colours", "porot": "Reindeer", "saa": "Weather", "lumi": "Snow and ice", "pronominit": "Pronouns",
           "kysymykset": "Question words", "tervehdykset": "Greetings", "kalastus": "Fishing and hunting"}
 
 HINTS = {"viikonpaivat": "vuossárga = Monday · vuossárgga = on Monday",
@@ -26,7 +26,6 @@ SECTIONS = {
     "aika": ["Times of the day", "Days", "Early and late", "Clock and time"],
     "suku": ["Close family", "Relatives"],
     "porot": ["Reindeer and herd", "Bulls, does and calves"],
-    "saa": ["Weather", "Snow and ice"],
     "kalastus": ["Fish", "Fishing", "Hunting"],
     "pronominit": ["Singular", "Dual", "Plural"],
     "kysymykset": ["Who, what, what kind", "Where, where to, when", "Why, how, how many"],
@@ -61,8 +60,8 @@ ROWS = {
     "suunnat": {"davvi": ["north", "in the north", "northwards"], "lulli": ["south", "in the south", "southwards"],
                 "nuorta": ["east", "in the east", "eastwards"], "oarji": ["west", "in the west", "westwards"]},
     "suku": {"eadni": ["mother"], "áhčči": ["father"], "áhkku": ["grandmother"], "áddjá": ["grandfather"], "mánná": ["child"],
-             "nieida": ["daughter, girl"], "bárdni": ["son, boy"], "oabbá": ["sister"], "oappáš": ["little sister"],
-             "viellja": ["brother"], "vieljaš": ["little brother"], "siessá": ["aunt"], "goaski": ["aunt"], "muoŧŧá": ["aunt"],
+             "nieida": ["daughter, girl"], "bárdni": ["son, boy"], "oabbá": ["sister"], "unnaoappáš": ["little sister"],
+             "viellja": ["brother"], "unnavieljaš": ["little brother"], "siessá": ["aunt"], "goaski": ["aunt"], "muoŧŧá": ["aunt"],
              "eahki": ["uncle"], "čeahci": ["uncle"], "eanu": ["uncle"], "mánáidmánná": ["grandchild"]},
     "varit": {"vielgat": ["white"], "čáhppat": ["black"], "ruoksat": ["red"], "alit": ["blue"], "ruoná": ["green"],
               "fiskat": ["yellow"], "ruškat": ["brown"], "ránis": ["grey"], "oránša": ["orange"]},
@@ -143,6 +142,8 @@ def en_ord(n):
     if n < 200:
         return "hundred and " + en_ord(n - 100)
     return "thousandth"
+# Lumi ja jää erotettiin Säästä (28.12.): englanti samasta taulukosta
+ROWS["lumi"] = ROWS["saa"]
 
 
 def apply(L, problems):
@@ -239,10 +240,11 @@ import tunteet as _tunteet
 for _k, _h in list(_kasvit.HINTS.items()) + list(_koti.HINTS.items()):
     HINTS[_k] = _h[2]
 import joulu as _joulu  # Joulu (opettajan lista, 2026-12-09)
+import juhlat as _juhlat  # Juhlat (28.12.)
 import poronhoito as _poronhoito, koulu as _koulu, sapmi as _sapmi  # Porot ja poronhoito, Koulu, Sápmi (2026-12-15)
 for _k, _h in list(_poronhoito.HINTS.items()) + list(_koulu.HINTS.items()) + list(_sapmi.HINTS.items()):
     HINTS[_k] = _h[2]
-for _l in _arki.LISTS + _kasvit.LISTS + _luonto.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS + _poronhoito.LISTS + _koulu.LISTS + _sapmi.LISTS:
+for _l in _arki.LISTS + _kasvit.LISTS + _luonto.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS + _juhlat.LISTS + _poronhoito.LISTS + _koulu.LISTS + _sapmi.LISTS:
     _w = lambda l: [w for sec in l[3] for w in sec[3]]
     TITLES[_l[0]] = _l[2][2]
     SECTIONS[_l[0]] = [sec[2] for sec in _l[3]]

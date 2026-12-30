@@ -5,6 +5,7 @@ pohjoissaame	suomi	norja	pivot	suora sanakirja	inarinsaame (tarkistettu)
 gulaskuddan	kuuleminen				-
 gurká	kurkku				kurkkâ
 gáiccamuorji	vadelma				vađukkâš
+jieret	punaherukka				jiereeh
 jieret	punainen viinimarja				jiereeh
 ruonas	vihannes, kasvis				ruonâs
 soaitit					-
@@ -12,8 +13,8 @@ soaitit					-
 giđđageassi	alkukesä	forsommer			
 maŋŋelgaskabeaivi	iltapäivä	ettermiddag		eehidpeivi, ehidispeivi	
 galles	monelta?	hva tid?			
-oappáš	pikkusisko	lillesøster			
-vieljaš	pikkuveli	lillebror			
+unnaoappáš	pikkusisko	lillesøster			
+unnavieljaš	pikkuveli	lillebror			
 arvi	sade	regn		arve-, arven, arvesiiđâr, arvešoŋŋâ, njuáskáduh, raddâ	
 njáhcu	suojasää	tøvær		kolgonjäbbi, njabbuđ, njuáskáduh, njäbbi, njäbbiđ	
 oppas	umpilumi	snø uten spor			
@@ -155,8 +156,8 @@ don beaivve	ylihuomenna	i overmorgen		paijeelittáá, tovnpeeivi
 kvárta	vartti	kvarter	varttâ		
 sekunda	sekunti	sekund		seekunt, sekunt	
 galles	monelta?	hva tid?			
-oappáš	pikkusisko	lillesøster			
-vieljaš	pikkuveli	lillebror			
+unnaoappáš	pikkusisko	lillesøster			
+unnavieljaš	pikkuveli	lillebror			
 goaski	äidin vanhempi sisar	mors eldre søster	kuáski		
 muoŧŧá	äidin nuorempi sisar	mors yngre søster	muáđá		
 siessá	isän sisar	fars søster	siäsá		
@@ -380,6 +381,20 @@ riššasákkit	tulitikut	fyrstikker
 juovlabábir	joululahjapaperi	gavepapir			
 juovlagoarta	joulukortti	julekort			
 donto	tonttu	nisse			
+sámi álbmotbeaivi	saamelaisten kansallispäivä	samenes nasjonaldag			
+sámi leavga	Saamen lippu	det samiske flagget			
+Lihkku beivviin!	Hyvää juhlapäivää!	Gratulerer med dagen!			
+Sámi soga lávlla	Saamen suvun laulu, saamelaisten kansallislaulu	Samefolkets sang			
+Márjjábeaivi	Marianpäivä	Marias budskapsdag			
+válborbeaivi	vappupäivä	1. mai			
+mihcamárruohtta	juhannusaatto	sankthansaften			
+gaskaijabeaivváš	keskiyön aurinko	midnattssol			
+riegádanbeaiskeaŋka	syntymäpäivälahja	fødselsdagsgave			
+nammabeaivi	nimipäivä	navnedag			
+Ollu lihkku!	Paljon onnea!	Gratulerer!			
+konfirmašuvdna	konfirmaatio, rippijuhla	konfirmasjon			
+vihaheapmi	vihkiminen	vielse		vihkuđ, vihkâm	
+headjaguossi	häävieras	bryllupsgjest			
 rotnu	maho vaadin	gjeldsimle	ronno		
 heargi	ajoporo, kuohittu urosporo	kjørerein	ergi	läbžiloje, vuájáán, vyeijimergi	
 vuonjal	vuonelo, naarasporo toisella ikävuodella	simle i toårsalderen	vuonjâl		

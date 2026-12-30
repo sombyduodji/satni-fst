@@ -384,17 +384,18 @@ const ICO_T = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const ICO_A = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>';
 const homeOn = () => available() && sanastoSami() !== "smn";  // Taivutus (BETA-kytkin)
 const asteOn = () => langOk() && sanastoSami() !== "smn";  // Kielioppi-ryhmä, pikahaku ja Astevaihtelu: aina
-window.sanastoTop = () => {
-  // Inarinsaamessa (käyttäjä 07.12.) pelkkä haku aiheista ja sanoista: Kieliopin sisältö on vain pohjoissaameksi
-  if (!asteOn()) {
-    if (!(langOk() && sanastoSami() === "smn")) return "";
-    relang();
-    return `<div class="kg-form"><input id="san-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${L("Etsi aihetta tai sanaa")}" placeholder="${L("Etsi aihetta tai sanaa")}"></div><div id="san-res" class="san-res" aria-live="polite"></div>`;
-  }
+// Etusivun hakukenttä ("" = kieltä ei tueta). Inarinsaamessa (käyttäjä 07.12.) vain aiheet ja sanat: Kieliopin sisältö on pohjoissaameksi
+window.sanastoHaku = () => {
+  if (!asteOn() && !(langOk() && sanastoSami() === "smn")) return "";
   relang();
-  const b = (part, icon, l) => `<button type="button" class="sanasto-tile" data-kg-open="${part}" style="--tc: var(--flag-red); --tb: var(--btn-red)"><span class="st-ico on-kuva" aria-hidden="true">${osioKuva(icon)}</span><span class="st-txt"><span class="st-title">${tavut(l)}</span></span></button>`;
-  return `<div class="kg-form"><input id="san-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${L("Etsi aihetta, sanaa tai sääntöä")}" placeholder="${L("Etsi aihetta, sanaa tai sääntöä")}"></div><div id="san-res" class="san-res" aria-live="polite"></div>
-    <section class="sanasto-group os-sec" style="--tc: var(--flag-red); --tb: var(--btn-red)">${osioOtsikko("grammar", L("Kielioppi"))}<div class="sanasto-grid">${available() ? b("T", "taivutus", L("Taivutus")) : ""}${b("A", "aste", L("Astevaihtelu"))}</div></section>`;
+  const x = asteOn() ? L("Etsi aihetta, sanaa tai sääntöä") : L("Etsi aihetta tai sanaa");
+  return `<div class="ss-haku"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="san-q" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="${x}" placeholder="${L("Etsi aihetta tai sanaa")}"></div>`;
+};
+window.sanastoKg = () => {
+  if (!asteOn()) return null;
+  relang();
+  const b = (part, icon, nimi) => ({ attr: `data-kg-open="${part}"`, kuva: `<span class="pl-kuva" aria-hidden="true">${osioKuva(icon)}</span>`, nimi });
+  return { nimi: L("Kielioppi"), laatat: [...(available() ? [b("T", "taivutus", L("Taivutus"))] : []), b("A", "aste", L("Astevaihtelu"))] };
 };
 // Harjoittele otsikkorivillä vain etusivulla. Asettuu paikalleen puolessa sekunnissa, jotta siirron huomaa; enintään viisi
 // ensimmäistä kertaa, eikä lainkaan, jos puhelin vähentää animaatioita (styles.css)
@@ -556,6 +557,7 @@ const kgNextTag = (pos) => {
 };
 window.kgPeli = {
   ok: () => available() && !!db,
+  nakyy: () => available(),  // pelit näkyvät jo ennen kuin sanakirja on latautunut (pelisivu.js odottaa sitä aloituksessa)
   // Kysymys sanasta: null, jos sana ei kelpaa (ei ryhmää tai muotoja puuttuu)
   ask(lemma, pos, write) {
     const d = kgRec(lemma, pos);

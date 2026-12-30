@@ -3,11 +3,11 @@
     <!-- Vaalea teema; values-night: tumma. WebView välittää valinnan sivulle (prefers-color-scheme). -->
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/background</item>
-        <item name="android:statusBarColor">@color/topbar</item>
-        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/navbar</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
     <color name="background">#f4f6fa</color>
-    <!-- Yläpalkin väri (sama kuin web/styles.css: surface), tilarivin taustana -->
-    <color name="topbar">#ffffff</color>
+    <!-- Android 7: järjestelmän painikkeet ovat aina valkoisia, joten palkki on tumma (B170-199); 8+ values-v26 -->
+    <color name="navbar">#171e27</color>
 </resources>

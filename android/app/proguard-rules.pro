@@ -12,13 +12,19 @@
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 
-# Tesseract4Android: natiivikoodi kutsuu Java-luokkia ja -kenttiä nimellä (JNI)
--keep class com.googlecode.tesseract.android.** { *; }
--keep class com.googlecode.leptonica.android.** { *; }
+# Tesseract4Android: natiivikoodi löytää natiivimetodit nimellä (Java_com_googlecode_…) ja kutsuu TessBaseAPIn metodia
+# onProgressValues; mNativeData on natiiviolion osoite. Muu koodi saa supistua (Google Playn R8-suositus 28.12.).
+-keepclasseswithmembers,includedescriptorclasses class com.googlecode.** { native <methods>; }
+-keepclassmembers class com.googlecode.** {
+    long mNative*;
+    void onProgressValues(...);
+}
 
-# ONNX Runtime (PaddleOCR): libonnxruntime4j_jni.so hakee Java-luokat, konstruktorit ja kentät nimellä (FindClass).
-# Oma kevennetty AAR ei tuo sääntöä mukanaan; debug-koonnissa ei ole R8:aa, joten puute näkyy vasta BETAssa ja julkaisussa.
--keep class ai.onnxruntime.** { *; }
+# ONNX Runtime (PaddleOCR): natiivimetodit nimellä (Java_ai_onnxruntime_…); libonnxruntime4j_jni.so hakee alla luetellut
+# luokat, niiden konstruktorit ja kentät nimellä (FindClass; luettelo kirjaston merkkijonoista, 1.32.0). Tarkista luettelo,
+# kun kirjasto päivitetään: debug-koonnissa ei ole R8:aa, joten puute näkyy vasta BETAssa ja julkaisussa.
+-keepclasseswithmembers,includedescriptorclasses class ai.onnxruntime.** { native <methods>; }
+-keep class ai.onnxruntime.MapInfo, ai.onnxruntime.NodeInfo, ai.onnxruntime.OnnxMap, ai.onnxruntime.OnnxModelMetadata, ai.onnxruntime.OnnxSequence, ai.onnxruntime.OnnxSparseTensor, ai.onnxruntime.OnnxTensor, ai.onnxruntime.OnnxValue, ai.onnxruntime.OrtException, ai.onnxruntime.SequenceInfo, ai.onnxruntime.TensorInfo, ai.onnxruntime.ValueInfo, ai.onnxruntime.OrtSession$SessionOptions$EpContextDataReadCallbackRegistration { *; }
 
 # Paddlen mallien puskurit (B170-122): vain natiivikoodi lukee niitä, joten R8 poistaisi kentät, muisti vapautuisi
 # kesken käytön ja kuvan luku kaatuisi

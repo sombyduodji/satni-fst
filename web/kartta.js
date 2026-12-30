@@ -3,24 +3,24 @@
    Piirto canvasille; lähentäessä nimiä tulee lisää tärkeyden mukaan, oman listan paikat ensin. */
 "use strict";
 const KARTTA_T = {
-  fi: { show: "Näytä kartalla", sub: "Paikat kartalla saameksi", what2: "Mitä kartta näyttää", names: "Nimiä kartalla", few: ["Vähän", "Sopivasti", "Paljon"], kinds: [["Kylät ja kaupungit"], ["Vedet", "Järvet, joet, lahdet"], ["Tunturit ja vaarat"], ["Niemet, saaret ja suot", "Näkyvät, kun zoomaat lähelle"], ["Nähtävyydet", "Kirkot, museot, puistot ja perinteiset paikat"]], fav: "Suosikki", play: "Pelaa", same: (n) => `${n} paikkaa samalla nimellä. Valitse yksi.`,
-    story: "Paikan tarina", sources: "Lähteet", langs: "Kartan kielet", langHelp: "Pohjoissaame näytetään ensin. Pisteviiva nimen alla: muu saamen kieli.", mostly: ["", "inarinsaamea", "koltansaamea", "luulajansaamea", "eteläsaamea"].map((x) => `Täällä paikannimet ovat enimmäkseen ${x}`), site: "Virallinen sivu", reg: "Rekisterin sivu", near: "Samassa paikassa",
+  fi: { show: "Näytä kartalla", cardS: "kaikki muodot", favS: "tallenna paikka", more: "Lue lisää ja lähteet", sub: "Paikat kartalla saameksi", what2: "Mitä kartta näyttää", names: "Nimiä kartalla", few: ["Vähän", "Sopivasti", "Paljon"], kinds: [["Kylät ja kaupungit"], ["Vedet", "Järvet, joet, lahdet"], ["Tunturit ja vaarat"], ["Niemet, saaret ja suot", "Näkyvät, kun zoomaat lähelle"], ["Nähtävyydet", "Kirkot, museot, puistot ja perinteiset paikat"]], fav: "Suosikki", play: "Pelaa", same: (n) => `${n} paikkaa samalla nimellä. Valitse yksi.`,
+    story: "Paikan tarina", events: "Tapahtumia", sources: "Lähteet", langs: "Kartan kielet", langHelp: "Pohjoissaame näytetään ensin. Pisteviiva nimen alla: muu saamen kieli.", mostly: ["", "inarinsaamea", "koltansaamea", "luulajansaamea", "eteläsaamea"].map((x) => `Täällä paikannimet ovat enimmäkseen ${x}`), site: "Virallinen sivu", reg: "Rekisterin sivu", near: "Samassa paikassa",
     marks: ["", "vanha poroaita tai erotuspaikka", "talvi- tai kesäkylä", "inarinsaamelaisten vuotuismuuton paikka", "kolttasaamelaisten asutuspaikka", "vanha saamelaisasutus", "saamelainen kulttuuriympäristö", ""], trad: "Perinteinen paikka", herit: "Perintökohde",
-    game: "Karttapeli", tap: "Napauta kartalta", what: "Mikä paikka tämä on saameksi?", was: "Se oli", green: "vihreä piste", right: "Oikea vastaus:", ok: "Oikein!", next: "Jatka", dot: "Piste", streak: "Pisteet", best: "Paras", lives: "Elämät", over: "Peli päättyi", newBest: "Uusi ennätys!", again2: "Pelaa uudelleen", toMap: "Kartalle", miss: "Kertaa nämä", set: "Pelin asetukset", way: "Tehtävät", ways: ["Molemmat", "Etsi kartalta", "Valitse nimi"], sound: "Ääni", on: "Päällä", off: "Pois",
+    game: "Karttapeli", tap: "Napauta kartalta", what: "Mikä paikka tämä on saameksi?", was: "Se oli", green: "vihreä piste", right: "Oikea vastaus:", ok: "Oikein!", next: "Jatka", dot: "Piste", streak: "Pisteet", best: "Paras", lives: "Elämät", over: "Peli päättyi", newBest: "Uusi ennätys!", again2: "Pelaa uudelleen", toMap: "Kartalle", miss: "Kertaa nämä", set: "Pelin asetukset", way: "Tehtävät", ways: ["Molemmat", "Etsi kartalta", "Valitse nimi"], sound: "Äänet", on: "Päällä", off: "Pois",
     aria: "Sápmi, kartta", help: "Nuolinäppäimet siirtävät karttaa, + ja − muuttavat kokoa, Enter avaa keskimmäisen paikan.",
     inn: "Lähennä", out: "Loitonna", all: "Koko kartta", find: "Hae paikkaa", none: "Ei löytynyt", and: "ja", kunta: "Kunta", close: "Sulje", card: "Avaa sanakortti",
     load: "Ladataan karttaa…", fail: "Karttaa ei voitu ladata.", again: "Yritä uudelleen", maa: { N: "Norja", F: "Suomi", S: "Ruotsi", R: "Venäjä", B: "Norja ja Suomi" } },
-  nb: { show: "Vis på kartet", sub: "Steder på kartet på samisk", what2: "Hva kartet viser", names: "Navn på kartet", few: ["Få", "Passe", "Mange"], kinds: [["Bygder og byer"], ["Vann", "Innsjøer, elver, viker"], ["Fjell og åser"], ["Nes, øyer og myrer", "Vises når du zoomer langt inn"], ["Severdigheter", "Kirker, museer, parker og tradisjonelle steder"]], fav: "Favoritt", play: "Spill", same: (n) => `${n} steder med samme navn. Velg ett.`,
-    story: "Stedets historie", sources: "Kilder", langs: "Språk på kartet", langHelp: "Nordsamisk vises først. Prikket linje under navnet: et annet samisk språk.", mostly: ["", "enaresamisk", "skoltesamisk", "lulesamisk", "sørsamisk"].map((x) => `Her er stedsnavnene for det meste på ${x}`), site: "Offisiell side", reg: "Registerside", near: "På samme sted",
+  nb: { show: "Vis på kartet", cardS: "alle former", favS: "lagre stedet", more: "Les mer og kilder", sub: "Steder på kartet på samisk", what2: "Hva kartet viser", names: "Navn på kartet", few: ["Få", "Passe", "Mange"], kinds: [["Bygder og byer"], ["Vann", "Innsjøer, elver, viker"], ["Fjell og åser"], ["Nes, øyer og myrer", "Vises når du zoomer langt inn"], ["Severdigheter", "Kirker, museer, parker og tradisjonelle steder"]], fav: "Favoritt", play: "Spill", same: (n) => `${n} steder med samme navn. Velg ett.`,
+    story: "Stedets historie", events: "Arrangementer", sources: "Kilder", langs: "Språk på kartet", langHelp: "Nordsamisk vises først. Prikket linje under navnet: et annet samisk språk.", mostly: ["", "enaresamisk", "skoltesamisk", "lulesamisk", "sørsamisk"].map((x) => `Her er stedsnavnene for det meste på ${x}`), site: "Offisiell side", reg: "Registerside", near: "På samme sted",
     marks: ["", "gammelt reingjerde eller skilleplass", "vinter- eller sommerbygd", "enaresamisk sesongboplass", "skoltesamisk bosted", "gammel samisk bosetning", "samisk kulturmiljø", ""], trad: "Tradisjonelt sted", herit: "Kulturminne",
-    game: "Kartspill", tap: "Trykk på kartet", what: "Hva heter dette stedet på samisk?", was: "Det var", green: "grønn prikk", right: "Riktig svar:", ok: "Riktig!", next: "Fortsett", dot: "Prikk", streak: "Poeng", best: "Beste", lives: "Liv", over: "Spillet er slutt", newBest: "Ny rekord!", again2: "Spill igjen", toMap: "Til kartet", miss: "Øv på disse", set: "Spillinnstillinger", way: "Oppgaver", ways: ["Begge", "Finn på kartet", "Velg navnet"], sound: "Lyd", on: "På", off: "Av",
+    game: "Kartspill", tap: "Trykk på kartet", what: "Hva heter dette stedet på samisk?", was: "Det var", green: "grønn prikk", right: "Riktig svar:", ok: "Riktig!", next: "Fortsett", dot: "Prikk", streak: "Poeng", best: "Beste", lives: "Liv", over: "Spillet er slutt", newBest: "Ny rekord!", again2: "Spill igjen", toMap: "Til kartet", miss: "Øv på disse", set: "Spillinnstillinger", way: "Oppgaver", ways: ["Begge", "Finn på kartet", "Velg navnet"], sound: "Lyder", on: "På", off: "Av",
     aria: "Sápmi, kart", help: "Piltastene flytter kartet, + og − endrer størrelsen, Enter åpner stedet i midten.",
     inn: "Zoom inn", out: "Zoom ut", all: "Hele kartet", find: "Finn et sted", none: "Ingen treff", and: "og", kunta: "Kommune", close: "Lukk", card: "Åpne ordkortet",
     load: "Laster kartet…", fail: "Kartet kunne ikke lastes.", again: "Prøv igjen", maa: { N: "Norge", F: "Finland", S: "Sverige", R: "Russland", B: "Norge og Finland" } },
-  en: { show: "Show on map", sub: "Places on the map in Sámi", what2: "What the map shows", names: "Names on the map", few: ["Few", "Medium", "Many"], kinds: [["Villages and towns"], ["Waters", "Lakes, rivers, bays"], ["Fells and hills"], ["Headlands, islands and bogs", "Shown when you zoom in close"], ["Sights", "Churches, museums, parks and traditional places"]], fav: "Favourite", play: "Play", same: (n) => `${n} places with the same name. Choose one.`,
-    story: "The story of this place", sources: "Sources", langs: "Languages on the map", langHelp: "North Sámi is shown first. A dotted line under a name: another Sámi language.", mostly: ["", "Inari", "Skolt", "Lule", "South"].map((x) => `Place names here are mostly in ${x} Sámi`), site: "Official page", reg: "Register page", near: "In the same place",
+  en: { show: "Show on map", cardS: "all forms", favS: "save the place", more: "Read more and sources", sub: "Places on the map in Sámi", what2: "What the map shows", names: "Names on the map", few: ["Few", "Medium", "Many"], kinds: [["Villages and towns"], ["Waters", "Lakes, rivers, bays"], ["Fells and hills"], ["Headlands, islands and bogs", "Shown when you zoom in close"], ["Sights", "Churches, museums, parks and traditional places"]], fav: "Favourite", play: "Play", same: (n) => `${n} places with the same name. Choose one.`,
+    story: "The story of this place", events: "Events", sources: "Sources", langs: "Languages on the map", langHelp: "North Sámi is shown first. A dotted line under a name: another Sámi language.", mostly: ["", "Inari", "Skolt", "Lule", "South"].map((x) => `Place names here are mostly in ${x} Sámi`), site: "Official page", reg: "Register page", near: "In the same place",
     marks: ["", "old reindeer fence or roundup site", "winter or summer village", "seasonal home of Inari Sámi families", "Skolt Sámi settlement", "old Sámi settlement", "Sámi cultural environment", ""], trad: "Traditional place", herit: "Heritage site",
-    game: "Map game", tap: "Tap on the map", what: "What is this place called in Sámi?", was: "That was", green: "green dot", right: "Right answer:", ok: "Right!", next: "Continue", dot: "Dot", streak: "Score", best: "Best", lives: "Lives", over: "Game over", newBest: "New best!", again2: "Play again", toMap: "To the map", miss: "Practise these", set: "Game settings", way: "Tasks", ways: ["Both", "Find on the map", "Choose the name"], sound: "Sound", on: "On", off: "Off",
+    game: "Map game", tap: "Tap on the map", what: "What is this place called in Sámi?", was: "That was", green: "green dot", right: "Right answer:", ok: "Right!", next: "Continue", dot: "Dot", streak: "Score", best: "Best", lives: "Lives", over: "Game over", newBest: "New best!", again2: "Play again", toMap: "To the map", miss: "Practise these", set: "Game settings", way: "Tasks", ways: ["Both", "Find on the map", "Choose the name"], sound: "Sounds", on: "On", off: "Off",
     aria: "Sápmi, map", help: "Arrow keys move the map, + and − zoom, Enter opens the place in the middle.",
     inn: "Zoom in", out: "Zoom out", all: "Whole map", find: "Find a place", none: "No matches", and: "and", kunta: "Municipality", close: "Close", card: "Open word card",
     load: "Loading the map…", fail: "The map could not be loaded.", again: "Try again", maa: { N: "Norway", F: "Finland", S: "Sweden", R: "Russia", B: "Norway and Finland" } },
@@ -94,7 +94,7 @@ const karttaTarinat = () => fetch("kartta-tarinat.json").then((r) => { if (!r.ok
 function karttaLataa() {
   if (!karttaLataus) karttaLataus = Promise.all(["kartta.json", "kartta-pohja.json"].map((f) => fetch(f).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })))
     .then(async ([d, p]) => { const D = karttaPura(d, p); let tar; [D.sanat, tar] = await Promise.all([karttaSanatLataa(), karttaTarinat()]);
-      D.tarina = new Map(); if (Object.keys(tar).length) for (let i = 0; i < D.N; i++) if (D.t[i] < 4) { const x = tar[`${D.n[i][0]}|${D.l[i]}|${D.m[i]}`]; if (x) D.tarina.set(i, x); }
+      D.tarina = new Map(); if (Object.keys(tar).length) for (let i = 0; i < D.N; i++) if (D.t[i] < 5) { const x = tar[`${D.n[i].find(Boolean)}|${D.l[i]}|${D.m[i]}`]; if (x) D.tarina.set(i, x); }
       karttaD = D; return D; }).catch((e) => { karttaLataus = null; throw e; });
   return karttaLataus;
 }
@@ -118,7 +118,7 @@ function karttaPiirraNakyma(sitten) {  // kartta Sápmi-näkymään; sitten() aj
     <div class="kartta-yla"><div class="kartta-haku">${karttaIkoni('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')}<input id="kartta-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${esc(T.find)}" aria-label="${esc(T.find)}"></div>
       <div id="kartta-os" class="kartta-os" hidden></div>
 </div>
-    <div class="kartta-napit"><button type="button" id="kartta-kerros" class="kartta-kerros" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(T.what2)}" title="${esc(T.what2)}">${karttaIkoni('<path d="M12 3 3 8l9 5 9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5"/>')}</button><div class="kartta-z"><button type="button" data-kz="1" aria-label="${esc(T.inn)}" title="${esc(T.inn)}">${karttaIkoni('<path d="M12 5v14M5 12h14"/>')}</button><button type="button" data-kz="-1" aria-label="${esc(T.out)}" title="${esc(T.out)}">${karttaIkoni('<path d="M5 12h14"/>')}</button></div></div>
+    <div class="kartta-napit"><button type="button" id="sapmi-ohje" class="kartta-kerros" aria-haspopup="dialog" aria-label="${esc(t("helpBtn"))}" title="${esc(t("helpBtn"))}"${karttaPeli ? " hidden" : ""}>?</button><button type="button" id="kartta-kerros" class="kartta-kerros" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(T.what2)}" title="${esc(T.what2)}">${karttaIkoni('<path d="M12 3 3 8l9 5 9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5"/>')}</button><div class="kartta-z"><button type="button" data-kz="1" aria-label="${esc(T.inn)}" title="${esc(T.inn)}">${karttaIkoni('<path d="M12 5v14M5 12h14"/>')}</button><button type="button" data-kz="-1" aria-label="${esc(T.out)}" title="${esc(T.out)}">${karttaIkoni('<path d="M5 12h14"/>')}</button></div></div>
     <div id="kartta-tausta" hidden></div>
     <div id="kartta-kortti" class="kartta-kortti" role="region" aria-live="polite" hidden></div>
     <p id="kartta-enimm" class="kartta-enimm" role="status" hidden></p>
@@ -152,6 +152,8 @@ function karttaAlku(ui) {  // koko pohjoinen: Tromssa, Uumaja, Murmansk näkyvii
 }
 function karttaKoko(ui) {
   const koko = () => {
+    // Hyvin matala ikkuna (esim. puhelin vaakana ja iso teksti): alapalkki pois ja ohjaimet tiiviimmin, jotta ne mahtuvat näkyviin (B170-174)
+    document.body.classList.toggle("kartta-ahdas", window.innerHeight / (parseFloat(document.documentElement.style.zoom) || 1) < 250);
     const w = ui.box.clientWidth, h = ui.box.clientHeight;
     if (!w || !h || karttaUi !== ui) return;
     ui.lh = ui.box.querySelector(".kartta-lahde").offsetHeight; ui.box.style.setProperty("--lahde", `${ui.lh}px`);  // lähderivi voi rivittyä: napit sen yläpuolelle (B170-157)
@@ -162,7 +164,7 @@ function karttaKoko(ui) {
     if (!karttaV) karttaAlku(ui);
     karttaKorttiAuki($("kartta-kortti")); karttaRajat(ui); karttaPiirra();  // kääntö: kortin leveys ja korkeus muuttuvat
   };
-  ui.ro = new ResizeObserver(koko); ui.ro.observe(ui.box); ui.ro.observe(ui.box.querySelector(".kartta-lahde")); koko();
+  ui.ro = new ResizeObserver(koko); ui.ro.observe(ui.box); ui.ro.observe($("sapmi-view")); ui.ro.observe(ui.box.querySelector(".kartta-lahde")); koko();
 }
 function karttaZoom(f, px, py) {  // f = kerroin, (px, py) = paikallaan pysyvä piste
   const ui = karttaUi, v = karttaV; if (!ui?.w) return;
@@ -436,13 +438,23 @@ function karttaKahvaSido(K, kiinni) {  // kahva: napautus tai veto alas sulkee
 const karttaKorttiSido = (K) => karttaKahvaSido(K, () => { karttaValitse(-1); karttaUi?.c.focus({ preventScroll: true }); });
 function karttaKorttiAuki(K) {  // + ja − kortin yläpuolelle; paikka näkyviin kortin alta
   const ui = karttaUi; if (!ui) return;
+  ui.box.classList.toggle("kortti-auki", !K.hidden);
   ui.box.style.setProperty("--kortti", K.hidden || K.offsetWidth < ui.w - 90 ? "0px" : `${K.offsetHeight}px`);
 }
 const karttaIIkoni = karttaIkoni('<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.4h.01"/>');
 function karttaTarina(i) {
-  const x = karttaD.tarina.get(i), l = sanastoLang(), T = kT(); if (!x) return "";
-  const s = x.s.map((n) => (n === "Utsjoen kunta" ? { fi: n, nb: "Utsjok kommune", en: "Municipality of Utsjoki" }[l] : n)).join(", ");
-  return `<section class="kk-tar"><h4>${karttaIIkoni}${esc(T.story)}</h4><p>${esc(x[l] || x.en)}</p><small>${esc(T.sources)}: ${esc(s)}</small></section>`;
+  const x = karttaD.tarina.get(i), l = sanastoLang(), T = kT(); if (!x?.s) return "";
+  const s = x.s.map((n) => ({ "Utsjoen kunta": { nb: "Utsjok kommune", en: "Municipality of Utsjoki" }, "Unescon Maailman muisti -ohjelma": { nb: "Unescos program Verdens hukommelse", en: "UNESCO Memory of the World" } }[n]?.[l] || n)).join(", ");
+  const lue = `<details class="kk-lue"><summary>${esc(T.more)}</summary>`;
+  return `<section class="kk-tar"><h4>${karttaIIkoni}${esc(T.story)}</h4>${(x[l] || x.en).split("\n").map((p, j) => `${j === 1 ? lue : ""}<p>${esc(p)}</p>`).join("")}${/\n/.test(x[l] || x.en) ? "" : lue}<small>${esc(T.sources)}: ${esc(s)}</small></details></section>`;
+}
+// Paikan vuotuiset tapahtumat (käyttäjä hyväksyi tekstit 28.12.2026): vain vuodenaika, päivät ovat järjestäjän sivulla. Merkkijono nimenä = saamea
+const karttaKalenteri = karttaIkoni('<path d="M4.5 6h15v14h-15zM4.5 10h15M8.5 3.5V7M15.500 3.500V7"/>');
+function karttaTapahtumat(i) {
+  const e = karttaD.tarina.get(i)?.tap, l = sanastoLang(), T = kT(); if (!e) return "";
+  return `<section class="kk-tap"><h4>${karttaKalenteri}${esc(T.events)}</h4>${e.map((x) => { const [url, kieli] = karttaLinkki(x.url);
+    return `<div class="kk-e"><b${typeof x.nimi === "string" ? ' lang="se"' : ""}>${esc(x.nimi[l] || x.nimi.en || x.nimi)}</b><p>${esc(x[l] || x.en)}</p>`
+      + `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname.replace(/^www\./, ""))}${kieli ? ` · ${esc(kieli)}` : ""}</a></div>`; }).join("")}</section>`;
 }
 // Linkit valikkojen kielellä (käyttäjä 27.12.2026): valikkojen kieli, sitten englanti, sitten sivun oma kieli. Avain = kartta.json:n
 // osoite; muut osoitteet ovat yksikielisiä (KARTTA_OMAK: verkkotunnuksen maan kieli). Kaikki avattu 27.12.2026.
@@ -481,6 +493,13 @@ const KARTTA_LINKIT = {
   "https://kinmuseum.se/ns": { sv: "https://kinmuseum.se/sv", en: "https://kinmuseum.se/en" },
   "https://samiteahter.org/se/": { sv: "https://samiteahter.org/sv/" },
   "https://www.sverigesnationalparker.se/en/parks/abisko-national-park": { en: "https://www.sverigesnationalparker.se/en/parks/abisko-national-park" },
+  // Tapahtumat (avattu 29.12.2026)
+  "https://skabmagovat.fi/": { fi: "https://skabmagovat.fi/", en: "https://skabmagovat.fi/en/" },
+  "https://www.ijahisidja.fi/": { fi: "https://www.ijahisidja.fi/", en: "https://www.ijahisidja.fi/en/" },
+  "https://msm.no/en/sami-week/": { nb: "https://msm.no/samisk-uke/", en: "https://msm.no/en/sami-week/" },
+  "https://jokkmokksmarknad.se/": { sv: "https://jokkmokksmarknad.se/", en: "https://jokkmokksmarknad.se/en/" },
+  "https://www.samieasterfestival.com/en": { en: "https://www.samieasterfestival.com/en" },
+  "https://riddu.no/en": { nb: "https://riddu.no/nb", en: "https://riddu.no/en" },
   "https://sametinget.se/startsida?lang=se": { se: "https://sametinget.se/startsida?lang=se" },
 };
 const KARTTA_KIELLA = { fi: { fi: "suomeksi", nb: "norjaksi", en: "englanniksi", sv: "ruotsiksi", se: "saameksi" }, nb: { fi: "på finsk", nb: "på norsk", en: "på engelsk", sv: "på svensk", se: "på samisk" }, en: { fi: "in Finnish", nb: "in Norwegian", en: "in English", sv: "in Swedish", se: "in Sámi" } };
@@ -509,13 +528,13 @@ function karttaValitse(i) {
   const suosikki = () => settings.favourites.includes(nimi);
   K.innerHTML = `${karttaKahva()}<div class="ks-y"><div><h3 lang="${LS[paa]}">${esc(D.n[i][paa])}${paa ? ` <small>${esc(langName(KARTTA_KIELET[paa]))}</small>` : ""}</h3>`
     + (vir ? `<div class="ks-v">${esc(vir)}</div>` : "") + `<div class="ks-t">${esc(karttaTyyppi(i))}${kunta ? ` · ${esc(T.kunta)}: ${esc(kunta)}` : ""}</div>${muut}</div><button type="button" class="speak-btn kk-p" hidden aria-label="${esc(t("listenTo", D.n[i][paa]))}">${SPEAK_ICON}</button></div>`
-    + karttaNahtavyys(i) + karttaTarina(i) + (id != null ? `<div class="ks-b"><button type="button" class="kk-s">${esc(T.card)}</button><button type="button" class="kk-f" aria-pressed="${suosikki()}"><span aria-hidden="true">${suosikki() ? "★" : "☆"}</span> ${esc(T.fav)}</button></div>` : "");
+    + karttaNahtavyys(i) + karttaTapahtumat(i) + karttaTarina(i) + (id != null ? `<div class="ks-b"><button type="button" class="kk-s"><span class="ark-i i-b">${mvIk("card")}</span><span><b>${esc(T.card)}</b><small>${esc(T.cardS)}</small></span></button><button type="button" class="kk-f" aria-pressed="${suosikki()}"><span class="ark-i i-y">${mvIk("star")}</span><span><b>${esc(T.fav)}</b><small>${esc(T.favS)}</small></span></button></div>` : "");
   karttaKorttiSido(K);
   const L = K.querySelector(".ks-lista"); if (L) L.onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) karttaMene(+b.dataset.i); };
   if (id != null) {
     K.querySelector(".kk-s").onclick = () => sapmiSanakortti(id, nimi);
     K.querySelector(".kk-f").onclick = (e) => {
-      karttaSuosikki(nimi); const b = e.currentTarget; b.setAttribute("aria-pressed", String(suosikki())); b.firstChild.textContent = suosikki() ? "★" : "☆";
+      karttaSuosikki(nimi); const b = e.currentTarget; b.setAttribute("aria-pressed", String(suosikki()));
     };
   }
   karttaKorttiAuki(K); if (!karttaAvaus) overlayOpened();
@@ -569,9 +588,9 @@ const KARTTA_MERKIT = ['<circle cx="12" cy="12" r="5"/>', '<path d="M3 9c3-3 6-3
 function karttaPaneeli() {
   const P = $("kartta-nakyy"), K = $("kartta-kortti"), T = kT(), ui = karttaUi, o = ui.val || (ui.val = karttaValinnat());
   if (karttaSel >= 0 || karttaMonta.length) { karttaSel = -1; karttaMonta = []; K.hidden = true; K.innerHTML = ""; karttaKorttiAuki(K); }
-  P.innerHTML = `<button type="button" class="ks-grab" aria-label="${esc(T.close)}"></button><h3>${esc(T.what2)}</h3>
+  P.innerHTML = `<button type="button" class="ks-grab" aria-label="${esc(T.close)}"></button><div class="ark-y"><h3>${esc(T.what2)}</h3><button type="button" class="chip-btn kn-x" aria-label="${esc(T.close)}" title="${esc(T.close)}">✕</button></div>
     <fieldset class="kn-m"><legend>${esc(T.names)}</legend>${T.few.map((n, i) => `<label><input type="radio" name="kartta-maara" value="${i}"${i === o.maara ? " checked" : ""}><span>${esc(n)}</span></label>`).join("")}</fieldset>
-    ${T.kinds.map(([n, a], i) => `<label class="kn-r r${i}">${karttaIkoni(KARTTA_MERKIT[i])}<span>${esc(n)}${a ? `<small>${esc(a)}</small>` : ""}</span><input type="checkbox" value="${i}"${o.pois.includes(i) ? "" : " checked"}></label>`).join("")}
+    <div class="kn-l">${T.kinds.map(([n, a], i) => `<label class="kn-r r${i}">${karttaIkoni(KARTTA_MERKIT[i])}<span>${esc(n)}${a ? `<small>${esc(a)}</small>` : ""}</span><input type="checkbox" value="${i}"${o.pois.includes(i) ? "" : " checked"}></label>`).join("")}</div>
     <fieldset class="kn-k"><legend>${esc(T.langs)}</legend>${KARTTA_KIELET.map((l) => `<label><input type="checkbox" data-kieli="${l}"${l === "sme" ? " checked disabled" : o.kpois.includes(l) ? "" : " checked"}><span>${esc(langName(l))}</span></label>`).join("")}<small>${esc(T.langHelp)}</small></fieldset>`;
   const kielet = [...P.querySelectorAll("[data-kieli]")], ruudut = [...P.querySelectorAll(".kn-r [type=checkbox]")], yksi = () => { const on = ruudut.filter((x) => x.checked); for (const x of ruudut) x.disabled = on.length === 1 && x.checked; };  // vähintään yksi jää päälle
   P.onchange = () => {
@@ -580,7 +599,7 @@ function karttaPaneeli() {
     karttaNimet(); karttaPiirra();
   };
   yksi(); $("kartta-tausta").hidden = P.hidden = false; $("kartta-kerros").setAttribute("aria-expanded", "true");
-  karttaKahvaSido(P, karttaPaneeliKiinni); overlayOpened(); karttaPiirra(); P.querySelector("[type=radio]:checked").focus({ preventScroll: true });
+  karttaKahvaSido(P, karttaPaneeliKiinni); P.querySelector(".kn-x").onclick = karttaPaneeliKiinni; overlayOpened(); karttaPiirra(); P.querySelector("[type=radio]:checked").focus({ preventScroll: true });
 }
 
 // ---- Haku nimellä (saame, norja, suomi, ruotsi)
@@ -650,6 +669,7 @@ function karttaSido(ui) {
   });
   ui.box.querySelector(".kartta-z").onclick = (e) => { const b = e.target.closest("[data-kz]"); if (b) karttaZoomLiu(b.dataset.kz === "1" ? 2 : .5); };
   ui.box.onkeydown = (e) => { if (e.key === "Escape" && !e.defaultPrevented && (karttaPaneeliAuki() || karttaSel >= 0 || karttaMonta.length)) { e.preventDefault(); e.stopPropagation(); if (karttaPaneeliAuki()) karttaPaneeliKiinni(); else { karttaValitse(-1); c.focus({ preventScroll: true }); } } };
+  $("sapmi-ohje").onclick = sapmiOhje;
   $("kartta-kerros").onclick = () => (karttaPaneeliAuki() ? karttaPaneeliKiinni() : karttaPaneeli()); $("kartta-tausta").onpointerdown = (e) => { e.preventDefault(); karttaPaneeliKiinni(); };
   const q = $("kartta-q"), os = $("kartta-os"); let hits = [];
   const nayta = () => {
@@ -674,37 +694,23 @@ function karttaSido(ui) {
 }
 // ---- Sápmi-näkymä (Lisää-valikko, sanakortin ja sanan kuplan Näytä kartalla)
 const sapmiAuki = () => !$("sapmi-view").hidden;
-// Tunturimaisema: taivas, rengas lipun väreissä, tunturit ja lávvu (hyväksytty malli kartta-lopullinen.png)
-function sapmiMaisema(W, H, lx, rx, ls) {
-  const tumma = karttaTumma(), [s1, s2, a, b, c] = tumma ? ["#101f36", "#2b3a5c", "#2a3b58", "#20304a", "#17243a"] : ["#bfe0f7", "#fdebc8", "#c3d6e8", "#a3bfd9", "#7fa3c6"];
-  const kaari = (p, col) => {
-    const q = p.map(([x, y]) => [x * W / 100, y * H / 100]); let d = `M0 ${H}L${q[0]}`;
-    for (let i = 1; i < q.length; i++) { const m = (q[i - 1][0] + q[i][0]) / 2; d += `C${m} ${q[i - 1][1]} ${m} ${q[i][1]} ${q[i]}`; }
-    return `<path d="${d}L${W} ${H}Z" fill="${col}"/>`;
-  };
-  const r = H * .27, cy = H * .47, h = H * ls, y = H * .92, id = `st${Math.round(W)}${Math.round(H)}`;
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})"/>`
-    + (rx ? `<g fill="none" stroke-width="${H * .065}"><path d="M${rx} ${cy - r}A${r} ${r} 0 0 0 ${rx} ${cy + r}" stroke="#e11d48"/><path d="M${rx} ${cy - r}A${r} ${r} 0 0 1 ${rx} ${cy + r}" stroke="#2563eb"/></g>` : "")
-    + kaari([[0, 62], [14, 48], [30, 66], [47, 50], [63, 68], [80, 46], [100, 62]], a) + kaari([[0, 80], [20, 66], [40, 82], [60, 70], [82, 84], [100, 70]], b) + kaari([[0, 90], [25, 84], [52, 94], [76, 85], [100, 93]], c)
-    + (lx ? `<g stroke="${tumma ? "#a9805c" : "#5b3a22"}" stroke-width="${H * .014}" stroke-linecap="round"><path d="M${lx - h * .07} ${y - h * 1.17}L${lx + h * .1} ${y - h * .8}M${lx + h * .07} ${y - h * 1.17}L${lx - h * .1} ${y - h * .8}M${lx} ${y - h * 1.2}V${y - h * .8}"/></g><path d="M${lx} ${y - h}L${lx + h * .55} ${y}Q${lx} ${y + h * .09} ${lx - h * .55} ${y}Z" fill="${tumma ? "#e6d9bd" : "#fff7e6"}"/><path d="M${lx} ${y - h * .62}L${lx + h * .13} ${y + h * .03}L${lx - h * .13} ${y + h * .03}Z" fill="#f59e0b"/>` : "") + `</svg>`;
+// Lávvu: huippu kohdassa lx, y - h (Sápmi-sivun ja Pelit-sivun maisema)
+const sapmiLavvu = (lx, y, h, tumma, viiva) => `<g stroke="${tumma ? "#a9805c" : "#5b3a22"}" stroke-width="${viiva}" stroke-linecap="round"><path d="M${lx - h * .07} ${y - h * 1.17}L${lx + h * .1} ${y - h * .8}M${lx + h * .07} ${y - h * 1.17}L${lx - h * .1} ${y - h * .8}M${lx} ${y - h * 1.2}V${y - h * .8}"/></g><path d="M${lx} ${y - h}L${lx + h * .55} ${y}Q${lx} ${y + h * .09} ${lx - h * .55} ${y}Z" fill="${tumma ? "#e6d9bd" : "#fff7e6"}"/><path d="M${lx} ${y - h * .62}L${lx + h * .13} ${y + h * .03}L${lx - h * .13} ${y + h * .03}Z" fill="#f59e0b"/>`;
+// Haku Takaisin- ja Pelaa-painikkeiden väliin: Pelaa-painikkeen leveys vaihtelee kielittäin
+// kapea: iso teksti puhelimessa, haku omalla rivillään. etsi: kysymys korttina kartan päällä, kun näkymä on riittävän iso; sivulla: kortti kartan vasemmassa laidassa
+const sapmiOhje = () => { const O = t("sapmiOhje"); mvOhje({ otsikko: O.o, rivit: [["globe", "b"], ["paikka", "r"], ["haku", "v"], ["tasot", "g"], ["noppa", "y"]].slice(0, settings.game === false ? 4 : 5).map(([k, c], i) => [k === "globe" ? mvIk(k) : MV_OI[k], c, ...O.r[i]]) }); };
+function sapmiMitat() {
+  const V = $("sapmi-view"), b = $("sapmi-play"), w = V.clientWidth, h = V.clientHeight; if (!w) return;
+  if (b.offsetWidth || settings.game === false) V.style.setProperty("--pelaa", `${b.offsetWidth || -8}px`);
+  const l = { kapea: w < 300, sivulla: w >= 560 && h < 560, etsi: karttaPeli?.q?.tapa === 1 && w >= 300 && (h >= 560 || w >= 560 && h >= 250) };
+  for (const k in l) V.classList.toggle(k, l[k]);
 }
-function sapmiTaustat() {
-  const z = pageZoom(), piirra = (el, vasen, oikea, ls) => {
-    if (!el?.offsetWidth) return;
-    const W = el.offsetWidth, H = el.offsetHeight, b = el.getBoundingClientRect(), a = (vasen.getBoundingClientRect().right - b.left) / z, o = (oikea.getBoundingClientRect().left - b.left) / z;
-    // Lávvu ja rengas otsikon ja painikkeen väliin; ahtaalla vain se, mikä mahtuu
-    const l = H * ls * .55, r = H * .31, tila = o - a, molemmat = tila > 2 * l + 2 * r + 20;
-    el.innerHTML = sapmiMaisema(W, H, tila > 2 * l + 12 ? (molemmat ? o - 2 * r - l - 12 : (a + o) / 2) : 0, molemmat ? o - r - 6 : 0, ls);
-  };
-  if (sapmiAuki() && !karttaPeli) piirra($("sapmi-tausta"), $("sapmi-title"), $("sapmi-play"), .42);
-  const c = $("sapmi-open"); if (c?.offsetWidth) piirra(c.querySelector(".sc-tausta"), c.querySelector(".sc-t"), c.querySelector(".sc-go"), .44);
-}
-function sapmiKieli() { const T = kT(); $("sapmi-play").lastElementChild.textContent = T.play; $("sapmi-open").querySelector("small").textContent = T.sub; $("sapmi-set").setAttribute("aria-label", T.set); $("sapmi-set").title = T.set; }
+function sapmiKieli() { const T = kT(); $("sapmi-play").lastElementChild.textContent = T.play; $("sapmi-play").setAttribute("aria-label", T.play); $("sapmi-open").querySelector("small").textContent = T.sub; $("sapmi-set").setAttribute("aria-label", T.set); $("sapmi-set").title = T.set; }
 function sapmiOtsikko() {
   const p = !!karttaPeli, T = kT(); $("sapmi-view").classList.toggle("pelissa", p);
-  $("sapmi-title").textContent = p ? tavut(T.game) : "Sápmi"; $("sapmi-title").classList.remove("sr-only"); $("sapmi-title").lang = p ? "" : "se";
-  $("sapmi-play").hidden = p; $("sapmi-ico").hidden = p; $("sapmi-set").hidden = !p; $("sapmi-pills").innerHTML = "";
-  sapmiKieli(); if (!p) sapmiTaustat();
+  $("sapmi-title").textContent = p ? tavut(T.game) : "Sápmi"; $("sapmi-title").lang = p ? "" : "se";
+  $("sapmi-play").hidden = p || settings.game === false; if ($("sapmi-ohje")) $("sapmi-ohje").hidden = p; $("sapmi-set").hidden = !p; $("sapmi-pills").innerHTML = "";
+  sapmiKieli(); sapmiMitat();
 }
 let sapmiPaluu = null;  // kartalta avattu sanakortti: { hash, sanasto } -> Takaisin palaa kartalle
 let sapmiSanastosta = false, sapmiKuvasta = false;  // kartta avattiin sanaston tai kuvan päälle
@@ -788,7 +794,7 @@ let karttaPeli = null;
 const kpMuisti = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(KP_AVAIN) || "{}") || {}; } catch (e) { /* yksityinen tila */ }
   // Vioittunut arvo (esim. muokattu varmuuskopio) ei pysäytä peliä (yötesti 28.12.)
   const paras = {}; for (const [k, v] of Object.entries(o.paras && typeof o.paras === "object" ? o.paras : {})) if (typeof v === "number" && v >= 0) paras[k] = v;
-  return { tapa: [1, 2].includes(o.tapa) ? o.tapa : 0, elamat: o.elamat === 1 ? 1 : 3, aani: o.aani !== false, paras };
+  return { tapa: [1, 2].includes(o.tapa) ? o.tapa : 0, elamat: o.elamat === 1 ? 1 : 3, aani: typeof settings.gameMuteOne === "boolean" ? !settings.gameMuteOne : o.aani !== false && !peliMuted(), paras };  // ääni: sama asetus kuin muissa peleissä
 };
 const kpTalleta = (o) => { try { localStorage.setItem(KP_AVAIN, JSON.stringify({ ...kpMuisti(), ...o })); } catch (e) { /* ei tallennusta */ } };
 const kpSekoita = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -805,7 +811,6 @@ function kpPillerit() {
   const T = kT(), r = karttaPeli, best = kpMuisti().paras[r.max] || 0;
   $("sapmi-pills").innerHTML = [["streak", T.streak, PELI_FLAME, r.pisteet], ["best", T.best, PELI_CUP, best], ["lives", T.lives, PELI_HEART, r.elamat]]
     .map(([c, n, i, v]) => `<span class="peli-pill ${c}" title="${esc(n)}"><span class="sr-only">${esc(n)}: </span>${i}<b>${v}</b></span>`).join("");
-  const o = $("sapmi-title"); o.classList.remove("sr-only"); if (o.scrollWidth > o.clientWidth + 1 || o.scrollHeight > o.clientHeight + 4) o.classList.add("sr-only");  // hyvin iso teksti: pisteet mahtuvat, otsikko vain ruudunlukijalle
 }
 function kpSeuraava() {
   const r = karttaPeli, D = karttaD; if (!r) return;
@@ -818,7 +823,7 @@ function kpSeuraava() {
   if (tapa === 1) { for (const raja of [1500, 900]) for (const i of muut) if (v.length < 8 && !v.includes(i) && kpEtaisyys(i, oikea) < 9000 && v.every((x) => kpEtaisyys(x, i) > raja)) v.push(i); }
   else { const sama = (i) => KARTTA_VESI.has(D.l[i] % 100) === KARTTA_VESI.has(D.l[oikea] % 100); muut.sort((a, b) => sama(b) - sama(a)); for (const i of muut) if (v.length < 4 && v.every((x) => kpEtaisyys(x, i) > 500)) v.push(i); }
   if (tapa === 1) for (;;) {  // pisteiden väli vähintään 40 px, jotta sormi osuu oikeaan (kapea näyttö)
-    const k = kpRajaus(v, $("sapmi-body").clientWidth - 34, Math.max(230, $("sapmi-body").clientHeight - 200)).k;
+    const V = $("sapmi-view"), k = kpRajaus(v, V.clientWidth * (V.classList.contains("sivulla") ? .6 : 1), Math.max(230, V.clientHeight - (V.classList.contains("sivulla") ? 80 : 290))).k;
     const liian = v.find((i) => i !== oikea && v.some((j) => j !== i && kpEtaisyys(i, j) * k < 40)); if (liian === undefined || v.length < 4) break;
     v = v.filter((i) => i !== liian);
   }
@@ -843,7 +848,7 @@ function kpMahtuu() {
   o.classList.toggle("yksi", yli);
 }
 function kpPiirra() {
-  const r = karttaPeli, q = r.q, D = karttaD, T = kT(), nimi = D.n[q.oikea][0], v1 = q.tapa === 1; kpPillerit();
+  const r = karttaPeli, q = r.q, D = karttaD, T = kT(), nimi = D.n[q.oikea][0], v1 = q.tapa === 1; kpPillerit(); sapmiMitat();
   const ylos = v1 ? `<div class="kp-k"><div><small>${esc(T.tap)}</small><b lang="se">${esc(nimi)}</b></div><button type="button" class="speak-btn kp-p" hidden aria-label="${esc(t("listenTo", nimi))}">${SPEAK_ICON}</button></div>` : "";
   const kartta = `<div class="kp-m"><canvas aria-hidden="true"></canvas>${v1 ? q.v.map((i, n) => `<button type="button" class="kp-d" data-i="${i}" aria-label="${esc(`${T.dot} ${n + 1}, ${T.maa[D.m[i]]}`)}"><i></i></button>`).join("") : ""}</div>`;
   $("sapmi-body").innerHTML = `<div class="kp ${v1 ? "etsi" : "nelja"}">${v1 ? ylos + kartta : `<div class="kp-k"><small>${esc(T.what)}</small><button type="button" class="speak-btn kp-p" hidden aria-label="${esc(t("listenTo", nimi))}">${SPEAK_ICON}</button>${kartta}</div>
@@ -861,8 +866,13 @@ function kpKartta() {
   const r = karttaPeli, m = $("sapmi-body").querySelector(".kp-m"), D = karttaD; if (!r?.q || !m?.clientWidth) return;
   const w = m.clientWidth, h = m.clientHeight, c = m.firstElementChild, dpr = Math.min(3, window.devicePixelRatio || 1), q = r.q, C = karttaVarit();
   if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
-  const v = q.tapa === 1 ? kpRajaus(q.v, w, h) : { x: D.x[q.oikea], y: D.y[q.oikea], k: w / 11000 };
-  v.k = Math.max(v.k, w / D.w, h / D.h); const rx = w / v.k / 2, ry = h / v.k / 2; v.x = Math.min(D.w - rx, Math.max(rx, v.x)); v.y = Math.min(D.h - ry, Math.max(ry, v.y));
+  // Etsi kartalta: pisteet kysymyskortin ja palautteen väliin (vaakanäytöllä kortin oikealle puolelle)
+  let vara = [0, 0, 0];  // vasen, ylä, ala
+  if ($("sapmi-view").classList.contains("etsi")) { const z = m.getBoundingClientRect(), s = z.width / w || 1, a = [$("sapmi-view").querySelector(".sanasto-head"), $("sapmi-body").querySelector(".kp-k")].map((x) => x.getBoundingClientRect()), f = $("sapmi-body").querySelector(".kp-f");
+    const o = (Math.max(a[0].right, a[1].right) - z.left) / s; vara = o < w * .6 ? [o, 0, 0] : [0, (a[1].bottom - z.top) / s, Math.max(92, f.offsetHeight + 16)]; }
+  const v = q.tapa === 1 ? kpRajaus(q.v, w - vara[0], h - vara[1] - vara[2]) : { x: D.x[q.oikea], y: D.y[q.oikea], k: w / 11000 };
+  // Kartta täyttää ruudun, paitsi jos piste jäisi silloin näkyvistä (kaukana toisistaan olevat paikat ja pitkä palaute)
+  v.k = Math.max(v.k, Math.min(w / D.w, h / D.h), Math.min(Math.max(w / D.w, h / D.h), q.tapa === 1 ? v.k * 1.1 : Infinity)); v.x -= vara[0] / 2 / v.k; v.y -= (vara[1] - vara[2]) / 2 / v.k; const rx = w / v.k / 2, ry = h / v.k / 2; if (2 * rx - vara[0] / v.k <= D.w) v.x = Math.min(D.w - rx, Math.max(rx - vara[0] / v.k, v.x)); if (2 * ry - (vara[1] + vara[2]) / v.k <= D.h) v.y = Math.min(D.h - ry + vara[2] / v.k, Math.max(ry - vara[1] / v.k, v.y));  // kortin alle saa jäädä kartan ulkopuolta
   const g = c.getContext("2d"), kohta = (i) => [(D.x[i] - v.x) * v.k + w / 2, (D.y[i] - v.y) * v.k + h / 2], fs = Math.round(15 * karttaIso());
   karttaPohja(g, v, w, h, dpr, Math.round(12 * karttaIso()));
   if (q.tapa !== 1) { karttaNeula(g, ...kohta(q.oikea), 1.3); return; }
@@ -871,9 +881,9 @@ function kpKartta() {
   // Vastauksen jälkeen oikean (vihreä) ja väärän (punainen) pisteen nimet
   g.font = `700 ${fs}px ${karttaFontti()}`; g.textAlign = "center"; g.lineWidth = 4; g.lineJoin = "round"; g.strokeStyle = C.halo; const varattu = [], tumma = karttaTumma();
   for (const [i, col] of [[q.oikea, tumma ? "#4ade80" : "#15803d"], ...(q.vastaus !== q.oikea ? [[q.vastaus, tumma ? "#fb7185" : "#be123c"]] : [])]) {
-    const [x, y] = kohta(i), n = D.n[i][0], l = g.measureText(n).width / 2 + 4, px = Math.min(w - l, Math.max(l, x));
+    const [x, y] = kohta(i), n = D.n[i][0], l = g.measureText(n).width / 2 + 4, px = Math.min(w - l, Math.max(l + vara[0], x));
     // Yläpuolelle tai alapuolelle: ei toisen nimen eikä toisen pisteen päälle
-    const tukossa = (t) => t < fs + 4 || t > h - 4 || varattu.some((o) => Math.abs(o[0] - px) < l + o[2] && Math.abs(o[1] - t) < fs + 6) || q.v.some((j) => { const [a2, b2] = kohta(j); return j !== i && Math.abs(a2 - px) < l + 11 && Math.abs(b2 - t + fs * .35) < fs * .5 + 12; });
+    const tukossa = (t) => t < fs + 4 + vara[1] || t > h - 4 - vara[2] || varattu.some((o) => Math.abs(o[0] - px) < l + o[2] && Math.abs(o[1] - t) < fs + 6) || q.v.some((j) => { const [a2, b2] = kohta(j); return j !== i && Math.abs(a2 - px) < l + 11 && Math.abs(b2 - t + fs * .35) < fs * .5 + 12; });
     const ty = [y - 20, y + 20 + fs * .8, y - 38, y + 38 + fs * .8].find((t) => !tukossa(t)) ?? y - 20;
     varattu.push([px, ty, l]); g.strokeText(n, px, ty); g.fillStyle = col; g.fillText(n, px, ty);
   }
@@ -888,12 +898,13 @@ function kpVastaa(i) {
   f.className = `kp-f auki ${ok ? "ok" : "ei"}`;
   f.innerHTML = ok ? `<div><b>${esc(T.ok)}</b><small>${esc(sel)}</small></div>`
     : `<div><b>${q.tapa === 1 ? `${esc(T.was)} <span lang="se">${esc(D.n[i][0])}</span>` : `${esc(T.right)} <span lang="se">${esc(nimi)}</span>`}</b><small>${esc(sel)}${q.tapa === 1 ? `, ${esc(T.green)}` : ""}</small></div><button type="button" class="kp-n">${esc(T.next)}</button>`;
+  if (q.tapa === 1) kpKartta();  // palautteen korkeus tiedetään vasta nyt
   const jatka = () => { if (karttaPeli === r && r.q === q) { clearTimeout(r.ajastin); if (r.elamat > 0) kpSeuraava(); else kpLoppui(); } };
   if (ok) r.ajastin = setTimeout(jatka, 1700); else { const b = f.querySelector(".kp-n"); b.onclick = jatka; b.focus({ preventScroll: true }); f.scrollIntoView({ block: "nearest" }); }
   if (q.tapa === 2) kpAani();
 }
 function kpLoppui() {
-  const r = karttaPeli, D = karttaD, T = kT(); r.ro?.disconnect(); r.q = null; kpPillerit();
+  const r = karttaPeli, D = karttaD, T = kT(); r.ro?.disconnect(); r.q = null; kpPillerit(); sapmiMitat();
   $("sapmi-body").innerHTML = `<div class="kp"><div class="kp-l"><h3>${esc(T.over)}</h3><p class="kp-s">${r.pisteet}</p>${r.ennatys ? `<p><b>${esc(T.newBest)}</b></p>` : `<p>${esc(T.best)}: ${kpMuisti().paras[r.max] || 0}</p>`}
     <h4>${esc(T.miss)}</h4><ul>${r.ohi.map((i) => `<li><b lang="se">${esc(D.n[i][0])}</b> ${esc(karttaVir(i))}</li>`).join("")}</ul>
     <button type="button" class="peli-primary">${esc(T.again2)}</button><button type="button" class="peli-secondary">${esc(T.toMap)}</button></div></div>`;
@@ -902,22 +913,24 @@ function kpLoppui() {
 function kpAsetukset() {
   let d = $("kp-dlg"); if (!d) { d = document.createElement("dialog"); d.id = "kp-dlg"; d.className = "kg-dlg"; document.body.append(d); d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); }
   const piirra = () => {
-    const T = kT(), m = kpMuisti(), rivi = (n, a, v, l) => `<h4>${esc(n)}</h4><div class="kg-seg" role="group" aria-label="${esc(n)}">${v.map((x, i) => `<button type="button" class="chip-btn" data-a="${a}" data-v='${JSON.stringify(x)}' aria-pressed="${m[a] === x}">${esc(l[i])}</button>`).join("")}</div>`;
+    const T = kT(), m = kpMuisti(), rivi = (n, a, v, l) => `<fieldset class="kn-m"><legend>${esc(n)}</legend>${v.map((x, i) => `<label><input type="radio" name="kp-${a}" data-a="${a}" value="${x}"${m[a] === x ? " checked" : ""}><span>${esc(l[i])}</span></label>`).join("")}</fieldset>`;
     d.setAttribute("aria-label", T.set);
-    d.innerHTML = `<div class="kg-dh"><h3>${esc(T.set)}</h3><button type="button" class="chip-btn" data-x aria-label="${esc(T.close)}">✕</button></div>${rivi(T.way, "tapa", [0, 1, 2], T.ways)}${rivi(T.lives, "elamat", [3, 1], ["3", "1"])}${rivi(T.sound, "aani", [true, false], [T.on, T.off])}`;
+    d.innerHTML = `<div class="kg-dh"><h3>${esc(T.set)}</h3><button type="button" class="chip-btn" data-x aria-label="${esc(T.close)}">✕</button></div>${rivi(T.way, "tapa", [0, 1, 2], T.ways)}${rivi(T.lives, "elamat", [3, 1], ["3", "1"])}<div class="kn-l"><label class="kn-r"><span class="ark-i i-b">${mvIk("snd")}</span><span>${esc(T.sound)}</span><input type="checkbox" class="rasti" data-a="aani"${m.aani ? " checked" : ""}></label></div>`;
   };
   piirra(); const ennen = kpMuisti().elamat;
-  d.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if ("x" in b.dataset) return d.close(); kpTalleta({ [b.dataset.a]: JSON.parse(b.dataset.v) }); piirra(); d.querySelector(`[data-a="${b.dataset.a}"][aria-pressed="true"]`)?.focus(); };
+  d.onclick = (e) => { if (e.target.closest("[data-x]")) d.close(); };
+  d.onchange = (e) => { const x = e.target, a = x.dataset.a; if (a === "aani") peliSetMuted(!x.checked); else if (a) kpTalleta({ [a]: +x.value }); };
   d.onclose = () => { if (karttaPeli && kpMuisti().elamat !== ennen) karttaPeliAlku(); overlayClosed(); };  // elämien määrä vaihtui: uusi peli
   d.showModal(); overlayOpened();
 }
 
-window.karttaTeema = () => { if (karttaUi && karttaD) karttaPiirra(); if (karttaPeli) kpKartta(); sapmiTaustat(); };
+window.karttaTeema = () => { if (karttaUi && karttaD) karttaPiirra(); if (karttaPeli) { sapmiMitat(); kpKartta(); } };
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => window.karttaTeema());
 function sidoSapmi() {
   overlayLayerFns.push(() => (sapmiAuki() && (karttaPeli || karttaPaneeliAuki() || karttaSel >= 0 || karttaMonta.length) ? 1 : 0));
-  $("sapmi-back").onclick = sapmiTakaisin; $("sapmi-play").onclick = karttaPeliAlku; $("sapmi-set").onclick = kpAsetukset; $("sapmi-open").onclick = () => openSapmi();
-  new ResizeObserver(sapmiTaustat).observe($("sapmi-tausta")); new ResizeObserver(sapmiTaustat).observe($("sapmi-open"));
+  $("sapmi-back").onclick = sapmiTakaisin; $("sapmi-play").onclick = () => { karttaPeliAlku(); tapGuard(500); };  // pelin ⚙ tulee samaan kohtaan (B170-194)
+  $("sapmi-set").onclick = kpAsetukset; $("sapmi-open").onclick = () => openSapmi();
+  { const o = new ResizeObserver(sapmiMitat); o.observe($("sapmi-play")); o.observe($("sapmi-view")); }
   const base = window.closeOcr; window.closeOcr = () => sapmiTakaisin() || (base ? base() : false);
   const paluu = window.backToOcr; window.backToOcr = () => { if (sapmiPaluu && location.hash === sapmiPaluu.hash) { sapmiPalaa(); return true; } return paluu ? paluu() : false; };
   window.addEventListener("popstate", () => { if (sapmiPaluu && location.hash !== sapmiPaluu.hash) sapmiPalaa(); });

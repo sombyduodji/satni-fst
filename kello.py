@@ -9,7 +9,6 @@
   - Äänet: Biret (Divvunin puhesynteesi, lupa koota valmiiksi) ja Harri (fi-tts). Raaka-äänet
     $SATNI_CACHE/clock/{biret,harri}; tämä skripti tekee niistä Ogg Opus -tiedostot:
       web/audio/lista/ (suomi, tekstin mukaan), web/audio/w/kello-<i>-sme.ogg   (kuunteluharjoitus; myös pelin kuuntelukysymys)
-      web/audio/peli/kello-<i>-ok.ogg, kello-<i>-no.ogg (pelin palaute: Riekta! / Boastut. + oikea aika)
       web/audio/peli/kello-q.ogg                         (Ollugo diibmu lea?)
 Aja: python3 kello.py [--texts-only]
 """
@@ -90,8 +89,6 @@ def audio(rows):
         key = f'{r["h"]}-{r["m"]:02d}'
         fi_wav = harri_file(r["fi"].rstrip("."))
         r["d"] = [write([fi_wav], f"{LISTA}/{tunnus('fi', r['fi'])}.ogg", fi=True), write([B + f"biret/{key}.wav"], f"{W}kello-{i}-sme.ogg")]
-        write([B + "biret/ok.wav", B + f"biret/{key}.wav"], f"{P}kello-{i}-ok.ogg")
-        write([B + "biret/no.wav", B + f"biret/{key}.wav"], f"{P}kello-{i}-no.ogg")
 
 
 def harri_file(text):

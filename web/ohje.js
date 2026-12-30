@@ -4,9 +4,9 @@
    jokaisessa osiossa on Avaa-painike, joka vie suoraan siihen sovelluksen osaan. */
 
 const OHJE_UI = {
-  fi: { title: "Käyttöohje", qs: "Pikaopas", man: "Koko ohje", open: "Avaa", pdf: "Tulostettava PDF-versio:", top: "Alkuun" },
-  nb: { title: "Brukerveiledning", qs: "Hurtigguide", man: "Hele veiledningen", open: "Åpne", pdf: "Utskriftsvennlig PDF:", top: "Til toppen" },
-  en: { title: "User guide", qs: "Quick start", man: "Full guide", open: "Open", pdf: "Printable PDF:", top: "Back to top" },
+  fi: { title: "Käyttöohje", qs: "Pikaopas", man: "Koko ohje", open: "Avaa", pdf: "Tulostettava PDF-versio:", top: "Alkuun", sub: ["selain, Android, iPhone, tietokone", "saameksi, suomeksi tai taivutettuna", "sanastot, harjoitus ja pelit", "omat sanat ja niiden harjoitus", "QR-koodi, linkki tai tiedosto", "käännä lause tai kuvan teksti"], noteSub: "tiedot pysyvät laitteella", helpSub: "virheet, puuttuvat sanat ja ideat" },
+  nb: { title: "Brukerveiledning", qs: "Hurtigguide", man: "Hele veiledningen", open: "Åpne", pdf: "Utskriftsvennlig PDF:", top: "Til toppen", sub: ["nettleser, Android, iPhone, datamaskin", "på samisk, norsk eller i bøyd form", "ordlister, øving og spill", "egne ord og øving på dem", "QR-kode, lenke eller fil", "oversett en setning eller tekst i et bilde"], noteSub: "dataene blir på enheten", helpSub: "feil, manglende ord og ideer" },
+  en: { title: "User guide", qs: "Quick start", man: "Full guide", open: "Open", pdf: "Printable PDF:", top: "Back to top", sub: ["browser, Android, iPhone, computer", "in Sámi, English or an inflected form", "word lists, practice and games", "your own words and practising them", "QR code, link or file", "translate a sentence or text in a picture"], noteSub: "your data stays on the device", helpSub: "errors, missing words and ideas" },
 };
 const OHJE_SVG = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 const OHJE_ICONS = {
@@ -29,6 +29,7 @@ const OHJE_GO = {
   search: () => { $("search").focus(); },
   lists: () => navShown("sanasto")?.click(),
   own: () => navShown("sanasto")?.click(),
+  sapmi: () => openSapmi(),
   practice: () => navShown("harj")?.click(),
   games: () => navShown("peli")?.click(),
   sentence: () => (navShown("lause") || navShown("ocr"))?.click(),
@@ -40,6 +41,7 @@ const OHJE_GO = {
 const ohjeCanGo = (id) => {
   if (!OHJE_GO[id]) return false;
   if (["lists", "own"].includes(id)) return !!navShown("sanasto");
+  if (id === "sapmi") return typeof openSapmi === "function";
   if (id === "practice") return !!navShown("harj");
   if (id === "games") return !!navShown("peli");
   if (id === "sentence") return !!(navShown("lause") || navShown("ocr"));
@@ -62,28 +64,35 @@ function ohjeParas(items, t) {
     x.startsWith("{h:") ? `<h4>${ohjeFmt(x.slice(3, -1), t)}</h4>` : `<p>${ohjeFmt(x, t)}</p>`).join("");
 }
 
+// Tulostettavat PDF:t: DEV ja BETA avaavat oman versionsa ohjeet (satni-beta.somby.fi/opas/, testisivulla sen oma opas/),
+// julkaistu versio kotisivun Ohjeet-osion
+const OHJE_PDF = { fi: ["pikaopas", "kayttoohje"], nb: ["hurtigguide", "brukerveiledning"], en: ["quick-start", "user-guide"] };
+function ohjePdf(L, u) {
+  const a = (href, txt) => `<a href="${href}" target="_blank" rel="noopener">${esc(txt)} ↗</a>`;
+  if (typeof channelTag !== "function" || !channelTag(window.SATNI_VERSION)) return a("https://satni.somby.fi/#guides", "satni.somby.fi");
+  const oma = window.SATNI_LOCAL_AUDIO ? "opas/" : "https://satni-beta.somby.fi/opas/";
+  return OHJE_PDF[L].map((n, i) => a(`${oma}satni-fst-${n}.pdf`, i ? u.man : u.qs)).join(" · ");
+}
+
 function renderOhje() {
-  const L = ohjeLang(), t = OHJE_TEXTS[L], u = OHJE_UI[L], body = $("ohje-body");
+  const L = ohjeLang(), t = OHJE_TEXTS[L], u = OHJE_UI[L], body = $("ohje-body"), vari = (i) => MV_ASKELVARIT[i % 6];
   $("ohje-title").textContent = u.title;
-  const tabs = `<div class="oh-tabs" role="tablist">${["qs", "man"].map((k) =>
+  const tabs = `<div class="menu-tabs" role="tablist">${["qs", "man"].map((k) =>
     `<button type="button" role="tab" data-oh-tab="${k}" aria-selected="${ohjeTab === k}">${esc(u[k])}</button>`).join("")}</div>`;
+  const rivi = (id, c, ots, ali, items) => `<div class="set-card">${mvAskel({ n: mvIk(id), vari: c, ots: esc(ots), ali: esc(ali), sisus: ohjeParas(items, t) })}</div>`;
   let main;
   if (ohjeTab === "qs") {
-    const dots = ["r", "b", "g", "y", "b", "g"];
-    main = `<div class="oh-grid">${t.qs.map((c, i) =>
-      `<section class="oh-card"><h3><span class="oh-n oh-${dots[i % dots.length]}">${esc(c.n)}</span>${esc(c.title)}</h3>${ohjeParas(c.body, t)}</section>`).join("")}</div>` +
-      `<section class="oh-note"><h3>${esc(t.qs_note_h)}</h3>${ohjeParas(t.qs_note, t)}</section>` +
-      `<section class="oh-card"><h3>${esc(t.qs_help_h)}</h3>${ohjeParas(t.qs_help, t)}</section>`;
+    main = `<div class="set-card">${t.qs.map((c, i) => mvAskel({ n: esc(c.n), vari: vari(i), ots: esc(c.title), ali: esc(u.sub[i] || ""), sisus: ohjeParas(c.body, t) })).join("")}</div>` +
+      rivi("info", "tieto", t.qs_note_h, u.noteSub, t.qs_note) + rivi("mail", "posti", t.qs_help_h, u.helpSub, t.qs_help);
   } else {
-    main = `<p class="oh-intro">${esc(t.intro)}</p><nav class="oh-toc" aria-label="${esc(t.toc)}"><h3>${esc(t.toc)}</h3><ol>${t.sections.map((s) =>
-      `<li><button type="button" class="link-btn" data-oh-go="${s.id}">${esc(s.title)}</button></li>`).join("")}</ol></nav>` +
-      t.sections.map((s, i) => `<section class="oh-sec" id="oh-s-${s.id}"><h3><span class="oh-num">${i + 1}</span>${esc(s.title)}</h3>${ohjeParas(s.body, t)}` +
-        `<div class="oh-acts">${ohjeCanGo(s.id) ? `<button type="button" class="chip-btn primary" data-oh-open="${s.id}">${esc(u.open)}: ${esc(s.title)} ›</button>` : ""}` +
-        `<button type="button" class="link-btn" data-oh-top>${esc(u.top)} ↑</button></div></section>`).join("") +
-      `<p class="oh-credits">${ohjeFmt(t.credits, t)}</p>`;
+    main = `<p class="set-intro">${esc(t.intro)}</p><h3 class="set-h">${esc(t.toc)}</h3><div class="set-card">` +
+      t.sections.map((s, i) => mvAskel({ n: i + 1, vari: vari(i), id: `oh-s-${s.id}`, ots: esc(s.title), sisus: ohjeParas(s.body, t) +
+        `<div class="oh-acts">${ohjeCanGo(s.id) ? `<button type="button" class="chip-btn" data-oh-open="${s.id}">${esc(u.open)}: ${esc(s.title)} ›</button>` : ""}` +
+        `<button type="button" class="link-btn" data-oh-top>${esc(u.top)} ↑</button></div>` })).join("") +
+      `</div><p class="set-note">${ohjeFmt(t.credits, t)}</p>`;
   }
-  body.innerHTML = tabs + main +
-    `<p class="oh-pdf">${esc(u.pdf)} <a href="https://satni.somby.fi/#guides" target="_blank" rel="noopener">satni.somby.fi ↗</a></p>`;
+  body.innerHTML = `<div class="set-page">${tabs}${main}` +
+    `<p class="set-note">${esc(u.pdf)} ${ohjePdf(L, u)}</p></div>`;
 }
 
 function openOhje(tab) {
@@ -91,7 +100,8 @@ function openOhje(tab) {
   if (tab) ohjeTab = tab;
   if (typeof stopTts === "function") stopTts();
   renderOhje();
-  const v = $("ohje-view");
+  const v = $("ohje-view"), yla = v.querySelector(".pl-nayttamo");
+  if (!yla.querySelector(".pl-maisema")) yla.insertAdjacentHTML("afterbegin", mvMaisema());
   const was = !v.hidden;
   v.hidden = false;
   $("ohje-body").scrollTop = 0;
@@ -112,11 +122,11 @@ function bindOhje() {
   $("guide-btn")?.addEventListener("click", () => openOhje());
   $("ohje-close").onclick = () => hideOhje();
   const body = $("ohje-body");
+  mvAskelTapahtumat(body);
   body.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.ohTab) { if (ohjeTab !== b.dataset.ohTab) { ohjeTab = b.dataset.ohTab; renderOhje(); body.scrollTop = 0; } return; }
-    if (b.dataset.ohGo) { $(`oh-s-${b.dataset.ohGo}`)?.scrollIntoView({ block: "start" }); return; }
     if (b.hasAttribute("data-oh-top")) { body.scrollTop = 0; return; }
     if (b.dataset.ohOpen) { const go = OHJE_GO[b.dataset.ohOpen]; hideOhje(); setTimeout(() => go?.(), 60); }
   });

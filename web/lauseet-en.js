@@ -30,7 +30,7 @@ const ENL_FW = { __proto__: null,
   // esikäsittelyn merkit (enlPrep)
   xxutsatt: "xxutsatt", xxradjai: "xxradjai", xxrajes: "xxrajes", xxdassago: "xxdassago", xxengo: "xxengo", xxuwdmandag: "xxuwdmandag", xxiwdmandag: "xxiwdmandag", xxuwdtirsdag: "xxuwdtirsdag", xxiwdtirsdag: "xxiwdtirsdag", xxuwdonsdag: "xxuwdonsdag", xxiwdonsdag: "xxiwdonsdag", xxuwdtorsdag: "xxuwdtorsdag", xxiwdtorsdag: "xxiwdtorsdag", xxuwdfredag: "xxuwdfredag", xxiwdfredag: "xxiwdfredag", xxuwdlørdag: "xxuwdlørdag", xxiwdlørdag: "xxiwdlørdag", xxuwdsøndag: "xxuwdsøndag", xxiwdsøndag: "xxiwdsøndag", xxkommet: "kommet", xxløpt: "løpt",
   xxtorst: "tørst", xxfylle: "fylle", xxfyller: "fyller", xxfylte: "fylte", xxsovne: "sovne", xxsovner: "sovner", xxsovnet: "sovnet", xxhvem: "hvem", xxsin: "sin", xxslik: "slik", xxjakte: "jakte", xxarbeide: "arbeide", xxat: "at", xxgitta: "xxgitta", xxi: "i", xxettermiddag: "ettermiddag", xxtil: "til", xxklokka: "klokka", xxtidlig: "tidlig", xxkveld: "kveld", xxmorges: "morges", xxhjemme: "hjemme", xxhvor: "hvor", xxble: "ble", xxfodt: "født", xxute: "ute", xxinne: "inne", xxhit: "hit", xxdit: "dit", xxlitt: "litt", xxvelkommen: "velkommen", xxforrige: "forrige", xxdeg: "deg", xxdere: "dere", xxjeg: "jeg", 
-  xxinf: "å", xxforan: "foran", xxtil: "til", xxskulle: "skulle", xxmaatte: "måtte", xxdet: "det", xxden: "den", xxat: "at", xxsom: "som", xxhvem: "hvem", xxhvilken: "hvilken", xxingen: "ingen", xxvokste: "vokste", xxom: "om", xxopp: "opp", xxnei: "nei", xxlest: "lest", xxsatt: "satt", xxkuttet: "kuttet", xxhaaper: "håper", xxsamenes: "samenes",
+  xxinf: "å", xxforan: "foran", xxteaterstykke: "teaterstykke", xxteaterstykker: "teaterstykker", xxtil: "til", xxskulle: "skulle", xxmaatte: "måtte", xxdet: "det", xxden: "den", xxat: "at", xxsom: "som", xxhvem: "hvem", xxhvilken: "hvilken", xxingen: "ingen", xxvokste: "vokste", xxom: "om", xxopp: "opp", xxnei: "nei", xxlest: "lest", xxsatt: "satt", xxkuttet: "kuttet", xxhaaper: "håper", xxsamenes: "samenes",
 };
 // Kokonaiset ilmaukset (ihmisen käännöksinä tunnetut tervehdykset)
 let ENL_WHO = false;  // Who saw …: kysysana on tekijä (nblNames)
@@ -399,6 +399,23 @@ function enlPrep(text) {
     .lrp(/\bthe two of (us|you|them) (live|lived)\b/gi, (m, p, v) => `xxsme${m[0] === "T" ? "§" : ""}${{ __proto__: null, us: "moai", you: "doai", them: "soai" }[p.toLowerCase()]} xxsme${{ __proto__: null, us: ["orro", "oruime"], you: ["orrubeahtti", "oruide"], them: ["orruba", "oruiga"] }[p.toLowerCase()][/d$/i.ltx(v) ? 1 : 0]}`)
     .lrp(/xxsme§(\p{L})/gu, (m, c) => "xxsme" + c.toUpperCase())
     .lrp(/\b(write|writes|wrote|written|writing|approve|approved|approves|take|takes|took|taking|keep|kept) (?:the |a )?minutes\b(?! (?:to|off|for|out|of break))/gi, "$1 xxsmereferáhta")  // kokouksen pöytäkirja
+    .lrp(/\bportable (computers?)\b/gi, (m, c) => (m[0] === "P" ? "L" : "l") + "aptop" + (/s$/i.ltx(c) ? "s" : ""))
+    // What does it cost to have children = Man ollu máksá go leat mánát
+    .lrp(/^(\s*)(?:how much|what) does it cost to have (children|kids|a dog|dogs|a cat|a horse|reindeer)(?=\s*(?:[.!?,]|$))/i, (m, s, x) => `${s}xxsmeMan xxsmeollu xxsmemáksá xxsmego xxsmeolbmos xxsme${/^a /i.ltx(x) ? "lea" : "leat"} xxsme${{ __proto__: null, children: "mánát", kids: "mánát", "a dog": "beana", dogs: "beatnagat", "a cat": "bussá", "a horse": "heasta", reindeer: "bohccot" }[x.toLowerCase()]}`)
+    // They are ours / theirs / hers = Sii leat min / sin / su
+    .lrp(/\b(am|are|is|was|were|be|been|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|not) ((?:the |this |that |these |those |my |your )?(?:[a-z]+ )?)(ours|theirs|hers)(?=\s*(?:[.,;!?]|$| (?:and|but|too|now|or)\b))/gi, (m, v, x, p) => `${v} ${x}xxsme${{ __proto__: null, ours: "min", theirs: "sin", hers: "su" }[p.toLowerCase()]}`)
+    // by mail / post = poastta mielde, by e-mail = e-poasttain
+    .lrp(/\bby e-?mail\b/gi, "xxsmee-poasttain").lrp(/\bby (?:mail|post)\b(?! (?:office|box))/gi, (m) => (m[0] === "B" ? "xxsmePoastta" : "xxsmepoastta") + " xxsmemielde")
+    .lrp(/\b(is|are|was|were) due out\b/gi, (m, v) => ({ __proto__: null, is: "comes", are: "come", was: "came", were: "came" })[v.toLowerCase()] + " out")
+    // forgive sins = addit suttuid ándagassii
+    .lrp(/((?:^|\s)[Ff]orgive us|ándagassii) our (?:sins|trespasses)\b/g, "$1 xxsmemin xxsmesuttuid")
+    .lrp(/\b(God|Jesus|(?!He |She |You |We |They |I |Please |Will |Can |Did )\p{Lu}\p{Ll}+) (forgives|forgave) (me|you|him|her|us|them)(?=\s*(?:[.,;!?]|$| (?:for|and|but|today|yesterday)\b))/gu, (m, q, v, o) => `${q} ${v === "forgave" ? "gave" : "gives"} ${o} xxsmeándagassii`)
+    // a friend of ours = our friend
+    .lrp(/\ban? ((?:good |old |close |dear )*(?:friend|relative|colleague|neighbou?r|cousin)) of (mine|yours|ours|theirs|hers|his)\b/gi, (m, n, p) => `${{ __proto__: null, mine: "my", yours: "your", ours: "our", theirs: "their", hers: "her", his: "his" }[p.toLowerCase()].lrp(/^./, (c) => (m[0] === "A" ? c.toUpperCase() : c))} ${n}`)
+    .lrp(/\b(forgive|forgives|forgave|forgiven|forgiving) (?=(?:us |me |you |him |her |them )?(?:my |your |his |her |our |their |the |all )*sins?\b)/gi, (m, v) => ({ __proto__: null, forgive: "give", forgives: "gives", forgave: "gave", forgiven: "given", forgiving: "giving" })[v.toLowerCase()].lrp(/^g/, v[0] === "F" ? "G" : "g") + " xxsmeándagassii ")
+    // näytelmä (teáhterbihttá): the play, two plays, children's plays; play verbinä ennallaan
+    .lrp(/\b((?:the|this|that|a|my|his|her|your|our|their|new|school|first|last|whole|good|long|\p{L}+['’]s) )play(?=\s*(?:[.,;!?]|$| (?:is|was|in|at|on|about|by|starts|started|begins|began|ends|ended|yesterday|today|tomorrow|and|has|had|will|written|tonight)\b)(?! on words))/giu, "$1xxteaterstykke")
+    .lrp(/\b((?:the|these|those|some|many|few|several|all|two|three|four|five|six|ten|\d+|my|his|her|your|our|their|new|good|old|\p{L}+['’]s?|write|writes|wrote|written|reads?) )plays(?=\s*(?:[.,;!?]|$| (?:are|were|in|at|on|about|by|and|have|had|will|written)\b))/giu, "$1xxteaterstykker")
     .lrp(/\bthe dishes\b/gi, (m, off, all) => (/\b(wash|washes|washed|washing|do|does|did|dry|dried)\s*$/i.ltx(all.slice(0, off)) ? "xxsmelihtiid" : m))
     .lrp(/\b([Hh]e|[Ss]he|[Ii]|[Ww]e|[Tt]hey|[Yy]ou|[Ii]t|\p{Lu}\p{Ll}+) just (?=(?:came|ate|left|arrived|woke|got|saw|heard|said|called|went|finished|started|read|bought|met|told)\b)/gu, "$1 xxsmeaiddo ")
     .lrp(/\bin front of (?=(?:the|my|your|his|her|our|their|a|an) )/gi, "xxforan ")
@@ -1100,8 +1117,10 @@ function lauseEnTranslate(text, choice) {
   // At least we were warm = Goit mii leimmet lieggasat: loppulause käännetään itsenäisenä
   const al = /^(\s*)at least,? ((?:we|they|you|i) (?:am|are|was|were|have|had|can|could|know|knew|got|tried) .+)$/isu.lex(String(text || ""));
   if (al && !/[.!?].*\p{L}/su.ltx(al[2])) { const x = lauseEnTranslate(al[2][0].toUpperCase() + al[2].slice(1), choice); if (typeof x === "string" && x) return `${al[1]}Goit ${x[0].toLowerCase()}${x.slice(1)}`; }
-  const r = nblPolish(lauseEnTranslateE(enlEveryday(text), choice), text);
+  let r = nblPolish(lauseEnTranslateE(enlEveryday(text), choice), text);
   if (typeof r !== "string") return r;
+  // We are late = Mii leat maŋŋit: adverbi myös monikossa, kuten suomessa ja norjassa (ei maŋŋidat)
+  if (/\blate\b/i.ltx(String(text))) r = r.lrp(/(?<!\p{L})(m|M)aŋŋidat(?=\s*(?:[.,;!?]|$)| (?:odne|ihttin|ikte|fas|dál)(?!\p{L}))/gu, "$1aŋŋit");
   // Give me back my keys: vastaanottaja vain kerran; open daily = rabas juohke beaivvi
   if ((String(text).lmx(/(?<!\p{L})(?:me|you|him|her|us|them)(?!\p{L})/giu) || []).length !== 1) return r.lrp(/(?<!\p{L})(rabas) beaivválaš(?!\p{L})/iu, "$1 juohke beaivvi");
   return r.lrp(/(?<!\p{L})(munnje|dutnje|sutnje|midjiide|sidjiide) ([^.!?]+?) \1(?=\s*[.!?]|\s*$)/iu, "$1 $2").lrp(/(?<!\p{L})(rabas) beaivválaš(?!\p{L})/iu, "$1 juohke beaivvi");
@@ -3200,6 +3219,22 @@ function senTail4(toks, lang, cur, set0, { low, lem, tags, stop, names, isN, q }
   const the = (t) => { const c = cur(t).lrp(/^(?:you |they |we |he |she |it )?(?:the |a |an |some )?/, ""); if (c && !/^(my|your|his|her|our|their|this|that|these|those|to|in|from|with|of) /.ltx(c)) set(t, `the ${c}`); };
   const den = (t) => { const d = F(t, PL(t) ? "Pl+Def" : "Sg+Def"); if (d && cur(t) !== d && !/ (min|mitt|mine|din|ditt|dine|hans|hennes|vår|vårt|våre|deres)$/.ltx(cur(t))) set(t, d); };
   const L = toks.length, w = toks.map(low), go = w[1] === "go" && !stop(toks[0]);
+  // Ikte ii muohttán = Yesterday it didn't snow / I går snødde det ikke (ei he, det puuttui); Iigo arván ikte? = Didn't it rain yesterday?
+  if (!fi) toks.forEach((t, i) => {
+    const v = toks[i + 1], VB = { __proto__: null, "muohttán": ["snow", "snødde"], muohte: ["snow", "snør"], "arván": ["rain", "regnet"], arvve: ["rain", "regner"] }[w[i + 1]], qu = w[i] === "iigo";
+    if (!VB || !(w[i] === "ii" || qu && !i) || t.fixed || v.fixed || w.slice(0, i).includes("son")) return;
+    const past = /n$/.ltx(w[i + 1]), k = past ? "didn't" : "doesn't", inv = qu || i > 0;
+    set(t, en ? (qu ? `${past ? "Didn't" : "Doesn't"} it` : `${i ? "it" : "It"} ${k}`) : inv ? (i ? "" : VB[1][0].toUpperCase() + VB[1].slice(1)) : "ikke"); set(v, en ? VB[0] : inv ? (i ? `${VB[1]} det ikke` : "det ikke") : `Det ${VB[1]}`);
+  });
+  // Jugat go gáfe? = Juotko kahvia?; Borat go guoli? = Syötkö kalaa?
+  if (fi) toks.forEach((t, i) => { const v = toks[i - 2]; if (!v || w[i - 1] !== "go" || !/^(juhkat|borrat)$/.ltx(lem(v)) || t.fixed || !/^(gáfe|deaja|čázi|mielkki|vuola|viinni|kakao|láibbi|guoli|bierggu|suohkada|borramuša|biepmu|mállása|vuoja)$/.ltx(w[i])) return; const f = F(t, "Sg+Par"); if (f) set(t, f); });
+  if (en) toks.forEach((t, i) => { if (w[i] === "ođđasat" && /^something new$/.ltx(cur(t))) { set(t, "news"); if (i && /^are there$/i.ltx(cur(toks[0]) + (i > 1 && cur(toks[1]) ? " " + cur(toks[1]) : ""))) { set(toks[0], "Is there"); if (i > 1) set(toks[1], ""); set(t, "any news"); } } });
+  // Ođđasat leat buorit = The news is good / Nyhetene er gode / Uutiset ovat hyvät (ei uudet; B170-212)
+  if (w[0] === "ođđasat" && L > 2 && /^(leat|ledje|eai|bohtet|bohte|čájehit|muitalit|muitaledje|gullojit|gullojedje)$/.ltx(w[1] || "")) {
+    set(toks[0], fi ? "Uutiset" : nb ? "Nyhetene" : "The news");
+    if (nb) { const c = cur(toks[1]); if (/ det$/.ltx(c)) set(toks[1], c.slice(0, -4)); else if (/^de /.ltx(c)) set(toks[1], c.slice(3)); }
+    if (en) for (const x of toks.slice(1, 3)) { const c = cur(x), v = { __proto__: null, are: "is", were: "was", "aren't": "isn't", "weren't": "wasn't", "are not": "is not", "were not": "was not", come: "comes" }[c]; if (v) set(x, v); }
+  }
   if (q && !toks.slice(0, -1).some(stop) && !toks[0].fixed) {
     const b = /^(lea|leat|lei|ledje)(go)?$/.lex(w[0]), s = go ? 2 : 1, x = toks[s];
     // Leat go biillat boarrásat? = Are the cars old? / Er bilene gamle?; Ledjego mánát skuvllas? = Were the children at school?

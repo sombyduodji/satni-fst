@@ -19,7 +19,7 @@ const LA_TEXTS = {
     chosen: "Kielet on valittu", ask: "Ladataanko vielä äänet?", lead: "Saamen äänet ovat valmiina. Lataa muut, jos haluat kuulla sanat myös niillä kielillä.",
     sme: "Pohjoissaame", smeIn: "Mukana sovelluksessa", get: (s) => `Lataa äänet (${s})`, without: "Aloita ilman latausta", foot: "Lataus jatkuu taustalla, kun käytät sovellusta. Äänet voi ladata myös myöhemmin asetuksissa.",
     loading: (a) => `Ladataan ääniä: ${a}`, prog: (a, b) => `${a} / ${b}`, meanwhile: "Voit käyttää sovellusta sillä aikaa", stop: "Peru", failT: "Äänten lataus keskeytyi", failOff: "Ei verkkoyhteyttä. Lataus jatkuu, kun yhteys palaa.", failTry: "Ladattu osa on tallessa.", failFull: "Laitteen muisti on täynnä.", retry: "Yritä uudelleen", cont: "Jatka", close: "Sulje", done: (a) => `Äänet ladattu: ${a}`,
-    remT: (l) => `${l} ääniä ei ole ladattu`, remD: (l) => `Kuulet nyt vain saamen, ja ${l} näkyy tekstinä.`, load: (s) => `Lataa (${s})`,
+    remT: (l) => `${l} ääniä puuttuu`, remD: (l) => `Kuulet nyt vain saamen, ja ${l} näkyy tekstinä.`, load: (s) => `Lataa (${s})`,
     nowT: (l) => `${l} äänet ovat nyt erillinen lataus`, nowD: "Sovellus vie näin vähemmän tilaa. Lataa äänet, jos haluat kuulla sanat myös tällä kielellä. Saamen äänet ovat mukana.",
     newT: (l) => `Ladataanko ${l} äänet?`, newD: "Sanastojen harjoitukset puhuvat silloin myös tätä kieltä. Saamen äänet ovat mukana.", later: "Ei nyt",
     head: "Sanastojen ja harjoitusten äänet", desc: "Suomen, norjan ja englannin äänet Harjoitukseen. Saamen äänet ovat mukana.", part: (p) => `Osittain ladattu (${p} %)`, delBody: "Harjoitus näyttää tämän kielen sitten tekstinä. Äänet voi ladata uudelleen.", item: (l) => `harjoitusten äänet: ${l}`,
@@ -29,7 +29,7 @@ const LA_TEXTS = {
     chosen: "Språkene er valgt", ask: "Vil du laste ned lydene også?", lead: "De samiske lydene er klare. Last ned de andre hvis du vil høre ordene på de språkene også.",
     sme: "Nordsamisk", smeIn: "Følger med appen", get: (s) => `Last ned lydene (${s})`, without: "Start uten nedlasting", foot: "Nedlastingen fortsetter i bakgrunnen mens du bruker appen. Du kan også laste ned lydene senere i innstillingene.",
     loading: (a) => `Laster ned lyder: ${a}`, prog: (a, b) => `${a} / ${b}`, meanwhile: "Du kan bruke appen imens", stop: "Avbryt", failT: "Nedlastingen av lydene stoppet", failOff: "Ingen nettilkobling. Nedlastingen fortsetter når du er på nett igjen.", failTry: "Det som er lastet ned, er lagret.", failFull: "Det er ikke mer plass på enheten.", retry: "Prøv igjen", cont: "Fortsett", close: "Lukk", done: (a) => `Lydene er lastet ned: ${a}`,
-    remT: (l) => `${l} lydene er ikke lastet ned`, remD: (l) => `Du hører bare samisk nå, og ${l} vises som tekst.`, load: (s) => `Last ned (${s})`,
+    remT: (l) => `${l} lydene mangler`, remD: (l) => `Du hører bare samisk nå, og ${l} vises som tekst.`, load: (s) => `Last ned (${s})`,
     nowT: (l) => `${l} lydene lastes nå ned separat`, nowD: "Slik tar appen mindre plass. Last ned lydene hvis du vil høre ordene på dette språket også. De samiske lydene følger med.",
     newT: (l) => `Vil du laste ned ${l} lydene?`, newD: "Da snakker øvelsene i ordlistene dette språket også. De samiske lydene følger med.", later: "Ikke nå",
     head: "Lyder til ordlister og øvelser", desc: "Finske, norske og engelske lyder til Øvelse. De samiske lydene følger med.", part: (p) => `Delvis lastet ned (${p} %)`, delBody: "Øvelsen viser da dette språket som tekst. Lydene kan lastes ned på nytt.", item: (l) => `lyder til øvelser: ${l}`,
@@ -39,7 +39,7 @@ const LA_TEXTS = {
     chosen: "Languages chosen", ask: "Download the sounds too?", lead: "The Sámi sounds are ready. Download the others if you want to hear the words in those languages too.",
     sme: "North Sámi", smeIn: "Included in the app", get: (s) => `Download sounds (${s})`, without: "Start without downloading", foot: "The download continues in the background while you use the app. You can also download the sounds later in the settings.",
     loading: (a) => `Downloading sounds: ${a}`, prog: (a, b) => `${a} / ${b}`, meanwhile: "You can use the app meanwhile", stop: "Cancel", failT: "The sound download stopped", failOff: "No connection. The download continues when you are online again.", failTry: "What was downloaded is saved.", failFull: "The device is out of space.", retry: "Try again", cont: "Continue", close: "Close", done: (a) => `Sounds downloaded: ${a}`,
-    remT: (l) => `${l} sounds aren't downloaded`, remD: (l) => `You hear only Sámi now, and ${l} is shown as text.`, load: (s) => `Download (${s})`,
+    remT: (l) => `${l} sounds are missing`, remD: (l) => `You hear only Sámi now, and ${l} is shown as text.`, load: (s) => `Download (${s})`,
     nowT: (l) => `${l} sounds are now a separate download`, nowD: "This way the app takes less space. Download the sounds if you want to hear the words in this language too. The Sámi sounds are included.",
     newT: (l) => `Download ${l} sounds?`, newD: "Practice in the word lists then speaks this language too. The Sámi sounds are included.", later: "Not now",
     head: "Sounds for word lists and practice", desc: "Finnish, Norwegian and English sounds for Practice. The Sámi sounds are included.", part: (p) => `Partly downloaded (${p} %)`, delBody: "Practice then shows this language as text. You can download the sounds again.", item: (l) => `practice sounds: ${l}`,
@@ -195,7 +195,7 @@ document.addEventListener("click", async (e) => {
   else if (act === "get") { if (navigator.onLine === false) { toast(vpT("offline")); return; } laStart([l]); }
   else if (act === "check") { b.disabled = true; b.textContent = vpT("checking"); const n = await laCheck(l); if (n == null) toast(vpT("offline")); vpRender(); }
   else if (act === "del") {
-    const d = vpDialog(`<h2>${esc(vpT("delQ", laT("item", laT("name")[l])))}</h2><p>${esc(laT("delBody"))}</p><div class="dialog-actions">${vpBtn("no", vpT("cancel"))}${vpBtn("yes", vpT("del"), "danger-btn")}</div>`);
+    const d = vpDialog(`${mvIkRivi("trash", "r vahv-i")}<h2>${esc(vpT("delQ", laT("item", laT("name")[l])))}</h2><p>${esc(laT("delBody"))}</p><div class="dialog-actions">${vpBtn("no", vpT("cancel"))}${vpBtn("yes", vpT("del"), "danger-btn")}</div>`);
     d.addEventListener("click", async (ev) => { const a = ev.target.closest("[data-vp]")?.dataset.vp; if (!a) return; d.close(); if (a === "yes") { await laRemove(l); toast(vpT("deleted")); } });
   }
 }, true);

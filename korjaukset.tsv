@@ -1096,3 +1096,5 @@ namma	N		name
 guohtut	V	laiduntaa	to graze
 # Kaksi eri järveä samalla nimellä (kartta 27.12.2026): Iijärvi Inarissa ja Nattvatnet Kaarasjoella; käyttäjän virallinen nimi Idjajávri
 Idjajávri	N	Iijärvi (Inari)	Nattvatnet (Karasjok), Iijärvi (Inari)	Nattvatnet (Karasjok), Iijärvi (Inari)
+# 2026-12-29: jieret on tavallinen punaherukka (rips); villrips jää mukaan (suomi suomikorjaukset.tsv:ssä)
+jieret	N			rips, villrips

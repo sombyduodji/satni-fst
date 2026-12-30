@@ -15,8 +15,11 @@ RUN mkdir -p $ANDROID_HOME/cmdline-tools \
 RUN yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null \
     && $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools" >/dev/null
 
-ARG GRADLE=8.13
+# Uusi versio: vaihda numero ja summa yhdessä (summa: https://gradle.org/release-checksums/, Binary-only)
+ARG GRADLE=8.14.9
+ARG GRADLE_SHA256=a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff
 RUN curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-$GRADLE-bin.zip \
+    && echo "$GRADLE_SHA256  /tmp/gradle.zip" | sha256sum -c - \
     && unzip -q /tmp/gradle.zip -d /opt && ln -s /opt/gradle-$GRADLE/bin/gradle /usr/local/bin/gradle \
     && rm /tmp/gradle.zip
 # Rakennus ajetaan käyttäjän omana uid:nä: SDK:n pitää olla luettavissa

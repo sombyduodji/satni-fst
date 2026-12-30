@@ -146,6 +146,9 @@ try {
   window.addEventListener("error", function (e) {
     // Vain sivun latauksen aikana (skriptin jäsennysvirhe), ei myöhempiä virheitä kuten JSON.parse käyttäjän toimista
     if (document.readyState === "complete" || !/SyntaxError/.test(String((e && e.message) || ""))) return;
+    // Oikeasti vanha selain (findLast tuli Chrome 97:ään): käynnistyksen vahti ei korvaa ilmoitusta "Tarkista yhteys" -tekstillä.
+    // Uudessa selaimessa jäsennysvirhe on katkennut tiedosto, ja vahti yrittää latausta uudelleen.
+    window.satniOld = !Array.prototype.findLast;
     // "load": vasta kun i18n.js on kirjoittanut käännöksensä (data-i18n), muuten se kirjoittaisi tämän yli
     if (document.readyState !== "complete") window.addEventListener("load", show); else show();
   });
@@ -176,7 +179,7 @@ try {
     report();
   };
   var timer = setInterval(function () {
-    if (window.satniStarted) { clearInterval(timer); softOff(); return; }
+    if (window.satniStarted || window.satniOld) { clearInterval(timer); softOff(); return; }
     // Myös kun jokin skripti epäonnistui (failed): "load" ei tule koskaan, jos toinen on samalla jumissa (B170-101)
     if (done || document.visibilityState === "hidden") return;
     var n = 0;
@@ -203,6 +206,7 @@ try {
   }
   function report() {
     softOff();
+    if (window.satniOld) return;
     // Sivun lisäosa puuttuu, mutta sovellus toimii ja sanakirja voi olla latautumassa: ei uudelleenlatausta, vain kortti ja painike
     if (!tried && (core || !window.satniStarted) && navigator.onLine !== false) {
       try { sessionStorage.setItem(KEY, "1"); if (sessionStorage.getItem(KEY) === "1") { setTimeout(function () { location.reload(); }, 1500); return; } } catch (e) {}

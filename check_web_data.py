@@ -41,4 +41,30 @@ if os.path.isfile(SATNI):
         print("suomikorjaukset.tsv ei ole voimassa satni.db:ssä:\n  " + "\n  ".join(wrong_fin) + "\nKorjaa rivit ja aja: python3 suomikorjaukset.py && python3 fin_forms.py", file=sys.stderr)
         sys.exit(1)
     print("suomikorjaukset.tsv: kaikki rivit voimassa")
+# app.js:n TS_VALIT (hakurivien välit kielittäin) = tietokannan välit; muuten hitaan puhelimen ensimmäinen haku pysähtyy
+import gzip
+import re
+import shutil
+import sqlite3
+import tempfile
+with tempfile.NamedTemporaryFile(suffix=".db") as tmp:
+    with gzip.open(os.path.join(DIR, "satni-web.db.gz")) as f:
+        shutil.copyfileobj(f, tmp)
+    tmp.flush()
+    with sqlite3.connect(f"file:{tmp.name}?mode=ro", uri=True) as c:
+        rows = c.execute("SELECT lang, min(rowid), max(rowid) FROM trans_search GROUP BY lang ORDER BY 2, 1").fetchall()
+line = "const TS_VALIT = { __proto__: null, " + ", ".join(f"{lang}: [{a}, {b}]" for lang, a, b in rows) + " };"
+with open(os.path.join(os.path.dirname(DIR), "app.js"), encoding="utf-8") as f:
+    now = re.search(r"^const TS_VALIT = .*$", f.read(), re.M)
+if not now or now.group(0) != line:
+    print("web/app.js: TS_VALIT ei vastaa sanakirjaa. Vaihda rivi:\n" + line, file=sys.stderr)
+    sys.exit(1)
+print("app.js: hakurivien välit vastaavat sanakirjaa")
+# Jokaisella pelin, kuvapelin ja sanaston sanalla on äänite
+import peli_aanet
+n, viat, _ = peli_aanet.tarkista()
+if viat:
+    print("Sanalta puuttuu ääni:\n  " + "\n  ".join(viat[:40]), file=sys.stderr)
+    sys.exit(1)
+print(f"Pelien ja sanastojen äänet: {n} sanaa, kaikilla on ääni")
 print(f"web/data: kaikki {len(NEEDED)} tiedostoa mukana")

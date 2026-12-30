@@ -10,7 +10,7 @@
 "use strict";
 const HARJ_WHOLE = ["talo", "huonekalut", "syominen", "liha", "vaatteet"];  // Harjoittele: pienet listat ilman osia (käyttäjä 05.12.)
 // 1.3.0:n jälkeen lisätyt listat (Koti ja Ruoka): alle 10 sanaa aina ilman osia (käyttäjä 05.12.)
-const HARJ_NEW = ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut", "maito", "leipa", "liha", "kuivat", "juomat", "verbit", "keho", "vaatteet", "tunteet", "joulu", "jouluruoka", "joulukoriste", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta", "koulu", "koulupaiva", "koulutavarat", "kouluverbit", "sapmi", "kielet", "paikat", "luontopaikat", "duodji", "luohti", "maisema", "linnut", "villielaimet", "kukat", "kalat", "hyonteiset"];
+const HARJ_NEW = ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut", "maito", "leipa", "liha", "kuivat", "juomat", "verbit", "keho", "vaatteet", "tunteet", "kansallispaiva", "vuodenjuhlat", "perhejuhlat", "joulu", "jouluruoka", "joulukoriste", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta", "koulu", "koulupaiva", "koulutavarat", "kouluverbit", "sapmi", "kielet", "paikat", "luontopaikat", "duodji", "luohti", "maisema", "linnut", "villielaimet", "kukat", "kalat", "hyonteiset"];
 
 let harjIndex = null;          // harjoitus.json käyttäjän kielen mukaan (harjView)
 let harjAll = null;            // harjoitus.json kokonaan (pelien kerrattavat käyttävät tätä)
@@ -58,6 +58,7 @@ function harjSrs() {
   if (typeof harjSrsCache !== "object" || Array.isArray(harjSrsCache)) harjSrsCache = {};
   // Listan sana vaihtui (Iijärvi: Iijávri -> Idjajávri, 27.12.): tallennettu merkintä säilyy uudella nimellä
   for (const [a, b] of [["luontopaikat|Iijärvi|Iijávri", "luontopaikat|Iijärvi|Idjajávri"]]) if (harjSrsCache[a]) { harjSrsCache[b] ??= harjSrsCache[a]; delete harjSrsCache[a]; }
+  for (const k of Object.keys(harjSrsCache)) { const u = harjLumiKey(k); if (u !== k) { harjSrsCache[u] ??= harjSrsCache[k]; delete harjSrsCache[k]; } }
   return harjSrsCache;
 }
 function harjSrsSave() { try { localStorage.setItem(HARJ_SRS, JSON.stringify(harjSrs())); } catch { /* ei tallennusta */ } }
@@ -108,9 +109,27 @@ const harjAvailable = () => typeof canOpus !== "undefined" && canOpus && (sanast
 const HARJ_EN = true;  // englanninkielinen harjoitus (09.12.); äänet audio/lista/en-<tiiviste>.ogg
 const HARJ_NB = true;  // norjankielinen harjoitus (1.5.0); norjan äänet audio/lista/nb-<tiiviste>.ogg
 
+// Lumi ja jää erotettiin Säästä omaksi aiheekseen (28.12.): vanha valinta "saa" (molemmat tai osa 0 = sää, 1 = lumi) säilyy samoina
+// sanoina. lumi: 1 = tallenne tai linkki on jo uutta muotoa, eikä sitä muuteta (käyttäjä voi valita pelkän sään).
+const LUMI_SANAT = new Set("muohta vahca cuoŋu oppas seaŋáš čearga muohtačalbmi šlahtti bihci ritni bievla jiekŋa jiehkki jieŋas girse muohttit láhttu sabet čuoigat gielká geres muohtaskohter".split(" "));
+function harjLumi(o) {
+  if (!o || o.lumi) return o;
+  const r = { ...o, lumi: 1 }, sec = o.secs && Array.isArray(o.secs.saa) ? o.secs.saa : null;
+  if (Array.isArray(o.lists) && o.lists.includes("saa") && !o.lists.includes("lumi")) {
+    const both = !sec || !sec.length || (sec.includes(0) && sec.includes(1));
+    r.lists = o.lists.flatMap((x) => (x !== "saa" ? [x] : both ? ["saa", "lumi"] : sec.includes(1) ? ["lumi"] : ["saa"]));
+  }
+  if (sec) { r.secs = { ...o.secs }; delete r.secs.saa; }
+  return r;
+}
+const harjLumiKey = (k) => { const x = String(k).split("|"); return x[0] === "saa" && LUMI_SANAT.has(x[2]) ? ["lumi", ...x.slice(1)].join("|") : k; };
+
 function harjOpts() {
   let o = {};
   try { o = JSON.parse(localStorage.getItem(HARJ_STORE) || "{}") || {}; } catch { /* yksityinen tila */ }
+  if (typeof o !== "object" || Array.isArray(o)) o = {};
+  if (o.secs && (typeof o.secs !== "object" || Array.isArray(o.secs))) delete o.secs;
+  o = harjLumi(o);
   const r = { ...HARJ_DEFAULT, ...o };
   // Tallennettu tai jaetulla linkillä tullut arvo voi olla mitä tahansa (turvatesti 10.12.: ranges [99] kaatoi harjoituksen
   // pysyvästi): vain olemassa olevat indeksit, tunnetut listat ja tauko vaihtoehdoista
@@ -213,7 +232,10 @@ function harjLangChanged() {
   // kortit näyttivät suomen sanan otsikolla "på norsk"): ajo pysähtyy ja aiheet piirretään uudella kielellä
   if (harjRun) { harjSetAwake(false); harjStopRun(); if (el && !el.hidden) { openHarj(null); if (typeof overlayClosed === "function") overlayClosed(); return; } }
   if (!el || el.hidden || !el.innerHTML || !el.querySelector(".hj2, .hj-sheet")) return;
-  openHarj(null);
+  // Valitut listat säilyvät kielen vaihdossa
+  const o = el.dataset.mode === "setup" && el.dataset.v2 && harjV2() ? el._opts : null;
+  if (o) harjLoad().then(() => { if (!el.hidden && el._opts === o) harjRenderV2({ ...o, lists: o.lists.filter((id) => harjIndex.lists.some((l) => l.id === id)) }, el._last && harjLast()); }).catch(() => openHarj(null));
+  else openHarj(null);
 }
 // Kerrattavista sanoista avatun sanakortin Takaisin palaa Kerrattaviin sanoihin (puhelintesti 18.12.: palasi Sanastoihin)
 let harjBackToSaved = false;
@@ -233,6 +255,12 @@ function openHarjAlone() {
   window.harjAlone = true;
   openSanastot();
   openHarj(null);
+  // Aineisto vielä latautumassa: Sanastot on vain alusta, joten sen sisältöä ei näytetä ennen harjoitusta (yötesti 30.12.2026)
+  const v = $("sanasto-view"), h = $("harj");
+  if (!h || !h.hidden || !harjAvailable()) return;
+  v.classList.add("harj-tulossa");
+  const pois = () => v.classList.remove("harj-tulossa");
+  harjLoad().then(pois, pois); setTimeout(pois, 8000);
 }
 function openHarj(listId, start = false) {
   if (!harjAvailable()) return;
@@ -260,7 +288,7 @@ function openHarj(listId, start = false) {
 function harjShare(o) {
   const lists = o.lists.filter((id) => harjIndex.lists.some((l) => l.id === id));
   if (!lists.length) { toast(t("harjPickList")); return; }
-  const c = { l: lists, d: o.dir, t: o.think, o: o.shuffle === true ? 1 : o.shuffle === false ? 0 : o.shuffle };
+  const c = { v: 2, l: lists, d: o.dir, t: o.think, o: o.shuffle === true ? 1 : o.shuffle === false ? 0 : o.shuffle };
   const secs = Object.fromEntries(lists.filter((id) => Array.isArray(o.secs?.[id])).map((id) => [id, o.secs[id]]));
   if (Object.keys(secs).length) c.s = secs;
   if (lists.some((id) => HARJ_NUMERIC.includes(id))) c.r = o.ranges;
@@ -275,6 +303,8 @@ function openHarjShared(c) {
   sanastoStopAudio();
   harjLoad().then(() => {
     const ok = (id) => typeof id === "string" && harjIndex.lists.some((l) => l.id === id);
+    // Ennen 28.12. jaettu linkki (ei v): "saa" sisälsi myös lumen ja jään
+    if (!(c.v >= 2)) { const u = harjLumi({ lists: Array.isArray(c.l) ? c.l : [], secs: c.s && typeof c.s === "object" && !Array.isArray(c.s) ? c.s : {} }); c = { ...c, l: u.lists, s: u.secs }; }
     const lists = (Array.isArray(c.l) ? c.l : []).filter(ok);
     if (!lists.length) { openHarj(null); return; }
     const o = harjOpts(), num = (x, d, n) => { const v = Array.isArray(x) ? [...new Set(x.filter((i) => Number.isInteger(i) && i >= 0 && i < n))] : []; return v.length ? v : d; };
@@ -377,6 +407,9 @@ function harjResumeSave() {
 function harjResumeGet(o) {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(HARJ_RESUME) || "null"); } catch (e) { return null; }
+  if (s && typeof s.sig === "string" && s.sig.includes('"saa"') && !s.sig.includes('"lumi"') && Array.isArray(s.keys) && s.keys.some((k) => harjLumiKey(k) !== k)) {
+    try { const a = JSON.parse(s.sig), u = harjLumi({ lists: a[0], secs: a[2] }); a[0] = u.lists.slice().sort(); a[2] = u.secs || {}; s.sig = JSON.stringify(a); s.keys = s.keys.map(harjLumiKey); } catch (e) { return null; }
+  }
   if (!s || s.sig !== harjSig(o) || !Array.isArray(s.keys) || !s.keys.length) return null;
   const by = new Map(harjDeck({ ...o, resume: false }).map((it) => [harjKey(it), it]));
   if (by.size !== s.keys.length) return null;  // sanasto muuttunut: alusta
@@ -397,41 +430,104 @@ function harjRenderV2(o, last) {
     const nums = l.rows.some((r) => r.num != null) ? `<p class="hj2-pl">${esc(t("harjNumLabel"))}</p><div class="hj2-seg" role="group" aria-label="${esc(t("harjNumLabel"))}">${t("harjNums").map((x, i) => opt("num", i, x, id)).join("")}</div><p class="hj2-pl">${esc(t("harjTopicLabel"))}</p>` : "";
     return b.length > 1 ? `<div class="hj2-pt" data-pt="${id}" hidden><button type="button" class="hj2-ph" data-act="pt" data-v="${esc(id)}" aria-expanded="false" aria-controls="hj2-pb-${id}"><span>${esc(t("harjParts", harjTitle(id)))}</span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="hj2-ps"></p><div class="hj2-pb" id="hj2-pb-${id}">${nums}<div class="hj2-rows">${b.join("")}</div>${id === "kello" ? `<p class="hj-cltip" hidden>${esc(t("harjClockTip"))}</p>` : ""}</div></div>` : ""; };
   const due = Object.fromEntries(ids.map((id) => [id, harjDueCount(by[id])])), dueAll = Object.values(due).reduce((a, b) => a + b, 0);
-  // Aiheen kuva (AIHE_KUVAT): valintaympyrä on silloin kuvan kulmassa, jotta pitkät sanat mahtuvat
-  const hjKuva = (id) => { const f = harjKuva(id); return f ? `<span class="hj-kuva" aria-hidden="true">${osioKuva(f)}</span>` : ""; };
-  const tp = (id) => `<button type="button" class="hj2-tp" data-g="list" data-v="${esc(id)}" aria-pressed="false">${hjKuva(id)}<span>${esc(tavut(harjTitle(id)))}<small>${esc(t("harjWords", by[id].rows.length))}${due[id] ? ` · <b class="hj2-due">${esc(t("harjDue", due[id]))}</b>` : ""}</small></span><i aria-hidden="true">${HJ_CHECK}</i></button>${parts(id)}`;
-  const set = (g, label, xs) => `<div class="hj2-fr"><h4 id="hj2-${g}">${esc(label)}</h4><div role="group" aria-labelledby="hj2-${g}">${xs.map(([v, x]) => opt(g, v, x)).join("")}</div></div>`;
-  const n = last && harjCount(last), lt = last && last.lists.map(harjTitle);
-  el.innerHTML = `<div class="hj2" role="dialog" aria-modal="true" aria-labelledby="hj-title"><div class="sanasto-head"><h2 id="hj-title">${esc(t("harjHead"))}</h2>${typeof omShareBuiltin === "function" ? `<button type="button" class="chip-btn hj2-share" data-act="share" aria-label="${esc(omT("linkHarj"))}" title="${esc(omT("linkHarj"))}">${HJ_SHARE}</button>` : ""}<button type="button" class="chip-btn hj2-q" data-act="help" aria-expanded="false" aria-controls="hj2-help" aria-label="${esc(t("harjHelpBtn"))}" title="${esc(t("harjHelpBtn"))}">?</button><button type="button" class="chip-btn hj2-gear" data-act="set" aria-haspopup="dialog" aria-label="${esc(t("harjSetTitle"))}" title="${esc(t("harjSetTitle"))}">${HJ_GEAR}</button><button type="button" class="chip-btn" data-act="close">${esc(t("close"))}</button></div><div class="stripe"><span></span><span></span><span></span><span></span></div>` +
+  const tp = (id) => `<button type="button" class="pl-laatta hj2-lt" data-g="list" data-v="${esc(id)}" aria-pressed="false"><span class="pl-lk"><span class="pl-kuva" aria-hidden="true">${harjIcon(id)}</span><i aria-hidden="true">${HJ_CHECK}</i></span><b>${esc(tavut(harjTitle(id)))}</b><span class="sr-only">, </span><small class="pl-maara">${esc(t("harjWords", by[id].rows.length))}${due[id] ? ` · <span class="hj2-due">${esc(t("harjDue", due[id]))}</span>` : ""}</small></button>`;
+  // Osiot riveinä kuten Pelit- ja Sanastot-sivulla (maisema.js; käyttäjä 29.12.2026): laatat ja valittujen listojen osat avatussa osiossa
+  const osiot = SANASTO_GROUPS.map((g) => ({ g, x: ids.filter((id) => harjGroup(id) === g).sort((a, b) => g.lists.indexOf(harjBase(a)) - g.lists.indexOf(harjBase(b)) || ids.indexOf(a) - ids.indexOf(b)) })).filter((r) => r.x.length);
+  const osTeksti = (r, auki) => esc(auki ? t("sanastoTopics", r.x.length) : r.x.map(harjTitle).join(", "));
+  const osLaatat = ({ g, x }) => `<button type="button" class="hj-link pl-vier" data-act="grp" data-v="${g.id}"></button><div class="pl-pelit" id="hj-listat" role="group" aria-label="${esc(t("sanastoGroup_" + g.id))}" style="--t: var(--t${SANASTO_VARIT[g.id] || 1})"><div class="pl-ruudut">${x.map(tp).join("")}</div>${x.map(parts).join("")}</div>`;
+  const osRivi = (r) => { const auki = r.g.id === el._osio; return mvRivi({ id: r.g.id, data: "hj", nimi: t("sanastoGroup_" + r.g.id), kuva: OSIO_KUVAT[r.g.id] ? osioKuva(OSIO_KUVAT[r.g.id]) : "", teksti: osTeksti(r, auki), lisa: `<span class="pl-pilli" hidden></span>`, auki, ohjaa: "hj-listat", sisus: auki ? osLaatat(r) : "" }); };
+  const lt = last && last.lists.map(harjTitle);
+  const opening = el.hidden;
+  // Avattu osio: listasta avattuna sen osio, muuten pysyy (kielen vaihto, paluu harjoituksesta)
+  const oma = o.preset ? [] : [...new Set(o.lists.map((id) => harjGroup(id).id))];
+  if (oma.length === 1) el._osio = oma[0]; else if (opening || !osiot.some((r) => r.g.id === el._osio)) el._osio = "";
+  el._avaa = (id) => { const vanha = el._osio, r = (x) => osiot.find((y) => y.g.id === x); el._osio = vanha === id ? "" : id;
+    mvAvaa(el.querySelector(".hj2-bd"), { id, vanha, uusi: el._osio, ohjaa: "hj-listat", teksti: (x, auki) => r(x) && osTeksti(r(x), auki), sisus: (x) => osLaatat(r(x)) }); };
+  el.innerHTML = `<div class="hj2 pl-etu" role="dialog" aria-modal="true" aria-labelledby="hj-title"><div class="sanasto-head"><h2 id="hj-title">${esc(t("harjHead"))}</h2>${typeof omShareBuiltin === "function" ? `<button type="button" class="chip-btn hj2-share" data-act="share" aria-label="${esc(omT("linkHarj"))}" title="${esc(omT("linkHarj"))}">${HJ_SHARE}</button>` : ""}<button type="button" class="chip-btn hj2-q" data-act="help" aria-haspopup="dialog" aria-label="${esc(t("harjHelpBtn"))}" title="${esc(t("harjHelpBtn"))}">?</button><button type="button" class="chip-btn hj2-gear" data-act="set" aria-haspopup="dialog" aria-label="${esc(t("harjSetTitle"))}" title="${esc(t("harjSetTitle"))}">${HJ_GEAR}</button><button type="button" class="chip-btn" data-act="close">${esc(t("close"))}</button></div><div class="stripe"><span></span><span></span><span></span><span></span></div>` +
     // Ohjeteksti ?-painikkeen takana (käyttäjä 07.12.: vei tilaa listan yläpuolelta)
-    `<div class="hj2-bd"><p class="muted small hj2-help" id="hj2-help" hidden>${esc(t("harjHelp"))}</p>` +
+    `<div class="hj2-bd"><div class="pl-sivu hj-sivu"><div class="pl-nayttamo pl-matala">${mvMaisema()}<div class="pl-teksti"><p class="pl-hei" aria-hidden="true">${esc(t("harjHead"))}</p>` +
+      (last ? `<p class="pl-mika">${esc(t("harjTasta"))}: <b>${esc(lt.slice(0, 3).join(", ") + (lt.length > 3 ? t("harjMore", lt.length - 3) : ""))}</b></p><button type="button" class="pl-iso" data-act="last">${esc(t("harjJatka"))}</button>` : `<p class="pl-mika">${esc(t("harjEka"))}</p>`) + `</div></div>` +
+    `<div class="pl-paneeli">` +
     `<div class="la-slot">${window.laHarjCard()}</div>` +
     (dueAll ? `<div class="hj2-last hj2-rev"><span><b>${esc(t("harjReview"))}</b><small>${esc(t("harjReviewSub", dueAll))}</small></span><button type="button" class="hj2-play" data-act="review" aria-label="${esc(t("harjReview"))}">${PLAY_ICON_HJ}</button></div>` : "") +
     (Object.keys(harjSrs()).length ? `<button type="button" class="hj-saved-link" data-act="saved">${esc(t("harjSavedN", Object.keys(harjSrs()).length))} ›</button>` : "") +
-    (last ? `<div class="hj2-last"><span><b>${esc(t("harjLast"))}</b><small>${esc(lt.slice(0, 3).join(", ") + (lt.length > 3 ? t("harjMore", lt.length - 3) : ""))} · ${n[0] ? t("harjWords", n[0]) : ""}${n[0] && n[1] ? " + " : ""}${n[1] ? t("harjTimes", n[1]) : ""}</small></span><button type="button" class="hj2-play" data-act="last" aria-label="${esc(t("harjLast"))}">${PLAY_ICON_HJ}</button></div>` : "") +
-    SANASTO_GROUPS.map((g) => { const x = ids.filter((id) => harjGroup(id) === g).sort((a, b) => g.lists.indexOf(harjBase(a)) - g.lists.indexOf(harjBase(b)) || ids.indexOf(a) - ids.indexOf(b));
-      return x.length ? `<section class="hj2-gr os-sec" style="--tc: var(--flag-${g.color}); --tb: var(--btn-${g.color})"><div class="hj2-sh">${osioOtsikko(g.id, t("sanastoGroup_" + g.id))}<button type="button" class="hj-link" data-act="grp" data-v="${g.id}"></button></div><div class="hj2-g">${x.map(tp).join("")}</div></section>` : ""; }).join("") + `</div>` +
+    `<div class="pl-rivit">${osiot.map(osRivi).join("")}</div></div></div></div>` +
     `<div class="hj2-ft"><button type="button" class="hj-start" data-act="start">${PLAY_ICON_HJ}<span></span></button></div>` +
-    `<div class="hj2-sheet" hidden><div role="dialog" aria-modal="true" aria-label="${esc(t("settings"))}"><div class="hj2-sh"><h3>${esc(t("harjSetTitle"))}</h3><button type="button" class="chip-btn" data-act="set" aria-label="${esc(t("close"))}">✕</button></div>${set("dir", t("harjDir"), [["fi", t("harjDirFi")], ["sme", t("harjDirSme")]])}${set("think", t("harjThink"), HJ_THINK.map((x) => [x, `${x} s`]))}${set("gap", t("harjGap"), HARJ_GAPS.map((x) => [x, `${String(x / 1000).replace(".", settings.uiLang === "en" ? "." : ",")} s`]))}${set("shuffle", t("harjOrder"), [[1, t("harjShuffle")], [0, t("harjInOrder")], [2, t("harjWeakFirst")]])}<p class="muted small hj2-wk">${esc(t("harjWeakNote"))}</p>` +
-    `<div class="hj-rsws">${harjAwakeSupported() ? `<button type="button" class="hj-awake hj-rsw" data-g="awake" aria-pressed="false"><span class="hj-sw" aria-hidden="true"></span><span>${esc(t("harjAwake"))}</span></button>` : ""}<button type="button" class="hj-awake hj-rsw" data-g="mark" aria-pressed="false"><span class="hj-sw" aria-hidden="true"></span><span>${esc(t("harjMarkMode"))}</span></button></div>` +
-    `${harjNative() ? `<p class="hj-note">${HJ_MOON}<span>${esc(t("harjScreenOff"))}</span></p>` : ""}<button type="button" class="hj-start hj2-done" data-act="set">${esc(t("harjSetDone"))}</button></div></div></div>`;
+    `<div class="hj2-sheet" hidden>${harjAsetHtml("set", harjNative())}</div></div>`;
   el.dataset.mode = "setup"; el.dataset.v2 = "1";
-  const opening = el.hidden;
   if (opening) el._openedAt = performance.now();
   el.hidden = false; el._opts = o; el._last = last;
   if (typeof syncBottomNav === "function") syncBottomNav();
   // Taitettavat osapaneelit: yksi auki; yhdestä listasta avattuna sen osat auki
   if (opening || !o.lists.includes(el._ptOpen)) el._ptOpen = o.lists.length === 1 ? o.lists[0] : null;
   harjSyncV2(o);
-  // Listasta avattuna se aihe näkyviin
-  if (o.lists.length) { const b = el.querySelector(`.hj2-tp[data-v="${CSS.escape(o.lists[0])}"]`); if (b) el.querySelector(".hj2-bd").scrollTop = Math.max(0, b.offsetTop - 90); }
+  const view = el.querySelector(".hj2"), bd = el.querySelector(".hj2-bd"), koot = () => mvKoot(view, bd);
+  koot(); new ResizeObserver(koot).observe(bd);
+  bd.addEventListener("scroll", () => mvVier(view, bd), { passive: true });
+  // Listasta avattuna sen osio ja laatta näkyviin
+  if (oma.length === 1) {
+    const k = bd.offsetHeight ? bd.getBoundingClientRect().height / bd.offsetHeight : 1, y = (e) => (e.getBoundingClientRect().top - bd.getBoundingClientRect().top) / k;
+    const l = el.querySelector(`.hj2-lt[data-v="${CSS.escape(o.lists[0])}"]`), rivi = el.querySelector(`.pl-rivi[data-id="${CSS.escape(oma[0])}"]`);
+    if (l && rivi) bd.scrollTop = Math.max(0, y(l) + l.offsetHeight - y(rivi) < bd.clientHeight ? y(rivi) - 6 : y(l) - 90);
+  }
   if (opening && typeof overlayOpened === "function") overlayOpened();
+}
+// --- Harjoituksen asetukset (käyttäjä 29.12.2026, malli 1): sama ikkuna aloitussivulla ja kesken harjoituksen. Yläreunan
+// nauha näyttää, miten harjoitus kulkee; esimerkkisana on aina sama
+const HARJ_ESIM = { fi: "yö", nb: "natt", en: "night", sme: "idja" };
+const HA_I = { __proto__: null, dir: '<path d="M7 7h12l-3-3M17 17H5l3 3"/>', think: '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4"/>', gap: '<path d="M9 6v12M15 6v12"/>', o1: '<path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M18 5l2 2-2 2M18 15l2 2-2 2"/>',
+  o0: '<path d="M9 7h11M9 12h11M9 17h11M4 7h.01M4 12h.01M4 17h.01"/>', o2: '<path d="M7 4h10v16l-5-4-5 4z"/>', awake: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>', mark: '<path d="M7 4h10v16l-5-4-5 4z"/>' };
+const harjSek = (ms) => `${String(ms / 1000).replace(".", settings.uiLang === "en" ? "." : ",")} s`;
+function harjAsetHtml(sulje, uni) {
+  const ico = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${HA_I[k]}</svg>`, L = t("harjAset");
+  const rivi = (k, nimi, ali, oikea, tag = "div") => `<${tag} class="ark-r ark-${k}"><span class="ark-i">${ico(k)}</span><span class="ark-t"><b>${esc(nimi)}</b><small${k === "dir" ? ' class="ha-dir"' : ""}>${esc(ali)}</small></span>${oikea}</${tag}>`;
+  const aske = (g, nimi) => `<span class="ha-askel" role="group" aria-label="${esc(nimi)}"><button type="button" data-g="${g}" data-d="-1" aria-label="${esc(`${nimi}: ${L.vahemman}`)}">−</button><output></output><button type="button" data-g="${g}" data-d="1" aria-label="${esc(`${nimi}: ${L.enemman}`)}">+</button></span>`;
+  const rasti = (g, nimi, ali) => rivi(g, nimi, ali, `<input type="checkbox" class="rasti" data-g="${g}">`, "label");
+  return `<div class="ark" role="dialog" aria-modal="true" aria-labelledby="ha-ots"><div class="ark-y"><h3 id="ha-ots">${esc(t("harjSetTitle"))}</h3><button type="button" class="chip-btn" data-act="${sulje}" aria-label="${esc(t("close"))}">✕</button></div>` +
+    `<div class="ark-s"><div class="ha-nauha"></div>` +
+    `<div class="ark-k">${rivi("dir", t("harjDir"), "", `<button type="button" class="ha-vaihda" data-g="dir" aria-label="${esc(`${L.vaihda}: ${t("harjDir")}`)}">${esc(L.vaihda)}</button>`)}${rivi("think", t("harjThink"), L.ennen, aske("think", t("harjThink")))}${rivi("gap", L.tauko, L.jalkeen, aske("gap", t("harjGap")))}</div>` +
+    `<fieldset class="ha-jarj"><legend>${esc(t("harjOrder"))}</legend><div>${[[1, "harjShuffle"], [0, "harjInOrder"], [2, "harjWeakFirst"]].map(([v, k]) => `<label><input type="radio" name="ha-jarj" data-g="shuffle" value="${v}"><span>${ico("o" + v)}<b>${esc(tavut(t(k)))}</b></span></label>`).join("")}</div></fieldset>` +
+    `<div class="ark-k">${harjAwakeSupported() ? rasti("awake", t("harjAwake"), L.awake) : ""}${rasti("mark", t("harjMarkMode"), L.mark)}</div>` +
+    `<p class="muted small hj2-wk">${esc(t("harjWeakNote"))}</p>${uni ? `<p class="hj-note">${HJ_MOON}<span>${esc(t("harjScreenOff"))}</span></p>` : ""}</div>` +
+    `<div class="ark-a"><button type="button" class="hj-start hj2-done" data-act="${sulje}">${esc(t("harjSetDone"))}</button></div></div>`;
+}
+// Lähin sallittu arvo: vanha tallenne voi olla nykyisten arvojen välissä
+const harjLahin = (xs, v) => xs.reduce((a, x, i) => (Math.abs(x - v) < Math.abs(xs[a] - v) ? i : a), 0);
+function harjAsetSync(x, o, awake, mark) {
+  const own = harjOwn(), sme = o.dir === "sme", think = HJ_THINK[harjLahin(HJ_THINK, o.think)], gap = HARJ_GAPS[harjLahin(HARJ_GAPS, o.gap || HARJ_GAP)];
+  const sana = (s) => `<span><b lang="${s ? "se" : own}">${esc(s ? HARJ_ESIM.sme : HARJ_ESIM[own])}</b><small>${esc(t(s ? "harjHearSme" : "harjHearFi"))}</small></span>`;
+  const nauha = `${sana(sme)}<i>${think} s</i>${sana(!sme).replace("<span>", '<span class="v">')}<i>${harjSek(gap)}</i><span><b>…</b><small>${esc(t("harjAset").seuraava)}</small></span>`;
+  const n = x.querySelector(".ha-nauha"); if (n._h !== nauha) { n._h = nauha; n.innerHTML = nauha; }
+  if (!x.querySelector(".ha-dir")) return;  // ohje: vain nauha
+  x.querySelector(".ha-dir").textContent = t(sme ? "harjDirSme" : "harjDirFi");
+  for (const [g, xs, v, txt] of [["think", HJ_THINK, think, `${think} s`], ["gap", HARJ_GAPS, gap, harjSek(gap)]]) {
+    const out = x.querySelector(`.ark-${g} output`); if (out.textContent !== txt) out.textContent = txt;
+    // Pää: painike harmaana mutta kohdistettavissa, jotta näppäimistön kohdistus ei katoa
+    for (const b of x.querySelectorAll(`[data-g="${g}"]`)) b.setAttribute("aria-disabled", String(xs[xs.indexOf(v) + Number(b.dataset.d)] === undefined));
+  }
+  for (const b of x.querySelectorAll('[name="ha-jarj"]')) b.checked = harjOrd(o) === Number(b.value);
+  for (const [g, on] of [["awake", awake], ["mark", mark]]) { const b = x.querySelector(`.rasti[data-g="${g}"]`); if (b) b.checked = !!on; }
+}
+// Muuttaa arvon; false = ei tämän ikkunan suunta-, aika- tai järjestysvalinta
+function harjAsetMuuta(o, b) {
+  const g = b.dataset.g, d = Number(b.dataset.d);
+  if (g === "dir") o.dir = o.dir === "sme" ? "fi" : "sme";
+  else if (g === "think" || g === "gap") { const xs = g === "think" ? HJ_THINK : HARJ_GAPS, v = xs[harjLahin(xs, o[g] || HARJ_GAP) + d]; if (v !== undefined) o[g] = v; }
+  else if (g === "shuffle") o.shuffle = b.value === "2" ? 2 : b.value === "1";
+  else return false;
+  return true;
 }
 function harjSyncV2(o) {
   const el = $("harj"), press = (b, on) => { if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on)); };
-  for (const b of el.querySelectorAll("[data-g]")) {
+  harjAsetSync(el.querySelector(".hj2-sheet"), o, harjAwakePref(), harjMarkPref());
+  for (const b of el.querySelectorAll(".hj2-bd [data-g]")) {
     const g = b.dataset.g, v = b.dataset.v, s = g === "sec" ? o.secs[b.dataset.l] : null;
-    press(b, g === "list" ? o.lists.includes(v) : g === "dir" ? o.dir === v : g === "think" ? o.think === Number(v) : g === "gap" ? (o.gap || HARJ_GAP) === Number(v) : g === "awake" ? harjAwakePref() : g === "mark" ? harjMarkPref() : g === "nr" ? o.ranges.includes(Number(v)) : g === "cl" ? o.clock.includes(Number(v)) : g === "sec" ? !Array.isArray(s) || s.includes(Number(v)) : g === "num" ? o.nums.includes(Number(v)) : harjOrd(o) === Number(v));
+    press(b, g === "list" ? o.lists.includes(v) : g === "nr" ? o.ranges.includes(Number(v)) : g === "cl" ? o.clock.includes(Number(v)) : g === "sec" ? !Array.isArray(s) || s.includes(Number(v)) : o.nums.includes(Number(v)));
+  }
+  // Suljetun osion valittujen määrä
+  for (const b of el.querySelectorAll(".pl-rivi[data-hj]")) {
+    const n = harjGroupIds(b.dataset.id).filter((id) => o.lists.includes(id)).length, x = b.querySelector(".pl-pilli");
+    x.textContent = n ? t("harjValittu", n) : ""; x.hidden = !n;
   }
   for (const x of el.querySelectorAll("[data-pt]")) {
     const id = x.dataset.pt; x.hidden = !o.lists.includes(id);
@@ -451,11 +547,11 @@ function harjSyncV2(o) {
   }
   const tip = el.querySelector(".hj-cltip"); if (tip) tip.hidden = !o.clock.includes(3);
   for (const b of el.querySelectorAll('[data-act="grp"]')) b.textContent = harjGroupIds(b.dataset.v).every((id) => o.lists.includes(id)) ? t("harjClear") : t("harjAll");
-  const [w, c] = harjCount(o), st = el.querySelector(".hj-start");
+  const [w, c] = harjCount(o), st = el.querySelector(".hj2-ft .hj-start");
   st.querySelector("span").textContent = !o.lists.length ? t("harjPick") : c ? t("harjStartMix", w, c) : t("harjStartN", w);
   st.disabled = !o.lists.length; st.classList.toggle("off", !o.lists.length);
   // Aloita-painikkeessa myös suunta (asetukset ⚙-painikkeen takana, käyttäjä 07.12.)
-  if (o.lists.length) st.querySelector("span").textContent += " · " + t(o.dir === "sme" ? "harjDirSme" : "harjDirFi");
+  if (o.lists.length) st.querySelector("span").insertAdjacentHTML("beforeend", `<span class="hj-su"> · ${esc(t(o.dir === "sme" ? "harjDirSme" : "harjDirFi"))}</span>`);
 }
 const harjGroupIds = (gid) => harjIndex.lists.map((l) => l.id).filter((id) => harjGroup(id).id === gid);
 // Asetuspaneeli auki tai kiinni; oma kerros, jotta Takaisin sulkee ensin sen
@@ -464,6 +560,7 @@ function harjSheet(show) {
   if (!x || x.hidden === !show) return false;
   x.hidden = !show;
   if (show) { overlayOpened(); x.querySelector("button").focus({ preventScroll: true }); } else overlayClosed();
+  toastPaikka();
   return true;
 }
 const PLAY_ICON_HJ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
@@ -479,8 +576,9 @@ function harjSetupClick(e) {
   if (b.dataset.act === "close") return closeHarj();
   // Tuplanapautus Harjoittele-painikkeeseen ei saa osua uuteen näkymään (Jatka viimeisintä on saman kohdan alla)
   if (el.dataset.v2 && performance.now() - (el._openedAt || 0) < 350) return;
+  if (b.dataset.hj) { el._avaa(b.dataset.id); harjSyncV2(o); return; }
   if (b.dataset.act === "set") { harjSheet(el.querySelector(".hj2-sheet").hidden); return; }
-  if (b.dataset.act === "help") { const h = el.querySelector("#hj2-help"); h.hidden = !h.hidden; b.setAttribute("aria-expanded", String(!h.hidden)); return; }
+  if (b.dataset.act === "help") { harjOhje(o); return; }
   if (b.dataset.act === "share") { harjShare(o); return; }
   if (b.dataset.act === "last") { if (el._last) harjStart(el._last); return; }
   if (b.dataset.act === "saved") { harjRenderSaved(); return; }
@@ -505,11 +603,9 @@ function harjSetupClick(e) {
   if (b.dataset.act === "pt") el._ptOpen = el._ptOpen === b.dataset.v ? null : b.dataset.v;
   if (g === "list") { const add = !o.lists.includes(v); o.lists = add ? ids.filter((id) => id === v || o.lists.includes(id)) : o.lists.filter((x) => x !== v);
     if (add && el.querySelector(`[data-pt="${CSS.escape(v)}"]`)) el._ptOpen = v; else if (!add && el._ptOpen === v) el._ptOpen = null; }
+  else if (el.dataset.v2 && harjAsetMuuta(o, b)) { /* asetusikkuna */ }
   else if (g === "dir") o.dir = v;
   else if (g === "think") o.think = Number(v);
-  else if (g === "gap") o.gap = Number(v);
-  else if (g === "awake" || g === "mark") { const key = g === "awake" ? "satni-harj-awake" : "satni-harj-mark", on = !(g === "awake" ? harjAwakePref() : harjMarkPref());
-    try { localStorage.setItem(key, on ? "1" : "0"); } catch (err) { /* ei tallennusta */ } }
   else if (g === "shuffle") o.shuffle = v === "2" ? 2 : v === "1";
   else if (g === "cl") {
     const i = Number(v);
@@ -1076,34 +1172,17 @@ function harjRunSheet() {
   r.wasPaused = r.paused;
   harjPause(true);
   const o = r.sheetOpts = { ...r.opts, gap: r.opts.gap || HARJ_GAP, awake: harjAwakePref(), mark: harjMarkPref() };
-  const opt = (g, v, x) => `<button type="button" class="chip-btn" data-g="${g}" data-v="${esc(String(v))}" aria-pressed="false">${esc(x)}</button>`;
-  const set = (g, label, xs) => `<div class="hj2-fr"><h4 id="hjr-${g}">${esc(label)}</h4><div role="group" aria-labelledby="hjr-${g}">${xs.map(([v, x]) => opt(g, v, x)).join("")}</div></div>`;
-  const sw = (g, label) => `<button type="button" class="hj-awake hj-rsw" data-g="${g}" aria-pressed="false"><span class="hj-sw" aria-hidden="true"></span><span>${esc(label)}</span></button>`;
-  const fmt = (ms) => `${String(ms / 1000).replace(".", settings.uiLang === "en" ? "." : ",")} s`;
-  el.insertAdjacentHTML("beforeend", `<div class="hj2-sheet hj-runsheet"><div role="dialog" aria-modal="true" aria-label="${esc(t("harjSetTitle"))}"><div class="hj2-sh"><h3>${esc(t("harjSetTitle"))}</h3><button type="button" class="chip-btn" data-act="rsdone" aria-label="${esc(t("close"))}">✕</button></div>` +
-    set("dir", t("harjDir"), [["fi", t("harjDirFi")], ["sme", t("harjDirSme")]]) + set("think", t("harjThink"), HJ_THINK.map((x) => [x, `${x} s`])) +
-    set("gap", t("harjGap"), HARJ_GAPS.map((x) => [x, fmt(x)])) + set("shuffle", t("harjOrder"), [[1, t("harjShuffle")], [0, t("harjInOrder")], [2, t("harjWeakFirst")]]) +
-    `<div class="hj-rsws">${harjAwakeSupported() ? sw("awake", t("harjAwake")) : ""}${sw("mark", t("harjMarkMode"))}</div>` +
-    `<button type="button" class="hj-start hj2-done" data-act="rsdone">${esc(t("harjSetDone"))}</button></div></div>`);
+  el.insertAdjacentHTML("beforeend", `<div class="hj2-sheet hj-runsheet">${harjAsetHtml("rsdone", false)}</div>`);
   harjRunSheetSync();
   overlayOpened();
   el.querySelector(".hj-runsheet button").focus({ preventScroll: true });
 }
-function harjRunSheetSync() {
-  const o = harjRun.sheetOpts, x = $("harj").querySelector(".hj-runsheet");
-  for (const b of x.querySelectorAll("[data-g]")) {
-    const g = b.dataset.g, v = b.dataset.v;
-    const on = g === "dir" ? o.dir === v : g === "think" ? o.think === Number(v) : g === "gap" ? o.gap === Number(v) : g === "shuffle" ? harjOrd(o) === Number(v) : !!o[g];
-    if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
-  }
-}
+function harjRunSheetSync() { const o = harjRun.sheetOpts; harjAsetSync($("harj").querySelector(".hj-runsheet"), o, o.awake, o.mark); }
 function harjRunSheetClick(e) {
   const b = e.target.closest("button"), x = $("harj").querySelector(".hj-runsheet");
   if (!b) { if (e.target === x) harjRunSheetDone(); return; }
-  const o = harjRun.sheetOpts, g = b.dataset.g, v = b.dataset.v;
   if (b.dataset.act === "rsdone") return harjRunSheetDone();
-  if (g === "dir") o.dir = v; else if (g === "think") o.think = Number(v); else if (g === "gap") o.gap = Number(v);
-  else if (g === "shuffle") o.shuffle = v === "2" ? 2 : v === "1"; else if (g === "awake" || g === "mark") o[g] = !o[g];
+  harjAsetMuuta(harjRun.sheetOpts, b);
   harjRunSheetSync();
 }
 // Valmis (myös Takaisin ja napautus taustaan): tallennus, harjoitus jatkuu samasta sanasta
@@ -1198,13 +1277,13 @@ function harjStopRun() {
   if (harjRunNative()) window.SatniApp.drillControl("stop");
   harjRun = null;
 }
-// ?-ohjeteksti auki: Esc ja Takaisin sulkevat ensin sen, kuten pelin ja sanakortin ohjeet (koko testi 14.12.)
-function harjHelpClose() {
-  const h = $("harj") && $("harj").querySelector("#hj2-help");
-  if (!h || h.hidden) return false;
-  h.hidden = true;
-  $("harj").querySelector('[data-act="help"]')?.setAttribute("aria-expanded", "false");
-  return true;
+// ?-ohje: ylhäällä sama nauha kuin asetuksissa (oma suunta ja omat ajat), alla miten harjoitus toimii
+function harjOhje(o) {
+  const O = t("harjOhje"), R = [[MV_OI.lista, "b", ...O.lista], [MV_OI.kuul, "v", ...O.kuul], [MV_OI.saada, "y", ...O.aset], [MV_OI.merkki, "r", ...O.merkki], [MV_OI.tauko, "g", ...O.tauko]];
+  if (typeof omShareBuiltin === "function") R.push([MV_OI.jaa, "c", ...O.jaa]);
+  if (harjNative()) R.push([MV_OI.kuu, "b", O.naytto, t("harjScreenOff")]);
+  const d = mvOhje({ otsikko: t("harjHead"), ylos: '<div class="ha-nauha"></div>', rivit: R, nappi: [t("harjSetTitle"), () => harjSheet(true)] });
+  harjAsetSync(d, o, false, false);
 }
 function closeHarj() {
   const el = $("harj");
@@ -1250,6 +1329,15 @@ function bindHarj() {
   el.className = "harj";
   el.hidden = true;
   view.appendChild(el);
+  // Asetusikkunan rastit ja järjestys (natiivit valintaruudut)
+  el.addEventListener("change", (e) => {
+    const b = e.target.closest("input[data-g]"), x = b && b.closest(".hj2-sheet"), o = x && (x.classList.contains("hj-runsheet") ? harjRun && harjRun.sheetOpts : el._opts), g = b && b.dataset.g;
+    if (!o) return;
+    if (g === "shuffle") harjAsetMuuta(o, b);
+    else if (x.classList.contains("hj-runsheet")) o[g] = b.checked;
+    else { try { localStorage.setItem(g === "awake" ? "satni-harj-awake" : "satni-harj-mark", b.checked ? "1" : "0"); } catch (err) { /* ei tallennusta */ } }
+    if (x.classList.contains("hj-runsheet")) harjRunSheetSync(); else harjSyncV2(o);
+  });
   el.addEventListener("click", (e) => {
     if (el.dataset.mode === "setup") return harjSetupClick(e);
     if (el.dataset.mode === "saved") return harjSavedClick(e);
@@ -1286,10 +1374,10 @@ function bindHarj() {
     // suoraan Kotiin; Androidin Takaisin ja Esc palaavat ensin valintaan, harjStopToPicker)
     (el.dataset.mode === "run" && harjRun ? 1 : 0));
   const closeOcrBase = window.closeOcr;
-  window.closeOcr = () => harjRunSheetDone() || harjSheet(false) || harjHelpClose() || harjSavedBack() || harjStopToPicker() || closeHarj() || (closeOcrBase ? closeOcrBase() : false);
+  window.closeOcr = () => harjRunSheetDone() || harjSheet(false) || harjSavedBack() || harjStopToPicker() || closeHarj() || (closeOcrBase ? closeOcrBase() : false);
   document.addEventListener("keydown", (e) => {
     // Avoin ikkuna (⚑ ilmoita, vahvistus) sulkeutuu Escillä ensin itse, harjoitus jatkuu (testi 17.12., P18)
-    if (e.key === "Escape" && !el.hidden && !document.querySelector("dialog[open]") && (harjRunSheetDone() || harjSheet(false) || harjHelpClose() || harjSavedBack() || harjStopToPicker() || closeHarj())) { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (e.key === "Escape" && !el.hidden && !document.querySelector("dialog[open]") && (harjRunSheetDone() || harjSheet(false) || harjSavedBack() || harjStopToPicker() || closeHarj())) { e.preventDefault(); e.stopImmediatePropagation(); }
     if (e.key === " " && harjRun && !el.hidden && !el.querySelector(".hj-runsheet") && !e.target.closest("input,textarea")) { e.preventDefault(); harjPause(!harjRun.paused); }
   }, true);
   window.addEventListener("popstate", () => { if (!el.hidden && !window.omRouteBusy) closeHarj(); });

@@ -338,7 +338,7 @@ def lists():
 
     KIN_NB = {"siessá": "fars søster", "goaski": "mors eldre søster", "muoŧŧá": "mors yngre søster",
               "eahki": "fars eldre bror", "čeahci": "fars yngre bror", "eanu": "mors bror"}
-    kin = ["eadni", "áhčči", "áhkku", "áddjá", "mánná", "nieida", "bárdni", "oabbá", "oappáš", "viellja", "vieljaš",
+    kin = ["eadni", "áhčči", "áhkku", "áddjá", "mánná", "nieida", "bárdni", "oabbá", "unnaoappáš", "viellja", "unnavieljaš",
            "siessá", "goaski", "muoŧŧá", "eahki", "čeahci", "eanu", "mánáidmánná"]
     kin_rows = []
     for s in kin:
@@ -392,8 +392,18 @@ def lists():
                # Lumi ja jää laajennettu (käyttäjä 06.12.): sanakirjan omat suomen ja norjan merkitykset
                ("čearga", "kinos"), ("šlahtti", "räntä"), ("bihci", "kuura"), ("ritni", "huurre, tykkylumi"), ("bievla", "pälvi"), ("girse", "routa"), ("jiehkki", "jäätikkö"), ("jieŋas", "jäätie"), ("muohtačalbmi", "lumihiutale"), ("láhttu", "latu"), ("sabet", "suksi"), ("gielká", "kelkka"), ("geres", "ahkio"), ("muohtaskohter", "moottorikelkka"), ("muohttit", "sataa lunta"), ("čuoigat", "hiihtää")]
     WEATHER_NB = {"seaŋáš": "sukkersnø", "čearga": "snøskavl", "šlahtti": "sludd", "bihci": "rimfrost", "ritni": "rim", "bievla": "barmark", "girse": "tele", "jiehkki": "isbre", "jieŋas": "isvei", "muohtačalbmi": "snøfnugg", "láhttu": "løype", "sabet": "ski", "gielká": "kjelke", "geres": "pulk", "muohtaskohter": "snøskuter", "muohttit": "snø", "čuoigat": "gå på ski"}  # sanakirjassa ei norjaa tai ensimmäinen norja on toinen merkitys
-    L.append({"id": "saa", "icon": "snow", "title": {"fi": "Sää ja lumi", "nb": "Vær og snø"},
-              "rows": [row([fi], [WEATHER_NB.get(s) or (first(entry(s)[4]) if entry(s) else "")], [sme(s, None, [], fi=fi)]) for s, fi in weather]})
+    # Lumi ja jää omana aiheenaan (käyttäjä 28.12.); "saa" pitää tunnisteensa (linkit, harjoituksen edistyminen: harjoitus.js harjLumi)
+    WEATHER = ["dálki", "beaivváš", "balva", "arvi", "biegga", "stoarbma", "baján", "mierká", "njáhcu", "buolaš",
+            "liekkas", "galmmas"]
+    SNOW = ["muohta", "vahca", "cuoŋu", "oppas", "seaŋáš", "čearga", "muohtačalbmi", "šlahtti", "bihci", "ritni",
+            "bievla", "jiekŋa", "jiehkki", "jieŋas", "girse", "muohttit", "láhttu", "sabet", "čuoigat",
+            "gielká", "geres", "muohtaskohter"]
+    fi_of = dict(weather)
+    for id_, icon, title, words in (("saa", "sun", {"fi": "Sää", "nb": "Vær"}, WEATHER), ("lumi", "snow", {"fi": "Lumi ja jää", "nb": "Snø og is"}, SNOW)):
+        L.append({"id": id_, "icon": icon, "title": title,
+                  "rows": [row([fi_of[s]], [WEATHER_NB.get(s) or (first(entry(s)[4]) if entry(s) else "")], [sme(s, None, [], fi=fi_of[s])]) for s in words]})
+    if set(WEATHER + SNOW) != set(fi_of):
+        problems.append("saa/lumi: sanoja puuttuu")
 
     # Kalastus ja metsästys (käyttäjä 06.12.): kalat, kalastus ja metsästys; sanakirjan merkitykset, joista väärät
     # ensimmäiset (hávga, vuoskku: "uer") korjattu
@@ -599,6 +609,14 @@ def lists():
                 r["note"] = {"fi": x["dial"], "nb": x["dial"]}
             rows.append(r)
         L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows})
+    # Juhlat (juhlat.py, käyttäjä 28.12.): sanakortti yksittäisille sanoille
+    import juhlat
+    for lst in juhlat.LISTS:
+        rows = []
+        for s_, pos, fi, nb, _en in juhlat.words(lst):
+            e = entry(s_, pos) if pos != "Phr" else None
+            rows.append(row([fi], [nb], [{"w": [s_], "id": e[0] if e else None, "fi": fi, "nb": nb}]))
+        L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows})
     # Olla: leat ja kieltoverbi (leat.py, käyttäjä 2026-11-28), Ihmiset-ryhmään pronominien perään. Napautus avaa
     # leat-verbin sanakortin (kielteisissä kieltoverbin ii)
     import leat
@@ -669,18 +687,13 @@ SECTIONS = {
              ("Aikaisin ja myöhään", "Tidlig og sent", ["árrat", "maŋŋit"]),
              ("Kello ja aika", "Klokke og tid", ["jándor", "vahkku", "diibmu", "diibmobealli", "kvárta", "minuhtta", "sekunda", "galles"])],
     # Lähiperhe pareittain rinnakkain: äiti | isä, sisar | veli, pikkusisko | pikkuveli, tytär | poika, lapsi
-    "suku": [("Lähiperhe", "Nærmeste familie", ["eadni", "áhčči", "oabbá", "viellja", "oappáš", "vieljaš", "nieida", "bárdni", "mánná"]),
+    "suku": [("Lähiperhe", "Nærmeste familie", ["eadni", "áhčči", "oabbá", "viellja", "unnaoappáš", "unnavieljaš", "nieida", "bárdni", "mánná"]),
              # Suku pareittain: isoäiti | isoisä, äidin sisaret (vanhempi | nuorempi), isän sisar | äidin veli,
              # isän veljet (vanhempi | nuorempi), lapsenlapsi
              ("Suku", "Slekt", ["áhkku", "áddjá", "goaski", "muoŧŧá", "siessá", "eanu", "eahki", "čeahci", "mánáidmánná"])],
     "porot": [("Porot ja tokka", "Rein og flokk", ["boazu", "eallu", "gárdi"]),
               ("Urokset, naaraat ja vasat", "Bukker, simler og kalver",
                ["áldu", "rotnu", "sarvvis", "heargi", "miessi", "čearpmat", "vuonjal", "varit"])],
-    "saa": [("Sää", "Vær", ["dálki", "beaivváš", "balva", "arvi", "biegga", "stoarbma", "baján", "mierká", "njáhcu",
-                            "buolaš", "liekkas", "galmmas"]),
-            ("Lumi ja jää", "Snø og is", ["muohta", "vahca", "cuoŋu", "oppas", "seaŋáš", "čearga", "muohtačalbmi", "šlahtti", "bihci",
-                                          "ritni", "bievla", "jiekŋa", "jiehkki", "jieŋas", "girse", "muohttit",
-                                          "láhttu", "sabet", "čuoigat", "gielká", "geres", "muohtaskohter"])],
     "kalastus": [("Kalat", "Fisk", ["guolli", "luossa", "čuovža", "hávga", "rávdu", "dápmot", "vuoskku", "njáhká", "soavvil", "dorski", "sallit"]),
                  ("Kalastus", "Fiske", ["fierbmi", "nuohtti", "vuogga", "stággu", "duorgu", "seakti", "giehtaváđđu", "bivddus", "fanas", "áiru", "suhkat", "oaggut", "guolástit", "guolásteaddji", "sálaš", "luossajohka", "suovastit"]),
                  ("Metsästys", "Jakt", ["bivdi", "bissu", "báhčit", "dávgi", "njuolla", "fuođđu", "bivdolohpi", "ealga", "hurri", "čáhceloddi", "čuonjá", "neahti", "mádjit", "čeavrris"])],
@@ -710,10 +723,11 @@ import verbit as _verbit
 import keho as _keho
 import tunteet as _tunteet
 import joulu as _joulu
+import juhlat as _juhlat
 import poronhoito as _poronhoito
 import koulu as _koulu
 import sapmi as _sapmi
-for _l in _arki.LISTS + _kasvit.LISTS + [x for x in _luonto.LISTS if x[3][0][0]] + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS + _poronhoito.LISTS + _koulu.LISTS + _sapmi.LISTS:
+for _l in _arki.LISTS + _kasvit.LISTS + [x for x in _luonto.LISTS if x[3][0][0]] + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS + _juhlat.LISTS + _poronhoito.LISTS + _koulu.LISTS + _sapmi.LISTS:
     SECTIONS[_l[0]] = [(sec[0], sec[1], [w[0] for w in sec[3]]) for sec in _l[3]]
 # Apusanojen osiot samasta tiedostosta (apusanat.py)
 import apusanat as _apu

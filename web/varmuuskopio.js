@@ -8,7 +8,7 @@
 
 const BK_KEYS = [
   "satni-settings", "satni-omat", "satni-harj", "satni-harj-srs", "satni-harj-mark", "satni-harj-awake", "satni-harj-siirto",
-  "satni-peli-top", "satni-peli-games", "satni-peli-sami", "satni-peli-write", "satni-peli-timed", "satni-peli-memory",
+  "satni-peli-top", "satni-peli-pokaalit", "satni-peli-aihe", "satni-peli-games", "satni-peli-sami", "satni-peli-write", "satni-peli-timed", "satni-peli-memory",
   "satni-peli-listen", "satni-peli-kbd", "satni-peli-dict", "satni-peli-review", "satni-peli-lives", "satni-karttapeli", "satni-kartta", "satni-peli-keys",
   "satni-peli-help", "satni-p2-pairs", "satni-p2-size", "satni-arvadus", "satni-arvadus-smn", "satni-arv-keys",
   "satni-puuttuvat", "satni-tarkistus", "satni-lause-dir", "satni-lause-picks", "satni-uivoice-local", "satni-devvoice",
@@ -45,7 +45,7 @@ const BK_TEXTS = {
     linkWarn: "Tiedot tulevat linkistä. Avaa vain siirtolinkkejä, jotka teit itse: Korvaa poistaisi tämän laitteen listat ja edistymisen.",
     replaceAsk: "Korvataanko tämän laitteen tiedot? Nykyiset omat listat, suosikit ja ennätykset poistuvat.", replaceYes: "Korvaa tiedot",
     vxB: "Tallenna äänet tiedostoon", vxD: (x) => x || "Ei ladattuja ääniä", vxShare: "Jaa äänitiedosto", vxIn: "Palauta äänet", vxInD: "Avaa .satnivoices-tiedosto",
-    vxHead: "Äänet tiedostoon", vxLa: "Sanastojen ja harjoitusten äänet eivät ole tiedostossa: lataa ne uudella laitteella asetuksista.", vxNote: "Tallenna ladatut äänet (Máhtte, Sunná, sanaäänet ja tallennetut ääntämiset) omaan tiedostoonsa (.satnivoices) ja palauta ne toisella laitteella ilman uutta latausta. Äänet eivät ole varmuuskopiossa.",
+    vxHead: "Äänet tiedostoon", vxLa: "Sanastojen ja harjoitusten äänet eivät ole tiedostossa: lataa ne uudella laitteella (Asetukset → Äänet ja lataukset).", vxNote: "Tallenna ladatut äänet (Máhtte, Sunná, sanaäänet ja tallennetut ääntämiset) omaan tiedostoonsa (.satnivoices) ja palauta ne toisella laitteella ilman uutta latausta. Äänet eivät ole varmuuskopiossa.",
     vxNone: "Laitteella ei ole ladattuja ääniä.", vxBuilding: (n) => `Kootaan ääniä… ${n}`, vxWriting: (p) => `Tallennetaan… ${p} %`, vxSaved: "Äänitiedosto tallennettu",
     vxBad: "Tiedosto ei ole Sátni FST:n äänitiedosto tai se on vioittunut.", vxTitle: "Palauta äänet", vxFrom: (d, n, sz) => `Tehty ${d} · ${n} ${n === "1" ? "äänite" : "äänitettä"} · ${sz}`,
     vxGo: "Palauta", vxRestoring: (a, b) => `Palautetaan… ${a} / ${b}`, vxDone: "Äänet palautettu", vxEmpty: "Tiedostossa ei ole palautettavia ääniä.", readFail: "Tiedostoa ei voitu lukea.",
@@ -70,7 +70,7 @@ const BK_TEXTS = {
     linkWarn: "Dataene kommer fra en lenke. Åpne bare flyttelenker du har laget selv: Erstatt ville slette listene og fremdriften på denne enheten.",
     replaceAsk: "Vil du erstatte dataene på denne enheten? Nåværende egne lister, favoritter og rekorder slettes.", replaceYes: "Erstatt dataene",
     vxB: "Lagre lydene i en fil", vxD: (x) => x || "Ingen nedlastede lyder", vxShare: "Del lydfilen", vxIn: "Gjenopprett lyder", vxInD: "Åpne en .satnivoices-fil",
-    vxHead: "Lyder i fil", vxLa: "Lydene til ordlister og øvelser er ikke med i filen: last dem ned i innstillingene på den nye enheten.", vxNote: "Lagre de nedlastede lydene (Máhtte, Sunná, ordlyder og lagrede uttaler) i en egen fil (.satnivoices) og gjenopprett dem på en annen enhet uten ny nedlasting. Lydene er ikke med i sikkerhetskopien.",
+    vxHead: "Lyder i fil", vxLa: "Lydene til ordlister og øvelser er ikke med i filen: last dem ned på den nye enheten (Innstillinger → Lyd og nedlastinger).", vxNote: "Lagre de nedlastede lydene (Máhtte, Sunná, ordlyder og lagrede uttaler) i en egen fil (.satnivoices) og gjenopprett dem på en annen enhet uten ny nedlasting. Lydene er ikke med i sikkerhetskopien.",
     vxNone: "Det er ingen nedlastede lyder på enheten.", vxBuilding: (n) => `Samler lyder … ${n}`, vxWriting: (p) => `Lagrer … ${p} %`, vxSaved: "Lydfilen er lagret",
     vxBad: "Filen er ikke en lydfil fra Sátni FST, eller den er skadet.", vxTitle: "Gjenopprett lyder", vxFrom: (d, n, sz) => `Laget ${d} · ${n} opptak · ${sz}`,
     vxGo: "Gjenopprett", vxRestoring: (a, b) => `Gjenoppretter … ${a} / ${b}`, vxDone: "Lydene er gjenopprettet", vxEmpty: "Filen har ingen lyder å gjenopprette.", readFail: "Filen kunne ikke leses.",
@@ -95,7 +95,7 @@ const BK_TEXTS = {
     linkWarn: "This data comes from a link. Only open move links you made yourself: Replace would delete the lists and progress on this device.",
     replaceAsk: "Replace the data on this device? Your current own lists, favourites and records will be deleted.", replaceYes: "Replace data",
     vxB: "Save voices to a file", vxD: (x) => x || "No downloaded voices", vxShare: "Share voice file", vxIn: "Restore voices", vxInD: "Open a .satnivoices file",
-    vxHead: "Voices in a file", vxLa: "The sounds for word lists and practice aren't in the file: download them in the settings on the new device.", vxNote: "Save the downloaded voices (Máhtte, Sunná, word sounds and saved pronunciations) to a file of their own (.satnivoices) and restore them on another device without downloading again. Voices aren't part of the backup.",
+    vxHead: "Voices in a file", vxLa: "The sounds for word lists and practice aren't in the file: download them on the new device (Settings → Sounds and downloads).", vxNote: "Save the downloaded voices (Máhtte, Sunná, word sounds and saved pronunciations) to a file of their own (.satnivoices) and restore them on another device without downloading again. Voices aren't part of the backup.",
     vxNone: "There are no downloaded voices on this device.", vxBuilding: (n) => `Collecting voices… ${n}`, vxWriting: (p) => `Saving… ${p} %`, vxSaved: "Voice file saved",
     vxBad: "This file isn't a Sátni FST voice file, or it is damaged.", vxTitle: "Restore voices", vxFrom: (d, n, sz) => `Made ${d} · ${n} ${n === "1" ? "recording" : "recordings"} · ${sz}`,
     vxGo: "Restore", vxRestoring: (a, b) => `Restoring… ${a} / ${b}`, vxDone: "Voices restored", vxEmpty: "This file has no voices to restore.", readFail: "The file couldn't be read.",
@@ -138,7 +138,7 @@ const bkGet = (k) => { try { return localStorage.getItem(k); } catch (e) { retur
 const bkJson = (s, d) => { try { const v = JSON.parse(s); return v ?? d; } catch (e) { return d; } };
 const bkObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 // Avaimet, joiden arvo on JSON-taulukko (a) tai -olio (o); muut ovat lukuja tai merkkijonoja
-const BK_SHAPE = { "satni-settings": "o", "satni-omat": "a", "satni-harj-srs": "o", "satni-p2-pairs": "o", "satni-peli-top": "o", "satni-puuttuvat": "o", "satni-tarkistus": "o" };
+const BK_SHAPE = { "satni-settings": "o", "satni-omat": "a", "satni-harj-srs": "o", "satni-p2-pairs": "o", "satni-peli-top": "o", "satni-peli-pokaalit": "o", "satni-puuttuvat": "o", "satni-tarkistus": "o" };
 const bkLoc = () => ({ fi: "fi-FI", nb: "nb-NO", en: "en-GB" }[typeof sanastoLang === "function" ? sanastoLang() : "fi"] || "fi-FI");
 const bkShow = (iso) => { const d = iso ? new Date(iso + "T12:00:00") : null; return d && !isNaN(d) ? d.toLocaleDateString(bkLoc()) : iso; };
 const bkDate = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -265,6 +265,7 @@ const BK_MERGE = {
     }
     return JSON.stringify(out);
   },
+  "satni-peli-pokaalit": (cur, b) => JSON.stringify(pokMerge(bkJson(cur, {}), bkJson(b, {}))),
   "satni-peli-games": (cur, b) => String(Math.max(+bkJson(cur, 0) || 0, +bkJson(b, 0) || 0)),
   "satni-harj-siirto": (cur, b) => String(Math.max(+cur || 0, +b || 0)),
   "satni-puuttuvat": (cur, b) => {
@@ -327,7 +328,7 @@ function bkApply(b, mode) {
 }
 function bkAskReplace(b) {
   const d = omDialog(`<h2>${esc(bkT("replaceB"))}</h2><p>${esc(bkT("replaceAsk"))}</p>` +
-    `<div class="dialog-actions">${omBtn("no", bkT("cancel"))}${omBtn("yes", bkT("replaceYes"), "primary")}</div>`);
+    `<div class="dialog-actions">${omBtn("no", bkT("cancel"))}${omBtn("yes", bkT("replaceYes"), "danger-btn")}</div>`);
   d.addEventListener("click", (e) => {
     const a = e.target.closest("[data-om-act]")?.dataset.omAct;
     if (!a) return;
@@ -406,7 +407,7 @@ function bkRender() {
     (IS_DESKTOP ? nav("register", "🔗", bkT("regB"), bkT("regD")) : "") +
     `</div><p class="set-note">${esc(bkT("note"))}</p>` +
     // Äänet eivät kuulu varmuuskopioon: linkki Äänet ja lataukset -sivulle (QoL 11.12.)
-    `<div class="set-card"><button type="button" class="set-nav" data-go="sound">${bkIco("🔊")}<span class="set-txt"><b>${esc(t("setSound"))}</b><small>${esc(t("soundLinkD"))}</small></span><span class="chev" aria-hidden="true">›</span></button></div>`;
+    `<div class="set-card"><button type="button" class="set-nav" data-go="sound">${bkIco("🔊")}<span class="set-txt"><b>${esc(t("setSound"))}</b><small>${esc(t("soundLinkD"))}</small></span>${MV_NUOLI}</button></div>`;
 }
 
 window.bkRender = bkRender;
@@ -696,8 +697,7 @@ async function vxSummary() {
 }
 
 // --- Asetukset → Sanakortti: äänet tiedostoon ja tiedostosta (varmuuskopiosta erillään, käyttäjä 10.12.) ---
-// Kuva merkin tilalla, jos sellainen on (sama kuin Asetuksissa); muut merkit ennallaan
-function bkIco(ico) { const f = { "💾": "varmuus", "🔊": "aani" }[ico]; return f ? `<span class="set-ico on-kuva" aria-hidden="true">${osioKuva(f)}</span>` : `<span class="set-ico" aria-hidden="true">${ico}</span>`; }
+const bkIco = (ico) => mvIkRivi(...({ "💾": ["box", "y"], "🔊": ["snd", "g"], "📤": ["share", "b"], "📂": ["file", "v"], "🔗": ["link", "c"] })[ico]);
 let vxRenderSeq = 0;
 function vxRender() {
   const box = document.getElementById("vx-settings");

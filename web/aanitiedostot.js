@@ -24,7 +24,7 @@ const pkMem = {};   // ääni -> lupaus { files: Map(nimi -> { rows, t, dead:Set
 const pkIdx = {};   // ääni -> { map: Map(osoite -> [tiedoston numero, alku, pituus]), files, at }
 const pkNone = {};  // ääni -> milloin luetteloa ei löytynyt
 const pkBlobs = new Map();  // viimeksi käytetyt tiedostot
-const pkCache = (k) => caches.open("satni-pk-" + k);
+const pkCache = (k) => cacheSafe("satni-pk-" + k);
 
 function pkAdd(P, name, x) {
   const f = { t: x.t, n: x.c.length, dead: new Set(x.dead || []), left: 0, rows: x.c, bases: [] };
@@ -55,7 +55,7 @@ function pkLoad(k) {
       }
       for (const u of have) if (u.endsWith(".bin") && !all.some(([n]) => u.endsWith("/" + n))) await c.delete(u);  // keskeytynyt tallennus
       all.sort((a, b) => a[1].t - b[1].t || (a[0] < b[0] ? -1 : 1));
-      for (const [n, x] of all) pkAdd(P, n, x);
+      for (const [n, x] of all) { pkAdd(P, n, x); await tauko(); }
     } catch (e) { /* ei välimuistia */ }
     return P;
   })());

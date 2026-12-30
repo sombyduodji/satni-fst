@@ -42,19 +42,37 @@ const HOME_ICO = {
   help: '<path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>',
 };
 const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HOME_ICO[k]}</svg>`;
-function homeTiles() {
-  // Käytössä = alapalkin painike ei ole piilotettu (hidden). Ei näkyvyyttä (offsetParent): leveällä näytöllä alapalkki on
-  // piilossa, ja Peli- ja Lause-laatat puuttuivat aloitussivulta tietokoneella (käyttäjä 07.12.)
-  const navOn = (n) => { const b = document.querySelector(`.bottom-nav [data-nav="${n}"], [data-nav="${n}"]`); return !!b && !b.hidden; };
-  const t = [["sanasto", "sanasto", t_("sanastot"), () => document.querySelector('[data-nav="sanasto"]').click()]];
-  if (typeof harjAvailable === "function" && harjAvailable() && typeof openHarj === "function") t.push(["harj", "harj", t_("homeHarj"), () => openHarjAlone()]);
-  if (settings.game !== false) t.push(["peli", "peli", t_("navGame"), () => document.querySelector('[data-nav="peli"]').click()]);
-  if (navOn("ocr")) t.push(["ocr", "ocr", t_("navPhoto"), () => document.querySelector('[data-nav="ocr"]').click()]);
-  if (navOn("lause")) t.push(["lause", "lause", t_("navSentence"), () => document.querySelector('[data-nav="lause"]').click()]);
-  // Taivutus-laatta pois (käyttäjä 07.12.): se on Sanastojen Kieliopissa (BETA-kytkin)
-  return t;
+const KOTI_T = {
+  fi: { harj: "Kuuntele ja toista", jatka: "Jatka", aiheita: (n) => `${n} aihetta`, sapmi: "Paikat kartalla" },
+  nb: { harj: "Lytt og gjenta", jatka: "Fortsett", aiheita: (n) => `${n} emner`, sapmi: "Steder på kartet" },
+  en: { harj: "Listen and repeat", jatka: "Continue", aiheita: (n) => `${n} topics`, sapmi: "Places on the map" } };
+const KOTI_KARTTA = '<svg class="hl-kartta" viewBox="0 0 60 60"><path d="M0 40C15 28 24 34 34 24S52 14 60 18V60H0Z" fill="#f3eddc"/><path d="M33 14c6 0 10 4 10 10 0 7-10 17-10 17S23 31 23 24c0-6 4-10 10-10z" fill="#e11d48"/><circle cx="33" cy="24" r="4" fill="#fff"/></svg>';
+// Kesken jäänyt peli ilman pelidataa (sitä ei ladata aloitussivulle); pelisivu tarkistaa sen avattaessa
+function kotiPeli() {
+  if (typeof peliPaused !== "function" || typeof pmMode !== "function") return null;
+  const sami = peliMenuSami(), runs = [...Object.values(peliPaused()), peliRun || peliStore.get("satni-peli-run", null)].filter((r) => r && r.q && !r.review && pmMode(r.mode) && peliSamiOf(r) === sami);
+  return runs.length ? pmMode(runs[runs.length - 1].mode) : null;
 }
-const t_ = (k) => t(k);
+const kotiPeleja = () => PELI_MODES.filter((m) => m.group !== "kg" || window.kgPeli?.nakyy()).length;
+function kotiJatkaPelia() {
+  document.querySelector('[data-nav="peli"]').click();
+  let n = 0; const tick = () => {
+    if ($("peli-view").hidden) return;
+    if ($("peli-body").querySelector(".pl-sivu")) { const J = pmJatkettava(peliMenuSami()); if (J?.run) pmJatka(J); return; }
+    if (++n < 60) setTimeout(tick, 75); };
+  tick();
+}
+// Värilaatat (käyttäjä 29.12.2026, malli Koti 1): [väri, kuva, nimi, selite, toiminto]. Pois kytketty osio puuttuu, ja muut täyttävät rivin
+function homeTiles() {
+  const X = KOTI_T[settings.uiLang] || KOTI_T.fi, out = [], nav = (n) => () => document.querySelector(`[data-nav="${n}"]`).click(), kuva = (f) => `<img src="${f}" alt="" width="144" height="144">`;
+  if (typeof harjAvailable === "function" && harjAvailable() && typeof openHarj === "function") {
+    const h = homeHarj(); out.push([4, svg("harj"), t("navPractice"), h ? `${X.jatka}: ${h.name}` : X.harj, h ? h.go : nav("harj")]);
+  }
+  if (settings.game !== false) { const m = kotiPeli(); out.push([6, kuva(peliPicSrc("boazu")), t("navGame"), m ? `${X.jatka}: ${new DOMParser().parseFromString(pmLyhyt(m, (s) => s), "text/html").body.textContent}` : pmT().peleja(kotiPeleja()), m ? kotiJatkaPelia : nav("peli")]); }
+  out.push([1, kuva("kuvat/osiot/sanavarasto.webp"), t("sanastot"), typeof sanastot !== "undefined" && sanastot ? X.aiheita(sanastoLists().length) : "", nav("sanasto")]);
+  if (typeof openSapmi === "function") out.push([3, KOTI_KARTTA, "Sápmi", X.sapmi, () => openSapmi()]);
+  return out;
+}
 let homeActs = [];
 // Päivän sanan kortti ei ole itse painike: sana, Kuuntele ja muodot ovat omia painikkeitaan (TalkBack ei lue painiketta
 // painikkeen sisällä; käyttäjä 25.12.), kortin muu alue avaa sanan napautuksesta kuten ennen
@@ -68,21 +86,15 @@ function homeForms(w) {
     return r && r.s && label ? [r.s, label] : null; }).filter(Boolean);
 }
 let homeHarjAsked = false;
-function homeNext() {
-  if (typeof harjAvailable === "function" && harjAvailable()) {
-    if (typeof harjIndex === "undefined" || !harjIndex) {
-      if (!homeHarjAsked && typeof harjLoad === "function") { homeHarjAsked = true; harjLoad().then(() => { if (!$("welcome").hidden) renderHome(); }).catch(() => {}); }
-      return null;
-    }
-    const last = harjLast();
-    if (last) {
-      const names = last.lists.map(harjTitle), more = names.length > 2 ? t("harjMore", names.length - 2) : "";
-      return { ic: "harj", lbl: t("homeContinue"), name: names.slice(0, 2).join(", ") + more, play: true, go: () => homeStartHarj(last) };
-    }
-    return { ic: "harj", lbl: t("homeHarj"), name: t("harjTitle"), sub: t("harjTileSub"), go: () => openHarjAlone() };
+// Viimeisin harjoitus jatkettavaksi; harjoituksen tiedot haetaan kerran aloitussivun piirryttyä
+function homeHarj() {
+  if (typeof harjIndex === "undefined" || !harjIndex) {
+    if (!homeHarjAsked && typeof harjLoad === "function") { homeHarjAsked = true; harjLoad().then(() => { if (!$("welcome").hidden) renderHome(); }).catch(() => {}); }
+    return null;
   }
-  if (settings.game !== false) return { ic: "peli", lbl: t("navGame"), name: t("homeGamesName"), go: () => document.querySelector('[data-nav="peli"]').click() };
-  return null;
+  const last = harjLast(); if (!last) return null;
+  const names = last.lists.map(harjTitle);
+  return { name: names[0] + (names.length > 1 ? t("harjMore", names.length - 1) : ""), go: () => homeStartHarj(last) };
 }
 // Jatka: harjoitus auki viimeisimmillä valinnoilla ja käyntiin (sama kuin Harjoittelen "Jatka viimeisintä")
 function homeStartHarj(last) {
@@ -100,25 +112,25 @@ function renderHome() {
   // Suosikit aloitussivulla (käyttäjä 04.12.): neljä merkityksineen; Kaikki avaa Lisää-valikon koko listan
   const favs = (settings.favourites || []).slice(0, 4).map((f) => { const r = all("SELECT * FROM dictionary WHERE sme_lemma = ? ORDER BY COALESCE(freq, 0) DESC", [f]); return [f, r.map((x) => translationOf(x, 1)).find(Boolean) || ""]; });
   homeActs = homeTiles();
-  const nx = homeNext(), forms = w ? homeForms(w) : [];
-  // Tasaiset rivit (käyttäjä 04.12.): enintään kolme riviin, rivit yhtä täysiä, jokainen rivi koko leveydeltä (6 saraketta)
-  const n = homeActs.length, rows = Math.ceil(n / 3), spans = [];
-  for (let r = 0, left = n; r < rows; r++) { const k = Math.ceil(left / (rows - r)); for (let j = 0; j < k; j++) spans.push(6 / k); left -= k; }
+  const forms = w ? homeForms(w) : [];
   box.innerHTML = `${window.laHomeCard?.() || ""}${homeMoveCard()}${betaUpdCard()}${nd ? `<div class="home-nd" role="note"><svg class="nd-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="13" height="24" fill="#d11231"/><rect x="13" width="3" height="24" fill="#007c40"/><rect x="16" width="3" height="24" fill="#ffc61e"/><rect x="19" width="17" height="24" fill="#005bbb"/><path d="M14.500 5.500a6.500 6.500 0 0 0 0 13" fill="none" stroke="#005bbb" stroke-width="2.200"/><path d="M14.500 5.500a6.500 6.500 0 0 1 0 13" fill="none" stroke="#d11231" stroke-width="2.200"/></svg><div><b lang="se">Sámi álbmotbeaivi</b><small>${esc(t("homeNd"))}</small></div></div>` : ""}${w ? `<div class="home-card home-wod" data-home-word="${esc(w.sme_lemma)}"><div class="home-lh"><p class="home-lbl">${esc(t("homeWod"))}</p><span class="home-open" aria-hidden="true">${esc(t("homeOpenCard"))} ›</span></div>
       <div class="home-wod-row"><button type="button" class="home-wod-w" data-home-word="${esc(w.sme_lemma)}"><b lang="se">${esc(w.sme_lemma)}</b><em>${esc(translationOf(w, 1))}${w.pos ? ` · ${esc(wordClassLabel(w.pos, w.subtype).toLowerCase())}` : ""}</em></button>
       <button type="button" class="speak-btn home-spk" data-home-say="${esc(w.sme_lemma)}" title="${esc(t("listen"))}" aria-label="${esc(t("listen"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7"/><path d="M18.500 5.500a9 9 0 0 1 0 13"/></svg></button></div>${forms.length ? `<div class="home-forms">${forms.map(([s, l]) => `<button type="button" class="home-form" data-home-form="${esc(s)}" data-home-lemma="${esc(w.sme_lemma)}"><b lang="se">${esc(s)}</b><small>${esc(l)}</small></button>`).join("")}</div>` : ""}</div>` : ""}
-    ${nx ? `<button type="button" class="home-card home-next" data-home-next><span class="home-ic i-${nx.ic}">${svg(nx.ic)}</span><span class="home-nx"><small>${esc(nx.lbl)}</small><b>${esc(nx.name)}</b>${nx.sub ? `<small>${esc(nx.sub)}</small>` : ""}</span>${nx.play ? `<span class="home-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg></span>` : `<span class="home-ar" aria-hidden="true">›</span>`}</button>` : ""}
-    <div class="home-tiles">${homeActs.map((a, i) => `<button type="button" class="home-tile" data-home-act="${i}" style="grid-column: span ${spans[i]}"><span class="home-ic i-${a[1]}">${svg(a[1])}</span>${esc(a[2])}</button>`).join("")}</div>
+    <div class="home-tiles">${homeActs.map((a, i) => `<button type="button" class="home-tile" data-home-act="${i}" style="--t: var(--t${a[0]})"><span class="pl-kuva" aria-hidden="true">${a[1]}</span><span><b${a[2] === "Sápmi" ? ' lang="se"' : ""}>${esc(a[2])}</b><span class="sr-only">, </span><small>${esc(a[3]) || "&nbsp;"}</small></span></button>`).join("")}</div>
+    <button type="button" class="home-auta" data-puu-open>${'<span class="home-ic i-help">' + svg("help") + "</span>"}<span><b>${esc(t("puuHelp"))}</b></span><span class="home-ar" aria-hidden="true">›</span></button>
     ${homeList(t("homeRecent"), rec.map((r) => [r.recent, r.mean || ""]), settings.history.length, "history")}
     ${homeList(t("favourites").replace(/^★\s*/, "★ "), favs, settings.favourites.length, "favourites")}
-    ${homePxCard()}
-    <button type="button" class="home-auta" data-puu-open>${'<span class="home-ic i-help">' + svg("help") + "</span>"}<span><b>${esc(t("puuHelp"))}</b></span><span class="home-ar" aria-hidden="true">›</span></button>`;
+    ${homePxCard()}`;
   requestAnimationFrame(() => typeof fitWodWord === "function" && fitWodWord());  // pitkä päivän sana mahtumaan (130 %)
   for (const b of box.querySelectorAll("[data-puu-open]")) b.onclick = () => openPuuttuvat();
-  const nb = box.querySelector("[data-home-next]"); if (nb && nx) nb.onclick = (e) => { e.stopPropagation(); nx.go(); };
 }
 // Verkkosivu: loput sanamuodot (satni-px, 33 Mt) laitteelle pyynnöstä (käyttäjä 10.12.); ei sovelluksissa (mukana)
 let homePxBusy = null, homePxPct = 0;
+// Äänet ja lataukset: lataus käynnissä tai valmis (onnistuneesta ei tule ilmoitusta)
+function pxTila() {
+  const el = $("px-tila"), s = homePxBusy ? t("pxCardProg", homePxPct) : typeof pxWebCached !== "undefined" && pxWebCached ? "✓ " + t("soundOnDev") : "";
+  if (el && el.textContent !== s) el.textContent = s;
+}
 function homePxCard() {
   if (IS_ANDROID || IS_DESKTOP || typeof pxWebCached === "undefined" || pxWebCached || typeof caches === "undefined"
     || !navigator.serviceWorker || (typeof swFailed !== "undefined" && swFailed)) return "";  // lataus vaatii service workerin
@@ -132,7 +144,7 @@ function homePxCard() {
 async function homePxRun(b, auto) {
   if (homePxBusy) return;
   const set = (p) => {
-    homePxPct = p; homePxBusy = t("pxCardProg", p);
+    homePxPct = p; homePxBusy = t("pxCardProg", p); pxTila();
     const card = $("home-box")?.querySelector(".home-px");
     if (!card) return;
     const bar = card.querySelector(".home-px-bar > div"), txt = card.querySelector(".home-px-txt");
@@ -141,14 +153,15 @@ async function homePxRun(b, auto) {
   set(0);
   let ok = false;
   try { ok = await pxWebDownload(set); } catch (e) { ok = false; }
-  homePxBusy = null; homePxPct = 0;
-  // Automaattisesta latauksesta ilmoitus vain onnistuessa; keskeytyessä kortti tarjoaa painiketta
+  homePxBusy = null; homePxPct = 0; pxTila();
+  // Onnistunut lataus ei ilmoita (peitti listan rivejä; tila näkyy Äänet ja lataukset -sivulla). Keskeytyneestä kerrotaan vain,
+  // kun käyttäjä aloitti latauksen itse: automaattisen jälkeen kortti tarjoaa painiketta (29.12.)
   // Ensikäynnistyksen kielivalinnan aikana ilmoitus vasta valinnan jälkeen ja valitulla kielellä (UI-katselmus 10.12.)
   const fr = $("first-run");
   // Toinen ilmoitus näkyvissä (esim. jaetun linkin viesti ensikäynnillä): tämä vasta sen jälkeen, ei päälle (verkkotesti 18.12.)
   let waits = 0;
-  const say = () => { const el = $("toast"); if ((el && !el.hidden || !$("menu-tip").hidden) && waits++ < 10) { setTimeout(say, 1500); return; } toast(t(ok ? "pxCardDone" : "pxCardFail")); };
-  if (ok || !auto) { if (fr?.open) fr.addEventListener("close", () => setTimeout(say, 500), { once: true }); else say(); }
+  const say = () => { const el = $("toast"); if ((el && !el.hidden || !$("menu-tip").hidden) && waits++ < 10) { setTimeout(say, 1500); return; } toast(t("pxCardFail")); };
+  if (!ok && !auto) { if (fr?.open) fr.addEventListener("close", () => setTimeout(say, 500), { once: true }); else say(); }
   if (ok && typeof pxRefresh === "function") pxRefresh();
   if ($("home-box")) renderHome();
 }
@@ -169,14 +182,17 @@ function homeClick(e) {
   const fm = e.target.closest("[data-home-form]"); if (fm) { e.stopPropagation(); homeOpenForm(fm.dataset.homeLemma, fm.dataset.homeForm); return; }
   const mv = e.target.closest("[data-home-move]"); if (mv) { e.stopPropagation(); window.bkMove?.(); return; }
   const px = e.target.closest("[data-home-px]"); if (px) { e.stopPropagation(); homePxRun(px); return; }
-  const a = e.target.closest("[data-home-act]"); if (a) { homeActs[+a.dataset.homeAct]?.[3](); return; }
+  const a = e.target.closest("[data-home-act]"); if (a) { tapGuard(450); homeActs[+a.dataset.homeAct]?.[4](); return; }  // tuplanapautus ei osu avautuvan sivun laattaan (B170-190)
   const w = e.target.closest("[data-home-word]"); if (w) search(w.dataset.homeWord);
 }
 function homeOpenForm(lemma, form) {
   search(lemma);
   if (typeof setTab === "function") setTab("table");
   let n = 0; const find = () => {
-    const hit = [...document.querySelectorAll("table.paradigm .form")].find((x) => x.textContent.trim() === form && x.getClientRects().length);
+    const all = [...document.querySelectorAll("table.paradigm .form")].filter((x) => x.textContent.trim() === form);
+    const pane = !all.some((x) => x.getClientRects().length) && all.map((x) => x.closest("[data-aika]")).find(Boolean);
+    if (pane) valitseAika(pane.dataset.aika);  // muoto toisessa aikamuodossa
+    const hit = all.find((x) => x.getClientRects().length);
     if (hit) { hit.scrollIntoView({ block: "center", behavior: "smooth" }); hit.classList.add("home-hit"); setTimeout(() => hit.classList.remove("home-hit"), 2600); return; }
     if (++n < 25) setTimeout(find, 80);
   };
@@ -191,13 +207,43 @@ function homeSay(b) {
     a.addEventListener("ended", off); a.addEventListener("pause", off);
   });
 }
+// Maisema vain aloitussivulla (ja sen latautuessa). Kun kenttään kirjoitetaan tai näppäimistö on auki, haku on ylhäällä kuten
+// ennen, ja maisema on poissa. Kenttä ei siirry sivun rakenteessa, joten kohdistus ja kirjaimet säilyvät.
+let kotiHaku = false, kotiNappaimisto = false, kotiAjastin = 0;
+function kotiTila(alku) {
+  const s = $("search"), nyt = document.activeElement === s, nk = nyt && document.body.classList.contains("kbd-open"), auki = !$("welcome").hidden;
+  clearTimeout(kotiAjastin);
+  if (nk || s.value) { if (nk) kotiNappaimisto = true; if (!kotiHaku) { kotiHaku = true; if (auki) window.scrollTo(0, 0); } }
+  else if (kotiHaku) {
+    // Paluu viiveellä: napautus laatan päällä ei saa osua siirtyneeseen sivuun. Tyhjennetty mutta yhä kohdistettu kenttä pysyy ylhäällä
+    if (alku === true) kotiHaku = kotiNappaimisto = false;
+    else if (!nyt || kotiNappaimisto) kotiAjastin = setTimeout(() => { if (!s.value && !(document.activeElement === s && document.body.classList.contains("kbd-open"))) { kotiHaku = kotiNappaimisto = false; kotiTila(); } }, 400);
+  }
+  const on = !kotiHaku && (auki || !$("loading").hidden && !location.hash);
+  if ($("home-hero").hidden === on) { $("home-hero").hidden = !on; document.body.classList.toggle("koti", on); }
+}
+function kotiAlku() {
+  if (!$("home-hero").querySelector(".pl-maisema")) $("home-hero").firstElementChild.insertAdjacentHTML("afterbegin", mvMaisema());
+  const s = $("search"); for (const e of ["input", "focus", "blur"]) s.addEventListener(e, () => kotiTila());
+  new MutationObserver(() => kotiTila()).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  // Kirjainrivi ja suuri tekstikoko kasvattavat hakukenttää: maisema kasvaa saman verran
+  const bar = document.querySelector(".searchbar"); new ResizeObserver(() => { if (document.body.classList.contains("koti")) document.body.style.setProperty("--kh", `${bar.offsetHeight}px`); }).observe(bar);
+  renderToday(); kotiTila(true);
+}
 function bindHome() {
   document.addEventListener("click", homeClick);
-  const g = $("home-guide"); if (g) g.onclick = () => $("guide-dlg").showModal();
-  const gt = $("home-guide-top"); if (gt) gt.onclick = () => $("guide-dlg").showModal();
+  const g = $("home-guide"); if (g) g.onclick = () => {
+    const b = $("guide-dlg").querySelector(".guide-body");
+    // Kielen vaihto piirtää tekstin uudelleen (data-i18n-html): osiot avattaviksi avauksen yhteydessä
+    [...b.querySelectorAll("section.gd-sec")].forEach((s, i) => { const h = s.querySelector("h3"), ots = h.innerHTML; h.remove(); s.outerHTML = mvAskel({ n: i + 1, vari: MV_ASKELVARIT[i % 6], ots, sisus: s.innerHTML }); });
+    b.querySelectorAll("details.askel").forEach((d, i) => { d.open = !i; });
+    if (!b.dataset.ok) { b.dataset.ok = 1; mvAskelTapahtumat(b.closest(".sivu-sisus")); }
+    mvSivu("guide-dlg");
+  };
   const c = $("guide-close"); if (c) c.onclick = () => $("guide-dlg").close();
 }
 bindHome();
+kotiAlku();
 // Myös piilossa: muuten sanakortilta tai asetuksista palatessa laatat jäivät edelliselle kielelle (testi 10.12., työpöytä)
 { const base = window.setUiLanguage; window.setUiLanguage = (code) => { base(code); if ($("home-box")) renderHome(); }; }
 // Lisää-valikon historiasta tai suosikeista avattu sana näkymän (Peli, Sanastot, Lause, Kielioppi, Kuva …) päältä:
@@ -259,6 +305,8 @@ bindHome();
   if (!sw || !card || IS_ANDROID || IS_DESKTOP || typeof caches === "undefined") return;
   card.hidden = false;
   sw.checked = settings.pxAuto !== false;
+  const kieli = window.setUiLanguage;
+  window.setUiLanguage = (code) => { kieli(code); pxTila(); };
   sw.addEventListener("change", () => {
     settings.pxAuto = sw.checked; saveSettings();
     if (sw.checked && typeof pxWebCached !== "undefined" && !pxWebCached && !homePxBusy) homePxRun(null, false);

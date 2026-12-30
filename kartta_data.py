@@ -86,6 +86,8 @@ FI_LAJI = {110: "tie", 305: "kivi", 310: "kivi", 315: "muu", 320: "kangas", 325:
 FI_KUNTA = {47: "Eanodat – Enontekiö", 148: "Anár – Inari", 261: "Gihttel – Kittilä", 273: "Kolari", 498: "Muoná – Muonio",
             742: "Suovvaguoika – Savukoski", 758: "Soađegilli – Sodankylä", 890: "Ohcejohka – Utsjoki"}
 ASUTUS = {"kunta", "kaupunki", "kyla"}
+# Nimi voi osoittaa pyhää paikkaa tai hautaa: tarkkaa sijaintia ei näytetä (käyttäjän päätös 29.12.2026). Suurempien paikkojen nimet jäävät
+POIS_NIMET = {"Sieidi", "Geađgesieidi", "Sieidikeđgi", "Jámešhávdi", "Hávdedievvá", "Ruoššahávdedievvá"}
 KIELET = ["sme", "smn", "sms", "smj", "sma"]
 # Taso 1 (kaukaa) - 7 (lähimpänä). Norja: sortering A..N; Suomi: suurin mittakaava, jossa nimi näkyy
 NO_TASO = {**dict.fromkeys("MNK", 1), "J": 2, "I": 3, "H": 4, "G": 4, "F": 5, "E": 6, "D": 7, "C": 7, "B": 7, "A": 7}
@@ -262,6 +264,16 @@ def yhdista(rows):
                 t[0]["kunta_kyla"] = True; t[0]["virallinen"] = r["nimet"]; t[0]["taso"] = min(t[0]["taso"], 3); pois.add(id(r))
         elif r["laji"] == "maakunta":
             r["vir"] = r["vir"].replace(" fylke", "")
+    # Kylä ja samanniminen talo samassa kohdassa (alle 250 m): yksi piste, kylä jää
+    talot = collections.defaultdict(list)
+    for r in rows:
+        if r["laji"] == "talo": talot[(r["maa"], r["kunta"], *(r["nimet"].get(k) for k in KIELET))].append(r)
+    for o in rows:
+        if o["laji"] not in ("kaupunki", "kyla"): continue
+        for r in talot.get((o["maa"], o["kunta"], *(o["nimet"].get(k) for k in KIELET)), ()):
+            if id(r) not in pois and (not r["vir"] or not o["vir"] or r["vir"] == o["vir"]) and math.hypot(o["x"] - r["x"], o["y"] - r["y"]) * UNIT < 250:
+                o["vir"] = o["vir"] or r["vir"]; o["taso"] = min(o["taso"], r["taso"]); pois.add(id(r))
+    pois |= {id(r) for r in rows if r["laji"] not in ASUTUS | {"talo"} and POIS_NIMET & set(r["nimet"].values())}
     return [r for r in rows if id(r) not in pois and 0 < r["x"] < W and 0 < r["y"] < H]
 
 

@@ -71,7 +71,7 @@ async function atCurrent(name, idx) {
   for (const k of PK_OF[name]) if (idx[k]) for (const u of idx[k].map.keys()) out.add(u);
   try {
     const c = await cacheOpen(name);
-    if (name === "satni-words") { const r = await c.match(OM_WORDS_INDEX), x = r ? omIdxClean(await r.json()) : {}; for (const l of Object.values(x)) for (const v of Object.values(l)) out.add(omWUrl(v)); }
+    if (name === "satni-words") { const x = await omIdxCache(c) || {}; for (const l of Object.values(x)) for (const v of Object.values(l)) out.add(omWUrl(v)); }
     if (name === "satni-sme-words") { const r = await c.match(SW_IDX_URL), w = r ? await r.json() : null; for (const v of SW_VOICES) for (const e of Object.values(w?.[v]?.w || {})) if (Array.isArray(e) && /^[0-9a-f]{10}$/.test(e[0])) out.add(swKeyUrl(v, e)); }
   } catch (e) { /* luetteloa ei voi lukea: osoitteet puuttuvat, joten vanhaksi ei päätellä mitään */ }
   return out;

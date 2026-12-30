@@ -146,7 +146,7 @@ def english(db, data, lists):
 
 # Sanastojen pelit (2026-11-26): pelin tila -> sanaston id. Sanat ja käännökset sanastoista (perusmuoto, ensimmäinen
 # merkitys). Ilmansuunnat jätettiin pois (käyttäjä); Poroista pois miessi ja čearpmat (suomeksi molemmat "vasa").
-LIST_GAMES = {"daytime": "aika", "family": "suku", "weather": "saa", "pronouns": "pronominit",
+LIST_GAMES = {"daytime": "aika", "family": "suku", "weather": ("saa", "lumi"), "pronouns": "pronominit",
               "greetings": "tervehdykset", "herethere": "taallajatuolla", "beforeafter": "aikasanat",
               "smallwords": "sidesanat",
               # Arki (arki.py, 2026-11-26)
@@ -166,6 +166,8 @@ LIST_GAMES = {"daytime": "aika", "family": "suku", "weather": "saa", "pronouns":
               "possessive": "omistus",
               # Joulu (joulu.py, opettajan lista, käyttäjä 2026-12-09): yksi peli kolmesta listasta
               "christmas": ("joulu", "jouluruoka", "joulukoriste"),
+              # Juhlat (käyttäjä 29.12.2026): sanastot juhlat.py:stä, kukin omana pelinään; pelin tunnus = sanaston tunnus
+              "kansallispaiva": "kansallispaiva", "vuodenjuhlat": "vuodenjuhlat", "perhejuhlat": "perhejuhlat",
               # Porot ja poronhoito, Koulu (poronhoito.py, koulu.py, käyttäjä 2026-12-15): yksi peli kummastakin ryhmästä
               "reindeer": ("porot", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta"),
               "school": ("koulu", "koulupaiva", "koulutavarat", "kouluverbit"),

@@ -9,7 +9,10 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <!-- Vain sovelluksen etusivu: oppaiden PDF:t (/opas/…) kuuluvat selaimelle, ei sovellukselle (30.12.) -->
                 <data android:scheme="https" android:host="satni-beta.somby.fi" />
+                <data android:path="/" />
+                <data android:path="/index.html" />
             </intent-filter>
             <!-- Sisäiset testisivut (kotiverkko): nimet test-hosts.properties-tiedostosta (build.gradle), ei koodissa. Oma
                  suodatin ilman autoVerifyä: Android 11:ssä ja vanhemmissa yksi vahvistamaton isäntä kumosi koko suodattimen
@@ -21,6 +24,8 @@
                 <data android:scheme="https" />
                 <data android:host="${devHost}" />
                 <data android:host="${devBetaHost}" />
+                <data android:path="/" />
+                <data android:path="/index.html" />
             </intent-filter>
         </activity>
     </application>

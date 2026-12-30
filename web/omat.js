@@ -15,7 +15,7 @@ if (typeof SANASTO_ICON !== "undefined") SANASTO_ICON.omat = OM_ICON;
 
 const OM_TEXTS = {
   fi: {
-    group: "Omat listat", fewGame: (n, m) => `Liian vähän sanoja (${n}), vähintään ${m}`, newList: "Uusi lista", copyOwn: "Kopioi omaksi listaksi", copiedOwn: (n, k) => `Oma lista ${n} (${k} ${k === 1 ? "sana" : "sanaa"}) luotu: muokkaa sitä rattaasta.`, newListHint: "Kokoa omat sanasi listaksi: harjoittele, pelaa ja jaa.", createList: "Luo lista", haveFile: "Sait listan tiedostona?", openFile: "Avaa tiedosto", words: (n) => `${n} ${n === 1 ? "sana" : "sanaa"}`,
+    group: "Omat listat", fewGame: (n, m) => `Liian vähän sanoja (${n}), vähintään ${m}`, newList: "Uusi lista", copyOwn: "Kopioi omaksi listaksi", copiedOwn: (n, k) => `Oma lista ${n} (${k} ${k === 1 ? "sana" : "sanaa"}) luotu: muokkaa sitä rattaasta.`, newListHint: "Kokoa omat sanasi listaksi: harjoittele, pelaa ja jaa.", makeOwn: "Tee oma lista", createList: "Luo lista", haveFile: "Sait listan tiedostona?", openFile: "Avaa tiedosto", words: (n) => `${n} ${n === 1 ? "sana" : "sanaa"}`,
     emptyList: "Lista on tyhjä. Lisää sanoja yllä olevalla + Lisää sanoja -painikkeella tai sanakortin kirjanmerkkipainikkeella (Lisää listaan). Kokeile hakea esim. beana.",
     gear: "Listan asetukset", addWords: "Lisää sanoja", removeWords: "Poista sanoja", rename: "Nimeä uudelleen",
     gWords: "Sanat", gShare: "Jakaminen", gAudio: "Äänet", gList: "Lista", addWordsSub: "Hae ja valitse sanat", removeWordsSub: "Valitse poistettavat sanat", shareSub: "Linkki, tiedosto tai teksti", sendSub: "Lähetä lista sovelluksen tekijälle", audioSub: "Äänet laitteelle, toimii ilman verkkoa",
@@ -66,7 +66,7 @@ const OM_TEXTS = {
     askAudioIntro: "Näiltä sanoilta puuttuu suomenkielinen äänite. Voisitteko lisätä ne Sátni FST:n seuraavaan versioon?",
   },
   nb: {
-    group: "Egne lister", fewGame: (n, m) => `For få ord (${n}), minst ${m}`, newList: "Ny liste", copyOwn: "Kopier som egen liste", copiedOwn: (n, k) => `Egen liste ${n} (${k} ord) laget: rediger den med tannhjulet.`, newListHint: "Samle dine egne ord i en liste: øv, spill og del.", createList: "Lag liste", haveFile: "Fikk du en liste som fil?", openFile: "Åpne fil", words: (n) => `${n} ord`,
+    group: "Egne lister", fewGame: (n, m) => `For få ord (${n}), minst ${m}`, newList: "Ny liste", copyOwn: "Kopier som egen liste", copiedOwn: (n, k) => `Egen liste ${n} (${k} ord) laget: rediger den med tannhjulet.`, newListHint: "Samle dine egne ord i en liste: øv, spill og del.", makeOwn: "Lag din egen liste", createList: "Lag liste", haveFile: "Fikk du en liste som fil?", openFile: "Åpne fil", words: (n) => `${n} ord`,
     emptyList: "Listen er tom. Legg til ord med + Legg til ord-knappen over eller med bokmerkeknappen på ordkortet (Legg til i liste). Prøv å søke på for eksempel beana.",
     gear: "Listeinnstillinger", addWords: "Legg til ord", removeWords: "Fjern ord", rename: "Gi nytt navn",
     gWords: "Ord", gShare: "Deling", gAudio: "Lyd", gList: "Liste", addWordsSub: "Søk og velg ord", removeWordsSub: "Velg ord som skal fjernes", shareSub: "Lenke, fil eller tekst", sendSub: "Send listen til appens utvikler", audioSub: "Lyd på enheten, virker uten nett",
@@ -117,7 +117,7 @@ const OM_TEXTS = {
     askAudioIntro: "Disse ordene mangler norsk innspilling. Kan dere legge dem til i neste versjon av Sátni FST?",
   },
   en: {
-    group: "Your lists", fewGame: (n, m) => `Not enough words (${n}), minimum ${m}`, newList: "New list", copyOwn: "Copy as your own list", copiedOwn: (n, k) => `Your list ${n} (${k} ${k === 1 ? "word" : "words"}) created: edit it with the gear.`, newListHint: "Collect your own words in a list: practise, play and share.", createList: "Create list", haveFile: "Got a list as a file?", openFile: "Open file", words: (n) => `${n} ${n === 1 ? "word" : "words"}`,
+    group: "Your lists", fewGame: (n, m) => `Not enough words (${n}), minimum ${m}`, newList: "New list", copyOwn: "Copy as your own list", copiedOwn: (n, k) => `Your list ${n} (${k} ${k === 1 ? "word" : "words"}) created: edit it with the gear.`, newListHint: "Collect your own words in a list: practise, play and share.", makeOwn: "Make your own list", createList: "Create list", haveFile: "Got a list as a file?", openFile: "Open file", words: (n) => `${n} ${n === 1 ? "word" : "words"}`,
     emptyList: "The list is empty. Add words with the + Add words button above or with the bookmark button on the word card (Add to list). Try searching for beana, for example.",
     gear: "List settings", addWords: "Add words", removeWords: "Remove words", rename: "Rename",
     gWords: "Words", gShare: "Sharing", gAudio: "Audio", gList: "List", addWordsSub: "Search and pick words", removeWordsSub: "Pick words to remove", shareSub: "Link, file or text", sendSub: "Send the list to the app\u2019s developer", audioSub: "Audio on the device, works offline",
@@ -406,7 +406,7 @@ function omSyncPeli() {
   PELI_MODES.push(...ids.map((id) => ({ id, group: "cats", color: "blue", own: true })));
   if (typeof PELI_SECTIONS !== "undefined") {
     let s = PELI_SECTIONS.find((x) => x.id === "omat");
-    if (!s) { s = { id: "omat", color: "blue", modes: [] }; PELI_SECTIONS.unshift(s); }
+    if (!s) { s = { id: "omat", color: "blue", modes: [] }; PELI_SECTIONS.splice(PELI_OWN_AT, 0, s); }
     s.modes = ids;
   }
   for (const l of lists) {
@@ -445,6 +445,21 @@ function omHarjAudioMap(all) {
   }
   return (omHarjAudio = m);
 }
+// Äänten nimet (MD5) paloina valmiiksi laSrc:n muistiin, jolloin omHarjAudioMap on nopea (OnePlus 0,7 s; B170-219)
+async function omHarjAudioWarm(all) {
+  if (omHarjAudio) return;
+  let n = 0;
+  for (const l of all.lists) {
+    if (l.id.startsWith("oma-") || l.id === "kello") continue;
+    for (const r of l.rows) {
+      if (r.src) continue;
+      if (r.fi && r.d && !r.nofi && !r.an?.fi) window.laSrc("fi", r.fi);
+      if (r.nb && r.dn && !r.an?.nb) window.laSrc("nb", r.nb);
+      if (r.en && r.de && !r.an?.en) window.laSrc("en", r.en);
+      if (++n % 60 === 0) await tauko();
+    }
+  }
+}
 function omHarjLists(all, lists = omSanastot(), own = true) {
   const audio = omHarjAudioMap(all);
   const idx = (typeof sayIndex !== "undefined" && sayIndex) || {};
@@ -477,45 +492,68 @@ let omWordAudio = null, omRemoteAudio = null;
 // Leikkeen osoite versiolla (sanat.json neljäs kenttä = sisällön tiiviste, 10.12.): korjattu leike = uusi osoite
 const omWUrl = (v) => OM_WORDS_BASE + v[0] + (v[3] ? "?v=" + v[3] : "");
 // Luettelo GitHubista on ulkoista dataa (10.12. kovennus): vain odotetun muotoiset rivit, muut pois
-function omIdxClean(x) {
+async function omIdxClean(x) {  // ~57 000 riviä: paloina, ettei hidas puhelin pysähdy (OnePlus 1,2 s; B170-219)
   const out = { fi: {}, nb: {}, en: {} };
   if (!x || typeof x !== "object") return out;
+  let n = 0;
   for (const k of Object.keys(out)) {
+    await tauko();
     const re = new RegExp(`^sana/${k}-[0-9a-f]{10}\\.ogg$`);
-    for (const [t, v] of Object.entries(x[k] || {})) {
+    const y = x[k] || {};
+    for (const t of Object.keys(y)) {
+      if (++n % 1500 === 0) await tauko();
+      const v = y[t];
       if (typeof t === "string" && t.length <= 200 && Array.isArray(v) && re.test(v[0]) && (v[3] == null || /^[0-9a-f]{6}$/.test(v[3]))) out[k][t] = v;
     }
   }
   return out;
 }
+// Laitteella oleva luettelo: yksi luku kerrallaan, muut odottavat samaa (käynnistyksessä se siistittiin kahdesti; B170-219)
+let omIdxTyo = null;
+function omIdxCache(c) {
+  if (omRemoteAudio) return Promise.resolve(omRemoteAudio);
+  if (!omIdxTyo) {
+    const p = omIdxTyo = c.match(OM_WORDS_INDEX).then((r) => (r ? r.json().then(omIdxClean) : null)).finally(() => { if (omIdxTyo === p) omIdxTyo = null; });
+  }
+  return omIdxTyo;
+}
 window.omWUrl = omWUrl;
 // Liian suuren vanhan välimuistin siirto osiin (app.js: cacheOpen): osoitteet luettelosta, versiolla ja ilman
 if (typeof bigMigrateUrls !== "undefined") bigMigrateUrls["satni-words"] = async (old) => {
-  const r = await old.match(OM_WORDS_INDEX), idx = r ? omIdxClean(await r.json()) : null, out = [OM_WORDS_INDEX];
+  const r = await old.match(OM_WORDS_INDEX), idx = r ? await omIdxClean(await r.json()) : null, out = [OM_WORDS_INDEX];
   for (const k of ["fi", "nb", "en"]) for (const v of Object.values(idx?.[k] || {})) { out.push(omWUrl(v)); if (v[3]) out.push(OM_WORDS_BASE + v[0]); }
   return out;
 };
 const omCaches = () => (typeof caches !== "undefined" ? cacheOpen(OM_WORDS_CACHE) : Promise.reject(new Error("no caches")));
-async function omWordAudioLoad(force) {
-  if (omWordAudio && !force) return omWordAudio;
+let omLoadN = 0, omLoadTyo = null;  // viimeksi alkanut luku voimaan; samanaikaiset tavalliset pyynnöt jakavat saman luvun
+function omWordAudioLoad(force) {
+  if (omWordAudio && !force) return Promise.resolve(omWordAudio);
+  if (omLoadTyo && !force) return omLoadTyo;
+  const p = omLoadTyo = omWordAudioRead(++omLoadN).finally(() => { if (omLoadTyo === p) omLoadTyo = null; });
+  return p;
+}
+async function omWordAudioRead(no) {
   const m = { fi: {}, nb: {}, en: {} };
   try {
     const c = await omCaches();
-    const idx = omRemoteAudio || await c.match(OM_WORDS_INDEX).then((r) => (r ? r.json().then(omIdxClean) : null));
+    const idx = await omIdxCache(c);
     if (idx) {
-      omRemoteAudio = idx;
-      const have = new Map((await c.keys()).map((r) => [r.url.split("?")[0], r.url]));  // mikä tahansa versio soi
-      for (const k of Object.keys(m)) for (const [t, v] of Object.entries(idx[k] || {})) { const u = have.get(OM_WORDS_BASE + v[0]); if (u) m[k][t] = ["dl:" + u, v[1]]; }
+      if (no === omLoadN) omRemoteAudio ||= idx;
+      // Kymmeniätuhansia ääniä: paloina, ettei hidas puhelin pysähdy (OnePlus 2 s, yötesti 30.12.2026)
+      const have = new Map(); let n = 0;
+      for (const { url } of await c.keys()) { have.set(url.split("?")[0], url); if (++n % 2000 === 0) await tauko(); }  // mikä tahansa versio soi
+      for (const k of Object.keys(m)) for (const [t, v] of Object.entries(idx[k] || {})) { const u = have.get(OM_WORDS_BASE + v[0]); if (u) m[k][t] = ["dl:" + u, v[1]]; if (++n % 2000 === 0) await tauko(); }
     }
   } catch (e) { /* ei välimuistia: ei ladattuja ääniä */ }
-  return (omWordAudio = m);
+  if (no === omLoadN || !omWordAudio) omWordAudio = m;
+  return omWordAudio;
 }
 // Luettelo verkosta (vain käyttäjän pyynnöstä); ilman verkkoa aiemmin haettu
 async function omRemoteFetch() {
   omRemoteFetch.ok = false;  // tuliko luettelo verkosta (Tarkista päivitykset -palaute, Windows-testi 18.12.)
   try {
     const r = await fetch(OM_WORDS_INDEX, { cache: "no-cache" });
-    if (r.ok) { omRemoteFetch.ok = true; omRemoteAudio = omIdxClean(await r.clone().json()); try { await (await omCaches()).put(OM_WORDS_INDEX, r); } catch (e) { /* ei välimuistia */ } return omRemoteAudio; }
+    if (r.ok) { omRemoteFetch.ok = true; omRemoteAudio = await omIdxClean(await r.clone().json()); try { await (await omCaches()).put(OM_WORDS_INDEX, r); } catch (e) { /* ei välimuistia */ } return omRemoteAudio; }
   } catch (e) { /* ei verkkoa */ }
   if (!omRemoteAudio) await omWordAudioLoad(true);
   return omRemoteAudio;
@@ -623,8 +661,10 @@ function omDialog(html, cls = "") {
   // Toistetut napautukset: suljetun ikkunan painikkeet eivät enää tee mitään (ei kolmea kopiota, ei kahta poistoa)
   d.addEventListener("click", (e) => { if (!d.open) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   // Taustan napautus sulkee, ei kuitenkaan heti avauksen jälkeen (AppImage-testi 18.12.: tuplaklikkaus avasi ja sulki)
-  const t0 = performance.now();
-  d.addEventListener("click", (e) => { if (e.target === d && performance.now() - t0 > 500) d.close(); });
+  // Painallus alkoi ikkunan sisältä (painike liikkui alta, tekstin maalaus reunan yli): ei sulje (B170-192)
+  const t0 = performance.now(); let taustalta = true;
+  d.addEventListener("pointerdown", (e) => { taustalta = e.target === d; }, true);
+  d.addEventListener("click", (e) => { if (e.target === d && taustalta && performance.now() - t0 > 500) d.close(); });
   d.showModal();
   // showModal kohdistaa ensimmäiseen kenttään: puhelimessa näppäimistö peittäisi Tallenna-painikkeen (Nothing 09.12.).
   // Kohdistus vain, kun ikkuna pyytää sitä itse (uusi nimi, haku).
@@ -734,7 +774,7 @@ async function omListClips(uid) {
 function omDelete(uid) {
   const o = omByUid(uid);
   if (!o) return;
-  const d = omDialog(`<h2>${esc(omT("delQ", o.n))}</h2><p>${esc(omT("delBody"))}</p>` +
+  const d = omDialog(`${mvIkRivi("trash", "r vahv-i")}<h2>${esc(omT("delQ", o.n))}</h2><p>${esc(omT("delBody"))}</p>` +
     `<label class="om-check om-del-audio" hidden><input type="checkbox"> <span></span></label><p class="om-note om-del-audio-note" hidden>${esc(omT("delAudioNote"))}</p>` +
     `<div class="dialog-actions">${omBtn("cancel", omT("cancel"))}${omBtn("yes", omT("delYes"), "danger-btn")}</div>`);
   let clips = [];
@@ -809,7 +849,7 @@ function omAddWords(uid) {
   if (!o) return;
   const lang = omLang();
   const d = omDialog(`<h2>${esc(omT("addWords"))}</h2><p class="om-sub">${esc(o.n)} · <span class="om-count">${esc(omT("words", o.w.length))}</span></p>` +
-    `<input type="search" class="om-q" placeholder="${esc(omT("search"))}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="se">` +
+    `<input type="search" class="om-q" aria-label="${esc(omT("search"))}" placeholder="${esc(omT("search"))}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="se">` +
     `<div class="om-hits" aria-live="polite"></div><div class="dialog-actions">${omBtn("close", omT("close"), "primary")}</div>`, "om-add");
   const inp = d.querySelector(".om-q"), box = d.querySelector(".om-hits");
   let hits = [];
@@ -1176,7 +1216,7 @@ function omQrPng(text, cb) {
   if (typeof satniQrCanvas !== "function") return;
   const c = satniQrCanvas(text, "L", 8, { heart: true });
   if (!c) return;
-  c.toBlob((b) => cb(b, c));
+  cb(canvasPng(c), c);
 }
 
 // Jako-ikkuna: oma lista ({ uid }) tai valmis lista/harjoitus/peli ({ kind, id, title })
@@ -1473,8 +1513,8 @@ window.omRoute = omRoute;
 // Ruudukon Omat listat -ryhmän loppuun: Uusi lista ja Avaa tiedosto
 // Uusi lista -laatta; Avaa tiedosto on Uusi lista -ikkunassa (harvoin käytetty, ei omaa laattaa). Ensimmäisellä kerralla
 // laatassa lyhyt selitys (UI-viritys 09.12.)
-window.omGridExtra = () => `<button type="button" class="sanasto-tile om-tile-new" data-om-act="new"><span class="st-ico">${OM_I.plus}</span><span class="st-txt"><span class="st-title">${esc(omT("newList"))}</span>` +
-  (omAll().length ? "" : `<span class="st-prev">${esc(omT("newListHint"))}</span>`) + `</span></button>`;
+window.omGridExtra = () => sanastoLaatta({ attr: 'data-om-act="new"', cls: " pl-uusi om-tile-new", kuva: `<span class="pl-kuva" aria-hidden="true">${OM_I.plus}</span>`, nimi: omT("newList") }) +
+  (omAll().length ? "" : `<p class="om-vihje">${esc(omT("newListHint"))}</p>`);
 // Listan yläreunan painikkeet: omalle listalle ratas ja jako, valmiille listalle linkin jako
 // Ei-tyhjän oman listan loppuun: + Lisää sanoja (aiemmin vain rattaan valikossa)
 window.omAddRow = () => typeof sanastoAuki !== "undefined" && sanastoAuki === OM_FAV ? "" : `<button type="button" class="chip-btn om-add-row" data-om-act="add">${OM_I.plus}<span>${esc(omT("addWords"))}</span></button>`;
@@ -1495,7 +1535,7 @@ function omAudioMaps() {
   omAudioLoading ||= (async () => {
     try {
       const all = (typeof harjAll !== "undefined" && harjAll) || await (await fetch("audio/w/harjoitus.json")).json();
-      omHarjAudioMap(all); await omWordAudioLoad();
+      await omHarjAudioWarm(all); omHarjAudioMap(all); await omWordAudioLoad();
       for (const b of document.querySelectorAll(".tr-say[data-wait]")) if (omTrRec(b.dataset.l, b.dataset.t)) { b.hidden = false; b.removeAttribute("data-wait"); }  // B170-100
       omCache = null; if (typeof sanastoAuki !== "undefined" && sanastoAuki?.startsWith("oma-")) omSync();
     } catch (e) { /* ei ääniluetteloa: ei ilmoitusta */ }
@@ -1709,9 +1749,9 @@ function omBindCard() {
   const fav = $("fav-btn");
   if (!fav || $("addlist-btn")) return;
   const b = document.createElement("button");
-  b.type = "button"; b.id = "addlist-btn"; b.className = "addlist-btn"; b.innerHTML = OM_I.addList;
+  b.type = "button"; b.id = "addlist-btn"; b.className = "wt"; b.innerHTML = `<span class="wt-i">${OM_I.addList}</span><span class="wt-t"></span>`;
   fav.after(b);
-  const label = () => { b.title = omT("addTo"); window.omCardSync ? window.omCardSync() : b.setAttribute("aria-label", b.title); };
+  const label = () => { b.title = omT("addTo"); b.lastChild.textContent = t("wtList"); window.omCardSync?.(); };
   label();
   // Myös kielen vaihto (suosikkitähden otsikko vaihtuu): otsikko uudelle kielelle (UI-testi 10.12.)
   new MutationObserver(() => { b.hidden = fav.hidden; label(); }).observe(fav, { attributes: true, attributeFilter: ["hidden", "title", "aria-label", "class"] });
@@ -1723,8 +1763,8 @@ function omBindCard() {
     try { const w = typeof state !== "undefined" && state.word; if (w) { const k = omKey(omFromRow(w)); on = omAll().some((o) => o.w.some((x) => omKey(x) === k)); } } catch (e) { /* ei tilaa */ }
     // Ei aria-pressed: painike avaa listavalinnan eikä ole kytkin (QoL 18.12.); tila nimessä
     b.classList.toggle("on", on);
-    const lab = on ? `${omT("addTo")} (${omT("already")})` : omT("addTo");
-    if (b.getAttribute("aria-label") !== lab) b.setAttribute("aria-label", lab);
+    const lab = `${t("wtList")} (${omT("already")})`;
+    if (!on) b.removeAttribute("aria-label"); else if (b.getAttribute("aria-label") !== lab) b.setAttribute("aria-label", lab);
   };
   window.omCardSync = sync;
   new MutationObserver(sync).observe($("lemma"), { childList: true, characterData: true, subtree: true });
@@ -1763,7 +1803,7 @@ async function omRenderWordsDl() {
 }
 document.addEventListener("click", (e) => {
   if (!e.target.closest?.("#words-dl-clear")) return;
-  const d = omDialog(`<h2>${esc(omT("dlClearQ"))}</h2><p>${esc(omT("dlClearBody"))}</p><div class="dialog-actions">${omBtn("cancel", omT("cancel"))}${omBtn("yes", omT("dlClear"), "danger-btn")}</div>`);
+  const d = omDialog(`${mvIkRivi("trash", "r vahv-i")}<h2>${esc(omT("dlClearQ"))}</h2><p>${esc(omT("dlClearBody"))}</p><div class="dialog-actions">${omBtn("cancel", omT("cancel"))}${omBtn("yes", omT("dlClear"), "danger-btn")}</div>`);
   d.addEventListener("click", async (ev) => {
     const a = ev.target.closest("[data-om-act]")?.dataset.omAct;
     if (a === "cancel") d.close();
@@ -1771,7 +1811,7 @@ document.addEventListener("click", (e) => {
     d.close();
     try { await cacheDelete(OM_WORDS_CACHE); } catch (err) { /* ei välimuistia */ }
     window.vpWordsDirty?.();
-    omRemoteAudio = null; await omWordAudioLoad(true); omCache = null; omSyncHarj();
+    omRemoteAudio = omIdxTyo = null; await omWordAudioLoad(true); omCache = null; omSyncHarj();
     if (typeof toast === "function") toast(omT("dlCleared"));
     omRenderWordsDl();
   });
@@ -1872,26 +1912,20 @@ function omOpenLinkText(text) {
 }
 function omOpenLinkDialog() {
   if (typeof closeDrawer === "function") closeDrawer();
-  // Ulkoasu (käyttäjä 13.12.: facelift): linkki ja Avaa ensin, sitten "tai" ja kaksi kuvakkeellista vaihtoehtoa, Peruuta alhaalla
-  const SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-  const icQr = `<svg ${SV}><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1.5M20.5 14v1.5"/></svg>`;
-  const icFile = `<svg ${SV}><path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></svg>`;
-  const icLink = `<svg ${SV}><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>`;
-  const opt = (act, ic, title, sub) => `<button type="button" class="ol-opt" data-om-act="${act}"><span class="ol-oi">${ic}</span><span><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`;
+  // Alalevy (1.7.0, mallit/pelisivu/ohje-valikko.md): linkki ja Avaa ensin, alla kaksi laattaa
+  const opt = (act, ic, bg, c, title, sub) => `<button type="button" class="sv-laatta" style="--t: var(--${bg})" data-om-act="${act}">${mvIkRivi(ic, c)}<span class="ark-t"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`;
   // Android-sovelluksen WebView kieltää leikepöydän lukemisen (Nothing-testi 16.12.: Liitä ei tehnyt mitään): ei painiketta,
   // kentän pitkä painallus liittää
   // Työpöytäversiossa (Qt) readText ei valmistu koskaan (AppImage-testi 18.12.): Ctrl+V kenttään
   const canPaste = !!(navigator.clipboard && navigator.clipboard.readText) && !(typeof IS_ANDROID !== "undefined" && IS_ANDROID) &&
     !(typeof IS_DESKTOP !== "undefined" && IS_DESKTOP);
-  const d = omDialog(`<div class="ol-head"><span class="ol-hi">${icLink}</span><div><h2>${esc(omT("olTitle"))}</h2><p class="muted small">${esc(omT("olIntro"))}</p></div></div>` +
-    `<label class="ol-lab" for="ol-link-in">${esc(omT("olLabel"))}</label>` +
-    `<div class="ol-field"><input id="ol-link-in" type="text" class="ol-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…">` +
+  const d = omDialog(`<div class="ark-y"><h2>${esc(omT("olTitle"))}</h2><button type="button" class="chip-btn" data-om-act="cancel" aria-label="${esc(t("close"))}" title="${esc(t("close"))}">✕</button></div>` +
+    `<div class="ark-s"><p class="muted">${esc(omT("olIntro"))}</p>` +
+    `<div class="ol-field"><input id="ol-link-in" type="text" class="ol-link" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…" aria-label="${esc(omT("olLabel"))}">` +
     (canPaste ? `<button type="button" class="ol-paste" data-om-act="paste">${esc(omT("olPaste"))}</button>` : "") + `</div>` +
-    `<p class="om-err" hidden></p>` +
-    `<button type="button" class="chip-btn primary ol-go" data-om-act="ok">${esc(omT("olOpen"))}</button>` +
-    `<div class="ol-or"><span>${esc(omT("olOr"))}</span></div>` +
-    `<div class="ol-alt">${opt("qr", icQr, omT("olQr"), omT("olQrSub"))}${opt("file", icFile, omT("olFile"), omT("olFileSub"))}</div><p class="muted small ol-drop">${esc(omT("olDrop"))}</p>` +
-    `<div class="ol-foot">${omBtn("cancel", omT("cancel"))}</div>`, "ol-dlg");
+    `<p class="om-err" role="alert" hidden></p>` +
+    `<button type="button" class="sv-paa ol-go" data-om-act="ok">${esc(omT("olOpen"))}</button>` +
+    `<div class="sv-laatat">${opt("qr", "qr", "t4", "v", omT("olQr"), omT("olQrSub"))}${opt("file", "file", "t1", "y", omT("olFile"), omT("olFileSub"))}</div><p class="muted small ol-drop">${esc(omT("olDrop"))}</p></div>`, "ark-dlg pl-varit ol-dlg");
   const inp = d.querySelector(".ol-link"), err = d.querySelector(".om-err");
   const fail = (k) => { err.textContent = omT(k); err.hidden = false; };
   inp.addEventListener("input", () => { err.hidden = true; });

@@ -6,6 +6,8 @@
 const deuOn = () => !!(settings.deu ?? settings.exp.deuMt);
 // Kielet ilman sanakirjaa: taulu <kieli>_mt, haku <kieli>mt, kytkin exp.<kieli>Mt
 const KL_MTONLY = ["deu", "swe", "est"], KL_EXP = ["swe", "est"];
+// Ruotsi ja viro ovat BETA kaikissa kanavissa (käyttäjä 30.12.2026): sama merkki kuin valinnassa myös siellä, missä kieli näkyy
+const klBeta = (l) => (KL_EXP.includes(l) ? ' <span class="beta-tag" lang="en">BETA</span>' : "");
 const mtOnlyOn = (l) => (l === "deu" ? deuOn() : !!settings[l]);
 const KL_NAME = { eng: "English", deu: "Deutsch", spa: "Español", fin: "Suomi", nob: "Norsk", swe: "Svenska", est: "Eesti" };
 const KL_FLAG = { eng: "en", deu: "de", spa: "es", fin: "fi", nob: "nb", swe: "sv", est: "et" };
@@ -53,9 +55,13 @@ const klMtSet = (v) => { klFixDeu(); settings.exp = { ...settings.exp, ...Object
 function klRow(l, { on, locked = false, badge = "", sub = "", sami = false }) {
   const name = sami ? capitalize(langName(l)) : KL_NAME[l];
   return `<label class="kl-row${locked ? " kl-locked" : ""}">${sami ? "" : `<span class="kl-flag" aria-hidden="true">${flagSvg(KL_FLAG[l])}</span>`}` +
-    `${badge ? '<span class="kl-w">' : ""}<span class="kl-t"><b${sami ? "" : ` lang="${KL_FLAG[l]}"`}>${esc(name)}${KL_EXP.includes(l) ? ` <span class="beta-tag" lang="en">BETA</span>` : ""}</b><small>${sub ? esc(sub) : klSubHtml(l)}</small></span>` +
+    `${badge ? '<span class="kl-w">' : ""}<span class="kl-t"><b${sami ? "" : ` lang="${KL_FLAG[l]}"`}>${esc(name)}${klBeta(l)}</b><small>${sub ? esc(sub) : klSubHtml(l)}</small></span>` +
     `${badge ? `<span class="kl-badge">${esc(badge)}</span></span>` : ""}<input type="checkbox" class="kl-box" data-kl="${l}"${on ? " checked" : ""}${locked ? " disabled" : ""}></label>`;
 }
+// Asetusten kielilaatta: lippu, valintaruutu kulmassa, samat tekstit kuin rivillä
+const klTile = (l, { on, locked = false, badge = "", sub = "" }) => `<label class="kl-laatta${locked ? " kl-locked" : ""}"><span class="kl-flag" aria-hidden="true">${flagSvg(KL_FLAG[l])}</span>` +
+  `<input type="checkbox" class="kl-box" data-kl="${l}"${on ? " checked" : ""}${locked ? " disabled" : ""}><span class="kl-t"><b lang="${KL_FLAG[l]}">${esc(KL_NAME[l])}</b>${KL_EXP.includes(l) ? `<span class="beta-tag" lang="en">BETA</span>` : ""}` +
+  `${badge ? `<small class="kl-oma">${esc(badge)}</small>` : ""}<small>${sub ? esc(sub) : KL_MT_NOTE[l] ? esc(t("klMtShort")) : klSubHtml(l)}</small></span></label>`;
 const klMtRow = (on, sub, title = t("klMt")) => `<label class="kl-row"><span class="kl-t"><b>${esc(title)}</b><small>${esc(sub)}</small></span><input type="checkbox" class="kl-box" data-kl="mt"${on ? " checked" : ""}></label>`;
 
 // --- Ensikäynnistys, vaiheet 2 ja 3: samat kaikille (käyttäjä 26.12.) ---
@@ -63,7 +69,7 @@ function klFirstRun(box, back, done) {
   const on = new Set([uiTransLang()]), sami = new Set();
   let mt = true, mtDeu = false;  // konekäännökset valmiiksi valittuina (käyttäjä 26.12.); käyttäjä voi ottaa ne pois
   // mtDeu: saksan, ruotsin tai viron valinta otti konekäännökset mukaan (lähtevät viimeisen mukana)
-  const top = (n) => `<div class="kl-top"><button type="button" class="chip-btn kl-back" aria-label="${esc(t("back"))}">←</button><span class="muted">${n}/${window.laStep?.() ? 4 : 3}</span></div>`;
+  const top = (n) => `<div class="kl-top"><button type="button" class="chip-btn kl-back" aria-label="${esc(t("back"))}">←</button><span class="muted">${n}/${window.laStep?.() ? 4 : 3}</span><span class="kl-pisteet" aria-hidden="true">${Array.from({ length: window.laStep?.() ? 4 : 3 }, (_, i) => `<i${i + 1 === n ? ' class="on"' : ""}></i>`).join("")}</span></div>`;
   const foot = `<div class="kl-foot"><button type="button" class="kl-go">${esc(t("klGo"))}</button><p class="muted small">${esc(t("klLater"))}</p></div>`;
   const focus = () => { box.scrollTop = 0; box.querySelector("#kl-title").focus({ preventScroll: true }); };
   // Lista jatkuu Jatka-painikkeen alla: häivytys, kunnes se on vieritetty loppuun
@@ -118,9 +124,10 @@ function klExtraView() {
 }
 function klRenderSettings() {
   const box = $("kl-major"); if (!box) return;
-  $("kl-ui-now").innerHTML = `<span class="kl-flag" aria-hidden="true">${flagSvg(settings.uiLang)}</span><span class="kl-t"><b>${esc(UI_LANGUAGES[settings.uiLang].name)}</b></span><span class="kl-change">${esc(t("klChange"))}</span>`;
-  box.innerHTML = klSmeRow() + [...klOrder(), ...KL_EXP].map((l) => klRow(l, { on: klOn(l), ...klLock(l), ...(klLock(l).on ? { sub: t("klMainSub") } : {}) })).join("");
-  $("kl-sami").innerHTML = KL_SAMI.map((l) => klRow(l, { on: klOn(l), sami: true }) +
+  $("kl-ui-now").innerHTML = `<span class="kl-flag" aria-hidden="true">${flagSvg(settings.uiLang)}</span><span class="kl-t"><b>${esc(UI_LANGUAGES[settings.uiLang].name)}</b><small id="kl-ui-note">${esc(t("klUiNote"))}</small></span><span class="kl-change">${esc(t("klChange"))}</span>`;
+  box.innerHTML = [...klOrder(), ...KL_EXP].map((l) => klTile(l, { on: klOn(l), ...klLock(l), ...(klLock(l).on ? { sub: t("klMainSub") } : {}) })).join("") +
+    `<p class="kl-kone">${esc([...klOrder(), ...KL_EXP].filter((l) => KL_MT_NOTE[l]).map((l) => KL_NAME[l]).join(", "))}: ${esc(t("klMtNote").replace(/^./, (c) => c.toLowerCase()))}.</p>`;
+  $("kl-sami").innerHTML = klSmeRow() + KL_SAMI.map((l) => klRow(l, { on: klOn(l), sami: true }) +
     // Inarinsaame myös minipeliin ja sanastoihin (käyttäjä 2026-11-30): ainoa paikka tälle asetukselle (settings.gameSmn)
     (l === "smn" && klOn("smn") ? `<label class="kl-row kl-subrow"><span class="kl-t"><b>${esc(t("gameSmnShort"))} <span class="beta-tag">BETA</span></b><small>${esc(t("toolSmnDesc"))}</small></span><input type="checkbox" class="kl-box" data-kl="gamesmn"${settings.gameSmn ? " checked" : ""}></label>` : "")).join("");
   klExtraView();

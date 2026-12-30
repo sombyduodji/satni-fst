@@ -13,7 +13,7 @@ sana samalle; gáiccamuorji valittu), miehtamuorji (mesimarja; váđot on yleise
 BERRIES = [("luomi", "hilla, lakka", "molte"), ("sarrit", "mustikka", "blåbær"), ("jokŋa", "puolukka", "tyttebær"),
            ("čáhppesmuorji", "variksenmarja", "krekling"), ("jeaggemuorji", "karpalo", "tranebær"),
            ("váđot", "mesimarja", "åkerbær"), ("ehtemas", "juolukka", "blokkebær"),
-           ("jieret", "punainen viinimarja", "villrips"), ("čáhppesjieret", "mustaherukka", "solbær"),
+           ("jieret", "punaherukka", "rips"), ("čáhppesjieret", "mustaherukka", "solbær"),
            ("gáiccamuorji", "vadelma", "bringebær"), ("eanamuorji", "mansikka", "jordbær"), ("muorji", "marja", "bær")]
 FRUITS = [("eappel", "omena", "eple"), ("banána", "banaani", "banan"), ("appelsiidna", "appelsiini", "appelsin"),
           ("sitrovdna", "sitruuna", "sitron"), ("viidnemuorji", "viinirypäle", "drue"), ("čirsa", "kirsikka", "kirsebær"),

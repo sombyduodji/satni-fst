@@ -43,6 +43,13 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
+            <!-- Kuva toisesta sovelluksesta (1.7.0): Jaa -> Sátni FST avaa sen Kuva-sivulla; useasta luetaan ensimmäinen -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
             <!-- Omat listat (1.5.0): jaettu .satni-tiedosto (JSON) Jaa -> Sátni FST -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
