@@ -6567,7 +6567,7 @@ function updateSuggestions(withForms = true) {
     $("suggestions").innerHTML = ok
       ? `<li role="option" data-i="0" class="sugg-wild"><span class="sugg-recent-ico" aria-hidden="true">✱</span><b>${esc(raw)}</b><span class="trans">${esc(t("wildHint"))}</span></li>`
       : `<li class="sugg-loading" role="status">${esc(t("wildShort", wildMinLetters(raw)))}</li>`;
-    $("suggestions").hidden = false;
+    $("suggestions").hidden = false; suggKorkeus();
     return;
   }
   suggestions = markTwins(suggestWords($("search").value, withForms));
@@ -6601,6 +6601,14 @@ function updateSuggestions(withForms = true) {
     `<span class="pos">${esc(posShort(s.pos, s.subtype))}</span><span class="trans">${s.form && !s.engBase ? esc(s.formNote) : resultTransHtml(s, 2, s.engBase || fold(value))}</span></li>`)).join("") +
     (pending ? `<li class="sugg-loading" role="status"><span class="sugg-ring"></span>${esc(t("searchingForms"))}</li>` : "");
   list.hidden = false;
+  suggKorkeus();
+}
+// Lista vierii, jos se ei mahdu kentän ja alapalkin (tai näppäimistön) väliin. Suhdeluku: vanha selain mittaa ilman sivun zoomia
+function suggKorkeus() {
+  const list = $("suggestions"), inp = $("search"), nav = $("bottom-nav"), r = inp.getBoundingClientRect(), k = r.height / (inp.offsetHeight || 1) || 1;
+  const z = parseFloat(document.documentElement.style.zoom) || 1, vv = window.visualViewport;
+  const ala = Math.min(nav && nav.offsetHeight ? nav.getBoundingClientRect().top : Infinity, (vv ? vv.height + vv.offsetTop : innerHeight) * k / z);
+  list.style.maxHeight = Math.round(Math.max(110, Math.min(340, (ala - r.bottom) / k - 12))) + "px";
 }
 function hideSuggestions() { clearTimeout(suggestTimer); clearTimeout(formTimer); $("suggestions").hidden = true; activeSuggestion = -1; }
 // Androidin Takaisin sulkee avoimen ehdotuslistan ensin (puhelintesti 10.12.: sovellus sulkeutui lista auki); historian

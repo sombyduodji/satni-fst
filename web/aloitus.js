@@ -207,24 +207,26 @@ function homeSay(b) {
     a.addEventListener("ended", off); a.addEventListener("pause", off);
   });
 }
-// Maisema vain aloitussivulla (ja sen latautuessa). Kun kenttään kirjoitetaan tai näppäimistö on auki, haku on ylhäällä kuten
-// ennen, ja maisema on poissa. Kenttä ei siirry sivun rakenteessa, joten kohdistus ja kirjaimet säilyvät.
-let kotiHaku = false, kotiNappaimisto = false, kotiAjastin = 0;
+// Maisema aloitussivulla (ja sen latautuessa), myös kirjoitettaessa: kenttä pysyy paikallaan (käyttäjä 30.12.2026: haku hyppäsi
+// kulmaan ensimmäisestä kirjaimesta). Vain puhelimen näppäimistö vie tilan: silloin haku nousee ylös kerran, näppäimistön avautuessa.
+// Kenttä ei siirry sivun rakenteessa, joten kohdistus ja kirjaimet säilyvät.
+let kotiHaku = false, kotiAjastin = 0;
+const kotiNappis = () => document.activeElement === $("search") && document.body.classList.contains("kbd-open");
 function kotiTila(alku) {
-  const s = $("search"), nyt = document.activeElement === s, nk = nyt && document.body.classList.contains("kbd-open"), auki = !$("welcome").hidden;
+  const auki = !$("welcome").hidden;
   clearTimeout(kotiAjastin);
-  if (nk || s.value) { if (nk) kotiNappaimisto = true; if (!kotiHaku) { kotiHaku = true; if (auki) window.scrollTo(0, 0); } }
+  if (kotiNappis()) { if (!kotiHaku) { kotiHaku = true; if (auki) window.scrollTo(0, 0); } }
   else if (kotiHaku) {
-    // Paluu viiveellä: napautus laatan päällä ei saa osua siirtyneeseen sivuun. Tyhjennetty mutta yhä kohdistettu kenttä pysyy ylhäällä
-    if (alku === true) kotiHaku = kotiNappaimisto = false;
-    else if (!nyt || kotiNappaimisto) kotiAjastin = setTimeout(() => { if (!s.value && !(document.activeElement === s && document.body.classList.contains("kbd-open"))) { kotiHaku = kotiNappaimisto = false; kotiTila(); } }, 400);
+    // Paluu viiveellä: napautus laatan tai ehdotuksen päällä ei saa osua siirtyneeseen sivuun
+    if (alku === true) kotiHaku = false;
+    else kotiAjastin = setTimeout(() => { if (!kotiNappis()) { kotiHaku = false; kotiTila(); } }, 400);
   }
   const on = !kotiHaku && (auki || !$("loading").hidden && !location.hash);
   if ($("home-hero").hidden === on) { $("home-hero").hidden = !on; document.body.classList.toggle("koti", on); }
 }
 function kotiAlku() {
   if (!$("home-hero").querySelector(".pl-maisema")) $("home-hero").firstElementChild.insertAdjacentHTML("afterbegin", mvMaisema());
-  const s = $("search"); for (const e of ["input", "focus", "blur"]) s.addEventListener(e, () => kotiTila());
+  const s = $("search"); for (const e of ["focus", "blur"]) s.addEventListener(e, () => kotiTila());
   new MutationObserver(() => kotiTila()).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   // Kirjainrivi ja suuri tekstikoko kasvattavat hakukenttää: maisema kasvaa saman verran
   const bar = document.querySelector(".searchbar"); new ResizeObserver(() => { if (document.body.classList.contains("koti")) document.body.style.setProperty("--kh", `${bar.offsetHeight}px`); }).observe(bar);

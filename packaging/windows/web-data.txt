@@ -32,5 +32,6 @@
 # 1.7.0-beta.4: same data as beta.3 (beta.3 was never published).
 # 1.7.0-beta.5: Swedish and Estonian (experimental), 966 names of Nordic animals, plants and fungi, 902 machine-made English translations, corrections.
 # 1.7.0-beta.6: holiday lists and games, Snow and ice as its own list, small corrections.
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.7.0-beta.6/satni-fst-web-data-1.7.0-beta.6.tar
+# 1.7.0-beta.7: same data as beta.6.
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.7.0-beta.7/satni-fst-web-data-1.7.0-beta.7.tar
 sha256=d0f3f51508376c188808fb369bc3735f448f27321d59b7074834a7ae003d5884
