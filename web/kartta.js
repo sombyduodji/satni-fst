@@ -532,8 +532,12 @@ function karttaValitse(i) {
   karttaKorttiSido(K);
   const L = K.querySelector(".ks-lista"); if (L) L.onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) karttaMene(+b.dataset.i); };
   if (id != null) {
-    K.querySelector(".kk-s").onclick = () => sapmiSanakortti(id, nimi);
+    // Näytä kartalla -painikkeen kaksoisnapautus osuu tähän: hetken suoja (B170-245)
+    if (karttaAvaus) tapShown();  // kartta latautui vasta avauksen jälkeen
+    const auki = performance.now(), liianPian = (e) => e.detail !== 0 && tapAika(e) - auki <= 700;
+    K.querySelector(".kk-s").onclick = (e) => { if (!liianPian(e)) sapmiSanakortti(id, nimi); };
     K.querySelector(".kk-f").onclick = (e) => {
+      if (liianPian(e)) return;
       karttaSuosikki(nimi); const b = e.currentTarget; b.setAttribute("aria-pressed", String(suosikki()));
     };
   }
@@ -630,6 +634,8 @@ function karttaSido(ui) {
   for (const n of ["gesturestart", "gesturechange"]) c.addEventListener(n, (e) => e.preventDefault());
   c.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button) return;
+    // Kartan avanneen painikkeen kaksoisnapautus: kartta ei kuuntele click-tapahtumia, joten tapGuard ei muuten koske sitä (B170-261)
+    if (!P.size && e.timeStamp > 0 && e.timeStamp < tapGuardUntil) return;
     cancelAnimationFrame(karttaAnim); if (P.size >= 2) return;
     try { c.setPointerCapture(e.pointerId); } catch (x) { /* osoitin ehti poistua */ }
     P.set(e.pointerId, kohta(e)); tap = P.size === 1 ? kohta(e) : null; nollaa();
@@ -713,7 +719,7 @@ function sapmiOtsikko() {
   sapmiKieli(); sapmiMitat();
 }
 let sapmiPaluu = null;  // kartalta avattu sanakortti: { hash, sanasto } -> Takaisin palaa kartalle
-let sapmiSanastosta = false, sapmiKuvasta = false;  // kartta avattiin sanaston tai kuvan päälle
+let sapmiSanastosta = false, sapmiKuvasta = false, sapmiPelista = false;  // kartta avattiin sanaston tai kuvan päälle
 let karttaMukana = false;  // kartta avattiin suoraan tähän paikkaan (sanakortin nasta): Takaisin sulkee kartan heti, myös Androidissa (B170-126)
 let karttaAvaus = false;  // paikka avataan samalla napautuksella kuin kartta
 function openSapmi(o = {}) {  // o: { palaa } = entinen paikka, { nimi, id, fi } = näytä tämä paikka
@@ -722,15 +728,16 @@ function openSapmi(o = {}) {  // o: { palaa } = entinen paikka, { nimi, id, fi }
   if (typeof closeFormPop === "function") closeFormPop();
   sanastoStopAudio();
   if (!o.palaa) { karttaSel = karttaViime = -1; karttaMonta = []; if (!o.nimi) karttaV = null; }
-  karttaPeli = null; karttaMukana = false; sapmiSanastosta = !$("sanasto-view").hidden; sapmiKuvasta = !$("ocr-view").hidden;
+  karttaPeli = null; karttaMukana = false; sapmiSanastosta = !$("sanasto-view").hidden; sapmiKuvasta = !$("ocr-view").hidden; sapmiPelista = !$("peli-view").hidden;
   $("sapmi-view").hidden = false; overlayOpened(); sapmiOtsikko();
   // Paikan kortti kuuluu avaukseen: ei omaa historian merkintää, vaikka aineisto latautuisi vasta nyt (B170-126)
   karttaPiirraNakyma(o.nimi ? () => { karttaAvaus = true; try { sapmiNayta(o); } finally { karttaAvaus = false; } } : null);
 }
-function sapmiNayta({ nimi, id, fi }) {
+function sapmiNayta({ nimi, id, fi, kohta }) {
   const D = karttaD; let c = [];
   for (let i = 0; i < D.N; i++) if (D.n[i][0] === nimi) c.push(i);
-  if (fi) c = c.filter((i) => D.oma[i]?.[0] === fi);
+  if (kohta) c = c.filter((i) => D.x[i] === kohta[0] && D.y[i] === kohta[1]).slice(0, 1);  // Paikannimet-peli
+  else if (fi) c = c.filter((i) => D.oma[i]?.[0] === fi);
   else {
     // Vain paikat, joita sanakortti tarkoittaa, ja oman listan paikat; muut samannimiset eivät ole sanakortin paikkoja
     const r = id != null ? all("SELECT finnish_translation AS f, nob_translation AS n, eng_translation AS e FROM dictionary WHERE id = ?", [Number(id)])[0] : null;
@@ -753,11 +760,12 @@ function sapmiTakaisin() {  // peli -> kartta, paikan kortti -> kartta, kartta k
 }
 function sapmiSanakortti(id, nimi) {
   // Kartta avattiin tältä sanakortilta: kortti on jo alla
-  if (!sapmiSanastosta && !sapmiKuvasta && state.word?.id === Number(id) && location.hash.startsWith("#/sana/") && !$("word").hidden) return hideSapmi();
-  const sanasto = sapmiSanastosta, kuva = sapmiKuvasta, sel = karttaSel; hideSapmi(true); if (kuva) $("ocr-view").hidden = true;
-  sanastoOpenCard(id, nimi); sapmiPaluu = { hash: sanastoReturnHash, sanasto, kuva, sel }; sanastoReturnHash = null;
+  if (!sapmiSanastosta && !sapmiKuvasta && !sapmiPelista && state.word?.id === Number(id) && location.hash.startsWith("#/sana/") && !$("word").hidden) return hideSapmi();
+  const sanasto = sapmiSanastosta, kuva = sapmiKuvasta, peli = sapmiPelista, sel = karttaSel; hideSapmi(true); if (kuva) $("ocr-view").hidden = true;
+  if (peli) { peliStopAudio(); $("peli-view").hidden = true; }  // peli jää sellaisenaan, Takaisin tuo sen kartan alle (B170-237)
+  sanastoOpenCard(id, nimi); sapmiPaluu = { hash: sanastoReturnHash, sanasto, kuva, peli, sel }; sanastoReturnHash = null;
 }
-function sapmiPalaa() { const p = sapmiPaluu; sapmiPaluu = null; if (p.sanasto) openSanastot(); if (p.kuva) openOcr(); karttaSel = p.sel; karttaMonta = []; openSapmi({ palaa: true }); }
+function sapmiPalaa() { const p = sapmiPaluu; sapmiPaluu = null; if (p.sanasto) openSanastot(); if (p.kuva) openOcr(); if (p.peli) $("peli-view").hidden = false; karttaSel = p.sel; karttaMonta = []; openSapmi({ palaa: true }); }
 
 // Näytä kartalla: sanakortti (app.js) ja sanan kupla paikkalistoissa (sanastot.js)
 const KARTTA_PIN = karttaIkoni('<path d="M12 21c-4-4.500-7-7.900-7-11.500a7 7 0 0 1 14 0C19 13.100 16 16.500 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>');

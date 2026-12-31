@@ -223,6 +223,9 @@ function kotiTila(alku) {
   }
   const on = !kotiHaku && (auki || !$("loading").hidden && !location.hash);
   if ($("home-hero").hidden === on) { $("home-hero").hidden = !on; document.body.classList.toggle("koti", on); }
+  // Matala hakupalkki (puhelin kyljellään) poistuu samalla kertaa, kun Koti palaa: kenttä liikkuu vain kerran
+  const c = document.body.classList, m = c.contains("kbd-matala") || kotiHaku && c.contains("haku-matala");
+  if (c.contains("haku-matala") !== m) c.toggle("haku-matala", m);
 }
 function kotiAlku() {
   if (!$("home-hero").querySelector(".pl-maisema")) $("home-hero").firstElementChild.insertAdjacentHTML("afterbegin", mvMaisema());
@@ -364,7 +367,8 @@ const BETA_GUIDE_KEY = "satni-beta-upd-guide";
 function betaGuide(tries = 0) {
   if (!betaNative() || settings.betaUpd) return;
   try { if (localStorage.getItem(BETA_GUIDE_KEY)) return; } catch (e) { return; }
-  if (!db || typeof searchBusy === "function" && searchBusy() || document.querySelector("dialog[open]") || document.querySelector(".tour, .help-tour:not([hidden])")) {
+  // BETAn tervetuloikkuna ensin (Windows, kiireinen kone: järjestys kääntyi)
+  if (!db || typeof channelNoticePending === "function" && channelNoticePending() || typeof searchBusy === "function" && searchBusy() || document.querySelector("dialog[open]") || document.querySelector(".tour, .help-tour:not([hidden])")) {
     if (tries < 40) setTimeout(() => betaGuide(tries + 1), 3000);
     return;
   }

@@ -617,6 +617,14 @@ def lists():
             e = entry(s_, pos) if pos != "Phr" else None
             rows.append(row([fi], [nb], [{"w": [s_], "id": e[0] if e else None, "fi": fi, "nb": nb}]))
         L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows})
+    # Kulkuneuvot, Rakennukset, Kirjat ja lehdet, Soittimet (aiheet.py, käyttäjä 30.12.)
+    import aiheet
+    for lst in aiheet.LISTS:
+        rows = []
+        for s_, pos, fi, nb, _en in aiheet.words(lst):
+            e = entry(s_, pos)
+            rows.append(row([fi], [nb], [{"w": [s_], "id": e[0] if e else None, "fi": fi, "nb": nb}]))
+        L.append({"id": lst[0], "icon": lst[1], "title": {"fi": lst[2][0], "nb": lst[2][1]}, "rows": rows})
     # Olla: leat ja kieltoverbi (leat.py, käyttäjä 2026-11-28), Ihmiset-ryhmään pronominien perään. Napautus avaa
     # leat-verbin sanakortin (kielteisissä kieltoverbin ii)
     import leat
@@ -726,8 +734,9 @@ import joulu as _joulu
 import juhlat as _juhlat
 import poronhoito as _poronhoito
 import koulu as _koulu
+import aiheet as _aiheet
 import sapmi as _sapmi
-for _l in _arki.LISTS + _kasvit.LISTS + [x for x in _luonto.LISTS if x[3][0][0]] + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS + _juhlat.LISTS + _poronhoito.LISTS + _koulu.LISTS + _sapmi.LISTS:
+for _l in _arki.LISTS + _kasvit.LISTS + [x for x in _luonto.LISTS if x[3][0][0]] + _leat.LISTS + _omistus.LISTS + _koti.LISTS + _ruoka.LISTS + _verbit.LISTS + _keho.LISTS + _tunteet.LISTS + _joulu.LISTS + _juhlat.LISTS + _poronhoito.LISTS + _koulu.LISTS + _sapmi.LISTS + _aiheet.LISTS:
     SECTIONS[_l[0]] = [(sec[0], sec[1], [w[0] for w in sec[3]]) for sec in _l[3]]
 # Apusanojen osiot samasta tiedostosta (apusanat.py)
 import apusanat as _apu

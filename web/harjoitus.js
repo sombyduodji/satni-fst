@@ -10,7 +10,7 @@
 "use strict";
 const HARJ_WHOLE = ["talo", "huonekalut", "syominen", "liha", "vaatteet"];  // Harjoittele: pienet listat ilman osia (käyttäjä 05.12.)
 // 1.3.0:n jälkeen lisätyt listat (Koti ja Ruoka): alle 10 sanaa aina ilman osia (käyttäjä 05.12.)
-const HARJ_NEW = ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut", "maito", "leipa", "liha", "kuivat", "juomat", "verbit", "keho", "vaatteet", "tunteet", "kansallispaiva", "vuodenjuhlat", "perhejuhlat", "joulu", "jouluruoka", "joulukoriste", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta", "koulu", "koulupaiva", "koulutavarat", "kouluverbit", "sapmi", "kielet", "paikat", "luontopaikat", "duodji", "luohti", "maisema", "linnut", "villielaimet", "kukat", "kalat", "hyonteiset"];
+const HARJ_NEW = ["talo", "huonekalut", "keittio", "sahko", "kylpyhuone", "tyokalut", "maito", "leipa", "liha", "kuivat", "juomat", "verbit", "keho", "vaatteet", "tunteet", "kansallispaiva", "vuodenjuhlat", "perhejuhlat", "joulu", "jouluruoka", "joulukoriste", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta", "koulu", "koulupaiva", "koulutavarat", "kouluverbit", "sapmi", "kielet", "paikat", "luontopaikat", "duodji", "luohti", "maisema", "linnut", "villielaimet", "kukat", "kalat", "hyonteiset", "kulkuneuvot", "rakennukset", "kirjatjalehdet", "soittimet"];
 
 let harjIndex = null;          // harjoitus.json käyttäjän kielen mukaan (harjView)
 let harjAll = null;            // harjoitus.json kokonaan (pelien kerrattavat käyttävät tätä)
@@ -260,13 +260,19 @@ function openHarjAlone() {
   if (!h || !h.hidden || !harjAvailable()) return;
   v.classList.add("harj-tulossa");
   const pois = () => v.classList.remove("harj-tulossa");
-  harjLoad().then(pois, pois); setTimeout(pois, 8000);
+  harjLoad().then(pois, pois); setTimeout(pois, 45000);  // hidas puhelin: lataus voi kestää yli 10 s (B170-264); Sanastot-painike näyttää ne heti
 }
+let harjAvaus = 0;
+// Sanastot-napautus harjoituksen vielä latautuessa: sanastot näkyviin, eikä harjoitus avaudu päälle (B170-264)
+function harjPeru() { harjAvaus++; window.harjAlone = false; $("sanasto-view").classList.remove("harj-tulossa"); }
 function openHarj(listId, start = false) {
   if (!harjAvailable()) return;
   sanastoStopAudio();
   closeFormPop();
+  const n = ++harjAvaus;
   harjLoad().then(() => {
+    if (n !== harjAvaus) return;
+    if ($("sanasto-view").hidden) { window.harjAlone = false; return; }  // Koti painettiin latauksen aikana: seuraava Sanastot-napautus ei muuten toiminut
     const o = harjOpts();
     // Listasta avattuna esivalintana se lista (luvut: perusluvut); yleisnäkymästä viimeksi käytetyt
     const lists = listId ? [harjIndex.lists.some((l) => l.id === listId) ? listId : o.lists[0]] : o.lists;
@@ -417,7 +423,11 @@ function harjResumeGet(o) {
   if (deck.some((it) => !it)) return null;
   return { deck, pos: Math.min(Math.max(0, s.pos | 0), deck.length - 1), round: Math.max(1, s.round | 0) };
 }
-const harjCount = (o) => harjIndex.lists.filter((l) => o.lists.includes(l.id)).reduce((n, l) => { n[l.id === "kello" ? 1 : 0] += harjRows(l, o).length; return n; }, [0, 0]);
+// [sanat, kellonajat]; sama sana kahdessa valitussa aiheessa kerran
+const harjCount = (o) => {
+  const on = harjIndex.lists.filter((l) => o.lists.includes(l.id)), n = (ls) => harjKerran(ls.flatMap((l) => harjRows(l, o).map((r) => ({ sme: r.sme, fi: r.fi, list: l.id })))).length;
+  return [n(on.filter((l) => l.id !== "kello")), n(on.filter((l) => l.id === "kello"))];
+};
 const HJ_THINK = [2, 3, 4, 5, 7];
 function harjRenderV2(o, last) {
   const el = $("harj"), ids = harjIndex.lists.map((l) => l.id), by = Object.fromEntries(harjIndex.lists.map((l) => [l.id, l]));
@@ -643,8 +653,7 @@ function harjSyncSetup(o) {
       : g === "nr" ? o.ranges.includes(Number(v)) : g === "cl" ? o.clock.includes(Number(v)) : harjOrd(o) === Number(v);
     if (b.getAttribute("aria-pressed") !== String(on)) b.setAttribute("aria-pressed", String(on));
   }
-  const words = harjIndex.lists.filter((l) => o.lists.includes(l.id) && l.id !== "kello").reduce((n, l) => n + harjRows(l, o).length, 0);
-  const times = o.lists.includes("kello") ? harjRows(harjIndex.lists.find((l) => l.id === "kello"), o).length : 0;
+  const [words, times] = harjCount(o);
   el.querySelector(".hj-numrow").hidden = !o.lists.some((id) => HARJ_NUMERIC.includes(id));
   el.querySelector(".hj-clockrow").hidden = !o.lists.includes("kello");
   // Vihje puolesta tunnista laskemisesta, kun 5 minuutin ajat ovat mukana (käyttäjä 2026-11-23)
@@ -727,10 +736,17 @@ function harjShuffle(a) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+// Sama sana samalla merkityksellä kahdessa valitussa aiheessa (biila, girjerádju): kerran kierroksessa ja sanamäärässä.
+// Kerrattavaksi merkitty rivi jää, jotta merkintä näkyy
+function harjKerran(rows) {
+  const seen = new Map();
+  for (const it of rows) { const k = `${it.sme}|${it.fi}`, o = seen.get(k); if (!o || (!harjDue(o) && harjDue(it))) seen.set(k, it); }
+  return seen.size === rows.length ? rows : rows.filter((it) => seen.get(`${it.sme}|${it.fi}`) === it);
+}
 function harjDeck(o) {
   const deck = [];
   for (const l of harjIndex.lists) if (o.lists.includes(l.id)) l.rows.forEach((r, k) => { if (harjRowOk(l, r, o)) deck.push({ ...r, list: l.id, k: r.k ?? k }); });
-  const due = o.dueOnly ? deck.filter((it) => harjDue(it)) : deck;
+  const due = harjKerran(o.dueOnly ? deck.filter((it) => harjDue(it)) : deck);
   return harjOrd(o) === 2 ? harjSrsSort(due) : harjOrd(o) === 1 ? harjShuffle(due) : due;
 }
 // Kysymys- ja vastauspuoli valitun suunnan mukaan
@@ -742,8 +758,9 @@ const harjSides = (it, dir) => {
     let s = it.src[own];
     // Harjoitusten äänet lataamatta: oman listan sana ladatuista sanaäänistä tai laitteen puheella (valmiin listan sana tekstinä)
     if (s && window.laGone?.(s[0]) && String(it.list).startsWith("oma-")) s = omWordAudio?.[own]?.[it[own]] || null;
-    // Ei valmista ääntä: laitteen oma puhesynteesi (say:), muuten teksti hetken ilman ääntä
-    const ui = { text: it[own], src: s ? s[0] : `say:${own}:${it[own]}`, dur: s ? s[1] : 1.2 + 0.06 * String(it[own] || "").length, lang: own };
+    // Ei valmista ääntä: omassa listassa laitteen oma puhesynteesi (say:), muuten teksti hetken ilman ääntä. Valmiin aiheen sana
+    // ilman leikettä on hiljainen, jottei samassa aiheessa puhu kaksi ääntä
+    const ui = { text: it[own], src: s ? s[0] : String(it.list).startsWith("oma-") ? `say:${own}:${it[own]}` : LA_SILENT, dur: s ? s[1] : 1.2 + 0.06 * String(it[own] || "").length, lang: own };
     const vv = it.v?.[window.vpVoice ? window.vpVoice() : VOICES[settings.voice]];
     const sm = vv ? { text: it.sme, src: vv[0], dur: vv[1], lang: "se" } : { text: it.sme, src: "tts:" + it.sme, dur: 2.2, lang: "se" };
     return dir === "sme" ? [sm, ui] : [ui, sm];
@@ -984,7 +1001,7 @@ function harjPlay(src, dur, done) {
   a.onended = a.onerror = fin;
   r.stage = "audio"; r.playFin = fin; r.playDur = dur;
   // Oman listan sana ilman ääntä: teksti näkyy keston ajan; tts: haetaan Divvunista (välimuistista, jos ladattu)
-  if (!src) { r.timer = setTimeout(fin, Math.round(dur * 1000)); return; }
+  if (!src || src === LA_SILENT) { r.timer = setTimeout(fin, Math.round(dur * 1000)); return; }
   if (src.startsWith("say:")) { harjSay(src, dur, fin, r); return; }
   // Ladattu sanaääni (omat.js, käyttäjä 10.12.): välimuistista; ilman sitä laitteen ääni tai teksti
   if (window.vpNeedsPage ? window.vpNeedsPage(src) : src.startsWith("dl:")) {

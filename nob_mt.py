@@ -28,12 +28,14 @@ import sys
 import xml.etree.ElementTree as ET
 
 import buildpaths
+import konekaannos
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(SCRIPT_DIR, "nob_mt.tsv")
 CAL = buildpaths.cache("nobcal")
 SRC = buildpaths.sources()
-WEAK_PAIRS = {frozenset(p) for p in (("eng", "fin"), ("eng", "sme"), ("eng", "sma"), ("eng", "smj"), ("sma", "smj"), ("sme", "smj"))}
+WEAK_PAIRS = {frozenset(p) for p in (("eng", "fin"), ("eng", "sme"), ("eng", "sma"), ("eng", "smj"), ("sma", "smj"), ("sme", "smj"),
+                                         ("sma", "sme"), ("fin", "smj"))}  # kaksi viimeistä 67 % (30.12.2026): ei enää uusiin riveihin
 
 
 def items(s):
@@ -196,7 +198,7 @@ def main():
         top = max(len(rs) for rs in good.values())
         best = sorted((c for c, rs in good.items() if len(rs) == top), key=len)[:2]
         rows.append((w["lemma"], w["pos"], ", ".join(best), min(top, 3), "+".join(sorted(good[best[0]]))))
-    rows.sort()
+    rows = konekaannos.lisaa_vanhoihin(OUT, sorted(rows))
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("# Konekäännetyt ja sanakirjojen kautta tehdyt norjannosehdotukset (kokeellinen), nob_mt.py. Sarakkeet: saame, "
                 "sanaluokka, norja, taso (3 = kolme tai useampi reitti samaa mieltä, 2 = kaksi), reitit\n")

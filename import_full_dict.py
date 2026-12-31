@@ -47,6 +47,7 @@ import omat_sanat
 import smol_sanat
 import lista_sanat
 import uudet_lajit
+import uudet_sanat
 import northeuralex
 import vuohta_sanat
 import auta_vastaukset
@@ -658,6 +659,8 @@ def parse_xml_dictionaries():
     lista_sanat.add(entries, by_lemma, new_meaning)
     # Lajien nimet uusina hakusanoina (uudet_lajit.py, käyttäjä 26.12.2026)
     uudet_lajit.add(entries, by_lemma, new_meaning)
+    # YSOn ja Lapponican sanat uusina hakusanoina (uudet_sanat.py, käyttäjä 30.12.2026)
+    uudet_sanat.add(entries, by_lemma, new_meaning)
     # Espanjaa NorthEuraLexista sanoille, joilta se puuttui (northeuralex.py, käyttäjä 26.12.2026)
     northeuralex.add(entries, by_lemma, new_meaning)
 
@@ -1140,6 +1143,41 @@ def numberless_forms(pos, prefix):
     return []
 
 
+def paradigm_rows(lemma, pos, word_prefixes, generated):
+    """Sanan taulukko [(tagi, muoto)] generaattorin tuloksista."""
+    rows = []
+    # Useasta analyysista vain ne, joiden muodoissa on itse hakusana: yhdyssanan alkuosan toinen tulkinta toi
+    # vääriä muotoja (sarvvačuru: sarva + čuru -> sarvagačuru, sarvatčuru; kieliajo 2026-11-28, Divvunin
+    # oikoluku hylkäsi). Jos mikään analyysi ei tuota hakusanaa, käytetään kaikkia kuten ennen.
+    if len(word_prefixes) > 1:
+        own = [pf for pf in word_prefixes
+               if any(lemma in generated.get(pf + sx, []) for _, sx in forms_for(pos, pf))]
+        if own:
+            word_prefixes = own
+    for prefix in word_prefixes:
+        head = ""
+        if "#" in prefix:
+            last = prefix.rsplit("#", 1)[1].split("+")[0]
+            if last and lemma.lower().endswith(last.lower()) and len(lemma) > len(last):
+                head = lemma[:-len(last)].lower()
+        fl = forms_for(pos, prefix)
+        if not any(generated.get(prefix + sx) for _, sx in fl):
+            fl = fl + numberless_forms(pos, prefix)
+        for tag, suffix in fl:
+            if "+ACR" in prefix.rsplit("#", 1)[-1] and tag not in ACRONYM_TAGS:
+                continue
+            for surf in generated.get(prefix + suffix, []):
+                if surf in REJECTED_FORMS:
+                    continue
+                # Yhdyssanan alkuosa pysyy samana kuin hakusanassa: sarvva + čuru antoi myös sarvagačuru ja
+                # sarvatčuru (alkuosan genetiivin muunnelmat; Divvunin oikoluku hylkäsi, kieliajo 2026-11-28)
+                if head and not surf.lower().startswith(head):
+                    continue
+                if (tag, surf) not in rows:
+                    rows.append((tag, surf))
+    return rows
+
+
 def add_gradation(cursor):
     """Päättelee astevaihtelun (GD/HD) jokaiselle sanalle ja muodolle, ks. gradation.py."""
     print("Päätellään astevaihtelu (GD/HD)...")
@@ -1337,36 +1375,7 @@ def main():
             [(w_id, lang, head, nr) for lang, head, nr in dict.fromkeys(info.get("reverse", []))]
         )
 
-        rows = []
-        # Useasta analyysista vain ne, joiden muodoissa on itse hakusana: yhdyssanan alkuosan toinen tulkinta toi
-        # vääriä muotoja (sarvvačuru: sarva + čuru -> sarvagačuru, sarvatčuru; kieliajo 2026-11-28, Divvunin
-        # oikoluku hylkäsi). Jos mikään analyysi ei tuota hakusanaa, käytetään kaikkia kuten ennen.
-        if len(word_prefixes) > 1:
-            own = [pf for pf in word_prefixes
-                   if any(lemma in generated.get(pf + sx, []) for _, sx in forms_for(pos, pf))]
-            if own:
-                word_prefixes = own
-        for prefix in word_prefixes:
-            head = ""
-            if "#" in prefix:
-                last = prefix.rsplit("#", 1)[1].split("+")[0]
-                if last and lemma.lower().endswith(last.lower()) and len(lemma) > len(last):
-                    head = lemma[:-len(last)].lower()
-            fl = forms_for(pos, prefix)
-            if not any(generated.get(prefix + sx) for _, sx in fl):
-                fl = fl + numberless_forms(pos, prefix)
-            for tag, suffix in fl:
-                if "+ACR" in prefix.rsplit("#", 1)[-1] and tag not in ACRONYM_TAGS:
-                    continue
-                for surf in generated.get(prefix + suffix, []):
-                    if surf in REJECTED_FORMS:
-                        continue
-                    # Yhdyssanan alkuosa pysyy samana kuin hakusanassa: sarvva + čuru antoi myös sarvagačuru ja
-                    # sarvatčuru (alkuosan genetiivin muunnelmat; Divvunin oikoluku hylkäsi, kieliajo 2026-11-28)
-                    if head and not surf.lower().startswith(head):
-                        continue
-                    if (tag, surf) not in rows:
-                        rows.append((tag, surf))
+        rows = paradigm_rows(lemma, pos, word_prefixes, generated)
         cursor.executemany(
             "INSERT INTO paradigms (word_id, tag, surface) VALUES (?, ?, ?)",
             [(w_id, tag, surf) for tag, surf in rows]

@@ -14,6 +14,7 @@ admirála	N	almirante	4	mten+mtfi+wikt+wn
 adopteret	V	adoptar	4	mten+mtfi+wikt+wn
 adopšuvdna	N	adopción	4	mten+mtfi+mtno+sme+wikt+wn
 adrenaliidna	N	adrenalina	3	mtfi+wikt+wn
+adveanta	N	adviento	3	wikt+wn+yso
 adversatiiva	A	contrario	3	mtfi+wikt+wn
 advokáhtta	N	abogado	4	mtfi+mtno+wikt+wn
 affektiiva	A	afectivo	3	mtfi+wikt+wn
@@ -25,6 +26,7 @@ ageanta	N	agente	4	mten+mtfi+mtno+wikt+wn
 agenda	N	agenda	4	mtno+sme+wikt+wn
 aggregáhtta	N	agregado	3	mtfi+sme+wikt
 aggressiiva	A	agresivo	4	mten+mtfi+sme+wikt+wn
+agibeaiduollu	N	permafrost	3	mtfi+wn+yso
 agibeaivve	Adv	nunca	3	mtfi+wikt+wn
 agibeaivvi	Adv	nunca	3	mtfi+wikt+wn
 aginis	Adv	nunca	3	mtfi+wikt+wn
@@ -98,6 +100,7 @@ anistit	V	utilizar	3	mtfi+wikt+wn
 anne	Adv	sólo	3	mtfi+mtno+wn
 anolašvuohta	N	necesidad	3	mtfi+wikt+wn
 anonyma	A	anónimo	3	mtno+wikt+wn
+anonymitehta	N	anonimato	3	wikt+wn+yso
 anoráhkka	N	anorak	3	mtfi+wikt+wn
 antikristus	N	anticristo	3	mtfi+wikt+wn
 antilohpa	N	antílope	3	mtfi+wikt+wn
@@ -176,6 +179,7 @@ badjeliiluohtehahtti	A	fiable, confiable	3	mten+wikt+wn
 badjelis	Adv	arriba	3	mtfi+wikt+wn
 badjelis	Po	arriba	3	mtfi+wikt+wn
 badjellunddolaš	A	sobrenatural	4	mtfi+mtno+wikt+wn
+badjeluohkká	N	clase alta	3	wikt+wn+yso
 badjelvuoimmálaš	A	superior	3	mtfi+sme+wn
 badjeváhkká	N	muslo	3	mtfi+wikt+wn
 badji	N	periodo	3	mtno+wikt+wn
@@ -249,6 +253,7 @@ bargoskibir	N	compañero	3	mtno+wikt+wn
 bargoskihpár	N	colega, compañero	3	mtfi+wikt+wn
 bargosoahpamuš	N	contrato de trabajo	3	mtfi+wikt+wn
 bargošiehtadus	N	contrato de trabajo	3	mtfi+wikt+wn
+barohkka	N	barroco	3	wikt+wn+yso
 baromehter	N	barómetro	3	mtfi+wikt+wn
 baroneassa	N	baronesa	3	mtfi+wikt+wn
 barrikáda	N	barricada	3	sme+wikt+wn
@@ -268,6 +273,7 @@ basttálmuhttit	V	afilar	3	mtfi+wikt+wn
 basára	N	bazar	3	mtfi+wikt+wn
 bataljovdna	N	batallón	3	mtfi+wikt+wn
 batteriija	N	batería	4	mtfi+mtno+wikt+wn
+bauksihtta	N	bauxita	3	wikt+wn+yso
 bavssaivdni	N	lápiz labial	3	mtfi+wikt+wn
 bavssaruoksadas	N	lápiz labial	3	mtfi+wikt+wn
 baška	N	mierda	3	mtfi+wikt+wn
@@ -287,6 +293,7 @@ beaivvášbiegga	N	viento solar	4	mtfi+mtno+wikt+wn
 beaivvášdiibmu	N	reloj solar	3	mtfi+wikt+wn
 beaivvášgoddi	N	sistema solar	4	mtfi+mtno+wikt+wn
 beaivvášluoitádeapmi	N	puesta del sol	3	mten+wikt+wn
+beaivvášláset	N	gafas de sol	3	wikt+wn+yso
 beaivvášpanela	N	panel solar	3	mtfi+wikt+wn
 beaivvášpánel	N	panel solar	3	mtfi+wikt+wn
 beaivvášrássi	N	girasol	3	mten+wikt+wn
@@ -455,6 +462,7 @@ boakčánaddat	V	asfixiarse	3	mtfi+wikt+wn
 boalbái	A	torpe	3	mtfi+wikt+wn
 boalddestit	V	fumar	3	mtfi+wikt+wn
 boalddistit	V	fumar	3	mtfi+wikt+wn
+boaldinhávdádus	N	cremación	3	mtfi+wn+yso
 boalggahuhttit	V	vergüenza	3	mtfi+wikt+wn
 boallobeavdi	N	teclado	4	mten+mtno+wikt+wn
 boalvvir	N	comerciante	3	mtfi+wikt+wn
@@ -475,6 +483,7 @@ boasttooahppa	N	herejía	3	mtfi+wikt+wn
 boasttu-	A	error	4	mtfi+mtno+sme+wikt
 boatka	N	pausa	3	mtno+wikt+wn
 boatkkalduhttit	V	retener	3	mtfi+wikt+wn
+bodnečáhci	N	agua subterránea	3	mtfi+wikt+yso
 bohccebargi	N	fontanero	3	mtfi+wikt+wn
 bohccebiddji	N	fontanero	3	mtfi+wikt+wn
 bohciidahttit	V	afinar, despertar	3	mtfi+wikt+wn
@@ -503,9 +512,11 @@ bordi	N	lote	3	mtfi+wikt+wn
 borešvuohta	N	glotonería	3	mten+wikt+wn
 borggohallat	V	fumar	3	mtno+sme+wikt
 borgguheapmi	N	fumar	3	mtno+sme+wn
+borgáriidbealli	N	burguesía	3	wikt+wn+yso
 borgárlaš	A	burgués	3	mten+wikt+wn
 bormeašttir	N	alcalde	4	mten+mtfi+wikt+wn
 borraluvvan	N	corrosión	3	mtfi+wikt+wn
+borramušmirkkohus	N	intoxicación alimentaria	3	mtfi+wn+yso
 borramušsorta	N	plato	3	mtfi+wikt+wn
 borramušvuohki	N	dieta	3	mtfi+wikt+wn
 borramušávnnas	N	nutriente	3	mtfi+sme+wn
@@ -544,6 +555,7 @@ breavalonuhus	N	correspondencia	3	mtfi+wikt+wn
 brigáda	N	brigada	4	mten+mtfi+sme+wikt+wn
 brihttalaš	A	británico	3	mtno+wikt+wn
 brillat	N	gafas	3	mten+wikt+wn
+brokkoli	N	brócoli	3	wikt+wn+yso
 broma	N	bromo	4	mten+mtfi+wikt+wn
 bronsa	N	bronce	3	mten+wikt+wn
 bronsaáigi	N	edad de bronce	3	mtfi+wikt+wn
@@ -560,6 +572,7 @@ buhtisnieida	N	virgen	4	mten+mtfi+wikt+wn
 buhttehus	N	sustituto	3	mtfi+wikt+wn
 buhttekeahtes	A	insustituible	3	mtfi+wikt+wn
 buhtten	N	compensación	3	mtfi+wikt+wn
+buidodat	N	obesidad	3	wikt+wn+yso
 buitit	V	remar	3	mtfi+wikt+wn
 buksa	N	pantalones	4	mten+mtfi+wikt+wn
 buktin	N	importación	3	mtfi+wikt+wn
@@ -651,6 +664,7 @@ báhcahat	N	trampa	3	mtfi+wikt+wn
 báhcahit	V	disparar	3	mtfi+wikt+wn
 báhccanlávdi	N	trampolín	4	mtfi+sme+wikt+wn
 báhkasvuohta	N	calor	3	mtfi+wikt+wn
+báhkinvuohta	N	paganismo	3	wikt+wn+yso
 báhkka	N	calor	4	mten+mtfi+wikt+wn
 báhkkadávda	N	fiebre	3	mtfi+wikt+wn
 báhkár	N	panadero	3	mtfi+wikt+wn
@@ -745,6 +759,7 @@ cissanálku	N	pene	3	mtfi+wikt+wn
 cissanávli	N	pene	3	mtfi+wikt+wn
 cissasruva	N	pene	3	mtfi+wikt+wn
 civnnačáhci	N	café	3	mtfi+wikt+wn
+civzzačoalli	N	duodeno	3	wikt+wn+yso
 coages	A	superficial	3	mtfi+wikt+wn
 coahki	N	bajo	3	mtfi+wikt+wn
 cohki	N	corazón	4	mtfi+mtno+wikt+wn
@@ -909,6 +924,7 @@ diibmočeahppi	N	relojero	3	mtfi+wikt+wn
 diibmá	Adv	año pasado	3	mten+mtfi+mtno
 diida	N	superstición	3	mtfi+wikt+wn
 diidagoansta	N	truco de magia	3	mtfi+wikt+wn
+diidaosku	N	superstición	3	wikt+wn+yso
 diidasoabbi	N	varita mágica	3	mtfi+wikt+wn
 diila	N	ladrillo, diamante	3	mten+wikt+wn
 diksu	N	eglefino	3	mtfi+wikt+wn
@@ -930,6 +946,7 @@ direktevra	N	director	4	mtno+sme+wikt+wn
 direktiiva	N	directiva	4	mtfi+mtno+wikt+wn
 dirri	N	basura	3	mtfi+wikt+wn
 diska	N	mostrador	3	mtfi+wikt+wn
+diskursa	N	discurso	3	mten+wn+yso
 distribušuvdna	N	distribución	3	mtno+sme+wikt
 disttat	N	martes	4	mtfi+mtno+wikt+wn
 diva	N	diva	3	mtno+sme+wikt
@@ -964,6 +981,7 @@ doaladupmi	N	actitud	4	mtfi+mtno+wikt+wn
 doallil	A	fuerte	3	mtfi+wikt+wn
 doalvu	N	exportador	3	mtfi+wikt+wn
 doalvulit	V	exportar	3	mtfi+wikt+wn
+doalvun	N	exportación	3	wikt+wn+yso
 doardna	N	torre	4	mtfi+mtno+wikt+wn
 doarggistit	V	temblar	3	mtno+wikt+wn
 doarrideapmi	N	persecución	3	mtfi+wikt+wn
@@ -984,7 +1002,9 @@ dokumentašuvdna	N	documentación	3	mtfi+mtno+wikt
 dokumenteret	V	documentar	3	mtfi+sme+wn
 dolaheahti	N	incendio	3	mtfi+wikt+wn
 dolaváddu	N	incendio	3	mtfi+wikt+wn
+dolgespábba	N	bádminton	3	wikt+wn+yso
 dolkadahtti	A	aburrido	3	mtfi+wikt+wn
+dollaboahkku	N	escarlatina	3	wikt+wn+yso
 dollabuollin	N	incendio	3	mtfi+wikt+wn
 dollabárti	N	incendio	3	mtfi+wikt+wn
 dollavearju	N	arma de fuego	3	mtfi+wikt+wn
@@ -1039,6 +1059,7 @@ duiska	A	alemán	3	mtno+wikt+wn
 duiskalaš	A	alemán	4	mtno+sme+wikt+wn
 duiskalaš	N	alemán	4	mtno+sme+wikt+wn
 duiskkagiella	N	alemán, alemania	3	sme+wikt+wn
+duiskkaniehtti	N	nuez	3	wikt+wn+yso
 duive-	N	desordenado	3	mtfi+wikt+wn
 duivvas	A	desordenado	3	mtfi+wikt+wn
 duivái	A	desordenado	3	mtfi+wikt+wn
@@ -1159,12 +1180,14 @@ dálkkádatrievdan	N	cambio climático	3	mtfi+mtno+wn
 dálkut	V	medicar	3	mtfi+wikt+wn
 dálostallat	V	vivir	3	mtfi+wikt+wn
 dálvejorggáldat	N	solsticio de invierno	3	mtfi+mtno+wikt
+dálvesoahti	N	guerra de invierno	3	mtfi+wikt+yso
 dálá dieđuid mielde	N	vista	3	mtfi+wikt+wn
 dálá dilis	N	vista	3	mtfi+wikt+wn
 dálááigásaš	A	moderno	3	mtfi+wikt+wn
 dámá	N	señora	3	mtfi+wikt+wn
 dánagotnu	N	mujer	3	mtfi+wikt+wn
 dáno	Adv	así	3	mtfi+wikt+wn
+dánsamusihkka	N	música de baile	3	mtfi+wn+yso
 dánsat	V	bailar	3	mtfi+wikt+wn
 dánsejeaddji	N	bailador	3	mtfi+wikt+wn
 dánskkagiella	N	dinamarca	3	mtfi+wikt+wn
@@ -1199,6 +1222,7 @@ dássit	A	nivel, estable	3	mten+wikt+wn
 dássu	N	calidad	3	mtfi+wikt+wn
 dássálaš gilvu	N	empate	3	mtfi+wikt+wn
 dássážii	Adv	hasta ahora	3	mtfi+mtno+wn
+dávdi	N	bazo	3	wikt+wn+yso
 dávgebissu	N	ballesta	3	mtfi+wikt+wn
 dávggas	A	flexible	4	mten+sme+wikt+wn
 dávggasmeahttun	A	inflexible	3	sme+wikt+wn
@@ -1250,6 +1274,7 @@ eallinbiras	N	hábitat	3	mtfi+wikt+wn
 eallindássi	N	nivel de vida	3	mtfi+wikt+wn
 eallinfámolaš	A	vital	3	mtno+sme+wn
 eallinfápmu	N	vitalidad	3	mtfi+wikt+wn
+eallingolut	N	costo de vida	3	wikt+wn+yso
 eallinláhki	N	calidad de vida	3	mtfi+wikt+wn
 eallinvuohki	N	estilo de vida	4	mten+mtfi+wikt+wn
 eallinvuoibmi	N	vitalidad	3	mtfi+wikt+wn
@@ -1263,10 +1288,13 @@ eambu	Adv	más	4	mtfi+mtno+wikt+wn
 eamisealla	N	célula madre	3	mtfi+wikt+wn
 eammi	N	mujer	3	mtfi+wikt+wn
 eanabargi	N	agricultor	3	mtfi+wikt+wn
+eanabáhtarus	N	exilio	3	wikt+wn+yso
 eanagilvi	N	agricultor	3	mtfi+wikt+wn
 eanagoddi	N	provincia	3	mtfi+wikt+wn
 eanagássa	N	gas natural	3	mtfi+wikt+wn
+eanamihtideapmi	N	agrimensura	3	wikt+wn+yso
 eanamuorji	N	fresa	3	mten+wikt+wn
+eananađđa	N	rizoma	3	wikt+wn+yso
 eanandállu	N	hacienda	3	sme+wikt+wn
 eanangottálaš	A	provincial	3	mtfi+wikt+wn
 eanasadji	N	estado	3	mtfi+wikt+wn
@@ -1321,6 +1349,7 @@ eatnanšaddu	N	fruto	3	mtfi+wikt+wn
 eatnatvuohta	N	abundancia	3	mtfi+wikt+wn
 eatnigiella	N	lengua materna	4	mten+mtfi+wikt+wn
 eatniheagga	N	útero	4	mten+mtfi+wikt+wn
+eatnimielki	N	leche materna	3	mtfi+wn+yso
 eatnjehas	A	asqueroso, desagradable	3	mtfi+wikt+wn
 eatnálaš	A	maternal	4	mten+mtfi+wikt+wn
 eavddár	N	derrochador	3	mten+mtfi+wn
@@ -1350,6 +1379,7 @@ eksistentiála	A	existencial	4	mtfi+sme+wikt+wn
 eksklusiiva	A	exclusiva, exclusivo	3	mten+mtfi+wn
 eksponeanta	N	exponente	3	sme+wikt+wn
 eksporta	N	exportación	3	mtfi+wikt+wn
+ekspressionisma	N	expresionismo	3	wikt+wn+yso
 ekstrema	A	extremo	3	mtno+wikt+wn
 ekumenalaš	A	ecuménico	3	mtfi+wikt+wn
 ekváhtor	N	ecuador	4	mtfi+sme+wikt+wn
@@ -1386,6 +1416,7 @@ erenoamáš fihtolaš olmmoš	N	genio	3	mtfi+wikt+wn
 erenomáš	A	especial	4	mtno+sme+wikt+wn
 eret	Adv	fuera	4	mten+mtfi+mtno+wikt
 eretorrun	N	ausencia	3	mtfi+wikt+wn
+erohallan	N	separación	3	wikt+wn+yso
 erotihkka	N	erotismo	3	mtfi+wikt+wn
 erošuvdna	N	erosión	3	mtfi+wikt+wn
 erren	N	cuarentena	3	mtfi+wikt+wn
@@ -1491,6 +1522,7 @@ fiilu	N	lima, archivo	3	mtfi+wikt+wn
 fiinnuhit	V	caminar	3	mtfi+wikt+wn
 fijuvla	N	violín	3	mtfi+wikt+wn
 fikšuvdna	N	ficción	4	mtfi+sme+wikt+wn
+filateliija	N	filatelia	3	wikt+wn+yso
 filatelista	N	filatelista	4	mtfi+sme+wikt+wn
 filbmadahkki	N	cineasta	4	mten+mtfi+wikt+wn
 filbmanásti	N	estrella de cine	3	mtfi+wikt+wn
@@ -1500,6 +1532,7 @@ filologa	N	filólogo	3	mtfi+wikt+wn
 filologiija	N	filología	3	mtfi+wikt+wn
 filosofa	N	filósofo	4	mtfi+mtno+wikt+wn
 filosofiija	N	filosofía	4	mtfi+mtno+wikt+wn
+filta	N	fieltro	3	wikt+wn+yso
 finansieret	V	financiar	3	sme+wikt+wn
 finála	A	final	3	sme+wikt+wn
 finála	N	final	4	mtfi+sme+wikt+wn
@@ -1551,6 +1584,7 @@ frása	N	frase	4	mtfi+mtno+wikt+wn
 funktionála	A	funcional	4	mtfi+mtno+wikt+wn
 funkšuvdna	N	función	4	mtfi+mtno+wikt+wn
 fuolalaččat	Adv	cuidadosamente	3	mtfi+wikt+wn
+fuolkevuohta	N	parentesco	3	wikt+wn+yso
 fuomášahtti	A	notable	3	sme+wikt+wn
 fuonášit	V	subestimar	3	mtfi+wikt+wn
 fuopmášahtti	A	notable	3	sme+wikt+wn
@@ -1658,6 +1692,7 @@ garvvihit	V	esquivar	3	mtfi+wikt+wn
 garáša	N	garaje	4	mtfi+sme+wikt+wn
 gaskabeaimális	N	cena	3	mtfi+wikt+wn
 gaskabeaivvit	N	mediodía	3	mtfi+wikt+wn
+gaskabiđggiideapmi	N	desviación estándar	3	wikt+wn+yso
 gaskaboddu	N	pausa	3	mtfi+wikt+wn
 gaskaidja	N	medianoche	4	mten+mtno+wikt+wn
 gaskaijabeaivváš	N	sol de medianoche	3	mten+mtfi+wikt
@@ -1665,6 +1700,7 @@ gaskal	Adv	entre	3	mtno+sme+wikt
 gaskal	Pr	entre	3	mtno+sme+wikt
 gaskaluhttin	N	interrupción	3	sme+wikt+wn
 gaskaluhttit	V	interrumpir	3	mtfi+wikt+wn
+gaskaluohkká	N	clase media	3	wikt+wn+yso
 gaskaolmmái	N	intermediario	3	mtfi+sme+wn
 gaskariikkalas	A	internacional	3	mtno+sme+wikt
 gaskariikkalaš	A	internacional	4	mtfi+mtno+wikt+wn
@@ -1739,6 +1775,7 @@ geasku	N	orden	3	mtfi+wikt+wn
 geasoheapme	A	pequeño	3	mtfi+wikt+wn
 geasseleaira	N	campamento de verano	3	mtfi+sme+wn
 geassestohpu	N	villa	3	mtfi+wikt+wn
+geasseáigi	N	horario de verano	3	mtfi+wikt+yso
 geassečoavjjet	N	vaca	3	mtfi+wikt+wn
 geassil	A	espacioso	3	mtfi+wikt+wn
 geasán	N	locomotora	3	mtfi+wikt+wn
@@ -1764,6 +1801,7 @@ generaliserejupmi	N	generalización	4	mtfi+sme+wikt+wn
 generaliseren	N	generalización	4	mtfi+sme+wikt+wn
 generaliseret	V	generalizar	3	sme+wikt+wn
 generáhtor	N	generador	4	mtfi+mtno+wikt+wn
+genetihkka	N	genética	3	wikt+wn+yso
 genetiiva	N	genitivo, caso genitivo	3	mtno+wikt+wn
 genitiiva	N	genitivo, caso genitivo	3	mtno+wikt+wn
 geniála	A	genial, brillante	3	mtno+sme+wn
@@ -1793,6 +1831,7 @@ giehtaguššat	V	manipular	3	mtfi+wikt+wn
 giehtalađas	N	muñeca	3	mtfi+wikt+wn
 giehtariekkis	N	pulsera	3	mtfi+wikt+wn
 giehtaruovddit	N	esposas	3	mtfi+wikt+wn
+giehtaspábba	N	balonmano	3	wikt+wn+yso
 giehtatelefovdna	N	teléfono móvil	3	mten+mtno+wn
 giehtaáhkku	N	partera	3	mtfi+wikt+wn
 giehtačála	N	letra	3	mtfi+wikt+wn
@@ -1964,6 +2003,7 @@ golmmačiegat	N	triángulo	4	mten+mtno+sme+wikt+wn
 golmmet	N	triángulo	3	mtfi+wikt+wn
 gomuvuohta	N	espacio	3	mtfi+wikt+wn
 gomáhus	N	revolución	3	mtfi+wikt+wn
+gomát	N	resaca	3	wikt+wn+yso
 gonagasbearaš	N	familia real	4	mtfi+mtno+wikt+wn
 gonagasbárdni	N	príncipe	4	mtfi+mtno+wikt+wn
 gonagasnieida	N	princesa	4	mten+mtfi+wikt+wn
@@ -2070,6 +2110,7 @@ guoktenuppelogis	N	doce	3	mtno+sme+wikt
 guoktenuppelogát	A	duodécimo	3	mtfi+wikt+wn
 guolbi	N	piso	3	mtfi+wikt+wn
 guollaskuohppu	N	escroto	3	mtfi+wikt+wn
+guomočoavji	N	rumen	3	wikt+wn+yso
 guopmi	N	paladar	3	mten+wikt+wn
 guoppar	N	hongo, hongos	3	mten+wikt+wn
 guorahaddat	V	investigar	3	mtfi+wikt+wn
@@ -2103,6 +2144,7 @@ guovttebeallásaš	A	bilateral	3	sme+wikt+wn
 guovttegearddáš	A	doble	4	mtfi+sme+wikt+wn
 guovttegeardán	A	doble	4	mtfi+mtno+sme+wikt+wn
 guovttegeardásaš	A	doble	4	mtfi+mtno+sme+wikt+wn
+guovttegielatvuohta	N	bilingüismo	3	wikt+wn+yso
 guovtteguvllot	A	bidireccional	3	mtfi+wikt+wn
 guovttelágan	A	diferente	3	mtfi+wikt+wn
 guovttetálla	N	dos	3	mtfi+wikt+wn
@@ -2145,7 +2187,9 @@ guđeš	N	seis	4	mten+mtfi+mtno+wikt+wn
 guđolduvvat	V	quedarse	3	mtfi+wikt+wn
 gužžaoarri	N	uretra	3	mtfi+wikt+wn
 gužžaraksa	N	pañal	3	mtfi+wikt+wn
+gymnastihkka	N	gimnasia	3	wikt+wn+yso
 gynekologa	N	ginecólogo	3	mtfi+wikt+wn
+gynekologiija	N	ginecología	3	mtfi+wn+yso
 gábe	N	armario	3	mtfi+wikt+wn
 gáddju	N	salvador	3	mtfi+wikt+wn
 gádja	N	eco	4	mten+mtfi+wikt+wn
@@ -2167,10 +2211,13 @@ gáisá	N	cumbre	3	mten+wikt+wn
 gáivvo	N	pozo	3	mtfi+wikt+wn
 gájot	N	cabina	3	mten+wikt+wn
 gákci	N	ocho	4	mtfi+sme+wikt+wn
+gákkesmuorat	N	telar	3	wikt+wn+yso
 gákšu	N	perra	3	mten+wikt+wn
 gála	N	vado	3	mten+wikt+wn
 gáldnan	N	parálisis	3	mtfi+wikt+wn
 gáldokoda	N	código fuente	4	mtfi+mtno+wikt+wn
+gálka	N	cal	3	wikt+wn+yso
+gálkageađgi	N	caliza	3	wikt+wn+yso
 gálkon	N	pavo	3	mtfi+wikt+wn
 gállešguoibmi	N	cónyuge	3	mtfi+wikt+wn
 gállis	N	viejo, marido	3	mten+wikt+wn
@@ -2200,6 +2247,7 @@ gárastit	V	atar	3	mtfi+wikt+wn
 gárbmestovla	N	sillón	3	mten+wikt+wn
 gárdedoallu	N	jardinería	3	mtfi+wikt+wn
 gárga	N	tren	4	mtfi+mtno+wikt+wn
+gárggalmastin	N	salto con pértiga	3	wikt+wn+yso
 gárggiidahttit	V	desarrollar	4	mtfi+sme+wikt+wn
 gárggiideapmi	N	desarrollo	4	mtfi+mtno+wikt+wn
 gárggiidit	V	desarrollar	3	sme+wikt+wn
@@ -2245,6 +2293,7 @@ gávvasat	N	bostezo	3	mtfi+wikt+wn
 gáđaš	A	envidioso	3	mten+wikt+wn
 gáđaš	N	envidia	3	mtfi+wikt+wn
 gáđaštan veara	A	envidiable	3	mtfi+wikt+wn
+gáđohus	N	condenación	3	mten+wn+yso
 haddelistu	N	lista de precios	3	mtfi+wikt+wn
 haddelogahallan	N	lista de precios	3	mtfi+wikt+wn
 hal	Pcle	ahora	3	mtfi+wikt+wn
@@ -2324,6 +2373,7 @@ heterofiila	A	heterosexual	3	mten+wikt+wn
 heterogena	A	heterogéneo	3	mtfi+wikt+wn
 heteroseksuála	A	heterosexual	3	mten+wikt+wn
 hevro	N	vapor	4	mten+mtfi+wikt+wn
+hevrriideapmi	N	evaporación	3	mtfi+wn+yso
 heđen	N	feto, fruto	3	mtfi+wikt+wn
 hiddjádus	N	difamación	3	mtfi+wikt+wn
 hierárkkalaš	A	jerárquico	3	mtno+wikt+wn
@@ -2405,6 +2455,7 @@ hydrogena	N	hidrógeno	4	mten+mtfi+wikt+wn
 hyhtta	N	cabaña	4	mtfi+mtno+wikt+wn
 hypnosa	N	hipnosis	3	mtfi+wikt+wn
 hypnotiseret	V	hipnotizar	3	sme+wikt+wn
+hypofysa	N	hipófisis	3	wikt+wn+yso
 hysteralaš	A	histérico	3	sme+wikt+wn
 hysteriija	N	histeria	4	mtfi+sme+wikt+wn
 hábmennávccat	N	creatividad	3	mtfi+wikt+wn
@@ -2431,6 +2482,7 @@ hárjeheaddji	N	entrenador	3	sme+wikt+wn
 hárjehit	V	practicar	4	mtfi+sme+wikt+wn
 hárjánupmi	N	experiencia	3	mtfi+wikt+wn
 hárpa	N	harpa	3	sme+wikt+wn
+hárpmon	N	armonio	3	wikt+wn+yso
 hárpá	N	arpa, harpa	3	mten+wikt+wn
 hástalit	V	desafiar	3	sme+wikt+wn
 hástit	V	retar, desafiar	3	mtfi+wikt+wn
@@ -2482,6 +2534,7 @@ iešheanalis	Adv	independientemente	3	mtfi+wikt+wn
 iešhálddašeapmi	N	autocontrol	3	mtfi+wikt+wn
 ieškritihkka	N	autocrítica	3	mtfi+wikt+wn
 iešluddan	N	egoísmo	3	mtfi+wikt+wn
+iešluohttámuš	N	autoconfianza	3	wikt+wn+yso
 iešlágan	A	extraño	4	mtfi+mtno+wikt+wn
 iešlágálaš	A	original	3	mtfi+sme+wn
 iešmearrideaddji	A	independiente	3	mtfi+wikt+wn
@@ -2649,18 +2702,22 @@ jeasta	N	levadura	3	mten+wikt+wn
 jeavddaheapme	A	irregular	4	mtfi+mtno+wikt+wn
 jegolaš	A	obediente	4	mten+mtfi+wikt+wn
 jesuihtta	N	jesuita	4	mtfi+sme+wikt+wn
+jeđđehus	N	consuelo	3	wikt+wn+yso
 jidnejit	Adv	en voz alta	3	mtfi+wikt+wn
 jiednájit	Adv	en voz alta	3	mtfi+wikt+wn
 jiekta	N	gota	3	mtfi+wikt+wn
 jiekŋabadji	N	edad de hielo	3	mten+mtfi+wikt
 jiekŋadoajár	N	rompehielos	3	mtfi+wikt+wn
 jiekŋaguovža	N	oso polar	4	mten+mtfi+wikt+wn
+jiekŋaskearru	N	hockey sobre hielo	3	wikt+wn+yso
 jiekŋaskáhppe	N	nevera	3	mtfi+wikt+wn
 jiekŋaáigi	N	edad de hielo	3	mten+mtfi+wikt
 jiekŋun	N	congelación	3	mtfi+wikt+wn
+jiekŋunčuokkis	N	punto de congelación	3	mtfi+wn+yso
 jiellahastalannamma	N	apodo	3	mtfi+wikt+wn
 jiellun	N	resucitación	3	mtfi+wikt+wn
 jienahisvuohta	N	silencio	4	mtfi+sme+wikt+wn
+jienastanvuoigatvuohta	N	sufragio	3	wikt+wn+yso
 jienasteaddji	N	votante	3	mten+wikt+wn
 jienasteapmi	N	votación	4	mten+mtfi+sme+wikt+wn
 jierbmivuohta	N	sabiduría	3	mtfi+wikt+wn
@@ -2750,6 +2807,7 @@ justiisadepartemeanta	N	ministerio de justicia	4	mtfi+mtno+wikt+wn
 justiisaministtar	N	ministro de justicia	3	mtfi+mtno+wn
 juvddálaš	A	judía, judío	3	mtfi+wikt+wn
 juvddálaš	N	judía, judío	3	mtfi+wikt+wn
+juvddálašvuohta	N	judaísmo	3	wikt+wn+yso
 juvdálaš	A	judía	3	mtfi+wikt+wn
 juvlet	V	levantar	3	mtfi+wikt+wn
 juvssus	N	objeto, objetivo	3	mtfi+wikt+wn
@@ -2825,9 +2883,11 @@ katolihkalaš	A	católico	3	mtfi+wikt+wn
 kausatiiva	N	causativo	3	sme+wikt+wn
 keaisárriika	N	imperio	3	mtfi+wikt+wn
 keallir	N	sótano	4	mten+mtfi+wikt+wn
+keliakiija	N	celiaquía	3	wikt+wn+yso
 keruba	N	querubín	3	mtfi+wikt+wn
 kihtta	N	masilla	3	mten+wikt+wn
 kiikkár	N	binoculares	3	mtfi+wikt+wn
+kiinnágálla	N	col china	3	wikt+wn+yso
 kiinnálaš	A	chino	3	mtno+wikt+wn
 kilo	N	kilo	4	mtno+sme+wikt+wn
 kilográmma	N	kg, kilogramo	3	mtfi+mtno+wn
@@ -2856,6 +2916,7 @@ kolesterola	N	colesterol	3	mtfi+wikt+wn
 kollega	N	compañero	3	mtno+wikt+wn
 kollektiiva	N	colectivo	3	mten+wikt+wn
 kollektiivvalaš	A	colectivo	3	mtfi+wikt+wn
+kollektiviseren	N	colectivización	3	wikt+wn+yso
 kolonialisma	N	colonialismo	4	mten+mtfi+wikt+wn
 koloniija	N	colonia	4	mten+mtfi+wikt+wn
 koloniseren	N	colonización	3	mtfi+wikt+wn
@@ -2982,6 +3043,7 @@ káffegohppa	N	taza de café	3	mtfi+wikt+wn
 káffegohppu	N	taza de café	3	mtfi+wikt+wn
 kámera	N	cámara	4	mtfi+mtno+wikt+wn
 kánske	Adv	quizás	3	sme+wikt+wn
+kántorbargu	N	trabajo de oficina	3	mtfi+mtno+yso
 kássaskáhppe	N	caja fuerte	3	mtfi+wikt+wn
 laboratoria	N	laboratorio	4	mtfi+mtno+sme+wikt+wn
 ladju	N	plomo	4	mten+mtfi+mtno+wikt+wn
@@ -2998,6 +3060,7 @@ lahkosis	Adv	cerca	3	mtfi+sme+wikt
 lahpa	N	roca	3	mtfi+wikt+wn
 lahtta	N	balsa	3	mten+wikt+wn
 lahttu	N	miembro	4	mten+mtfi+mtno+sme+wikt+wn
+lahttuvuohta	N	membresía	3	wikt+wn+yso
 laiggohat	N	cantera	3	mtfi+wikt+wn
 laksi	N	rocío, bautismo	3	mten+wikt+wn
 laktosa	N	lactosa	4	mtfi+sme+wikt+wn
@@ -3005,10 +3068,12 @@ largo	Adv	largo	3	mtfi+sme+wn
 lasihastit	V	añadir	3	mtfi+wikt+wn
 lassa	N	umbral	4	mten+mtfi+wikt+wn
 lasseávnnas	N	aditivo	3	mtfi+wikt+wn
+lastagálla	N	col rizada	3	wikt+wn+yso
 lastarievdnesuohkat	N	avena	3	mtfi+wikt+wn
 lasá	N	umbral	3	mtfi+wikt+wn
 latiinnagiella	N	latín	4	mtfi+mtno+wikt+wn
 latiinnalaš	A	latino	3	mtfi+wikt+wn
+lavdnji	N	turba	3	wikt+wn+yso
 lađasleasmi	N	artritis reumatoide	3	mtfi+wikt+wn
 lađastit	V	cortar	3	mtfi+wikt+wn
 lađasvuolši	N	artritis	3	mtfi+wikt+wn
@@ -3056,6 +3121,7 @@ liekkasvuohta	N	calor	4	mten+mtfi+wikt+wn
 lievla	N	vapor	3	mten+wikt+wn
 lieđbmi	N	paletilla	3	mtfi+wikt+wn
 lieđbmá	N	paletilla	3	mtfi+wikt+wn
+lieđđegavja	N	polen	3	wikt+wn+yso
 liggen	N	calefacción	3	mtfi+wikt+wn
 lihkastat	N	movimiento	3	mtno+wikt+wn
 lihkkidit	V	posponer	3	mtfi+wikt+wn
@@ -3108,6 +3174,7 @@ loahppagilvu	N	final	4	mtfi+sme+wikt+wn
 loahppasaš	A	final	4	mtfi+sme+wikt+wn
 loahppaárvalus	N	resolución	3	mtfi+wikt+wn
 loahppašuokŋa	N	rima	3	mtfi+wikt+wn
+loahppážat	N	epifanía	3	wikt+wn+yso
 loaidat	V	pisar	3	mtfi+wikt+wn
 loaidu	N	suelo	3	mtfi+wikt+wn
 loaitu	A	tranquilo	3	mtfi+wikt+wn
@@ -3116,6 +3183,7 @@ loaktinbargu	N	consumo, erosión	3	mtfi+wikt+wn
 loaččis	A	débil	3	mtfi+wikt+wn
 lobiheapme	A	ilegal	4	mtfi+mtno+wikt+wn
 lodda	N	bala	3	mtfi+wikt+wn
+loddedieđa	N	ornitología	3	wikt+wn+yso
 loddegavdnja	N	espantapájaros	3	mtfi+wikt+wn
 logadit	V	leer	4	mtfi+sme+wikt+wn
 logalaš	A	lógico, logical	3	mtno+wikt+wn
@@ -3291,6 +3359,7 @@ lávgunlatnja	N	baño	3	mtfi+wikt+wn
 lávllon	N	cantante	3	mtfi+wikt+wn
 lávlu	N	cantante	4	mten+mtfi+wikt+wn
 lávttasvuohta	N	humedad	3	mtfi+wikt+wn
+lává	N	lava	3	wikt+wn+yso
 lávár	N	coco	3	mtfi+wikt+wn
 lávži	N	correa	3	mtfi+wikt+wn
 láđas	A	lleno	3	mtfi+wikt+wn
@@ -3307,6 +3376,7 @@ magnetisma	N	magnetismo	3	mten+sme+wn
 mahtodat	N	tamaño	3	mtfi+wikt+wn
 maid	Adv	también	4	mten+mtfi+mtno+wikt+wn
 maiddai	Adv	también	4	mtfi+mtno+wikt+wn
+majonesa	N	mayonesa	3	wikt+wn+yso
 majoriteahtta	N	mayoría	4	mtfi+mtno+wikt+wn
 majoritehta	N	mayoría	4	mten+mtfi+mtno+wikt+wn
 majuvra	N	mayor	3	mtfi+sme+wn
@@ -3324,6 +3394,7 @@ maratona	N	maratón	3	mtno+sme+wikt
 margariidna	N	margarina	4	mtfi+sme+wikt+wn
 marginála	A	marginal	4	mtno+sme+wikt+wn
 mariidna	N	flota	3	mtfi+wikt+wn
+marsipána	N	mazapán	3	wikt+wn+yso
 martyra	N	mártir	3	mtfi+wikt+wn
 maskuliidna	A	masculino	3	mtfi+wikt+wn
 massašuvvat	V	perder	3	mtfi+wikt+wn
@@ -3343,6 +3414,7 @@ maŋosguvlui	Adv	atrás	3	mtno+wikt+wn
 maŋosčaskkástat	N	contratiempo	3	mtfi+wikt+wn
 maŋábealle	N	parte trasera	3	mtfi+wikt+wn
 maŋážassii	Adv	por fin	3	mtfi+wikt+wn
+maŋŋebuoidi	N	recto	3	wikt+wn+yso
 maŋŋel	Po	después	3	mtno+wikt+wn
 maŋŋelgaskabeaivi	N	tarde	3	mtno+wikt+wn
 maŋŋil	Adv	después	4	mten+mtfi+mtno+wikt+wn
@@ -3366,6 +3438,7 @@ mearkkalaš	A	notable	4	mten+sme+wikt+wn
 mearraalmmái	N	marinero	3	mtfi+wikt+wn
 mearrabivdu	N	pesca	3	mtfi+wikt+wn
 mearragarjá	N	cuervo	3	mtfi+wikt+wn
+mearragáhčči	N	ámbar	3	wikt+wn+yso
 mearraloddi	N	gaviota	3	mtfi+wikt+wn
 mearraolmmái	N	marinero	3	mtfi+wikt+wn
 mearrarievvár	N	pirata	3	mtfi+wikt+wn
@@ -3595,6 +3668,7 @@ muslim	N	musulmán	3	mtfi+wikt+wn
 mutašuvdna	N	mutación	4	mtfi+sme+wikt+wn
 muttolaš	A	moderado, razonable	3	mtno+wikt+wn
 mutuvra	N	motor	4	mtfi+mtno+sme+wikt+wn
+muvla	N	mula	3	wikt+wn+yso
 myhta	N	mito	4	mtfi+mtno+wikt+wn
 myrra	N	mirra	4	mtfi+sme+wikt+wn
 mystihkka	N	misticismo	3	mtfi+wikt+wn
@@ -3629,6 +3703,7 @@ máksojupmi	N	pago	4	mtfi+sme+wikt+wn
 mákta	N	poder	3	mtfi+wikt+wn
 málbma	N	mineral	3	mten+wikt+wn
 málen	N	pintura	4	mtfi+sme+wikt+wn
+málendáidda	N	pintura	3	wikt+wn+yso
 málestangirji	N	libro de cocina	3	mtfi+wikt+wn
 mális	N	sopa	3	mtfi+wikt+wn
 málle	N	modelo, patrón	4	mtfi+sme+wikt+wn
@@ -3637,6 +3712,7 @@ mállásat	N	cena	4	mten+mtfi+mtno+wikt+wn
 málta	N	malta	3	sme+wikt+wn
 málár	N	pintor	4	mten+mtfi+sme+wikt+wn
 mánaskas	A	infantil	3	mtfi+sme+wn
+mándel	N	almendra	3	wikt+wn+yso
 mánnogaska	N	luna nueva	3	mtfi+wikt+wn
 mánnábiigá	N	niñera	3	mtfi+wikt+wn
 mánnálaš	A	infantil	3	sme+wikt+wn
@@ -3664,6 +3740,7 @@ mátkkašit	V	viajar	3	sme+wikt+wn
 mátkkaštit	V	viajar	3	sme+wikt+wn
 mátkkolaš	N	viajero	3	mtfi+wikt+wn
 mátkkošteaddji	N	pasajero	3	mtfi+wikt+wn
+mátkkošteapmi	N	viaje	3	sme+wn+yso
 máttahit	V	cortar	3	mtfi+wikt+wn
 máttaoarji	N	suroeste	3	mten+wikt+wn
 máttarmáddu	N	ancestro	3	mtfi+wikt+wn
@@ -3692,6 +3769,7 @@ nagirdájet	N	sonámbulo	3	mtfi+wikt+wn
 nagirgeahttáivuohta	N	insomnio	3	mtfi+wikt+wn
 nagirkeahttáivuohta	N	insomnio	3	mtfi+wikt+wn
 nagirvárri	N	sueño	4	mtfi+mtno+wikt+wn
+nahkáriidsisvázzin	N	sonambulismo	3	wikt+wn+yso
 nai	Pcle	también	4	mtfi+mtno+wikt+wn
 namahallat	V	mencionar	3	mtfi+wikt+wn
 namaheapme	A	anónimo, sin nombre	3	mtno+wikt+wn
@@ -3774,6 +3852,7 @@ njeazzi	N	cara	3	mtno+wikt+wn
 njelješ	N	cuatro	3	mtfi+mtno+wikt
 njelljii	Adv	cuatro veces	4	mten+mtfi+wikt+wn
 njiedjan	N	aterrizaje	3	mtfi+wikt+wn
+njiellu	N	faringe	3	wikt+wn+yso
 njierrá	N	ratón	4	mten+mtfi+wikt+wn
 njoallut	V	lamer	4	mten+mtfi+wikt+wn
 njoazit	Adv	lentamente	4	mtfi+mtno+wikt+wn
@@ -3815,11 +3894,13 @@ njuovččadolla	N	fogata	3	mtfi+wikt+wn
 njuođan	N	pincel	3	mtno+wikt+wn
 njuođanas	N	pincel	3	mtno+wikt+wn
 njáhcu	N	deshielo	3	mten+wikt+wn
+njáhká	N	lota	3	wikt+wn+yso
 njálaid guossis	Adv	perdido	3	mtfi+wikt+wn
 njálbmadat	N	sorbo, bocado	3	mtfi+wikt+wn
 njálbmadit	V	degustar	3	mtfi+wikt+wn
 njálbmecakkahat	N	bostezo	3	mtfi+wikt+wn
 njálbmefidjol	N	armónica	3	mtfi+wikt+wn
+njálbmeruovddit	N	bocado	3	wikt+wn+yso
 njálbmestuhkka	N	boquilla	3	mtfi+wikt+wn
 njálgganjuokčamasti	N	adulador	3	mtfi+wikt+wn
 njálggiidit	V	delicioso	3	mtfi+wikt+wn
@@ -3938,6 +4019,7 @@ oahppa	N	aprender, información	3	mtno+wikt+wn
 oahppaladdat	V	visitar	3	mtfi+wikt+wn
 oahppamuš	N	aprendizaje	3	mtfi+wikt+wn
 oahppan	N	aprendizaje	3	mtfi+wikt+wn
+oahppanbiras	N	entorno de aprendizaje	3	mtfi+mtno+yso
 oahppogirji	N	libro de texto	4	mtfi+mtno+wikt+wn
 oaidnaleapmi	N	reunión	4	mten+mtfi+wikt+wn
 oaidnaleapmái	Interj	adiós	4	mten+mtfi+wikt+wn
@@ -4007,6 +4089,7 @@ oađđinseahkka	N	saco de dormir	3	mtfi+wikt+wn
 obanassii	Adv	en general	3	mtfi+wikt+wn
 obba	Adv	tamaño	3	mtfi+wikt+wn
 obbalaš	A	general	4	mtno+sme+wikt+wn
+obbalággá	N	ciego	3	wikt+wn+yso
 obdukšuvdna	N	autopsia	3	mtfi+wikt+wn
 obehit	V	enseñar	3	mtfi+wikt+wn
 oberst	N	coronel	3	mtfi+wikt+wn
@@ -4138,6 +4221,7 @@ ovdaeastadeapmi	N	prevención	3	mtfi+sme+wn
 ovdagoddi	N	liderazgo	3	mtfi+wikt+wn
 ovdagáddu	N	prejuicio	3	mtfi+wikt+wn
 ovdahistorjjálaš	A	prehistórico	3	mtfi+wikt+wn
+ovdahistorjá	N	prehistoria	3	wikt+wn+yso
 ovdal	Pr	antes	4	mten+mtfi+mtno+wikt+wn
 ovdalakta	N	prefijo	3	mtfi+wikt+wn
 ovdaliiki	N	prepucio	3	mtfi+wikt+wn
@@ -4164,6 +4248,7 @@ ovddas	N	delante	3	mtfi+wikt+wn
 ovddasgoddi	N	parlamento	3	mtfi+wikt+wn
 ovddasmoraš	N	cuidado	3	mtfi+wikt+wn
 ovddasolmmái	N	representante	3	mtfi+wikt+wn
+ovddasrohkos	N	intercesión	3	wikt+wn+yso
 ovddastat	N	representación	3	mtfi+wikt+wn
 ovddasteaddji	A	representativo	4	mtfi+mtno+wikt+wn
 ovddemusat	Adv	primero	3	mtfi+mtno+wn
@@ -4222,6 +4307,7 @@ ođđabeaivi	N	año nuevo	3	mtfi+wikt+wn
 ođđahutkamuš	N	innovación	3	mtno+sme+wikt
 ođđahutkan	N	innovación	3	mtno+sme+wikt
 ođđajahki	N	año nuevo	4	mten+mtfi+sme+wikt+wn
+ođđasilba	N	alpaca	3	wikt+wn+yso
 ođđasishuksen	N	reconstrucción	3	mtfi+sme+wikt
 ožžodit	V	obtener	3	mtfi+wikt+wn
 pakeahtta	N	paquete	4	mtfi+mtno+wikt+wn
@@ -4285,6 +4371,7 @@ poastagoarta	N	tarjeta postal	3	mtfi+wikt+wn
 poastanummir	N	código postal	3	mtfi+wikt+wn
 poava	N	papa	3	mtfi+wikt+wn
 poesiija	N	poesía	3	mtfi+wikt+wn
+poetihkka	N	poética	3	mtfi+wn+yso
 poliisa	N	policía	4	mtfi+mtno+wikt+wn
 politihkkár	N	político	3	mtfi+wikt+wn
 polskalaš	A	polaco	3	mtfi+wikt+wn
@@ -4296,6 +4383,7 @@ populašuvdna	N	población	4	mtfi+mtno+wikt+wn
 populára	A	popular	3	sme+wikt+wn
 pornografiija	N	pornografía	3	mtfi+wikt+wn
 pornográfalaš	A	pornográfico	3	sme+wikt+wn
+porsliidna	N	porcelana	3	wikt+wn+yso
 portála	N	portal	3	mten+sme+wn
 positiiva	A	positivo	4	mten+mtfi+mtno+sme+wikt+wn
 positiivvalaš	A	positivo	4	mtfi+mtno+sme+wikt+wn
@@ -4312,6 +4400,7 @@ predikatiiva	N	predicativo	3	mten+wikt+wn
 predikáhtta	N	predicado	3	mtfi+wikt+wn
 prefiksa	N	prefijo	3	mtfi+wikt+wn
 premieara	N	estreno	3	mtfi+wikt+wn
+prentenfriddjavuohta	N	libertad de prensa	3	wikt+wn+yso
 preseansa	N	presente	3	mtno+wikt+wn
 presentašuvdna	N	presentación	3	mtno+sme+wikt
 prevenšuvdna	N	prevención	3	mtfi+sme+wn
@@ -4471,6 +4560,7 @@ reálapolitihkka	N	realpolitik	3	sme+wikt+wn
 rešissevra	N	director	3	sme+wikt+wn
 riebas	A	contaminado	3	mtfi+wikt+wn
 riegádanbeaiskeaŋka	N	regalo de cumpleaños	3	mtfi+wikt+wn
+riegádanáigi	N	fecha de nacimiento	3	mtfi+wikt+yso
 riegádus	N	nacimiento	4	mtfi+sme+wikt+wn
 riehtis	N	demonio	3	mtno+wikt+wn
 riekkis	N	anillo	4	mten+mtno+wikt+wn
@@ -4478,6 +4568,7 @@ riekta	A	correcto	4	mtno+sme+wikt+wn
 riektatvuohta	N	corrección	3	mtfi+wikt+wn
 riektavuohta	N	corrección	3	mtfi+wikt+wn
 riektedieđa	N	jurisprudencia	3	sme+wikt+wn
+riektegeavvan	N	juicio	3	wikt+wn+yso
 riepmat	V	empezar	3	mtno+wikt+wn
 rievdameahttun	A	permanente	3	mtfi+wikt+wn
 rievddakeahtes	A	permanente, invariable	3	mtfi+wikt+wn
@@ -4516,24 +4607,30 @@ riŋgestit	V	llamar	3	mtno+sme+wikt
 rišša	N	azufre	3	mten+wikt+wn
 riššasivra	N	ácido sulfúrico	3	mtfi+wikt+wn
 riššasággi	N	fósforo	3	mtfi+wikt+wn
+roahkkatvuohta	N	coraje	3	wikt+wn+yso
 roahkkeruossa	N	esvástica	3	mtfi+wikt+wn
 roahppi	N	fin	3	mtfi+wikt+wn
 roaski	N	basura	4	mtfi+mtno+wikt+wn
 roašmevihki	N	lepra	3	mtfi+wikt+wn
 robohtta	N	robot	4	mtfi+mtno+wikt+wn
+rohkaláibi	N	pan de centeno	3	wikt+wn+yso
 rohkka	N	rock	3	mtno+wikt+wn
 rohkkáheapmi	N	asalto, ataque	3	mtfi+wikt+wn
 rohttu	N	peste	3	mtfi+wikt+wn
+rohttudávda	N	peste	3	wikt+wn+yso
 rohčut	V	apretar	3	mtfi+wikt+wn
 romantihkalaš	A	romántico	3	sme+wikt+wn
+romantihkka	N	romanticismo	3	wikt+wn+yso
 romis	A	feo	3	mtfi+wikt+wn
 románialaš	A	rumano	4	mtfi+mtno+wikt+wn
 románsa	N	romance	3	mtfi+wikt+wn
 románttalaš	A	romántico	3	sme+wikt+wn
 ropmivuohta	N	fealdad	3	mten+wikt+wn
 ropmodat	N	fealdad	3	mten+wikt+wn
+rottet	N	ratán	3	wikt+wn+yso
 rovvi	N	puente	4	mtfi+mtno+wikt+wn
 rubel	N	rublo	3	mtno+wikt+wn
+rubiidna	N	rubí	3	wikt+wn+yso
 rudnes	A	verde	3	mtfi+wikt+wn
 ruggu	N	muelle	3	mtfi+wikt+wn
 ruhkos	N	oración	3	mtfi+wikt+wn
@@ -4549,6 +4646,7 @@ ruksesviidni	N	vino tinto	4	mten+mtfi+mtno+wikt+wn
 rukta-	Cmp	pólvora	4	mten+mtfi+wikt+wn
 rulla	N	rodar, rollo	3	mtno+wikt+wn
 rullastuollu	N	silla de ruedas	3	mtfi+wikt+wn
+rumašliekkasvuohta	N	temperatura corporal	3	mtfi+wn+yso
 rumašrahpan	N	autopsia	3	mtfi+wikt+wn
 rundinfanas	N	remolcador	3	mtfi+wikt+wn
 ruobbecoagis	A	bajo	3	mtfi+wikt+wn
@@ -4648,6 +4746,7 @@ rássegávpi	N	floristería	3	mtfi+wikt+wn
 rásáš	N	flor	3	mtfi+wikt+wn
 rátkin	N	diferencia	3	mtfi+wikt+wn
 rátnu	N	alfombra	4	mten+mtfi+wikt+wn
+rávesolbmuidskuvlen	N	educación de adultos	3	mtfi+wn+yso
 rávál	N	coco	3	mtfi+wikt+wn
 ráváláddjá	N	coco	3	mtfi+wikt+wn
 rávásmanahki	N	pubertad	3	mtfi+wikt+wn
@@ -4673,16 +4772,19 @@ sainnahat	N	tos ferina	3	mten+mtfi+wn
 sajáiduhttima	N	instalación	4	mtfi+sme+wikt+wn
 sakkamusat	Adv	más	3	mtfi+sme+wn
 sakkarat	Adv	mucho	3	mtfi+wikt+wn
+salbiehtár	N	salitre	3	wikt+wn+yso
 salkalit	V	agitar	3	mtfi+wikt+wn
 salkkuhit	V	agitar	3	mtfi+wikt+wn
 salla	N	braza, abrazar	3	mten+wikt+wn
 saluhit	V	abrazar	3	mtfi+wikt+wn
 saláhtta	N	ensalada	3	mten+wikt+wn
+sameahtta	N	terciopelo	3	wikt+wn+yso
 sanatoria	N	sanatorio	3	sme+wikt+wn
 sardiidna	N	sardina	3	sme+wikt+wn
 sarčut	V	saltar	4	mtfi+mtno+wikt+wn
 satellihta	N	satélite	3	mtfi+wikt+wn
 satellihtta	N	satélite	4	mtfi+mtno+wikt+wn
+satiira	N	sátira	3	wikt+wn+yso
 savda	N	llovizna	3	mtno+wikt+wn
 savdadit	V	llovizna	3	mtno+wikt+wn
 savdnjilit	V	agitar	3	mtfi+wikt+wn
@@ -4691,6 +4793,7 @@ savkaleapmi	N	susurro	3	mtfi+wikt+wn
 savkalit	V	susurrar	3	mtfi+wikt+wn
 savkkus	N	susurro	4	mten+mtfi+wikt+wn
 savnnjašit	V	agitar	3	mtfi+wikt+wn
+saŋáš	N	sarna	3	wikt+wn+yso
 scena	N	escena	3	mtno+sme+wikt
 seagis	Po	entre	3	mtfi+mtno+wikt
 seagut	N	sustituto	3	mtfi+wikt+wn
@@ -4707,6 +4810,7 @@ seaivvádit	V	aterrizar	3	mtfi+wikt+wn
 seaksa	N	sexo	4	mten+mtfi+mtno+wikt+wn
 seallacuozza	N	membrana celular	3	mtfi+wikt+wn
 seallaseaidni	N	pared celular	3	mtfi+wikt+wn
+seallašliivi	N	citoplasma	3	wikt+wn+yso
 sealvi	A	claro	3	mtno+wikt+wn
 seamma	Pron	mismo	4	mtfi+sme+wikt+wn
 seammalágán	A	similar	3	mtfi+sme+wn
@@ -4740,6 +4844,7 @@ semantihkalaš	A	semántico	3	mtno+wikt+wn
 semantihkka	N	semántica	3	mtfi+wikt+wn
 semihttalaš	A	semita, semítico	3	mtfi+wikt+wn
 seminára	N	seminario	4	mtfi+sme+wikt+wn
+semiotihkka	N	semiótica	3	wikt+wn+yso
 semánttalaš	A	semántico	3	mtno+wikt+wn
 sendet	V	maldecir	3	mtfi+wikt+wn
 senet	N	mostaza	3	mten+wikt+wn
@@ -4783,8 +4888,11 @@ sieđus	A	ronco	3	mten+wikt+wn
 sigilla	N	precinto	3	mtfi+wikt+wn
 sihkaldat	N	toalla	3	mten+wikt+wn
 sihkar	A	seguro	4	mtfi+mtno+sme+wikt+wn
+sihkkarasti	N	fusible	3	wikt+wn+yso
 sihkkaruššat	V	asegurar, asegurarse	3	sme+wikt+wn
 sihkkel	N	bicicleta	4	mtfi+sme+wikt+wn
+sihkkelasti	N	ciclista	3	wikt+wn+yso
+sihkkelastin	N	ciclismo	3	wikt+wn+yso
 sihkkelat	N	bicicleta	3	mtfi+wikt+wn
 sihkor	N	achicoria	3	mten+wikt+wn
 siibbe	N	ala	3	mtfi+wikt+wn
@@ -4870,6 +4978,7 @@ skottlándalaš	A	escocés	3	mtfi+wikt+wn
 skovádat	N	diagrama	3	mtfi+wikt+wn
 skreaddár	N	sastre	3	mten+wikt+wn
 skriidna	N	caja	3	mten+mtfi+wn
+skuhrra	N	ronquido	3	wikt+wn+yso
 skuhrrat	V	roncar, ronquido	3	mten+wikt+wn
 skuhter	N	scooter	4	mtfi+sme+wikt+wn
 skuhttár	N	francotirador	3	mtfi+wikt+wn
@@ -4914,6 +5023,7 @@ soabahus	N	expiación	3	mten+wikt+wn
 soabat	N	acuerdo	4	mtfi+sme+wikt+wn
 soadjeuksa	N	puerta giratoria	3	mtfi+wikt+wn
 soahtan	N	guerra	4	mtfi+sme+wikt+wn
+soahtebálvalus	N	servicio militar	3	mtfi+wn+yso
 soahtefáŋga	N	prisionero de guerra	3	mtfi+wikt+wn
 soahtesadji	N	frente	3	mtfi+wikt+wn
 soahtešillju	N	campo de batalla	4	mtfi+mtno+wikt+wn
@@ -4988,6 +5098,7 @@ spihčá	N	látigo	4	mten+mtno+wikt+wn
 spihččet	V	azotar	3	mtfi+wikt+wn
 spiidneboahkku	N	paperas	3	mtfi+wikt+wn
 spiikkár	N	clavo	3	mtfi+wikt+wn
+spiinnebiergu	N	carne de cerdo	3	mtfi+wn+yso
 spiinneboahkku	N	varicela	3	mtfi+wikt+wn
 spile	N	cuñado, cuñada	3	mten+wikt+wn
 spilla	N	juego	3	mtfi+wikt+wn
@@ -5028,6 +5139,7 @@ stearkalas	N	almidón	3	mtfi+wikt+wn
 steavlidit	V	ejecutar, decapitar	3	mtfi+wikt+wn
 stellet	V	poner, colocar	3	mtfi+wikt+wn
 stemmet	V	votar	3	mtfi+wikt+wn
+stenografiija	N	taquigrafía	3	wikt+wn+yso
 stereotiipa	N	estereotipo	3	mtfi+wikt+wn
 steriliseren	N	esterilización	3	mtfi+wikt+wn
 stetoskohpa	N	estetoscopio	3	mtfi+wikt+wn
@@ -5054,6 +5166,7 @@ stovlabeallji	N	muslo	3	mtfi+wikt+wn
 strategiija	N	estrategia	3	mtfi+wikt+wn
 streassa	N	estrés	3	mtfi+wikt+wn
 struhcca	N	avestruz	3	mtfi+wikt+wn
+strukturalisma	N	estructuralismo	3	mtno+wn+yso
 stráffa	N	pena	3	mtfi+wikt+wn
 stuoridanláse	N	lupa	3	mtno+wikt+wn
 stuorraoabbá	N	hermana mayor	3	mtfi+wikt+wn
@@ -5091,6 +5204,7 @@ suhkanstuollu	N	mecedora	3	mtfi+wikt+wn
 suhkkol	N	lanzadera	3	mten+wikt+wn
 suhkká	N	columpio	4	mten+mtfi+wikt+wn
 suhppenmearka	N	apóstrofo	3	mtfi+wikt+wn
+suittehat	N	brida	3	wikt+wn+yso
 sujahallan	N	acusación	3	mtfi+wikt+wn
 sujaheapme	A	inocente	4	mtfi+mtno+wikt+wn
 sujahisvuohta	A	inocencia	3	mtfi+wikt+wn
@@ -5149,6 +5263,7 @@ suvddá	N	soda	3	mten+wikt+wn
 suvddár	N	zapatero	3	mtfi+wikt+wn
 suvdár	N	zapatero	3	mtfi+wikt+wn
 suvrra	N	oxígeno	4	mten+mtfi+wikt+wn
+suvrragálla	N	chucrut	3	wikt+wn+yso
 sveisa	N	peinado	3	mtfi+wikt+wn
 sváret	V	responder	3	sme+wikt+wn
 syfilis	N	sífilis	3	mtfi+wikt+wn
@@ -5190,10 +5305,12 @@ sáhkkehallat	V	entrevistar	3	mtfi+wikt+wn
 sáhkkiivuohta	N	curiosidad	4	mtfi+mtno+wikt+wn
 sáhkkohit	V	multar	3	mtfi+wikt+wn
 sáhkkáivuohta	N	curiosidad	3	mtfi+wikt+wn
+sáhpas	N	intestino delgado	3	wikt+wn+yso
 sáhppat	A	morado	3	mtno+wikt+wn
 sáhtehahtti	A	posible	4	mten+mtfi+wikt+wn
 sáhttobiila	N	taxi	3	mtfi+wikt+wn
 sáhtán	N	satán	3	sme+wikt+wn
+sáibogeađgi	N	esteatita	3	wikt+wn+yso
 sáiti	N	lanza	4	mten+mtfi+wikt+wn
 sáivojávri	N	lago	3	mtfi+wikt+wn
 sáivvildit	V	babear	3	mtfi+wikt+wn
@@ -5230,6 +5347,7 @@ sávvalit	V	desear	3	sme+wikt+wn
 sávzaeadni	N	oveja	3	mtfi+wikt+wn
 sávzzamielki	N	oveja	3	mtfi+wikt+wn
 sáŋgár	N	héroe	4	mten+mtfi+mtno+wikt+wn
+taktihkka	N	táctica	3	wikt+wn+yso
 taleanta	N	talento	4	mtfi+mtno+wikt+wn
 tampoŋŋa	N	tampón	3	sme+wikt+wn
 tangeanta	N	tangente	4	mtfi+mtno+wikt+wn
@@ -5275,6 +5393,7 @@ testameanta	N	testamento	4	mtfi+mtno+wikt+wn
 tetraedar	N	tetraedro	3	mtfi+wikt+wn
 teáhter	N	teatro	3	mtfi+wikt+wn
 teáhterbihttá	N	obra	3	mtfi+wikt+wn
+thymusráksá	N	timo	3	wikt+wn+yso
 tibehtalaš	A	tibetano	4	mtfi+sme+wikt+wn
 tieltá	N	tienda	3	mtfi+wikt+wn
 tiger	N	tigre	3	mtfi+wikt+wn
@@ -5303,6 +5422,7 @@ trihkka	N	tranvía	3	mtfi+wikt+wn
 trio	N	trio	4	mten+mtfi+mtno+sme
 triviála	A	trivial	3	sme+wikt+wn
 trohpalaš	A	tropical	3	sme+wikt+wn
+trokea	N	troqueo	3	wikt+wn+yso
 trompehta	N	trompeta	3	sme+wikt+wn
 tropihkalaš	A	tropical	3	sme+wikt+wn
 trumpeahtta	N	trompeta	4	mtno+sme+wikt+wn
@@ -5310,6 +5430,7 @@ trumpehta	N	trompeta	4	mtno+sme+wikt+wn
 truolla	N	diablo	3	mtfi+wikt+wn
 truvdnu	N	trono	4	mten+mtfi+wikt+wn
 tráktor	N	tractor	4	mten+mtfi+sme+wikt+wn
+tránsa	N	trance	3	mtfi+wn+yso
 tsunámi	N	tsunami	3	sme+wikt+wn
 tuberkulosa	N	tuberculosis	4	mtfi+sme+wikt+wn
 tuiska	A	alemán	3	mtno+wikt+wn
@@ -5399,12 +5520,14 @@ vardin	N	hemorragia	3	mtfi+wikt+wn
 variašuvdna	N	variación	4	mtfi+mtno+sme+wikt+wn
 variábel	N	variable	4	mtfi+mtno+sme+wikt+wn
 variánta	N	variante	3	sme+wikt+wn
+varraaddin	N	donación de sangre	3	mtfi+wikt+yso
 varraboras	N	leucemia	3	mtfi+wikt+wn
 varradeaddu	N	presión arterial	3	mtfi+wikt+wn
 varragolggahus	N	masacre	3	mtfi+wikt+wn
 varragolggus	N	plasma	3	mtno+wikt+wn
 varraiskkus	N	análisis de sangre	3	mtfi+wikt+wn
 varraliiki	N	dermis	3	mten+wikt+wn
+varrasirdin	N	transfusión de sangre	3	wikt+wn+yso
 varrasis	Adv	recientemente	3	mtfi+wikt+wn
 varris	N	macho	3	mtfi+wikt+wn
 vasmi	N	nevada	3	mten+wikt+wn
@@ -5561,6 +5684,7 @@ viđádas	N	quinto	3	mtfi+wikt+wn
 viŋkil	N	ángulo recto	3	mtfi+wikt+wn
 viŋkilnjuolgat	A	perpendicular	3	mtfi+wikt+wn
 višuvdna	N	visión	4	mten+mtfi+mtno+sme+wikt+wn
+viššalvuohta	N	diligencia	3	wikt+wn+yso
 vokalista	N	vocalista	3	sme+wikt+wn
 volubma	N	volumen	3	mtno+sme+wikt
 vuhpodit	V	devorar	3	mtfi+wikt+wn
@@ -5634,6 +5758,7 @@ vuollelárvvoštallat	V	subestimar	3	mtfi+wikt+wn
 vuolleoffiseara	N	suboficial	3	mtfi+wikt+wn
 vuollerubrihkka	N	subtítulo	3	mtfi+wikt+wn
 vuollerádji	N	mínimo	4	mtfi+sme+wikt+wn
+vuollevuovda	N	cavidad abdominal	3	wikt+wn+yso
 vuolleárvosaš	A	inferior	3	mtfi+sme+wn
 vuollut	V	pasar, aterrizar	3	mtfi+wikt+wn
 vuollái	Adv	bajo	3	mten+wikt+wn
@@ -5665,6 +5790,7 @@ vuorrováikkuhus	N	interacción	4	mtfi+sme+wikt+wn
 vuorročáhci	N	marea	3	mtfi+wikt+wn
 vuos	Adv	primero	4	mten+mtfi+mtno+wikt+wn
 vuosehit	V	mostrar	4	mtfi+mtno+sme+wikt+wn
+vuossamátta	N	placenta	3	wikt+wn+yso
 vuostebealli	N	oposición	4	mtfi+mtno+wikt+wn
 vuostedeaddu	N	contrapeso	3	mtfi+wikt+wn
 vuostegieđageavvan	N	adversidad	3	mtfi+wikt+wn
@@ -5701,6 +5827,7 @@ vuođđodivvun	N	renovación	3	mtfi+wikt+wn
 vuođđodovdu	N	actitud	3	mtfi+wikt+wn
 vuođđolágalaš	A	constitucional	3	sme+wikt+wn
 vuođđoláhka	N	constitución	4	mten+mtfi+sme+wikt+wn
+vuođđoskuvlejupmi	N	formación básica	3	mtfi+wn+yso
 vuođđoávnnas	N	materia prima	4	mtfi+mtno+wikt+wn
 vuođđudus	N	fundación	3	mtfi+wikt+wn
 vuođŋŋagoddin	N	asesinato	3	mtfi+wikt+wn
@@ -5800,6 +5927,7 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 ábegáhttu	N	mono	4	mten+mtfi+mtno+wikt+wn
 ábiruvvá	N	sirena	3	mten+wikt+wn
 ádel	N	nobleza	3	mtfi+wikt+wn
+ádjin	N	desahucio	3	wikt+wn+yso
 áhkáš	N	mujer	3	mtfi+wikt+wn
 áhpodahkki	N	asistente	3	mtfi+wikt+wn
 áhppa	N	mono	3	mtfi+wikt+wn
@@ -5864,10 +5992,13 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 álbmotlahttu	N	ciudadano	3	mtfi+wikt+wn
 álbmotlahttuvuohta	N	ciudadanía	3	mtfi+wikt+wn
 álbmotlašvuohta	N	nacionalidad	3	mtfi+wikt+wn
+álbmotlohkan	N	censo	3	wikt+wn+yso
 álbmotmeahcci	N	parque nacional	4	mten+mtfi+wikt+wn
+álbmotsisaboahtu	N	renta nacional	3	mtfi+wikt+yso
 álbmotstivra	N	democracia	3	mten+wikt+wn
 álbmotválddálaš	A	democrático	3	mtfi+wikt+wn
 álbmotváldi	N	democracia	3	mten+wikt+wn
+álbmotárbevierru	N	folclore	3	wikt+wn+yso
 álbmáivuohta	N	fuerza	3	mtfi+wikt+wn
 álbum	N	álbum	3	mtno+wikt+wn
 álddar	N	edad	3	mten+sme+wn
@@ -5876,7 +6007,9 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 álggahit orruma	V	habitar	3	mtfi+wikt+wn
 álggahus	N	introducción	4	mtfi+mtno+sme+wn
 álgoboahtimuš	N	origen	3	mtfi+wikt+wn
+álgoealli	N	protozoo	3	wikt+wn+yso
 álgolohku	N	número primo	3	mtfi+wikt+wn
+álgoriika	N	país de origen	3	mtfi+wn+yso
 álgosátni	N	prefacio	3	mtfi+wikt+wn
 álgoveahkki	N	primeros auxilios	3	mtfi+wikt+wn
 álgovuolggalaš	A	original	4	mtfi+mtno+wikt+wn
@@ -5884,6 +6017,7 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 álgovuđolaš	A	original	3	mtfi+wikt+wn
 álgoálgosaš	A	original	4	mtfi+mtno+wikt+wn
 álgoávnnas	N	materia prima	3	mtfi+wikt+wn
+álgošuokŋa	N	aliteración	3	wikt+wn+yso
 álgáladdat	V	empezar	3	mtfi+wikt+wn
 álolaččat	Adv	siempre, continuamente	3	mtfi+wikt+wn
 áloruonas	A	perenne	3	mten+mtfi+wn
@@ -5899,6 +6033,7 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 ámmátlihttu	N	sindicato	3	mtfi+wikt+wn
 ámmátsearvi	N	sindicato	3	mtfi+wikt+wn
 ámtamánni	N	gobernador	3	mtfi+wikt+wn
+ándagassiiátnun	N	disculpa	3	wikt+wn+yso
 ánostit	V	pedir	3	mtfi+wikt+wn
 ánsikta	N	cara	3	mtfi+wikt+wn
 ántamánni	N	gobernador	3	mtfi+wikt+wn
@@ -5910,6 +6045,7 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 árbbolaš	N	heredero	4	mten+mtfi+wikt+wn
 árbedahkki	N	gen	3	mtfi+wikt+wn
 árbejeaddji	N	heredero	4	mten+mtfi+wikt+wn
+árbesuddu	N	pecado original	3	wikt+wn+yso
 árbevirolaččat	Adv	tradicionalmente	3	mtfi+wikt+wn
 árdna	N	tesoro	3	mtfi+wikt+wn
 árggesdiŋga	N	cobarde	3	mtfi+wikt+wn
@@ -5991,6 +6127,7 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 čakčabodda	N	otoño	3	mtfi+wikt+wn
 čalbmeluvra	N	velo	3	mtfi+wikt+wn
 čalbmeláset	N	gafas	3	mtno+wikt+wn
+čalbmeoktavuohta	N	contacto visual	3	mtfi+wikt+yso
 čalbmeramas	N	párpado	3	mtfi+wikt+wn
 čalbmerápma	N	párpado	3	mtfi+wikt+wn
 čalbmesparru	N	embrión	3	mtfi+wikt+wn
@@ -6040,6 +6177,7 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 čierrun	N	llanto	3	mtfi+wikt+wn
 čierrá	N	llorón	3	mtfi+wikt+wn
 čierus	N	llanto	3	mtfi+wikt+wn
+čievra	N	grava	3	wikt+wn+yso
 čievččastat	N	patada	3	mtfi+wikt+wn
 čieŋalvuohta	N	profundidad	4	mtfi+mtno+sme+wikt+wn
 čieŋu	Po	profundidad	3	mten+mtfi+wn
@@ -6055,6 +6193,8 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 čipma	N	curvatura	3	mtfi+wikt+wn
 čippostit	V	arrodillarse	3	mten+wikt+wn
 čirrostit	V	llorar	3	mtfi+wikt+wn
+čirsa	N	cereza	3	wikt+wn+yso
+čitnadioksiida	N	dióxido de carbono	3	wikt+wn+yso
 čižeš	N	siete	4	mten+mtfi+mtno+wikt+wn
 čižžeboras	N	cáncer de mama	4	mtfi+mtno+wikt+wn
 čižžegeahči	N	pezón	3	mtfi+wikt+wn
@@ -6073,6 +6213,7 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 čoakkáldat	N	colección	4	mtfi+mtno+wikt+wn
 čoalas	N	diarrea	4	mten+mtfi+wikt+wn
 čoalasvihki	N	diarrea	3	mtfi+wikt+wn
+čoalit	N	intestino	3	wikt+wn+yso
 čoalkkuhit	V	golpear	3	mtfi+wikt+wn
 čoamohas	N	hombro, paletilla	3	mten+wikt+wn
 čoarbbealit	N	pelvis	3	mtfi+wikt+wn
@@ -6176,11 +6317,14 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 čáhcedivššohat	N	spa	3	mtfi+wikt+wn
 čáhcedoardna	N	torre de agua	3	mtfi+wikt+wn
 čáhcefáhtti	N	vejiga urinaria	3	mtfi+wikt+wn
+čáhcefápmu	N	energía hidráulica	3	mtfi+wikt+yso
 čáhcegoiku	N	sed	3	mtfi+wikt+wn
+čáhcelievla	N	vapor de agua	3	mtfi+wn+yso
 čáhceoarri	N	uretra	3	mtfi+wikt+wn
 čáhceolmmái	N	acuario	3	mtfi+wikt+wn
 čáhceruoppit	N	varicela	3	mtfi+wikt+wn
 čáhcerádji	N	línea costera	3	mtfi+wikt+wn
+čáhcespábba	N	waterpolo	3	wikt+wn+yso
 čáhcečuoigan	N	esquí acuático	3	mtfi+wikt+wn
 čáhkkedit	V	esquivar	3	mtfi+wikt+wn
 čáhkkil	A	espacioso	3	mtfi+wikt+wn
@@ -6253,6 +6397,7 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 šiertá	N	corazones	4	mten+mtno+wikt+wn
 šiggut	V	silencio	3	mten+mtfi+wn
 šigolaš	A	virtuoso	3	mtfi+wikt+wn
+šigolašvuohta	N	castidad	3	mtfi+wn+yso
 šihttui	A	conveniente	3	mten+sme+wn
 šiitit	V	negar	3	mten+wikt+wn
 šilljocihci	N	gorrión	3	mtfi+wikt+wn
@@ -6284,6 +6429,7 @@ zoologiija	N	zoología	4	mtfi+mtno+wikt+wn
 šláva	N	esclavo	4	mten+mtfi+mtno+wikt+wn
 šlávasvuohta	N	humedad	3	mtfi+wikt+wn
 šlávva	N	esclavo	3	mtno+wikt+wn
+šlávvagávpi	N	comercio de esclavos	3	mtfi+wn+yso
 šlávvavuohta	N	esclavitud	3	mtfi+wikt+wn
 šnjierrá	N	ratón	3	mtfi+wikt+wn
 šnjilžamánnu	N	agosto	3	mtfi+wikt+wn

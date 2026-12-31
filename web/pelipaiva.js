@@ -18,7 +18,7 @@ function ppRun(sami) {
 const ppTalleta = (run) => peliStore.set(PP_STORE, { ...ppKaikki(), [peliSamiOf(run)]: run });
 const ppOikein = (run) => run.log.filter((e) => e.ok && !e.miss).length;
 // Pelit, joista kysymyksiä voi tulla: Kieliopin peli tarvitsee koko sanakirjan, ja koostepelit toistaisivat samoja sanoja
-const ppPelit = (sami) => PELI_MODES.filter((m) => m.group !== "kg" && m.id !== "picAll" && m.id !== "gapBoth" && pmKelpaa(m, sami, "choose", "normal"));
+const ppPelit = (sami) => PELI_MODES.filter((m) => m.group !== "kg" && m.id !== "picAll" && m.id !== "gapBoth" && !peliIsPlace(m.id) && pmKelpaa(m, sami, "choose", "normal"));
 const ppOnko = (sami) => ppPelit(sami).length >= 4;
 function ppKysymykset(sami) {
   // Päivästä laskettu arvonta: sama aineisto antaa samat kysymykset

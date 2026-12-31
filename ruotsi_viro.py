@@ -17,9 +17,11 @@ import re
 
 import northeuralex
 import uudet_lajit
+import uudet_sanat
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILE = os.path.join(HERE, "ruotsi_viro.tsv")
+YSO = os.path.join(HERE, "yso_ruotsi.tsv")
 CODES = {"swe": ("swe", "sv"), "est": ("ekk", "et")}  # sovelluksen koodi: (NorthEuraLex, Wikidata)
 # Wikidatan nimistä pois tieteelliset nimet; iso alkukirjain jää vain erisnimille
 LATIN = re.compile(r"^(Isoetes|Micranthes|Lathyrus|Lysimachia|Tithymalus) ")
@@ -40,7 +42,11 @@ def _read(path):
 
 
 def rows(lang):
-    return [{**r, "fi": r["fi"] or None} for r in _read(FILE) if r["kieli"] == lang]
+    """YSO, Lapponica ja LAJISTO (CC BY 4.0) omassa tiedostossaan yso_ruotsi.tsv, uusien sanojen ruotsi uudet_sanat.tsv:ssä."""
+    out = _read(FILE) + _read(YSO)
+    if lang == "swe":
+        out += [{"sme": r["sme"], "pos": "N", "fi": "", "kieli": "swe", "sanat": r["sv"]} for r in uudet_sanat.rows() if r["sv"]]
+    return [{**r, "fi": r["fi"] or None} for r in out if r["kieli"] == lang]
 
 
 def _species(names):

@@ -38,8 +38,6 @@ python3 lista_aanet.py || exit 1
 # Ladattavat äänet pois paketista, kun sovellus tietää latausosoitteen (web/aani-lataukset.json). DEV-APK lataa ne
 # testipalvelimelta, jos sen osoite on test-hosts.properties-tiedostossa
 DEV_FLAG=; [ "$1" = "--debug" ] && grep -q '^devHost=' "$SIGNING_DIR/test-hosts.properties" 2>/dev/null && DEV_FLAG=--dev
-POIS=$(python3 aani_lataukset.py pois $DEV_FLAG) || exit 1
-POIS=$(for d in $POIS; do basename "$d"; done | paste -sd,)
 # --debug: yli 99 päivän commitissa versionCode jää päivän 99:ään (versionimessä oikea numero), ks. bump_version.py
 [ "$1" = "--debug" ] && export SATNI_DEV_CODE_CAP=1
 [ -n "$SKIP_VERSION_BUMP" ] || python3 bump_version.py || exit 1
@@ -48,6 +46,9 @@ VERSION_CODE=$(python3 -c "import version; print(version.VERSION_CODE)") || exit
 [ "$1" = "--debug" ] && VERSION="$(python3 release.py dev)"
 # BETA_VERSION=1.1.0-beta.1 ./build_apk.sh --beta: GitHubin pre-releasen nimi (sama kuin tagi ilman v:tä)
 [ "$1" = "--beta" ] && VERSION="${BETA_VERSION:-$(python3 release.py beta)}"
+# Keskeytyy, jos kanavan (vakaa tai BETA) osoite puuttuu tai on väärä
+POIS=$(python3 aani_lataukset.py pois $DEV_FLAG --versio "$VERSION") || exit 1
+POIS=$(for d in $POIS; do basename "$d"; done | paste -sd,)
 
 # Väliaikaiset tiedostot (Gradle, käännös, debug-avain) välimuistikansioon, ei projektikansioon. Debug-avain on
 # $CACHE_DIR/home/.android/debug.keystore: ANDROID_USER_HOME osoittaa siihen, koska root-käyttäjänä (esim. WSL)
@@ -75,7 +76,7 @@ docker run --rm \
 # keskeytyy eikä APK:ta kopioida dist/:iin.
 RELEASE_CERT_SHA256=727296764281e20146f999a54636265a799ef4c4a21f3f23f7320c4620b1587d
 BUILT="$CACHE_DIR/build/app/outputs/apk/$APK"
-python3 -c "import sys, zipfile; print(*zipfile.ZipFile(sys.argv[1]).namelist(), sep=chr(10))" "$BUILT" | sed -n 's#^assets/##p' | python3 aani_lataukset.py tarkista - $DEV_FLAG || exit 1
+python3 -c "import sys, zipfile; print(*zipfile.ZipFile(sys.argv[1]).namelist(), sep=chr(10))" "$BUILT" | sed -n 's#^assets/##p' | python3 aani_lataukset.py tarkista - $DEV_FLAG --versio "$VERSION" || exit 1
 CHECK=$(docker run --rm -v "$(dirname "$BUILT")":/apk:ro satni-fst-android-build sh -c \
     "BT=\$(ls -d /opt/android-sdk/build-tools/* | sort -V | tail -1); \$BT/apksigner verify --print-certs /apk/$(basename "$BUILT") && \$BT/aapt dump badging /apk/$(basename "$BUILT") | grep -c application-debuggable" 2>&1)
 if ! echo "$CHECK" | grep -qi "certificate SHA-256 digest: $RELEASE_CERT_SHA256"; then

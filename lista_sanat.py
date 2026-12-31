@@ -3,7 +3,7 @@ tekemä lähde antaa saman: Wiktionaryn pohjoissaamen selitys, GiellaLT:n suomi 
 englannin kanssa, Google SMOL ja toinen lähde, tai Wikidatan pohjoissaamenkielinen paikannimi (CC0). Listojen oma käännös ei
 yksin riitä. Uusi merkitys tulee ensimmäiseksi, koska se on sanan tavallinen merkitys (kálla = cabbage ennen "thick rope").
 lajinimet.tsv on samaa muotoa. Rivi, jonka tapa on "loppuun", menee viimeiseksi (lássa = lock, vasta sitten glass), ja "korvaa" vaihtaa koko käännöksen
-(golggotmánnu = October). Uusia sanoja ei lisätä.
+(golggotmánnu = October). "tyhjä" täyttää vain tyhjän kentän (yso_sanat.tsv: YSO, Lapponica ja LAJISTO, CC BY 4.0). Uusia sanoja ei lisätä.
 """
 import csv
 import os
@@ -11,8 +11,9 @@ import os
 from smol_sanat import _pick, _split
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FILES = ("lista_sanat.tsv", "lajinimet.tsv", "lajinimet_wikidata.tsv", "hyvaksytyt_sanat.tsv")  # lajinimet: Artsdatabanken (CC BY 4.0), Wikidata (CC0)
-COLUMN = {"eng": "eng_translation", "fin": "finnish_translation", "nob": "nob_translation", "spa": "spa_translation"}
+FILES = ("lista_sanat.tsv", "lajinimet.tsv", "lajinimet_wikidata.tsv", "hyvaksytyt_sanat.tsv", "yso_sanat.tsv", "paikat_suomi.tsv")  # lajinimet: Artsdatabanken (CC BY 4.0), Wikidata (CC0)
+COLUMN = {"eng": "eng_translation", "fin": "finnish_translation", "nob": "nob_translation", "spa": "spa_translation",
+          "smn": "smn_translation", "smj": "smj_translation", "sma": "sma_translation"}
 
 
 def _rows():
@@ -26,6 +27,8 @@ def _rows():
 def _new(row, old):
     """(lisättävät sanat, uusi koko lista) tai (None, None), jos muutettavaa ei ole."""
     words = _split(row["sanat"])
+    if row["tapa"] == "tyhjä" and old:
+        return None, None
     if row["tapa"] == "korvaa":
         return (words, words) if words != old else (None, None)
     bare = {x.lower().removeprefix("to ") for x in old}

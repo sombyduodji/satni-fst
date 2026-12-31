@@ -73,7 +73,12 @@ function klFirstRun(box, back, done) {
   const foot = `<div class="kl-foot"><button type="button" class="kl-go">${esc(t("klGo"))}</button><p class="muted small">${esc(t("klLater"))}</p></div>`;
   const focus = () => { box.scrollTop = 0; box.querySelector("#kl-title").focus({ preventScroll: true }); };
   // Lista jatkuu Jatka-painikkeen alla: häivytys, kunnes se on vieritetty loppuun
-  const jatkuu = () => box.classList.toggle("kl-lisaa", box.scrollTop + box.clientHeight < box.scrollHeight - 6);
+  const jatkuu = () => {
+    box.classList.toggle("kl-lisaa", box.scrollTop + box.clientHeight < box.scrollHeight - 6);
+    // Sarkaimella valittu rivi vierii näkyviin asti eikä jää paikallaan pysyvän Jatka-painikkeen alle
+    const ala = box.querySelector(".kl-foot");
+    box.style.scrollPaddingBottom = ala && getComputedStyle(ala).position === "sticky" ? ala.offsetHeight + 34 + "px" : "";
+  };
   if (window.ResizeObserver) { klFirstRun.ro?.disconnect(); (klFirstRun.ro = new ResizeObserver(jatkuu)).observe(box); }
   const show = (n) => {
     box.dataset.step = n;

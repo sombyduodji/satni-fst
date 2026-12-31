@@ -25,6 +25,7 @@ Aja: python3 fin_mt.py  -> fin_mt.tsv (repossa; export_web_data.py vie sen taulu
 """
 import collections
 import buildpaths
+import konekaannos
 import glob
 import json
 import os
@@ -159,7 +160,7 @@ def main():
     # Käsin korjatut (käyttäjätesti 2026-11-30: liisen = leasing, reitit olivat samaa mieltä väärästä "leikkaus")
     FIN_FIX = {("liisen", "N"): "leasing"}
     rows = [(l, p, FIN_FIX.get((l, p), f), lev, (src + "+käsin") if (l, p) in FIN_FIX else src) for l, p, f, lev, src in rows]
-    rows.sort()
+    rows = konekaannos.lisaa_vanhoihin(OUT, sorted(rows))
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("# Konekäännetyt suomennosehdotukset (kokeellinen), tehty fin_mt.py:llä. Sarakkeet: saame, sanaluokka, "
                 "suomi, taso (3 = kolme tai useampi reitti samaa mieltä, 2 = kaksi), reitit\n")

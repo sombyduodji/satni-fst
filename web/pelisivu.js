@@ -31,7 +31,7 @@ function pmTavalla(w, fn) {
 const pmMuodot = (style, sami) => (style === "memory" ? P2_SIZES : style === "write" ? (sami === "sme" ? ["meaning", "dict", "timed"] : ["meaning", "timed"]) : ["normal", "timed"]);
 const pmTyylit = (sami) => ["choose", "write", ...(PELI_SAMI[sami].listen ? ["listen"] : []), "memory"];
 function pmKelpaa(m, sami, style, v) {
-  if (style === "memory") return m.group !== "words" && m.group !== "kg" && !peliIsClock(m.id) && !peliIsGap(m.id) && pmTavalla({ style: "choose", v: "normal" }, () => peliModeOk(m, sami) && p2PairPool(m.id, sami).length >= v);
+  if (style === "memory") return m.group !== "words" && m.group !== "kg" && !peliIsClock(m.id) && !peliIsGap(m.id) && !peliIsPlace(m.id) && pmTavalla({ style: "choose", v: "normal" }, () => peliModeOk(m, sami) && p2PairPool(m.id, sami).length >= v);
   if (m.group === "kg") return sami === "sme" && (style === "choose" ? v === "normal" : style === "write" && v === "meaning") && !!window.kgPeli?.nakyy();
   return pmTavalla({ style, v }, () => peliModeOk(m, sami));
 }

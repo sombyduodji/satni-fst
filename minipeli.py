@@ -20,6 +20,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(SCRIPT_DIR, "web", "data", "minipeli.json")
 
 from elaimet import ANIMALS, ANIMALS_EN  # sama sanasto Sanastot-listassa Eläimet (elaimet.py)
+import paikkapeli
 import marjat  # Marjat, hedelmät ja kasvikset (marjat.py, 2026-11-24): sama sanasto kuin Sanastot-listassa
 
 # Norjan järjestysluvut 1–100 (bokmål)
@@ -168,6 +169,8 @@ LIST_GAMES = {"daytime": "aika", "family": "suku", "weather": ("saa", "lumi"), "
               "christmas": ("joulu", "jouluruoka", "joulukoriste"),
               # Juhlat (käyttäjä 29.12.2026): sanastot juhlat.py:stä, kukin omana pelinään; pelin tunnus = sanaston tunnus
               "kansallispaiva": "kansallispaiva", "vuodenjuhlat": "vuodenjuhlat", "perhejuhlat": "perhejuhlat",
+              # Kulkuneuvot, Rakennukset, Kirjat ja lehdet, Soittimet (aiheet.py, käyttäjä 30.12.2026): kukin omana pelinään
+              "kulkuneuvot": "kulkuneuvot", "rakennukset": "rakennukset", "kirjatjalehdet": "kirjatjalehdet", "soittimet": "soittimet",
               # Porot ja poronhoito, Koulu (poronhoito.py, koulu.py, käyttäjä 2026-12-15): yksi peli kummastakin ryhmästä
               "reindeer": ("porot", "poronimet", "badjeolbmot", "suopunki", "laidun", "porosta"),
               "school": ("koulu", "koulupaiva", "koulutavarat", "kouluverbit"),
@@ -494,6 +497,7 @@ def main():
     # Inarinsaame (asetuksista valittava, kokeellinen): samat käsitteet, sana kahdesta lähteestä tarkistettuna
     data["smn"] = inari(db, data)
     data["hy"] = hyphenation_map(data)
+    data["paikat"] = paikkapeli.pelidata()  # Paikannimet-peli (web/paikkapeli.js)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     lv = [w[4] for w in words]

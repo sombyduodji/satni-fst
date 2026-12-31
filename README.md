@@ -28,7 +28,7 @@ Sátni FST combines the open dictionaries and morphology of [GiellaLT](https://g
 
 ## Features
 
-- About 80 000 North Sámi words, about 74 000 of them with full inflection tables
+- About 80 000 North Sámi words, about 75 000 of them with full inflection tables
   (all moods for verbs, cases in singular and plural for nominals), with the question and focus endings
   *-go*, *-ge*, *-nai*, *-son* and *-han* (*oaččungo mun?*)
 - Consonant gradation shown in colour (strong grade GD / weak grade HD)

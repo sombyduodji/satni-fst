@@ -44,10 +44,10 @@ const ENL_PRFPRC = new Set(["closed", "frozen", "broken", "finished"]);
 const ENL_CTX = { __proto__: null }; for (const p of ["ham", "henne", "meg", "deg", "dem", "oss", "dere", "seg"]) { ENL_CTX[`know|>${p}`] = "dovdat"; ENL_CTX[`ring|>${p}`] = "riŋget"; }  // Do you know him = Dovdatgo don su
 // bag = lávka (Mu lávka láhppui = I lost my bag; norjan bag ja suomen laukku ovat lávka), ei busse, joka on teksteissä lähes aina linja-auto (käyttäjä 25.12.)
 ENL_CTX["number|>of"] = "lohku";
-const ENL_PREF = { __proto__: null, fruit: "šaddu", photo: "govva", photograph: "govva", tie: "šlipsa", harbor: "hápman", desert: "sáttomeahcci", capital: "oaivegávpot", expect: "vuordit", battle: "dáistaleapmi", trip: "mátki", fault: "sivva", soup: "mális", task: "bargobihttá", boss: "hoavda", army: "militeara", mat: "ránu", knock: "čoalkkuhit", solve: "čoavdit", argue: "riidalit", clock: "diibmu", game: "speallu", mouse: "sáhpán", horn: "čoarvi", receive: "oažžut", grain: "gordni", box: "kássa", tent: "tealtá", team: "joavku", swing: "suhkat", tree: "muorra", experience: "vásihus", patch: "duokŋas", sin: "suddu", suddu: "suddu", dolla: "dolla", adult: "ollesolmmoš", loud: "jidnii", spectacles: "čalbmeláset", short: "oanehaš", strange: "ártet", clever: "čeahppi", bag: "lávka", dish: "lihtti", handbag: "veasku", "paper bag": "báberseahkka", "school bag": "skuvlaseahkka", "garbage bag": "ruskaseahkka", "trash bag": "ruskaseahkka", "rubbish bag": "ruskaseahkka", discussion: "digaštallan", tool: "reaidu", convey: "doalvut", plane: "girdi", delicious: "njálggat", function: "doaibmat", love: "ráhkistit", order: "diŋgot", descend: "njiedjat", yard: "šillju", table: "beavdi", shop: "gávpi",  point: "čujuhit", hope: "doaivut", whisper: "savkalit", slaughter: "njuovvat", wake: "morihit", watch: "geahččat", bake: "láibut", weekend: "vahkkoloahppa", slower: "njoazebut", faster: "johtileappot", put: "bidjat", repeat: "geardduhit", borrow: "luoikat", graze: "guohtut", lay: "bidjat", sick: "buohcci", ill: "buohcci", queen: "dronnet", hat: "gahpir", abandon: "guođđit", bear: "guovža", release: "almmuhit", terrible: "issoras", noen: "muhtun", fish: "guolástit", dark: "seavdnjat", become: "šaddat", listen: "guldalit", phone: "telefovdna", ring: "čuodjat", start: "álgit", "wake up": "lihkkat", window: "láse", tall: "allat", happy: "ilolaš", cook: "vuoššat", freeze: "jiekŋut", close: "gokčat", miss: "váillahit", call: "riŋget", card: "goarta", police: "politiija", decide: "mearridit", fine: "buorre", search: "ohcat", invite: "bovdet", government: "ráđđehus", protect: "suodjalit", stay: "báhcit", need: "dárbbašit", support: "doarjut", tired: "váiban", cold: "galmmas", warm: "liekkas", hot: "báhkas", do: "dahkat", make: "dahkat", play: "stoahkat", work: "bargat", think: "jáhkkit", speak: "hupmat", talk: "hállat", like: "liikot", want: "háliidit", go: "mannat", come: "boahtit", live: "orrut", say: "dadjat", know: "diehtit", see: "oaidnit", look: "geahččat", eat: "borrat", drink: "juhkat", sleep: "oađđit", buy: "oastit", read: "lohkat", write: "čállit", cost: "máksit", shine: "báitit", rain: "arvit", snow: "muohttit" };
+const ENL_PREF = { __proto__: null, trumpet: "trumpehta", fruit: "šaddu", photo: "govva", photograph: "govva", tie: "šlipsa", harbor: "hápman", desert: "sáttomeahcci", capital: "oaivegávpot", expect: "vuordit", battle: "dáistaleapmi", trip: "mátki", fault: "sivva", soup: "mális", task: "bargobihttá", boss: "hoavda", army: "militeara", mat: "ránu", knock: "čoalkkuhit", solve: "čoavdit", argue: "riidalit", clock: "diibmu", game: "speallu", mouse: "sáhpán", horn: "čoarvi", receive: "oažžut", grain: "gordni", box: "kássa", tent: "tealtá", team: "joavku", swing: "suhkat", tree: "muorra", experience: "vásihus", patch: "duokŋas", sin: "suddu", suddu: "suddu", dolla: "dolla", adult: "ollesolmmoš", loud: "jidnii", spectacles: "čalbmeláset", short: "oanehaš", strange: "ártet", clever: "čeahppi", bag: "lávka", dish: "lihtti", handbag: "veasku", "paper bag": "báberseahkka", "school bag": "skuvlaseahkka", "garbage bag": "ruskaseahkka", "trash bag": "ruskaseahkka", "rubbish bag": "ruskaseahkka", discussion: "digaštallan", tool: "reaidu", convey: "doalvut", plane: "girdi", delicious: "njálggat", function: "doaibmat", love: "ráhkistit", order: "diŋgot", descend: "njiedjat", yard: "šillju", table: "beavdi", shop: "gávpi",  point: "čujuhit", hope: "doaivut", whisper: "savkalit", slaughter: "njuovvat", wake: "morihit", watch: "geahččat", bake: "láibut", weekend: "vahkkoloahppa", slower: "njoazebut", faster: "johtileappot", put: "bidjat", repeat: "geardduhit", borrow: "luoikat", graze: "guohtut", lay: "bidjat", sick: "buohcci", ill: "buohcci", queen: "dronnet", hat: "gahpir", abandon: "guođđit", bear: "guovža", release: "almmuhit", terrible: "issoras", noen: "muhtun", fish: "guolástit", dark: "seavdnjat", become: "šaddat", listen: "guldalit", phone: "telefovdna", ring: "čuodjat", start: "álgit", "wake up": "lihkkat", window: "láse", tall: "allat", happy: "ilolaš", cook: "vuoššat", freeze: "jiekŋut", close: "gokčat", miss: "váillahit", call: "riŋget", card: "goarta", police: "politiija", decide: "mearridit", fine: "buorre", search: "ohcat", invite: "bovdet", government: "ráđđehus", protect: "suodjalit", stay: "báhcit", need: "dárbbašit", support: "doarjut", tired: "váiban", cold: "galmmas", warm: "liekkas", hot: "báhkas", do: "dahkat", make: "dahkat", play: "stoahkat", work: "bargat", think: "jáhkkit", speak: "hupmat", talk: "hállat", like: "liikot", want: "háliidit", go: "mannat", come: "boahtit", live: "orrut", say: "dadjat", know: "diehtit", see: "oaidnit", look: "geahččat", eat: "borrat", drink: "juhkat", sleep: "oađđit", buy: "oastit", read: "lohkat", write: "čállit", cost: "máksit", shine: "báitit", rain: "arvit", snow: "muohttit" };
 // Arkikieli ja kielten nimet norjan koneen sanoiksi
 const ENL_ALIAS = { __proto__: null, mom: "mother", mum: "mother", mommy: "mother", dad: "father", daddy: "father", kid: "child", kids: "children", guy: "man", guys: "men", ok: "good", okay: "good" };
-const ENL_LANG = { __proto__: null, english: "engelsk", norwegian: "norsk", finnish: "finsk", swedish: "svensk", russian: "russisk", german: "tysk", spanish: "spansk", french: "fransk", sami: "samisk", saami: "samisk", sámi: "samisk", "north sami": "nordsamisk" };
+const ENL_LANG = { __proto__: null, english: "engelsk", norwegian: "norsk", finnish: "finsk", swedish: "svensk", russian: "russisk", german: "tysk", spanish: "spansk", french: "fransk", dutch: "nederlandsk", sami: "samisk", saami: "samisk", sámi: "samisk", "north sami": "nordsamisk" };
 // Epäsäännölliset verbit: muoto -> [perusmuoto, solu]
 const ENL_IRR = { __proto__: null }, ENL_PAST = { __proto__: null }, ENL_PPART = { __proto__: null };
 for (const row of ("be was been,go went gone,come came come,see saw seen,eat ate eaten,take took taken,give gave given,get got got,make made made,know knew known,"
@@ -81,6 +81,8 @@ const ENL_IRR_A = { __proto__: null, better: ["good", "Comp"], best: ["good", "S
 let ENL_INDEX = null, ENL_IDX = null, ENL_IDX_AT = 0, ENL_IDX_END = 0;
 function enlIndex() { while (!ENL_INDEX) enlIndexStep(1e9); return ENL_INDEX; }
 // Lause-näkymän auettua hakemisto kootaan paloina (enlIndexWarm), ettei ensimmäinen lause jää odottamaan sitä hitaalla puhelimella
+// YSO-, Lapponica- ja LAJISTO-sanat (30.12.2026): lauseeseen vain, kun muuta vastinetta ei ole (safe = oadjebas, ei kássaskáhppe)
+const ENL_UUSI = new Set(["YSO", "Lapponica", "LAJISTO"]);
 function enlIndexWarm() { if (ENL_INDEX || typeof db === "undefined" || !db) return; enlIndexStep(4000); if (!ENL_INDEX) setTimeout(enlIndexWarm, 25); }
 function enlIndexStep(count) {
   let rows = [];
@@ -97,7 +99,7 @@ function enlIndexStep(count) {
       const e = x.charCodeAt(x.length - 1); if (e === 46 || e === 33 || e === 63) x = x.replace(/[.!?]+$/, ""); x = x.trim();
       if (!x || x.length > 40) return;
       if (!ENL_IDX.has(x)) ENL_IDX.set(x, []);
-      ENL_IDX.get(x).push({ id: r.word_id, nr: r.nr || 9, first: k === 0 ? 0 : 1, smol: r.labels === "Google SMOL" });
+      ENL_IDX.get(x).push({ id: r.word_id, nr: r.nr || 9, first: k === 0 ? 0 : 1, smol: r.labels === "Google SMOL", uusi: ENL_UUSI.has(r.labels) });
     });
   }
   if (ENL_IDX_AT >= ENL_IDX_END) ENL_INDEX = ENL_IDX;
@@ -147,7 +149,7 @@ function enlWiktRows(b, pos) {
 // Sanakirjan englanninnos, jonka merkitys on toinen: lobby = harmaahylje, impress = leimata, please = kaksi (28.12.)
 const ENL_BAD = new Set(["please|guovttis", "please|guoktá", "rise|geavvat", "hall|luosti"]);
 function enlCandidates(base, pos) {
-  const b0 = String(base || "").lrp(/^[§+^]+/, "").toLowerCase(), out = /^(?:lobby|lobbies|impress|unripe)$/.ltx(b0) ? [] : enlCandidates0(base, pos).filter((c) => !ENL_BAD.has(`${b0}|${c.sme_lemma}`)), b = String(base || "").lrp(/^[§+^]+/, "").toLowerCase(), want = ENL_PREF[b] || (pos && ENL_PREF_POS[pos]?.[b]);
+  const b0 = String(base || "").lrp(/^[§+^]+/, "").toLowerCase(), out = /^(?:lobby|lobbies|impress|unripe|logos)$/.ltx(b0) ? [] : enlCandidates0(base, pos).filter((c) => !ENL_BAD.has(`${b0}|${c.sme_lemma}`)), b = String(base || "").lrp(/^[§+^]+/, "").toLowerCase(), want = ENL_PREF[b] || (pos && ENL_PREF_POS[pos]?.[b]);
   if (want && !ENL_PREF[b]) { const k = out.findIndex((c) => c.sme_lemma === want); if (k > 0) return [out[k], ...out.slice(0, k), ...out.slice(k + 1)]; }
   if (!want || enlNbBase(base) || out.some((c) => c.sme_lemma === want)) return out;
   return lauseCached(`enp\u0000${b}\u0000${pos}`, () => {
@@ -160,6 +162,20 @@ function enlCandidates(base, pos) {
 // Sanastojen lisäyksistä (lista_sanat.py): feaskkir = eteinen, mális = ateria, čáhceloddi = vesilintu, juohkit = jakaa osiin
 const ENL_SMOL_SKIP = new Set(["own|eaiggáduššat", "create|sivdnidit", "minutes|beavdegirji", "break|rihkkut", "ever|goassige", "beautiful|čáppis", "pretty|čáppis", "light|čuvget", "mask|hápma",
   "hall|feaskkir", "soup|mális", "duck|čáhceloddi", "share|juohkit"]);
+// helping, listening: verbin -ing-muoto (help, listen) ohittaa uuden teonnimen
+function enlIngVerbi(b) {
+  const m = b.lmx(/^(\p{L}{2,})ing$/u); if (!m) return false;
+  const v = [m[1], m[1] + "e", m[1].lrp(/(.)\1$/, "$1")]; return v.some((x) => enlCandidates0(x, "V").some((c) => c.pos === "V"));
+}
+// Sana, jonka suomennos ja englanti ovat uutta asiasanastoa eikä sitä siis löytynyt ennen suomen kautta (láibun, marigiella; ei lávlun)
+const enlUusiSana = (id) => { try { return all("SELECT DISTINCT lang FROM meanings WHERE word_id = ? AND lang IN ('fin', 'eng') AND labels IN ('YSO', 'Lapponica', 'LAJISTO', 'Wikidata')", [id]).length === 2; } catch (e) { return false; } };
+const enlOnNimi = (b) => { try { return all("SELECT 1 FROM dictionary WHERE sme_lemma = ? AND subtype = 'Prop' LIMIT 1", [b[0].toUpperCase() + b.slice(1)]).length > 0; } catch (e) { return false; } };
+// Monikon yksikkö, jolla on vanha vastine: lungs -> lung, companies -> company, wolves -> wolf
+function enlYksikko(b) {
+  if (b.length < 4 || !b.endsWith("s") || b.endsWith("ss")) return false;
+  const t = [b.slice(0, -1), b.endsWith("es") ? b.slice(0, -2) : "", b.endsWith("ies") ? b.slice(0, -3) + "y" : "", b.endsWith("ves") ? b.slice(0, -3) + "f" : "", b.endsWith("ves") ? b.slice(0, -3) + "fe" : ""];
+  return t.some((x) => x.length > 2 && ((enlIndex().get(x) || []).some((h) => !h.uusi) || enlWiktRows(x, "N").length));
+}
 function enlCandidates0(base, pos) {
   if (enlNbBase(base)) { const prev = NBL_SRC; NBL_SRC = "nob"; try { return nblCandidates(base, pos); } finally { NBL_SRC = prev; } }
   const b = String(base || "").lrp(/^[§+^]+/, "").toLowerCase();
@@ -170,8 +186,13 @@ function enlCandidates0(base, pos) {
     let rows = [];
     if (ids.length) try { rows = all(`SELECT id, sme_lemma, pos, freq, sem, subtype FROM dictionary WHERE id IN (${ids.map(() => "?").join(",")})`, ids); } catch (e) { return []; }
     rows = rows.filter((r) => !ENL_SMOL_SKIP.has(`${b}|${r.sme_lemma}`));
+    // Uusi monikollinen hakusana (deahkit = muscles) tai "new farm" ei ohita yksikön vastinetta: muscles = deahkki monikossa (B170-223)
+    if (rows.length && rows.every((r) => by.get(r.id).uusi) && (/^new /.ltx(b) || enlYksikko(b))) return [];
+    if (rows.some((r) => by.get(r.id).uusi) && (!rows.every((r) => by.get(r.id).uusi) || enlWiktRows(b, pos).length || pos && enlWiktRows(b, null).length || enlIngVerbi(b))) rows = rows.filter((r) => !by.get(r.id).uusi);
     if (!rows.length) {
-      const wr = enlWiktRows(b, pos);
+      // Uusi sana ei syrjäytä vanhaa vastinetta eikä verbin -ing-muotoa eikä nimeä suomen tai norjan kautta (Japanese students, baking, Mari; B170-226, -228)
+      let wr = enlWiktRows(b, pos); const vanha = wr.filter((r) => !enlUusiSana(r.id));
+      if (vanha.length || enlIngVerbi(b) || wr.length && !hits.length && enlOnNimi(b)) wr = vanha.length === wr.length && !hits.length && b === "hamburg" ? [] : vanha;
       const lower = wr.some((r) => !/^\p{Lu}/u.ltx(r.sme_lemma));
       return wr.filter((r) => !r.sme_lemma.includes(" ") && (!lower || !/^\p{Lu}/u.ltx(r.sme_lemma)) && !/^-|-$/.ltx(r.sme_lemma))
         .sort((a, c) => ((pos && a.pos !== pos) - (pos && c.pos !== pos)) || (a.at - c.at) || NBL_RANK(a, c)).slice(0, 6);
@@ -539,6 +560,8 @@ function enlPrep(text) {
   });
   s = s.lrp(/\b(a|very|most|more) telling (?=[a-z])/gi, "$1 descriptive ");  // a telling example: ainoa adjektiivikäyttö
   s = s.lrp(/\b(give|gives|gave|giving|bring|brings|brought|bringing|tell|tells|told|telling|show|shows|showed|showing|send|sends|sent|sending|buy|buys|bought|teach|teaches|taught|hand|hands|handed|pass|lend|lends|lent|read|offer|offers|offered) (me|him|her|us|them)\b (?!(?:that|about|if|what|how|where|when|why|who|to|so|and|but|not)\b)((?:(?! (?:when|because|that|if|before|after|who|which|while|and|but|so)\b)[^,.;:!?])+)/gi, "$1 $3 to $2");
+  s = s.lrp(/\bthe (\p{Lu}\p{Ll}+) language\b/giu, (m, a) => (enlHas(a.toLowerCase() + " language", "N") ? `${a} language` : m));  // The Dutch language = hollánddagiella (ei Dutch-language)
+  s = s.lrp(/\b(?<=(?:it's|it is|it was|what) a )(pity|shame) (?=(?:i|you|he|she|it|we|they)\b)/gi, "$1 that ");  // It's a pity you cannot come = ahte
   s = s.lrp(/\b(tell|tells|told|telling) (me|him|her|us|them) (that|about)\b/gi, "$1 to $2 $3").lrp(/\b(listen|listens|listened|listening) to\b/gi, "$1");  // told him that = muitalii sutnje ahte; listen to me = guldal mu
   s = s.lrp(/\b(the (?:\w+(?:est|[^h]er)|best|worst)) one(?= (?!of\b)|\s*[.,!?]|\s*$)/gi, "$1");  // to the oldest one = boarrásamosii
   s = s.lrp(/^(\s*)be (\w+)(?=\s*[.!]?\s*$)/i, "$1xxnvær $2");  // Be careful = Leage várrogas
@@ -733,6 +756,8 @@ function enlPrep(text) {
       const seg = words.slice(i, i + n), key = seg.map((x) => x.toLowerCase().lrp(/[^\p{L}'-]/gu, "")).join(" ");
       if (seg.slice(0, -1).some((x) => /[,.;:!?]$/.ltx(x)) || seg.some((x) => /^xx/.ltx(x) || ENL_FW[x.toLowerCase().lrp(/[^\p{L}']/gu, "")] !== undefined)) continue;
       if (/^(the|a|an|to|of|in|on|at|and|or|is|are|was|were|i|you|he|she|it|we|they) /.ltx(key) || / (the|a|an|of|to|and|or|in|that|this|these|those)$/.ltx(key)) continue;
+      // I like reading books, He started rowing boats: verbi ja objekti, ei lukukirja eikä soutuvene (B170-236)
+      if (/^(?:reading books|rowing boats|teaching (?:groups|languages))$/.ltx(key) && (/^(?:lik|lov|enjoy|hat|prefer|start|stop|began|begin|begun|continu|keep|kept|finish|dislik|avoid|practi[sc]|quit|mind|remember|before$|after$|by$|without$|about$|of$|at$|from$|for$|when$|while$|than$)/.ltx((words[i - 1] || "").toLowerCase()) || /^(?:xxvb)?(?:like|love|enjoy|hate)$/.ltx((words[i - 2] || "").toLowerCase()) && /^(?:you|he|she|they|we|i)$/.ltx(words[i - 1].toLowerCase()))) continue;
       const dd = d[`${key}|noun`] || d[`${key}|verb`];
       if (((idx.get(key) || []).length || (dd && (dd.se || dd.nb)) || ENL_PREF[key]) && enlCandidates(key, null).length || / bags$/.ltx(key) && ENL_PREF[key.slice(0, -1)] || enlPluralPhrase(key)) { const tail = (seg[n - 1].lmx(/[,.;:!?]+$/) || [""])[0]; words.splice(i, n, seg.map((x) => x.lrp(/[,.;:!?]+$/, "")).join("-") + tail); }
     }
@@ -756,6 +781,8 @@ function enlPrep(text) {
     if (w === "that" && /^(me|him|her|us|them|you)$/.ltx(pv) && (/^(tell|tells|told|telling|show|showed|shows|teach|taught|promise|promised|remind|reminded|warn|warned|inform|informed)$/.ltx(word(k - 4)) || /^(to|xxtil)$/.ltx(word(k - 4)) && /^(tell|tells|told|telling)$/.ltx(word(k - 6)))) { W[k] = keep("xxat"); continue; }  // told him that = ahte
     // Virkkeen alun That is / That's / That was + määre = Dat lea (det er -> pelkkä lea pudotti sen; yötesti 11.12.)
     if (w === "that" && !pv && /^(is|was|'s)$/.ltx(nx)) { W[k] = keep("xxsmedat"); continue; }
+    // It is a pity / shame / fact that you are ill = ahte (ei relatiivinen maid; B170-226)
+    if (w === "that" && nx && (/^(pity|shame|wonder|miracle|relief)$/.ltx(pv) && word(k - 4) !== "the" || pv === "fact")) { W[k] = keep("xxat"); continue; }
     if (w === "that" && (!nx || /^[.!?,;:]/.ltx((W[k] || "").lrp(/^[\p{L}']+/u, "")))) { W[k] = keep("xxdet"); continue; }  // Everybody knows that = Buohkat dihtet dan
     if (w === "that") W[k] = keep(nxN ? "xxden" : /^(say|says|said|think|thinks|thought|know|knows|knew|hope|hopes|hoped|xxhaaper|believe|believes|believed|see|sees|saw|hear|heard|feel|felt|mean|means|meant|show|shows|showed)$/.ltx(pv) ? "xxat" : !pvN && pv && !ENL_FW[pv] && /^(i|you|he|she|it|we|they|the|my|your|his|her|our|their|there|nobody|everyone|everybody|someone|no|this|these)$/.ltx(nx || "") || /^(so|such)$/.ltx(word(k - 4)) && nx ? "xxat" : pvN ? "xxsom" : "xxdet");  // so tired that he cannot: sivulause, kielto pysyy siinä
     else if (w === "who" && /^(know|knows|knew|wonder|wonders|wondered|ask|asks|asked|remember|remembers|remembered|forgot|forget|guess|understand|see)$/i.ltx(pv) && /^(|i|you|he|she|we|they|not|to|don't|didn't|doesn't|never)$/i.ltx(word(k - 4)) && !/^(someone|somebody|people|man|woman|one|everyone|everybody|person)$/i.ltx(word(k - 6)))  // I know who has the key = geas lea; who reads = gii lohká
@@ -1345,7 +1372,8 @@ function senVerb(gloss, tense, person) {
   return (person === "Sg3" ? sen3sg(w) : w) + r;
 }
 const SEN_NO_PL = /^((every|some|any|no)(one|body|thing)|nothing|who|what|which|whom|whose|he|she|it|they|we|you|i|me|him|her|us|them|this|that|these|those|all|both|each|none)$/i;
-const senPlural = (g) => { if (SEN_NO_PL.test(String(g).trim()) || /ly$/.ltx(String(g).trim())) return g; const [w, ...r] = String(g).split(" "); const last = r.length ? r.pop() : w; const pl = ({ __proto__: null, man: "men", woman: "women", child: "children", person: "people", foot: "feet", tooth: "teeth", mouse: "mice", goose: "geese", reindeer: "reindeer", sheep: "sheep", fish: "fish", knife: "knives", wife: "wives", wolf: "wolves", life: "lives", leaf: "leaves" })[last] || (/(s|sh|ch|x|z)$/.ltx(last) ? last + "es" : /[^aeiou]y$/.ltx(last) ? last.slice(0, -1) + "ies" : last + "s"); return r.length || w !== last ? [w, ...r, pl].join(" ") : pl; };
+const SEN_ON_PL = /(?:^|[ -])(?:parents|siblings|twins|clothes|bedclothes|trousers|pants|jeans|tights|(?:sun|eye)?glasses|scissors|muscles|lungs|kidneys|intestines|genitals|festivities|memoirs|measles|sports|salts|grasses|openings|morals|alms|people|children|men|women|feet|teeth)$/i;  // valmiiksi monikossa (vánhemat = parents; B170-227)
+const senPlural = (g) => { if (SEN_NO_PL.test(String(g).trim()) || SEN_ON_PL.test(String(g).trim()) || /ly$/.ltx(String(g).trim())) return g; const [w, ...r] = String(g).split(" "); const last = r.length ? r.pop() : w; const pl = ({ __proto__: null, man: "men", woman: "women", child: "children", person: "people", foot: "feet", tooth: "teeth", mouse: "mice", goose: "geese", reindeer: "reindeer", sheep: "sheep", fish: "fish", knife: "knives", wife: "wives", wolf: "wolves", life: "lives", leaf: "leaves" })[last] || (/(s|sh|ch|x|z)$/.ltx(last) ? last + "es" : /[^aeiou]y$/.ltx(last) ? last.slice(0, -1) + "ies" : last + "s"); return r.length || w !== last ? [w, ...r, pl].join(" ") : pl; };
 // Saamen sanalle, jolla ei ole englanninkielistä merkitystä: englannin Wiktionaryn käännöstaulukot takaperin,
 // suoraan (se) tai sanakirjan norjankielisen merkityksen kautta (nb); molemmat ihmisten tekemiä
 let SEN_REV = null;

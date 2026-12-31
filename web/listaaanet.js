@@ -80,9 +80,11 @@ try {
 } catch (e) { /* tyhjä tila */ }
 const laSave = () => { try { localStorage.setItem(LA_KEY, JSON.stringify(laState)); } catch (e) { /* ei tallennusta */ } };
 const laCount = async (l) => { try { return (await pkLoad(laPk(l))).by.size; } catch (e) { return 0; } };
+// Latausosoite ja koot version mukaan: BETA ja DEV omansa, vakaa versio kohdasta "vakaa" (ei koskaan toisen kanavan osoitetta)
+const laValitse = (x, v) => { const c = /-(dev|beta)(?:\.\d+)?(?=\s|$)/i.test(v || "") ? x : x.vakaa; return { osoite: c?.osoite || "", koot: c?.koot || {} }; };
 window.laReady = (async () => {
   if (typeof caches === "undefined") return;
-  try { const r = await fetch("aani-lataukset.json"); if (r.ok) laCfg = await r.json(); } catch (e) { /* ei asetuksia: äänet paketista */ }
+  try { const r = await fetch("aani-lataukset.json"); if (r.ok) laCfg = laValitse(await r.json(), window.SATNI_VERSION); } catch (e) { /* ei asetuksia: äänet paketista */ }
   let dev = ""; try { dev = IS_ANDROID && window.SatniApp?.devUrl?.() ? "/satni-audio/pk/" : ""; } catch (e) { /* vanha silta */ }
   window.SATNI_LIST_BASE = laCfg.osoite || PK_BASE || (dev && new URL(dev, location.href).href) || "";
   laDl = window.SATNI_LIST_DL === true;  // testit: verkkosivu sovelluksen tapaan

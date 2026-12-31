@@ -12,12 +12,14 @@ addes	A	großzügig	3	eng+fin+wikt
 addit	V	geben	3	eng+fin+wikt
 addišuvdna	N	Addition	3	eng+nob+wikt
 addáladdat	V	beschimpfen, ausschimpfen	3	eng+fin+wikt
+adessiiva	N	Adessiv	3	sme+wikt+yso
 adjektiiva	N	Adjektiv	3	eng+fin+sme
 administratiiva	A	administrativ	4	eng+fin+sme+wikt
 administrašuvdna	N	Verwaltung	4	eng+fin+nob+wikt
 admirála	N	Admiral	4	eng+fin+sme+wikt
 adopšuvdna	N	Adoption	4	eng+fin+sme+wikt
 adreassa	N	Adresse	4	eng+nob+sme+wikt
+adrenaliidna	N	Adrenalin	3	fin+wikt+yso
 adveanta	N	Advent	3	eng+fin+wikt
 advearba	N	Adverb	4	eng+fin+nob+sme
 adverbiála	N	Adverbial, Adverbiale	3	eng+fin+wikt
@@ -80,6 +82,7 @@ albmeravda	N	Horizont	3	fin+nob+wikt
 albmi	N	Himmel	5	apt+eng+fin+nob+sme+wikt
 albmoneapmi	N	Phänomen	3	eng+fin+wikt
 albmosit	Adv	öffentlich	3	fin+nob+wikt
+albmáimannan	N	Himmelfahrt	3	eng+wikt+yso
 ale	V	nicht	3	fin+nob+wikt
 alfabehta	N	Alphabet	4	eng+fin+nob+wikt
 alfabehtalaš	A	alphabetisch	4	eng+fin+nob+wikt
@@ -87,6 +90,7 @@ algebra	N	Algebra	4	fin+nob+sme+wikt
 algoritma	N	Algorithmus	4	eng+fin+nob+wikt
 alibiija	N	Alibi	3	fin+sme+wikt
 alit	A	blau	5	eng+fin+nob+sme+wikt
+alitbossu	N	Blauwal	3	fin+wikt+yso
 alkaliijalaš	A	alkalisch	3	fin+sme+wikt
 alkohola	N	Alkohol	5	apt+eng+fin+nob+sme+wikt
 alkoholaheapme	A	alkoholfrei	4	eng+fin+nob+wikt
@@ -97,6 +101,7 @@ allamielalašvuohta	N	Hochmut	3	eng+fin+wikt
 allaoahpahat	N	Hochschule	3	fin+sme+wikt
 allaskuvla	N	Hochschule	3	eng+sme+wikt
 allat	A	hoch	4	eng+fin+sme+wikt
+allatiiva	N	Allativ	3	fin+wikt+yso
 allatvuohta	N	Höhe, Höhenwinkel	3	eng+fin+wikt
 allegoriija	N	Allegorie	3	eng+sme+wikt
 allergiija	N	Allergie	5	eng+fin+nob+sme+wikt
@@ -143,10 +148,12 @@ analogiijalaš	A	analog	3	fin+sme+wikt
 analyhtalaš	A	analytisch	3	fin+nob+wikt
 analysa	N	Analyse	5	apt+eng+fin+nob+sme+wikt
 ananas	N	Ananas	4	fin+nob+sme+wikt
+anarkiija	N	Anarchie	3	fin+wikt+yso
 anatomiija	N	Anatomie	5	eng+fin+nob+sme+wikt
 anašeapmi	N	Geschlechtsverkehr	3	eng+fin+wikt
 anemiija	N	Anämie, Blutarmut	3	eng+fin+wikt
 anihahtti	A	brauchbar	3	eng+fin+wikt
+animašuvdna	N	Animation	3	fin+wikt+yso
 animašuvdnafilbma	N	Animationsfilm	3	fin+nob+wikt
 annonsa	N	Anzeige	3	nob+sme+wikt
 anonyma	A	anonym	4	fin+nob+sme+wikt
@@ -155,7 +162,11 @@ anonymitehta	N	Anonymität	4	fin+nob+sme+wikt
 anoráhkka	N	Anorak	3	fin+sme+wikt
 anteanna	N	Antenne	3	eng+fin+wikt
 antihkalaš	A	antik	3	eng+sme+wikt
+antikristus	N	Antichrist	3	fin+wikt+yso
+antipatiija	N	Antipathie	3	fin+wikt+yso
 antologiija	N	Anthologie, Blütenlese	3	eng+fin+wikt
+antropologiija	N	Anthropologie	3	fin+wikt+yso
+apatiija	N	Apathie	3	fin+wikt+yso
 apoastal	N	Apostel	3	fin+sme+wikt
 apostal	N	Jünger, Apostel	3	eng+fin+wikt
 apotehka	N	Apotheke	4	eng+fin+nob+wikt
@@ -177,6 +188,7 @@ arkeologiija	N	Archäologie	4	eng+fin+nob+wikt
 arkiiva	N	Archiv	5	apt+eng+fin+nob+wikt
 arkiteakta	N	Architekt	5	eng+fin+nob+sme+wikt
 arkitektuvra	N	Architektur	5	eng+fin+nob+sme+wikt
+arkiveren	N	Archivierung	3	fin+wikt+yso
 armea	N	Armee	3	fin+sme+wikt
 arméa	N	Armee	3	fin+sme+wikt
 arnihkka	N	Arnika	3	eng+sme+wikt
@@ -190,7 +202,9 @@ arvat	Adv	erheblich	3	eng+nob+wikt
 arvedálki	N	Regen	3	eng+nob+wikt
 arvedávgi	N	Regenbogen	3	eng+fin+nob
 arvesuodji	N	Schirm	3	eng+fin+wikt
+arveáigi	N	Regenzeit	3	fin+wikt+yso
 arvečalbmi	N	Regentropfen	3	fin+nob+wikt
+arvečáhci	N	Regenwasser	3	fin+wikt+yso
 arvi	N	Regen	5	apt+eng+fin+nob+wikt
 arvit	V	regen	3	eng+nob+wikt
 arvu	N	Energie, Willenskraft	3	eng+nob+wikt
@@ -237,6 +251,7 @@ automáhtalaš	A	automatisch	4	eng+fin+nob+wikt
 automáhtta	N	Automat	3	eng+fin+wikt
 autonoma	A	autonom	3	fin+sme+wikt
 autonomalaš	A	autonom	3	fin+sme+wikt
+autonomiija	N	Autonomie	3	fin+wikt+yso
 autoriteahtta	N	Autorität	3	fin+sme+wikt
 autoritehta	N	Autorität	3	eng+fin+wikt
 aviisa	N	Zeitung	4	apt+eng+fin+sme
@@ -252,15 +267,19 @@ badjeliiluohtehahtti	A	zuverlässig, verlässlich	3	eng+fin+wikt
 badjelis	Po	oben	3	fin+nob+wikt
 badjellunddolaš	A	übernatürlich	3	fin+nob+wikt
 badjeloivviid	Adv	vollständig	3	fin+nob+wikt
+badjeluohkká	N	Oberschicht	3	fin+wikt+yso
 badjevuovda	N	Brustkasten	3	fin+nob+wikt
 badji	N	Periode	3	apt+nob+wikt
 badjin	Adv	oben	3	fin+nob+wikt
 bagadallat	V	führen	3	eng+fin+wikt
 bagadeaddji	N	Berater, Ausbilder	3	eng+fin+wikt
 bahta	N	Heck, Anus	3	eng+fin+wikt
+bahtaráigi	N	Anus	3	eng+nob+yso
 bahá	A	böse, sickig	3	eng+fin+wikt
 bahágas	N	Teufel	3	apt+fin+wikt
+bahákas	N	Teufel	3	fin+wikt+yso
 bahčavuohta	N	Galle, Bitterkeit	3	eng+fin+wikt
+bahčin	N	Melken	3	fin+wikt+yso
 baicce	Adv	stattdessen	3	fin+nob+wikt
 baika	N	Scheiße	4	apt+eng+fin+wikt
 baikabava	N	Verstopfung	3	eng+fin+wikt
@@ -280,6 +299,7 @@ bajásšaddat	V	erwachsen werden	3	eng+fin+wikt
 bakteara	N	Bakterie, Bakterium	3	eng+fin+wikt
 balahahkes	A	eifersüchtig	3	fin+nob+wikt
 balahahtti	A	bedrohlich, beängstigend	3	eng+fin+wikt
+balaheapmi	N	Eifersucht	3	fin+wikt+yso
 balddihahtti	A	bedrohlich, beängstigend	3	eng+fin+wikt
 baleahtta	N	Ballett	3	fin+sme+wikt
 baleš	A	mutlos, verzagt	3	eng+fin+wikt
@@ -302,10 +322,13 @@ bargamuš	N	Job, Aufgabe	3	fin+sme+wikt
 bargat	V	tun, bemühen	3	eng+fin+wikt
 barggaheapmi	N	Beschäftigung	3	fin+nob+wikt
 barggastit	V	arbeiten	3	fin+sme+wikt
+bargguhisvuohta	N	Arbeitslosigkeit	3	fin+wikt+yso
 bargi	N	Arbeitnehmer	4	apt+fin+nob+wikt
+bargiidluohkká	N	Arbeiterklasse	3	fin+wikt+yso
 bargoaddi	N	Arbeitgeber	4	apt+fin+nob+wikt
 bargobeaivi	N	Arbeitstag	3	fin+nob+wikt
 bargobáiki	N	Arbeitsplatz	3	fin+nob+wikt
+bargohárjehallan	N	Praktikum	3	fin+wikt+yso
 bargojoavku	N	Arbeitsgruppe	5	apt+fin+nob+sme+wikt
 bargojuohku	N	Arbeitsteilung	3	fin+sme+wikt
 bargolatnja	N	Arbeitsraum	3	fin+nob+wikt
@@ -317,6 +340,7 @@ bargosuodjalus	N	Arbeitsschutz	3	nob+sme+wikt
 bargovahkku	N	Arbeitswoche	3	fin+sme+wikt
 bargoveahka	N	Personal	3	nob+sme+wikt
 bargovuoigatvuohta	N	Arbeitsrecht	3	fin+sme+wikt
+bargoáigi	N	Arbeitszeit	3	fin+wikt+yso
 bargu	N	Arbeit	5	apt+eng+fin+nob+wikt
 barohkka	N	Barock	3	eng+fin+wikt
 baromehter	N	Barometer	4	fin+nob+sme+wikt
@@ -333,13 +357,18 @@ bassebeaivi	N	Feiertag	3	fin+nob+wikt
 bassenmuorra	N	Spieß	3	eng+fin+wikt
 bassi	A	heilig	3	eng+fin+wikt
 bassi	N	Feiertag	3	apt+nob+wikt
+bassiskuvla	N	Sonntagsschule	3	fin+wikt+yso
 baste	N	Löffel	3	apt+eng+fin
 bastil	A	herb, spitz	3	eng+fin+wikt
+basttat	N	Zange	3	fin+wikt+yso
 batnit	V	spinnen	3	eng+fin+wikt
+bauksihtta	N	Bauxit	3	fin+wikt+yso
 bavhli	N	Beule	3	eng+fin+wikt
 bađuš	N	Schwanz, Hinterteil	3	eng+fin+wikt
+beaggin	N	Reputation	3	fin+wikt+yso
 beahkit	V	kriechen	3	eng+fin+wikt
 beahtu	N	Monster	3	eng+fin+wikt
+beahtus	N	Betrug	3	fin+wikt+yso
 beaivebadjáneapmi	N	Sonnenaufgang	3	fin+nob+wikt
 beaivelatnja	N	Wohnzimmer	4	eng+fin+nob+wikt
 beaiveloddi	N	Schmetterling	3	eng+fin+wikt
@@ -358,6 +387,7 @@ beaivvášluoitádeapmi	N	Sonnenuntergang	3	eng+nob+wikt
 beakkálmas	A	berühmt	4	eng+fin+nob+wikt
 beakkán	A	berühmt	3	fin+nob+wikt
 bealde	Po	seite	3	fin+nob+wikt
+bealdobakku	N	Rebhuhn	3	fin+wikt+yso
 bealdu	N	Feld	5	apt+eng+fin+sme+wikt
 bealjeheapme	A	taub	3	eng+fin+wikt
 bealjehisvuohta	N	Taubheit	3	eng+fin+wikt
@@ -368,6 +398,7 @@ beallemas	N	Flachs	3	eng+fin+wikt
 beallečuokkis	N	Semikolon	3	fin+nob+wikt
 bealli	N	Seite	4	apt+eng+fin+wikt
 beallidanáigi	N	Halbwertszeit	3	fin+nob+wikt
+bealljecuozza	N	Trommelfell	3	fin+wikt+yso
 beallječikŋa	N	Ohrring	3	apt+fin+wikt
 beallji	N	Ohr	3	apt+eng+fin
 bealušteaddji	N	Verteidiger	3	eng+fin+wikt
@@ -389,6 +420,7 @@ beassi	N	Nest	4	apt+eng+fin+wikt
 beassážat	N	Ostern	3	apt+eng+fin
 beasti	N	Befreier	3	fin+nob+wikt
 beavdegirji	N	Protokoll	4	fin+nob+sme+wikt
+beavdetennis	N	Tischtennis	3	fin+wikt+yso
 beavdi	N	Tisch	3	apt+fin+sme
 beađbi	N	Schulterblatt	3	eng+fin+wikt
 beaŋka	N	Bank	5	eng+fin+nob+sme+wikt
@@ -430,6 +462,7 @@ bienalaš	A	detailliert	3	fin+nob+wikt
 biepmus	N	Essen	3	fin+sme+wikt
 bierdna	N	Bär	3	eng+fin+wikt
 bierggas	N	Gegenstand	3	apt+fin+wikt
+biergodáigi	N	Hackfleisch	3	fin+wikt+yso
 biergu	N	Fleisch	5	apt+eng+fin+nob+wikt
 bievval	N	Henker	3	eng+fin+wikt
 bievvalastit	V	köpfen	3	eng+fin+wikt
@@ -437,6 +470,7 @@ bihci	N	Reif, Raureif	3	eng+fin+wikt
 bihkka	N	Teer	3	eng+fin+wikt
 bihpar	N	Pfeffer	3	eng+fin+wikt
 bihppor	N	Pfeffer	3	eng+fin+wikt
+bihpporruohtas	N	Meerrettich	3	fin+wikt+yso
 bihttá	N	Bit, Stück	3	eng+nob+wikt
 bihttáspeallu	N	Puzzle	3	fin+nob+wikt
 biibal	N	Bibel	4	fin+nob+sme+wikt
@@ -444,6 +478,7 @@ biibbal	N	Bibel	5	apt+eng+fin+nob+sme+wikt
 biigá	N	Dienstmädchen	3	eng+fin+wikt
 biila	N	Auto	5	apt+eng+fin+nob+sme+wikt
 biilačoavdda	N	Autoschlüssel	3	eng+fin+nob
+biinnideapmi	N	Folter	3	fin+wikt+yso
 biinnidit	V	quälen, foltern	3	eng+fin+wikt
 biire	N	Kreis	4	apt+fin+sme+wikt
 biise	N	Kamin	3	eng+fin+wikt
@@ -454,12 +489,16 @@ bilkideaddji	N	Spötter	3	eng+fin+wikt
 bilkidit	V	verspotten	3	eng+fin+wikt
 binnudit	V	reduzieren	3	fin+nob+wikt
 binná	N	Bit	3	eng+nob+wikt
+biodiversitehta	N	Biodiversität	3	fin+wikt+yso
 biokemiija	N	Biochemie	3	fin+sme+wikt
 biologalaš	A	biologisch	3	eng+fin+wikt
 biologiija	N	Biologie	5	eng+fin+nob+sme+wikt
+biotohpa	N	Biotop	3	fin+wikt+yso
 bippal	N	Bibel	3	fin+sme+wikt
 biras	N	Umgebung	5	apt+eng+fin+nob+wikt
 birassuodjaleapmi	N	Umweltschutz	3	fin+nob+wikt
+birastahttin	N	Blockade	3	fin+wikt+yso
+birastus	N	Belagerung	3	fin+wikt+yso
 bircu	N	Würfel	5	apt+eng+fin+nob+wikt
 birgejupmi	N	Lebensunterhalt	3	apt+fin+wikt
 biro	N	Teufel	3	eng+nob+wikt
@@ -475,9 +514,11 @@ bissovašvuohta	N	Kontinuität	3	fin+nob+wikt
 bissul	A	dauerhaft, beständig	3	eng+fin+wikt
 bissusturrodat	N	Konstante	3	fin+nob+wikt
 bistevaš	A	permanent	3	fin+sme+wikt
+bistin	N	Dauer	3	fin+wikt+yso
 bistu	N	Dauer	3	fin+nob+wikt
 bisáneapmi	N	Stopp	3	fin+nob+wikt
 bivastat	N	Schweiß	3	eng+fin+wikt
+bivastuddan	N	Schwitzen	3	fin+wikt+yso
 bivdi	N	Jäger	4	apt+fin+sme+wikt
 bivdu	N	Jagd	3	apt+nob+wikt
 bivgi	N	Gerste	3	eng+fin+wikt
@@ -487,14 +528,17 @@ bivnnutvuohta	N	Popularität	3	fin+nob+wikt
 bivttas	N	Kleidung	3	apt+fin+wikt
 bivttasheŋgehat	N	Garderobe	3	eng+nob+wikt
 biđget	V	brechen	4	eng+fin+sme+wikt
+bleahkka	N	Tinte	3	eng+wikt+yso
 bliánta	N	Bleistift	4	apt+eng+fin+wikt
 blogga	N	Blog	4	fin+nob+sme+wikt
 blohkka	N	Block	3	nob+sme+wikt
 bláđđi	N	Blatt, Zeitung	3	eng+fin+wikt
 boadnji	N	Ehemann	3	eng+fin+nob
 boadnjá	N	Ehemann	4	eng+fin+nob+wikt
+boagus	N	Lachen	3	fin+wikt+yso
 boagán	N	Gurt, Gürtel	3	eng+fin+wikt
 boahkku	N	Pocken	3	eng+fin+wikt
+boahkuheapmi	N	Impfung	3	fin+wikt+yso
 boahtal	N	Flasche	5	eng+fin+nob+sme+wikt
 boahtin	N	Kommen	3	eng+fin+wikt
 boahtit	V	kommen	4	eng+fin+sme+wikt
@@ -504,11 +548,13 @@ boahtteáigi	N	Zukunft	5	apt+eng+fin+nob+wikt
 boahtteáigásaš	A	zukünftig	3	fin+nob+wikt
 boahtu	N	Einkommen	3	apt+nob+wikt
 boalddestit	V	brennen	3	fin+sme+wikt
+boaldinhávdádus	N	Feuerbestattung	3	fin+wikt+yso
 boaldinmuorra	N	Brennholz	3	apt+fin+wikt
 boaldinčuokkis	N	Brennpunkt	3	fin+sme+wikt
 boaldit	V	brennen	4	fin+nob+sme+wikt
 boaldámuš	N	Brennstoff	4	fin+nob+sme+wikt
 boallobeavdi	N	Tastatur	5	eng+fin+nob+sme+wikt
+boallogálla	N	Kohlrabi	3	fin+wikt+yso
 boallu	N	Knopf, Taste	3	fin+nob+wikt
 boalsttar	N	Kissen, Kopfkissen	3	eng+fin+wikt
 boaluhit	V	knopf	3	eng+nob+wikt
@@ -525,6 +571,7 @@ boaski	N	Knöchel	3	eng+fin+wikt
 boasta	N	Post	5	apt+eng+fin+sme+wikt
 boastagoarta	N	Postkarte	3	fin+sme+wikt
 boastamearka	N	Marke, Briefmarke	3	eng+fin+wikt
+boasttuvuohta	N	Unrecht	3	fin+wikt+yso
 boastut	Adv	falsch	4	apt+fin+nob+wikt
 boatka	N	Pause	3	fin+nob+wikt
 boazu	N	Rentier	3	apt+eng+fin
@@ -566,9 +613,13 @@ borgárvuohta	N	Staatsangehörigkeit	3	eng+fin+wikt
 borjjas	N	Segel	3	eng+fin+wikt
 borjjasfanas	N	Segelboot	3	fin+nob+wikt
 borramuš	N	Essen	5	apt+eng+fin+nob+sme+wikt
+borramušmirkkohus	N	Lebensmittelvergiftung	3	fin+wikt+yso
 borramušávnnas	N	Nährstoff	3	fin+nob+wikt
+borran	N	Essen	3	fin+wikt+yso
+borranlustu	N	Appetit	3	fin+wikt+yso
 borrat	V	essen	5	eng+fin+nob+sme+wikt
 borri	N	Ecke, Kante	3	apt+fin+wikt
+boršoviidni	N	Schaumwein	3	fin+wikt+yso
 boson	N	Lüfter, Ventilator	3	fin+nob+wikt
 bossut	V	blasen	3	eng+fin+wikt
 bossučolga	N	Qualle	3	eng+fin+wikt
@@ -577,6 +628,7 @@ botehtos	N	Bramburi, Erdapfel	3	eng+fin+wikt
 botnji	N	Spirale	3	fin+nob+wikt
 bovdehus	N	Einladung	3	fin+nob+wikt
 bovdet	V	einladen	3	fin+nob+wikt
+bođugávpi	N	Einzelhandel	3	fin+wikt+yso
 breahtta	N	Tablett	3	eng+fin+wikt
 breava	N	Brief	3	fin+nob+wikt
 brigáda	N	Brigade	4	eng+fin+sme+wikt
@@ -601,7 +653,9 @@ buhtisnieida	N	Jungfrau	3	eng+fin+wikt
 buhtistit	V	reinigen	5	eng+fin+nob+sme+wikt
 buhtisvuohta	N	Reinheit	4	fin+nob+sme+wikt
 buhttet	V	ersetzen	3	fin+nob+wikt
+buidodat	N	Adipositas	3	fin+wikt+yso
 buimman	N	Bummler	3	eng+fin+wikt
+buktin	N	Import	3	fin+wikt+yso
 buktit	V	bringen	3	eng+fin+wikt
 buktu	N	Import, Einfuhr	3	eng+fin+wikt
 bulljarakkis	N	Blase	3	eng+fin+wikt
@@ -648,8 +702,10 @@ buorre	A	gut	5	eng+fin+nob+sme+wikt
 buorre eahket	Phrase	guten Abend	3	eng+nob+wikt
 buorre idja	Phrase	gute Nacht	3	eng+nob+wikt
 buorre iđit	Phrase	guten Morgen	3	eng+nob+wikt
+buorredagolašvuohta	N	Wohltätigkeit	3	fin+wikt+yso
 buorredilli	N	Wohlfahrt	3	fin+nob+wikt
 buorremenolaš	A	höflich	3	fin+nob+wikt
+buorremenolašvuohta	N	Höflichkeit	3	fin+wikt+yso
 buorri	N	Gut	4	fin+nob+sme+wikt
 buorráneapmi	N	Erholung	3	fin+sme+wikt
 buorránit	V	heilen	3	eng+fin+wikt
@@ -660,6 +716,7 @@ buot	Adv	alle	3	fin+sme+wikt
 buot	Pron	alle	3	fin+sme+wikt
 buotbeallásaš	A	allgemein	3	fin+sme+wikt
 buotveagalaš	A	allmächtig, omnipotent	3	eng+fin+wikt
+buovjja	N	Weißwal	3	eng+fin+yso
 buozalmas	N	Krankheit	3	fin+nob+wikt
 buozalmasvuohta	N	Krankheit	3	fin+nob+wikt
 buozanvuohta	N	Krankheit	3	fin+nob+wikt
@@ -673,12 +730,14 @@ buresboahtin	N	Willkommen	3	fin+nob+wikt
 buresboahtán	A	willkommen	3	fin+sme+wikt
 buressivdnádus	N	Segen	3	apt+fin+wikt
 burke	N	Blechbüchse	3	eng+fin+wikt
+burru	N	Stier	3	fin+wikt+yso
 bursa	N	Brieftasche	3	eng+fin+wikt
 busegáhttu	N	Großkatze, Pantherinae	3	eng+fin+wikt
 busse	N	Bus	4	eng+fin+nob+wikt
 bussá	N	Katze	5	apt+eng+fin+nob+wikt
 bustávva	N	Buchstabe	4	apt+eng+fin+wikt
 buvda	N	Geschäft	3	eng+fin+wikt
+buvdasuolavuohta	N	Ladendiebstahl	3	fin+wikt+yso
 buvtta	N	Produkt	5	apt+eng+fin+nob+sme+wikt
 buvttadanmunni	N	Produktivität	4	fin+nob+sme+wikt
 buvttadeaddji	N	Produzent, Hersteller	3	apt+fin+wikt
@@ -693,13 +752,17 @@ byrokráhta	N	Bürokrat	3	fin+sme+wikt
 báberruhta	N	Banknote	3	fin+sme+wikt
 bábir	N	Papier	5	apt+eng+fin+nob+wikt
 báddi	N	Band, Schnur	3	fin+nob+wikt
+bággobargu	N	Zwangsarbeit	3	fin+wikt+yso
+bággolonisteapmi	N	Enteignung	3	fin+wikt+yso
 bággu	N	Zwang	4	apt+eng+nob+wikt
 báhkas	A	heiß	4	eng+fin+nob+wikt
 báhkin	N	Heide	3	eng+fin+wikt
+báhkinvuohta	N	Heidentum	3	fin+wikt+yso
 báhkka	N	Paket	4	eng+fin+nob+wikt
 báhkket	V	packen	3	fin+sme+wikt
 báhkkon	N	Gebot, Befehl	3	eng+fin+wikt
 báhppa	N	Priester	3	apt+fin+wikt
+báhppagoddi	N	Klerus	3	fin+wikt+yso
 báhpu	N	Bohne	3	eng+fin+wikt
 báhtareaddji	N	Flüchtling	3	eng+fin+wikt
 báhtareapmi	N	Flucht	4	eng+fin+nob+wikt
@@ -719,6 +782,7 @@ báissas	A	geschwollen	3	eng+fin+wikt
 báiste	N	Bratpfanne	3	eng+fin+wikt
 báitevaš	A	glänzend, reflektierend	3	eng+fin+wikt
 bákkolaš	A	obligatorisch	3	fin+sme+wikt
+báktegizzun	N	Bergsteigen	3	fin+wikt+yso
 bálbma	N	Palme	3	eng+fin+wikt
 bálddalagaid	Adv	nebeneinander	3	fin+nob+wikt
 bálddalas	A	parallel	3	fin+nob+wikt
@@ -754,8 +818,11 @@ bárroguhkkodat	N	Wellenlänge	3	fin+nob+wikt
 bárru	N	Welle, Wellen	3	eng+fin+wikt
 bárti	N	Pech, Unglück	3	eng+fin+wikt
 bártái	A	unglücklich	3	fin+nob+wikt
+báson	N	Posaune	3	fin+wikt+yso
 bássa	N	Bass	4	eng+fin+sme+wikt
 bátnedoavttir	N	Zahnarzt	3	eng+fin+wikt
+bátnedurdda	N	Zahnstein	3	nob+wikt+yso
+bátnegarra	N	Zahnschmelz	3	fin+wikt+yso
 bátnegusta	N	Zahnbürste	3	eng+fin+nob
 bátnesoallun	N	Zahnstocher	3	eng+fin+wikt
 bátni	N	Zahn	5	apt+eng+fin+nob+wikt
@@ -782,6 +849,7 @@ ceakkonjuolgat	A	senkrecht	3	fin+nob+wikt
 ceakkus	A	steil, senkrecht	3	eng+fin+wikt
 cealkit	V	sagen	4	eng+fin+nob+wikt
 cealkka	N	Satz	4	apt+fin+nob+wikt
+cealkkaoahppa	N	Syntax	3	fin+wikt+yso
 cearki	N	Becher	3	fin+nob+wikt
 ceavzin	N	Überleben	3	fin+nob+wikt
 ceavzit	V	überleben	3	fin+nob+wikt
@@ -789,6 +857,7 @@ cegget	V	schaffen, erstellen	3	eng+fin+wikt
 ciellan	N	Bellen, Gebell	3	eng+fin+wikt
 ciellat	V	bellen	3	eng+fin+wikt
 cissa	N	Urin	3	fin+nob+wikt
+civzzačoalli	N	Duodenum	3	fin+wikt+yso
 cizášfálli	N	Merlin	3	eng+fin+wikt
 cocktaila	N	Cocktail	3	fin+sme+wikt
 coggat	V	setzen	3	eng+fin+wikt
@@ -815,9 +884,11 @@ dahjege	CC	oder	3	nob+sme+wikt
 dahkamuš	N	Aufgabe	3	fin+nob+wikt
 dahkat	V	machen	4	eng+fin+sme+wikt
 dahkki	N	Täter	3	apt+fin+wikt
+dahkkivuoigatvuohta	N	Urheberrecht	3	fin+wikt+yso
 dahku	N	Tat, Aktion	3	apt+fin+wikt
 dahkujierbmi	N	künstliche Intelligenz	3	fin+nob+wikt
 dahpahat	N	Verstopfung	3	eng+fin+wikt
+dahpasivra	N	Salpetersäure	3	fin+wikt+yso
 dahppat	V	schließen	3	eng+nob+wikt
 dainnago	CC	weil	3	eng+fin+wikt
 dajaldat	N	Satz, Ausdruck	4	apt+eng+nob+wikt
@@ -885,6 +956,7 @@ deklarašuvdna	N	Deklaration	3	nob+sme+wikt
 dekoreret	V	dekorieren	3	fin+nob+wikt
 delegašuvdna	N	Delegation	4	eng+fin+sme+wikt
 delegeret	V	delegieren	3	eng+nob+sme
+demeansa	N	Demenz	3	fin+wikt+yso
 deminutiiva	N	Deminutiv, Diminutiv	3	eng+fin+wikt
 demokratiija	N	Demokratie	5	apt+eng+fin+nob+sme
 demokráhtalaš	A	demokratisch	3	fin+nob+wikt
@@ -909,6 +981,7 @@ diamehter	N	Diameter	3	fin+sme+wikt
 diamánta	N	Diamant	4	fin+nob+sme+wikt
 diaprojektor	N	Diaprojektor	3	fin+sme+wikt
 didaktihkka	N	Didaktik	3	nob+sme+wikt
+didnu	N	Feuerstein	3	eng+wikt+yso
 didákttalaš	A	didaktisch	3	fin+nob+wikt
 die	Adv	dort	4	eng+fin+nob+wikt
 diehppegálla	N	Karfiol, Blumenkohl	3	eng+fin+wikt
@@ -924,6 +997,7 @@ diehtu	N	Information	4	eng+fin+nob+wikt
 dielkogobbá	N	Marienkäfer	3	fin+nob+wikt
 dielku	N	Fleck	4	eng+fin+nob+wikt
 dienas	N	Einkommen	3	apt+nob+wikt
+dienasvearru	N	Einkommensteuer	3	fin+wikt+yso
 dieppe	Adv	dort	3	apt+eng+wikt
 dierbi	A	gedankenlos, unvorsichtig	3	eng+fin+wikt
 dievas	A	voll, vollständig	4	eng+fin+nob+wikt
@@ -942,6 +1016,7 @@ dieđiheaddji	N	Sprecher	3	eng+fin+wikt
 dieđus	Adv	natürlich, selbstverständlich	3	fin+nob+wikt
 dieđusge	Adv	natürlich, selbstverständlich	3	fin+nob+wikt
 dieđáhus	N	Bulletin, Nachricht	3	eng+fin+wikt
+difteriija	N	Diphtherie	3	fin+wikt+yso
 digaštallan	N	Debatte, Diskussion	3	fin+nob+wikt
 diggot	V	ordern, bestellen	3	eng+fin+wikt
 digitála	A	digital	4	fin+nob+sme+wikt
@@ -953,6 +1028,7 @@ diibmomearri	N	Zeit	3	fin+sme+wikt
 diibmoplána	N	Zeitplan	3	fin+sme+wikt
 diibmu	N	Uhr	5	apt+eng+fin+nob+wikt
 diibmá	Adv	letztes Jahr	3	apt+eng+nob
+diidaosku	N	Aberglaube	3	fin+wikt+yso
 diila	N	Karo, Ziegel	3	fin+nob+wikt
 dikkel	N	Karo	3	fin+nob+wikt
 dikta	N	Gedicht	4	apt+eng+fin+wikt
@@ -1011,6 +1087,7 @@ doaladupmi	N	Einstellung	3	fin+nob+wikt
 doalahit	V	halten, aufheben	3	fin+nob+wikt
 doallat	V	halten	3	eng+nob+wikt
 doalvi	N	Trab	3	eng+fin+wikt
+doalvun	N	Export	3	fin+wikt+yso
 doapma	N	Eile	3	fin+nob+wikt
 doapmat	V	beeilen, beschleunigen	3	fin+nob+wikt
 doaresluodda	N	Nebenstraße	3	fin+nob+wikt
@@ -1064,6 +1141,7 @@ dovdomearka	N	Merkmal	3	apt+fin+wikt
 dovdu	N	Gefühl	4	apt+fin+nob+wikt
 dovdát	V	erkennen, identifizieren	3	eng+fin+wikt
 doŋas	V	wasserdicht	3	eng+fin+wikt
+doŋgeribuvssat	N	Jeans	3	fin+wikt+yso
 dronnet	N	Dame	3	fin+nob+wikt
 drámá	N	Drama	3	fin+sme+wikt
 dubleahtta	N	Duplikat	3	fin+sme+wikt
@@ -1087,8 +1165,10 @@ duiska	A	deutsch	4	fin+nob+sme+wikt
 duiskalaš	A	deutsch	4	fin+nob+sme+wikt
 duiskalaš	N	Deutsch	4	fin+nob+sme+wikt
 duiskkagiella	N	Deutsch	4	eng+fin+sme+wikt
+duiskkaniehtti	N	Walnuss	3	fin+wikt+yso
 duldenčuokkis	N	Siedepunkt	3	fin+nob+wikt
 dulka	N	Dolmetscher	4	apt+eng+fin+wikt
+dulkon	N	Dolmetschen	3	eng+wikt+yso
 dulkot	V	interpretieren	4	eng+fin+sme+wikt
 dulppas	A	stumpf	3	eng+fin+wikt
 dulpái	A	stumpf	3	eng+fin+wikt
@@ -1125,6 +1205,7 @@ duovdda	N	Feld, Gebiet	3	fin+sme+wikt
 duođabearis	Adv	im Ernst, ernsthaft	3	eng+fin+wikt
 duođalaš	A	ernst, seriös	3	fin+nob+wikt
 duođalašvuohta	N	Realität	4	fin+nob+sme+wikt
+duođavuohki	N	Wahrscheinlichkeit	3	fin+wikt+yso
 duođašteaddji	N	Zeuge	3	eng+fin+wikt
 duođašteapmi	N	Dokumentation	4	apt+fin+nob+wikt
 duođaštus	N	Bestätigung	3	fin+nob+wikt
@@ -1143,6 +1224,7 @@ duvdit	V	unterstützung	4	eng+fin+nob+wikt
 duvvá	N	Taube	3	eng+fin+wikt
 duála	N	Dual	3	fin+sme+wikt
 duđavaš	A	zufrieden	3	fin+nob+wikt
+duđavašvuohta	N	Zufriedenheit	3	fin+wikt+yso
 dušše	Adv	nur	5	apt+eng+fin+nob+sme+wikt
 dušše fal	Adv	nur	3	nob+sme+wikt
 duššebeare	Adv	nur	3	fin+sme+wikt
@@ -1179,6 +1261,7 @@ dákti	N	Knochen	5	apt+eng+fin+nob+wikt
 dál	Adv	jetzt	5	apt+eng+fin+nob+wikt
 dálki	N	Wetter	5	apt+eng+fin+nob+sme+wikt
 dálkkas	N	Medizin, Medikament	4	eng+fin+nob+wikt
+dálkkasdieđa	N	Medizin	3	fin+wikt+yso
 dálkkodeapmi	N	Behandlung	3	fin+sme+wikt
 dálkkádat	N	Klima	5	apt+fin+nob+sme+wikt
 dálkkádatrievdan	N	Klimaveränderung	3	fin+nob+wikt
@@ -1221,6 +1304,7 @@ dássit	A	eben, level	3	eng+fin+wikt
 dássážii	Adv	bis jetzt	3	fin+nob+wikt
 dát	Pron	diese	4	eng+fin+nob+wikt
 dávda	N	Krankheit	5	apt+eng+fin+nob+wikt
+dávdi	N	Milz	3	fin+wikt+yso
 dávggas	A	elastisch	4	eng+fin+nob+wikt
 dávggasvuohta	N	Flexibilität	3	fin+nob+wikt
 dávgi	N	Bogen	3	eng+fin+wikt
@@ -1256,6 +1340,7 @@ eahpenjuolgat	A	indirekt	3	fin+nob+wikt
 eahpenormála	A	abnormal	3	fin+sme+wikt
 eahperealisttalaš	A	unrealistisch	3	fin+nob+wikt
 eahperehálaš	A	unfair, unehrlich	3	nob+sme+wikt
+eahpesihkarvuohta	N	Unsicherheit	3	fin+wikt+yso
 eahpeustitlaš	A	unfreundlich	3	fin+sme+wikt
 eahpevuoiggalaš	A	unfair	4	fin+nob+sme+wikt
 eahpečielggas	A	unklar	3	fin+sme+wikt
@@ -1278,8 +1363,10 @@ eallindilli	N	Lebenssituation	3	fin+nob+sme
 eallindáhkádus	N	Lebensversicherung	3	fin+nob+wikt
 eallindássi	N	Lebensstandard	3	fin+sme+wikt
 eallinfápmu	N	Lebenskraft	3	fin+sme+wikt
+eallingolut	N	Lebenshaltungskosten	3	fin+wikt+yso
 eallinguoibmelihtolaš	N	Partner	3	nob+sme+wikt
 eallinkvalitehta	N	Lebensqualität	3	nob+sme+wikt
+eallinláhki	N	Lebensqualität	3	fin+wikt+yso
 eallinvuohki	N	Lebensstil	4	eng+fin+nob+wikt
 eallináigi	N	Lebensdauer	3	fin+nob+wikt
 eallisilba	N	Quecksilber	4	eng+fin+nob+wikt
@@ -1297,15 +1384,18 @@ eamit	N	Frau	5	apt+eng+fin+nob+sme+wikt
 eammi	N	Frau, Ehefrau	3	fin+sme+wikt
 eana	N	Land	5	eng+fin+nob+sme+wikt
 eanabargi	N	Bauer	3	fin+sme+wikt
+eanabáhtarus	N	Exil	3	fin+wikt+yso
 eanadat	N	Gelände, Landschaft	3	fin+nob+wikt
 eanadieđa	N	Geografie	3	fin+nob+wikt
 eanadoalli	N	Bauer	3	fin+sme+wikt
 eanadoallu	N	Landwirtschaft	4	apt+fin+nob+wikt
+eanagássa	N	Erdgas	3	fin+wikt+yso
 eanamuorji	N	Erdbeere	4	apt+eng+fin+wikt
 eanan	N	Land	4	fin+nob+sme+wikt
 eanandoallu	N	Landwirtschaft	3	fin+nob+wikt
 eanaolju	N	Erdöl	3	fin+sme+wikt
 eanaspábba	N	Welt	3	fin+sme+wikt
+eanavuođđu	N	Boden	3	fin+wikt+yso
 eanačáhci	N	Grundwasser	3	fin+nob+wikt
 eandalii	Adv	absolut	3	fin+nob+wikt
 eanebuš	Adv	mehr	3	fin+sme+wikt
@@ -1338,6 +1428,7 @@ eatnandoallu	N	Landwirtschaft	3	fin+nob+wikt
 eatnandoarggástus	N	Erdbeben	3	fin+nob+wikt
 eatnanspábba	N	Welt	3	fin+sme+wikt
 eatnigiella	N	Muttersprache	4	apt+eng+fin+sme
+eatnimielki	N	Muttermilch	3	fin+wikt+yso
 eatnjehas	A	unangenehm	3	fin+nob+wikt
 eatnálaš	A	mütterlich	3	eng+fin+wikt
 eaŋgals	A	englisch	4	eng+nob+sme+wikt
@@ -1383,6 +1474,7 @@ elemeanta	N	Element	4	fin+nob+sme+wikt
 elfápmu	N	Elektrizität	3	fin+nob+wikt
 elliidgárdi	N	Zoo	3	fin+sme+wikt
 elrávdnji	N	Elektrizität	3	fin+nob+wikt
+empatiija	N	Empathie	3	fin+wikt+yso
 empiralaš	A	empirisch	3	fin+nob+wikt
 energiija	N	Energie	4	apt+fin+nob+wikt
 englándalaš	A	englisch	3	nob+sme+wikt
@@ -1399,13 +1491,20 @@ erohus	N	Unterschied	4	apt+fin+nob+wikt
 erotihkka	N	Erotik	3	fin+sme+wikt
 eske	Adv	eben, gerade	3	eng+fin+wikt
 espánnjalaš	A	spanisch	3	fin+nob+wikt
+essiiva	N	Essiv	3	fin+wikt+yso
+estetihkka	N	Ästhetik	3	fin+wikt+yso
 esttegiella	N	Estnisch	3	eng+fin+wikt
+etihkka	N	Ethik	3	fin+wikt+yso
 etikeahtta	N	Etikett	3	fin+sme+wikt
 etnalaš	A	ethnisch	3	fin+sme+wikt
 etnihkalaš	A	ethnisch	3	fin+sme+wikt
+etniidbeaivi	N	Muttertag	3	fin+wikt+yso
+etnologiija	N	Ethnologie	3	fin+wikt+yso
+ettet	N	Essig	3	eng+fin+yso
 etymologiija	N	Etymologie	3	fin+sme+wikt
 eufemisma	N	Euphemismus	4	eng+fin+sme+wikt
 euro	N	Euro	5	apt+eng+fin+nob+sme
+evakueren	N	Evakuierung	3	fin+wikt+yso
 evangelium	N	Evangelium	4	fin+nob+sme+wikt
 evolušuvdna	N	Evolution	4	fin+nob+sme+wikt
 evttohas	N	Kandidat	3	apt+fin+wikt
@@ -1418,6 +1517,7 @@ eŋgel	N	Engel	4	eng+fin+nob+wikt
 eŋgelas	A	englisch	4	eng+nob+sme+wikt
 eŋgelasgiella	N	Englisch	4	apt+fin+sme+wikt
 fabrihkka	N	Fabrik	5	eng+fin+nob+sme+wikt
+faggi	N	Haken	3	fin+wikt+yso
 fakulteahtta	N	Fakultät	4	fin+nob+sme+wikt
 fakultehta	N	Fakultät	5	apt+eng+fin+nob+sme+wikt
 fal	Adv	nur	3	apt+fin+wikt
@@ -1446,6 +1546,7 @@ fašisma	N	Faschismus	4	eng+fin+sme+wikt
 feaila	N	Fehler	4	apt+fin+nob+wikt
 fearga	N	Farbe	3	fin+nob+wikt
 fearán	N	Ereignis	3	fin+nob+wikt
+fearánasti	N	Abenteurer	3	fin+wikt+yso
 feasku	N	Handtasche	3	eng+fin+wikt
 feasta	N	Fest, Feier	4	eng+fin+sme+wikt
 feastasále	N	Festsaal	3	fin+sme+wikt
@@ -1460,6 +1561,7 @@ fidjol	N	Geige	3	fin+nob+wikt
 fidnomáhtolaš	A	professionell	3	nob+sme+wikt
 fidnoskuvla	N	Berufsschule	3	fin+nob+wikt
 fidnu	N	Beruf	5	apt+eng+fin+nob+wikt
+fierbmecuozza	N	Netzhaut	3	fin+wikt+yso
 fierbmi	N	Web, Netz	4	fin+nob+sme+wikt
 fierpmádat	N	Netzwerk	3	fin+nob+wikt
 fiervábuvri	N	Bootshaus	3	apt+fin+wikt
@@ -1469,7 +1571,9 @@ fievrridit	V	transportieren	3	fin+sme+wikt
 figgat	V	versuchen	3	eng+fin+wikt
 fihtolaš	A	intelligent	3	eng+fin+wikt
 fiila	N	Datei	3	fin+nob+wikt
+fijuvla	N	Violine	3	fin+wikt+yso
 fiktiiva	A	fiktiv	3	eng+fin+wikt
+fikšuvdna	N	Fiktion	3	fin+wikt+yso
 filateliija	N	Philatelie	3	fin+sme+wikt
 filbma	N	Film	5	apt+eng+fin+sme+wikt
 filbmanásti	N	Filmstar	3	fin+nob+wikt
@@ -1495,6 +1599,7 @@ foanda	N	Fonds	3	fin+sme+wikt
 foarbma	N	Form	3	fin+sme+wikt
 fokus	N	Fokus	4	apt+nob+sme+wikt
 fokuseren	N	Fokus	3	nob+sme+wikt
+fonetihkka	N	Phonetik	3	fin+wikt+yso
 fonologiija	N	Phonologie	3	fin+nob+wikt
 fonta	N	Font	3	fin+nob+wikt
 formalisma	N	Formalismus	3	eng+fin+sme
@@ -1507,6 +1612,7 @@ forum	N	Forum	4	apt+fin+sme+wikt
 fossiila	N	Fossil	3	fin+sme+wikt
 foto	N	Foto	3	fin+sme+wikt
 fotogovva	N	Foto	4	fin+nob+sme+wikt
+fotograferen	N	Fotografie	3	fin+wikt+yso
 fotograferet	V	fotografieren	3	fin+sme+wikt
 fotografiija	N	Foto	4	fin+nob+sme+wikt
 frekveansa	N	Frequenz, Häufigkeit	3	fin+sme+wikt
@@ -1548,9 +1654,11 @@ fuođar	N	Futter	3	eng+fin+wikt
 fuođđobivdu	N	Jagd	3	fin+nob+wikt
 fysihkka	N	Physik	5	eng+fin+nob+sme+wikt
 fysiologiija	N	Physiologie	3	nob+sme+wikt
+fysioterapiija	N	Physiotherapie	3	fin+wikt+yso
 fáddá	N	Motiv	3	eng+nob+wikt
 fága	N	Fach	3	apt+fin+wikt
 fággádit	V	raufen, ringen	3	eng+fin+wikt
+fáhkan	N	Schwertwal	3	fin+wikt+yso
 fáhkka	A	plötzlich	3	fin+sme+wikt
 fáhkka	Adv	plötzlich	4	fin+nob+sme+wikt
 fáhkkat	A	plötzlich	4	eng+fin+sme+wikt
@@ -1606,30 +1714,37 @@ galáksa	N	Galaxie	4	eng+fin+nob+wikt
 ganjal	N	Tränen	4	eng+fin+nob+wikt
 gapmu	N	Instinkt	4	eng+fin+nob+wikt
 garas	A	hart, stark	4	eng+fin+nob+wikt
+garasvuohta	N	Härte	3	fin+wikt+yso
 garnisovdna	N	Garnison	3	fin+sme+wikt
 garra	N	Schale	3	apt+fin+wikt
+garraláibi	N	Knäckebrot	3	fin+wikt+yso
 garrasit	Adv	hart	4	apt+fin+nob+wikt
 garraskearru	N	Festplatte	5	apt+eng+fin+nob+wikt
 garáša	N	Garage	4	fin+nob+sme+wikt
 gaskabeaivi	N	Mittag	3	fin+sme+wikt
 gaskabeaivvit	N	Mittag	3	fin+sme+wikt
+gaskabiđggiideapmi	N	Standardabweichung	3	fin+wikt+yso
 gaskaboddasaš	A	vorläufig	3	fin+nob+wikt
 gaskaboddosaš	A	flüchtig, temporär	3	eng+fin+wikt
 gaskaidja	N	Mitternacht	4	apt+eng+fin+wikt
+gaskaluohkká	N	Mittelschicht	3	fin+wikt+yso
 gaskamearálaš	A	durchschnittlich	3	fin+nob+wikt
 gaskaoapmi	N	Mittel, Instrument	3	fin+nob+wikt
 gaskariikkalaš	A	international	3	fin+sme+wikt
 gaskavahkku	N	Mittwoch	4	apt+eng+fin+nob
 gaskavuohta	N	Beziehung, Verhältnis	4	eng+fin+nob+wikt
+gaskaáigi	N	Mittelalter	3	fin+wikt+yso
 gaskaávnnas	N	Medium	3	fin+nob+wikt
 gaskii	Po	zwischen	3	eng+fin+nob
 gaskkas	Po	zwischen	3	fin+nob+wikt
 gaskkusteapmi	N	Vermittlung	3	apt+fin+wikt
 gaskoapmi	N	Mittel	3	eng+nob+wikt
 gassat	A	dick	3	fin+nob+wikt
+gassačoalli	N	Dickdarm	3	fin+wikt+yso
 gastit	V	niesen	3	eng+fin+wikt
 gasu	Po	dick	3	fin+nob+wikt
 gavja	N	Staub	3	eng+fin+nob
+gavjen	N	Bestäubung	3	fin+wikt+yso
 gazza	N	Fingernagel	4	apt+eng+fin+wikt
 gažadeaddji	N	Interviewer	3	fin+sme+wikt
 gažadeapmi	N	Interview	3	fin+sme+wikt
@@ -1641,6 +1756,7 @@ geafivuohta	N	Armut	3	fin+nob+wikt
 geahkat	V	insinuieren	3	eng+fin+wikt
 geahnoheapme	A	schwach	4	eng+fin+nob+wikt
 geahpas	A	leicht	3	fin+nob+wikt
+geahpesboalddáhat	N	Lungenentzündung	3	fin+wikt+yso
 geahpis	N	Lunge	3	eng+fin+nob
 geahppadit	Adv	leicht	3	fin+nob+wikt
 geahppasit	Adv	leicht	3	fin+nob+wikt
@@ -1656,6 +1772,7 @@ geahččalupmi	N	Test	3	fin+sme+wikt
 geahččanguovlu	N	Perspektive	3	fin+nob+wikt
 geahččat	V	suchen	3	eng+fin+wikt
 geahčči	N	Zuschauer	3	eng+fin+wikt
+geahčču	N	Überwachung	3	fin+wikt+yso
 geaidnu	N	Weg	4	apt+eng+fin+wikt
 geailu	N	Kegel	3	fin+nob+wikt
 gealbu	N	Befugnis, Kompetenz	3	eng+fin+wikt
@@ -1674,6 +1791,7 @@ gearjidit	V	betteln	3	eng+fin+wikt
 gearpmaš	N	Schlange	3	eng+fin+wikt
 gearra	N	Kelch, Pokal	3	eng+fin+wikt
 gearsi	N	Schnauze	3	eng+fin+wikt
+geassegurbbet	N	Zucchini	3	fin+wikt+yso
 geassejorggáldat	N	Sommersonnenwende	3	fin+nob+wikt
 geassemánnu	N	Juni	5	apt+eng+fin+nob+sme
 geasset	Adv	im Sommer	3	eng+fin+nob
@@ -1681,11 +1799,13 @@ geasseáigi	N	Sommerzeit	4	fin+nob+sme+wikt
 geassi	N	Sommer	5	apt+eng+fin+nob+sme+wikt
 geassit	Adv	im Sommer	3	apt+fin+nob
 geassit	V	ziehen	3	fin+nob+wikt
+geassu	N	Volumen	3	fin+wikt+yso
 geasuheaddji	A	attraktiv	3	fin+sme+wikt
 geasuheaddji	N	Attraktiv	3	fin+sme+wikt
 geatki	N	Vielfraß	3	apt+eng+fin
 geatnegasvuohta	N	Pflicht, Verpflichtung	3	fin+nob+wikt
 geavahanlakta	N	Benutzerschnittstelle	3	fin+nob+wikt
+geavahanvuoigatvuohta	N	Nießbrauch	3	fin+wikt+yso
 geavaheaddji	N	Benutzer	5	eng+fin+nob+sme+wikt
 geavaheapmi	N	Verwendung	3	apt+fin+wikt
 geavahit	V	benutzen, verwenden	3	eng+fin+wikt+käsin
@@ -1694,6 +1814,8 @@ geavatlaččat	Adv	praktisch	3	fin+nob+wikt
 geavatlaš	A	praktisch	3	fin+nob+wikt
 geavla	N	Jacke	3	eng+nob+wikt
 geavvat	V	aufsteigen	3	eng+fin+wikt
+geađgekoalla	N	Kohle	3	eng+wikt+yso
+geađgeáigi	N	Steinzeit	3	fin+wikt+yso
 geađgi	N	Stein	5	apt+eng+fin+nob+sme+wikt
 geađgái	A	steinig	3	eng+fin+wikt
 geaŧŧu	N	Wiege	3	eng+fin+wikt
@@ -1715,11 +1837,13 @@ gepárda	N	Gepard	3	nob+sme+wikt
 giddagas	N	Gefängnis	4	apt+fin+nob+wikt
 giddet	V	schließen	3	fin+nob+wikt
 gieddi	N	Feld	3	apt+fin+wikt
+giegir	N	Luftröhre	3	fin+wikt+yso
 giehta	N	Hand	5	apt+eng+fin+nob+sme+wikt
 giehtabáddi	N	Armband	4	fin+nob+sme+wikt
 giehtagiella	N	Zeichensprache	3	eng+nob+wikt
 giehtagirji	N	Handbuch	4	fin+nob+sme+wikt
 giehtaloahpu	N	Handfläche	3	fin+nob+wikt
+giehtaruhta	N	Anzahlung	3	fin+wikt+yso
 giehtaruohtas	N	Arm	3	eng+fin+wikt
 giehtaruovddit	N	Handschellen	3	fin+nob+wikt
 giehtaspábba	N	Handball	3	fin+nob+wikt
@@ -1738,8 +1862,10 @@ gielladutki	N	Sprachforscher	3	fin+nob+wikt
 giellaoahpalaš	A	grammatisch	3	fin+nob+wikt
 giellaoahppa	N	Grammatik	4	eng+fin+nob+wikt
 giellavuohki	N	Sprache	3	fin+sme+wikt
+gieragealddus	N	Oberflächenspannung	3	fin+wikt+yso
 gierdameahttun	A	ungeduldig	3	fin+nob+wikt
 gierdat	V	leiden, widerstehen	3	eng+fin+wikt
+gierdavašvuohta	N	Geduld	3	fin+wikt+yso
 gierdilvuohta	N	Toleranz	3	fin+nob+wikt
 gierdu	N	Kreis	3	fin+nob+wikt
 gierri	N	Knick	3	eng+fin+wikt
@@ -1748,6 +1874,7 @@ gievra	A	stark	4	eng+fin+nob+wikt
 gieđahallan	N	Behandlung	5	apt+fin+nob+sme+wikt
 gieđbmi	N	Kessel	3	eng+fin+wikt
 gihcci	N	Kitz, Gitzi	3	eng+fin+wikt
+gihládeapmi	N	Verlobung	3	fin+wikt+yso
 gihppu	N	Phrase	3	eng+fin+wikt
 gii	Pron	wer	3	eng+fin+wikt
 giitevašvuohta	N	Dankbarkeit	3	fin+sme+wikt
@@ -1773,12 +1900,14 @@ ginttal	N	Kerze	3	apt+eng+fin
 gipsa	N	Gips	4	fin+nob+sme+wikt
 girdi	N	Flugzeug	5	apt+eng+fin+nob+wikt
 girdihámman	N	Flughafen	3	fin+nob+wikt
+girdijođiheapmi	N	Flugverkehrskontrolle	3	fin+wikt+yso
 girdingieddi	N	Flughafen	3	fin+nob+wikt
 girdinmašiidna	N	Flugzeug	3	fin+nob+wikt
 girdit	V	fliegen	3	eng+fin+wikt
 girdišillju	N	Flughafen	4	fin+nob+sme+wikt
 girjegiella	N	Schriftsprache	3	fin+nob+wikt
 girjehildu	N	Bücherregal	3	eng+fin+wikt
+girjeluossa	N	Regenbogenforelle	3	fin+wikt+yso
 girjerádju	N	Bibliothek	5	eng+fin+nob+sme+wikt
 girjerájus	N	Bibliothek	3	fin+nob+wikt
 girječálli	N	Autor	4	fin+nob+sme+wikt
@@ -1804,6 +1933,7 @@ globálalaččat	Adv	weltweit	3	fin+sme+wikt
 glássa	N	Glas, Fenster	3	nob+sme+wikt
 glássalávdi	N	Fensterbrett	3	fin+nob+wikt
 go	CS	wenn	4	fin+nob+sme+wikt
+goahca	N	Reibung	3	fin+wikt+yso
 goahcat	V	bremsen	3	eng+fin+wikt
 goahti	N	Hütte	3	eng+sme+wikt
 goaidi	A	lachsrot, lachsrosa	3	eng+fin+wikt
@@ -1817,12 +1947,14 @@ goansta	N	Kunst	5	eng+fin+nob+sme+wikt
 goappaš	Pron	beides	3	eng+fin+nob
 goargŋut	V	klettern	3	eng+fin+wikt
 goarját	V	liegen	3	fin+nob+wikt
+goarrun	N	Nähen	3	fin+wikt+yso
 goarrut	V	nähen	3	eng+fin+wikt
 goarta	N	Karte	3	fin+sme+wikt
 goas	Adv	wenn	4	eng+nob+sme+wikt
 goasii	Adv	fast	4	eng+fin+nob+wikt
 goaski	N	Tante	4	apt+eng+fin+wikt
 goaskin	N	Adler	4	apt+eng+fin+wikt
+goaŧŧu	N	Gebärmutter	3	eng+fin+yso
 gobmi	N	Spuk, Erscheinung	3	eng+fin+wikt
 goddi	N	Mörder	3	eng+nob+wikt
 goddin	N	Töten	3	eng+fin+wikt
@@ -1838,6 +1970,7 @@ goiddas	A	dünn	3	fin+nob+wikt
 goikkis	A	arid, trocken	3	eng+fin+wikt
 goiku	N	Durst	3	eng+fin+wikt
 gokko	Adv	wo	3	nob+sme+wikt
+goksa	N	Disziplin	3	fin+wikt+yso
 gokte	Adv	wie	3	fin+nob+wikt
 gokčat	V	decken, schließen	4	eng+fin+nob+wikt
 golaheaddji	N	Verbraucher	3	fin+nob+wikt
@@ -1851,17 +1984,20 @@ golbmačiehka	N	Dreieck	3	fin+nob+wikt
 goldnat	V	verwelken	3	eng+fin+wikt
 golfa	N	Golf	3	fin+sme+wikt
 golggotmánnu	N	Oktober	5	apt+eng+fin+nob+sme+wikt
+gollan	N	Verschleiß	3	fin+wikt+yso
 golli	N	Gold	5	apt+eng+fin+nob+sme+wikt
 golláš	N	Pupille, Sehloch	3	eng+fin+wikt
 golmmas	N	Dreier	4	apt+eng+fin+wikt
 golmmačiegahas	N	Dreieck	3	fin+nob+wikt
 gomuvuohta	N	Weltraum	3	fin+nob+wikt
+gomát	N	Kater	3	fin+wikt+yso
 gonagas	N	König	5	apt+eng+fin+nob+wikt
 gonagasbárdni	N	Prinz	3	fin+nob+wikt
 gonagaslaš	A	royal, königlich	3	eng+fin+wikt
 gonagasnieida	N	Prinzessin, Königstochter	3	eng+fin+wikt
 gonagasriika	N	Reich	3	eng+fin+wikt
 gonagasváldi	N	Königschaft	3	fin+sme+wikt
+goppát	N	Käfer	3	fin+wikt+yso
 gorespábba	N	Basketball	3	fin+nob+wikt
 gorrelohku	N	Verhältnis	3	fin+nob+wikt
 gorri	N	Beziehung, Proportion	3	fin+nob+wikt
@@ -1905,10 +2041,12 @@ greikalaš	A	griechisch	3	fin+nob+wikt
 greikkagielalaš	A	griechisch	3	fin+sme+wikt
 greikkagiella	N	Griechisch	3	fin+nob+wikt
 grilla	N	Grill	3	fin+sme+wikt
+grossagávpi	N	Großhandel	3	fin+wikt+yso
 gráda	N	Grad	4	fin+nob+sme+wikt
 gráfalaš	A	grafisch	3	fin+nob+wikt
 grámma	N	Gramm	4	fin+nob+sme+wikt
 gráđđa	N	Grad	3	fin+nob+wikt
+gudnejahttin	N	Respekt	3	fin+wikt+yso
 gudni	N	Ehre	5	apt+eng+fin+nob+wikt
 guhkideapmi	N	Verlängerung	3	fin+nob+wikt
 guhkki	A	lang	4	eng+fin+nob+wikt
@@ -1932,7 +2070,9 @@ gumpe	N	Wolf	5	apt+eng+fin+sme+wikt
 guoddevaš	A	nachhaltig	3	fin+nob+wikt
 guoddu	N	Einstellung	3	fin+nob+wikt
 guoddá	N	Kissen, Matratze	3	eng+fin+wikt
+guoggomasráksá	N	Schilddrüse	3	fin+wikt+yso
 guohcagit	V	verrotten	3	eng+fin+wikt
+guohtun	N	Weide	3	fin+wikt+yso
 guoibmevuohta	N	Partnerschaft	3	eng+nob+sme
 guoibmi	N	Partner	5	apt+eng+fin+nob+sme+wikt
 guoimmuheapmi	N	Unterhaltung	3	fin+nob+wikt
@@ -1991,6 +2131,7 @@ guođohit	V	hüten	3	fin+sme+wikt
 guođđit	V	zurücklassen	3	eng+fin+wikt
 guppar	N	Kupfer	3	eng+fin+wikt
 gurastit	V	werfen	3	fin+nob+wikt
+gurbbet	N	Kürbis	3	fin+wikt+yso
 gurgadas	N	Zeile	3	eng+fin+wikt
 gurku	N	Kehle, Rachen	3	eng+fin+wikt
 gurra	N	Kluft	3	eng+fin+wikt
@@ -2003,6 +2144,7 @@ gutna	N	Asche	3	eng+fin+wikt
 gutnálaš	A	aufrichtig	3	eng+fin+wikt
 guvllolaš	A	regional	4	fin+nob+sme+wikt
 guvtteš	N	Zwei	3	eng+fin+wikt
+guvžá	N	Meerforelle	3	fin+wikt+yso
 guđahas	N	Würfel	3	fin+nob+wikt
 guđahasmehter	N	Kubikmeter	3	fin+nob+wikt
 guđat	A	sechste	3	eng+fin+wikt
@@ -2032,12 +2174,14 @@ gáigi	N	Narr, Dummkopf	3	eng+fin+wikt
 gáigá	N	Narr, Dummkopf	3	eng+fin+wikt
 gájanas	N	Echo	4	eng+fin+nob+wikt
 gákci	N	Acht	3	fin+sme+wikt
+gákkesmuorat	N	Webstuhl	3	fin+wikt+yso
 gálbi	N	Kalb	4	apt+eng+fin+wikt
 gáldokoda	N	Quelltext	3	fin+nob+wikt
 gáldu	N	Quelle, Ursprung	3	fin+nob+wikt
 gálgat	V	lösen	4	eng+fin+nob+wikt
 gálggan	N	Kamm	3	eng+fin+wikt
 gálgu	N	Frau	3	fin+nob+wikt
+gálkageađgi	N	Kalkstein	3	fin+wikt+yso
 gállis	N	Mann, Greis	3	fin+nob+wikt
 gállu	N	Stirn	3	eng+fin+wikt
 gálojeatni	N	Schwägerin	3	eng+fin+wikt
@@ -2065,12 +2209,14 @@ gáržžideapmi	N	Beschränkung	3	fin+nob+wikt
 gáržžidit	V	begrenzen	3	fin+sme+wikt
 gáržžádus	N	Beschränkung	3	fin+nob+wikt
 gássa	N	Gas	5	apt+eng+fin+nob+wikt
+gássi	N	Kolostrum	3	fin+wikt+yso
 gásta	N	Taufe	3	apt+fin+wikt
 gásttas	A	nass	3	eng+fin+wikt
 gávas	N	Gähnen	3	eng+fin+wikt
 gávcci	Num	acht	4	eng+fin+nob+wikt
 gávccinuppelogát	A	achtzehnte	3	eng+fin+wikt
 gávccát	A	achte	3	eng+fin+wikt
+gávildeapmi	N	Unterschlagung	3	fin+wikt+yso
 gávnnadeapmi	N	Sitzung, Verabredung	3	eng+fin+wikt
 gávnnas	N	Lachen, Gelächter	3	eng+fin+wikt
 gávnnit	N	Bettzeug	4	apt+fin+nob+wikt
@@ -2100,6 +2246,7 @@ heaboheapme	A	schamlos	3	eng+fin+wikt
 heabuš	N	Pferd	3	fin+nob+wikt
 headju	A	schlecht	4	eng+fin+nob+wikt
 heagga	N	Seele, Leben	3	eng+fin+wikt
+heaggadieđut	N	personenbezogene Daten	3	fin+wikt+yso
 heahkka	Adv	plötzlich	4	eng+nob+sme+wikt
 heahkkat	Adv	plötzlich	3	nob+sme+wikt
 heahpat	N	Scham, Schande	3	eng+fin+wikt
@@ -2146,6 +2293,7 @@ helbmo	N	Juwel, Perle	3	eng+fin+wikt
 helikopter	N	Helikopter	3	eng+fin+sme
 helloduorastat	N	Himmelfahrt	3	eng+fin+wikt
 helvet	N	Scheiße	3	eng+fin+wikt
+hemoglobiidna	N	Hämoglobin	3	fin+wikt+yso
 heroiidna	N	Heroin	3	fin+sme+wikt
 hervet	V	dekorieren	3	fin+nob+wikt
 heteronormatiiva	A	heteronormativ	3	fin+sme+wikt
@@ -2216,6 +2364,9 @@ hybrida	N	Hybrid	3	nob+sme+wikt
 hydrogena	N	Hydrogen	4	eng+fin+sme+wikt
 hyhtta	N	Hütte	4	fin+nob+sme+wikt
 hypnosa	N	Hypnose	3	fin+sme+wikt
+hypofysa	N	Hypophyse	3	fin+wikt+yso
+hysteriija	N	Hysterie	3	fin+wikt+yso
+hábmen	N	Design	3	fin+wikt+yso
 hádja	N	Geruch	4	eng+fin+nob+wikt
 hádjosit	V	abstürzen, nachgeben	3	eng+fin+wikt
 háhcci	N	Gabelung	3	eng+fin+wikt
@@ -2223,6 +2374,7 @@ háhkat	V	erhalten, erwerben	3	eng+fin+wikt
 háhppil	A	schnell	3	fin+nob+wikt
 háhtta	N	Hut	4	eng+fin+nob+wikt
 hálbi	A	billig	5	eng+fin+nob+sme+wikt
+hálbma	N	Stroh	3	fin+wikt+yso
 hálddahus	N	Verwaltung	4	apt+fin+nob+wikt
 hálddašeapmi	N	Verwaltung	4	apt+fin+nob+wikt
 hálddašit	V	beherrschen	3	fin+sme+wikt
@@ -2243,6 +2395,7 @@ hárdit	V	ärgern	3	eng+fin+wikt
 hárjehallan	N	Übung	4	apt+fin+nob+wikt
 hárjeheaddji	N	Trainer	4	apt+fin+sme+wikt
 hárjehus	N	Übung	3	fin+nob+wikt
+hárpá	N	Harfe	3	eng+wikt+yso
 hárve	Adv	selten	4	eng+fin+nob+wikt
 hárvenaš	A	selten	3	fin+nob+wikt
 hárvvit	Adv	selten	3	fin+nob+wikt
@@ -2294,6 +2447,8 @@ iige	V	und	3	fin+sme+wikt
 ikte	Adv	gestern	4	apt+eng+fin+nob
 ilbmat	V	erscheinen	3	eng+fin+wikt
 ilbmi	N	Welt	4	eng+fin+nob+wikt
+illasteapmi	N	Vergewaltigung	3	fin+wikt+yso
+illatiiva	N	Illativ	3	fin+wikt+yso
 illu	N	Freude	4	apt+fin+nob+wikt
 illá	Adv	kaum	3	eng+fin+wikt
 imaginára	A	imaginär	3	fin+sme+wikt
@@ -2318,7 +2473,9 @@ individuella	A	individuell	3	nob+sme+wikt
 individuála	A	individuell	4	fin+nob+sme+wikt
 individuálalaš	A	individuell	4	fin+nob+sme+wikt
 indiána	N	Indianer	3	apt+sme+wikt
+industrialiserejupmi	N	Industrialisierung	3	fin+wikt+yso
 industriija	N	Industrie	5	apt+eng+fin+nob+wikt
+inessiiva	N	Inessiv	3	fin+wikt+yso
 infanteriija	N	Infanterie	3	fin+sme+wikt
 infekšuvdna	N	Infektion	3	nob+sme+wikt
 infinitiiva	N	Infinitiv	5	eng+fin+nob+sme+wikt
@@ -2327,6 +2484,7 @@ informatihkka	N	Informatik	3	eng+sme+wikt
 informatiiva	A	informativ	3	fin+nob+wikt
 informašuvdna	N	Information	5	eng+fin+nob+sme+wikt
 infrastruktuvra	N	Infrastruktur	4	fin+nob+sme+wikt
+ingefeara	N	Ingwer	3	fin+wikt+yso
 initiatiiva	N	Initiative	4	eng+fin+sme+wikt
 innovatiiva	A	innovativ	3	fin+nob+wikt
 innovašuvdna	N	Innovation	5	eng+fin+nob+sme+wikt
@@ -2365,6 +2523,7 @@ investor	N	Investor	3	nob+sme+wikt
 inšenevra	N	Ingenieur	4	fin+nob+sme+wikt
 ipmi	N	Tante	3	eng+fin+wikt
 ipmil	N	Gott	4	apt+eng+fin+wikt
+ipmilbilkádus	N	Blasphemie	3	fin+wikt+yso
 ipmilbálvalus	N	Kirche, Gottesdienst	3	fin+sme+wikt
 ipmilmeahttun	A	gottlos	3	fin+sme+wikt
 ipmilvuohta	N	Göttlichkeit	3	fin+nob+wikt
@@ -2372,6 +2531,7 @@ ipmirdit	V	erkennen, verstehen	3	eng+fin+wikt
 ipmárdus	N	Verständnis	4	apt+fin+nob+wikt
 irgi	N	Bräutigam	4	apt+eng+fin+wikt
 ironalaš	A	ironisch	4	fin+nob+sme+wikt
+ironiija	N	Ironie	3	fin+wikt+yso
 ironiijalaš	A	ironisch	3	fin+sme+wikt
 isit	N	Mann, Ehemann	4	apt+fin+sme+wikt
 iskan	N	Test	4	fin+nob+sme+wikt
@@ -2440,10 +2600,13 @@ jeđđejeaddji	N	Tröster	3	eng+fin+wikt
 jeđđet	V	trost	3	fin+nob+wikt
 jidnii	A	laut	3	fin+nob+wikt
 jiehtanas	N	Riese	4	apt+eng+fin+wikt
+jiekta	N	Gicht	3	fin+wikt+yso
 jiekŋa	N	Eis	5	apt+eng+fin+nob+wikt
 jiekŋabadji	N	Eiszeit, Eiszeitalter	3	eng+fin+wikt
+jiekŋaguovža	N	Eisbär	3	eng+fin+yso
 jiekŋavárri	N	Eisberg	3	eng+fin+nob
 jiekŋaáigi	N	Eiszeit, Eiszeitalter	3	eng+fin+wikt
+jiekŋunčuokkis	N	Gefrierpunkt	3	fin+wikt+yso
 jiella	N	Zug, Luftzug	3	eng+fin+wikt
 jiellat	N	Liebling	4	eng+fin+nob+wikt
 jienastanvuoigatvuohta	N	Stimmrecht	3	fin+nob+wikt
@@ -2460,8 +2623,10 @@ jo	Adv	ja	4	apt+eng+nob+wikt
 joatkevašvuohta	N	Kontinuität	3	nob+sme+wikt
 joatkit	V	fortsetzen	3	fin+nob+wikt
 joatkkaoahppu	N	Weiterbildung	3	fin+nob+wikt
+joavdelasvuohta	N	Müßiggang	3	fin+wikt+yso
 joavku	N	Gruppe	4	fin+nob+sme+wikt
 jode	N	Iod, Jod	3	eng+fin+wikt
+jogurta	N	Joghurt	3	fin+wikt+yso
 johka	N	Fluss	4	apt+eng+fin+sme
 johtil	A	schnell	4	eng+fin+nob+wikt
 johtilit	Adv	schnell	4	apt+fin+nob+wikt
@@ -2485,10 +2650,12 @@ jorgaleapmi	N	Übersetzung	4	apt+fin+sme+wikt
 jorgalit	V	übersetzen	3	eng+fin+wikt
 jorgalus	N	Übersetzung	5	eng+fin+nob+sme+wikt
 jorggáldat	N	Wendepunkt	3	eng+fin+wikt
+jorggáldatjagit	N	Menopause	3	fin+wikt+yso
 jorgun	N	Übersetzung	3	fin+sme+wikt
 jorrat	V	drehen	3	eng+nob+wikt
 jos	CS	wenn	5	eng+fin+nob+sme+wikt
 jotkkolašvuohta	N	Kontinuität	4	fin+nob+sme+wikt
+journalisma	N	Journalismus	3	fin+wikt+yso
 journalista	N	Journalist	5	apt+fin+nob+sme+wikt
 journalisttalaš	A	journalistisch	3	fin+sme+wikt
 journála	N	Journal	3	fin+nob+sme
@@ -2510,6 +2677,7 @@ juhkat	V	trinken	4	eng+fin+sme+wikt
 juhkki	N	Säufer	3	apt+fin+wikt
 juksat	V	erreichen	3	eng+fin+wikt
 juksu	N	Schellfisch	3	apt+fin+wikt
+julbmivuohta	N	Grausamkeit	3	fin+wikt+yso
 julggaštus	N	Erklärung	4	apt+fin+nob+wikt
 julii	N	Juli	4	eng+fin+sme+wikt
 julmmut	A	grob	3	eng+fin+wikt
@@ -2533,18 +2701,21 @@ juohku	N	Teilung, Verteilung	3	eng+fin+wikt
 juohkáseapmi	N	Distribution	3	fin+sme+wikt
 juolgeláhpi	N	Fuß	3	eng+fin+wikt
 juolgesuorbma	N	Zeh, Zehe	3	eng+fin+wikt
+juolgeveahka	N	Infanterie	3	fin+wikt+yso
 juolgi	N	Fuß	4	eng+fin+nob+wikt
 juolgái	A	langbeinig	3	eng+fin+wikt
 juomit	N	Zwilling	3	fin+nob+wikt
 juorrudit	V	schwatzen	3	eng+fin+wikt
 juos	CS	wenn	3	fin+sme+wikt
 juovlamánnu	N	Dezember	5	apt+eng+fin+nob+wikt
+juovlanásti	N	Weihnachtsstern	3	fin+wikt+yso
 juovlaskeaŋka	N	Weihnachtsgeschenk	3	apt+fin+wikt
 juovlastállu	N	Weihnachtsmann	3	apt+fin+wikt
 juovllat	N	Weihnachten	3	apt+eng+fin
 juoŋas	A	undicht	3	eng+fin+wikt
 jurdda	N	Idee	5	apt+eng+fin+nob+sme+wikt
 jurddahit	V	denken, überlegen	3	fin+nob+wikt
+jurddarávdnji	N	Bewusstseinsstrom	3	fin+wikt+yso
 jurddašaddat	V	überlegen	3	fin+sme+wikt
 jurddašeapmi	N	Nachdenken	3	apt+fin+wikt
 jurddašit	V	denken, überlegen	4	eng+fin+nob+wikt
@@ -2572,6 +2743,7 @@ jámolaš	A	tödlich, sterblich	3	eng+nob+wikt
 jándor	N	Tag	4	apt+nob+sme+wikt
 jánovár	N	Januar	3	fin+sme+wikt
 jápmin	N	Tot, Tod	3	nob+sme+wikt
+jápminlohku	N	Mortalität	3	fin+wikt+yso
 jápminráŋggáštus	N	Todesstrafe	3	fin+nob+wikt
 jápmit	V	sterben	3	eng+fin+nob
 jápmu	N	Tod	3	fin+sme+wikt
@@ -2608,6 +2780,7 @@ kapitalisma	N	Kapitalismus	5	eng+fin+nob+sme+wikt
 kapitalista	N	Kapitalist	4	eng+fin+sme+wikt
 kapitála	N	Kapital	4	eng+fin+sme+wikt
 kapteaidna	N	Kapitän	3	fin+sme+wikt
+karantena	N	Quarantäne	3	fin+wikt+yso
 karbona	N	Kohlenstoff	3	eng+nob+wikt
 kardinála	N	Kardinal	3	fin+sme+wikt
 karosseriija	N	Karosserie	3	fin+sme+wikt
@@ -2620,10 +2793,12 @@ kategoriija	N	Kategorie	5	apt+fin+nob+sme+wikt
 kausatiiva	N	Kausativ	3	fin+sme+wikt
 keaisár	N	Kaiser, Imperator	3	eng+fin+wikt
 keallir	N	Keller	5	eng+fin+nob+sme+wikt
+keliakiija	N	Zöliakie	3	fin+wikt+yso
 kemiija	N	Chemie	4	fin+nob+sme+wikt
 keyboard	N	Keyboard	3	nob+sme+wikt
 keyboarda	N	Keyboard	3	nob+sme+wikt
 kievkkan	N	Küche	4	eng+fin+nob+wikt
+kiinnágálla	N	Chinakohl	3	fin+wikt+yso
 kilo	N	Kilo	4	apt+eng+fin+wikt
 kilográmma	N	Kilogramm	3	fin+nob+wikt
 kilomehter	N	Kilometer	5	apt+eng+fin+nob+sme
@@ -2653,6 +2828,7 @@ koffeiidna	N	Koffein	3	nob+sme+wikt
 kognitiiva	A	kognitiv	3	fin+nob+wikt
 kohkket	V	kochen	3	fin+sme+wikt
 kohppa	N	Tasse, Becher	3	apt+eng+wikt
+kolesterola	N	Cholesterin	3	fin+wikt+yso
 kollega	N	Kollege	3	fin+nob+wikt
 kollektiiva	A	kollektiv	3	fin+sme+wikt
 kollektiiva	N	Kollektiv	4	eng+fin+sme+wikt
@@ -2691,6 +2867,7 @@ konjunkšuvdna	N	Konjunktion	4	eng+fin+sme+wikt
 konklušuvdna	N	Schlussfolgerung	3	eng+fin+wikt
 konkrehta	A	konkret	3	fin+nob+wikt
 konkrehtalaš	A	konkret	3	fin+nob+wikt
+konkursa	N	Bankrott	3	fin+wikt+yso
 konnotašuvdna	N	Konnotation	3	fin+sme+wikt
 konseapta	N	Konzept	4	fin+nob+sme+wikt
 konsearta	N	Konzert	4	apt+fin+sme+wikt
@@ -2721,6 +2898,8 @@ korealaš	A	koreanisch	3	fin+nob+wikt
 korona	N	Korona	4	apt+nob+sme+wikt
 korrelašuvdna	N	Korrelation	3	fin+sme+wikt
 korrespondeanta	N	Korrespondent	3	fin+sme+wikt
+korrošuvdna	N	Korrosion	3	fin+sme+yso
+korrupšuvdna	N	Korruption	3	fin+sme+yso
 korta	N	Karte	3	fin+sme+wikt
 korállaoahci	N	Korallenriff	3	fin+nob+wikt
 kosmetihkka	N	Kosmetik	3	nob+sme+wikt
@@ -2773,6 +2952,7 @@ kvantitatiiva	A	quantitativ	4	eng+fin+sme+wikt
 kvantitatiivvalaš	A	quantitativ	3	fin+sme+wikt
 kvantiteahtta	N	Quantität	3	fin+sme+wikt
 kvarteahtta	N	Quartett	3	eng+fin+wikt
+kvárca	N	Quarz	3	eng+fin+yso
 kyrillalaš	A	kyrillisch	4	eng+fin+sme+wikt
 kábel	N	Kabel	4	fin+nob+sme+wikt
 kádja	N	Kai	3	fin+nob+wikt
@@ -2795,21 +2975,26 @@ lahka	Adv	in der Nähe	4	eng+fin+nob+wikt
 lahkasiin	Adv	in der Nähe	3	fin+sme+wikt
 lahkosis	Adv	in der Nähe	3	fin+nob+wikt
 lahttu	N	Mitglied	4	apt+eng+fin+wikt
+lahttuvuohta	N	Mitgliedschaft	3	fin+wikt+yso
 laigat	V	lösen	3	fin+nob+wikt
 laksi	N	Tau	3	eng+fin+wikt
 laktit	V	verbinden, anschließen	3	eng+fin+wikt
+laktosa	N	Lactose	3	fin+wikt+yso
 lanjadat	N	Wohnung	3	fin+nob+wikt
 lasihit	V	hinzufügen, vergrößern	3	fin+nob+wikt
 lasseárvu	N	Mehrwert	3	fin+nob+wikt
 lassi	N	Extra, Zusatz	3	apt+eng+fin
 lassáneapmi	N	Zusatz, Erhöhung	3	apt+fin+wikt
 lasta	N	Blatt	3	eng+fin+wikt
+lastagálla	N	Grünkohl	3	fin+wikt+yso
 lasáhus	N	Zusatz, Erhöhung	3	apt+fin+wikt
 latiinnalaš	A	lateinisch	3	eng+fin+wikt
 latnja	N	Zimmer	5	apt+eng+fin+sme+wikt
 latviagiella	N	Lettisch	3	nob+sme+wikt
 latvialaš	A	lettisch	3	nob+sme+wikt
+lavdnji	N	Torf	3	fin+wikt+yso
 lađastallan	N	Analyse	3	nob+sme+wikt
+lađasvuolši	N	Arthritis	3	fin+wikt+yso
 leadji	N	Stapel	3	fin+nob+wikt
 leahkastit	V	öffnen	3	fin+nob+wikt
 leahkit	V	sein	3	fin+nob+wikt
@@ -2830,9 +3015,11 @@ leavvat	V	verbreiten	3	eng+fin+wikt
 ledjon	N	Löwe	4	eng+fin+nob+wikt
 legitimitehta	N	Legitimität	3	eng+sme+wikt
 leháhit	V	fluchen	3	eng+fin+wikt
+leivvošfálli	N	Baumfalke	3	fin+wikt+yso
 lekšuvdna	N	Lektion	3	fin+sme+wikt
 leopárda	N	Leopard	4	fin+nob+sme+wikt
 lesba	N	Lesbisch	3	eng+fin+wikt
+leukemiija	N	Leukämie	3	fin+wikt+yso
 liberalisma	N	Liberalismus	3	eng+sme+wikt
 liberála	A	liberal	4	eng+fin+nob+wikt
 liekkadit	V	heizen, erhitzen	3	eng+fin+wikt
@@ -2845,6 +3032,7 @@ liepma	N	Brühe	3	eng+fin+wikt
 lietuvagiella	N	Litauisch	3	nob+sme+wikt
 lietuvalaš	A	litauisch	3	nob+sme+wikt
 lievla	N	Dampf	4	eng+fin+nob+wikt
+lieđđegavja	N	Pollen	3	fin+wikt+yso
 lieđđi	N	Blume	5	apt+eng+fin+nob+wikt
 lieđđun	N	Blüte, Blühen	3	eng+fin+wikt
 lieđđut	V	blume, blühen	3	eng+nob+wikt
@@ -2868,9 +3056,11 @@ lihtter	N	Liter	4	eng+fin+sme+wikt
 lihtti	N	Behälter	3	apt+fin+wikt
 lihttu	N	Pakt	3	fin+nob+wikt
 liiba	N	Chance	3	fin+nob+wikt
+liigedeaddu	N	Übergewicht	3	fin+wikt+yso
 liiggálaš	A	speziell, überflüssig	3	eng+fin+wikt
 liiggástallat	V	übertreiben	3	fin+nob+wikt
 liika	N	Leiche	3	eng+fin+wikt
+liikeboras	N	Hautkrebs	3	fin+wikt+yso
 liiki	N	Haut	3	eng+fin+wikt
 liikká	Adv	trotzdem	3	apt+nob+wikt
 liikot	V	mögen	4	apt+eng+fin+wikt
@@ -2905,6 +3095,7 @@ loapmi	N	Lücke, Leerstelle	3	eng+fin+wikt
 loarffas	A	struppig	3	eng+fin+wikt
 loatna	N	Kredit, Darlehen	3	apt+sme+wikt
 loavdit	V	decken	3	eng+nob+wikt
+loddedieđa	N	Ornithologie	3	fin+wikt+yso
 lodderáidalas	N	Milchstraße	3	fin+nob+wikt
 loddi	N	Vogel	5	apt+eng+fin+nob+wikt
 lodji	A	ruhig	3	eng+nob+wikt
@@ -2916,6 +3107,7 @@ logeš	N	Zehner	4	eng+fin+nob+wikt
 logi	Num	zehn, zehner	3	eng+fin+nob
 logihkka	N	Logik	4	fin+nob+sme+wikt
 logijahki	N	Dekade	3	eng+fin+wikt
+logistihkka	N	Logistik	3	sme+wikt+yso
 logo	N	Logo	5	apt+fin+nob+sme+wikt
 lohkamuš	N	Lesen, Lesestoff	3	fin+sme+wikt
 lohkan	N	Lesen	5	apt+fin+nob+sme+wikt
@@ -2929,6 +3121,7 @@ lohpidit	V	verheißen, garantieren	3	eng+fin+wikt
 lohpádus	N	Versprechen	3	apt+fin+wikt
 lohti	N	Keil	3	eng+fin+wikt
 lokaliseret	V	lokalisieren	3	fin+nob+wikt
+lokatiiva	N	Lokativ	3	nob+sme+yso
 lokomotiiva	N	Lokomotive	3	eng+fin+wikt
 loktanit	V	steigen	3	fin+sme+wikt
 loktat	V	aufsteigen	3	eng+fin+wikt
@@ -2947,6 +3140,7 @@ lotteriija	N	Lotterie	3	nob+sme+wikt
 lovpet	V	abhauen, weglaufen	3	eng+fin+wikt
 lubma	N	Tasche	3	eng+fin+wikt
 luhteránalaš	A	lutherisch	4	eng+fin+nob+wikt
+luhčadávda	N	Durchfall	3	fin+wikt+yso
 luksus	N	Luxus	3	fin+nob+wikt
 luktui	A	launisch, kapriziös	3	eng+fin+wikt
 lullebiegga	N	Südwind	3	fin+sme+wikt
@@ -2973,6 +3167,7 @@ luoitu	N	Berechnung	4	eng+fin+nob+wikt
 luokta	N	Golf	3	eng+fin+wikt
 luomusvuohta	N	Freiheit	3	fin+sme+wikt
 luonddudieđa	N	Naturwissenschaft	3	eng+fin+nob
+luonddudilli	N	Naturzustand	3	fin+wikt+yso
 luonddugáhtten	N	Naturschutz	3	fin+nob+wikt
 luondduláhka	N	Naturgesetz	3	fin+nob+wikt
 luonddumeahcci	N	Naturreservat	3	apt+sme+wikt
@@ -2988,6 +3183,7 @@ luotni	N	Mist, Müll	3	eng+fin+wikt
 luovus	A	lose	3	eng+fin+wikt
 luovvanit	V	lösen	3	fin+nob+wikt
 luođđa	N	Kugel	3	fin+nob+wikt
+lupmu	N	Pflaume	3	fin+wikt+yso
 lustu	N	Lust	3	fin+sme+wikt
 luvvet	V	lösen	3	fin+nob+wikt
 luđolašvuohta	N	Freiheit	3	fin+nob+wikt
@@ -3001,11 +3197,14 @@ lágideaddji	N	Organisator	3	fin+nob+wikt
 lágádus	N	Verlag	3	apt+fin+wikt
 láhji	N	Geschenk	3	eng+nob+wikt
 láhka	N	Gesetz	5	apt+eng+fin+nob+wikt
+láhkaásaheapmi	N	Gesetzgebung	3	fin+wikt+yso
 láhkaásahus	N	Vorschrift	3	apt+fin+wikt
 láhki	N	Art	4	apt+fin+nob+wikt
 láhppit	V	verlieren	4	eng+fin+nob+wikt
+láhtospálfu	N	Rauchschwalbe	3	fin+wikt+yso
 láhttenvuohki	N	Verhalten	3	fin+nob+wikt
 láhtti	N	Boden	4	apt+eng+fin+wikt
+láhttu	N	Loipe	3	apt+wikt+yso
 láhtu	N	Stadel, Scheune	3	eng+fin+wikt
 láhčit	V	organisieren	3	eng+fin+wikt
 láibbohat	N	Bäckerei	3	apt+fin+wikt
@@ -3014,11 +3213,14 @@ láibu	N	Bäcker	3	eng+fin+wikt
 láidehus	N	Einführung	3	fin+nob+wikt
 láigu	N	Miete	3	apt+fin+wikt
 láiki	A	lustlos	3	eng+fin+wikt
+láikivuohta	N	Faulheit	3	fin+wikt+yso
 láikkástallat	V	faulenzen, Däumchen drehen	3	eng+fin+wikt
 láirá	N	Ton	3	eng+fin+wikt
 láitit	V	beschimpfen, ausschimpfen	3	eng+fin+wikt
 láittas	A	langweilig	3	eng+fin+wikt
 láivi	A	schwach	3	fin+nob+wikt
+lákca	N	Sahne	3	eng+fin+yso
+lákcajiekŋa	N	Speiseeis	3	eng+fin+yso
 lámpu	N	Lampe	3	nob+sme+wikt
 lámpá	N	Lampe	3	nob+sme+wikt
 láppis	N	Lamm	3	eng+fin+wikt
@@ -3046,11 +3248,13 @@ lávlu	N	Sänger, Vokalist	3	eng+fin+wikt
 lávlun	N	Singen	3	apt+fin+wikt
 lávlut	V	singen	3	eng+fin+nob
 lávttas	N	Feuchtigkeit	3	fin+nob+wikt
+lávttasvuohta	N	Feuchtigkeit	3	fin+wikt+yso
 lávvi	N	Freund	3	fin+nob+wikt
 lávvordat	N	Samstag	5	apt+eng+fin+nob+wikt
 lává	N	Lava	3	fin+sme+wikt
 láđasmánnu	N	Vollmond	3	fin+nob+wikt
 magihkalaš	A	magisch	3	fin+nob+wikt
+magiija	N	Magie	3	fin+wikt+yso
 magneahtta	N	Magnet	4	fin+nob+sme+wikt
 magnehta	N	Magnet	5	eng+fin+nob+sme+wikt
 magnetisma	N	Magnetismus	3	eng+sme+wikt
@@ -3074,8 +3278,10 @@ manahit	V	verlieren	3	fin+nob+wikt
 mandariidna	N	Mandarin	3	fin+sme+wikt
 mandáhta	N	Mandat	5	apt+fin+nob+sme+wikt
 mandáhtta	N	Mandat	4	fin+nob+sme+wikt
+maniija	N	Manie	3	fin+wikt+yso
 manin	Adv	warum	5	apt+eng+fin+nob+wikt
 mannan	A	zuletzt	3	eng+fin+wikt
+mannanáigi	N	Vergangenheit	3	fin+wikt+yso
 mannat	V	gehen	4	eng+fin+sme+wikt
 manne	Adv	warum	5	apt+eng+fin+nob+wikt
 mannes	Adv	warum	3	fin+nob+wikt
@@ -3087,6 +3293,7 @@ maraton	N	Marathon	3	fin+nob+wikt
 margariidna	N	Margarine	3	fin+sme+wikt
 marginála	A	marginal	3	fin+nob+sme
 mariidna	N	Marine	3	nob+sme+wikt
+marsipána	N	Marzipan	3	fin+wikt+yso
 maskeret	V	maskieren	3	fin+sme+wikt
 massin	N	Verlust	3	fin+nob+wikt
 massit	V	verlieren	4	eng+fin+nob+wikt
@@ -3100,6 +3307,7 @@ maŋimus	A	zuletzt	4	eng+fin+nob+wikt
 maŋimus	Adv	zuletzt	3	fin+nob+wikt
 maŋos	Adv	zurück, rückwärts	3	eng+sme+wikt
 maŋábeallai	Po	nach	3	fin+sme+wikt
+maŋŋebuoidi	N	Mastdarm	3	fin+wikt+yso
 maŋŋebárga	N	Dienstag	4	apt+eng+fin+nob
 maŋŋel	Adv	nach	4	fin+nob+sme+wikt
 maŋŋel	Po	nach	4	fin+nob+sme+wikt
@@ -3117,10 +3325,12 @@ maŋŋálagaid	Adv	nacheinander	3	fin+nob+wikt
 mašiidna	N	Maschine	4	apt+eng+sme+wikt
 meaddádus	N	Fehler	3	fin+nob+wikt
 meahccedoallu	N	Waldbau	3	fin+nob+wikt
+meahccespiidni	N	Wildschwein	3	fin+wikt+yso
 meahcci	N	Wild, Wildnis	3	eng+fin+wikt
 meahkut	V	blöken	3	eng+fin+wikt
 meallu	N	Schleife	3	eng+fin+wikt
 meannudeapmi	N	Behandlung	4	fin+nob+sme+wikt
+mearasáiva	N	Brackwasser	3	fin+wikt+yso
 mearka	N	Signal, Zeichen	4	eng+fin+nob+wikt
 mearkadit	V	abhaken, anhaken	3	eng+fin+wikt
 mearkkalaš	A	bemerkenswert	3	eng+fin+wikt
@@ -3129,8 +3339,12 @@ mearkkašupmi	N	Bedeutung	4	apt+fin+nob+wikt
 mearra	N	Meer	5	apt+eng+fin+nob+sme
 mearraalmmái	N	Seemann	3	fin+nob+wikt
 mearrabivdu	N	Fischerei	4	apt+fin+sme+wikt
+mearragoaskin	N	Seeadler	3	eng+fin+yso
 mearragáddi	N	Strand	3	fin+sme+wikt
+mearragáhčči	N	Bernstein	3	fin+wikt+yso
+mearrajohtin	N	Schifffahrt	3	fin+wikt+yso
 mearraolmmái	N	Seemann	3	fin+nob+wikt
+mearrasálti	N	Meersalz	3	fin+wikt+yso
 mearrat	V	in Rechnung stellen	3	eng+fin+wikt
 mearračáhci	N	Meerwasser	3	fin+nob+wikt
 mearreáigi	N	Frist	3	fin+sme+wikt
@@ -3161,7 +3375,9 @@ menestupmi	N	Erfolg	3	fin+sme+wikt
 menestus	N	Erfolg	4	fin+nob+sme+wikt
 meridiána	N	Meridian	3	fin+sme+wikt
 meroštus	N	Definition	3	nob+sme+wikt
+messet	N	Messing	3	fin+wikt+yso
 metafora	N	Metapher	3	fin+nob+wikt
+metafysihkka	N	Metaphysik	3	fin+wikt+yso
 meteora	N	Meteor	4	fin+nob+sme+wikt
 meteorologiija	N	Meteorologie	3	fin+sme+wikt
 metoda	N	Methode	5	apt+fin+nob+sme+wikt
@@ -3178,6 +3394,8 @@ mielddus	N	Anlage, Zusatz	3	fin+nob+wikt
 mielde	Adv	mit	4	apt+fin+nob+wikt
 mielde	Po	mit, nach	4	eng+fin+nob+wikt
 mielga	N	Sternum, Brustbein	3	eng+fin+wikt
+mielgadákti	N	Brustbein	3	fin+wikt+yso
+mielkesivra	N	Milchsäure	3	fin+wikt+yso
 mielki	N	Milch	4	apt+eng+fin+nob
 miella	N	Sinn	4	apt+nob+sme+wikt
 miellagiddevaš	A	interessant	3	fin+nob+wikt
@@ -3195,6 +3413,7 @@ mievkkis	A	weich	3	fin+nob+wikt
 mievri	N	Dachs	3	eng+fin+wikt
 mievžanstuollu	N	Sessel	3	fin+nob+wikt
 mieđáhus	N	Zustimmung	3	eng+fin+wikt
+mihtideapmi	N	Messung	3	fin+wikt+yso
 mihtidit	V	messen	3	fin+nob+wikt
 mihttomearri	N	Ziel	3	apt+fin+wikt
 mii	Pron	welcher	3	fin+nob+wikt
@@ -3216,6 +3435,7 @@ millilihtter	N	Milliliter	4	fin+nob+sme+wikt
 millimehter	N	Millimeter	4	fin+nob+sme+wikt
 millu	N	Mühle	3	eng+fin+wikt
 minerála	N	Mineral	5	apt+fin+nob+sme+wikt
+minerálačáhci	N	Mineralwasser	3	fin+wikt+yso
 minimála	A	minimal	3	fin+nob+wikt
 minister	N	Minister	3	fin+sme+wikt
 ministtar	N	Minister	5	apt+eng+fin+nob+sme+wikt
@@ -3284,6 +3504,7 @@ motivašuvdna	N	Motivation	5	eng+fin+nob+sme+wikt
 movt	Adv	wie	5	apt+eng+fin+nob+sme+wikt
 movttiidahttit	V	inspirieren	3	fin+sme+wikt
 mođđi	N	Schlamm	3	eng+fin+wikt
+mudden	N	Rationierung	3	fin+wikt+yso
 muddet	V	korrigieren	3	fin+nob+wikt
 muddu	N	Phase	3	fin+nob+wikt
 mugga	N	Kanne	3	eng+fin+wikt
@@ -3296,6 +3517,7 @@ muhtumat	Pron	einige	3	fin+sme+wikt
 muhtumin	Adv	manchmal	3	apt+fin+wikt
 muinna	Pron	mit	3	fin+sme+wikt
 muitaleaddji	N	Erzähler	5	apt+eng+fin+nob+wikt
+muitaleapmi	N	Erzählung	3	sme+wikt+yso
 muitalus	N	Geschichte	4	apt+eng+nob+wikt
 muitit	V	erinnern	3	eng+fin+wikt
 muitu	N	Speicher	4	eng+fin+nob+wikt
@@ -3323,10 +3545,13 @@ musihkka	N	Musik	5	apt+eng+fin+nob+sme+wikt
 musihkkajoavku	N	Musikgruppe	4	fin+nob+sme+wikt
 musihkkavideo	N	Musikvideo	3	fin+sme+wikt
 musihkkár	N	Musiker	5	apt+fin+nob+sme+wikt
+muskavuoksá	N	Moschusochse	3	fin+wikt+yso
 mutašuvdna	N	Mutation	3	fin+sme+wikt
 mutuvra	N	Motor	4	fin+nob+sme+wikt
+muvla	N	Maultier	3	fin+wikt+yso
 muŋkát	V	schmollen	3	eng+fin+wikt
 myhta	N	Mythos	3	apt+fin+wikt
+mystihkka	N	Mystik	3	fin+wikt+yso
 mytologiija	N	Mythologie	4	fin+nob+sme+wikt
 máddi	N	Süden	5	eng+fin+nob+sme+wikt
 máfia	N	Mafia	4	fin+nob+sme+wikt
@@ -3353,16 +3578,19 @@ máilmmiávus	N	Weltraum, Universum	3	nob+sme+wikt
 máinnas	N	Märchen, Abenteuer	3	apt+eng+wikt
 máinnastit	V	erzählen	3	eng+sme+wikt
 máinnašit	V	erwähnen	3	eng+fin+wikt
+máinnusteapmi	N	Werbung	3	fin+wikt+yso
 máisa	N	Mais	5	eng+fin+nob+sme+wikt
 máistin	N	Probieren, Schmecken	3	eng+fin+wikt
 máistot	V	schmecken	3	eng+fin+wikt
 máistu	N	Geschmack	3	fin+nob+wikt
 májor	N	Major	4	fin+nob+sme+wikt
 máksin	N	Zahlung	4	fin+nob+sme+wikt
+máksinbalánsa	N	Zahlungsbilanz	3	fin+wikt+yso
 máksinnávccahisvuohta	A	insolvenz	3	fin+sme+wikt
 máksit	V	zahlen	3	eng+fin+wikt
 máksu	N	Zahlung, Bezahlung	3	fin+nob+wikt
 málejeaddji	N	Maler	3	fin+sme+wikt
+málendáidda	N	Malerei	3	sme+wikt+yso
 mális	N	Suppe	3	fin+nob+wikt
 málle	N	Modell	5	eng+fin+nob+sme+wikt
 málli	N	Suppe	4	eng+fin+nob+wikt
@@ -3404,12 +3632,14 @@ mátta	N	Stamm	4	eng+fin+nob+wikt
 mátta-	A	süden	3	nob+sme+wikt
 máttabiegga	N	Südwind	3	fin+sme+wikt
 máttabátni	N	Backenzahn	3	eng+fin+wikt
+mávssaheapmi	N	Rache	3	fin+wikt+yso
 mávssoheapme	A	kostenlos	3	fin+sme+wikt
 máđidja	N	Straße	3	apt+nob+wikt
 máŋga	Pron	mehrere	3	fin+sme+wikt
 máŋgačiehka	N	Vieleck	3	fin+nob+wikt
 máŋget	V	kopieren	3	fin+sme+wikt
 máŋggabealatvuohta	N	Vielfalt, Diversität	3	fin+nob+wikt
+máŋggahámatvuohta	N	Diversität	3	fin+wikt+yso
 máŋggajagaš	A	mehrjährig	3	fin+sme+wikt
 máŋggajahkásaš	A	mehrjährig	3	fin+sme+wikt
 máŋggakultuvrralaš	A	multikulturell	3	eng+fin+sme
@@ -3438,6 +3668,7 @@ nanudit	V	stärken	3	fin+sme+wikt
 nanuhit	V	stärken	3	fin+sme+wikt
 nanus	A	stark	5	eng+fin+nob+sme+wikt
 nargit	V	Sex haben	3	eng+fin+wikt
+narsisma	N	Narzissmus	3	fin+wikt+yso
 nasista	N	Nazi	3	fin+sme+wikt
 nationalisma	N	Nationalismus	4	fin+nob+sme+wikt
 nationalista	N	Nationalist	3	fin+sme+wikt
@@ -3457,8 +3688,10 @@ neahttabáiki	N	Website	3	fin+sme+wikt
 neahttalogan	N	Webbrowser	3	fin+nob+wikt
 neahttalohkki	N	Webbrowser	3	fin+nob+wikt
 neahttasiidu	N	Webseite	3	apt+nob+wikt
+nealggiheahti	N	Hungersnot	3	fin+wikt+yso
 nealgi	N	Hunger	4	eng+fin+nob+wikt
 nealgádat	N	Snack	3	eng+fin+wikt
+nearvafierbmi	N	Nervensystem	3	nob+wikt+yso
 neavri	A	schlecht	4	eng+fin+nob+wikt
 neavri	N	Teufel	4	eng+fin+nob+wikt
 neavttár	N	Schauspieler	5	apt+eng+fin+nob+sme+wikt
@@ -3485,6 +3718,7 @@ nissonlaš	A	weiblich	3	fin+nob+wikt
 nissonolmmoš	N	Frau	4	apt+eng+nob+wikt
 nisu	N	Frau	5	eng+fin+nob+sme+wikt
 nitrogena	N	Stickstoff	3	eng+fin+wikt
+njahkanas	N	Schluckauf	3	eng+fin+yso
 njalkkas	A	glatt	4	fin+nob+sme+wikt
 njaláhas	A	glatt	4	fin+nob+sme+wikt
 njamus	N	Muttermilch	3	eng+fin+wikt
@@ -3500,6 +3734,7 @@ njealljenuppelogát	A	vierzehnte	3	eng+fin+wikt
 njelješ	N	Vier	3	fin+nob+wikt
 njielastat	N	Schlucken	3	eng+fin+wikt
 njiellat	V	schlucken, akzeptieren	3	eng+fin+wikt
+njiellu	N	Pharynx	3	fin+wikt+yso
 njierrá	N	Maus	3	eng+fin+wikt
 njiskut	V	klauen, mausen	3	eng+fin+wikt
 njivli	N	Schleim	3	eng+fin+wikt
@@ -3516,6 +3751,7 @@ njuiken	N	Sprung	4	eng+fin+nob+wikt
 njuiket	V	sprung, springen	3	eng+nob+wikt
 njukčamánnu	N	März	4	apt+fin+nob+sme
 njulgestaga	Adv	direkt	3	fin+nob+wikt
+njunneguovdnji	N	Nasenhöhle	3	fin+wikt+yso
 njunni	N	Nase	5	apt+eng+fin+nob+wikt
 njuolga	Adv	direkt	5	eng+fin+nob+sme+wikt
 njuolgat	A	gerade, direkt	3	eng+fin+wikt
@@ -3530,9 +3766,11 @@ njuollanjunni	N	Pfeilspitze	3	fin+nob+wikt
 njuolvvas	A	schwach	4	eng+fin+nob+wikt
 njuoras	A	schwach	3	fin+nob+wikt
 njuoratmánná	N	Baby, Säugling	3	eng+fin+wikt
+njuorggis	N	Knorpel	3	fin+wikt+yso
 njuoršu	N	Flamme	3	fin+nob+wikt
 njuoskat	V	nass werden	3	eng+fin+wikt
 njuoskkas	A	roh, nass	3	eng+nob+wikt
+njuovadeapmi	N	Schlachtung	3	fin+wikt+yso
 njuovčča	N	Zunge, Klöppel	3	eng+fin+wikt
 njuođan	N	Pinsel	3	fin+nob+wikt
 njuođanas	N	Pinsel	3	fin+nob+wikt
@@ -3540,6 +3778,8 @@ njurggan	N	Flöte, Pfeife	3	eng+fin+wikt
 njurgganas	N	Flöte	4	eng+fin+nob+wikt
 njurggohallat	V	pfeifen	3	eng+fin+wikt
 njurgut	V	pfeifen	3	eng+fin+wikt
+njáhká	N	Quappe	3	eng+fin+yso
+njálbmefidjol	N	Mundharmonika	3	fin+wikt+yso
 njálbmi	N	Mund	4	apt+eng+fin+nob
 njálggat	A	süß	4	eng+fin+nob+wikt
 njálgát	Adv	süß	3	eng+fin+wikt
@@ -3548,6 +3788,7 @@ njárbat	A	dünn	4	eng+fin+nob+wikt
 njávgit	V	miauen, maunzen	3	eng+fin+wikt
 njávgut	V	miauen, maunzen	3	eng+fin+wikt
 njávkat	V	streichen, streicheln	3	eng+fin+wikt
+noaidevuohta	N	Hexerei	3	fin+wikt+yso
 noavki	N	Staubsauger	3	eng+fin+nob
 noađđi	N	Belastung	5	apt+fin+nob+sme+wikt
 nohkameahttun	A	ewig, unendlich	3	eng+fin+wikt
@@ -3600,13 +3841,17 @@ ná	Adv	so	5	apt+fin+nob+sme+wikt
 nággu	N	Streit	4	eng+fin+nob+wikt
 náhkki	N	Leder	4	apt+eng+fin+wikt
 náhpi	N	Nabelschnur	3	eng+fin+wikt
+náhpoš	N	Zuckerrübe	3	fin+wikt+yso
+náhppá	N	Syphilis	3	fin+wikt+yso
 náitalan	A	verheiratet	3	fin+sme+wikt
 náitalit	V	heiraten	4	eng+fin+nob+wikt
 náittosdilli	N	Ehe	4	eng+fin+nob+wikt
+náittosearru	N	Scheidung	3	fin+wikt+yso
 náittus	N	Ehe	3	eng+fin+wikt
 nákca	N	Fähigkeit	3	apt+fin+wikt
 nákkosgirji	N	Dissertation	3	fin+sme+wikt
 nállái	A	fruchtbar	3	fin+nob+wikt
+nástedieđa	N	Astronomie	3	fin+wikt+yso
 nástegovva	N	Sternbild	4	eng+fin+nob+wikt
 násti	N	Stern	5	apt+eng+fin+nob+wikt
 návccaheapme	A	schwach	3	fin+nob+wikt
@@ -3651,6 +3896,10 @@ oaivil	N	Meinung	4	apt+eng+fin+wikt
 oaivvahat	N	Kugel	3	eng+fin+wikt
 oaivámuš	N	Chef	3	apt+fin+wikt
 oaksi	N	Zweig	3	eng+fin+wikt
+oalgedákti	N	Schlüsselbein	3	fin+wikt+yso
+oalgelađas	N	Schultergelenk	3	fin+wikt+yso
+oalgenoras	N	Oberarmknochen	3	fin+wikt+yso
+oalgguhus	N	Anstiftung	3	fin+wikt+yso
 oalgi	N	Schulter	3	eng+fin+nob
 oalle	Adv	ziemlich	3	apt+nob+wikt
 oallái	A	tief	3	eng+fin+wikt
@@ -3687,6 +3936,7 @@ oažži	N	Fleisch	3	eng+fin+wikt
 oažžut	V	erhalten	3	eng+fin+wikt
 obanassii	Adv	überhaupt	3	fin+nob+wikt
 obbalaš	A	allgemein	3	fin+nob+wikt
+obbalággá	N	Blinddarm	3	fin+wikt+yso
 oberst	N	Oberst	3	fin+sme+wikt
 objeakta	N	Objekt	5	apt+eng+fin+nob+sme+wikt
 objektiiva	A	objektiv	5	eng+fin+nob+sme+wikt
@@ -3700,8 +3950,10 @@ ohcamuš	N	Bewerbung	4	apt+eng+fin+wikt
 ohcan	N	Suche, Bewerbung	3	apt+sme+wikt
 ohcat	V	suchen	4	eng+fin+sme+wikt
 ohcu	N	Suche	3	eng+fin+wikt
+ohki	N	Fötus	3	eng+fin+yso
 oiddot	N	Liebling	3	fin+nob+wikt
 oidnosis	Adv	sichtbar	3	fin+nob+sme
+oidojupmi	N	Popularität	3	fin+wikt+yso
 oinnolaččat	Adv	sichtbar	4	fin+nob+sme+wikt
 oinnolaš	A	sichtbar	5	eng+fin+nob+sme+wikt
 okci	N	Neun	3	fin+sme+wikt
@@ -3713,6 +3965,7 @@ oktageardán	A	einfach	3	fin+nob+wikt
 oktanaga	Adv	gleichzeitig	4	apt+fin+nob+wikt
 oktanuppelohkái	Num	elf	3	eng+fin+nob
 oktasaš	A	gemeinsam	3	fin+nob+wikt
+oktasašeana	N	Allmende	3	fin+wikt+yso
 oktavuohta	N	Verbindung	4	apt+fin+nob+wikt
 oktiigeassu	N	Zusammenfassung	3	fin+nob+wikt
 oktiigullevašvuohta	N	Solidarität	3	fin+nob+wikt
@@ -3720,12 +3973,15 @@ oktiiheivvolaš	A	kompatibel	3	fin+sme+wikt
 oktiiordnet	V	koordinieren	3	fin+sme+wikt
 oktiičatnan	N	Verbindung	3	nob+sme+wikt
 okto	Adv	allein	4	eng+fin+nob+wikt
+oktonasvuohta	N	Einsamkeit	3	fin+wikt+yso
+oktoráđđehus	N	Autokratie	3	fin+wikt+yso
 oktovuohta	N	Einsamkeit, Alleinsein	3	eng+fin+wikt
 olahus	N	Rekord	3	apt+fin+wikt
 olggos	Adv	aus	4	eng+fin+sme+wikt
 olggoš	N	Oberfläche	3	fin+nob+wikt
 olgo-	Cmp	außen	3	eng+fin+wikt
 olgoriika	N	Ausland	4	apt+fin+sme+wikt
+olgoriikkapolitihkka	N	Außenpolitik	3	fin+wikt+yso
 olgun	Adv	draußen	4	apt+eng+fin+wikt
 olis	Po	nach, in Übereinstimmung mit	3	fin+nob+wikt
 oljet	V	öl	3	fin+nob+wikt
@@ -3746,12 +4002,15 @@ ollásii	Adv	vollständig	3	fin+nob+wikt
 ollásit	Adv	komplett, vollständig	3	fin+sme+wikt
 olmmoš	N	Person, Mensch	5	eng+fin+nob+sme+wikt
 olmmošgoddi	N	Mörder	3	eng+fin+wikt
+olmmošgoddin	N	Mord	3	fin+wikt+yso
+olmmošgávpi	N	Menschenhandel	3	fin+wikt+yso
 olmmošlaš	A	höflich	3	fin+nob+wikt
 olmmošsohka	N	Menschheit	3	fin+nob+wikt
 olmmái	N	Mann	5	apt+eng+fin+nob+wikt
 olu	A	viel	3	fin+nob+wikt
 olu	Adv	viel	3	fin+nob+wikt
 olugat	Pron	viele	3	eng+sme+wikt
+olympialaččat	N	Olympische Spiele	3	fin+wikt+yso
 olámuddu	N	Reichweite	3	eng+fin+wikt
 omman	N	Ofen	3	eng+fin+wikt
 onkologiija	N	Onkologie	3	nob+sme+wikt
@@ -3789,6 +4048,7 @@ ortnet	N	Ordo, Ordnung	3	eng+fin+wikt
 oránša	A	orange	5	eng+fin+nob+sme+wikt
 oskkoldat	N	Religion	3	fin+nob+wikt
 oskkoldatlaš	A	religiös	4	fin+nob+sme+wikt
+oskkufriddjavuohta	N	Religionsfreiheit	3	fin+wikt+yso
 oskkáldasmeahttunvuohta	N	Untreue	3	fin+sme+wikt
 osku	N	Glaube	5	apt+eng+fin+sme+wikt
 oskut	V	glauben	3	fin+nob+wikt
@@ -3809,6 +4069,7 @@ ovdamunni	N	Vorteil	3	fin+sme+wikt
 ovdanamma	N	Vorname	3	fin+nob+wikt
 ovdanbuktin	N	Vorstellung, Präsentation	3	fin+sme+wikt
 ovdanbuktojupmi	N	Vorstellung, Präsentation	3	fin+sme+wikt
+ovdaoastinvuoigatvuohta	N	Vorkaufsrecht	3	fin+wikt+yso
 ovdaolmmoš	N	Anführer	3	apt+nob+wikt
 ovdaráksá	N	Prostata	4	eng+fin+nob+sme
 ovdaráksáboras	N	Prostata	3	fin+sme+wikt
@@ -3841,6 +4102,7 @@ ovttabealat	A	einseitig	3	fin+nob+wikt
 ovttabeallásaš	A	einseitig	3	fin+nob+wikt
 ovttadat	N	Einheit	4	apt+fin+sme+wikt
 ovttageardán	A	einfach	3	fin+nob+wikt
+ovttageardánvuohta	N	Einfachheit	3	fin+wikt+yso
 ovttaiduhttin	N	Integration	3	nob+sme+wikt
 ovttalaš	A	einheitlich	3	fin+sme+wikt
 ovttamielalašvuohta	N	Einigkeit	3	apt+fin+wikt
@@ -3880,9 +4142,12 @@ parallealla	A	parallel	3	fin+nob+wikt
 paramehter	N	Parameter	3	fin+sme+wikt
 parasihtta	N	Parasit	3	fin+nob+wikt
 parfyma	N	Parfüm	3	fin+sme+wikt
+parkeren	N	Parken	3	fin+wikt+yso
 parlameanta	N	Parlament	4	fin+nob+sme+wikt
+parodiija	N	Parodie	3	fin+wikt+yso
 partihkal	N	Partikel	4	eng+fin+sme+wikt
 partisihppa	N	Partizip	4	eng+fin+nob+wikt
+partitiiva	N	Partitiv	3	sme+wikt+yso
 paráda	N	Parade	3	fin+sme+wikt
 pasieanta	N	Patient	3	apt+fin+wikt
 passiiva	A	passiv	4	eng+fin+sme+wikt
@@ -3890,9 +4155,11 @@ passiiva	N	Passiv	5	eng+fin+nob+sme+wikt
 passiivvalaš	A	passiv	4	fin+nob+sme+wikt
 pateanta	N	Patent	4	fin+nob+sme+wikt
 peanna	N	Stift	5	apt+eng+fin+nob+wikt
+pedagogihkka	N	Pädagogik	3	fin+wikt+yso
 penicilliidna	N	Penicillin	3	fin+sme+wikt
 pensel	N	Pinsel	3	fin+nob+wikt
 perfeakta	N	Perfekt	4	fin+nob+sme+wikt
+persihkka	N	Pfirsich	3	eng+fin+yso
 persovdna	N	Person	5	apt+fin+nob+sme+wikt
 persovdnabiila	N	Pkw	3	apt+fin+wikt
 persovnnalaš	A	persönlich	4	eng+fin+nob+wikt
@@ -3925,6 +4192,7 @@ poastanummir	N	Postleitzahl	3	fin+nob+wikt
 poastasteampal	N	Poststempel	3	fin+sme+wikt
 poeaŋŋa	N	Punkt	3	fin+sme+wikt
 poesiija	N	Poesie	3	fin+sme+wikt
+poetihkka	N	Poetik	3	fin+wikt+yso
 poliisa	N	Polizei	3	fin+nob+wikt
 poliklinihkka	N	Poliklinik	3	fin+sme+wikt
 politihkar	N	Politiker	5	apt+fin+nob+sme+wikt
@@ -3935,6 +4203,8 @@ polskalaš	A	polnisch	3	fin+nob+wikt
 polygamiija	N	Polygamie	3	fin+sme+wikt
 polára	A	polar	4	fin+nob+sme+wikt
 populašuvdna	N	Population	4	fin+nob+sme+wikt
+pornografiija	N	Pornografie	3	fin+wikt+yso
+porsliidna	N	Porzellan	3	fin+wikt+yso
 portála	N	Portal	4	eng+nob+sme+wikt
 poršuvdna	N	Portion	3	nob+sme+wikt
 positiiva	A	positiv	5	eng+fin+nob+sme+wikt
@@ -3952,6 +4222,7 @@ preassadilálašvuohta	N	Pressekonferenz	3	fin+sme+wikt
 preassakonfereansa	N	Pressekonferenz	3	nob+sme+wikt
 preassakonferánsa	N	Pressekonferenz	3	nob+sme+wikt
 premieara	N	Premiere	3	fin+sme+wikt
+preseansa	N	Präsens	3	fin+wikt+yso
 presideanta	N	Präsident	4	apt+fin+nob+wikt
 pressakonfereansa	N	Pressekonferenz	3	nob+sme+wikt
 primára	A	primär	4	fin+nob+sme+wikt
@@ -3977,6 +4248,7 @@ professor	N	Professor	5	apt+fin+nob+sme+wikt
 profešuvdna	N	Profession	4	fin+nob+sme+wikt
 profiila	N	Profil	4	fin+nob+sme+wikt
 prognosa	N	Prognose	3	nob+sme+wikt
+programmeren	N	Programmierung	3	fin+wikt+yso
 programmeret	V	programmieren	3	fin+sme+wikt
 programmerár	N	Programmierer	3	nob+sme+wikt
 progressiiva	A	progressiv	4	eng+fin+sme+wikt
@@ -4000,10 +4272,12 @@ provinsa	N	Provinz	3	fin+nob+wikt
 prošeakta	N	Projekt	5	apt+eng+fin+nob+sme+wikt
 pseudonyma	N	Pseudonym	3	fin+sme+wikt
 psyhkalaš	A	psychisch	3	fin+nob+wikt
+psykiatriija	N	Psychiatrie	3	fin+wikt+yso
 psykihkalaš	A	psychisch	3	fin+nob+wikt
 psykiáhter	N	Psychiater	3	fin+nob+wikt
 psykologalaš	A	psychologisch	3	fin+nob+wikt
 psykologiija	N	Psychologie	3	fin+nob+wikt
+psykoterapiija	N	Psychotherapie	3	fin+wikt+yso
 publikašuvdna	N	Veröffentlichung	3	fin+nob+wikt
 publikum	N	Publikum	3	nob+sme+wikt
 publikumma	N	Publikum	3	nob+sme+wikt
@@ -4081,11 +4355,13 @@ relatiivapronomen	N	Relativpronomen	3	fin+sme+wikt
 relatiivvalaš	A	relativ	3	fin+nob+wikt
 relativiteahtta	N	Relativität	3	fin+sme+wikt
 relativitehta	N	Relativität	4	eng+fin+sme+wikt
+relativitehtateoriija	N	Relativitätstheorie	3	eng+wikt+yso
 relašuvdna	N	Relation, Beziehung	3	fin+sme+wikt
 relevánta	A	relevant	4	fin+nob+sme+wikt
 reliefa	N	Relief	4	fin+nob+sme+wikt
 religiovdna	N	Religion	3	apt+nob+wikt
 relikta	N	Relikt	3	fin+sme+wikt
+renesánsa	N	Renaissance	3	fin+wikt+yso
 reporttar	N	Reporter	4	fin+nob+sme+wikt
 representatiiva	A	vertreter, repräsentativ	3	eng+fin+wikt
 republihkka	N	Republik	3	fin+sme+wikt
@@ -4095,6 +4371,7 @@ reserváhtta	N	Reservat	4	fin+nob+sme+wikt
 resolušuvdna	N	Resolution	3	nob+sme+wikt
 restoráŋŋa	N	Restaurant	4	fin+nob+sme+wikt
 resursa	N	Ressource	4	apt+fin+nob+wikt
+retorihkka	N	Rhetorik	3	fin+wikt+yso
 reumatisma	N	Rheuma, Rheumatismus	3	eng+fin+wikt
 revišuvdna	N	Revision	3	fin+nob+sme
 revolušuvdna	N	Revolution	4	fin+nob+sme+wikt
@@ -4113,10 +4390,14 @@ riegádahttin	N	Geburt	3	fin+nob+wikt
 riegádanbeaivi	N	Geburtstag	4	apt+eng+fin+nob
 riegádanbáiki	N	Geburtsort	3	fin+nob+wikt
 riegádandáhton	N	Geburtsdatum	3	nob+sme+wikt
+riegádanáigi	N	Geburtsdatum	3	fin+wikt+yso
 riegádeapmi	N	Geburt	5	apt+eng+fin+nob+sme+wikt
 riegádus	N	Geburt	3	fin+sme+wikt
 riekkis	N	Ring	4	eng+fin+nob+wikt
 riekta	A	richtig	3	fin+nob+wikt
+riektavuohta	N	Richtigkeit	3	fin+wikt+yso
+riektačállin	N	Orthographie	3	fin+wikt+yso
+riektedilálašvuohta	N	Rechtsverhältnis	3	fin+wikt+yso
 riekti	N	Recht	4	apt+eng+fin+wikt
 riemut	N	Party	3	eng+fin+wikt
 riepmat	V	starten, beginnen	3	eng+fin+wikt
@@ -4128,9 +4409,11 @@ rievdat	V	ändern	5	eng+fin+nob+sme+wikt
 rievdavaš	A	variabel	3	fin+sme+wikt
 rievddadit	V	ändern	3	fin+sme+wikt
 rievdil	A	variabel	3	fin+sme+wikt
+rievssatfálli	N	Gerfalke	3	eng+fin+yso
 rievtti mielde	Adv	tatsächlich	4	apt+fin+nob+wikt
 rievvut	V	ausbeuten	3	eng+fin+wikt
 rievvár	N	Räuber	3	apt+fin+wikt
+rievádus	N	Raub	3	fin+wikt+yso
 riggodat	N	Reichtum	4	apt+fin+nob+wikt
 rihccecuoppu	N	Frosch	3	fin+nob+wikt
 rihcit	N	Frosch	4	eng+fin+nob+wikt
@@ -4138,6 +4421,7 @@ rihkolaš	A	kriminell	4	fin+nob+sme+wikt
 rihkolaš	N	Kriminell	3	fin+sme+wikt
 rihkolašvuohta	N	Kriminalität	4	fin+nob+sme+wikt
 rihpa	N	Mist, Müll	3	eng+fin+wikt
+rihppa	N	Beichte	3	fin+wikt+yso
 rihtu	N	Sturm, Lawine	3	eng+fin+wikt
 riidet	V	reiten	3	eng+fin+wikt
 riidodilli	N	Konflikt	3	nob+sme+wikt
@@ -4158,38 +4442,50 @@ risttalašvuohta	N	Christentum	3	eng+fin+wikt
 rituála	N	Ritual	3	nob+sme+wikt
 rišša	N	Schwefel	3	apt+eng+wikt
 rišša	N	Schwefel	5	apt+eng+fin+nob+wikt
+riššasivra	N	Schwefelsäure	3	fin+wikt+yso
 roahcu	N	Lüstling, Lustmolch	3	eng+fin+wikt
+roahkkatvuohta	N	Mut	3	fin+wikt+yso
+roahkkeruossa	N	Swastika	3	fin+wikt+yso
 roahkki	N	Haken	3	eng+fin+wikt
 roavvá	N	Frau	3	fin+nob+wikt
 robohtta	N	Roboter	3	fin+nob+wikt
 roggat	V	graben	5	eng+fin+nob+sme+wikt
 rohkadallat	V	anflehen	3	eng+fin+wikt
+rohkaláibi	N	Roggenbrot	3	fin+wikt+yso
 rohkos	N	Gebet	3	fin+nob+wikt
 rohpi	N	Dach, Obergrenze	3	eng+fin+nob
 rohttedit	V	gehen, abziehen	3	eng+fin+wikt
 rohttestit	V	ziehen	3	fin+nob+wikt
+rohttudávda	N	Pest	3	fin+wikt+yso
 rolla	N	Rolle	4	apt+fin+nob+wikt
 romantihkalaš	A	romantisch	3	fin+sme+wikt
 romantihkka	N	Romantik	4	fin+nob+sme+wikt
 romfa	N	Trumpf	3	eng+fin+wikt
+romma	N	Rum	3	fin+wikt+yso
 romána	N	Roman	5	apt+fin+nob+sme+wikt
 románialaš	A	rumänisch	3	fin+nob+wikt
 ropmivuohta	N	Hässlichkeit	3	eng+fin+wikt
 ropmodat	N	Hässlichkeit	3	eng+fin+wikt
+rottet	N	Rattan	3	fin+wikt+yso
 rovvi	N	Brücke	3	fin+nob+wikt
 rovvá	N	Frau, Weib	3	eng+fin+wikt
 rubel	N	Rubel	3	fin+sme+wikt
+rubiidna	N	Rubin	3	fin+wikt+yso
 rugáhit	V	beeilen	3	fin+nob+wikt
 ruhta	N	Geld	5	apt+eng+fin+nob+wikt
 ruhtadeapmi	N	Finanzierung	4	apt+fin+nob+wikt
 ruhtagollu	N	Ausgaben	3	fin+nob+wikt
 ruhtaovttadat	N	Währung	3	fin+nob+wikt
+ruksesraddi	N	Rotkehlchen	3	fin+wikt+yso
+ruksesruoivil	N	Gimpel	3	fin+wikt+yso
 ruksessáhpán	N	Hausmaus	3	eng+fin+wikt
 ruksesviidni	N	Rotwein	3	eng+fin+nob
 rulla	N	Walze, Rollen	3	eng+fin+wikt
 rullet	V	rollen	3	fin+sme+wikt
 rumaš	N	Körper	5	apt+eng+fin+nob+wikt
 rumašlahttu	N	Körperteil	3	fin+nob+wikt
+rumašliekkasvuohta	N	Körpertemperatur	3	fin+wikt+yso
+rumašrahpan	N	Obduktion	3	fin+wikt+yso
 rumbu	N	Trommel	3	fin+nob+wikt
 runta	A	orange	3	fin+nob+wikt
 ruohkastat	N	Kratzen, Schaben	3	eng+fin+wikt
@@ -4197,9 +4493,11 @@ ruohtas	N	Radix, Wurzel	3	eng+fin+wikt
 ruohtastuvvat	V	Wurzeln schlagen	3	eng+fin+wikt
 ruohttat	V	laufen	3	eng+fin+wikt
 ruoinnas	A	mager	4	eng+fin+nob+wikt
+ruoivvis	N	Hanf	3	fin+wikt+yso
 ruoivát	N	Hanf	3	eng+fin+wikt
 ruojus	A	düster	3	eng+fin+wikt
 ruoksat	A	rot	4	eng+fin+nob+wikt
+ruoksi	N	Euter	3	eng+fin+yso
 ruoktot	Adv	nach Hause	3	fin+sme+wikt
 ruoktu	N	Wohnhaus	3	eng+fin+wikt
 ruonas	A	grün	5	eng+fin+nob+sme+wikt
@@ -4207,6 +4505,7 @@ ruonas	N	Grün, Gemüse	4	eng+nob+sme+wikt
 ruoná	A	grün	4	eng+fin+nob+wikt
 ruonábeibboš	N	Grünfink	3	fin+nob+wikt
 ruossa	N	Kreuz	3	eng+fin+wikt
+ruossasánit	N	Kreuzworträtsel	3	fin+wikt+yso
 ruosta	N	Rost	4	eng+fin+sme+wikt
 ruosttas	A	rostig	3	eng+fin+wikt
 ruovdegeaidnu	N	Eisenbahn	3	eng+fin+nob
@@ -4217,6 +4516,7 @@ ruovdi	N	Eisen	5	apt+eng+fin+nob+wikt
 ruovttoluotta	Adv	zurück	4	apt+eng+fin+sme
 ruovttubáiki	N	Heimatort	3	fin+nob+wikt
 ruovttueana	N	Heimat	3	eng+fin+wikt
+ruovttuguovlu	N	Heimat	3	fin+wikt+yso
 ruovttus	Adv	zuhause	3	apt+eng+wikt
 ruovttusiidu	N	Homepage	5	apt+fin+nob+sme+wikt
 ruošša	A	russisch	4	eng+fin+nob+wikt
@@ -4244,8 +4544,10 @@ ruvdno	N	Krone	4	fin+nob+sme+wikt
 ruvdnu	N	Krone	5	apt+fin+nob+sme+wikt
 ruvke	N	Grube	3	apt+fin+wikt
 ruvkedoaibma	N	Bergbau	3	apt+fin+wikt
+ruvsogálla	N	Rosenkohl	3	fin+wikt+yso
 ruvsu	N	Rose	4	eng+fin+nob+wikt
 ruvva	Adv	schnell	3	fin+nob+wikt
+ruvven	N	Massage	3	fin+wikt+yso
 ruvvet	V	reiben, kratzen	3	eng+fin+wikt
 ruškat	A	braun	4	eng+fin+nob+wikt
 rábbi	N	Kadaver	3	fin+nob+wikt
@@ -4290,6 +4592,7 @@ rámádus	N	Lobrede, Laudatio	3	eng+fin+wikt
 ránis	A	grau	4	eng+fin+nob+wikt
 ránnjá	N	Nachbar	3	apt+fin+nob
 ránsáhket	V	suchen, forschen	3	eng+fin+wikt
+rápsa	N	Raps	3	fin+wikt+yso
 ráspa	N	Raspel	3	eng+fin+wikt
 rássi	N	Gras, Blume	3	eng+fin+wikt
 rátkit	V	trennen	4	eng+fin+sme+wikt
@@ -4315,7 +4618,9 @@ røntgengovva	N	Röntgenbild	3	nob+sme+wikt
 sabet	N	Ski	4	apt+eng+fin+wikt
 sadji	N	Ort	5	apt+eng+fin+nob+wikt
 sadjit	V	schärfen	3	eng+fin+wikt
+safira	N	Saphir	3	fin+wikt+yso
 safári	N	Safari	3	nob+sme+wikt
+sagahus	N	Befruchtung	3	fin+wikt+yso
 saiggas	A	warm	3	eng+fin+wikt
 sainnahat	N	Keuchhusten	3	eng+fin+wikt
 sajádat	N	Position	5	apt+fin+nob+sme+wikt
@@ -4324,13 +4629,16 @@ sajáiduhttit	V	installieren	3	fin+nob+sme
 sajáiduvvat	V	anpassen	3	fin+nob+wikt
 sakka	Adv	sehr	4	eng+fin+nob+wikt
 sakrameanta	N	Sakrament	3	eng+sme+wikt
+sakŋideapmi	N	Juckreiz	3	fin+wikt+yso
 salbiehtár	N	Salpeter	3	fin+sme+wikt
 salpehtter	N	Salpeter	3	fin+sme+wikt
 saláhta	N	Salat	3	fin+sme+wikt
 saláhtta	N	Salat	4	eng+fin+sme+wikt
+sameahtta	N	Samt	3	fin+wikt+yso
 sanatoria	N	Sanatorium	4	fin+nob+sme+wikt
 sankšuvdna	N	Sanktion	3	fin+sme+wikt
 sarrit	N	Blaubeere, Heidelbeere	3	apt+fin+wikt
+satiira	N	Satire	3	sme+wikt+yso
 savdnjilit	V	schütteln	3	fin+nob+wikt
 savdnjit	V	schütteln	3	fin+nob+wikt
 savkkus	N	Flüstern	3	eng+fin+wikt
@@ -4383,6 +4691,7 @@ sekšuvdna	N	Sektion	4	eng+fin+sme+wikt
 selvehit	V	erklären	3	fin+nob+wikt
 semantihkalaš	A	semantisch	3	fin+nob+wikt
 semantihkka	N	Semantik	4	fin+nob+sme+wikt
+semeanta	N	Zement	3	fin+wikt+yso
 seminára	N	Seminar	4	apt+fin+sme+wikt
 semiotihkka	N	Semiotik	3	fin+sme+wikt
 semánttalaš	A	semantisch	3	fin+nob+wikt
@@ -4420,6 +4729,7 @@ sihkkarasti	N	Sicherung	3	apt+fin+wikt
 sihkkarit	Adv	sicher, sicherlich	3	fin+nob+wikt
 sihkkarvuohta	N	Sicherheit	3	fin+nob+wikt
 sihkkel	N	Fahrrad	4	apt+fin+nob+wikt
+sihkkelasti	N	Fahrradfahrer	3	fin+wikt+yso
 sihkor	N	Chicorée, Wegwarte	3	eng+fin+wikt
 sihtat	V	wunsch, wollen	3	fin+nob+wikt
 sii	Pron	sie	3	eng+fin+sme
@@ -4429,6 +4739,7 @@ siiggát	N	Dünung, Seegang	3	eng+fin+wikt
 sikta	N	Sieb	3	eng+fin+wikt
 siktet	V	ziel, sichten	3	eng+fin+wikt
 silba	N	Silber	5	apt+eng+fin+nob+sme+wikt
+silkebuokčá	N	Haubentaucher	3	fin+wikt+yso
 silki	N	Seide	4	eng+fin+nob+wikt
 sillat	A	glatt	3	eng+fin+wikt
 sillet	V	sieben, filtern	3	eng+fin+wikt
@@ -4444,17 +4755,22 @@ sisa	Adv	innen	3	eng+fin+wikt
 sisa	Po	innen	3	eng+fin+wikt
 sisabeassan	N	Eingang	3	fin+nob+wikt
 sisaboahtu	N	Einkommen	3	fin+nob+wikt
+sisafárren	N	Einwanderung	3	fin+wikt+yso
+sisbeallji	N	Innenohr	3	fin+wikt+yso
 sisdoallu	N	Inhalt	5	apt+eng+fin+nob+wikt
 siskkáldassoahti	N	Bürgerkrieg	3	fin+sme+wikt
 sisriikkalaš	A	national	3	fin+nob+wikt
+sisriikkapolitihkka	N	Innenpolitik	3	fin+wikt+yso
 sisriikkasoahti	N	Bürgerkrieg	3	fin+sme+wikt
 siste	Adv	innen	4	eng+fin+sme+wikt
+sitkatvuohta	N	Zähigkeit	3	fin+wikt+yso
 sitnu	N	Gras	3	eng+fin+wikt
 sitrovdna	N	Zitrone	3	eng+fin+wikt
 sivaheapme	A	unschuldig	3	fin+nob+wikt
 sivahisvuohta	N	Unschuld	3	fin+sme+wikt
 sivdnideapmi	N	Schaffung	3	fin+nob+wikt
 sivdnádus	N	Natur	3	fin+nob+wikt
+siviilaseahtu	N	Familienstand	3	fin+wikt+yso
 sivilisašuvdna	N	Zivilisation	3	nob+sme+wikt
 sivnnát	N	Siegelring	3	eng+fin+wikt
 sivva	N	Grund	4	apt+fin+nob+wikt
@@ -4469,6 +4785,7 @@ skearru	N	Scheibe	3	fin+nob+wikt
 skeaŋka	N	Geschenk	4	apt+fin+nob+wikt
 skemáhtalaš	A	schematisch	3	fin+sme+wikt
 skibir	N	Freund	3	apt+nob+wikt
+skierat	N	Schere	3	eng+wikt+yso
 skihpa	N	Krankheit	3	eng+fin+wikt
 skihpár	N	Freund	3	fin+nob+wikt
 skihtar	V	verschwenderisch	3	eng+fin+wikt
@@ -4515,6 +4832,7 @@ skájan	N	Lautsprecher	3	fin+nob+wikt
 skájanas	N	Lautsprecher	3	fin+nob+wikt
 skálá	N	Skala	3	fin+nob+wikt
 skáđđet	V	schaden	3	fin+sme+wikt
+smarágda	N	Smaragd	3	fin+wikt+yso
 smiehttat	V	denken, überlegen	4	eng+fin+nob+wikt
 smiđis	A	mild, fügsam	3	eng+fin+wikt
 smáhkka	N	Geschmack	3	fin+nob+wikt
@@ -4531,6 +4849,7 @@ soadjá	N	Flügel, Fraktion	3	eng+fin+wikt
 soahpameahttunvuohta	N	Konflikt, Diskrepanz	3	nob+sme+wikt
 soahpat	V	passen	3	eng+fin+wikt
 soahpatmeahttunvuohta	N	Konflikt	3	nob+sme+wikt
+soahtan	N	Kriegsführung	3	fin+wikt+yso
 soahteveterána	N	Kriegsveteran	3	fin+sme+wikt
 soahti	N	Krieg	5	apt+eng+fin+nob+wikt
 soai	Pron	sie	3	eng+fin+wikt
@@ -4540,6 +4859,7 @@ soallun	N	Zahnstocher	3	eng+fin+wikt
 soames	Pron	einige	3	fin+nob+wikt
 soamis	Pron	einige	3	fin+nob+wikt
 soapmásat	Pron	einige	3	fin+sme+wikt
+soardin	N	Unterdrückung	3	fin+wikt+yso
 soatkat	V	kneten	3	eng+fin+wikt
 soddjil	A	flexibel	4	eng+fin+nob+wikt
 sodnját	V	ermatten, erschlaffen	3	eng+fin+wikt
@@ -4574,6 +4894,7 @@ sorrái	A	diffizil, knifflig	3	eng+fin+wikt
 sosialisma	N	Sozialismus	5	eng+fin+nob+sme+wikt
 sosiologiija	N	Soziologie	4	eng+fin+nob+wikt
 sosiálademokráhtta	N	Sozialdemokrat	3	fin+sme+wikt
+sosiáladorvu	N	soziale Sicherheit	3	fin+wikt+yso
 sosiálapolitihkka	N	Sozialpolitik	3	fin+nob+wikt
 sotnabeaivi	N	Sonntag	5	apt+eng+fin+nob+wikt
 spatni	N	Uvula, Gaumenzäpfchen	3	eng+fin+wikt
@@ -4584,12 +4905,15 @@ spealla	N	Spielkarte	3	eng+fin+wikt
 speallat	V	spielen	3	eng+fin+wikt
 speallu	N	Spiel	3	apt+fin+wikt
 spekulašuvdna	N	Spekulation	4	fin+nob+sme+wikt
+spelle	N	Blech	3	fin+wikt+yso
 spiehkasteapmi	N	Abweichung	3	fin+nob+wikt
 spihtáldávda	N	Lepra, Aussatz	3	eng+fin+wikt
 spihčá	N	Peitsche	3	eng+fin+wikt
 spiidni	N	Wutz, Schwein	3	eng+fin+wikt
+spiinnebiergu	N	Schweinefleisch	3	fin+wikt+yso
 spiinnečoarbbealli	N	Schinken	3	fin+nob+wikt
 spiovdna	N	Spion	4	fin+nob+sme+wikt
+spiritisma	N	Spiritismus	3	fin+wikt+yso
 spivka	N	Gag, Spaß	3	eng+fin+wikt
 spontána	A	spontan	4	fin+nob+sme+wikt
 sprinta	N	Sprint	4	fin+nob+sme+wikt
@@ -4617,6 +4941,7 @@ stealli	N	Terrasse	3	fin+nob+wikt
 steamma	N	Votum	3	eng+fin+wikt
 steampal	N	Stempel	4	eng+fin+nob+wikt
 steampil	N	Stempel	3	nob+sme+wikt
+stearkalas	N	Stärke	3	fin+wikt+yso
 stenografiija	N	Stenographie	3	fin+sme+wikt
 stevvel	N	Stiefel	3	eng+fin+wikt
 stiila	N	Stil	4	fin+nob+sme+wikt
@@ -4671,11 +4996,13 @@ stáđisvuohta	N	Stabilität	3	nob+sme+wikt
 subjeakta	N	Subjekt	4	apt+fin+sme+wikt
 subjektiiva	A	subjektiv	3	eng+fin+wikt
 subjektiivvalaš	A	subjektiv	3	fin+sme+wikt
+subjektivisma	N	Subjektivismus	3	fin+wikt+yso
 submi	N	Summe	5	apt+eng+fin+nob+wikt
 substantiiva	N	Substantiv	4	apt+eng+fin+nob
 subtrakšuvdna	N	Subtraktion	3	nob+sme+wikt
 suddančuokkis	N	Schmelzpunkt	3	fin+nob+wikt
 suddu	N	Sünde	5	apt+eng+fin+nob+wikt
+sudduijorraleapmi	N	Sündenfall	3	fin+wikt+yso
 sudja	N	Grund, Ursache	4	eng+fin+nob+wikt
 suffiksa	N	Suffix	3	nob+sme+wikt
 suffá	N	Sofa	4	eng+fin+nob+sme
@@ -4683,6 +5010,7 @@ sugadit	V	schaukeln	3	eng+fin+wikt
 sugus	N	Hutsche, Schaukel	3	eng+fin+wikt
 suhkká	N	Hutsche, Schaukel	3	eng+fin+wikt
 suhttu	N	Wut	3	eng+fin+wikt
+suittehat	N	Zaumzeug	3	fin+wikt+yso
 sujaheapme	A	unschuldig	3	fin+nob+wikt
 sukseassa	N	Erfolg	3	fin+nob+wikt
 sulaid	Adv	ca	3	fin+nob+sme
@@ -4696,6 +5024,7 @@ suodjegahpir	N	Helm	3	fin+nob+wikt
 suodji	N	Schutz, Zuflucht	3	eng+fin+wikt
 suohkan	N	Kommune	4	eng+fin+sme+wikt
 suohkat	A	dicht	4	eng+fin+nob+wikt
+suohkku	N	Strumpf	3	apt+wikt+yso
 suohpal	N	Besen	3	eng+fin+wikt
 suohpan	N	Lasso	4	eng+fin+nob+wikt
 suohpput	V	werfen	3	eng+nob+wikt
@@ -4717,6 +5046,7 @@ suolggaid	Adv	langsam	3	fin+nob+wikt
 suollemas	A	geheim	4	eng+fin+nob+wikt
 suollemassátni	N	Passwort	3	nob+sme+wikt
 suolu	N	Insel	4	apt+eng+fin+wikt
+suoládeapmi	N	Diebstahl	3	fin+wikt+yso
 suoládit	V	stehlen	3	eng+fin+wikt
 suomagiel	A	finnisch	3	fin+sme+wikt
 suomagielalaš	A	finnisch	3	fin+sme+wikt
@@ -4730,6 +5060,7 @@ suopmilaš	N	Finnisch	3	fin+sme+wikt
 suorbma	N	Finger	5	apt+eng+fin+nob+sme+wikt
 suorgi	N	Zweig	3	apt+eng+wikt
 suorpmas	N	Ring	3	eng+fin+wikt
+suoskangumme	N	Kaugummi	3	fin+wikt+yso
 suotna	N	Ader	3	eng+fin+wikt
 suotnjarastin	N	Strahlung	3	fin+nob+wikt
 suovastit	V	rauchen	3	nob+sme+wikt
@@ -4745,14 +5076,17 @@ superlatiiva	N	Superlativ	4	eng+fin+sme+wikt
 surrogáhta	N	Ersatz	3	fin+sme+wikt
 surru	N	Trauer	3	fin+sme+wikt
 suttoulli	N	Flut, Hochwasser	3	eng+fin+wikt
+suvddus	N	Flotte	3	fin+wikt+yso
 suvddá	N	Soda, Natriumcarbonat	3	eng+fin+wikt
 suvrra	N	Sauerstoff	3	eng+fin+wikt
+suvrragálla	N	Sauerkraut	3	fin+wikt+yso
 suvrris	A	ranzig	3	eng+fin+wikt
 sylinddar	N	Zylinder	3	fin+nob+wikt
 symbiosa	N	Symbiose	3	fin+sme+wikt
 symbola	N	Symbol	5	apt+fin+nob+sme+wikt
 symbolalaš	A	symbolisch	3	fin+nob+wikt
 symmetriija	N	Symmetrie	3	fin+sme+wikt
+sympatiija	N	Sympathie	3	fin+nob+yso
 symptoma	N	Symptom	3	fin+nob+wikt
 synagoga	N	Synagoge	3	fin+sme+wikt
 syndroma	N	Syndrom	3	fin+sme+wikt
@@ -4770,18 +5104,26 @@ sáddejeaddji	N	Absender	3	fin+nob+wikt
 sádden	N	Sendung	3	fin+sme+wikt
 sáddenrusttet	N	Sender	3	fin+sme+wikt
 sáddet	V	senden	3	eng+fin+wikt
+sáddu	N	Sand	3	fin+wikt+yso
+sáfrán	N	Safran	3	fin+wikt+yso
 ságastallan	N	Dialog, Gespräch	3	eng+fin+nob
+ságá	N	Saga	3	fin+wikt+yso
 sáhcu	N	Strich	3	eng+nob+wikt
 sáhka	N	Sprache	4	eng+fin+sme+wikt
 sáhkat	A	dick, dicht	3	eng+fin+wikt
 sáhkkii	A	neugierig	3	fin+nob+wikt
 sáhkkiivuohta	N	Neugier	3	fin+nob+wikt
 sáhkkái	A	neugierig	4	eng+fin+nob+wikt
+sáhpas	N	Dünndarm	3	fin+wikt+yso
+sáhpperáhkku	N	Gallenblase	3	fin+wikt+yso
 sáhppi	N	Galle	3	eng+fin+wikt
 sáhpán	N	Maus	4	apt+fin+nob+wikt
 sáhtehahtti	A	etwaig, möglich	3	eng+fin+wikt
 sáhttit	V	können	3	fin+sme+wikt+käsin
 sáhtán	N	Satan	3	eng+nob+wikt
+sáibogeađgi	N	Speckstein	3	fin+wikt+yso
+sáibu	N	Seife	3	eng+fin+yso
+sáidi	N	Köhler	3	fin+wikt+yso
 sáiti	N	Speer	3	eng+fin+wikt
 sáiva	N	Süßwasser	3	fin+nob+wikt
 sáivačáhci	N	Süßwasser	3	fin+nob+wikt
@@ -4789,6 +5131,7 @@ sáivvildit	V	sabbern, geifern	3	eng+fin+wikt
 sákta	N	Saft	4	apt+eng+fin+wikt
 sálbma	N	Psalm	3	apt+eng+wikt
 sále	N	Saal	3	fin+sme+wikt
+sáltesivra	N	Salzsäure	3	fin+wikt+yso
 sáltečáhci	N	Salzwasser	3	fin+nob+wikt
 sálti	N	Salz	4	eng+fin+sme+wikt
 sálva	N	Creme, Kreme	3	eng+fin+wikt
@@ -4804,6 +5147,7 @@ sátnegirji	N	Wörterbuch	4	apt+eng+fin+nob
 sátnelistu	N	Wörterliste	3	fin+sme+wikt
 sátneluohkká	N	Wortart, Wortklasse	3	eng+fin+nob
 sátnelásku	N	Sprichwort	3	eng+fin+wikt
+sátnevuorká	N	Wortschatz	3	fin+wikt+yso
 sátni	N	Wort	5	apt+eng+fin+nob+wikt
 sátta	N	Sendung	4	apt+eng+fin+wikt
 sáttagoddi	N	Delegation	3	fin+sme+wikt
@@ -4850,6 +5194,7 @@ telefovdnanummár	N	Telefonnummer	3	nob+sme+wikt
 telefáksa	N	Fax	3	fin+nob+wikt
 telegráfa	N	Telegraph	4	eng+nob+sme+wikt
 telegrámma	N	Telegramm	4	eng+fin+nob+wikt
+telepatiija	N	Telepathie	3	fin+wikt+yso
 teleskohpa	N	Teleskop	3	fin+nob+wikt
 televišuvdna	N	TV, Fernsehen	3	eng+fin+sme
 tempel	N	Tempel	5	apt+eng+fin+nob+sme+wikt
@@ -4858,6 +5203,7 @@ temá	N	Thema	3	apt+fin+wikt
 temáhtalaš	A	thematisch	3	fin+sme+wikt
 tendeansa	N	Tendenz	3	fin+sme+wikt
 tennis	N	Tennis	4	fin+nob+sme+wikt
+teologiija	N	Theologie	3	fin+wikt+yso
 teorehtalaš	A	theoretisch	4	eng+fin+nob+wikt
 teoriija	N	Theorie	5	apt+eng+fin+nob+sme+wikt
 terapiija	N	Therapie	3	nob+sme+wikt
@@ -4871,6 +5217,7 @@ testameanta	N	Testament	3	fin+sme+wikt
 tevnnet	N	Zeichnung	3	fin+nob+wikt
 teáhter	N	Theater	4	apt+fin+sme+wikt
 teáhterbihttá	N	Theaterstück	3	fin+sme+wikt
+thymusráksá	N	Thymus	3	fin+wikt+yso
 tiger	N	Tiger	4	fin+nob+sme+wikt
 tihttel	N	Titel	3	fin+nob+wikt
 tiibma	N	Uhr, Stunde	3	fin+nob+wikt
@@ -4880,12 +5227,14 @@ tiipa	N	Typ	5	apt+fin+nob+sme+wikt
 toardna	N	Turm	3	eng+fin+wikt
 toarga	N	Markt	3	eng+fin+wikt
 toga	N	Zug	5	apt+eng+fin+nob+sme+wikt
+toleránsa	N	Toleranz	3	fin+wikt+yso
 tomáhtta	N	Tomate	3	eng+fin+wikt
 tradišuvdna	N	Tradition	3	fin+sme+wikt
 transformáhtor	N	Transformator	3	fin+sme+wikt
 transistor	N	Transistor	3	fin+sme+wikt
 transitiiva	A	transitiv	4	eng+fin+sme+wikt
 transkripšuvdna	N	Transkription	3	fin+sme+wikt
+translatiiva	N	Translativ	3	fin+wikt+yso
 treanda	N	Trend	4	fin+nob+sme+wikt
 trenda	N	Trend	3	nob+sme+wikt
 trio	N	Trio	5	eng+fin+nob+sme+wikt
@@ -4912,6 +5261,7 @@ tákta	N	Takt	3	fin+sme+wikt
 tálla	N	Zahl, Nummer	4	eng+fin+nob+wikt
 távval	N	Tafel	3	eng+fin+wikt
 táŋka	N	Tank, Wanne	3	eng+fin+wikt
+udjuvuohta	N	Schüchternheit	3	fin+wikt+yso
 uhcci	A	klein	4	eng+fin+nob+wikt
 uhccut	V	verringern	3	fin+nob+wikt
 uhccán	Adv	wenig	4	apt+eng+fin+wikt
@@ -4976,14 +5326,17 @@ vanahit	V	dehnen, strecken	3	eng+fin+wikt
 vanas	N	Boot	4	eng+fin+nob+wikt
 vanca	N	Boot	4	apt+fin+nob+wikt
 varas	A	frisch	4	eng+fin+sme+wikt
+vardin	N	Blutung	3	fin+wikt+yso
 vardit	V	bluten, blutung	3	eng+fin+wikt
 variašuvdna	N	Variation	3	fin+sme+wikt
 variábel	N	Variable	3	fin+nob+wikt
 variánta	N	Variante	4	fin+nob+sme+wikt
 varra	N	Blut	5	apt+eng+fin+nob+wikt
+varraaddin	N	Blutspende	3	fin+wikt+yso
 varradeaddu	N	Blutdruck	4	apt+fin+nob+wikt
 varramissu	N	Serum	3	fin+nob+wikt
 varraserum	N	Serum	3	eng+fin+wikt
+varrasirdin	N	Bluttransfusion	3	fin+wikt+yso
 varrasohkar	N	Blutzucker	3	fin+sme+wikt
 vasmi	N	Schneefall	3	eng+fin+wikt
 vašálaš	A	feindselig	3	eng+fin+wikt
@@ -4994,6 +5347,7 @@ veagalaš	A	stark	3	fin+nob+wikt
 veagalváldin	N	Missbrauch	3	fin+nob+wikt
 veahkadat	N	Bevölkerung	3	fin+nob+wikt
 veahkaválddálašvuohta	N	Gewalt	3	apt+fin+wikt
+veahkaváldi	N	Gewalt	3	fin+wikt+yso
 veahkeheaddji	N	Assistent	3	fin+sme+wikt
 veahkehit	V	helfen	3	fin+sme+wikt
 veahkkebargi	N	Assistent	3	fin+nob+wikt
@@ -5007,10 +5361,12 @@ veaháš	Adv	wenig	4	fin+nob+sme+wikt
 veaháš	Pron	wenig	4	eng+nob+sme+wikt
 veahčir	N	Hammer	3	eng+fin+wikt
 veaiga	N	Spuk, Erscheinung	3	eng+fin+wikt
+veaigefálli	N	Rotfußfalke	3	fin+wikt+yso
 veaigi	N	Zwielicht, Abenddämmerung	3	eng+fin+wikt
 veaiki	N	Kupfer	3	eng+fin+nob
 veaisidit	V	singen	3	eng+nob+wikt
 veaittalas	A	frei	3	eng+nob+wikt
+veajuiduhttin	N	Rehabilitation	3	fin+wikt+yso
 vealaheapmi	N	Diskriminierung	3	apt+fin+wikt
 vealgi	N	Schulden	4	apt+eng+fin+wikt
 vealgugas	A	schuldner	3	eng+fin+wikt
@@ -5023,8 +5379,13 @@ veara	A	wert	3	eng+fin+wikt
 vearba	N	Verb	5	apt+eng+fin+nob+sme
 veardideapmi	N	Bewertung	3	fin+sme+wikt
 veardidit	V	vergleichen	4	eng+fin+nob+wikt
+veardádallan	N	Vergleich	3	fin+wikt+yso
 veardádallat	V	vergleichen	3	fin+nob+wikt
 veardádus	N	Vergleich	4	apt+fin+sme+wikt
+vearisteapmi	N	Fälschung	3	fin+wikt+yso
+vearjogeatnegasvuohta	N	Wehrpflicht	3	fin+wikt+yso
+vearjoluoitin	N	Waffenstillstand	3	fin+wikt+yso
+vearjonuolaheapmi	N	Abrüstung	3	fin+wikt+yso
 vearju	N	Waffe	3	eng+fin+wikt
 vearredahku	N	Verbrechen	3	fin+nob+wikt
 vearri	N	Fehler	4	eng+fin+nob+wikt
@@ -5033,12 +5394,14 @@ vearru	N	Steuer	4	apt+eng+fin+wikt
 vearrut	Adv	falsch	3	fin+nob+wikt
 vearrámus	A	schlimmste	3	eng+fin+wikt
 vearuheapme	A	steuerfrei	3	eng+fin+wikt
+vearuhus	N	Besteuerung	3	fin+wikt+yso
 veasta	N	Westen	3	nob+sme+wikt
 veastta-	Cmp	westen	3	eng+sme+wikt
 veažir	N	Hammer	3	eng+fin+wikt
 vegetašuvdna	N	Vegetation	3	fin+sme+wikt
 vehá	Adv	wenig	3	fin+nob+wikt
 vehádat	N	Minorität	3	fin+sme+wikt
+vehádatgiella	N	Minderheitensprache	3	fin+wikt+yso
 veháš	Adv	wenig	3	fin+nob+wikt
 vejolaš	A	etwaig, möglich	3	eng+fin+wikt
 vejolašvuohta	N	Möglichkeit	4	apt+eng+fin+wikt
@@ -5081,12 +5444,17 @@ viidni	N	Wein, Branntwein	3	eng+nob+wikt
 viimma	Adv	endlich	3	eng+fin+wikt
 viimmat	Adv	endlich	3	eng+fin+wikt
 viinna	N	Wein	3	eng+nob+wikt
+viisodat	N	Weisheit	3	fin+wikt+yso
 viissis	A	weise, gescheit	3	eng+fin+wikt
 viissisvuohta	N	Weisheit	3	fin+nob+wikt
 viissár	N	Zeiger, Zeigestock	3	eng+fin+wikt
 vilbealle	N	Cousin	3	apt+eng+fin
 vilddas	A	wild	3	fin+sme+wikt
+vilgeslávki	N	Knoblauch	3	eng+fin+yso
+vilgesnierčuonjá	N	Weißwangengans	3	eng+fin+yso
+vilgesviidni	N	Weißwein	3	eng+fin+yso
 villas	A	wild	3	fin+nob+wikt
+vintán	N	Bergfink	3	eng+fin+yso
 violeahtta	A	violett	3	fin+nob+wikt
 virgebáiki	N	Amt	3	fin+sme+wikt
 virgedoaimmahat	N	Amt	3	fin+sme+wikt
@@ -5103,6 +5471,7 @@ vispil	N	Schneebesen	3	eng+fin+wikt
 vispilastit	V	aufschlagen	3	eng+fin+wikt
 vissis	A	sicher	4	eng+fin+nob+wikt
 vissásit	Adv	sicher	3	fin+nob+wikt
+vistebázahusat	N	Ruine	3	fin+wikt+yso
 visti	N	Haus, Gebäude	4	apt+eng+nob+wikt
 visum	N	Visum	3	fin+sme+wikt
 visuála	A	visuell	4	fin+nob+sme+wikt
@@ -5113,6 +5482,7 @@ viđas	N	Fünfer	3	apt+eng+fin
 viđeš	N	Fünfer	3	fin+nob+wikt
 viđji	N	Kette	4	eng+fin+nob+wikt
 višuvdna	N	Vision	5	eng+fin+nob+sme+wikt
+viššalvuohta	N	Fleiß	3	fin+wikt+yso
 vokalista	N	Vokalist	3	fin+sme+wikt
 vokála	N	Vokal	4	apt+eng+fin+wikt
 volleyspábba	N	Volleyball	3	nob+sme+wikt
@@ -5134,6 +5504,7 @@ vuogádatlaš	A	systematisch	4	fin+nob+sme+wikt
 vuohki	N	Art	4	eng+nob+sme+wikt
 vuohttit	V	verfolgen	3	eng+fin+wikt
 vuohčit	V	schießen	3	eng+fin+wikt
+vuohčun	N	Sekretion	3	fin+wikt+yso
 vuohččan	Adv	zuerst	4	apt+fin+nob+wikt
 vuoibmi	N	Stärke	3	fin+nob+wikt
 vuoiddas	N	Creme, Kreme	3	eng+fin+wikt
@@ -5156,6 +5527,8 @@ vuoiŋŋalaš	A	geistig, spirituell	3	eng+fin+wikt
 vuoiŋŋamaččat	N	Gehirn	3	fin+nob+wikt
 vuoiŋŋanas	N	Atempause	3	eng+fin+wikt
 vuoiŋŋasteapmi	N	Ruhe	3	eng+fin+wikt
+vuoiŋŋašgarra	N	Großhirnrinde	3	fin+wikt+yso
+vuoiŋŋašsparggiheapmi	N	Gehirnerschütterung	3	fin+wikt+yso
 vuoiŋŋidit	V	beschimpfen, ausschimpfen	3	eng+fin+wikt
 vuojadeapmi	N	Schwimmen	3	fin+nob+wikt
 vuoksá	N	Bulle, Stier	3	eng+fin+wikt
@@ -5169,6 +5542,7 @@ vuolla	N	Bier	3	eng+fin+wikt
 vuollefállu	N	Untermenü	3	nob+sme+wikt
 vuollegaš	A	niedrig	4	fin+nob+sme+wikt
 vuollejoavku	N	Untergruppe	3	fin+nob+wikt
+vuollevuovda	N	Bauchhöhle	3	fin+wikt+yso
 vuollečujuhus	N	Fußnote	3	fin+nob+wikt
 vuollin	Adv	unten	4	eng+fin+nob+wikt
 vuollái	Adv	unter	3	apt+eng+wikt
@@ -5196,7 +5570,10 @@ vuordu	N	Prognose	3	fin+nob+wikt
 vuordámuš	N	Erwartung	4	apt+fin+nob+wikt
 vuorji	A	selten	3	fin+nob+wikt
 vuorká	N	Archiv	3	fin+nob+wikt
+vuorrobargu	N	Schichtarbeit	3	fin+wikt+yso
 vuorrohálešteapmi	N	Dialog	3	fin+nob+wikt
+vuorrováikkuhus	N	Interaktion	3	fin+wikt+yso
+vuorročáhci	N	Gezeiten	3	fin+wikt+yso
 vuoruhus	N	Priorität	3	nob+sme+wikt
 vuos	Adv	zuerst	4	eng+fin+nob+wikt
 vuosehit	V	anzeigen	4	fin+nob+sme+wikt
@@ -5206,12 +5583,14 @@ vuostebealli	N	Opposition	3	fin+nob+wikt
 vuostebiegga	N	Gegenwind	3	fin+nob+wikt
 vuosteeanan	N	Steigung	3	fin+nob+wikt
 vuosteháhku	N	Widerstand	4	eng+fin+nob+wikt
+vuostevurolašvuohta	N	Reziprozität	3	fin+wikt+yso
 vuosttaldeaddji	N	Gegner	3	fin+nob+wikt
 vuosttaldeapmi	N	Widerstand	3	fin+nob+wikt
 vuosttaldit	V	widersetzen	3	fin+sme+wikt
 vuosttamus	A	erste	3	eng+nob+wikt
 vuosttas	A	zuerst	3	fin+nob+wikt
 vuosttaš	A	zuerst, anfänglich	3	eng+fin+nob
+vuosttašveahkki	N	Erste Hilfe	3	fin+wikt+yso
 vuosttaščájáhus	N	Premiere	3	fin+sme+wikt
 vuosttažettiin	Adv	zuerst	3	fin+nob+wikt
 vuosttildit	V	widersetzen	3	fin+sme+wikt
@@ -5228,6 +5607,7 @@ vuovdaleapmi	N	Verkauf	3	fin+nob+wikt
 vuovdedoallu	N	Waldbau	3	fin+nob+wikt
 vuovdeeana	N	Wald	3	fin+sme+wikt
 vuovdeeanan	N	Wald	3	fin+sme+wikt
+vuovderásttis	N	Misteldrossel	3	fin+wikt+yso
 vuovdi	N	Wald	5	apt+eng+fin+nob+sme+wikt
 vuovdimassii	Adv	zum Verkauf	3	eng+fin+wikt
 vuovdin	N	Verkauf	5	apt+eng+fin+nob+wikt
@@ -5237,6 +5617,7 @@ vuovdnái	A	stolz	3	eng+fin+wikt
 vuođus	N	Basis, Grundlage	3	fin+nob+wikt
 vuođđojurdda	N	Prinzip	3	fin+nob+wikt
 vuođđoláhka	N	Grundgesetz	4	apt+eng+fin+wikt
+vuođđooaidnu	N	Überzeugung	3	fin+wikt+yso
 vuođđoskuvla	N	Grundschule	4	apt+fin+nob+wikt
 vuođđostruktuvra	N	Infrastruktur	3	fin+nob+wikt
 vuođđočáhci	N	Grundwasser	3	fin+nob+wikt
@@ -5276,6 +5657,7 @@ válddálaš	A	mächtig	3	fin+nob+wikt
 váldit	V	nehmen	3	eng+fin+wikt+käsin
 váldogeaidnu	N	Hauptstraße	4	fin+nob+sme+wikt
 váldosiidu	N	Hauptseite	3	fin+sme+wikt
+váldováibmosuotna	N	Aorta	3	fin+wikt+yso
 váldočálli	N	Generalsekretär	3	fin+sme+wikt
 válga	N	Wahl	4	apt+eng+fin+wikt
 válgabiire	N	Wahlkreis	3	apt+fin+wikt
@@ -5286,6 +5668,7 @@ válmmas	A	klar	3	fin+sme+wikt
 válmmastallan	N	Vorbereitung	3	fin+sme+wikt
 válmmaš	A	abgeschlossen	3	fin+nob+wikt
 válmmaštallan	N	Vorbereitung	3	fin+sme+wikt
+vánhenvuohta	N	Elternschaft	3	fin+wikt+yso
 vánhurskkismeahttun	A	unfair	3	nob+sme+wikt
 vánis	A	klein	3	fin+nob+wikt
 vánisvuohta	N	Mangel	3	fin+sme+wikt
@@ -5317,6 +5700,7 @@ vávas	A	fremd, seltsam	3	eng+fin+wikt
 vávdno	N	Wagen	3	eng+fin+wikt
 vávvá	N	Puppe	3	eng+fin+wikt
 vávvát	V	starren, anstarren	3	eng+fin+wikt
+vázzin	N	Gehen	3	apt+wikt+yso
 váŋkái	A	stark	3	fin+nob+wikt
 websiidu	N	Webseite	3	nob+sme+wikt
 zoologiija	N	Zoologie	4	fin+nob+sme+wikt
@@ -5342,7 +5726,9 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 áhpi	N	Meer	3	eng+fin+nob
 áhčieana	N	Vaterland	3	fin+sme+wikt
 áhčieanan	N	Vaterland	3	fin+sme+wikt
+áhčiidbeaivi	N	Vatertag	3	fin+wikt+yso
 áhčči	N	Vater	5	apt+eng+fin+sme+wikt
+áhččivuohta	N	Vaterschaft	3	fin+wikt+yso
 áibat	V	verzögern	3	eng+fin+wikt
 áibbašit	V	fehlen	3	eng+fin+wikt
 áibmobumpa	N	Luftpumpe	3	fin+sme+wikt
@@ -5350,7 +5736,9 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 áibmodivttis	A	luftdicht	3	fin+sme+wikt
 áibmodutki	N	Meteorologe	3	eng+fin+wikt
 áibmofilttar	N	Luftfilter	3	nob+sme+wikt
+áibmofámut	N	Luftstreitkräfte	3	fin+wikt+yso
 áibmogeardi	N	Atmosphäre	3	fin+nob+wikt
+áibmojohtalus	N	Luftfahrt	3	fin+wikt+yso
 áibmu	N	Luft	5	apt+eng+fin+nob+sme
 áican	N	Bemerkung, Beobachtung	3	fin+sme+wikt
 áicat	V	sehen, erkennen	3	eng+fin+wikt
@@ -5386,8 +5774,11 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 álbmogiidgaskasaš	A	international	3	fin+sme+wikt
 álbmogiidgaskasaš	N	International	3	fin+sme+wikt
 álbmot	N	Leute, Bevölkerung	4	apt+eng+nob+sme
+álbmotgoddin	N	Völkermord	3	fin+wikt+yso
 álbmotlaš	A	national	3	fin+nob+wikt
+álbmotlohkan	N	Volkszählung	3	fin+wikt+yso
 álbmotmeahcci	N	Nationalpark	4	apt+eng+fin+sme
+álbmotstáhta	N	Nationalstaat	3	fin+wikt+yso
 álbmái	A	stark	3	fin+nob+wikt
 álbum	N	Album	4	fin+nob+sme+wikt
 álddagas	N	Blitz	4	eng+fin+nob+wikt
@@ -5407,6 +5798,7 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 álgoveahkki	N	Erste Hilfe	3	fin+nob+wikt
 álgovuolggalaš	A	original	3	fin+nob+wikt
 álgoálgosaš	A	original	3	fin+nob+wikt
+álgošuokŋa	N	Alliteration	3	fin+wikt+yso
 álgu	N	Anfang	5	apt+eng+fin+nob+wikt
 álguibiddji	N	Initiator	3	fin+sme+wikt
 áli	Adv	immer	4	eng+fin+nob+wikt
@@ -5429,10 +5821,13 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 ámmátlaš	A	professionell	3	nob+sme+wikt
 ámmátskuvla	N	Berufsschule	3	fin+nob+wikt
 ándagassii	Adv	entschuldigung	3	eng+nob+wikt
+ándagassiiátnun	N	Entschuldigung	3	fin+wikt+yso
 ánssášit	V	verdienen	4	eng+fin+sme+wikt
 ánuhit	V	anflehen	3	eng+fin+wikt
 ápril	N	April	4	eng+fin+sme+wikt
 árabut	Adv	früher	3	fin+sme+wikt
+árbesuddu	N	Erbsünde	3	fin+wikt+yso
+árbevearru	N	Erbschaftsteuer	3	fin+wikt+yso
 árbevierru	N	Tradition	5	apt+fin+nob+sme+wikt
 árbevirolaš	A	traditionell	3	fin+nob+wikt
 árbi	N	Erbe, Erbschaft	4	apt+eng+fin+wikt
@@ -5459,6 +5854,7 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 árvoárvvoštallan	N	Bewertung	3	fin+sme+wikt
 árvu	N	Wert	4	apt+fin+nob+wikt
 árvvas	A	großzügig	3	eng+fin+wikt
+árvvasvuohta	N	Großzügigkeit, Gastfreundschaft	3	fin+wikt+yso
 árvvoheapme	A	schwierig	3	fin+nob+wikt
 árvvolaš	A	wertvoll	3	fin+nob+wikt
 árvvoštallan	N	Kritik, Bewertung	3	fin+nob+wikt
@@ -5472,6 +5868,7 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 ássat	V	leben, besiedeln	3	eng+fin+wikt
 ássi	N	Einwohner	3	eng+fin+wikt
 ástandávda	N	Lähmung, Paralyse	3	eng+fin+wikt
+ástmá	N	Asthma	3	fin+wikt+yso
 átnut	V	anflehen	3	eng+fin+wikt
 ávgos	N	August	3	eng+fin+wikt
 áviisa	N	Zeitung	4	apt+fin+sme+wikt
@@ -5501,8 +5898,10 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 áššáiguoskevaš	A	relevant	3	fin+nob+wikt
 čakča	N	Herbst	5	apt+eng+fin+nob+sme
 čakčamánnu	N	September	5	apt+eng+fin+nob+sme+wikt
+čalbmegáhkká	N	Glaskörper	3	fin+wikt+yso
 čalbmelásat	N	Brille	3	fin+nob+wikt
 čalbmeláset	N	Brille	3	fin+nob+wikt
+čalbmeoktavuohta	N	Blickkontakt	3	fin+wikt+yso
 čalbmeravkaleapmi	N	Moment	3	fin+nob+wikt
 čalbmi	N	Auge	3	apt+eng+wikt
 čalmmeheapme	A	blind	4	eng+fin+nob+wikt
@@ -5524,6 +5923,7 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čađačuovgameahttun	A	opak, undurchsichtig	3	fin+nob+wikt
 čađačuovgi	A	klar	3	fin+sme+wikt
 čađđa	N	Kohle	3	apt+fin+wikt
+čeabet	N	Hals	3	fin+wikt+yso
 čeabi	N	Hals	3	eng+fin+wikt
 čeabát	N	Hals	3	eng+fin+wikt
 čeahci	N	Onkel	5	apt+eng+fin+nob+wikt
@@ -5545,6 +5945,8 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čiekči	N	Fußballspieler	4	apt+fin+nob+wikt
 čielga	Adv	klar	4	apt+fin+sme+wikt
 čielgasit	Adv	klar	4	apt+nob+sme+wikt
+čielgeađa	N	Rückenmark	3	fin+wikt+yso
+čielgedákti	N	Wirbelsäule	3	fin+wikt+yso
 čielggadit	V	erklären	3	fin+nob+wikt
 čielggadus	N	Erklärung	3	apt+fin+wikt
 čielggas	A	klar	4	eng+fin+sme+wikt
@@ -5564,11 +5966,13 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čilget	V	erklären	4	eng+fin+nob+wikt
 činu	N	Kino	3	fin+nob+wikt
 čitna	N	Holzkohle	3	eng+fin+wikt
+čitnadioksiida	N	Kohlenstoffdioxid	3	fin+wikt+yso
 čivga	N	Kind	5	apt+eng+fin+nob+wikt
 čižeš	N	Sieben	4	eng+fin+nob+wikt
 čižžeboras	N	Brustkrebs	3	fin+nob+wikt
 čižži	N	Brust, Busen	3	eng+fin+wikt
 čoaggit	V	sammeln	3	eng+fin+wikt
+čoahkkananfriddjavuohta	N	Versammlungsfreiheit	3	fin+wikt+yso
 čoahkkat	A	dunkel	3	eng+fin+wikt
 čoahkki	N	Set	3	apt+fin+wikt
 čoahkkinbeavdegirji	N	Protokoll	3	nob+sme+wikt
@@ -5578,8 +5982,11 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čoahkkáigeassu	N	Zusammenfassung	4	apt+fin+nob+wikt
 čoakkáldat	N	Sammlung	4	apt+fin+nob+wikt
 čoalas	N	Diarrhö, Diarrhoe	3	eng+fin+wikt
+čoalit	N	Darm	3	fin+wikt+yso
 čoaltu	N	Klumpen	3	eng+fin+wikt
 čoamohas	N	Schulter	3	eng+fin+wikt
+čoarbbealnoras	N	Oberschenkelknochen	3	fin+wikt+yso
+čoarvecuozza	N	Hornhaut	3	fin+wikt+yso
 čoarvi	N	Horn	5	apt+eng+fin+nob+wikt
 čoaskkis	A	kalt	4	eng+fin+nob+wikt
 čoavdda	N	Schlüssel	4	eng+fin+nob+wikt
@@ -5588,6 +5995,8 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čoavddus	N	Lösung	4	apt+fin+nob+wikt
 čoavdit	V	lösen	5	eng+fin+nob+sme+wikt
 čoavdásit	V	lösen	3	fin+nob+wikt
+čoavjeseahkka	N	Magen	3	fin+wikt+yso
+čoavječolgaráksá	N	Bauchspeicheldrüse	3	fin+wikt+yso
 čoavji	N	Bauch	4	eng+fin+nob+wikt
 čogu	N	Kamm	3	eng+fin+wikt
 čohkahit	V	sitzen	3	fin+sme+wikt
@@ -5620,6 +6029,8 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čuohti	Num	hundert	3	nob+sme+wikt
 čuoigan	N	Skifahren	3	apt+fin+wikt
 čuoika	N	Mücke	3	apt+fin+wikt
+čuojahanskáhppu	N	Spieldose	3	fin+wikt+yso
+čuokkesčála	N	Brailleschrift	3	fin+wikt+yso
 čuokkis	N	Punkt	5	apt+eng+fin+nob+sme+wikt
 čuolbma	N	Knoten	4	eng+fin+nob+wikt
 čuolbmat	V	binden, knoten	3	eng+fin+wikt
@@ -5632,8 +6043,10 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čuorpmastit	V	hagel	3	eng+nob+wikt
 čuorvun	N	Schrei	3	fin+nob+wikt
 čuorvvas	N	Schrei	3	fin+nob+wikt
+čuorvvasgávpi	N	Auktion	3	fin+wikt+yso
 čuorvvasmearka	N	Ausrufezeichen	3	fin+nob+wikt
 čuovga	N	Licht	5	apt+eng+fin+nob+wikt
+čuovgadávgi	N	Lichtbogen	3	fin+wikt+yso
 čuovgagovva	N	Foto	4	fin+nob+sme+wikt
 čuovgat	A	licht	3	eng+nob+wikt
 čuovggahisvuohta	N	Blindheit	3	eng+fin+wikt
@@ -5647,6 +6060,7 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čuoččuhus	N	Behauptung	3	apt+fin+wikt
 čuođi	Num	hundert	3	eng+nob+sme
 čuođát	A	hundertste	3	eng+fin+wikt
+čuožžamas	N	Schienbein	3	fin+wikt+yso
 čuožžut	V	stehen, widersetzen	3	eng+fin+wikt
 čurvestat	N	Schlagwort	3	fin+nob+wikt
 čuvges	A	klar	3	fin+sme+wikt
@@ -5657,11 +6071,13 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čáhcedássi	N	Wasserstand	3	fin+sme+wikt
 čáhcefápmu	N	Wasserkraft	3	fin+nob+wikt
 čáhceivdni	N	Wasserfarbe	3	fin+nob+wikt
+čáhcelievla	N	Wasserdampf	3	fin+wikt+yso
 čáhcemelovdna	N	Wassermelone	3	fin+nob+wikt
 čáhceolmmái	N	Wassermann	4	fin+nob+sme+wikt
 čáhci	N	Wasser	5	apt+eng+fin+nob+sme+wikt
 čáhpodit	V	verschwinden	3	eng+fin+wikt
 čáhppat	A	schwarz	5	eng+fin+nob+sme+wikt
+čáhppesrásttis	N	Amsel	3	eng+fin+yso
 čáhppesvielgat	A	schwarzweiß	3	fin+nob+wikt
 čájehastit	V	zeigen, anzeigen	3	fin+nob+wikt
 čájehit	V	zeigen	4	fin+nob+sme+wikt+käsin
@@ -5681,13 +6097,17 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 čállit	V	schreiben	4	eng+fin+nob+wikt
 čálus	N	Text	3	fin+nob+wikt
 čáláhus	N	Ausgabe	3	fin+sme+wikt
+čáppagirjjálašvuohta	N	schöne Literatur	3	fin+wikt+yso
 čáppat	A	schön	4	eng+fin+sme+wikt
 čáppis	A	schön	3	fin+nob+wikt
 čáris	A	grob	3	eng+fin+wikt
 čárvut	V	komprimieren	3	eng+fin+wikt
 čátta	N	Chat	3	nob+sme+wikt
+čáza	N	Wasserstoff	3	fin+wikt+yso
+šaddanbadji	N	Vegetationsperiode	3	fin+wikt+yso
 šaddanbeaivi	N	Geburtstag	4	eng+fin+nob+sme
 šaddat	V	werden, wachsen	3	eng+fin+wikt
+šaddodieđa	N	Botanik	3	fin+wikt+yso
 šaddogárdi	N	Garten	4	fin+nob+sme+wikt
 šaddu	N	Pflanze	5	apt+eng+fin+nob+wikt
 šaldi	N	Brücke	5	apt+eng+fin+nob+wikt
@@ -5731,6 +6151,8 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 šláva	N	Sklave	3	fin+nob+wikt
 šlávas	N	Feuchtigkeit	3	fin+nob+wikt
 šlávva	N	Sklave	3	fin+nob+wikt
+šlávvagávpi	N	Sklavenhandel	3	fin+wikt+yso
+šlávvavuohta	N	Sklaverei	3	fin+wikt+yso
 šohkka	N	Schock	4	fin+nob+sme+wikt
 šovva	N	Show	3	fin+nob+wikt
 šuhkoláda	N	Schokolade	4	fin+nob+sme+wikt
@@ -5741,6 +6163,8 @@ zoologiija	N	Zoologie	4	fin+nob+sme+wikt
 šuohkanas	N	Seufzen, Seufzer	3	eng+fin+wikt
 šuohkkit	V	seufzer	4	eng+fin+nob+wikt
 šuokŋa	N	Melodie	4	apt+fin+nob+wikt
+šuđđi	N	Zander	3	fin+wikt+yso
 šáhkka	N	Schach	4	eng+fin+nob+wikt
+šállu	N	Mitleid	3	fin+wikt+yso
 šámpu	N	Shampoo	3	fin+sme+wikt
 šáŋŋer	N	Genre	3	fin+nob+wikt

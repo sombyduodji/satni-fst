@@ -226,6 +226,42 @@ German and Spanish words (northeuralex.py, northeuralex.tsv)
   Changes: selected and changed; only concepts whose Finnish word matches
   the dictionary's Finnish. The selected list is under CC BY-SA 4.0 too.
 
+Words from YSO, Lapponica and LAJISTO (lista_sanat.py, yso_sanat.tsv; ruotsi_viro.py, yso_ruotsi.tsv; uudet_sanat.py, uudet_sanat.tsv)
+  Finnish for 1,424, English for 3,906 and Swedish for 3,416 Northern Sami
+  words that had none, and 880 new words
+  - YSO - General Finnish Ontology, National Library of Finland (Finto)
+    https://finto.fi/yso/
+  - Lapponica, Finto, https://finto.fi/lapponica/
+  - LAJISTO, Finnish Biodiversity Information Facility (FinBIF),
+    https://laji.fi/
+  Licence: CC BY 4.0
+  (CC-BY-4.0.txt, https://creativecommons.org/licenses/by/4.0/)
+  Changes: selected and changed; singular forms, scientific names and
+  explanations removed, some spelling corrected, uncertain words left
+  out. No Sámi speaker has checked these words for the app.
+
+Estonian and Norwegian words from Wikidata (yso_ruotsi.tsv, yso_sanat.tsv)
+  Estonian for 1,313 and Norwegian for 625 words that had none
+  https://www.wikidata.org/
+  Licence: CC0 1.0. Changes: selected and changed. No Sámi speaker has
+  checked these words for the app.
+
+Inari, Lule and South Sámi words from Wikidata (yso_sanat.tsv)
+  Inari Sámi for 276, Lule Sámi for 41 and South Sámi for 82 words that
+  had none
+  https://www.wikidata.org/
+  Licence: CC0 1.0. Changes: selected; only words that GiellaLT's
+  dictionaries (CC-BY-4.0.txt) give for the same meaning.
+
+Finnish place names (lista_sanat.py, paikat_suomi.tsv; uudet_sanat.py,
+uudet_paikat.tsv)
+  Finnish for 328 place names that had none, and 36 new place names
+  Paikannimet (Place Names) 9/2026, (c) Maanmittauslaitos (National Land
+  Survey of Finland), https://www.maanmittauslaitos.fi/
+  Licence: CC BY 4.0
+  (CC-BY-4.0.txt, https://creativecommons.org/licenses/by/4.0/)
+  Changes: selected; only names with exactly one Finnish name.
+
 English machine translations (experimental, off by default; eng_mt.py, eng_mt.tsv)
   For words with no English in the dictionaries, shown only when at least
   two of three routes give the same English word, and marked as machine
@@ -257,16 +293,16 @@ Finnish machine-translated suggestions (experimental, off by default; fin_mt.py,
 
 Spanish machine translations (experimental, off by default; spa_mt.py, spa_mt.tsv)
   For words with no Spanish in dict-sme-spa, shown only when at least three
-  of six sources give the same Spanish word. Made with Helsinki-NLP
+  of seven sources give the same Spanish word. Made with Helsinki-NLP
   opus-mt-fi-es, opus-mt-no-es and opus-mt-en-es (Apache-2.0.txt), smi-mt
   (as above), Wiktionary and WikDict (CC-BY-SA-4.0.txt) and the Spanish
   wordnet of the Multilingual Central Repository 3.0 (CC-BY-3.0.txt,
-  http://adimen.si.ehu.es/web/MCR/). Only the resulting Spanish words are
-  included.
+  http://adimen.si.ehu.es/web/MCR/), and names linked to the YSO concepts
+  in Wikidata (CC0). Only the resulting Spanish words are included.
 
 German machine translations (BETA, off by default; deu_mt.py, deu_mt.tsv)
   There is no North Sámi–German dictionary, so every German word is a
-  machine translation, shown only when at least three of six independent
+  machine translation, shown only when at least three of seven independent
   sources give the same German word. Made with smi-mt (as above),
   Helsinki-NLP opus-mt-fi-de and opus-mt-no-de (Apache-2.0.txt) and
   opus-mt-en-de (CC-BY-4.0.txt), FinnWordNet (CC-BY-3.0.txt) and
@@ -277,7 +313,8 @@ German machine translations (BETA, off by default; deu_mt.py, deu_mt.tsv)
   (CC-BY-SA-4.0.txt, as above), and the bilingual dictionary of
   Apertium apertium-sme-deu (GPL-3.0.txt,
   © Flammie A Pirinen, Francis Tyers, lynnda-hill and the Apertium
-  contributors, https://github.com/apertium/apertium-sme-deu). Only the
+  contributors, https://github.com/apertium/apertium-sme-deu), and names
+  linked to the YSO concepts in Wikidata (CC0). Only the
   resulting German words are included.
 
 Swedish and Estonian words (experimental, off by default; ruotsi_viro.py,
@@ -294,6 +331,17 @@ ruotsi_viro.tsv, ruotsi_viro_mt.py, swe_mt.tsv, est_mt.tsv)
   above), Lexin Swedish-Finnish and GiellaLT dict-est-nob
   (CC-BY-4.0.txt), and Apertium apertium-swe-nor and apertium-sme-est
   (GPL-3.0.txt, https://github.com/apertium). Only the resulting words
+  are included.
+
+More German, Spanish, Swedish and Estonian machine translations
+(experimental, off by default; mt_lisa.py, mt_lisat.tsv)
+  Shown only when at least three sources give the same word, starting from
+  at least two languages; some corrected by hand. Made with the sources
+  named above for each language, and for Swedish also WordNet-SALDO
+  (Språkbanken, CC-BY-3.0.txt) and the Norwegian Wordnet (c) Språkbanken,
+  the National Library of Norway (Norwegian Wordnet licence), both from the
+  Open Multilingual Wordnet, https://omwn.org/. Estonian WordNet
+  (CC-BY-SA-4.0.txt) was used only for checking. Only the resulting words
   are included.
 
 Corpus frequencies: SIKOR North Saami lemma frequency
@@ -345,7 +393,7 @@ Sámi place names in Norway: Stedsnavn
   of 13.11.2026: only places with a Sámi name, without streets and
   buildings; types are grouped and duplicate records joined.
 
-Sámi place names in Finland (map): Paikannimet (Place Names), 03/2020
+Sámi place names in Finland (map): Paikannimet (Place Names), 9/2026
   © Maanmittauslaitos (National Land Survey of Finland)
   https://www.maanmittauslaitos.fi/en/maps-and-spatial-data
   Licence: Creative Commons Attribution 4.0 (CC-BY-4.0.txt)

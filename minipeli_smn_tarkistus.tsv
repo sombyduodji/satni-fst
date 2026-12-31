@@ -90,6 +90,7 @@ doahttalit	noudattaa määräyksiä, totella	akte, overholde		jiäháttâllâđ,
 neahtta	netti	nett	netti		
 imaš	kummallinen, ihmeellinen	merkelig		imâšlâš, komálâš, omâslâš, oomâs, suámálâš, ärttig	
 čieŋal	syvä	dyp, djup		jieŋŋâl, juggáá, kieŋŋâl, čieŋŋâl	
+čálli	kirjailija	forfatter	čällee	kirječällee	
 sekunda	sekunti	sekund		seekunt, sekunt	
 guoibmi	puoliso, avopuoliso	livsledsager, samboer	kyeimi	pelikyeimi, spääjeeh, ávuskyeimi	
 sihkkarvuohta	turvallisuus, varmuus	sikkerhet		torvolâšvuotâ, visesvuotâ	
@@ -143,7 +144,6 @@ mii	mikä	hva		aa-a, koggoon, kogo, kotemuš, maid, mađe - tađe
 goabbá	kumpi	hvilken av de to	kuábáš	kuábbáš, kuábbáš peri, kuábbáš váá, kuábás	
 galles	monelta	hva tid?			
 gáhttu	kissa	katt	káttu	kaasi, kissá	
-beahceloddi	metso	storfugl		kuáppil, čuhčá	
 eanamuorji	mansikka	jordbær	eennâmmyerji	mansik, mansikka	
 lávki	sipuli	løk	lävkki	siipuul	
 kálla	kaali	kål		kaali, kaalâ	
@@ -229,7 +229,6 @@ njuolgga	suoraan	rett		njuolgist, njuolgâ
 gaskkas	kataja	einer	kooskâst	riätká, rátká, ráđkká	
 bárku	kaarna	bark		pecikorrâ, párkku	
 beassi	tuohi	never	piervâl	naarvâ, pessi	
-njáhká	made, matikka	lake		njäähi	
 seakti	syötti	agn		septi, sieptâs, siäptuđ	
 luossajohka	lohijoki	lakseelv			
 dávgi	jousi	bue		táávgáš, tävgi	
@@ -237,7 +236,6 @@ fuođđu	riista	vilt	pivdoellee
 bivdolohpi	kalastuslupa, pyyntilupa	fiskekort, jaktkort			
 keaksa	keksi	kjeks			
 jáffu	jauho	mel		jávvu, jáávuh	
-biergodáigi	jauheliha	kjøttdeig		millum piärgu, millumpiärgu	
 kakáo	kaakao	kakao			
 pizza	pizza	pizza			
 iđitborramuš	aamiainen	frokost		iiđeedpittá, iđedâs, iđedâsmäälis, iđedâspurrâmuš	
@@ -395,6 +393,31 @@ Ollu lihkku!	Paljon onnea!	Gratulerer!
 konfirmašuvdna	konfirmaatio, rippijuhla	konfirmasjon			
 vihaheapmi	vihkiminen	vielse		vihkuđ, vihkâm	
 headjaguossi	häävieras	bryllupsgjest			
+čáskadanbiila	paloauto	brannbil			
+mopeda	mopo	moped		moopeed, mopo	
+spárka	potkukelkka	spark		potkur, čiehčâmkiälkká	
+borjjasfanas	purjevene	seilbåt		purjâskäärbis, skiijpâ	
+suhkanfanas	soutuvene	robåt			
+kapealla	kappeli	kapell	kappel		
+gielddadállu	kunnantalo	rådhus			
+gilidállu	kylätalo	grendehus			
+buollinstašuvdna	paloasema	brannstasjon			
+bolesstašuvdna	poliisiasema	politistasjon			
+valáštallanhálla	urheiluhalli	idrettshall			
+museavisti	museorakennus	museumsbygg			
+ávdinstohpu	autiotupa	ødestue			
+lohkangirji	lukukirja	lesebok			
+govvagirji	kuvakirja	bildebok			
+jietnagirji	äänikirja	lydbok			
+e-girji	e-kirja	e-bok			
+mánáidbláđđi	lastenlehti	barneblad			
+nuoraidbláđđi	nuortenlehti	ungdomsblad			
+blogga	blogi	blogg	blogi		
+juovlakoarta	joulukortti	julekort			
+bássagitárra	bassokitara	bassgitar			
+mandoliidna	mandoliini	mandolin	mandoliin		
+klarineahtta	klarinetti	klarinett			
+njálbmehárpa	munniharppu	munnharpe			
 rotnu	maho vaadin	gjeldsimle	ronno		
 heargi	ajoporo, kuohittu urosporo	kjørerein	ergi	läbžiloje, vuájáán, vyeijimergi	
 vuonjal	vuonelo, naarasporo toisella ikävuodella	simle i toårsalderen	vuonjâl		

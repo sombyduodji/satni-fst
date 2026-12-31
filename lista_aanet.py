@@ -25,6 +25,8 @@ OMAT_NIMET = {
 }
 # Rivin teksti ilman ääntä (tiedossa, soitetaan laitteen omalla puheella tai näytetään tekstinä)
 ILMAN = set()
+# Uudet aiheet (aiheet.py, 30.12.2026): englannin leikkeet puuttuvat vielä. Rivillä on src ilman kieltä, kunnes ääni on koottu (pura täyttää sen)
+ODOTTAA_LISTAT = {"kulkuneuvot", "rakennukset", "kirjatjalehdet", "soittimet"}
 
 
 def tunnus(kieli, nimi):
@@ -45,7 +47,7 @@ def listat():
 def tarkista():
     _, ll = listat()
     on = {f for f in os.listdir(LISTA) if f.endswith(".ogg")}
-    tarvitaan, viat, omat = set(), [], set()
+    tarvitaan, viat, omat, odottaa = set(), [], set(), set()
     for li in ll:
         for i, r in enumerate(li["rows"]):
             for kieli in KIELET:
@@ -60,6 +62,8 @@ def tarkista():
                 t = tunnus(kieli, nimi) + ".ogg"
                 if t in on:
                     tarvitaan.add(t)
+                elif li["id"] in ODOTTAA_LISTAT and kieli not in r.get("src", {}):
+                    odottaa.add((kieli, nimi))
                 elif (kieli, nimi) not in ILMAN:
                     viat.append(f"{li['id']} {i} {kieli}: ei ääntä: {nimi!r}")
     viat += [f"oma nimi ei ole millään rivillä: {x}" for x in set(OMAT_NIMET.values()) - omat]
@@ -70,7 +74,7 @@ def tarkista():
         viat.append("audio/lista/mukana.txt puuttuu (sovellus päättelee siitä, onko äänet paketissa)")
     for v in viat[:40]:
         print("VIRHE", v)
-    print(f"audio/lista: {len(on)} ääntä, vikoja {len(viat)}")
+    print(f"audio/lista: {len(on)} ääntä, vikoja {len(viat)}" + (f"; tilattuja odottaa {len(odottaa)}" if odottaa else ""))
     return not viat
 
 
@@ -78,6 +82,9 @@ def pura(kansio):
     os.makedirs(LISTA, exist_ok=True)
     h, ll = listat()
     kesto, pidettavat = {}, set()
+    # Paketissa voi olla vanhan tekstin ääni, jota mikään rivi ei enää käytä: sitä ei oteta
+    kaytossa = {tunnus(kieli, (OMAT_NIMET.get((li["id"], r["sme"], r[kieli])) if kieli == "en" else None) or r[kieli])
+                for li in ll for r in li["rows"] for kieli in KIELET if r.get(kieli)}
     for kieli in KIELET:
         d = os.path.join(kansio, kieli + "-listat")
         x = lue(os.path.join(d, "index.json"))
@@ -88,7 +95,7 @@ def pura(kansio):
             for t, versio, pituus in x["clips"][eka:eka + n]:
                 c = b[o:o + pituus]
                 o += pituus
-                if t:
+                if t in kaytossa:
                     assert hashlib.md5(c).hexdigest()[:6] == versio and c[:4] == b"OggS"
                     open(os.path.join(LISTA, t + ".ogg"), "wb").write(c)
                     pidettavat.add(t + ".ogg")

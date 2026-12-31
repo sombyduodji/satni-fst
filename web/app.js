@@ -156,11 +156,15 @@ queueMicrotask(settingsWatch);
 // napautukset ohitetaan, kuten pelissä (peliShownAt).
 let tapGuardUntil = 0, helpShownAt = -1e9;
 let tapGuardMax = 0;
-const tapGuard = (ms = 350) => { const n = performance.now(); tapGuardUntil = n + ms; tapGuardMax = ms >= 450 ? n + 1500 : 0; };
+const tapGuard = (ms = 350) => { const n = performance.now(); tapGuardUntil = Math.max(tapGuardUntil, n + ms); tapGuardMax = Math.max(tapGuardMax, ms >= 450 ? n + 1500 : 0); };
+// Napautuksen oma aika: ruuhkassa käsittelijä ajetaan myöhässä, eikä performance.now() silloin paljasta nopeaa toista napautusta
+const tapAika = (e) => (e?.timeStamp > 0 && e.timeStamp <= performance.now() ? e.timeStamp : performance.now());
+// Uusi näkymä avautui napautuksesta: tauko ja vielä 400 ms siitä, kun näkymä on oikeasti piirretty (hidas puhelin)
+const tapShown = (ms = 500) => { tapGuard(ms); requestAnimationFrame(() => requestAnimationFrame(() => tapGuard(400))); };
 document.addEventListener("click", (e) => {
   const n = performance.now();
   // Peleissä sarja nopeita napautuksia jatkaa taukoa 250 ms, enintään 1,5 s (B170-185)
-  if (n < tapGuardUntil && e.isTrusted) { tapGuardUntil = Math.max(tapGuardUntil, Math.min(tapGuardMax, n + 250)); e.preventDefault(); e.stopImmediatePropagation(); }
+  if (tapAika(e) < tapGuardUntil && e.isTrusted) { tapGuardUntil = Math.max(tapGuardUntil, Math.min(tapGuardMax, n + 250)); e.preventDefault(); e.stopImmediatePropagation(); }
 }, true);
 // Valokuvahaku ja Lause eivät ole enää kokeellisia (käyttäjä 2026-11-28, versio 1.2.0): kytketään päälle kerran myös
 // niille, joiden tallennetuissa asetuksissa ne ovat pois (asetusten exp-olio korvaa oletukset kokonaan). Jos käyttäjä
@@ -1050,7 +1054,7 @@ let tsRangeDb = null;
 const tsRangeCache = new Map();
 // Nykyisen sanakirjan välit valmiina (check_web_data.py vertaa ne tietokantaan ja tulostaa uudet, kun data muuttuu): haku ennen
 // taustatyön valmistumista laski ne koko taulusta kieli kerrallaan, OnePlussalla 1,1 s (B170-217)
-const TS_VALIT = { __proto__: null, fin: [1, 230507], nob: [8, 225763], eng: [14, 248002], smn: [15, 145809], sma: [16, 145821], smj: [21, 145816], spa: [19508, 148766], engmt: [230508, 250460], finmt: [248003, 250467], nobmt: [249854, 250136], spamt: [250468, 256561], deumt: [256562, 264711], swemt: [264712, 275287], estmt: [275288, 283239], smsplain: [283240, 357541], smsvia: [283241, 357542] };
+const TS_VALIT = { __proto__: null, fin: [1, 238425], nob: [8, 234235], eng: [15, 254027], smn: [16, 155068], sma: [17, 155069], smj: [22, 152483], spa: [19835, 155452], engmt: [238426, 258328], finmt: [254028, 258331], nobmt: [255696, 258333], spamt: [258334, 266439], deumt: [266440, 277817], swemt: [277818, 294188], estmt: [294189, 303766], smsplain: [303767, 379167], smsvia: [303768, 379169] };
 // Kelpaavat vain juuri tälle tietokannalle: viimeinen rivi ja jokaisen välin molemmat päät täsmäävät
 function tsValitSopii() {
   const v = Object.entries(TS_VALIT), n = allRaw("SELECT max(rowid) AS b FROM trans_search")[0]?.b;
@@ -1192,6 +1196,16 @@ function all(sql, params = []) {
   let rows = queryMemo.get(key);
   if (!rows) { rows = allRaw(sql, params); queryMemo.set(key, rows); }
   return rows.map((r) => ({ ...r }));
+}
+// Kirjoitetun sanan kyselyt pysyvät muistissa, kunnes sana vaihtuu (B170-218): ehdotukset, muotohaku ja itse haku kysyivät saman
+// sanan kolmesti, ja vanhalla puhelimella sana aukesi vasta 3,4 s:n päästä
+let sanaMuisti = { db: null, sana: "", kyselyt: null };
+function withWordMemo(sana, fn) {
+  sana = String(sana).trim();
+  if (queryMemo || !db) return withQueryMemo(fn);
+  if (sanaMuisti.db !== db || sanaMuisti.sana !== sana) sanaMuisti = { db, sana, kyselyt: new Map() };
+  queryMemo = sanaMuisti.kyselyt;
+  try { return fn(); } finally { queryMemo = null; }
 }
 function withQueryMemo(fn) {
   if (queryMemo) return fn();
@@ -1996,9 +2010,15 @@ let listIndex = null;
 function buildListIndex() {
   if (listIndex) return listIndex;
   if (typeof sanastot === "undefined" || !sanastot) return null;
-  listIndex = { fin: new Map(), nob: new Map(), eng: new Map(), byId: new Map() };
+  const tyo = listIndexTyo(); while (!tyo.next().done);
+  return listIndex;
+}
+// Paloina taustalla sanastojen latauduttua (taustatyo), ettei ensimmäinen haku odota sitä
+function* listIndexTyo() {
+  const ix = { fin: new Map(), nob: new Map(), eng: new Map(), byId: new Map() };
   const put = (m, key, id) => { if (!key) return; const a = m.get(key) || []; if (!a.includes(id)) a.push(id); m.set(key, a); };
-  for (const l of sanastot) for (const r of l.rows || []) for (const s of r.sme || []) {
+  let k = 0;
+  for (const l of sanastot) { if (++k % 4 === 0) yield; if (listIndex) return; for (const r of l.rows || []) for (const s of r.sme || []) {
     if (!s || s.id == null) continue;
     for (const [k, lang] of [["fi", "fin"], ["nb", "nob"], ["en", "eng"]]) {
       const txt = s[k] || r[k]?.[0];
@@ -2006,16 +2026,16 @@ function buildListIndex() {
       for (const raw of splitList(txt)) {
         const item = raw.replace(/\([^)]*\)/g, " ").replace(/[?!.]+$/, "").replace(/\s+/g, " ").trim();
         if (!item || item.includes("·")) continue;  // pronominitaulukoiden "minä · minun" ei ole hakusana
-        put(listIndex[lang], fold(item), s.id);
-        const b = listIndex.byId.get(s.id) || {};
+        put(ix[lang], fold(item), s.id);
+        const b = ix.byId.get(s.id) || {};
         (b[lang] ||= []).includes(item) || b[lang].push(item);
-        listIndex.byId.set(s.id, b);
+        ix.byId.set(s.id, b);
         const m = item.match(/^(to|å)\s+(.+)$/i);  // to ski -> ski, å gå -> gå
-        if (m) put(listIndex[lang], fold(m[2]), s.id);
+        if (m) put(ix[lang], fold(m[2]), s.id);
       }
     }
-  }
-  return listIndex;
+  } }
+  listIndex = ix;
 }
 // Sanastojen ilmaukset, joilla ei ole sanakirjan sanaa (Mo manná?, Buorit juovllat!, esimerkkilauseet): haku löytää ne
 // kaikilla kielillä ja näyttää ilmauskortin "ei osumia" -viestin sijaan (how are you, god jul, hyvää syntymäpäivää; 09.12.)
@@ -2169,8 +2189,19 @@ const FIRST_HIT = { __proto__: null,
   nob: wordMap({ "været": "dálki", regnet: "arvi", hylle: "hildu", rose: "ruvsu" }),
   eng: wordMap({ cat: "bussá", church: "girku", hand: "giehta", foot: "juolgi", mouse: "sáhpán", frog: "cuoppu", raven: "gáranas",
     grass: "suoidni", rice: "risen", yard: "šillju", down: "vulos", hair: "vuokta", clothes: "bivttas", hour: "diibmu", be: "leat", ever: "goassege",
-    afternoon: "maŋŋelgaskabeaivi", trout: "dápmot", bird: "loddi", may: "miessemánnu", month: "mánnu" }),  // sovelluksen omien sanastojen parit (testaus 26.12.)
+    afternoon: "maŋŋelgaskabeaivi", trout: "dápmot", bird: "loddi", may: "miessemánnu", month: "mánnu",
+    count: "rehkenastit", till: "rádjai", trumpet: "trumpehta", peter: "Piera", invisible: "oaidnemeahttun", miracle: "oavdu", watch: "geahččat", strange: "gummá", there: "doppe", task: "bargamuš", period: "áigodat", income: "boahtu", soil: "eanavuođđu", again: "vuot", when: "goas", problem: "váttisvuohta", reason: "sudja", tent: "tealtá", player: "spealli", pet: "biebmoealli", swimming: "vuodjan",
+    tinder: "nivssat", bottom: "bodni", depression: "šlundivuohta", court: "diggi", supervisor: "bearráigeahčči" }),  // sovelluksen omien sanastojen parit (testaus 26.12.)
 };
+// Saksan, ruotsin ja viron konekäännöshaku: tavallisin vastine ensin, kun toinen saamen sana on tekstien mukaan yleisempi, mutta sen
+// käännös on sivumerkitys (laufen = vázzit "gehen, laufen"; testaus 30.12.2026). Vain jo löytyvän osuman paikka vaihtuu
+const MT_FIRST = { __proto__: null,
+  deu: wordMap({ spielen: "speallat", laufen: "ruohttat", wurzel: "ruohtas", nachname: "sohkanamma", treffen: "deaivvadit", minister: "ministtar", brechen: "cuvket",
+    anziehen: "coggat", stolz: "čeavlái", eifersucht: "lollu", "diarrhö": "lužas", vergewaltigung: "veagalváldin", strecken: "vanahit", erreichen: "juksat", steif: "stirddas" }),
+  swe: wordMap({ efternamn: "sohkanamma", "tänka": "jurddašit", prova: "geahččalit", "hända": "dáhpáhuvvat", bryta: "botket", klaga: "váidalit", bevara: "bisuhit",
+    ben: "juolgi", kadaver: "rábbi", fiska: "guolástit", dagg: "suoldni", "besöka": "galledit", skog: "vuovdi", klippa: "čuohppat", knacka: "goalkalit", kamp: "doarru",
+    servera: "guossohit", fysiologi: "fysiologiija", "förbannelse": "garru" }),
+  est: wordMap({ "mängima": "stoahkat", keha: "rumaš", tara: "áidi", vein: "viidni", vaarikas: "gahpermuorji", keskel: "gaskal" }) };
 // Saamen pronominin muodot, joita norjaksi haetaan lähes aina norjan sanana (käyttäjä 26.12.: norjan merkitys ensin, saamen sana sen jälkeen)
 const NATIVE_FIRST = { __proto__: null, nob: wordMap({ mat: 1, mus: 1, min: 1, lei: 1 }) };
 function queryDatabaseRaw(query) {
@@ -2403,7 +2434,7 @@ function queryDatabaseRaw(query) {
   if (!qdbSamiOnly && FIRST_HIT[searchLang]) {
     const pin = FIRST_HIT[searchLang], raw = query.trim().toLowerCase(), base = pin[raw] ? raw : searchLang === "eng" ? engBasesOf(q).find((b) => pin[b]) : null;
     if (base && ![...found.values()].some((x) => x.rank === 1)) {
-      const row = all(`SELECT ${cols} FROM dictionary WHERE sme_lemma = ? AND pos IN ('N', 'Adv', 'V', 'Phrase') ORDER BY COALESCE(freq, 0) DESC LIMIT 1`, [pin[base]])[0];
+      const row = all(`SELECT ${cols} FROM dictionary WHERE sme_lemma = ? AND pos IN ('N', 'Adv', 'V', 'Phrase', 'Po', 'A') ORDER BY pos IN ('Po', 'A'), COALESCE(freq, 0) DESC LIMIT 1`, [pin[base]])[0];
       const cell = row && base !== raw ? engCellOf(q, base, (row.pos || "").toUpperCase()) : null;
       if (row) add(cell ? { ...row, via: { base, cell } } : row, 1.1);
     }
@@ -2441,8 +2472,15 @@ function queryDatabaseRaw(query) {
   // osittainen indeksi (idx_ts_deumt …) kelpaa
   for (const l of qdbSamiOnly ? [] : KL_MTONLY) {
     if (!mtOnlyOn(l) || !hasTable(`${l}_mt`)) continue;
-    for (const r of all(`SELECT d.${cols.split(", ").join(", d.")}, t.fold FROM trans_search t JOIN dictionary d ON d.id = t.word_id
-       WHERE t.lang = '${l}mt' AND t.fold = ?`, [q])) if (settings.exp[`${l}Mt`] || mtOnlyOf(r.id, l)) add({ ...r, extraLang: l }, 6.8);
+    // Järjestys: MT_FIRST-pari, sitten yleisempi saamen sana (sanan pääkäännös painaa kuin nelinkertainen yleisyys), ihmisen
+    // käännös, varmempi konekäännös. Pelkkä käännöksen laatu nosti harvinaiset ensin (või = vuodja ennen dahje; B170-225, B170-231)
+    const mt = all(`SELECT d.${cols.split(", ").join(", d.")}, t.fold, m.level AS mtl, lower(m.${l}) AS mtx FROM trans_search t JOIN dictionary d ON d.id = t.word_id
+       LEFT JOIN ${l}_mt m ON m.word_id = d.id WHERE t.lang = '${l}mt' AND t.fold = ?`, [q]).filter((r) => settings.exp[`${l}Mt`] || mtOnlyOf(r.id, l));
+    const eka = (r) => (fold(String(r.mtx || "").split(",")[0].trim()) === fold(q) ? 0 : 1);
+    const pin = MT_FIRST[l][q], paino = (r) => (pin && r.sme_lemma === pin ? 99 : Math.log2((r.freq || 0) + 3) - 2 * eka(r));
+    mt.sort((a, b) => paino(b) - paino(a) || ((a.mtl !== 0) - (b.mtl !== 0)) || (b.mtl || 0) - (a.mtl || 0));
+    // MT_FIRST-pari myös ennen harvinaisen saamen sanan taivutusmuotoa (servera = guossohit, ei server)
+    mt.forEach((r, i) => add({ ...r, extraLang: l }, pin && r.sme_lemma === pin ? 4.95 : 6.8 + Math.min(i, 150) * 0.0001));
   }
   // Haku koltansaameksi (BETA): koltan sana suomen tai norjan sanan kautta (export_web_data.py: trans_search smsvia)
   if (settings.skolt && !qdbSamiOnly) {
@@ -2530,6 +2568,12 @@ function queryDatabaseRaw(query) {
   // Alkuosan osumissa (gonagas…) harvinaiset lajinimet (uudet_lajit.py) tavallisten sanojen jälkeen
   const pre7 = [...found.values()].filter((r) => r.rank === 7 && r.freq == null).map((r) => +r.id), rareSp = new Set(pre7.length
     ? all(`SELECT DISTINCT word_id AS i FROM meanings WHERE word_id IN (${pre7.join(",")}) AND labels = 'Artsdatabanken' AND explanations != ''`).map((x) => x.i) : []);
+  // Englanti: sana, jonka ainoa käännös haku on (2), on yleensä ensin; selvästi yleisempi sana, jonka ensimmäinen merkitys haku on (3),
+  // tulee kuitenkin sen edelle (condition = eaktu eikä álššat, company = fitnodat; YSO-sanojen jälkeen 30.12.)
+  if (searchLang === "eng" && !qdbSamiOnly) {
+    const v = [...found.values()].filter((r) => !r.via && !r.extraLang), t2 = v.filter((r) => r.rank === 2).reduce((m, r) => Math.max(m, r.freq || 0), 0);
+    if (v.some((r) => r.rank === 2)) for (const r of v) if (r.rank === 3 && r.freq >= 100 && r.freq >= 4 * t2) r.rank = 1.995;
+  }
   const results = [...found.values()]
     .sort((a, b) => order(a) - order(b) || rareSp.has(a.id) - rareSp.has(b.id) || !!a.pxOnly - !!b.pxOnly || nameFirst(b) - nameFirst(a) || nameLast(a) - nameLast(b) || revFreq(b) - revFreq(a)
       || (viaOrder.get(a.via?.base) ?? 99) - (viaOrder.get(b.via?.base) ?? 99) || viaFreq(b) - viaFreq(a)
@@ -2961,7 +3005,9 @@ function suggestWords(prefix, withForms = true) {
     ? dymUnique([...ownLetterDidYouMean(typed, searched), ...(typed.includes(" ") ? [] : didYouMean(typed, searched)), ...extraDidYouMean(typed, searched)]).slice(0, 2)
         .map((d) => ({ id: d.id, sme_lemma: d.lemma, pos: d.pos || "", form: d.word, dym: d })) : [];
   // Oma tyhjä hakusana (mus, munnje ilman suomennosta) on turha, kun perusmuoto (mun) näkyy
-  const useful = forms.length ? rows.filter((r) => fold(r.sme_lemma) !== q || r[col]) : rows;
+  let useful = forms.length ? rows.filter((r) => fold(r.sme_lemma) !== q || r[col]) : rows;
+  // Kokonaan kirjoitettu käännös (en film = filbma) ennen saamen sanaa, joka vain alkaa samoin ja jolla ei ole käännöstä (filmatiseret)
+  if (rows[0] && !rows[0][col] && fold(rows[0].sme_lemma) !== q && searched?.[0]?.[col] && searched[0][col].split(",").some((w) => fold(w.trim()) === q)) useful = [...useful.filter((r) => r[col]), ...useful.filter((r) => !r[col])];
   // Sama sana vain kerran tunnisteen mukaan, ei perusmuodon ja sanaluokan: mii = me ja mii = mikä ovat eri sanoja.
   // Muotorivi ja saman sanan tavallinen rivi yhdistyvät; "tarkoititko"-rivit pidetään erillään kuten ennen.
   const key = (r) => r.dym ? "dym|" + r.sme_lemma : r.id != null ? "id|" + r.id : r.sme_lemma + "|" + r.pos;
@@ -3165,7 +3211,7 @@ document.getElementById("search")?.addEventListener("paste", (e) => {
 // Hakukentän ×: näkyvissä, kun kentässä on tekstiä
 function syncSearchClear() { if ($("search-clear")) $("search-clear").hidden = !$("search").value; }
 // Koko haku samalla kyselymuistilla (QoL 3, 11.12.: lisäkielten kysely toistui ~4 kertaa haussa, ~250 ms haku)
-function search(query, index = 0, pushHistory = true) { return withQueryMemo(() => searchNow(query, index, pushHistory)); }
+function search(query, index = 0, pushHistory = true) { return withWordMemo(query, () => searchNow(query, index, pushHistory)); }
 function searchNow(query, index = 0, pushHistory = true) {
   // Edellisen sanan ääni ei soi uudella kortilla (äänitesti 18.12.: pushState ei kutsunut sivunvaihdon stopTts:ää)
   if (typeof stopTts === "function") stopTts();
@@ -6570,7 +6616,7 @@ function updateSuggestions(withForms = true) {
     $("suggestions").hidden = false; suggKorkeus();
     return;
   }
-  suggestions = markTwins(suggestWords($("search").value, withForms));
+  suggestions = withWordMemo($("search").value, () => markTwins(suggestWords($("search").value, withForms)));
   activeSuggestion = -1;
   const list = $("suggestions");
   // Muotohaku on vielä tulossa: rivi kertoo sen, ettei lista näytä tyhjältä (minulle löytyy vasta muotohaulla)
@@ -6608,7 +6654,9 @@ function suggKorkeus() {
   const list = $("suggestions"), inp = $("search"), nav = $("bottom-nav"), r = inp.getBoundingClientRect(), k = r.height / (inp.offsetHeight || 1) || 1;
   const z = parseFloat(document.documentElement.style.zoom) || 1, vv = window.visualViewport;
   const ala = Math.min(nav && nav.offsetHeight ? nav.getBoundingClientRect().top : Infinity, (vv ? vv.height + vv.offsetTop : innerHeight) * k / z);
-  list.style.maxHeight = Math.round(Math.max(110, Math.min(340, (ala - r.bottom) / k - 12))) + "px";
+  // Puhelin kyljellään ja näppäimistö auki (kbd-matala): näkyvää tilaa on vain pari riviä
+  const matala = document.body.classList.contains("kbd-matala");
+  list.style.maxHeight = Math.round(Math.max(matala ? 48 : 110, Math.min(340, (ala - r.bottom) / k - (matala ? 4 : 12)))) + "px";
 }
 function hideSuggestions() { clearTimeout(suggestTimer); clearTimeout(formTimer); $("suggestions").hidden = true; activeSuggestion = -1; }
 // Androidin Takaisin sulkee avoimen ehdotuslistan ensin (puhelintesti 10.12.: sovellus sulkeutui lista auki); historian
@@ -6619,7 +6667,7 @@ window.addEventListener("popstate", () => hideSuggestions());
 function pickSuggestion(s) {
   if (s.recent) { search(s.recent); return; }
   const text = s.form || s.sme_lemma;
-  const index = queryDatabase(text).findIndex((r) => r.id === s.id);
+  const index = withWordMemo(text, () => queryDatabase(text)).findIndex((r) => r.id === s.id);
   search(text, Math.max(index, 0));
 }
 function moveSuggestion(delta) {
@@ -6749,7 +6797,7 @@ function closeAllViews() {
 // Kehyksen reunat kiinteille näkymille (styles.css, yli 1200 px): bodyn todellinen paikka, ettei vierityspalkin leveys siirrä
 // näkymiä palstasta sivuun
 function syncFrame() {
-  const r = document.body.getBoundingClientRect(), w = document.documentElement.clientWidth, st = document.documentElement.style;
+  const r = document.body.getBoundingClientRect(), w = Math.min(document.documentElement.clientWidth, document.documentElement.getBoundingClientRect().width), st = document.documentElement.style;  // pienempi: vierityspalkille varattu tila (scrollbar-gutter)
   const l = Math.max(0, Math.round(r.left)), rr = Math.max(0, Math.round(w - r.right));
   st.setProperty("--frame-l", l + "px"); st.setProperty("--frame-r", rr + "px");
 }
@@ -6792,7 +6840,7 @@ function syncBottomNav() {
   const many = nav.querySelectorAll("button:not([hidden])").length >= 6, shown = [...nav.querySelectorAll("button")].map((b) => b.hidden ? 0 : 1).join("");
   nav.classList.toggle("many", many);  // kuusi painiketta: pienempi teksti
   if (nav.dataset.fit !== shown) { nav.dataset.fit = shown; requestAnimationFrame(fitNavLabels); }
-  const open = (!$("sapmi-view").hidden ? "more" : null) || ($("harj") && !$("harj").hidden && !$("sanasto-view").hidden ? "harj" : null) || Object.keys(NAV_VIEWS).find((k) => !$(NAV_VIEWS[k]).hidden) ||
+  const open = (!$("sapmi-view").hidden ? "more" : null) || ($("harj") && (!$("harj").hidden || $("sanasto-view").classList.contains("harj-tulossa")) && !$("sanasto-view").hidden ? "harj" : null) || Object.keys(NAV_VIEWS).find((k) => !$(NAV_VIEWS[k]).hidden) ||
     (document.body.classList.contains("sidebar-open") || !$("settings-view").hidden ? "more" : "home");
   for (const b of nav.querySelectorAll("button")) {
     b.classList.toggle("active", b.dataset.nav === open);
@@ -6943,6 +6991,7 @@ function bindBottomNav() {
       whenOverlayHistoryIdle(() => { openHarjAlone(); syncBottomNav(); });
       return;
     }
+    if (what === "sanasto" && !$("sanasto-view").hidden && $("sanasto-view").classList.contains("harj-tulossa")) { harjPeru(); syncBottomNav(); return; }
     // Sanastot harjoituksen ollessa auki (yötesti 08.12.: Harjoitus on Sanastojen päällä, joten napautus ei tehnyt mitään):
     // harjoitus kiinni; alapalkista avattu harjoitus sulkee myös Sanastot, joten ne avataan uudelleen
     if (what === "sanasto" && $("harj") && !$("harj").hidden && typeof closeHarj === "function") {
@@ -7047,7 +7096,7 @@ function bindBottomNav() {
 // Sana ei katkea keskeltä isolla tekstikoolla (B170-195; Androidin tekstikoko suurentaa vain kirjaimet): elementti, jossa jokin
 // sana on riviä leveämpi, pienenee, kunnes sana mahtuu (väh. 55 %). samat: kaikille sama koko (pelin vastaukset).
 // Pehmeä tavuviiva ja selaimen tavutus kelpaavat. Mitataan kaikki yhdellä kertaa, jotta sivu asetellaan vain muutaman kerran.
-const FIT_SANAT = ":is(.ma-t, .home-tile, .pl-rt, .ark-t, .kl-t, .valaatat, .sv-laatta) :is(b, small, .set-title), .set-txt b, .set-txt small, .menu-tabs button, .home-open, .support-ways :is(p, li), .dialog-actions button, dialog .chip-btn, .home-form :is(b, small)";
+const FIT_SANAT = ":is(.ma-t, .home-tile, .pl-rt, .ark-t, .kl-t, .valaatat, .sv-laatta) :is(b, small, .set-title), .set-txt b, .set-txt small, .menu-tabs button, .home-open, .support-ways :is(p, li), .dialog-actions button, dialog .chip-btn, .home-form :is(b, small), #sanasto-title, .sl-sec > h3";
 function fitSanat(list, samat) {
   const l = [...list].filter((e) => e.clientWidth > 0 && !e.querySelector("img"));
   if (!l.length) return;
@@ -7097,6 +7146,7 @@ function tightText() {
     const c = document.createElement("canvas").getContext("2d"); c.font = "400 20px sans-serif";
     const text = Math.max(1, w / c.measureText(T).width || 1), zoom = parseFloat(document.documentElement.style.zoom) || 1;
     document.documentElement.classList.toggle("tight", innerWidth / zoom / text < 359);
+    document.body.classList.toggle("peli-ahdas", innerHeight / zoom < 300); document.body.classList.toggle("peli-kapea", innerWidth / zoom < 500);  // peli kyljellään suurella tekstillä (B170-265)
     document.documentElement.classList.toggle("tight2", innerWidth / zoom / text < 230);  // 200 %:n teksti puhelimessa (B170-127)
     if (!document.documentElement.classList.contains("tight")) for (const e of document.querySelectorAll("[data-fit]")) { e.style.fontSize = e.style.overflowWrap = ""; delete e.dataset.fit; }
     fitSanatPian();
@@ -8586,6 +8636,12 @@ function ocrGlossRaw0(word, original = "", pick = null) {
   const translated = rows.filter((r) => r[col]);
   let row = translated[0] || rows[0];
   if (!row) return { trans: "", say: word };
+  // Uusi asiasanaston käännös toisella sanalla ei ohita aiempaa osumaa, jolla on käännösehdotus (gore = basket eikä gorri "proportion",
+  // liiko sihkkelastit = to cycle eikä cyclists; B170-227)
+  const uusiTr = (r) => r[col] && all("SELECT 1 FROM meanings WHERE word_id = ? AND lang = ? AND labels IN ('YSO', 'Lapponica', 'LAJISTO', 'Wikidata') LIMIT 1", [r.id, tl]).length > 0;
+  if (row !== rows[0] && uusiTr(row)) row = rows.slice(0, rows.indexOf(row)).find((r) => mtOf(r.id, tl)) || row;
+  // Sama sana adjektiivina ja substantiivina: adjektiivi, kun vain substantiivin käännös on uutta asiasanastoa (olgoriikalaš = foreign)
+  if (row.pos === "N" && /laš$/.test(row.sme_lemma) && uusiTr(row)) row = rows.find((r) => r.sme_lemma === row.sme_lemma && r.pos === "A" && (r[col] || mtOf(r.id, tl))) || row;
   // Harvinainen hakusana ei peitä yleisen sanan muotoa: substantiivi, adjektiivi tai verbi, jonka korpusfrekvenssi on alle
   // 5 % saman kirjoitusasun yleisemmästä taivutusmuodosta (orru "liikkumaton" -> orrut "asuu", ovtta -> okta "yhden",
   // bargan -> bargat "tehnyt"). Postpositiot, adverbit ja pronominit pysyvät (áigge = aikaan, rádjái = asti).
@@ -16192,7 +16248,7 @@ async function main() {
   syncMinorDbs();
   window.dispatchEvent(new Event("satni-db-ready"));
   // Valmiit sanastot hakemistoksi (listIndexRows): ladataan hetken päästä, ettei aloitus hidastu
-  setTimeout(() => rauhassa(() => { try { if (typeof loadSanastot === "function") loadSanastot().catch(() => {}); } catch (e) { /* myöhemmin */ } }), 3000);  // omat listat: sanojen haku sanakirjasta (omat.js)
+  setTimeout(() => rauhassa(() => { try { if (typeof loadSanastot === "function") loadSanastot().then(() => { if (!listIndex) taustatyo(listIndexTyo(), () => {}); }).catch(() => {}); } catch (e) { /* myöhemmin */ } }), 3000);  // omat listat: sanojen haku sanakirjasta (omat.js)
   // Jaettu teksti ilman sanoja (esim. pelkkä linkki): aloitussivu, ettei latausnäkymä jää näkyviin
   const avaaJaettu = () => { if (!(pendingShared && openShared(pendingShared))) routeFromHash(); };
   // Latauksen aikana avattu näkymä ensin kiinni: sen historian peruutus vei muuten jaetun sanan osoitteen mukanaan
@@ -16321,8 +16377,9 @@ let letterRowTarget = null;
 const LR_EL = $("letter-row");
 function letterRowHome() { const box = $("search")?.closest(".search-box"); if (LR_EL && box) box.insertBefore(LR_EL, $("suggestions")); letterRowSize(); }
 // Hakukentän korkeus ×-painikkeen keskitykseen (kirjainrivi kasvattaa laatikkoa)
-function letterRowSize() { const box = $("search")?.closest(".search-box"); if (box) box.style.setProperty("--sh", ($("search").offsetHeight || 42) + "px"); }
+function letterRowSize() { const box = $("search")?.closest(".searchbar"); if (box) box.style.setProperty("--sh", ($("search").offsetHeight || 42) + "px"); }
 addEventListener("resize", () => letterRowSize());
+if (typeof ResizeObserver === "function" && $("search")) new ResizeObserver(() => letterRowSize()).observe($("search"));  // myös suurennuslasi ja ? (200 % teksti 30.12.)
 // Lause-näkymän sulkeutuessa rivi takaisin hakukentän alle (puhelintesti 11.12.: jäi Lauseeseen)
 if ($("lause-view")) new MutationObserver(() => { if ($("lause-view").hidden && LR_EL && !LR_EL.closest(".search-box")) letterRowHome(); }).observe($("lause-view"), { attributes: true, attributeFilter: ["hidden"] });
 document.addEventListener("focusin", (e) => {
@@ -16444,7 +16501,7 @@ $("lause-copy")?.addEventListener("click", async () => {
 // tai Takaisin-siirtymän jälkeen kohdistus siirretään päällimmäiseen näkyvään ikkunaan tai näkymään: sen takaisin- tai
 // sulkupainikkeeseen, muuten ensimmäiseen painikkeeseen; etusivulla hakukenttään. Hiirellä ja kosketuksella ei tehdä mitään.
 (() => {
-  let kbdAt = -1e9;
+  let kbdAt = -1e9, sarkain = false;  // Tab viimeisen painikkeen yli: ensimmäinen myös näkyviin (muuten kohdistus jäi vieritetyn osan taakse)
   const shown = (el) => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden" && !el.closest("[hidden],[inert]");
   const lost = () => { const a = document.activeElement; return !a || a === document.body || a === document.documentElement || !shown(a); };
   const target = () => {
@@ -16462,10 +16519,10 @@ $("lause-copy")?.addEventListener("click", async () => {
     // Kosketuslaite: puhelimen näppäimistön Enter on myös keydown, ja tekstikentän kohdistus avasi näppäimistön uudelleen
     // haun jälkeen (beta.8-puhelintesti: 1.5.2:ssa näppäimistö sulkeutui). Tekstikenttiin kohdistetaan vain hiiren kanssa.
     if (el && /^(INPUT|TEXTAREA)$/.test(el.tagName) && !matchMedia("(pointer: fine)").matches) return;
-    if (el) el.focus({ preventScroll: true });
+    if (el) el.focus({ preventScroll: !sarkain });
   };
   const later = () => setTimeout(() => requestAnimationFrame(fix), 120);
-  document.addEventListener("keydown", (e) => { if (!e.isComposing) { kbdAt = performance.now(); later(); } }, true);
+  document.addEventListener("keydown", (e) => { if (!e.isComposing) { kbdAt = performance.now(); sarkain = e.key === "Tab"; later(); } }, true);
   // Alt+Vasen, hiiren Takaisin-painike ja Androidin Takaisin tulevat popstatena; vain jos näppäimistöä käytettiin äsken
-  window.addEventListener("popstate", () => { if (performance.now() - kbdAt < 1500 || matchMedia("(pointer: fine)").matches) { kbdAt = Math.max(kbdAt, performance.now() - 1000); later(); } });
+  window.addEventListener("popstate", () => { sarkain = false; if (performance.now() - kbdAt < 1500 || matchMedia("(pointer: fine)").matches) { kbdAt = Math.max(kbdAt, performance.now() - 1000); later(); } });
 })();

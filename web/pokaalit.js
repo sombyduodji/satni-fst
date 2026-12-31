@@ -221,12 +221,12 @@ function pokCorner(st) {
 function pokTile(mode, sami, cur) {
   const P = pokT(), T = pt(), run = { mode, sami, write: peliWrite, listen: peliListenOn(sami), dict: peliDictOn(sami), timed: peliTimed };
   const st = pokGet(pokRunKey(run)), kind = pokKind(run), n = kind === "kg" ? POK_ROUND : pokPool(run).length, R = cur?.round;
-  const base = kind === "kg" ? "" : peliIsPic(mode) ? T.picCount(n, mode === "picAll") : peliIsClock(mode) ? T.times(n) : peliIsGap(mode) ? T.gapCount(n) : T.count(n.toLocaleString(sanastoLang() === "en" ? "en" : "fi"));
+  const base = kind === "kg" ? "" : peliIsPic(mode) ? T.picCount(n, mode === "picAll") : peliIsClock(mode) ? T.times(n) : peliIsGap(mode) ? T.gapCount(n) : peliIsPlace(mode) ? T.placeCount(n) : T.count(n.toLocaleString(sanastoLang() === "en" ? "en" : "fi"));
   const res = (text, a, m, unf = "") => ({ st, text, a, n: m, unf, base });
   const unf = cur && !R ? T.unfinished(cur.score, !!cur.write) : "";
   if (kind === "timed") return st.m ? res(P.best(st.m), st.m, pokLimits(pokStyle(run)).g, unf) : res(base, 0, 1, unf);
   if (kind === "level") { const a = pokKnown(run, st); return res(a ? P.part(a, n) : base, a, n, unf || (R ? P.now(R.good.length, pokN(cur)) : "")); }
-  const words = !peliIsPic(mode) && !peliIsClock(mode) && !peliIsGap(mode) && kind !== "kg", trophy = !!pokBest(st);
+  const words = !peliIsPic(mode) && !peliIsClock(mode) && !peliIsGap(mode) && !peliIsPlace(mode) && kind !== "kg", trophy = !!pokBest(st);
   if (kind === "topic" && n > POK_WHOLE) {
     const have = new Set(pokIds(pokPool(run))), c = new Set((st.c || []).filter((x) => have.has(x))), full = c.size >= n && R;
     const all = full ? new Set(R.good) : new Set([...c, ...(R ? R.good : [])]);

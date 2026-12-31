@@ -10,7 +10,10 @@ import sys
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
 AANET = ("biret", "mahtte", "sunna")
 # Máhtten ja Sunnán leike on tehty, mutta ei vielä ladattavissa paketeissa: ei virhe. Rivi pois, kun paketti on päivitetty.
-ODOTTAA = set()
+import aiheet
+ODOTTAA = {w[0] for lst in aiheet.LISTS for w in aiheet.words(lst)}
+# Sana, jolla ei ole äänitettä millään äänellä: ei kuuntelupelissä eikä Harjoituksessa
+ILMAN = aiheet.ILMAN_AANTA
 
 
 def lue(*osat):
@@ -38,6 +41,8 @@ def tarkista():
     idx, viat, odottaa, n = lue("audio", "s", "index.json"), [], set(), 0
     for paikka, w in dict.fromkeys(sanat()):
         n += 1
+        if w in ILMAN:
+            continue
         for v in AANET:
             if w in idx[v]:
                 if v == "biret" and not os.path.exists(os.path.join(D, "audio", "s", v, f"{idx[v][w]}.ogg")):

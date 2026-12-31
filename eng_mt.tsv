@@ -64,6 +64,7 @@ Barentsáhpi	N	Barents Sea	2	nob+sme
 Bargiidbellodat	N	Workers' Party	2	fin+sme
 Barrow	N	Barrow	2	nob+sme
 Beassášsuolu	N	Easter Island	2	nob+sme
+Beaufortmearra	N	Beaufort Sea	2	fin+sme
 Beckner Island	N	Beckner Island	2	nob+sme
 Beijing	N	Beijing	2	nob+sme
 Beira	N	Beira	2	nob+sme
@@ -81,6 +82,7 @@ Berlin	N	Berlin	2	nob+sme
 Bern	N	Bern	3	fin+nob+sme
 Bhutan	N	Bhutan	3	fin+nob+sme
 Bialystok	N	Bialystok	2	nob+sme
+Biedjovággi	N	Bidjovagge	2	fin+nob
 Bippal	N	Bible	2	fin+sme
 Birmingham	N	Birmingham	3	fin+nob+sme
 Bissau	N	Bissau	2	nob+sme
@@ -112,6 +114,7 @@ Bug	N	Bug	2	nob+sme
 Bujumbura	N	Bujumbura	2	nob+sme
 Bukarest	N	Bucharest, Bucuresti	2	fin+sme
 Buođggáidsuolu	N	Bug Island	2	nob+sme
+Buođđobohki	N	Patoniva	2	fin+nob
 Burkina	N	Burkina	2	nob+sme
 Burma	N	Burma	3	fin+nob+sme
 Burundi	N	Burundi	3	fin+nob+sme
@@ -375,6 +378,7 @@ Jugoslavia	N	Yugoslavia	3	fin+nob+sme
 Juneau	N	Juneau	2	nob+sme
 Jyllánda	N	Jylland	2	nob+sme
 Jyväskylä	N	Jyväskylä	3	fin+nob+sme
+Jáhton	N	Jatuni	2	fin+nob
 Jönköping	N	Jönköping	2	nob+sme
 Jûrmala	N	Jurmala	2	nob+sme
 Kabul	N	Kabul	3	fin+nob+sme
@@ -469,6 +473,7 @@ Limfjorden	N	Limfjorden	2	nob+sme
 Lindesnes	N	Lindesnes	2	nob+sme
 Linköping	N	Linköping	2	fin+sme
 Lisboa	N	Lisbon	2	nob+sme
+Lismá	N	Lisma	2	fin+nob
 Ljubljana	N	Ljubljana	2	nob+sme
 Llanos	N	Llano, Llanos	2	nob+sme
 Loabákvuotna	N	Lavangen	2	nob+sme
@@ -625,6 +630,7 @@ Novovolynsk	N	Novovolynsk	2	nob+sme
 Nunavik	N	Nunavik	2	nob+sme
 Nunavut	N	Nunavut	2	nob+sme
 Nuorta-Kiinnámearra	N	Eastern China Sea	2	nob+sme
+Nuorta-Sibirjjá mearra	N	East Siberian Sea	2	fin+nob
 Nuortamearra	N	Baltic Sea	2	fin+nob
 Näsijärvi	N	Näsijärvi	3	fin+nob+sme
 Nässjö	N	Nässjö	2	nob+sme
@@ -735,6 +741,7 @@ Rio de Janeiro	N	Rio de Janeiro	2	nob+sme
 Rio de la Plata	N	Rio de la Plata	2	nob+sme
 Rivadavia	N	Rivadavia	2	nob+sme
 Riyadh	N	Riyadh	2	nob+sme
+Roabičoalbmi	N	Ropinsalmi	2	fin+nob
 Roandin	N	Trondheim	2	fin+nob
 Rocky Mountains	N	Rocky Mountains	2	nob+sme
 Rogalánda	N	Rogaland	2	nob+sme
@@ -870,6 +877,7 @@ Swinoujscie	N	Swinoujscie	2	nob+sme
 Sydney	N	Sydney	3	fin+nob+sme
 Syria	N	Syria	2	nob+sme
 Szczecin	N	Szczecin	2	nob+sme
+Sállevárri	N	Sallivaara	2	fin+nob
 Sálmmaid girji	N	Psalms	2	fin+sme
 Södertälje	N	Södertälje	3	fin+nob+sme
 TV	N	TV	3	fin+nob+sme
@@ -998,6 +1006,7 @@ adjektiivvalaš	A	adjective	2	fin+sme
 adjunktagelbbolašvuohta	N	adjunct competence	2	nob+sme
 adnominála	A	adnominal	2	fin+sme
 adopterejuvvon mánná	N	adopted child	2	fin+sme
+adopšuvdnaláhka	N	adoption law	2	fin+sme
 adreassaregisttar	N	address register	2	nob+sme
 adrenaliidna	N	adrenaline	2	fin+sme
 adveantakaleanddar	N	advent calendar	2	nob+sme
@@ -1105,6 +1114,7 @@ alitmuorji	N	blueberry	3	cmp+fin+sme
 alitoahpahus	N	higher education	2	nob+sme
 alitoahppu	N	higher education	3	fin+nob+sme
 alitruoksat	A	purple	2	fin+sme
+alitskálžu	N	blue mussel	2	fin+nob
 alitvielgat	A	blue and white	2	fin+sme
 alitčalmmat	A	blue-eyed, starry-eyed, naive	2	fin+nob
 alkaliija	N	alkali	2	fin+sme
@@ -1247,6 +1257,7 @@ areálasturrodat	N	area size	2	nob+sme
 aristokratiija	N	aristocracy	2	fin+sme
 aristokráhta	N	aristocrat	2	fin+sme
 aristokráhtalaš	A	aristocratic	2	fin+sme
+arkiivabálvalus	N	archive service	2	fin+nob
 arkiivamateriála	N	archive material	2	nob+sme
 arkiivanummar	N	archive number	2	nob+sme
 arkiivanummir	N	archive number	2	nob+sme
@@ -1254,6 +1265,7 @@ arkiivaplána	N	archive plan	2	nob+sme
 arkiivavuogádat	N	archive system	2	nob+sme
 arkiivaávnnas	N	archive material	2	nob+sme
 arkiivačoavdda	N	archive key	2	nob+sme
+arkiteaktagilvu	N	architectural competition	2	fin+sme
 arkitektonalaš	A	architectural	2	fin+sme
 arkiveren	N	archiving	2	fin+sme
 arktihkalaš	A	arctic	2	nob+sme
@@ -1313,6 +1325,7 @@ attabáŋku	N	databank	2	cmp+fin
 attavuođđu	N	database	2	cmp+fin
 attistit	V	give	2	fin+sme
 attusmearri	N	dose	2	nob+sme
+auberšiidna	N	aubergine, eggplant	2	fin+nob
 audiovisuála	A	audiovisual	3	fin+nob+sme
 auditoria	N	auditorium	3	fin+nob+sme
 austrálalaš	A	Australian	2	nob+sme
@@ -1414,6 +1427,7 @@ bajimussii	Adv	top	3	fin+nob+sme
 bajimuš	A	top	3	fin+nob+sme
 bajit	A	upper	3	fin+nob+sme
 bajit luohkká	N	upper class	2	fin+sme
+bajoščáhci	N	surface water	2	fin+nob
 bajábealde	Adv	above	2	fin+sme
 bajábealde	Po	above	3	fin+nob+sme
 bajábeale	Adv	above	2	fin+sme
@@ -1451,6 +1465,7 @@ balus	Adv	scared	3	fin+nob+sme
 balvagovččas	N	cloud cover	2	cmp+fin
 bandy	N	bandy	2	fin+sme
 bandáša	N	bandage	2	nob+sme
+baptisma	N	baptism	2	fin+sme
 bargamuš	N	task	3	fin+nob+sme
 barganmiella	N	willingness to work	2	fin+sme
 barganáigi	N	working hours	2	fin+sme
@@ -1461,6 +1476,7 @@ barggaheapmi	N	employment	3	fin+nob+sme
 barggahus	N	employment	2	nob+sme
 barggastit	V	work	2	fin+sme
 barggildit	V	work	2	fin+sme
+barggolaš	N	employed	2	fin+sme
 barggolašvuohta	N	employment	2	fin+sme
 barggolašvuođastatistihkka	N	employment statistics	2	nob+sme
 bargguhisvuohta	A	unemployment	2	fin+sme
@@ -1474,6 +1490,7 @@ bargiidlatnja	N	staff room	2	nob+sme
 bargiidlihkadus	N	labour movement	2	fin+nob
 bargiidluohkká	N	working class	2	fin+nob
 bargiidnjuolggadus	N	staff regulations	2	nob+sme
+bargiidpolitihkka	N	staff policy	2	fin+nob
 bargoaddi	N	employer	3	fin+nob+sme
 bargoalmmái	N	workman	2	cmp+fin
 bargobeaivi	N	working day	3	fin+nob+sme
@@ -1525,6 +1542,7 @@ bargolohpi	N	work permit	2	fin+sme
 bargomearri	N	amount of work	2	fin+sme
 bargometoda	N	working method	2	nob+sme
 bargoministtar	N	minister for labour, minister of employment	2	fin+nob
+bargomálle	N	work model	2	fin+sme
 bargomárkan	N	labour market	3	fin+nob+sme
 bargomárkandoaibmabidju	N	labour market measures	2	nob+sme
 bargomárkanpolitihkka	N	labour market policy	2	nob+sme
@@ -1562,6 +1580,7 @@ bargosuorgi	N	field of work	2	fin+sme
 bargovahkku	N	workweek, working week	2	cmp+fin
 bargoveahka	N	workforce, personnel	2	fin+nob
 bargoveahkanjuolggadus	N	staff regulations	2	nob+sme
+bargovejolašvuohta	N	job opportunity	2	cmp+fin
 bargoviessu	N	workhouse	2	cmp+nob
 bargovuohki	N	working method	2	nob+sme
 bargovásihus	N	work experience	3	cmp+nob+sme
@@ -1689,6 +1708,7 @@ bealljemearka	N	earmark	3	cmp+fin+nob+sme
 bealljeriekkis	N	earring	2	cmp+fin
 bealljeráigi	N	ear canal	2	fin+nob
 bealljetelefovdna	N	earphone	2	nob+sme
+bealljevuolši	N	ear inflammation	2	fin+nob
 beallječikŋa	N	earring	2	fin+sme
 bealuštallat	V	defend	2	fin+sme
 bealuštanfámut	N	defence force, defence forces	2	fin+sme
@@ -1704,6 +1724,7 @@ beananálli	N	dog breed	3	cmp+nob+sme
 beanarássa	N	dog breed	2	cmp+fin
 beanavearru	N	dog tax	2	fin+sme
 beanna	N	pen	3	fin+nob+sme
+bearalbivdu	N	pearl fishing	2	fin+sme
 bearatgoddi	N	household	2	fin+nob
 bearaš	Po	family	2	fin+sme
 bearašbeaivedikšu	N	family day care	2	fin+sme
@@ -1878,6 +1899,7 @@ biebmovátni	N	food shortage	2	fin+sme
 biebmoávnnas	N	nutrient	3	fin+nob+sme
 bieggafápmoenergiija	N	wind energy	2	nob+sme
 bieggafápmohuksen	N	wind power construction	2	fin+sme
+bieggafápmoprošeakta	N	wind power project	2	fin+nob
 bieggafápmoturbiidna	N	wind turbine	2	nob+sme
 bieggahálti	N	wind direction	2	fin+nob
 bieggakárta	N	wind map	2	nob+sme
@@ -1999,6 +2021,7 @@ birasdiehtu	N	environmental information	2	nob+sme
 birasdimenšuvdna	N	environmental dimension	2	nob+sme
 birasdiđolaš	A	environmentally conscious	2	fin+sme
 birasdiđolašvuohta	N	environmental awareness	2	nob+sme
+birasdoarjja	N	environmental support	2	fin+sme
 birasdutkan	N	environmental research	2	nob+sme
 birasdutkanprográmma	N	environmental research programme	2	nob+sme
 biraseiseváldi	N	environmental authority	2	nob+sme
@@ -2016,11 +2039,13 @@ birasgáhttenossodat	N	environmental protection unit	2	fin+sme
 birasgáhttenovttasbargu	N	environmental protection cooperation	2	nob+sme
 birasgáhttenráđđeaddi	N	environmental protection adviser	2	nob+sme
 birasgáhttenstrategiija	N	environmental protection strategy	2	nob+sme
+birasgáibádus	N	environmental requirement	2	fin+sme
 birashálddašeapmi	N	environmental management	2	nob+sme
 birasinformašuvdna	N	environmental information	2	nob+sme
 biraskonvenšuvdna	N	environmental convention	2	nob+sme
 biraskriminalitehta	N	environmental crime	2	nob+sme
 biraslihkadus	N	environmental movement	2	fin+sme
+biraslihkohisvuohta	N	environmental accident	2	fin+nob
 birasministtar	N	minister for the environment	3	fin+nob+sme
 birasmáhttu	N	environmental knowledge	2	nob+sme
 birasnuoskkideapmi	N	environmental pollution	2	nob+sme
@@ -2050,6 +2075,7 @@ birasustitlaš	A	environmentally friendly	2	fin+sme
 birasvahát	N	environmental damage	2	fin+sme
 birasváikkuheaddji	A	environmental impact	2	nob+sme
 birasváikkuhus	N	environmental impact	3	fin+nob+sme
+birasváttisvuohta	N	environmental problem	2	fin+sme
 birasárvu	N	environmental value	2	nob+sme
 birasčálli	N	environmental secretary	2	fin+sme
 bire	N	circuit, circle	2	fin+nob
@@ -2085,6 +2111,7 @@ bissulvuohta	N	permanence	2	fin+sme
 bissusturrodat	N	constant	2	fin+nob
 bissut	V	stay	3	fin+nob+sme
 bistevaš	A	permanent	3	fin+nob+sme
+bistevašvuohta	N	sustainability	2	fin+nob
 bistil	A	long-term, long-lasting	2	fin+nob
 bisttuheapme	A	short-term, brief	2	fin+nob
 bistu	N	duration	2	fin+nob
@@ -2121,6 +2148,7 @@ bivdolohpi	N	fishing license	2	fin+nob
 bivdominsttar	N	catch pattern	2	nob+sme
 bivdoneavvu	N	fishing gear	2	nob+sme
 bivdoneavvut	N	fishing gear	2	fin+sme
+bivdoroggi	N	catch pit	2	fin+nob
 bivdostatistihkka	N	catch statistics	2	nob+sme
 bivdoteknologiija	N	fishing technology	2	nob+sme
 bivdovuohki	N	fishing method	2	cmp+sme
@@ -2133,7 +2161,9 @@ bivttas	N	garment, clothing	2	fin+nob
 bivttasbasta	N	clothes peg	2	fin+nob
 bivttascivccon	N	clothes peg	2	fin+nob
 bivttasgoarru	N	tailor	2	fin+nob
+bivttasgoikadanmašiidna	N	clothes dryer, tumble dryer	2	fin+sme
 bivttashábmejeaddji	N	fashion designer, dress designer	2	fin+sme
+bivttashábmen	N	clothing design	2	fin+sme
 bivttasskáhppe	N	wardrobe	2	fin+sme
 bivttasteapmi	N	clothing	2	fin+sme
 biđgehit	V	break	2	fin+sme
@@ -2197,6 +2227,7 @@ boaresdárogiella	N	Old Norse	2	nob+sme
 boaresgávpot	N	old town	3	cmp+fin+sme
 boaresmállesaš	A	old-fashioned	2	fin+sme
 boaresnieida	N	old maid	2	fin+sme
+boaresvierru	N	custom, tradition, habit	2	fin+nob
 boaresvirot	A	old-fashioned	2	fin+sme
 boaresvuohta	N	old age	3	fin+nob+sme
 boaresáigásaš	A	old-fashioned	2	fin+sme
@@ -2247,11 +2278,13 @@ boatkut	V	break	2	fin+sme
 boazobargu	N	reindeer work	2	fin+sme
 boazobeana	N	reindeer dog	2	fin+sme
 boazodilli	N	reindeer situation	2	fin+sme
+boazodoallobearaš	N	reindeer family	2	fin+sme
 boazodoalloskuvla	N	reindeer husbandry school	2	fin+sme
 boazodoallu	N	reindeer husbandry	3	fin+nob+sme
 boazoeaiggát	N	reindeer owner	2	fin+sme
 boazoguovlu	N	reindeer area	2	fin+sme
 boazolohku	N	number of reindeer	2	fin+sme
+boazomearka	N	reindeer mark	2	fin+sme
 boađusgovva	N	result image	2	nob+sme
 boađuskontu	N	result account	2	nob+sme
 boađuslistu	N	results list	2	fin+sme
@@ -2261,11 +2294,13 @@ boađusvuogádat	N	result system	2	nob+sme
 boađusárvvoštallan	N	result assessment	2	nob+sme
 boađut	N	income	2	fin+sme
 boađđu	N	skerry	2	fin+nob
+boddolatnja	N	break room	2	cmp+fin
 bodnečáhci	N	groundwater	2	fin+nob
 bohccobiergu	N	reindeer meat	3	fin+nob+sme
 bohccádat	N	tube	2	fin+nob
 bohciidahttit	V	create, wake up	2	fin+nob
 bohciidit	V	arise, sprout	2	fin+nob
+bohkan	N	drilling	2	fin+nob
 bohraidit	V	whirl	2	fin+nob
 bohčinmašiidna	N	milking machine	2	cmp+fin
 bohčit	V	milk, pump	2	fin+nob
@@ -2330,6 +2365,7 @@ borramušolju	N	cooking oil, edible oil	2	fin+nob
 borramušsorta	N	dish	2	fin+sme
 borramušvierru	N	diet	2	nob+sme
 borramušvuohki	N	diet	2	fin+sme
+borramušárbevierru	N	food tradition	2	fin+sme
 borramušárvu	N	nutritional value	2	fin+sme
 borramušávnnas	N	nutrient, food, foodstuff	2	fin+sme
 borran	N	meal	2	fin+nob
@@ -2552,6 +2588,7 @@ buresboahtin	N	welcome	3	fin+nob+sme
 buresboahtán	A	welcome	2	fin+sme
 buresdoaibmi	A	well-functioning	2	nob+sme
 buressivdnádus	N	blessing	3	fin+nob+sme
+buresveadjin	N	well-being	2	fin+nob
 burežat	N	friend, friends	2	fin+nob
 burgit	V	dismantle, search, ransack	2	fin+nob
 buriid	Adv	good	2	fin+sme
@@ -2611,7 +2648,9 @@ buvttaspesifikašuvdna	N	product specification	2	nob+sme
 buvttiheapmi	N	production	2	fin+sme
 buvttihit	V	reach	2	fin+nob
 buđaldeapmi	N	activity	2	fin+nob
+buđetjáffu	N	potato flour	2	fin+nob
 buđetnjuvddus	N	mashed potato, mashed potatoes	2	fin+nob
+buđetsmáhkku	N	potato crisp	2	fin+nob
 bušeahttabadjebáza	N	budget surplus	2	nob+sme
 bušeahttabargovuohki	N	budgetary procedure	2	nob+sme
 bušeahttabargu	N	budget work	2	nob+sme
@@ -2675,6 +2714,7 @@ báddeviidodat	N	bandwidth	2	nob+sme
 báddi	N	tape	3	fin+nob+sme
 bádji	N	workshop	2	fin+sme
 bággehus	N	coercion	2	fin+sme
+bággen	N	coercion	2	fin+sme
 bággenvuohki	N	coercion	2	fin+sme
 bágget	V	force	3	fin+nob+sme
 bággi	N	halter	2	fin+nob
@@ -2684,6 +2724,7 @@ bággodikšu	N	compulsory treatment	2	fin+sme
 bággolonistanproseassa	N	expropriation process	2	nob+sme
 bággolonisteapmi	N	expropriation	2	fin+nob
 bággolotnun	N	expropriation	2	fin+nob
+bággolotnut	V	expropriate	2	fin+nob
 bággoluopmu	N	compulsory leave	2	fin+sme
 bággonjuovvan	N	forced slaughter	2	fin+nob
 bággovuovdin	N	forced sale	3	fin+nob+sme
@@ -2709,6 +2750,7 @@ báhčinvearju	N	firearm	2	fin+nob
 báhčinčuoigan	N	biathlon	2	fin+nob
 báhčči	N	shooter	2	fin+nob
 báifáhkka	Adv	suddenly	3	fin+nob+sme
+báikediehtu	N	location data	2	fin+sme
 báikegoddelaš	N	local	2	fin+sme
 báikegoddi	N	municipality	2	fin+sme
 báikerádio	N	local radio	2	nob+sme
@@ -2784,6 +2826,7 @@ bálvaleaddji	N	server	3	fin+nob+sme
 bálvaleapmi	N	service	3	fin+nob+sme
 bálvalus	N	service	3	fin+nob+sme
 bálvalusbuvttadeapmi	N	service production	2	nob+sme
+bálvalusdoaibma	N	services	2	fin+nob
 bálvalusdárbu	N	service needs	2	nob+sme
 bálvalusdássi	N	service level	2	cmp+sme
 bálvalusealáhus	N	service industry	2	nob+sme
@@ -2818,6 +2861,7 @@ bátnedikšun	N	dental care	2	nob+sme
 bátnedivššohat	N	dental clinic	2	nob+sme
 bátnedivššár	N	dentist	2	nob+sme
 bátnedurdda	N	toothstone, dental calculus	2	fin+nob
+bátnejuvla	N	gear, cogwheel, cog	2	fin+nob
 bátneklinihkka	N	dental clinic	2	nob+sme
 bátnekusta	N	toothbrush	2	fin+sme
 bátnemieskan	N	tooth decay	2	fin+nob
@@ -2833,6 +2877,7 @@ bávččaskeahtes	A	painless	2	fin+sme
 bávččastallat	V	hurt	2	fin+sme
 bávččasteaddji	A	painful	2	fin+sme
 bázahasolju	N	waste oil	2	nob+sme
+bázahasávnnas	N	waste product	2	fin+nob
 bázahus	N	residue	2	fin+nob
 bázahusfuolahus	N	waste management	2	fin+sme
 bázahusgássa	N	exhaust gas	2	fin+sme
@@ -3024,6 +3069,7 @@ davvipola	N	North Pole	3	fin+nob+sme
 davvipovla	N	North Pole	2	fin+sme
 davviriikalaš	N	nordic	2	fin+sme
 davviriikkalaš	A	nordic	2	fin+nob
+davvisápmelaš	N	Northern Sami	2	fin+sme
 davábealde	Adv	on the north side	2	fin+nob
 davábealli	N	north side	2	fin+nob
 davásnuorttas	Adv	northeast	2	fin+sme
@@ -3190,6 +3236,7 @@ didákttalaš	A	didactic	3	fin+nob+sme
 diehke	Adv	here, hither	2	fin+nob
 diehtemeahttun	A	ignorant	2	fin+nob
 diehtobálvalus	N	information service	3	cmp+nob+sme
+diehtodárbu	N	need for information	2	fin+sme
 diehtogieđahallan	N	data processing	3	fin+nob+sme
 diehtogihpa	N	information booklet	2	fin+sme
 diehtogirji	N	reference work	2	fin+nob
@@ -3226,6 +3273,7 @@ diehtolonuheapmi	N	exchange of information	2	fin+sme
 diehtosihkarvuohta	N	information security	2	nob+sme
 diehtosuodji	N	data protection	2	fin+sme
 diehtovuođus	N	knowledge base	2	cmp+nob
+diehtovuođđoprográmma	N	database program	2	fin+sme
 diehtovuođđočoavddus	N	database solution	2	nob+sme
 diehtovuđot	A	knowledge-based	2	nob+sme
 diehtováili	N	lack of information	2	fin+sme
@@ -3301,6 +3349,7 @@ dihtomielalaš	A	conscious	3	fin+nob+sme
 dihtomielalašvuohta	N	consciousness	2	nob+sme
 dihtomiella	N	consciousness	2	nob+sme
 dihtorbargu	N	computer work	2	cmp+sme
+dihtorduolbbus	N	tablet computer	2	fin+nob
 dihtorfitnodat	N	computer company	2	fin+sme
 dihtorgeavaheaddji	N	computer user	2	nob+sme
 dihtorindustriija	N	computer industry	2	cmp+sme
@@ -3364,6 +3413,7 @@ dinguin	Pron	with you	2	nob+sme
 dinosaurus	N	dinosaur	2	nob+sme
 dinostat	N	hem	2	fin+nob
 dioksiida	N	dioxide	2	fin+sme
+dioksiidna	N	dioxin	2	fin+sme
 diploma	N	diploma	3	fin+nob+sme
 diplomatiija	N	diplomacy	3	fin+nob+sme
 diplomáhta	N	diplomat	2	fin+nob
@@ -3505,6 +3555,7 @@ doarjaleaddji	N	supporter	2	fin+sme
 doarjalit	V	support, lean	2	fin+nob
 doarjalus	N	support	2	fin+sme
 doarjjabálvalus	N	support service	3	cmp+nob+sme
+doarjjadoaibma	N	support measures	2	fin+nob
 doarjjadoaibmabidju	N	support measures	2	nob+sme
 doarjjadássi	N	level of support	2	nob+sme
 doarjjafunkšuvdna	N	support function	2	nob+sme
@@ -3757,6 +3808,7 @@ durde-	N	dirty, filthy, indecent	2	fin+nob
 durdut	V	get dirty	2	fin+nob
 durista	N	tourist	2	nob+sme
 durkalaš	A	Turkish	2	nob+sme
+durkalaš	N	Turk	2	fin+nob
 dus	Pron	you	2	nob+sme
 dusiidna	N	dozen	2	fin+sme
 dustet	V	greet, accept	2	fin+sme
@@ -3847,6 +3899,7 @@ dáhkádusortnet	N	insurance scheme	2	nob+sme
 dáhkádussearvi	N	insurance company	3	fin+nob+sme
 dáhkádusskovvi	N	insurance form	2	fin+sme
 dáhkádusárvu	N	insurance value	2	nob+sme
+dáhkádusšiehtadus	N	insurance contract, insurance policy	2	fin+sme
 dáhpa	N	loss	2	fin+nob
 dáhpedorbmi	N	occurrence	2	fin+nob
 dáhpet	V	lose	2	fin+sme
@@ -4004,6 +4057,7 @@ dánmárkulaš	A	danish	3	fin+nob+sme
 dánmárkulaš	N	danish	3	fin+nob+sme
 dánsamusihkka	N	dance music	3	cmp+fin+sme
 dánsat	V	dance	2	fin+sme
+dánsejaččat	N	ball	2	fin+nob
 dánsejeaddji	N	dancer	3	fin+nob+sme
 dánsenjoavku	N	dance group	2	nob+sme
 dánsestit	V	dance	2	fin+sme
@@ -4201,8 +4255,10 @@ eaktovuohki	N	conditional	2	fin+nob
 ealaskas	A	lively	3	fin+nob+sme
 ealašit	V	live	2	fin+sme
 ealgabivdu	N	elk hunting	2	cmp+fin
+ealggabiergu	N	moose meat	2	fin+sme
 eallevaš	A	living	2	fin+nob
 ealligovva	N	movie, film	2	fin+nob
+ealligovvateáhter	N	cinema	2	fin+nob
 ealliidriika	N	animal kingdom	2	fin+sme
 ealliidsuodjaleapmi	N	animal protection	3	cmp+fin+sme
 eallinahki	N	lifetime	3	cmp+fin+sme
@@ -4258,10 +4314,12 @@ ealáhusjođiheaddji	N	business manager	2	nob+sme
 ealáhusministeriija	N	ministry of economic affairs	2	fin+sme
 ealáhusministtar	N	minister for economic affairs	2	nob+sme
 ealáhusopmodat	N	commercial property	2	nob+sme
+ealáhusossodat	N	department of economic affairs	2	fin+sme
 ealáhusplána	N	business plan	2	nob+sme
 ealáhuspolitihkka	N	industrial policy	2	fin+nob
 ealáhusprošeakta	N	business project	2	nob+sme
 ealáhussuorgi	N	industry	2	nob+sme
+ealáhusvuoigatvuohta	N	business law	2	fin+sme
 ealáhusšiehtadus	N	economic agreement	2	fin+sme
 ealáskahttin	N	revitalisation	2	fin+nob
 ealáskahttit	V	resuscitate, revive, revitalize	2	fin+nob
@@ -4298,6 +4356,7 @@ eanadoallodepartemeanta	N	ministry of agriculture, Department of Agriculture	2	f
 eanadoallodoaba	N	agricultural concept	2	nob+sme
 eanadoallodutkan	N	agricultural research	2	nob+sme
 eanadoalloeiseváldi	N	agricultural authority	2	nob+sme
+eanadoallofitnodat	N	agricultural holding, agricultural undertaking	2	fin+nob
 eanadoallogántuvra	N	agricultural office	2	nob+sme
 eanadoallohoavda	N	agricultural manager	2	nob+sme
 eanadoalloindustriija	N	agricultural industry	2	nob+sme
@@ -4331,6 +4390,8 @@ eanaguovlu	N	territory, land area	2	nob+sme
 eanagáibádus	N	land claim	2	cmp+sme
 eanagássa	N	natural gas	2	fin+sme
 eanahálddašeapmi	N	land management	2	fin+sme
+eanajuohkin	N	land distribution	2	fin+sme
+eanajuohku	N	land distribution	2	fin+sme
 eanaláigu	N	ground rent	2	cmp+fin
 eanan	N	land	3	fin+nob+sme
 eananareála	N	land area	3	cmp+nob+sme
@@ -4343,6 +4404,7 @@ eanandoallobuvttadeapmi	N	agricultural production	2	nob+sme
 eanandoallodoaba	N	agricultural concept	2	nob+sme
 eanandoallodutkan	N	agricultural research	2	nob+sme
 eanandoalloeiseváldi	N	agricultural authority	2	nob+sme
+eanandoallohálddahus	N	agricultural management, agricultural administration	2	fin+nob
 eanandoalloindustriija	N	agricultural industry	2	nob+sme
 eanandoallokontuvra	N	agricultural office	2	nob+sme
 eanandoalloministtar	N	minister for agriculture	2	nob+sme
@@ -4399,6 +4461,7 @@ eanet	Adv	more	3	fin+nob+sme
 eanetlogugiella	N	majority language	3	cmp+nob+sme
 eanetlogumearrádus	N	majority decision	2	nob+sme
 eanetlohkodemokratiija	N	majority democracy	2	nob+sme
+eanetlohkoprinsihppa	N	majority rule, majority principle, principle of majority	2	cmp+fin
 eanetlohkoráđđehus	N	majority government	3	cmp+nob+sme
 eanetlohkostivra	N	majority government	2	cmp+sme
 eanetlohkoágga	N	majority argument	2	nob+sme
@@ -4446,6 +4509,7 @@ eará sajis	Adv	elsewhere	2	fin+sme
 earáge	MWE	other	2	fin+sme
 earáivdnásaš	A	different colour	2	fin+sme
 earálágan	Adv	different	3	fin+nob+sme
+earáláganvuohta	N	diversity, difference	2	fin+nob
 earálágán	A	different	3	fin+nob+sme
 earán	N	errand	2	fin+nob
 easkariegádan	A	newborn	2	fin+sme
@@ -4498,6 +4562,7 @@ eatnaneaiggát	N	landowner	3	cmp+fin+nob
 eatnanguovlu	N	land area	3	cmp+nob+sme
 eatnangáibádus	N	land claim	2	cmp+sme
 eatnanlaš	A	terrestrial	2	fin+sme
+eatnanláhka	N	land law	2	fin+sme
 eatnanmuorji	N	strawberry	2	fin+nob
 eatnanspábba	N	globe	3	fin+nob+sme
 eatnanviiddus	N	land area	2	cmp+sme
@@ -4564,6 +4629,7 @@ ekonomiijapolitihkalaš	A	economic policy	2	fin+sme
 ekonomiijapolitihkka	N	economic policy	2	fin+sme
 ekonomiijasystema	N	economic system	2	nob+sme
 ekonomiijavuogádat	N	economic system	2	nob+sme
+ekosystema	N	ecosystem	2	fin+sme
 ekovuogádat	N	ecosystem	3	fin+nob+sme
 ekovuogádatbálvalus	N	ecosystem service	2	nob+sme
 ekovuogádatperspektiiva	N	ecosystem perspective	2	nob+sme
@@ -4578,6 +4644,7 @@ ekspansiiva	A	expansive	2	nob+sme
 ekspearta	N	expert	3	fin+nob+sme
 ekspeartadássi	N	expert level	2	nob+sme
 ekspeartajoavku	N	expert group	3	fin+nob+sme
+ekspeartalávdegoddi	N	committee of experts	2	fin+nob
 ekspeartaorgána	N	expert body	2	nob+sme
 ekspeartapanela	N	expert panel	2	nob+sme
 ekspedišuvdna	N	expedition	3	fin+nob+sme
@@ -4697,6 +4764,7 @@ erenoamášgursa	N	special course	3	cmp+nob+sme
 erenoamášklássa	N	special class	2	nob+sme
 erenoamáškursa	N	special course	3	cmp+nob+sme
 erenoamášlatnja	N	special room	3	cmp+nob+sme
+erenoamášoahpahus	N	special education	2	fin+sme
 erenoamášpedagogalaš	A	special pedagogical	3	fin+nob+sme
 erenoamášpedagogihkka	N	special pedagogy	2	nob+sme
 erenoamášskuvla	N	special school	3	cmp+nob+sme
@@ -4707,6 +4775,7 @@ erenomáškursa	N	special course	2	nob+sme
 erenomášpedagogalaš	A	special pedagogical	2	nob+sme
 erenomášpedagogihkka	N	special pedagogy	2	nob+sme
 erenomášskuvla	N	special school	2	nob+sme
+erenomášvuohta	N	peculiarity, distinctiveness	2	fin+sme
 erenomážit	Adv	particularly	2	fin+sme
 eretcealkin	N	dismissal, notice	2	fin+nob
 eretcealkindivat	N	cancellation fee	2	nob+sme
@@ -4737,6 +4806,7 @@ etikeahtta	N	etiquette	2	fin+sme
 etnalaš	A	ethnic	3	fin+nob+sme
 etnalašvuohta	N	ethnicity	2	nob+sme
 etnihkalaš	A	ethnic	3	fin+nob+sme
+etnihkalašvuohta	N	ethnicity	2	fin+sme
 etniidbeaivi	N	Mother's Day	3	fin+nob+sme
 etniidfuolahus	N	maternity care	2	fin+sme
 etniidluopmu	N	maternity leave	2	fin+sme
@@ -4796,6 +4866,7 @@ fanashámman	N	marina	2	fin+nob
 fanasjohtalus	N	boat traffic	2	cmp+sme
 fanasjohtolat	N	boat traffic	2	cmp+sme
 fanasmátki	N	boat trip	2	nob+sme
+fanasráhtu	N	shipwreck	2	fin+nob
 fanasvisti	N	boathouse	2	cmp+fin
 fanasárbevierru	N	boat tradition	2	nob+sme
 fanatihkalaš	A	fanatic	2	fin+sme
@@ -4826,6 +4897,7 @@ fearán	N	event, incident	2	fin+nob
 feaskkir	N	hallway	3	fin+nob+sme
 feaskárastinpolitihkka	N	lobbying policy	2	fin+sme
 feastasále	N	banquet hall	2	fin+sme
+feastonuohttefanas	N	trawler	2	fin+nob
 federála	A	federal	2	fin+sme
 feministtalaš	A	feminist	3	fin+nob+sme
 fenomena	N	phenomenon	3	fin+nob+sme
@@ -4886,6 +4958,7 @@ fievrredanossodat	N	transport department	2	nob+sme
 fievrredanplána	N	transport plan	2	nob+sme
 fievrredanplánen	N	transport planning	2	nob+sme
 fievrredanrusttet	N	transport equipment	2	nob+sme
+fievrredansuorgi	N	transport, transport sector	2	fin+nob
 fievrredanvuogádat	N	transport system	2	nob+sme
 fievrredanvuohki	N	mode of transport	2	nob+sme
 fievrredeaddji	N	carrier	3	fin+nob+sme
@@ -4894,6 +4967,7 @@ fievrredit	V	transport	3	fin+nob+sme
 fievrridanealáhus	N	transport industry	2	nob+sme
 fievrridanfierpmádat	N	transport network	2	nob+sme
 fievrridangaskaoapmi	N	means of transport	2	nob+sme
+fievrridangolut	N	transport costs	2	fin+sme
 fievrridanortnet	N	transport arrangements	2	nob+sme
 fievrridanplána	N	transport plan	2	nob+sme
 fievrridanplánen	N	transport planning	2	nob+sme
@@ -4944,6 +5018,7 @@ filbmaprojektor	N	movie projector	2	fin+sme
 filbmaprošeakta	N	film project	2	cmp+sme
 filbmaseminára	N	film seminar	2	nob+sme
 filbmaskuvla	N	film school	3	cmp+nob+sme
+filbmen	N	filming	2	fin+sme
 filbmet	V	film, dive	2	fin+nob
 filippilaš	N	Filipino	2	fin+sme
 filiála	N	branch	2	nob+sme
@@ -4987,8 +5062,10 @@ fitnodatboasta	N	business post	2	cmp+nob
 fitnodatdoaibma	N	business	2	fin+sme
 fitnodatdoaibmi	N	entrepreneur	2	fin+sme
 fitnodateallin	N	business life	2	cmp+sme
+fitnodatekonomiija	N	business economics	2	fin+sme
 fitnodatidea	N	business idea	3	cmp+nob+sme
 fitnodatjurdda	N	business idea	2	cmp+nob
+fitnodatkultuvra	N	business culture	2	cmp+fin
 fitnodatmokta	N	entrepreneurship	2	fin+sme
 fitnodatolmmái	N	businessman	3	cmp+fin+sme
 fitnodatovddidanprográmma	N	business development programme	2	nob+sme
@@ -5098,6 +5175,7 @@ fuolatmeahttunvuohta	N	neglect	2	fin+sme
 fuolkegaskavuohta	N	family relationship	2	fin+sme
 fuolkevuohta	N	kinship	3	fin+nob+sme
 fuolla	N	concern	3	fin+nob+sme
+fuollabálvalus	N	care service	2	fin+sme
 fuollameahttumit	Adv	careless	2	nob+sme
 fuollameahttun	A	careless	2	fin+sme
 fuollameahttunvuohta	N	carelessness	2	fin+sme
@@ -5285,6 +5363,7 @@ gaskaahki	N	middle age	2	fin+sme
 gaskaahkásaš	A	middle-aged	3	fin+nob+sme
 gaskabeaivi	N	noon	2	fin+sme
 gaskabeaivvit	N	noon, midday	2	fin+nob
+gaskabeallji	N	middle ear	2	fin+sme
 gaskaboddasaš	A	temporary	3	fin+nob+sme
 gaskaboddosaččat	Adv	temporarily	3	fin+nob+sme
 gaskaboddosašáigodat	N	transitional period	2	nob+sme
@@ -5320,6 +5399,7 @@ gaskaáigi	N	Middle Ages	3	fin+nob+sme
 gaskaáigásaš	A	medieval	2	fin+sme
 gaskaárvu	N	average	2	fin+sme
 gaskaávnnas	N	medium	2	fin+nob
+gaskačáhci	N	common jellyfish	2	fin+nob
 gaskkaheapme	A	immediate, instant	2	fin+nob
 gaskkalduhttin	N	interruption	3	fin+nob+sme
 gaskkalduhttit	V	interrupt	3	fin+nob+sme
@@ -5388,6 +5468,7 @@ geahččalus	N	temptation	2	fin+nob
 geahččan	N	viewing	2	fin+sme
 geahččanguovlu	N	perspective, view	2	fin+nob
 geaidingavja	N	powder	2	fin+nob
+geaidnobargu	N	roadwork	2	cmp+fin
 geaidnofierbmi	N	road network	2	fin+sme
 geaidnofierpmádat	N	road network	2	cmp+sme
 geaidnofievrrideapmi	N	road transport	2	nob+sme
@@ -5470,6 +5551,7 @@ geassesadji	N	summer place	2	cmp+sme
 geassesiida	N	summer village	2	fin+sme
 geasseskuvla	N	summer school	3	cmp+nob+sme
 geassestohpu	N	summer house	2	cmp+fin
+geasseturisma	N	summer tourism	2	fin+sme
 geasseuniversiteahtta	N	summer university	2	fin+sme
 geasseuniversitehta	N	summer university	2	fin+sme
 geasseviessu	N	summer house	2	cmp+sme
@@ -5515,6 +5597,7 @@ geavaheddjiidiskkadallan	N	user survey	2	nob+sme
 geavaheddjiidiskkus	N	user survey	2	nob+sme
 geavahus	N	use, usage	2	fin+nob
 geavahusas	Adv	in use	2	fin+sme
+geavahusáittardeaddji	N	consumer ombudsman	2	fin+sme
 geavat	N	practice, policy	2	fin+nob
 geavatkeahtes	A	unused	2	fin+sme
 geavatlaččat	Adv	practically, practical	2	fin+sme
@@ -5833,6 +5916,7 @@ gilvovuodjin	N	racing	2	fin+nob
 gilvovuoimmálaš	A	competitive	2	nob+sme
 gilvva	N	seed	2	fin+nob
 gilvvagárdedoalli	N	gardener	2	fin+sme
+gilvvagárdedoallu	N	horticulture, gardening	2	fin+nob
 gilvvagárdi	N	garden	3	fin+nob+sme
 gilvvohallan	N	competition	3	fin+nob+sme
 gilvvohallat	V	compete	3	fin+nob+sme
@@ -5849,6 +5933,7 @@ girddihit	V	fly	2	fin+sme
 girddáhallat	V	fly	2	fin+sme
 girdibileahtta	N	air ticket	3	fin+nob+sme
 girdifitnodat	N	airline	2	nob+sme
+girdigieddi	N	airport	2	fin+nob
 girdihámman	N	airport	3	fin+nob+sme
 girdimátki	N	flight	2	nob+sme
 girdinbileahtta	N	flight ticket	2	nob+sme
@@ -5871,6 +5956,7 @@ girjemearka	N	bookmark	2	nob+sme
 girjeprošeakta	N	book project	2	nob+sme
 girjeraporta	N	book report	2	nob+sme
 girjerádjobálvalus	N	library service	3	cmp+fin+nob+sme
+girjerádjodoaibma	N	library activities	2	fin+sme
 girjerádjodárbu	N	library needs	2	nob+sme
 girjerádjohoavda	N	library manager	2	nob+sme
 girjerádjoinstitušuvdna	N	library institution	2	nob+sme
@@ -5890,6 +5976,7 @@ girjesoahpamuš	N	book agreement	2	nob+sme
 girjet	V	book	2	fin+nob
 girječoakkáldat	N	book collection	2	nob+sme
 girjjatvuohta	N	diversity	2	nob+sme
+girjjálašvuođabálkkašupmi	N	literature prize	2	fin+sme
 girjjálašvuođafestivála	N	literature festival	2	nob+sme
 girjjálašvuođaprošeakta	N	literature project	2	nob+sme
 girjáivuohta	N	diversity	3	fin+nob+sme
@@ -5898,6 +5985,7 @@ girkobiellu	N	church bell	3	cmp+fin+sme
 girkobušeahtta	N	church budget	2	nob+sme
 girkodulka	N	church interpreter	2	nob+sme
 girkoeallin	N	church life	3	fin+nob+sme
+girkogiehtagirji	N	church handbook	2	fin+sme
 girkogirji	N	church book	2	nob+sme
 girkohistorjá	N	church history	3	cmp+fin+nob+sme
 girkokáffe	N	church coffee	2	nob+sme
@@ -5911,6 +5999,7 @@ girkoráđđehus	N	church government	3	cmp+fin+sme
 girkoráđđi	N	church council	2	fin+sme
 girkoservodat	N	church community	3	cmp+nob+sme
 girkostallan	N	church service	2	nob+sme
+girkotekstiila	N	church textile	2	fin+nob
 girkoverdde	N	churchwarden	2	nob+sme
 girkoviidni	N	church wine	3	fin+nob+sme
 girkovisti	N	church building	2	nob+sme
@@ -6024,6 +6113,7 @@ golahallat	V	spend	3	fin+nob+sme
 golahanloatna	N	consumer loan	2	fin+sme
 golahanservodat	N	consumer society	2	nob+sme
 golaheaddji	N	consumer	3	fin+nob+sme
+golaheaddjidábit	N	consumer behaviour	2	fin+nob
 golaheapmi	N	consumption	3	fin+nob+sme
 golahus	N	consumption, expenditure	2	fin+nob
 golbmalogiguhtta	Num	thirty-six	2	fin+sme
@@ -6147,6 +6237,7 @@ govvačájáhus	N	picture show	2	cmp+sme
 govvejeaddji	N	photographer	3	fin+nob+sme
 govven	N	photography	2	nob+sme
 govvenapparáhta	N	camera	3	fin+nob+sme
+govvenbáiki	N	location	2	fin+sme
 govvideaddji	N	photographer	2	nob+sme
 govvideapmi	N	description, portrayal, photography	2	fin+nob
 govvádus	N	description	3	fin+nob+sme
@@ -6200,6 +6291,7 @@ gudnediploma	N	honorary diploma	2	fin+sme
 gudnejahttin	N	respect	3	fin+nob+sme
 gudnejahttit	V	respect, honour, honor	2	fin+sme
 gudnenamahus	N	title	2	fin+sme
+gudnevuollegašvuohta	N	respect	2	fin+nob
 gudneáŋgir	A	ambitious	3	fin+nob+sme
 gudneáŋgirvuohta	N	ambition	3	fin+nob+sme
 gugget	V	bend	2	fin+nob
@@ -6266,6 +6358,7 @@ guhttanuppelohmehter	N	sixteen meters	2	nob+sme
 guitet	V	receipt	2	fin+sme
 gulahallanbálvalus	N	communication service	2	nob+sme
 gulahallandilálašvuohta	N	communication situation	2	nob+sme
+gulahallandáidu	N	communication skills	2	fin+sme
 gulahallanfierpmádat	N	communication network	2	cmp+sme
 gulahallangaskaoapmi	N	communication tool	3	cmp+fin+nob
 gulahallangiella	N	communication language	2	nob+sme
@@ -6296,6 +6389,7 @@ guldaleaddji	N	listener	3	fin+nob+sme
 guldalit	V	listen	3	fin+nob+sme
 gulddalmas	N	listening	2	fin+sme
 gullanapparáhta	N	hearing aid	2	nob+sme
+gullandilálašvuohta	N	hearing	2	fin+sme
 gullevašvuohta	N	belonging	3	fin+nob+sme
 gulloapparáhta	N	hearing aid	2	nob+sme
 gulluguovddáš	N	hearing centre	2	nob+sme
@@ -6339,6 +6433,7 @@ guohtunpotensiála	N	grazing potential	2	nob+sme
 guohtunresursa	N	grazing resource	2	nob+sme
 guohtunráfi	N	grazing peace	2	fin+sme
 guohtunvuogádat	N	grazing system	2	nob+sme
+guohtunvuoigatvuohta	N	right to graze	2	fin+sme
 guohtut	V	pasture, graze	2	fin+nob
 guoimmuheaddji	A	entertaining	2	fin+sme
 guoimmuheapmi	N	entertainment	3	fin+nob+sme
@@ -6444,6 +6539,7 @@ guoskkahus	N	touch	3	fin+nob+sme
 guoskkastit	V	touch	2	fin+sme
 guoskkehit	V	touch	2	fin+sme
 guossegoarta	N	business card, calling card, visiting card	2	fin+nob
+guossekoarta	N	business card, calling card, visiting card	2	fin+nob
 guosselatnja	N	guest room	3	cmp+fin+sme
 guosseviessu	N	guesthouse	3	cmp+fin+sme
 guossečájáhus	N	guest performance	2	fin+sme
@@ -6476,6 +6572,7 @@ guovddášliggen	N	central heating	2	fin+nob
 guovddášlihttu	N	central association	2	cmp+nob
 guovddášmuitu	N	central memory	2	cmp+sme
 guovddášnearvavuogádat	N	central nervous system	2	fin+sme
+guovddášnoavki	N	central vacuum	2	cmp+fin
 guovddášorganisašuvdna	N	central organisation, central organization	2	fin+sme
 guovddášovttadat	N	central unit	2	fin+sme
 guovddášskuvla	N	central school	3	cmp+nob+sme
@@ -6503,6 +6600,7 @@ guovllustivra	N	regional government	2	fin+sme
 guovllusuodjaleapmi	N	regional protection	2	nob+sme
 guovlodutkan	N	regional research	2	nob+sme
 guovloplána	N	regional plan	2	fin+sme
+guovlopolitihkka	N	regional policy	2	fin+sme
 guovssahasat	N	northern lights	2	fin+nob
 guovssonásti	N	Venus, morning star	2	fin+nob
 guovttebeaivásaš	A	two-day	2	fin+sme
@@ -6588,6 +6686,7 @@ gáddjot	V	save	2	fin+sme
 gádjalus	N	salvation	2	fin+sme
 gádjašuvvat	V	be saved	2	fin+sme
 gádjunbargu	N	rescue work	3	fin+nob+sme
+gádjunbeana	N	rescue dog	2	fin+sme
 gádjunbálvalus	N	rescue service	2	nob+sme
 gádjunliiva	N	life jacket	2	fin+nob
 gáfeboddu	N	coffee break	3	fin+nob+sme
@@ -6624,6 +6723,7 @@ gáiddadit	V	move away	2	fin+sme
 gáiddus	A	distant	3	fin+nob+sme
 gáiddusliekkas	N	district heating	2	fin+nob
 gáiddusoahpahus	N	distance learning	2	fin+sme
+gáiddusoahppu	N	distance learning	2	fin+sme
 gáiddusstivren	N	remote control	2	nob+sme
 gáidosii	Adv	far away	2	fin+sme
 gáidá	N	wedge, gusset	2	fin+nob
@@ -6647,6 +6747,7 @@ gálkageađgi	N	limestone	2	cmp+fin
 gálkon	N	turkey	3	fin+nob+sme
 gállaruohtas	N	swede, rutabaga	2	fin+nob
 gálvobiila	N	van	3	fin+nob+sme
+gálvofanas	N	freighter	2	fin+nob
 gálvogávppašeapmi	N	trade in goods	2	nob+sme
 gálvojohtu	N	turnover	2	nob+sme
 gálvojorri	N	trailer	2	fin+nob
@@ -6779,6 +6880,7 @@ gávpetoarga	N	marketplace	2	fin+sme
 gávpešiehtadus	N	trade agreement	2	cmp+nob
 gávpešillju	N	market square	2	fin+sme
 gávpotdállu	N	townhouse	2	cmp+sme
+gávpotguovddáš	N	city centre	2	fin+sme
 gávpotguovlu	N	urban area	2	fin+sme
 gávpothoavda	N	city manager	2	fin+sme
 gávpotkultuvra	N	urban culture	2	nob+sme
@@ -6796,6 +6898,7 @@ gávvilvuohta	N	cunning, craftiness	2	fin+nob
 gáđašvuohta	N	envy	2	fin+nob
 haddebajideapmi	N	price increase	2	fin+sme
 haddebajádus	N	price increase	2	fin+sme
+haddebearráigeahčču	N	price control	2	fin+sme
 haddedihtomielalašvuohta	N	price awareness	2	nob+sme
 haddedoaibmaláhka	N	price action law	2	nob+sme
 haddedoarjja	N	price support	3	cmp+fin+nob+sme
@@ -7012,6 +7115,7 @@ huksen-	N	construction	2	fin+sme
 huksenbargu	N	construction work	3	fin+nob+sme
 huksendoaibmabidju	N	construction measures	2	nob+sme
 huksendáidda	N	construction	2	nob+sme
+huksendárkkisteapmi	N	construction inspection	2	fin+sme
 hukseneiseváldi	N	building authority	2	nob+sme
 huksenfidnu	N	construction project	2	fin+sme
 huksenfága	N	construction	2	nob+sme
@@ -7057,6 +7161,7 @@ hutkanpolitihkka	N	innovation policy	2	nob+sme
 hutkat	V	invent, make up	2	fin+sme
 hutkkus	N	invention, innovation	2	fin+sme
 hutkáivuohta	N	ingenuity	2	fin+sme
+huvlu	N	bumblebee	2	fin+nob
 huškut	V	hit, strike, beat	2	fin+nob
 hybel	N	hybel	2	nob+sme
 hybrida	N	hybrid	2	nob+sme
@@ -7090,6 +7195,7 @@ hálddahit	V	manage	2	nob+sme
 hálddahus	N	administration	3	fin+nob+sme
 hálddahusapparáhta	N	administrative apparatus	2	nob+sme
 hálddahusbire	N	administrative district	2	fin+sme
+hálddahusbálvalus	N	administrative service	2	fin+sme
 hálddahusdoarjja	N	administrative support	2	nob+sme
 hálddahusdássi	N	administrative level	2	fin+sme
 hálddahuseiseváldi	N	administrative authority	2	fin+sme
@@ -7106,6 +7212,7 @@ hálddahusossodat	N	administrative department	2	nob+sme
 hálddahusođastus	N	administrative reform	2	nob+sme
 hálddahuspolitihkka	N	administrative policy	2	nob+sme
 hálddahusriekti	N	administrative law	2	fin+sme
+hálddahusášši	N	administrative matter	2	fin+sme
 hálddahusčálli	N	administrative secretary	2	fin+sme
 hálddatlaš	A	administrative	2	fin+sme
 hálddašanbargamuš	N	management task	2	nob+sme
@@ -7189,6 +7296,7 @@ hástalit	V	challenge	3	fin+nob+sme
 hástit	V	challenge	3	fin+nob+sme
 hásttuhit	V	challenge	3	fin+nob+sme
 hávdebáiki	N	cemetery, burial ground	2	nob+sme
+hávdeeana	N	graveyard	2	fin+sme
 hávdegeađgi	N	gravestone	3	cmp+fin+nob+sme
 hávdegáddi	N	cemetery	2	fin+sme
 hávdesadji	N	cemetery, burial ground	2	fin+nob
@@ -7206,6 +7314,7 @@ hávváduhttit	V	hurt	2	fin+sme
 háválassii	Adv	at a time, one at a time	2	fin+nob
 hávális	Adv	at a time	2	fin+nob
 háŋket	V	get	2	fin+sme
+hášša	N	hashish, hash	2	fin+nob
 iPhone-applikašuvdna	N	iphone application	2	nob+sme
 idealisma	N	idealism	2	fin+sme
 idealista	N	idealist	2	fin+sme
@@ -7260,6 +7369,7 @@ iešbirgejeaddji	A	self-sufficient	2	fin+sme
 iešbirgenláhki	N	self-sufficiency	2	fin+sme
 iešbálvaleapmi	N	self-service	2	fin+sme
 iešdieđáhus	N	tax return	2	fin+nob
+iešdiđolašvuohta	N	self-awareness, self-consciousness	2	fin+sme
 iešdovdu	N	self-esteem	3	fin+nob+sme
 iešdáhtolaš	A	voluntary	3	fin+nob+sme
 iešdáhtos	Adv	intentionally, voluntary	2	fin+nob
@@ -7407,6 +7517,7 @@ indoeurohpálaš	A	Indo-European	3	fin+nob+sme
 indu	N	zeal, ardour, eagerness	2	fin+nob
 induktiiva	A	inductive	2	fin+sme
 industrialiserejupmi	N	industrialisation	2	fin+sme
+industriijabargi	N	industrial worker	2	fin+sme
 industriijabáiki	N	industrial site	2	nob+sme
 industriijafitnodat	N	industrial company	3	fin+nob+sme
 industriijaguovlu	N	industrial area	2	nob+sme
@@ -7577,6 +7688,7 @@ ivdnekoda	N	colour code	2	nob+sme
 ivdnengirji	N	coloring book	2	nob+sme
 ivdneoaidnu	N	colour vision	2	nob+sme
 ivdnevuogádat	N	colour system	2	nob+sme
+ivdneávnnas	N	dye, colour	2	fin+nob
 ivdnái	A	colourful	2	fin+nob
 ivnneheapme	A	colourless	2	fin+sme
 iđedaš	A	morning	2	fin+sme
@@ -7596,6 +7708,7 @@ jaguára	N	jaguar	2	nob+sme
 jagáš	A	year	3	fin+nob+sme
 jahkebealli	N	half-year	2	fin+nob
 jahkebeallásaš	A	half-year, half-yearly	2	fin+sme
+jahkebuhtadus	N	annual compensation	2	fin+nob
 jahkebušeahtta	N	annual budget	2	nob+sme
 jahkedienas	N	annual income	2	fin+nob
 jahkedieđáhus	N	annual report	3	fin+nob+sme
@@ -7675,6 +7788,7 @@ jienastanlihppu	N	ballot paper	2	nob+sme
 jienastanlihtti	N	ballot box	2	nob+sme
 jienastanlohku	N	number of votes	3	fin+nob+sme
 jienastannjuolggadus	N	voting rule	2	nob+sme
+jienastanriekti	N	voting right, right to vote, suffrage	2	fin+nob
 jienastanvuoigatvuohta	N	right to vote	3	fin+nob+sme
 jienastanvuoigatvuođalaš	A	voting right, voting rights	2	nob+sme
 jienastus	N	vote	2	fin+sme
@@ -7771,6 +7885,7 @@ johtolatnjuolggadus	N	traffic rules	2	fin+sme
 johtolatorganiseren	N	traffic organisation	2	nob+sme
 johtolatovttadat	N	traffic unit	2	nob+sme
 johtolatplánen	N	traffic planning	2	nob+sme
+johtolatpolitihkka	N	transport policy	2	fin+nob
 johtolatrávdnji	N	traffic flow	3	cmp+nob+sme
 johtolatsihkarvuohta	N	traffic safety	2	cmp+sme
 johtolatsihkarvuođaplána	N	road safety plan	2	nob+sme
@@ -7778,6 +7893,7 @@ johtolatstašuvdna	N	traffic station	2	nob+sme
 johtolatsuolu	N	traffic island	2	cmp+sme
 johtolatvahát	N	traffic accident	3	cmp+fin+sme
 johtolatčuovga	N	traffic light	3	cmp+fin+nob+sme
+johtočála	N	circular	2	fin+nob
 johttáhit	V	move	2	fin+sme
 johtu	N	movement, motion, action	2	fin+nob
 johtui boahtit	V	get started	2	fin+sme
@@ -7894,6 +8010,7 @@ juoidá	Pron	something	2	fin+sme
 juoigan	N	joiking	2	nob+sme
 juoigi	N	joiker	2	nob+sme
 juolgebealgi	N	big toe	2	fin+nob
+juolgedikšun	N	foot care	2	cmp+fin
 juolgegoazan	N	foot brake	2	fin+nob
 juolgelađas	N	ankle joint	2	fin+nob
 juolgenohta	N	footnote	2	nob+sme
@@ -7925,6 +8042,7 @@ juovlaiđit	N	christmas morning	2	cmp+fin
 juovlakaleanddar	N	christmas calendar	2	nob+sme
 juovlakoarta	N	Christmas card	3	cmp+fin+nob+sme
 juovlaluopmu	N	christmas break, christmas holiday, christmas holidays	2	fin+sme
+juovlamuitalus	N	Christmas story	2	fin+sme
 juovlamuorra	N	Christmas tree	3	cmp+fin+nob+sme
 juovlanigá	N	Santa Claus	2	fin+nob
 juovlanásti	N	Christmas star	3	cmp+fin+nob
@@ -7944,6 +8062,7 @@ jurddaheapmi	N	thought	2	nob+sme
 jurddahit	V	think	3	fin+nob+sme
 jurddalaš	A	ideal, thoughtful	2	fin+nob
 jurddalonohallan	N	exchange of ideas	2	fin+sme
+jurddamáilbmi	N	world of thought	2	fin+nob
 jurddasáhcu	N	dash	2	fin+nob
 jurddašaddat	V	think	2	fin+sme
 jurddašallat	V	think	2	nob+sme
@@ -8188,6 +8307,7 @@ komposta	N	compost	2	fin+sme
 kompromissa	N	compromise	2	nob+sme
 kompromissačoavddus	N	compromise solution	2	nob+sme
 kompássa	N	compass	3	fin+nob+sme
+konditoriija	N	confectionery	2	fin+sme
 kondolánsa	N	condolence	2	fin+nob
 konduktevra	N	conductor	2	fin+sme
 konfaluhtta	N	envelope	3	fin+nob+sme
@@ -8291,6 +8411,7 @@ kontrolla	N	control	3	fin+nob+sme
 kontrolleret	V	control	3	fin+nob+sme
 kontroversiealla	A	controversial	3	fin+nob+sme
 kontu	N	account	3	fin+nob+sme
+kontugirji	N	account book	2	fin+sme
 kontuvra	N	office	2	nob+sme
 kontákta	N	contact	2	fin+sme
 kontáktaolmmoš	N	contact person	3	cmp+fin+sme
@@ -8453,22 +8574,26 @@ kulturdeaivvadansadji	N	cultural meeting place	2	nob+sme
 kulturdepartemeanta	N	ministry of culture	2	fin+nob
 kulturdiehtu	N	cultural knowledge	2	nob+sme
 kulturdimenšuvdna	N	cultural dimension	2	nob+sme
+kulturdoaba	N	cultural concept	2	fin+sme
 kulturdoaibma	N	cultural activities, cultural activity	2	fin+sme
 kulturdoarjja	N	cultural support	2	nob+sme
 kulturdovddaheapmi	N	cultural expression	2	nob+sme
 kulturduogáš	N	cultural background	3	fin+nob+sme
 kulturduovdda	N	cultural landscape	2	nob+sme
 kulturdutkan	N	cultural research	2	nob+sme
+kulturdáhpáhus	N	cultural event	2	fin+sme
 kulturdávvir	N	cultural object	2	nob+sme
 kultureallin	N	cultural life	3	fin+nob+sme
 kulturealáhus	N	cultural industry	2	fin+nob
 kultureanadat	N	cultural landscape	2	nob+sme
 kulturerohus	N	cultural difference	2	nob+sme
 kulturfestivála	N	cultural festival	2	nob+sme
+kulturfitnodat	N	cultural enterprise	2	fin+sme
 kulturfoanda	N	cultural fund	2	fin+sme
 kulturgaskkusteapmi	N	cultural dissemination	2	nob+sme
 kulturgealbu	N	cultural competence	2	nob+sme
 kulturgelbbolašvuohta	N	cultural competence	2	nob+sme
+kulturgeografiija	N	cultural geography	2	fin+sme
 kulturguovddáš	N	cultural centre	3	fin+nob+sme
 kulturgursa	N	cultural course	2	nob+sme
 kulturgáhtten	N	cultural protection	2	nob+sme
@@ -8529,6 +8654,7 @@ kulturvásihus	N	cultural experience	2	nob+sme
 kulturvásáhus	N	cultural experience	2	nob+sme
 kulturáddejupmi	N	cultural understanding	3	fin+nob+sme
 kulturárbeprošeakta	N	cultural heritage project	2	nob+sme
+kulturárbevierru	N	cultural tradition	2	fin+nob
 kulturárbi	N	cultural heritage	2	nob+sme
 kulturárvu	N	cultural value	3	fin+nob+sme
 kulturásahus	N	cultural institution	3	fin+nob+sme
@@ -8615,6 +8741,7 @@ kántorhoavda	N	office manager	2	nob+sme
 kánttorjođiheaddji	N	office manager	2	nob+sme
 kánttorveahkki	N	office assistant	2	fin+nob
 kánturhoavda	N	office manager	2	nob+sme
+kárri	N	curry	2	fin+nob
 kártavuogádat	N	map system	2	nob+sme
 kárten	N	mapping	3	fin+nob+sme
 kártenbargu	N	mapping work	2	nob+sme
@@ -8650,6 +8777,7 @@ lagasrádiostašuvdna	N	local radio station	2	nob+sme
 lagasvuohta	N	proximity	3	fin+nob+sme
 lagasčujuhus	N	local address	2	fin+sme
 lagaš	A	close	3	fin+nob+sme
+lagašolmmoš	N	close relative	2	fin+sme
 lagaštelefovdna	N	local phone	2	nob+sme
 lagašvuohta	N	proximity	3	fin+nob+sme
 lahcit	V	drip, leak	2	fin+nob
@@ -8684,6 +8812,7 @@ lassemáksu	N	surcharge	2	fin+sme
 lasseárvodivat	N	vat	2	nob+sme
 lasseárvodivatregisttar	N	vat register	2	nob+sme
 lasseárvu	N	added value, extra value	2	fin+sme
+lassibargu	N	additional work	2	fin+sme
 lassibeavdegirji	N	additional protocol	2	nob+sme
 lassibivdu	N	by-catch	2	nob+sme
 lassidiehtu	N	additional information	3	fin+nob+sme
@@ -8691,6 +8820,7 @@ lassidieđáhus	N	additional message	2	fin+nob
 lassihástalus	N	additional challenge	2	nob+sme
 lassimandáhta	N	additional mandate	2	nob+sme
 lassin	Adv	in addition	2	fin+sme
+lassioahpahus	N	continuing training	2	fin+nob
 lassioahppu	N	continuing training	2	fin+nob
 lassiprotokolla	N	additional protocol	2	nob+sme
 lassiresursa	N	additional resource	2	nob+sme
@@ -8773,12 +8903,14 @@ lietnjut	V	whine	2	fin+nob
 lietuvagiella	N	Lithuanian	2	nob+sme
 lietuvalaš	A	Lithuanian	2	nob+sme
 lietuvalaš	N	Lithuanian	2	nob+sme
+lievlagievdni	N	steam boiler, boiler	2	fin+nob
 lievllistit	V	steam	2	fin+nob
 lieđbmi	N	blade	2	fin+nob
 lieđđe-	N	flower	2	fin+sme
 lieđđegavja	N	pollen	2	fin+nob
 liggen	N	heating	2	fin+nob
 liggenguovddáš	N	heating centre	2	nob+sme
+liggenrusttet	N	heater	2	fin+nob
 lihkadanhástalus	N	motion challenge	2	nob+sme
 lihkadanmálle	N	movement pattern	2	nob+sme
 lihkadanvejolašvuohta	N	mobility	2	nob+sme
@@ -8836,14 +8968,17 @@ liigeossodat	N	additional department	2	nob+sme
 liigeskeaŋka	N	extra gift	2	nob+sme
 liigevuorru	N	extra time	2	nob+sme
 liigeváikkuhus	N	side effect	3	fin+nob+sme
+liigeávnnas	N	additive	2	fin+sme
 liigečoavdda	N	extra key	2	nob+sme
 liiggástallan	N	exaggeration	2	fin+nob
 liiggástallat	V	exaggerate	2	fin+nob
 liikeboras	N	skin cancer	2	cmp+fin
 liikedávda	N	skin disease	3	cmp+fin+nob
 liikeivdni	N	skin colour, complexion, skin color	2	fin+nob
+liikosteapmi	N	crush, infatuation	2	fin+nob
 liikostit	V	fall in love, like	2	fin+nob
 liisku	N	lizard	2	fin+nob
+liktenruovdi	N	iron	2	fin+nob
 liktet	V	smooth, strike	2	fin+nob
 likviditeahtta	N	liquidity	2	nob+sme
 likviditehta	N	liquidity	2	nob+sme
@@ -8884,9 +9019,11 @@ loahpalaš	A	final	3	fin+nob+sme
 loahpas	Adv	finally, at the end, ultimately	2	fin+nob
 loahppaboađus	N	result	2	fin+sme
 loahppabuvtta	N	final product	2	nob+sme
+loahppacealkka	N	conclusion	2	fin+nob
 loahppadokumeanta	N	final document	3	fin+nob+sme
 loahppaduođaštus	N	certificate of completion	2	nob+sme
 loahppadutkkus	N	final examination	2	fin+sme
+loahppageavaheaddji	N	end user	2	fin+sme
 loahppagelbbolašvuohta	N	final competence	2	nob+sme
 loahppagilvu	N	final	3	fin+nob+sme
 loahppagiđđa	N	late spring	2	fin+sme
@@ -8970,6 +9107,7 @@ lohkangirji	N	reading book	2	fin+sme
 lohkangálga	N	reading skills	2	nob+sme
 lohkankultuvra	N	reading culture	2	nob+sme
 lohkanlatnja	N	reading room	3	cmp+fin+nob+sme
+lohkanmearri	N	syllabus, curriculum	2	fin+nob
 lohkanmuosáhus	N	reading experience	3	cmp+nob+sme
 lohkanmáhttu	N	reading skills	2	nob+sme
 lohkanmáhtuheapme	A	illiterate	2	fin+sme
@@ -8977,6 +9115,7 @@ lohkanortnet	N	reading order	2	cmp+sme
 lohkansuorgi	N	field of study	2	nob+sme
 lohkansále	N	reading room	2	fin+sme
 lohkansálla	N	reading room	2	nob+sme
+lohkanvirgelohpi	N	study leave	2	fin+nob
 lohkanvuohki	N	reading	2	fin+sme
 lohkanvásáhus	N	reading experience	2	cmp+sme
 lohkkadit	V	lock	3	fin+nob+sme
@@ -8996,6 +9135,7 @@ lokomotiivavuoddji	N	train driver	2	fin+sme
 loktan	N	lift	2	fin+sme
 loktanit	V	lift	2	fin+sme
 lokten	N	lifting	2	fin+sme
+loktenráhkkanus	N	lifting device	2	fin+nob
 loktestit	V	lift	3	fin+nob+sme
 loktet	V	lift	3	fin+nob+sme
 loktut	V	lift	2	fin+sme
@@ -9114,6 +9254,7 @@ luomus	A	wide	2	fin+nob
 luomusvuohta	N	freedom	2	fin+sme
 luonddubiras	N	natural environment	3	fin+nob+sme
 luonddubuorri	N	nature	2	nob+sme
+luonddubuvtta	N	natural product	2	fin+sme
 luonddubálggis	N	nature trail	2	fin+sme
 luonddudieđalaš	A	natural	2	fin+sme
 luonddudieđaolmmoš	N	naturalist	2	fin+sme
@@ -9137,6 +9278,7 @@ luondduluossa	N	wild salmon	2	nob+sme
 luondduláhka	N	natural law	2	fin+sme
 luonddumeahcci	N	nature reserve	3	fin+nob+sme
 luonddumáhttu	N	natural knowledge	2	nob+sme
+luondduprográmma	N	nature programme	2	fin+sme
 luonddureserváhta	N	nature reserve	2	nob+sme
 luondduresursa	N	natural resource	3	fin+nob+sme
 luondduresursageavaheapmi	N	use of natural resources	2	nob+sme
@@ -9168,6 +9310,7 @@ luossahálddašeapmi	N	salmon management	2	nob+sme
 luossajohka	N	Salmon River	3	cmp+nob+sme
 luossanálli	N	salmon type	2	fin+nob
 luotkanit	V	loosen	2	fin+nob
+luottolohkka	N	zipper, zip	2	fin+nob
 luovos	A	loose	3	fin+nob+sme
 luovus	N	loose	2	fin+sme
 luovvanit	V	loosen	2	fin+nob
@@ -9192,8 +9335,10 @@ lyrihkkár	N	lyricist	2	fin+sme
 lábbábiergu	N	lamb	2	nob+sme
 ládda	N	charge	2	fin+nob
 láddan	A	mature, ripe	2	fin+nob
+láddan	N	ripening	2	fin+nob
 láddat	V	mature, ripen	2	fin+nob
 láddi	N	Finn	2	fin+nob
+láddu	N	pond	2	fin+nob
 ládje	Po	manner	2	nob+sme
 lágaheapme	A	lawless	2	fin+nob
 lágalaččat	Adv	legally	2	fin+sme
@@ -9203,6 +9348,7 @@ lágamánneriekti	N	court of appeal	3	fin+nob+sme
 lágamánniriekti	N	court of appeal	2	nob+sme
 lágan	A	such	2	fin+nob
 lágasmearriduvvon	A	prescribed by law	2	fin+sme
+lágat	N	laws	2	fin+sme
 lágavuostásaš	A	unlawful	2	fin+sme
 lágideaddji	N	host, organizer	2	fin+sme
 lágideaddjigielda	N	host municipality	2	nob+sme
@@ -9243,6 +9389,7 @@ láhtta	N	gesture	2	fin+nob
 láhttadit	V	behave	2	fin+sme
 láhttagiella	N	sign language	2	cmp+fin
 láhttefiellu	N	floorboard	2	cmp+fin
+láhttenterapiija	N	behavioral therapy	2	fin+nob
 láhttenvuohki	N	behaviour	3	fin+nob+sme
 láhttespábba	N	floorball	2	cmp+sme
 láhttet	V	behave	2	fin+sme
@@ -9264,6 +9411,7 @@ láigohallat	V	rent	2	fin+sme
 láigolaš	N	tenant	3	fin+nob+sme
 láigosoahpamuš	N	lease	2	fin+nob
 láigosoalddát	N	mercenary	2	fin+sme
+láigovuoigatvuohta	N	rental right	2	fin+nob
 láigoásodat	N	apartment	2	nob+sme
 láigudit	V	rent	2	fin+sme
 láigumassii	Adv	rent	2	fin+nob
@@ -9293,6 +9441,8 @@ lávdegoddemálle	N	committee model	2	nob+sme
 lávdegoddevuogádat	N	committee system	2	nob+sme
 lávdegoddečoahkkin	N	committee meeting	2	nob+sme
 lávdegoddi	N	committee	3	fin+nob+sme
+lávdehábmen	N	scenography	2	fin+nob
+lávdespeallu	N	board game	2	fin+nob
 lávdu	N	prevalence, distribution	2	fin+nob
 lávga	A	close	2	fin+sme
 lávga	Adv	close	2	fin+sme
@@ -9311,6 +9461,8 @@ lávllodit	V	sing	2	fin+sme
 lávlu	N	song	3	fin+nob+sme
 lávlun	N	singing	2	fin+sme
 lávlungilvu	N	song contest	3	fin+nob+sme
+lávlunjietna	N	singing voice	2	cmp+fin
+lávlunjoavku	N	vocal group	2	fin+sme
 lávttas	A	damp, moist, humid	2	fin+nob
 lávttas	N	humidity, dampness, moisture	2	fin+nob
 lávvi	N	friend	2	fin+nob
@@ -9407,6 +9559,7 @@ masá	Adv	nearly	3	fin+nob+sme
 matematihkalaš	A	mathematical	2	fin+sme
 matematihkar	N	mathematician	2	fin+sme
 matematihkkafága	N	mathematics	2	nob+sme
+matematihkkaoahpaheaddji	N	math teacher	2	fin+nob
 matematihkkaváttisvuohta	N	math problem	2	nob+sme
 matemáhtalaš	A	mathematical	3	fin+nob+sme
 materialisttalaš	A	materialistic	2	fin+sme
@@ -9490,6 +9643,7 @@ meahccesuodjaleapmi	N	forest protection	2	cmp+nob
 meahciealli	N	wildlife	2	fin+sme
 meahcispire	N	wild animal	2	cmp+fin
 meahcástan-	N	hunting	2	fin+sme
+meahcástanlohpi	N	hunting license	2	fin+nob
 meaidit	V	beat, soften, mow	2	fin+nob
 meaiskidit	V	noise	2	fin+nob
 meallut	V	paddle	2	fin+nob
@@ -9515,6 +9669,7 @@ mearraalmmái	N	seaman	3	cmp+fin+nob
 mearraareála	N	sea area	3	cmp+nob+sme
 mearrabiebmu	N	seafood	3	cmp+nob+sme
 mearrabivdu	N	sea fishing	2	cmp+nob
+mearradáhkádus	N	maritime insurance	2	fin+sme
 mearradápmot	N	sea trout	2	cmp+nob
 mearradássi	N	sea level	2	cmp+sme
 mearrafievrrideapmi	N	sea transport	2	nob+sme
@@ -9670,6 +9825,7 @@ mielkebuvttadanbiras	N	milk production environment	2	nob+sme
 mielkebuvttadeapmi	N	milk production	2	nob+sme
 mielkebuvttadus	N	milk production	2	nob+sme
 mielkebátni	N	milk tooth	2	fin+sme
+mielkedoallu	N	dairy farming	2	fin+sme
 mielkeearri	N	milk quota	3	fin+nob+sme
 mielkepolitihkka	N	milk policy	2	nob+sme
 mielkepáhkka	N	milk carton	2	nob+sme
@@ -9764,6 +9920,7 @@ minerálaovddideapmi	N	mineral development	2	nob+sme
 minerálapolitihkka	N	mineral policy	2	nob+sme
 minerálaprošeakta	N	mineral project	2	nob+sme
 minerálaresursa	N	mineral resource	2	nob+sme
+minerálariggodat	N	mineral resource	2	fin+nob
 minerálaroggan	N	mineral extraction	2	nob+sme
 minerálasearvi	N	mineral company	2	nob+sme
 minerálastrategiija	N	mineral strategy	2	nob+sme
@@ -9880,6 +10037,7 @@ mohtorsihkkelat	N	motorcycle	2	fin+sme
 mohtorsyhkkel	N	motorcycle	3	cmp+nob+sme
 mohtorsykkel	N	motorcycle	3	cmp+nob+sme
 mohtorvihki	N	engine failure	2	fin+sme
+mohtorvuoján	N	motor vehicle	2	cmp+fin
 moive-	N	fuzzy, unclear	2	fin+nob
 moivvas	A	unclear, fuzzy	2	fin+nob
 moivvasvuohta	N	confusion	2	fin+sme
@@ -9910,6 +10068,7 @@ monarkiija	N	monarchy	2	nob+sme
 mongola	N	Mongolian	2	fin+sme
 mongolialaš	A	Mongolian	2	nob+sme
 mongolialaš	N	Mongolian	2	nob+sme
+monimuš	N	kidney	2	fin+nob
 monnefiskadas	N	egg yolk	3	cmp+fin+nob
 monnelássa	N	padlock	2	fin+nob
 monneráksá	N	ovary	2	fin+nob
@@ -9930,6 +10089,7 @@ morašmielalaš	A	sad	2	fin+sme
 morašmielalašvuohta	N	sadness	2	fin+sme
 morašmiella	N	sadness	2	fin+sme
 moraštit	V	mourn, grieve, lament	2	fin+nob
+morfema	N	morpheme	2	fin+sme
 morfofonologiija	N	morphophonology	2	nob+sme
 morfologalaš	A	morphological	3	fin+nob+sme
 morfosyntáksa	N	morphosyntax	2	nob+sme
@@ -10007,6 +10167,7 @@ muohtauđas	N	avalanche	2	fin+nob
 muohtaáddjá	N	snowman	2	fin+nob
 muohtačalbmi	N	snowflake	3	fin+nob+sme
 muohtogovva	N	portrait	2	fin+nob
+muohtoguovdnjevuolši	N	sinusitis	2	fin+nob
 muohtočohkka	N	cheekbone	2	fin+nob
 muorat	N	tree	2	fin+sme
 muore	N	grandmother, grandma	2	fin+nob
@@ -10015,6 +10176,7 @@ muorječoaggi	N	berry picker	2	nob+sme
 muorjái	A	berry	2	fin+sme
 muorrabargu	N	woodwork	2	cmp+nob
 muorrabihttá	N	piece of wood	2	fin+sme
+muorraboson	N	woodwind	2	cmp+fin
 muorraduodji	N	woodworking	2	fin+sme
 muorraeana	N	woodland	3	cmp+fin+sme
 muorragárdi	N	garden	2	fin+sme
@@ -10062,6 +10224,7 @@ musihkkaalmmuheapmi	N	music publishing	2	nob+sme
 musihkkabargobádji	N	music workshop	2	fin+sme
 musihkkabuvttadeapmi	N	music production	2	nob+sme
 musihkkabádji	N	music workshop	2	nob+sme
+musihkkabálkkašupmi	N	music prize, music award	2	fin+nob
 musihkkadieđa	N	music science	2	cmp+nob
 musihkkadáhpáhus	N	music event	2	fin+sme
 musihkkafestivála	N	music festival	3	fin+nob+sme
@@ -10163,6 +10326,7 @@ máilmmikonferánsa	N	world conference	3	cmp+fin+nob+sme
 máilmmikongreassa	N	world congress	2	fin+sme
 máilmmikárta	N	world map	3	cmp+fin+nob+sme
 máilmmimeasttirgilvu	N	world championship	2	nob+sme
+máilmmimeašttir	N	world champion	2	fin+nob
 máilmmimeašttirvuođagilvu	N	world championship	2	nob+sme
 máilmmimárkan	N	world market	3	cmp+nob+sme
 máilmmioaidnu	N	worldview	2	fin+sme
@@ -10199,6 +10363,7 @@ máksinbalánsa	N	balance of payments	2	fin+sme
 máksineaktu	N	payment term	2	fin+sme
 máksingoarta	N	payment card	2	fin+sme
 máksinmearrádus	N	payment order	2	fin+sme
+máksinnákca	N	solvency, ability to pay	2	fin+sme
 máksinnávccahisvuohta	A	insolvency	2	fin+sme
 máksinnávccalaš	A	solvent	2	fin+sme
 máksinnávccat	N	solvency	2	fin+sme
@@ -10220,7 +10385,9 @@ mándel	N	almond	3	fin+nob+sme
 mánnosaččat	Adv	monthly	3	fin+nob+sme
 mánnosaš	A	monthly	3	fin+nob+sme
 mánnosevnnjodeapmi	N	lunar eclipse	2	fin+nob
+mánnábargu	N	child labour	2	fin+sme
 mánnádikšundoarjja	N	childcare allowance	2	fin+sme
+mánnáfuolaheapmi	N	child care	2	fin+sme
 mánnágoddi	N	child killer	2	cmp+fin
 mánnáoažžunvirgelohpi	N	maternity leave	2	nob+sme
 mánnáseaŋga	N	children's bed	2	fin+sme
@@ -10249,6 +10416,7 @@ mánáidsuodjalus	N	child protection	3	cmp+fin+nob+sme
 mánáidsuodjaluskonferánsa	N	child protection conference	2	nob+sme
 mánáidsuodjaluspanela	N	child protection panel	2	nob+sme
 mánáidteáhterfestivála	N	children's theatre festival	2	nob+sme
+mánáidviessu	N	children's house	2	fin+nob
 mánáidáittardeaddji	N	children's ombudsman	2	nob+sme
 mánáš	N	child, small child	2	fin+sme
 márbmor	N	marble	3	fin+nob+sme
@@ -10289,16 +10457,19 @@ másta	N	mast	2	nob+sme
 mátkebileahtta	N	ticket	2	fin+sme
 mátkebáiki	N	destination	2	nob+sme
 mátkedoaimmahat	N	travel agency	3	fin+nob+sme
+mátkeeallinealáhus	N	tourism	2	fin+sme
 mátkeealáhus	N	tourism	3	fin+nob+sme
 mátkefeber	N	travel fever	2	fin+sme
 mátkegollu	N	travel expense	3	fin+nob+sme
 mátkeguoibmi	N	travel companion	2	fin+sme
 mátkelihppu	N	ticket	2	nob+sme
+mátkelágideaddji	N	tour operator	2	fin+sme
 mátkemearri	N	destination	3	fin+nob+sme
 mátkemuitu	N	souvenir	2	fin+nob
 mátkerehket	N	travel invoice	2	fin+sme
 mátketelefovdnanummar	N	mobile phone number	2	nob+sme
 mátketelefovdnanummir	N	mobile phone number	2	nob+sme
+mátkešeahkka	N	traveller's cheque	2	fin+nob
 mátkkašit	V	travel	2	fin+sme
 mátkkaštit	V	travel	2	fin+sme
 mátkkolaš	N	traveller, travelling	2	fin+nob
@@ -10360,6 +10531,7 @@ máŋggaidlohku	N	plural	3	fin+nob+sme
 máŋggaivdnásaš	A	multicolored	2	fin+sme
 máŋggaivnnat	A	multi-colour, multicolor	2	fin+sme
 máŋggajahkásaš	A	perennial, multi-annual	2	fin+nob
+máŋggakultuvrralašvuohta	N	multiculturalism	2	fin+sme
 máŋggakultuvrrat	A	multicultural	2	fin+nob
 máŋggaláganvuohta	N	diversity	2	nob+sme
 máŋgganáittot	A	polygamous	2	fin+sme
@@ -10470,6 +10642,7 @@ našuvnnalávlla	N	national anthem	2	fin+sme
 neahtta-TV	N	internet tv	2	nob+sme
 neahttabreahtta	N	tablet	2	nob+sme
 neahttabáiki	N	website	3	fin+nob+sme
+neahttabáŋku	N	e-bank	2	fin+sme
 neahttalogan	N	browser, web browser	2	fin+nob
 neahttalohkki	N	browser, web browser	2	fin+nob
 neahttasadji	N	website	2	nob+sme
@@ -10568,6 +10741,7 @@ njealljelogiovcci	Num	forty-nine	2	fin+sme
 njealljelogivihtta	Num	forty-five	2	fin+sme
 njealljelogičieža	Num	forty-seven	2	fin+sme
 njeazzi	N	face	2	fin+nob
+njeneca	N	Nenets	2	fin+sme
 njieddji	A	descending	2	nob+sme
 njieddji	N	descending	2	fin+sme
 njiedjan	N	decline	3	fin+nob+sme
@@ -10763,6 +10937,7 @@ nuoraidpolitihkalaš	A	youth policy	2	fin+sme
 nuoraidpolitihkka	N	youth policy	3	fin+nob+sme
 nuoraidprográmma	N	youth programme	2	nob+sme
 nuoraidprošeakta	N	youth project	2	nob+sme
+nuoraidruoktu	N	youth home	2	fin+sme
 nuoraidsuodjalus	N	youth protection	2	nob+sme
 nuorasmuhttit	V	rejuvenate	2	fin+sme
 nuorat	A	younger	2	fin+sme
@@ -10782,6 +10957,7 @@ nuortanlullin	Adv	southeast	2	fin+sme
 nuortariikalaš	N	Austrian	2	fin+nob
 nuortariikkat	A	eastern countries	2	fin+sme
 nuortarádji	N	eastern border	2	fin+sme
+nuortasuopman	N	eastern dialect	2	fin+sme
 nuorttabeale	Po	east	2	fin+sme
 nuorttabealli	N	east side	3	fin+nob+sme
 nuorttamus	A	easternmost	2	fin+sme
@@ -10791,6 +10967,7 @@ nuorttil	Adv	from the east	2	fin+nob
 nuorttimus	A	easternmost	2	fin+sme
 nuoskkideapmi	N	pollution	3	fin+nob+sme
 nuoskkidit	V	pollute	3	fin+nob+sme
+nuoskun	N	pollution	2	fin+sme
 nuppe bealde	Adv	on the other side	2	nob+sme
 nuppe dáfus	Adv	on the other hand	2	fin+sme
 nuppe háve	Adv	second time	2	fin+sme
@@ -10808,6 +10985,7 @@ nuppástuhttinplána	N	conversion plan	2	nob+sme
 nuppástuhttinproseassa	N	conversion process	2	nob+sme
 nuppástuhttinprošeakta	N	conversion project	2	nob+sme
 nuppástuhttinsuorgi	N	conversion area	2	nob+sme
+nuppástupmi	N	change	2	fin+nob
 nuppástusohcan	N	appeal	2	fin+sme
 nuppástuvvat	V	change	2	fin+sme
 nuppát	A	second	2	fin+sme
@@ -10906,6 +11084,7 @@ oahpaheaddjeskuvlaeksámen	N	teacher school examination	2	nob+sme
 oahpaheairolla	N	teacher role	2	nob+sme
 oahpaheapmi	N	education, teaching, training	2	fin+nob
 oahpahus	N	education	3	fin+nob+sme
+oahpahusbargu	N	teaching work	2	fin+sme
 oahpahusbiras	N	educational environment	2	nob+sme
 oahpahusdepartemeanta	N	ministry of education, Department of Education	2	fin+nob
 oahpahusdiibmu	N	lesson time	2	nob+sme
@@ -10943,6 +11122,7 @@ oahppan	A	learned	2	fin+sme
 oahppan	N	learning	2	fin+nob
 oahppanarena	N	learning arena	2	nob+sme
 oahppanbiras	N	learning environment	3	fin+nob+sme
+oahppanboađus	N	learning outcome	2	fin+sme
 oahppandilli	N	learning situation	2	nob+sme
 oahppaneavvu	N	learning tool	2	fin+sme
 oahppanguovddáš	N	learning centre	2	nob+sme
@@ -10972,9 +11152,11 @@ oahppobáiki	N	place of study	3	fin+nob+sme
 oahppodiibmu	N	lesson time	2	nob+sme
 oahppodilálašvuohta	N	educational situation	2	nob+sme
 oahppodirektoráhta	N	education directorate	2	nob+sme
+oahppodoarjja	N	study allowance	2	fin+sme
 oahppodássi	N	level of education	2	nob+sme
 oahppoeiseváldi	N	educational authority	2	nob+sme
 oahppogeatnegasvuohta	N	compulsory education	2	fin+sme
+oahppogirjeráidu	N	textbook series	2	fin+nob
 oahppogirji	N	textbook	3	fin+nob+sme
 oahppohálddahus	N	education administration	2	nob+sme
 oahppoinstitušuvdna	N	educational institution	2	nob+sme
@@ -11019,9 +11201,11 @@ oaivebávččas	N	headache	3	fin+nob+sme
 oaivecealkka	N	main clause, independent clause	2	fin+nob
 oaivedoaimmaheaddji	N	editor	2	fin+nob
 oaiveealáhus	N	main industry	2	fin+sme
+oaivegálla	N	head cabbage	2	fin+nob
 oaivegárvu	N	headgear	2	fin+sme
 oaivegávpotguovlu	N	capital region	2	fin+sme
 oaivejorggis	N	dizziness	2	fin+nob
+oaivejorran	N	dizziness	2	fin+nob
 oaivenáhkki	N	scalp	2	fin+sme
 oaiveolmmái	N	chief, headman	2	fin+sme
 oaiveopmodat	N	capital	2	fin+nob
@@ -11103,6 +11287,8 @@ oassebealle	N	party	2	fin+sme
 oassebealli	N	party	2	fin+sme
 oasseoahppu	N	part-time study	2	nob+sme
 oasseprográmma	N	sub-programme	3	fin+nob+sme
+oasseprošeakta	N	subproject	2	fin+nob
+oasseraporta	N	interim report	2	fin+nob
 oassestáhta	N	state	2	fin+nob
 oasseváldelohku	N	number of participants	2	nob+sme
 oasseváldi	N	participant	3	fin+nob+sme
@@ -11145,6 +11331,7 @@ oatnelágan	A	short	2	fin+sme
 oađašit	V	sleep	2	fin+sme
 oađđensoffá	N	sofa bed	2	fin+sme
 oađđin	N	sleeping, sleep	2	fin+sme
+oađđindálkkas	N	sleeping pill	2	fin+sme
 oađđinlatnja	N	bedroom	3	fin+nob+sme
 oađđinseahkka	N	sleeping bag	3	cmp+fin+nob+sme
 oažžun	N	supply	2	fin+nob
@@ -11257,6 +11444,7 @@ oktavuođaolmmoš	N	contact person	3	fin+nob+sme
 oktavuođavuohki	N	contact form	2	nob+sme
 oktavuođačoahkkin	N	contact meeting	2	nob+sme
 okte	Adv	once, at one time	2	fin+nob
+oktiibeaškkiheapmi	N	collision	2	fin+nob
 oktiibuot	Adv	total	3	fin+nob+sme
 oktiigait	Adv	together	2	fin+sme
 oktiigeassu	N	summary	3	fin+nob+sme
@@ -11286,6 +11474,7 @@ olbmoahki	N	human age	2	fin+nob
 olbmoborramuš	N	human food	2	cmp+sme
 olbmoheagga	N	human life	3	cmp+nob+sme
 olbmolágan	A	human	2	nob+sme
+olbmonamma	N	personal name	2	fin+nob
 olbmuidfievrrádus	N	passenger transport	2	nob+sme
 olbmážagat	N	friend, friends	3	fin+nob+sme
 olbmážat	N	friend, friends	2	fin+sme
@@ -11396,6 +11585,7 @@ ollu giitu	MWE	thank you very much	2	fin+sme
 olluvuohta	N	quantity	2	fin+sme
 ollásii	Adv	fully, completely, totally	2	fin+nob
 ollásit	Adv	complete, fully	2	fin+nob
+olmmošdieđa	N	humanities	2	fin+sme
 olmmošfievrredeapmi	N	passenger transport	2	fin+nob
 olmmošgaskavuohta	N	relationship, human relationship	2	fin+sme
 olmmošjoavku	N	group of people	2	fin+sme
@@ -11453,6 +11643,7 @@ opmodatpolitihkka	N	property policy	2	nob+sme
 opmodatregistrerenláhka	N	property registration law	2	nob+sme
 opmodatrádji	N	property limit	2	nob+sme
 opmodatvearru	N	property tax	2	fin+sme
+opmodatvuoigatvuohta	N	property right	2	fin+sme
 oppaeurohpálaš	A	pan-european	2	fin+sme
 oppalaš	A	general	3	fin+nob+sme
 oppalašearri	N	total quota	2	nob+sme
@@ -11581,6 +11772,7 @@ ovdabátni	N	front tooth	3	fin+nob+sme
 ovdaeastadeapmi	N	prevention	2	fin+sme
 ovdageahči	N	front	2	fin+nob
 ovdagihtii	Adv	in advance	3	fin+nob+sme
+ovdagoddi	N	presidency	2	fin+nob
 ovdagursa	N	pre-course	2	fin+sme
 ovdagáddu	N	prejudice	3	fin+nob+sme
 ovdagáttolaš	A	prejudiced, biased	2	fin+nob
@@ -11615,6 +11807,7 @@ ovdaolmmái	N	chairman	2	nob+sme
 ovdaráksáboras	N	prostate cancer	2	cmp+sme
 ovdasadji	N	priority, precedence	2	fin+sme
 ovdaskuvla	N	pre-school	2	nob+sme
+ovdaskuvlaoahpaheaddjeoahppu	N	pre-school teacher education	2	fin+sme
 ovdaskuvlaoahpaheaddjestudeanta	N	pre-school teacher student	2	nob+sme
 ovdaskuvlaoahpaheaddji	N	pre-school teacher	2	fin+nob
 ovdaskuvlaoahpahus	N	pre-school education	2	nob+sme
@@ -11662,6 +11855,8 @@ ovddemussii	Adv	first	2	fin+sme
 ovddet	A	previous, former, foregoing	2	fin+nob
 ovddeš	A	former, previous	2	fin+nob
 ovddeštit	V	restore	2	fin+nob
+ovddešáigi	N	past, old time	2	fin+nob
+ovddidanbargu	N	development	2	fin+nob
 ovddidanbiras	N	development environment	2	nob+sme
 ovddidanbálvalus	N	development service	2	nob+sme
 ovddidandoarjja	N	development aid	2	nob+sme
@@ -11704,6 +11899,7 @@ ovddádus	N	promotion	2	fin+nob
 ovddádusbellodat	N	Progressive Party, progress party	2	fin+sme
 ovdehus	N	condition, prerequisite	2	fin+nob
 ovdii	Po	ahead, in front of	2	fin+nob
+ovdogohcci	N	conservator, guardian	2	fin+nob
 ovdu	N	advantage	3	fin+nob+sme
 ovdánahttin	N	development	3	fin+nob+sme
 ovdánahttinbargu	N	development	2	fin+nob
@@ -11781,6 +11977,7 @@ ovttamielalašvuohta	N	consensus	3	fin+nob+sme
 ovttamielatvuohta	N	agreement	2	nob+sme
 ovttaoaivilvuohta	N	agreement	3	fin+nob+sme
 ovttaolbmolatnja	N	single room	2	nob+sme
+ovttasbarganguoibmi	N	cooperation partner	2	fin+sme
 ovttasbargansoahpamuš	N	cooperation agreement	2	nob+sme
 ovttasbarganstruktuvra	N	cooperation structure	2	nob+sme
 ovttasbargančoavddus	N	cooperation solution	2	nob+sme
@@ -11825,6 +12022,7 @@ ovttatmanu	Adv	at once, immediately	2	fin+nob
 ovttatmanus	Adv	instantly	2	fin+sme
 ovttaveardásaččat	Adv	equally	2	fin+sme
 ovttaveardásaš	A	equal	2	fin+sme
+ovttaveardásašvuohta	N	equality	2	fin+sme
 ovttaáigásaš	A	simultaneous	2	fin+sme
 ovttaárvosaččat	Adv	on an equal footing	2	fin+sme
 ovttaárvosaš	A	equivalent	2	fin+nob
@@ -11948,9 +12146,11 @@ permišuvdna	N	leave, permission	2	fin+nob
 persiljá	N	parsley	2	fin+sme
 personbiila	N	passenger car	2	nob+sme
 persondiehtoláhka	N	personal data law	2	nob+sme
+personsuodjalus	N	personal protection	2	fin+sme
 personála	A	personnel	2	fin+sme
 persovdna	N	person	3	fin+nob+sme
 persovdnadiehtu	N	personal data	2	fin+sme
+persovdnaduođaštus	N	identification, identity card	2	fin+nob
 persovdnapronomen	N	personal pronoun	2	fin+nob
 persovdnasuodjaluspolitihkka	N	privacy policy	2	nob+sme
 persovnnaheapme	A	impersonal	2	fin+sme
@@ -12258,6 +12458,7 @@ proposišuvdna	N	proposition	3	fin+nob+sme
 prosa	N	prose	2	nob+sme
 proseanta	N	percent, per cent	2	fin+nob
 proseantalohku	N	percentage	2	fin+sme
+proseantaoassi	N	percentage	2	fin+sme
 proseantaovttadat	N	percentage unit	2	nob+sme
 proseantačuokkis	N	percentage point	2	nob+sme
 proseassa	N	process	3	fin+nob+sme
@@ -12414,6 +12615,7 @@ rastá	Adv	over, above, across	2	fin+nob
 rastá	Po	across	3	fin+nob+sme
 rastá	Pr	across	3	fin+nob+sme
 rastáčuohpahatguorahallan	N	cross-sectional analysis	2	nob+sme
+ratifieret	V	ratify	2	fin+sme
 ratifiseren	N	ratification	3	fin+nob+sme
 ratifiseret	V	ratify	2	nob+sme
 rationaliseret	V	rationalise	3	fin+nob+sme
@@ -12456,6 +12658,7 @@ realiseret	V	realise	2	fin+sme
 realisttalaš	A	realistic	3	fin+nob+sme
 realiteahtta	N	reality	3	fin+nob+sme
 reantoboahtu	N	interest income	2	fin+sme
+reantodoarjja	N	interest subsidy	2	fin+sme
 reantogollu	N	interest expense	2	cmp+nob
 reantojuolgi	N	interest rate	2	fin+sme
 reantoolggosgollu	N	interest expense	3	cmp+nob+sme
@@ -12550,6 +12753,7 @@ rehálaš	A	honest	3	fin+nob+sme
 rehálašvuohta	N	honesty	3	fin+nob+sme
 reiveskuvla	N	letter school	2	nob+sme
 reivvestallan	N	correspondence	2	fin+sme
+reklamašuvdna	N	complaint	2	fin+sme
 reklameret	V	advertise	2	fin+sme
 rekláma	N	advertisement	3	fin+nob+sme
 reklámadoaimmahat	N	advertising agency	2	fin+sme
@@ -12720,6 +12924,7 @@ riekteprinsihppa	N	principle of law	2	nob+sme
 riekteproseassa	N	legal process	2	nob+sme
 riektesajádat	N	legal position	2	nob+sme
 riektesihkarvuohta	N	legal certainty	2	nob+sme
+riektestáhta	N	rule of law	2	fin+sme
 riektesubjeakta	N	legal entity, legal subject	2	fin+nob
 riektesuorgi	N	legal area	2	nob+sme
 riekteveahkkedoaimmahat	N	legal aid office	2	fin+sme
@@ -12777,6 +12982,7 @@ rihkusláhka	N	criminal law	2	fin+sme
 rihkustit	V	break	2	nob+sme
 rihkusášši	N	criminal case	3	fin+nob+sme
 rihča	A	bitter	2	fin+nob
+rihčamuorji	N	gooseberry, gooseberries	2	fin+nob
 riidalit	V	quarrel	3	fin+nob+sme
 riidduvuloš	A	controversial	2	fin+sme
 riidodilli	N	conflict	2	nob+sme
@@ -12882,6 +13088,7 @@ rohkkajoavku	N	rock group	2	nob+sme
 rohkki	N	late, deceased, dead	2	fin+nob
 rohkkáhit	V	attack, assault	2	fin+nob
 rohkos	N	prayer	3	fin+nob+sme
+rohkosgirji	N	prayer book	2	fin+sme
 rohkosviessu	N	chapel	2	fin+sme
 rohkosvisti	N	chapel	2	fin+sme
 rohttenlohkka	N	zipper, zip	2	fin+nob
@@ -12919,6 +13126,7 @@ ruhtadanmodealla	N	financing model	2	nob+sme
 ruhtadanmálle	N	financing model	2	nob+sme
 ruhtadanmárkan	N	financial market	2	nob+sme
 ruhtadanplána	N	financing plan	2	fin+nob
+ruhtadansuorgi	N	financial sector	2	fin+sme
 ruhtadanásahus	N	financial institution	2	nob+sme
 ruhtadančoavddus	N	financing solution	2	nob+sme
 ruhtadanšiehtadus	N	financing agreement	2	nob+sme
@@ -13016,6 +13224,7 @@ ruovttogežiid	Adv	backwards	2	fin+sme
 ruovttoguvlui	Adv	backwards	2	fin+sme
 ruovttoluottabileahtta	N	return ticket	2	nob+sme
 ruovttoluottadiehtu	N	feedback	2	nob+sme
+ruovttoluottafárren	N	repatriation	2	fin+sme
 ruovttoluottamáksin	N	repayment	2	nob+sme
 ruovttomátki	N	return trip	2	fin+sme
 ruovttotgežiid	Adv	backwards	2	fin+sme
@@ -13045,9 +13254,11 @@ ruovttus ráhkaduvvon	A	homemade	2	fin+sme
 ruovttusiidu	N	home page, website, homepage	2	fin+nob
 ruovttuskuvla	N	home school	2	nob+sme
 ruovttustivra	N	home board	2	cmp+sme
+ruovttusuohkan	N	municipality of residence	2	fin+nob
 ruovttuveahkki	N	home help	3	cmp+fin+nob+sme
 ruovttušillju	N	home court, home field	2	cmp+fin
 ruoškit	V	crack	2	nob+sme
+ruoššaiduhttin	N	Russification	2	fin+sme
 ruoššakoarta	N	russian card	2	nob+sme
 ruoššalaš	N	Russian	3	fin+nob+sme
 ruoŧabealli	N	swedish side	3	cmp+fin+sme
@@ -13110,7 +13321,9 @@ rádiokanála	N	radio channel	3	cmp+nob+sme
 rádioprográmma	N	radio programme	2	fin+sme
 rádioprográmmafálaldat	N	radio programme offer	2	nob+sme
 rádiostašuvdna	N	radio station	3	cmp+nob+sme
+rádiosátta	N	radio broadcast, radio transmission	2	fin+sme
 rádjagollu	N	border costs	2	nob+sme
+rádjaguovlu	N	border area, border region	2	cmp+fin
 rádjagávpi	N	border trade	2	cmp+fin
 rádjebearráigeahčči	N	border guard	2	fin+sme
 rádjefákta	N	border guard	2	cmp+fin
@@ -13283,6 +13496,7 @@ ráŋggáštusvuloš	A	punishable	2	fin+nob
 røntgen	N	x-ray	2	nob+sme
 røntgengovva	N	x-ray	2	nob+sme
 røntgenossodat	N	x-ray department	2	nob+sme
+sabetnjuikejeaddji	N	ski jumper	2	fin+nob
 sabetnjuiken	N	ski jump	2	cmp+fin
 sabotáša	N	sabotage	2	nob+sme
 sadisma	N	sadism	2	nob+sme
@@ -13470,6 +13684,7 @@ servodatbuorri	N	community good	2	nob+sme
 servodatbálvalus	N	community service	3	cmp+nob+sme
 servodatdieđa	N	social science, social sciences	2	fin+nob
 servodatdigaštallan	N	community debate	2	nob+sme
+servodatdilálašvuohta	N	social conditions	2	fin+nob
 servodatdivaštallan	N	community debate	2	nob+sme
 servodatduovdda	N	community area	3	cmp+nob+sme
 servodatdássi	N	community level	2	cmp+sme
@@ -13488,10 +13703,13 @@ servodatmedisiidna	N	community medicine	2	cmp+sme
 servodatovddideapmi	N	social development	2	fin+nob
 servodatovdáneapmi	N	social development	2	fin+nob
 servodatplánejeaddji	N	community planner	2	nob+sme
+servodatplánen	N	community planning	2	fin+sme
 servodatresursa	N	community resource	2	nob+sme
+servodatrievdan	N	social development, change in society	2	fin+nob
 servodatráŋggáštus	N	community punishment	2	nob+sme
 servodatsuorgi	N	social sector	2	fin+nob
 servodatságastallan	N	community debate	2	nob+sme
+servodatvuogádat	N	social system	2	fin+nob
 servodatvásihus	N	community experience	2	nob+sme
 servvodatberostus	N	community interest	2	nob+sme
 servvodatmandáhta	N	community mandate	2	nob+sme
@@ -13587,6 +13805,7 @@ siivui	A	nice, kind	2	fin+nob
 silba-	A	silver	2	fin+sme
 silbabaste	N	silver spoon	2	cmp+fin
 silbabábir	N	silver paper	2	fin+sme
+silbaduodji	N	silverware	2	fin+sme
 silbadávvir	N	silverware	2	nob+sme
 silbamedállja	N	silver medal	3	fin+nob+sme
 silbarieban	N	silver fox	2	cmp+fin
@@ -13607,6 +13826,7 @@ singulára	N	singular	2	fin+sme
 sirdašupmi	N	transfer	2	nob+sme
 sirddašit	V	move	2	fin+sme
 sirddihit	V	move	2	fin+sme
+sirddolaš	N	migrant, immigrant, emigrant	2	fin+nob
 sirddástallat	V	move	2	fin+sme
 sirdin	N	transfer	3	fin+nob+sme
 sirdinleaktu	N	transfer rate	2	fin+sme
@@ -13708,6 +13928,7 @@ sivdnidit	V	create	2	fin+nob
 sivdnádus	N	nature, creature	2	fin+nob
 siviila	A	civilian	3	fin+nob+sme
 siviilabálvalus	N	civil service	2	fin+sme
+siviilajeagohisvuohta	N	civil disobedience	2	fin+nob
 siviilaregisttar	N	civil register	2	fin+sme
 siviilariekti	N	civil law	2	fin+sme
 siviilasuodjalus	N	civil defence	3	fin+nob+sme
@@ -13768,6 +13989,7 @@ skuvlaahki	N	school age	3	cmp+fin+nob+sme
 skuvlabargu	N	school work	2	nob+sme
 skuvlabeaivi	N	school day	3	cmp+fin+sme
 skuvlabiebmu	N	school food	3	cmp+nob+sme
+skuvlabiire	N	school district	2	fin+sme
 skuvlabiras	N	school environment	2	nob+sme
 skuvlabusse	N	school bus	3	fin+nob+sme
 skuvlabálvalus	N	school service	2	cmp+sme
@@ -13799,6 +14021,7 @@ skuvlahoavda	N	head of school	2	nob+sme
 skuvlahálddahus	N	school administration	3	cmp+nob+sme
 skuvlainternáhtta	N	boarding school	2	nob+sme
 skuvlajahki	N	school year	3	cmp+fin+nob+sme
+skuvlajođiheaddji	N	school leader	2	fin+nob
 skuvlajuohku	N	school division	3	cmp+nob+sme
 skuvlakantuvra	N	school office	3	cmp+fin+nob+sme
 skuvlakommišuvdna	N	school commission	2	nob+sme
@@ -13821,6 +14044,7 @@ skuvlamátki	N	school trip	3	fin+nob+sme
 skuvlaneahtta	N	school network	2	cmp+nob
 skuvlanurki	N	school corner	2	nob+sme
 skuvlaoahpahus	N	school education	3	fin+nob+sme
+skuvlaoahppi	N	pupil, schoolchild	2	fin+nob
 skuvlaossodat	N	school department	2	fin+sme
 skuvlaovddidanbargu	N	school development work	2	nob+sme
 skuvlaovddideapmi	N	school development	2	nob+sme
@@ -13884,6 +14108,7 @@ smiŋka	N	makeup	2	fin+sme
 smáhkiidit	V	taste	2	fin+sme
 smáhkka	N	taste, flavour	2	fin+nob
 smáhkku	N	sliver, splinter, chip	2	fin+nob
+smávvabellodat	N	small party	2	fin+sme
 smávvabiila	N	small car	3	cmp+fin+sme
 smávvadiggi	N	small court	2	cmp+sme
 smávvadoallu	N	small farm	2	nob+sme
@@ -13893,6 +14118,7 @@ smávvafuođđu	N	small game	3	cmp+nob+sme
 smávvagávpot	N	small town	3	cmp+fin+nob+sme
 smávvaindustriija	N	small industry	3	cmp+nob+sme
 smávvajoavku	N	small group	2	fin+sme
+smávvamánná	N	small child	2	cmp+fin
 smávvapartihkal	N	small particle	3	cmp+fin+sme
 smávvapáhkka	N	small package	2	cmp+sme
 smávvaskuvla	N	elementary school	2	fin+sme
@@ -14039,6 +14265,7 @@ sosiáladarwinisma	N	social darwinism	2	nob+sme
 sosiálademokráhta	N	social democrat	3	fin+nob+sme
 sosiálademokráhtalaš	A	social democratic	3	fin+nob+sme
 sosiáladieđáhus	N	social message	2	nob+sme
+sosiáladoaibma	N	social services	2	fin+nob
 sosiáladoaimmahat	N	social service, social services	2	nob+sme
 sosiáladorvu	N	Social Security	2	fin+sme
 sosiáladutkanovttadat	N	social research unit	2	nob+sme
@@ -14068,6 +14295,7 @@ sosiálavirgeoapmahaš	N	social authority	2	fin+sme
 sosiálavuogádat	N	social system	2	nob+sme
 sosiálaásahus	N	social institution	2	nob+sme
 sosiálaášši	N	social affair, social affairs	2	nob+sme
+sosiálačálli	N	social secretary	2	fin+nob
 sotket	V	mix	2	fin+sme
 sotnabeaiskuvla	N	Sunday school	3	cmp+fin+nob+sme
 sotnabeaiskuvlaoahpaheaddji	N	sunday school teacher	2	nob+sme
@@ -14209,6 +14437,8 @@ stivrenjoavku	N	steering group	3	fin+nob+sme
 stivrenjuvla	N	steering wheel	2	fin+sme
 stivrenorgána	N	steering body	2	nob+sme
 stivrenortnet	N	steering system	2	nob+sme
+stivrenstruktuvra	N	governance structure	2	fin+nob
+stivrensystema	N	steering system	2	fin+sme
 stivret	V	rule, govern, control	2	fin+nob
 stivrrajođiheaddji	N	chairman of the board	2	fin+sme
 stivrračoahkkin	N	board meeting	3	cmp+nob+sme
@@ -14261,6 +14491,7 @@ stuibmi	N	rebellion, uproar, racket	2	fin+sme
 stuibmideaddji	N	rebel, rebellious, insurgent	2	fin+nob
 stunžet	V	splash	2	fin+nob
 stuorabearaš	N	large family	2	cmp+nob
+stuoraháskil	N	great skua	2	fin+nob
 stuoraservodat	N	large community	2	cmp+nob
 stuoridanláse	N	magnifying glass, magnifier	2	fin+nob
 stuoridit	V	enlarge	3	fin+nob+sme
@@ -14275,7 +14506,9 @@ stuorraoabbá	N	big sister	3	cmp+fin+nob
 stuorraservodat	N	large community	2	cmp+nob
 stuorrastreaika	N	major strike	2	fin+sme
 stuorraviellja	N	big brother	3	cmp+fin+nob+sme
+stuorravuojaš	N	mallard	2	fin+nob
 stuorraváldi	N	great power	3	fin+nob+sme
+stuorrudit	V	increase	2	fin+nob
 stuorrun	N	growth	2	fin+nob
 stuorrut	V	grow larger	2	fin+nob
 stuoru	Po	large	2	nob+sme
@@ -14329,6 +14562,7 @@ stáhtabáŋku	N	state bank	2	cmp+sme
 stáhtadieđa	N	political science, state science	2	fin+nob
 stáhtadoarjja	N	state aid	3	fin+nob+sme
 stáhtadáhkádus	N	state insurance	2	cmp+sme
+stáhtaeana	N	state land	2	cmp+fin
 stáhtaeanan	N	state land	3	cmp+fin+sme
 stáhtaeiseváldi	N	state authority	2	nob+sme
 stáhtafápmu	N	state power	3	cmp+nob+sme
@@ -14468,6 +14702,7 @@ suohtastallanindustriija	N	entertainment industry	2	nob+sme
 suohtastallat	V	have fun	2	fin+sme
 suohčat	V	slide, glide	2	fin+nob
 suoibma	Adv	slowly, slow	2	fin+nob
+suoidnesuorsá	N	mallard	2	fin+nob
 suoivvan	N	shadow	3	fin+nob+sme
 suoivvanhápmi	N	shadow shape	2	nob+sme
 suojeheapme	A	exposed	2	fin+nob
@@ -14529,6 +14764,7 @@ sustentiiva	A	sustentive	2	fin+sme
 suttihit	V	melt, vanish, disappear	2	fin+nob
 suttolaš	A	sinful	2	fin+nob
 suttudovddastus	N	confession	2	fin+nob
+suvddus	N	raft	2	fin+nob
 suvdit	V	ferry	2	fin+nob
 suvdár	N	shoemaker, cobbler	2	fin+nob
 suverena	A	sovereign	2	fin+sme
@@ -14589,6 +14825,7 @@ ságastallanfáddá	N	topic	2	fin+nob
 ságastallat	V	talk	2	fin+sme
 ságat	N	news	2	fin+nob
 ságaškuššat	V	discuss	3	fin+nob+sme
+sággespiidni	N	hedgehog	2	fin+nob
 ságá	N	story	2	fin+sme
 sáhcokoda	N	barcode	2	fin+sme
 sáhkaovddideaddji	N	speaker	2	nob+sme
@@ -14736,6 +14973,7 @@ tekstuvra	N	texture	2	nob+sme
 teledálkkodeapmi	N	telemedicine	2	nob+sme
 telefonbálvalus	N	telephone service	3	cmp+nob+sme
 telefongirji	N	phone book	2	cmp+sme
+telefonguovddáš	N	call centre	2	fin+sme
 telefonkataloga	N	phone directory	2	nob+sme
 telefonkioska	N	phone booth	2	fin+sme
 telefonlinnjá	N	telephone line	3	cmp+nob+sme
@@ -14753,6 +14991,7 @@ teltet	V	tent	2	fin+sme
 temperaturerohus	N	temperature difference	3	cmp+nob+sme
 temperatuvra	N	temperature	3	fin+nob+sme
 temá	N	theme	3	fin+nob+sme
+temágihpa	N	theme booklet	2	fin+sme
 temáhtalaš	A	thematic	3	fin+nob+sme
 tendeansa	N	tendency	3	fin+nob+sme
 tennis	N	tennis	3	fin+nob+sme
@@ -14783,6 +15022,7 @@ territoriála	A	territorial	2	fin+sme
 territoriálačáhci	N	territorial waters	2	fin+sme
 terror	N	terror	3	fin+nob+sme
 terrordahku	N	terrorism	2	nob+sme
+terrorfalleheapmi	N	terrorist attack	2	fin+nob
 terrorisma	N	terrorism	2	nob+sme
 terrorista	N	terrorist	2	nob+sme
 terrárium	N	terrarium	2	fin+sme
@@ -14802,6 +15042,7 @@ teáhterjoavku	N	theatre group	2	fin+sme
 teáhtervisti	N	theatre building	2	fin+nob
 teáhterárbevierru	N	theatre tradition	2	nob+sme
 teáhterčájáhus	N	theatre performance	3	fin+nob+sme
+teáhterčájálmas	N	theatre performance	2	fin+nob
 thaigiella	N	Thai	2	nob+sme
 tibehtalaš	A	Tibetan	2	fin+sme
 tiger	N	tiger	3	fin+nob+sme
@@ -14883,6 +15124,7 @@ turistaáigodat	N	tourist season	2	nob+sme
 turnea	N	tour	3	fin+nob+sme
 turnus	N	turnus	2	nob+sme
 tuvra	N	tour	3	fin+nob+sme
+tv-prográmma	N	television programme	2	fin+sme
 typihkalaš	A	typical	2	fin+sme
 typografiija	N	typography	2	nob+sme
 typologa	N	typologist	2	nob+sme
@@ -14900,6 +15142,7 @@ tákseealáhus	N	taxi industry	2	nob+sme
 táksta	N	fare, charge, fee	2	fin+nob
 tákta	N	rhythm	3	fin+nob+sme
 tøffa	A	tough	3	fin+nob+sme
+ubmisápmi	N	Ume Sami	2	fin+sme
 uddu	N	scar	2	fin+nob
 udju	A	shy	2	fin+nob
 ugralaš	A	Ugric	2	fin+sme
@@ -15067,7 +15310,10 @@ valástallat	V	sport	2	fin+sme
 valástalli	N	athlete	2	fin+sme
 valáštallan	N	sport	3	fin+nob+sme
 valáštallandoaibma	N	sporting activities	2	nob+sme
+valáštallangilvu	N	athletic competition	2	fin+sme
 valáštallanhálla	N	sports hall	2	fin+nob
+valáštallanjođiheaddji	N	sporting director	2	fin+nob
+valáštallanluohkká	N	exercise class	2	fin+sme
 valáštallanmodealla	N	sports model	2	nob+sme
 valáštallanorganisašuvdna	N	sports organisation	2	nob+sme
 valáštallansearvi	N	sports club, athletic club	2	fin+nob
@@ -15077,6 +15323,7 @@ valáštalli	N	athlete	3	fin+nob+sme
 vanca	N	boat	2	fin+nob
 vanera	N	plywood	2	fin+sme
 vanillja	N	vanilla	2	fin+sme
+varasbuvtta	N	fresh produce	2	fin+sme
 varasguollestrategiija	N	fresh fish strategy	2	nob+sme
 varasnaga	Adv	fresh	2	fin+nob
 varasávnnas	N	raw material	2	nob+sme
@@ -15307,6 +15554,7 @@ vieruiduvvan	A	customary	2	fin+nob
 viesas	A	tired, weary, feeble	2	fin+nob
 viessobargu	N	housework	3	cmp+nob+sme
 viessobearráigeahčči	N	caretaker, superintendent	2	fin+nob
+viessobiila	N	camper, motor home	2	fin+nob
 viessodárbu	N	housing needs	2	nob+sme
 viessoeaiggát	N	landlord	2	nob+sme
 viessogálvu	N	furniture	2	fin+nob
@@ -15318,6 +15566,7 @@ viessoorgel	N	house organ	2	nob+sme
 viessoseaidni	N	house wall	2	nob+sme
 viessosáhpán	N	house mouse	3	cmp+fin+sme
 viessotelefovdna	N	home phone	2	fin+nob
+viessovovdna	N	caravan	2	fin+nob
 viessočoavdda	N	house key	3	fin+nob+sme
 viesttarbealli	N	west side	2	cmp+fin
 viesttargeahči	N	West End	2	cmp+fin
@@ -15377,6 +15626,7 @@ virgebáikebargi	N	office worker	2	fin+sme
 virgedoaimmahat	N	office	2	fin+sme
 virgedoaimmahatdállu	N	office building	2	fin+sme
 virgedállu	N	office building	3	cmp+fin+sme
+virgegiella	N	official language	2	fin+sme
 virgeguoibmi	N	colleague	2	nob+sme
 virgegárvvut	N	uniform	2	fin+sme
 virgejahki	N	year of office	2	fin+sme
@@ -15407,6 +15657,7 @@ vissismeahttun	A	uncertain	2	fin+sme
 vissisvuohta	N	certainty	2	nob+sme
 vissásit	Adv	certainly, no doubt, confidently	2	fin+nob
 vistebiras	N	building environment	2	nob+sme
+vistebázahusat	N	ruins	2	fin+nob
 vistegáhtten	N	building protection	2	nob+sme
 vistegáhttenkonsuleanta	N	building protection consultant	2	nob+sme
 vistehistorjá	N	building history	2	nob+sme
@@ -15449,10 +15700,12 @@ vuodjenkoarta	N	driving licence	2	nob+sme
 vuodjin	N	driving, run	2	fin+sme
 vuodjinbeana	N	driving dog	2	nob+sme
 vuodjindáidu	N	driving skills	2	nob+sme
+vuodjinfievru	N	vehicle	2	fin+nob
 vuodjingeaidnu	N	driveway	2	cmp+sme
 vuodjingeatnegasvuohta	N	driving obligation	2	nob+sme
 vuodjingielddus	N	driving ban	2	fin+sme
 vuodjiniskkus	N	driving test	2	fin+sme
+vuodjinjuohku	N	lane	2	fin+nob
 vuodjinkoarta	N	driving licence, driver's license	2	fin+nob
 vuodjinleaktu	N	driving speed	2	fin+sme
 vuodjinoahpaheaddji	N	driving instructor	2	nob+sme
@@ -15583,6 +15836,7 @@ vuolábealli	N	below, underside	2	fin+sme
 vuolás	Adv	down, downwards	2	fin+nob
 vuoncábiergu	N	chicken meat	2	cmp+nob
 vuoncáčivga	N	chicken, chick	2	fin+nob
+vuorddehahtti	A	predictable	2	fin+nob
 vuorddekeahtes	A	unexpected	3	fin+nob+sme
 vuorddekeahttá	Adv	unexpectedly	3	fin+nob+sme
 vuorddestit	V	wait	2	fin+sme
@@ -15673,6 +15927,7 @@ vuovdalandoaibmabidju	N	marketing measures	2	nob+sme
 vuovdaleaddji	N	seller	2	nob+sme
 vuovdaleapmi	N	sales, sale	2	fin+nob
 vuovdalit	V	market	2	fin+nob
+vuovddehuhttin	N	deforestation	2	fin+nob
 vuovdeareála	N	forest area, forestry area	2	cmp+nob
 vuovdebargu	N	forestry	2	fin+sme
 vuovdebuollin	N	forest fire	3	cmp+fin+nob+sme
@@ -15684,6 +15939,7 @@ vuovdegáhtten	N	forest protection	2	cmp+nob
 vuovdeindustriija	N	forest industry, forestry industry	2	cmp+fin
 vuovdeláhka	N	forest law	2	cmp+sme
 vuovderesursa	N	forest resource	2	nob+sme
+vuovderiggodat	N	forest resource	2	fin+nob
 vuovdesuodjalus	N	forest protection	2	cmp+nob
 vuovdesuorgi	N	forestry	2	fin+sme
 vuovdesáhpán	N	forest mouse	2	fin+sme
@@ -15692,6 +15948,7 @@ vuovdešládja	N	forest type	2	nob+sme
 vuovdi	N	seller, vendor, salesperson	2	fin+nob
 vuovdimat	N	sales	2	fin+sme
 vuovdinautomáhta	N	vending machine	2	nob+sme
+vuovdinlohpi	N	marketing authorisation	2	fin+sme
 vuovdinárvu	N	sales value	2	nob+sme
 vuovdái	A	greedy, avaricious	2	fin+nob
 vuovssadit	V	vomit	3	fin+nob+sme
@@ -15703,10 +15960,12 @@ vuođus	N	basis	3	fin+nob+sme
 vuođustallat	V	reason	2	fin+sme
 vuođustus	N	foundation	2	fin+sme
 vuođuštit	V	justify	3	fin+nob+sme
+vuođuštus	N	reason	2	fin+nob
 vuođđobuvttadeapmi	N	primary production	2	fin+nob
 vuođđobuvttadus	N	primary production, basic production	2	fin+nob
 vuođđobušeahtta	N	basic budget	2	nob+sme
 vuođđobákti	N	basement	2	fin+nob
+vuođđobálvalus	N	basic service	2	fin+sme
 vuođđocealkka	N	axiom	2	fin+nob
 vuođđodutkan	N	basic research	2	nob+sme
 vuođđodávjodat	N	basic frequency	2	fin+sme
@@ -15802,6 +16061,7 @@ váibmodeahkki	N	heart muscle	2	cmp+fin
 váibmodávda	N	heart disease	2	cmp+sme
 váibmogiella	N	heart language	2	nob+sme
 váibmohávvi	N	heart attack	2	nob+sme
+váibmoravkin	N	heart rate, heartbeat	2	fin+nob
 váibmoravkkas	N	heartbeat	2	cmp+fin
 váibmosivva	N	heart failure	2	fin+nob
 váibmovarrasuotnadávda	N	cardiovascular disease	2	nob+sme
@@ -15879,6 +16139,7 @@ váldo-	A	main	2	fin+sme
 váldobargosuorgi	N	main area of work	2	nob+sme
 váldobargu	N	main work	2	nob+sme
 váldoborramuš	N	main course	2	fin+sme
+váldobuohccedikšu	N	chief nurse	2	fin+nob
 váldobáiki	N	headquarters	2	nob+sme
 váldobálvalus	N	main service	2	nob+sme
 váldodahkamuš	N	main task	2	nob+sme
@@ -15938,6 +16199,7 @@ váldosuorgi	N	main area	2	nob+sme
 váldosátni	N	keyword	2	nob+sme
 váldotemá	N	main theme	2	fin+nob
 váldoulbmil	N	main objective	2	nob+sme
+váldovearba	N	main verb	2	fin+sme
 váldovisti	N	main building	2	fin+sme
 váldovuoruhus	N	main priority	2	nob+sme
 váldováttisvuohta	N	main problem	2	nob+sme
@@ -15970,6 +16232,7 @@ válgastatistihkka	N	election statistics	2	nob+sme
 válgastivra	N	election board	3	cmp+fin+sme
 válgaurdna	N	ballot box	2	nob+sme
 válgaverrošeapmi	N	election fraud, electoral fraud	2	fin+nob
+válgavuogádat	N	electoral system	2	fin+sme
 válgavuoitu	N	election victory	2	fin+sme
 válgačoahkkin	N	election meeting	2	nob+sme
 váljagoddi	N	committee	2	fin+sme
@@ -16013,6 +16276,7 @@ várka	N	pain, ache	2	fin+nob
 várreduopmár	N	deputy judge	2	fin+sme
 várregilga	N	mountainside	3	cmp+fin+nob
 várrehusčuovga	N	warning light	3	cmp+nob+sme
+várrejupmi	N	reservation	2	fin+sme
 várrelahttu	N	deputy	2	fin+sme
 várreolmmái	N	mountain man	2	cmp+sme
 várrepresideanta	N	vice-president	3	fin+nob+sme
@@ -16070,6 +16334,7 @@ vázzinravda	N	sidewalk, pavement	2	fin+nob
 váđir	N	maple	2	fin+nob
 váŋkái	A	strong	2	fin+nob
 zoologiija	N	zoology	3	fin+nob+sme
+Ákšojávri	N	Aksujärvi	2	fin+nob
 Áluokta	N	Aluokta	2	nob+sme
 Árktis	N	Arctic	2	nob+sme
 Ådalen	N	Ådalen	2	nob+sme
@@ -16149,6 +16414,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 áidnalunddot	A	unique	3	fin+nob+sme
 áidnavuoigatvuohta	N	exclusive right	2	nob+sme
 áidut	V	fence	2	fin+sme
+áigedoaba	N	time concept	2	fin+nob
 áigedávval	N	timetable	2	fin+sme
 áigeearru	N	time difference	2	cmp+sme
 áigeerohus	N	time difference	3	cmp+fin+sme
@@ -16163,6 +16429,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 áigemearri	N	deadline	3	fin+nob+sme
 áigemeroštallan	N	dating	2	fin+nob
 áigemuddu	N	date, point in time	2	fin+sme
+áigemátki	N	time travel	2	fin+sme
 áigeovttadat	N	time unit	3	fin+nob+sme
 áigeperspektiiva	N	time perspective	3	cmp+nob+sme
 áigeplána	N	schedule	3	fin+nob+sme
@@ -16192,6 +16459,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 áitalit	V	threaten	2	fin+sme
 áitatvuloš	A	threatened	3	fin+nob+sme
 áitin	N	threat	2	fin+sme
+áittagovva	N	threat image	2	fin+nob
 áittardeaddji	N	agent, ombudsman	2	fin+nob
 áittestit	V	threaten	2	fin+sme
 áittástallat	V	threaten	2	fin+sme
@@ -16219,6 +16487,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 álbmotdikten	N	folk poetry	2	fin+sme
 álbmotdutkamuš	N	population survey	2	nob+sme
 álbmotdálkkas	N	folk medicine	2	nob+sme
+álbmotdálkun	N	folk medicine	2	fin+sme
 álbmotdánsa	N	folk dance	2	fin+sme
 álbmotdánsun	N	folk dance	2	nob+sme
 álbmotekonomiija	N	national economy	2	fin+sme
@@ -16237,6 +16506,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 álbmotlašmeahcci	N	national park	2	nob+sme
 álbmotlašvuohta	N	nationality	2	fin+sme
 álbmotlihkadus	N	popular movement	2	fin+sme
+álbmotlihttu	N	League of Nations	2	fin+nob
 álbmotlohkan	N	census, population census	2	fin+nob
 álbmotlávlla	N	national anthem	2	nob+sme
 álbmotmeahcceguovddáš	N	national park centre	2	nob+sme
@@ -16313,6 +16583,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 álgoálbmot	N	indigenous people	2	fin+nob
 álgoálbmotfilosofiija	N	indigenous philosophy	2	nob+sme
 álgoálbmotgelbbolašvuohta	N	indigenous competence	2	nob+sme
+álgoálbmotgiella	N	indigenous language, native language	2	fin+sme
 álgoálbmotguovlu	N	indigenous area	2	nob+sme
 álgoálbmotnissonolmmoš	N	indigenous woman	2	nob+sme
 álgoálbmotnisu	N	indigenous woman	2	nob+sme
@@ -16433,6 +16704,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 árvobáhkka	N	value package	2	nob+sme
 árvodávvir	N	valuable	2	fin+nob
 árvofápmu	N	prestige	2	fin+nob
+árvogoallus	N	value chain	2	fin+nob
 árvogássa	N	noble gas	2	fin+nob
 árvohuksen	N	value creation	2	nob+sme
 árvoháhkan	N	value creation	3	fin+nob+sme
@@ -16441,6 +16713,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 árvokonfereansa	N	value conference	2	nob+sme
 árvokonferánsa	N	value conference	2	nob+sme
 árvolassevearru	N	value added tax	2	fin+sme
+árvomeroštallan	N	valuation	2	fin+nob
 árvonamma	N	title	3	fin+nob+sme
 árvoortnet	N	ranking	2	nob+sme
 árvopáhkka	N	value package	2	nob+sme
@@ -16461,6 +16734,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 árvvoštaddat	V	evaluate	2	fin+sme
 árvvoštallan	N	assessment	3	fin+nob+sme
 árvvoštallanlávdegoddi	N	evaluation committee	2	nob+sme
+árvvoštallannákca	N	judgment	2	fin+nob
 árvvoštallanraporta	N	evaluation report	2	nob+sme
 árvvoštallanváldi	N	discretion	2	fin+sme
 árvvoštallat	V	evaluate	3	fin+nob+sme
@@ -16493,6 +16767,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 ásii	N	case	2	fin+sme
 ásodat	N	dwelling, residence, apartment	2	fin+nob
 ássameahttun	A	uninhabited	2	fin+sme
+ássanbiras	N	living environment	2	fin+nob
 ássanbáiki	N	place of residence	3	fin+nob+sme
 ássandilálašvuođat	A	living conditions	2	fin+sme
 ássandoarjja	N	housing allowance	2	fin+sme
@@ -16500,6 +16775,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 ássangielda	N	municipality of residence	3	fin+nob+sme
 ássangolut	N	living expenses	2	fin+sme
 ássanguimmežat	N	cohabitants	2	nob+sme
+ássanhistorjá	N	settlement history	2	fin+sme
 ássanminsttar	N	settlement pattern	2	nob+sme
 ássanpolitihkka	N	settlement policy	2	nob+sme
 ássansadji	N	place of residence	3	fin+nob+sme
@@ -16543,6 +16819,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 ávvudanmeanut	N	celebration	2	fin+sme
 ávvudanseminára	N	anniversary seminar	2	nob+sme
 ávvudančoahkkin	N	anniversary meeting	2	fin+sme
+ávvujahki	N	anniversary	2	fin+sme
 ávvukonsearta	N	anniversary concert	2	nob+sme
 ávžu	N	grove	2	fin+nob
 ávžut	V	urge, encourage	2	fin+nob
@@ -16559,6 +16836,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 áššebealli	N	party	2	fin+sme
 áššedovdamuš	N	expertise	2	fin+sme
 áššedovdi	N	expert	3	fin+nob+sme
+áššedovdibálvalus	N	expert service	2	fin+sme
 áššedovdicealkámuš	N	expert opinion	2	nob+sme
 áššedovdijoavku	N	expert group	3	fin+nob+sme
 áššedovdilávdegoddi	N	expert committee, committee of experts	2	nob+sme
@@ -16631,6 +16909,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 časkkástat	N	stroke, hit, blow	2	fin+sme
 čatnagassii	Adv	tied	2	fin+sme
 čatnan	N	binding	2	fin+nob
+čatnangođus	N	connective tissue	2	fin+nob
 čatnanávnnas	N	binder	2	fin+sme
 čatnasii	Adv	tied	2	fin+sme
 čatnasmeahttun	A	unattached	2	fin+sme
@@ -16646,6 +16925,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 čavggihit	V	tighten	2	fin+sme
 čavgut	V	tighten	2	fin+sme
 čađa	Po	through	3	fin+nob+sme
+čađahannákca	N	performance	2	fin+sme
 čađahanplána	N	implementation plan	2	nob+sme
 čađaheapmi	N	implementation, review	2	nob+sme
 čađahit	V	carry out	3	fin+nob+sme
@@ -16922,6 +17202,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 čuovgagáldu	N	light source	2	fin+sme
 čuovgajahki	N	light-year	2	fin+sme
 čuovgakopiija	N	photocopy	2	fin+sme
+čuovgaleaktu	N	light speed	2	fin+nob
 čuovgasuonjar	N	light beam	2	cmp+fin
 čuovgatvuohta	N	clarity	2	fin+sme
 čuovggahus	N	light	2	fin+sme
@@ -16944,6 +17225,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 čuovvulanprošeakta	N	follow-up project	2	nob+sme
 čuovvuleapmi	N	follow-up	3	fin+nob+sme
 čuovvumuš	N	consequence, effect, follow-up	2	fin+nob
+čuovvun	N	follow-up	2	fin+sme
 čuozahus	N	effect, impact	2	fin+nob
 čuozáhatjoavku	N	target group	2	fin+nob
 čuoččastit	V	stand up, rise	2	fin+sme
@@ -17071,6 +17353,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 čállinhápmi	N	spelling	2	fin+nob
 čállinlatnja	N	writing room	2	cmp+sme
 čállinmašiidna	N	typewriter	3	fin+nob+sme
+čállinmearka	N	character	2	fin+nob
 čállinmeattáhus	N	typo, typographical error, write error	2	fin+nob
 čállinmáhttu	N	writing skills	2	fin+sme
 čállinvuohki	N	spelling	2	nob+sme
@@ -17100,6 +17383,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 šaddat iehčanasásan	V	become independent	2	fin+sme
 šaddat ollesolmmožin	V	grow up	2	fin+sme
 šaddobiebmu	N	vegetable food	2	fin+sme
+šaddobuvttadeapmi	N	plant production, crop production	2	fin+nob
 šaddodieđa	N	botany	2	fin+sme
 šaddodieđalaš	A	botanical	2	fin+sme
 šaddoeana	N	vegetable land	2	fin+sme
@@ -17110,6 +17394,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 šaddonamma	N	plant name	2	nob+sme
 šaddoolju	N	vegetable oil	2	fin+sme
 šaddoproteiidna	N	plant protein	2	nob+sme
+šaddoservodat	N	plant community	2	fin+nob
 šaddosuodjalanávnnas	N	plant protection product	2	fin+nob
 šaddovahát	N	crop damage	2	fin+sme
 šaddovisti	N	greenhouse, hothouse	2	fin+nob
@@ -17177,6 +17462,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 šiervi	A	fragile, delicate	2	fin+nob
 šieđđaluvvat	V	become breathless	2	fin+nob
 šigolaš	A	decent, virtuous, seemly	2	fin+nob
+šilljogieddi	N	lawn	2	fin+nob
 šilta	N	sign	2	fin+nob
 širáffa	N	giraffe	3	fin+nob+sme
 šleagga	N	sledge	2	fin+sme
@@ -17204,6 +17490,7 @@ zoologiija	N	zoology	3	fin+nob+sme
 šláddjivuohta	N	diversity	2	nob+sme
 šláddjás	A	diverse	2	nob+sme
 šládja	N	species, sort, kind	2	fin+nob
+šládjadohkkeheapmi	N	type approval	2	fin+sme
 šlákten	N	slaughter	2	fin+sme
 šlápma	N	noise, din, racket	2	fin+nob
 šlápmat	V	noise	2	fin+nob

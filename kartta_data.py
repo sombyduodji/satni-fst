@@ -2,7 +2,7 @@
 
 Lähteet:
   Norja   Kartverket, Stedsnavn (CC BY 4.0): lahteet/kartverket_stedsnavn_4258.zip (ks. kartverket_names.py)
-  Suomi   Maanmittauslaitos, Paikannimet-aineisto 2020 (CC BY 4.0): GeoPackage, ympäristömuuttuja MML_PAIKANNIMET
+  Suomi   Maanmittauslaitos, Paikannimet-aineisto 9/2026 (CC BY 4.0): kartta_suomi.py:n tekemä tiedosto, ympäristömuuttuja MML_PAIKANNIMET
   Ruotsi  sovelluksen omat sanat, sijainti Wikidatasta (CC0): kartta_ruotsi.tsv. Lantmäterietin Ortnamn (CC BY 4.0)
           lisätään myöhemmin lukijalla lue_ruotsi(): sama rivimuoto kuin muilla, muu koodi ei muutu.
   Nimet   kartta_nimet.tsv: pohjoissaamen nimiä, jotka puuttuvat Suomen aineistosta (Wikidata, CC0)
@@ -87,7 +87,7 @@ FI_KUNTA = {47: "Eanodat – Enontekiö", 148: "Anár – Inari", 261: "Gihttel 
             742: "Suovvaguoika – Savukoski", 758: "Soađegilli – Sodankylä", 890: "Ohcejohka – Utsjoki"}
 ASUTUS = {"kunta", "kaupunki", "kyla"}
 # Nimi voi osoittaa pyhää paikkaa tai hautaa: tarkkaa sijaintia ei näytetä (käyttäjän päätös 29.12.2026). Suurempien paikkojen nimet jäävät
-POIS_NIMET = {"Sieidi", "Geađgesieidi", "Sieidikeđgi", "Jámešhávdi", "Hávdedievvá", "Ruoššahávdedievvá"}
+POIS_NIMET = {"Sieidi", "Geađgesieidi", "Sieidikeđgi", "Jámešhávdi", "Hávdedievvá", "Ruoššahávdedievvá", "Bassičearru"}
 KIELET = ["sme", "smn", "sms", "smj", "sma"]
 # Taso 1 (kaukaa) - 7 (lähimpänä). Norja: sortering A..N; Suomi: suurin mittakaava, jossa nimi näkyy
 NO_TASO = {**dict.fromkeys("MNK", 1), "J": 2, "I": 3, "H": 4, "G": 4, "F": 5, "E": 6, "D": 7, "C": 7, "B": 7, "A": 7}

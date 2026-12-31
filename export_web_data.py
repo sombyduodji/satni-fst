@@ -100,21 +100,29 @@ def mt_more_table(src):
         x = re.sub(r"\s*\([^)]*\)", "", x).strip().lower()
         return re.sub(r"^(?:to|a|an|the|å|en|ei|et)\s+", "", x).replace("-", "").replace(" ", "")
     out = []
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mt_more_pois.tsv"), encoding="utf-8") as f:
+        wrong = {tuple(r.rstrip("\n").split("\t")) for r in f if r.strip() and not r.startswith("#")}
+    # Suomi: YSOsta ja muista asiantuntijalistoista täytetyn sanan rinnalle ei ehdotusta: moni on väärä (bargomašiidna =
+    # työkone, ei työpöytä). Englannin ehdotus on usein tavallisempi sana (time limit, ehdotus deadline) ja jää.
+    lists = ("YSO", "Lapponica", "LAJISTO", "Maanmittauslaitos")
     for lang in ("eng", "fin", "nob"):
         own, ids = collections.defaultdict(set), collections.defaultdict(list)
-        for w, text in src.execute("SELECT word_id, translations FROM meanings WHERE lang = ?", (lang,)):
+        listed = set()
+        for w, text, labels in src.execute("SELECT word_id, translations, labels FROM meanings WHERE lang = ?", (lang,)):
             own[w].update(key(x) for x in re.split(r"[,;]", text or "") if x.strip())
+            if lang != "eng" and labels in lists:
+                listed.add(w)
         for i, lemma, pos in src.execute("SELECT id, sme_lemma, pos FROM dictionary"):
             ids[(lemma, pos)].append(i)
         seen = set()
         for lemma, pos, text, level, *_ in konekaannos.rivit(lang):
             w = ids.get((lemma, pos), [])
-            if len(w) != 1 or not own.get(w[0]) or w[0] in seen:
+            if len(w) != 1 or not own.get(w[0]) or w[0] in seen or w[0] in listed:
                 continue
             have, rest = set(own[w[0]]), []
             for x in (x.strip() for x in re.split(r"[,;]", text)):
                 k = key(x)
-                if k and k not in have and not (lang == "eng" and k.endswith("s") and k[:-1] in have):
+                if k and k not in have and (lemma, pos, lang, x) not in wrong and not (lang == "eng" and k.endswith("s") and k[:-1] in have):
                     have.add(k)
                     rest.append(x)
             if rest:

@@ -125,7 +125,7 @@ const OHJE_TEXTS = {
      "06-list"
     ],
     "body": [
-     "{ui:Sanastot} sisältää yli 60 aihepiirin sanalistat: luvut, värit, kysymyssanat, verbit, viikonpäivät, kellonajat, perhe, eläimet ja paljon muuta. Napauta osiota, esimerkiksi {b:Luonto}, niin sen listat avautuvat rivin alle. Ylimpänä on haku, jolla löydät aiheen, sanan tai säännön.",
+     "{ui:Sanastot} sisältää yli 70 aihepiirin sanalistat: luvut, värit, kysymyssanat, verbit, viikonpäivät, kellonajat, perhe, eläimet, kulkuneuvot, soittimet ja paljon muuta. Napauta osiota, esimerkiksi {b:Luonto}, niin sen listat avautuvat rivin alle. Ylimpänä on haku, jolla löydät aiheen, sanan tai säännön.",
      "Avaa lista: näet sanat käännöksineen ja esimerkkeineen. Napauta sanaa kuullaksesi sen tai avataksesi sanakortin.",
      "Listan yläreunassa: {ui:Harjoitus} aloittaa heti tämän listan harjoituksen, {ui:Pelaa} avaa pelin listan sanoilla ja {ic:share} jakaa listan.",
      "{ui:Kielioppi}-osiossa on astevaihtelun selitys esimerkkeineen. Omat listasi näkyvät kohdassa {ui:Omat listat}."
@@ -172,6 +172,7 @@ const OHJE_TEXTS = {
      "{b:Árvit} on päivän sana-arvoitus: arvaa viiden kirjaimen saamenkielinen sana kuudella yrityksellä. Joka päivä uusi.",
      "Muut pelit: napauta aihetta, esimerkiksi {b:Kuvat} tai {b:Perussanat}: sen pelit avautuvat rivin alle. Valitse sitten peli. Alareunaan avautuu ikkuna, jossa valitset pelitavan – {b:Vállje} (valitse oikea vastaus), {b:Čále} (kirjoita), {b:Guldal} (kuuntele) tai {b:Muitte} (muistipeli) – ja muodon: {b:Tavallinen} (3 elämää) tai {b:60 s} aikahaaste. Valintasi muistetaan. Omat listasi ovat omalla rivillään heti Päivän arvoituksen alla. Sivun yläreunassa on {b:Päivän kierros}: kymmenen kysymystä eri peleistä, joka päivä uudet. Sen vierestä jatkat kesken jäänyttä tai viimeksi pelattua peliä. {b:Kuvat}-rivillä on kuvapelejä: valitse kuvalle saamenkielinen nimi tai nimelle kuva, kirjoita kuvan nimi tai kuuntele sana ja valitse kuva; kuvat ovat myös Muitte-pelissä.",
      "{b:Puuttuva sana}: lauseesta puuttuu sana, esimerkiksi {i:leat}-verbin oikea muoto. Valitse se tai kirjoita se itse.",
+     "{b:Paikannimet}: etsi saamenkielinen paikka kartalta neljästä neulasta tai valitse paikan saamenkielinen nimi. Vastauksen jälkeen näet nimen muilla kielillä, ja {ui:Näytä kartalla} avaa paikan kartalla.",
      "{b:Pokaalit}: pronssin saat yhdestä virheettömästä kierroksesta. Hopeaan tarvitset kaksi kierrosta peräkkäin: toinen virheettä ja toisessa 1–2 virhettä. Kultaan tarvitset kaksi virheetöntä kierrosta peräkkäin. Kierroksessa jokainen aiheen sana tulee kerran, isoissa aiheissa enintään 30 sanaa. {ui:?}-painike kertoo pokaaleista lisää.",
      "Väärin mennyt sana tulee uudelleen muutaman kysymyksen päästä, ja se pitää osata kahdesti. Takaisin-painallus vastauksen palautteen aikana vie heti pelivalikkoon.",
      "Ennätykset tallentuvat laitteeseen. {ic:share} {ui:Jaa peli oppilaille} tekee valmiin pelin linkiksi tai QR-koodiksi."
@@ -406,7 +407,7 @@ const OHJE_TEXTS = {
      "06-list"
     ],
     "body": [
-     "{ui:Ordlister} har lister for over 60 emner: tall, farger, spørreord, verb, ukedager, klokkeslett, familie, dyr og mye mer. Trykk på en del, for eksempel {b:Natur}, så åpnes listene under raden. Øverst er et søk etter emne, ord eller regel.",
+     "{ui:Ordlister} har lister for over 70 emner: tall, farger, spørreord, verb, ukedager, klokkeslett, familie, dyr, kjøretøy, musikkinstrumenter og mye mer. Trykk på en del, for eksempel {b:Natur}, så åpnes listene under raden. Øverst er et søk etter emne, ord eller regel.",
      "Åpne en liste: du ser ordene med oversettelser og eksempler. Trykk på et ord for å høre det eller åpne ordkortet.",
      "Øverst i lista: {ui:Øving} starter straks øving på akkurat denne lista, {ui:Spill} åpner et spill med listens ord, og {ic:share} deler lista.",
      "Under {ui:Grammatikk} finner du stadievekslingen forklart med eksempler. Dine egne lister vises under {ui:Egne lister}."
@@ -453,6 +454,7 @@ const OHJE_TEXTS = {
      "{b:Árvit} er dagens ordgåte: gjett et samisk ord på fem bokstaver på seks forsøk. Ny hver dag.",
      "Andre spill: trykk på et emne, for eksempel {b:Bilder} eller {b:Grunnord}, så åpnes spillene under raden. Velg så et spill. Nederst åpnes et vindu der du velger spillmåte – {b:Vállje} (velg riktig svar), {b:Čále} (skriv), {b:Guldal} (lytt) eller {b:Muitte} (husk) – og variant: {b:Vanlig} (3 liv) eller {b:60 s} på tid. Valget ditt huskes. Dine egne lister har sin egen rad rett under Dagens gåte. Øverst på siden er {b:Dagens runde}: ti spørsmål fra ulike spill, nye hver dag. Ved siden av fortsetter du et uferdig spill eller det du spilte sist. Under {b:Bilder} finner du bildespill: velg det samiske navnet til bildet eller bildet til navnet, skriv hva bildet viser, eller lytt til ordet og velg bildet; bildene er også med i Muitte.",
      "{b:Ordet som mangler}: et ord mangler i setningen, for eksempel riktig form av verbet {i:leat}. Velg det eller skriv det selv.",
+     "{b:Stedsnavn}: finn det samiske stedet på kartet blant fire nåler, eller velg stedets samiske navn. Etter svaret ser du navnet på andre språk, og {ui:Vis på kartet} åpner stedet på kartet.",
      "{b:Pokaler}: bronse får du for én feilfri runde. Til sølv trenger du to runder på rad: én uten feil og én med 1–2 feil. Til gull trenger du to feilfrie runder på rad. I en runde kommer hvert ord i emnet én gang, i store emner høyst 30 ord. {ui:?}-knappen forteller mer om pokalene.",
      "Et ord du svarer feil på, kommer igjen noen spørsmål senere og må besvares riktig to ganger. Trykker du Tilbake mens svaret vises, kommer du rett til spillmenyen.",
      "Rekordene lagres på enheten. {ic:share} {ui:Del et spill med elever} gjør et ferdig spill om til lenke eller QR-kode."
@@ -687,7 +689,7 @@ const OHJE_TEXTS = {
      "06-list"
     ],
     "body": [
-     "{ui:Word lists} has lists for over 60 topics: numbers, colours, question words, verbs, days of the week, clock times, family, animals and more. Tap a section, such as {b:Nature}, and its lists open under the row. At the top is a search for topics, words or rules.",
+     "{ui:Word lists} has lists for over 70 topics: numbers, colours, question words, verbs, days of the week, clock times, family, animals, vehicles, musical instruments and more. Tap a section, such as {b:Nature}, and its lists open under the row. At the top is a search for topics, words or rules.",
      "Open a list to see the words with translations and examples. Tap a word to hear it or open its word card.",
      "At the top of the list: {ui:Practice} starts practising just this list at once, {ui:Play} opens a game with its words, and {ic:share} shares it.",
      "Under {ui:Grammar} you find consonant gradation explained with examples. Your own lists appear under {ui:Your lists}."
@@ -734,6 +736,7 @@ const OHJE_TEXTS = {
      "{b:Árvit} is the daily word puzzle: guess a five-letter Sámi word in six tries. A new one every day.",
      "Other games: tap a topic, such as {b:Pictures} or {b:Basic words}, and its games open under the row. Then choose a game. A sheet opens at the bottom, where you choose how to play – {b:Vállje} (choose the right answer), {b:Čále} (write), {b:Guldal} (listen) or {b:Muitte} (memory) – and the variant: {b:Standard} (3 lives) or {b:60 s} timed. Your choice is remembered. Your own lists have a row of their own right below the Daily puzzle. At the top of the page is the {b:Round of the day}: ten questions from different games, new every day. Next to it you can continue an unfinished game or the one you played last. The {b:Pictures} row has picture games: choose the Sámi name for the picture or the picture for the name, write what the picture shows, or listen to the word and choose the picture; the pictures are in Muitte too.",
      "{b:Missing word}: a word is missing from the sentence, for example the right form of the verb {i:leat}. Choose it or write it yourself.",
+     "{b:Place names}: find the Sámi place on the map among four pins, or choose its Sámi name. After the answer you see the name in other languages, and {ui:Show on the map} opens the place on the map.",
      "{b:Trophies}: you get bronze for one flawless round. Silver takes two rounds in a row: one flawless and one with 1–2 mistakes. Gold takes two flawless rounds in a row. In a round every word of the topic comes once, in big topics at most 30 words. The {ui:?} button tells more about trophies.",
      "A word you get wrong comes back a few questions later and must be answered right twice. Back during the answer feedback takes you straight to the game menu.",
      "Records are saved on the device. {ic:share} {ui:Share a game with learners} turns a ready game into a link or QR code."

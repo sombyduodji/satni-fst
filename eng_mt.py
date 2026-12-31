@@ -25,6 +25,7 @@ Lähdetiedostot (Wiktionary, FinnWordNet, Apertium) ovat hakemistossa $SATNI_SOU
 """
 import collections
 import buildpaths
+import konekaannos
 import json
 import os
 import re
@@ -239,7 +240,7 @@ def main():
         levels[level] += 1
         rows.append((w["lemma"], w["pos"], ", ".join(shown(k) for k in best), level,
                      "+".join(sorted(support[best[0]]))))
-    rows.sort()
+    rows = konekaannos.lisaa_vanhoihin(OUT, sorted(rows))
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("# Konekäännetyt englannin käännökset (kokeellinen), tehty eng_mt.py:llä. Sarakkeet: saame, sanaluokka, "
                 "englanti, taso (3 = kolme reittiä samaa mieltä, 2 = kaksi), reitit\n")

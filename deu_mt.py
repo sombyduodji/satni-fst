@@ -1,5 +1,5 @@
 """Konekäännetty saksa (kokeellinen BETA-kieli, käyttäjä 2026-11-22). Saksalle ei ole pohjoissaamen sanakirjaa, joten
-jokainen sana on konekäännös. Hyväksytään vain, kun vähintään kolme kuudesta riippumattomasta lähteestä antaa saman sanan:
+jokainen sana on konekäännös. Hyväksytään vain, kun vähintään kolme seitsemästä riippumattomasta lähteestä antaa saman sanan:
   sme  saamen sana -> smi-mt (TartuNLP Smugri NLLB 1.3B, CC BY 4.0; pohjamalli NLLB-200 CC BY-NC 4.0)
   fin  sanan suomennos -> Helsinki-NLP opus-mt-fi-de (Apache-2.0) ja FinnWordNet (CC BY 3.0) -> OdeNet (CC BY-SA 4.0)
   nob  sanan norjannos -> Helsinki-NLP opus-mt-no-de (Apache-2.0)
@@ -9,6 +9,7 @@ jokainen sana on konekäännös. Hyväksytään vain, kun vähintään kolme kuu
   apt  Apertium apertium-sme-deu -kaksikielinen sanakirja (GPL-3.0, ihmisen tekemä, ~2 400 paria; lisätty 2026-11-25).
        Siinä on kirjoitusvirheitä ja vanhoja asuja (Protokol, Zuschuß), joten se on vain yksi lähde muiden joukossa
        ja sen sanakin kelpaa vain, jos se on OdeNetissä tai Wiktionaryssa.
+  yso  YSOn käsitteeseen linkitetyn Wikidata-kohteen saksankielinen nimi (CC0, lisätty 2026-12-30, yso_saksa_espanja.tsv)
 Saksan sanaksi kelpaa vain OdeNetin tai Wiktionaryn sana; ei Wiktionaryn mallineita eikä numeroita; substantiivit isolla,
 muut pienellä alkukirjaimella.
 Kalibrointi 2026-11-22 (muistiinpanot/englanti-testi-2026-11-21.md, kohta 7): Wiktionaryn saame–saksa-parit (kalibrointisanoille
@@ -65,6 +66,19 @@ def load_apertium(path=APT_DIX):
 
 
 APT = load_apertium()
+
+
+def load_yso(lang):
+    """(saame) -> sanat: YSOn käsitteeseen linkitetyn Wikidata-kohteen nimi (CC0, 30.12.2026); yksi lähde muiden joukossa."""
+    out = collections.defaultdict(list)
+    with open(os.path.join(SCRIPT_DIR, "yso_saksa_espanja.tsv"), encoding="utf-8") as f:
+        for la, sme, w in (x.rstrip("\n").split("\t")[:3] for x in f if x[0] != "#"):
+            if la == lang:
+                out[sme].append(w)
+    return out
+
+
+YSO = load_yso("de")
 ALGU = json.load(open(buildpaths.cache("fincal", "algu_sme_deu.json")))
 root = ET.parse(buildpaths.sources("german", "deWordNet.xml")).getroot()
 SYN, CASE, DEPOS = collections.defaultdict(set), {}, collections.defaultdict(set)
@@ -121,6 +135,7 @@ def sources(r):
         "eng": cset([OP["eng"].get(w, "") for w in en] + look("enwn_de", en)) if en else {},
         "wikt": cset(wikt),
         "apt": cset(APT.get((r["lemma"], r["pos"]), [])),
+        "yso": cset(YSO.get(r["lemma"], [])) if r["pos"] == "N" else {},
     }
 
 

@@ -96,6 +96,27 @@ Dellert, J. et al. (2020), *NorthEuraLex* (Version 0.9), https://doi.org/10.1007
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Selected and changed: only concepts whose Finnish word matches the
 dictionary's Finnish ([`northeuralex.py`](northeuralex.py)). The selected list is shared under the same licence, CC BY-SA 4.0.
 
+**Words from YSO, Lapponica and LAJISTO:** [`yso_sanat.tsv`](yso_sanat.tsv) gives Finnish to 1,424 and English to 3,906 words that had
+none, [`yso_ruotsi.tsv`](yso_ruotsi.tsv) gives Swedish (experimental) to 3,416 words, and [`uudet_sanat.tsv`](uudet_sanat.tsv) adds 880 new North
+Sámi words with Finnish, English and Swedish. Sources, all [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+[YSO – General Finnish Ontology](https://finto.fi/yso/) (National Library of Finland, Finto), [Lapponica](https://finto.fi/lapponica/)
+(Finto) and the species list LAJISTO (Finnish Biodiversity Information Facility, FinBIF). Changes: selected and changed; singular forms,
+no scientific names or explanations, some spelling corrected, uncertain words left out. Only empty fields are filled. New words are included
+only when they occur in texts and GiellaLT's analyser knows them. No Sámi speaker has checked these words for the app.
+
+**Estonian and Norwegian words from Wikidata:** [`yso_ruotsi.tsv`](yso_ruotsi.tsv) also gives Estonian (experimental) to 1,313 words and
+[`yso_sanat.tsv`](yso_sanat.tsv) Norwegian to 625 words that had none, from [Wikidata](https://www.wikidata.org/) (CC0). Selected and changed.
+No Sámi speaker has checked these words for the app.
+
+**Inari, Lule and South Sámi words from Wikidata:** [`yso_sanat.tsv`](yso_sanat.tsv) also gives Inari Sámi to 276 words, Lule Sámi to 41 and
+South Sámi to 82 that had none, from [Wikidata](https://www.wikidata.org/) (CC0). Kept only when GiellaLT's dictionaries (CC BY 4.0) give
+the same word for the same Finnish or Norwegian meaning.
+
+**Finnish place names:** [`paikat_suomi.tsv`](paikat_suomi.tsv) gives Finnish to 328 place names that had none, from Paikannimet (Place
+Names), © Maanmittauslaitos (National Land Survey of Finland), 9/2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected: only
+names with exactly one Finnish name in the data. [`uudet_paikat.tsv`](uudet_paikat.tsv) adds 36 new place names from the same data: only
+official or checked Sámi names.
+
 **English machine translations (experimental):** for words with no English in the dictionaries, [`eng_mt.py`](eng_mt.py)
 translates each word by three routes (from Sámi with smi-mt, the TartuNLP Smugri model, CC BY 4.0, base model NLLB-200
 CC BY-NC 4.0; from the word's Finnish and Norwegian translations with Helsinki-NLP opus-mt-fi-en and opus-mt-gmq-en,
@@ -116,26 +137,36 @@ GiellaLT's dictionaries (dict-smn-fin, dict-sma-fin, CC BY 4.0); from English wi
 FinnWordNet (CC BY 3.0). Result: [`fin_mt.tsv`](fin_mt.tsv).
 
 **Spanish machine translations (experimental):** [`spa_mt.py`](spa_mt.py) adds Spanish for words without it in Ángel Díaz de
-Rada and Kjell Kemi's dictionary, only when at least three of six sources agree: Helsinki-NLP opus-mt-fi-es, opus-mt-no-es
+Rada and Kjell Kemi's dictionary, only when at least three of seven sources agree: Helsinki-NLP opus-mt-fi-es, opus-mt-no-es
 and opus-mt-en-es (Apache-2.0) from the word's Finnish, Norwegian and English translations; smi-mt from Sámi; Wiktionary and
 WikDict (CC BY-SA, one source); and the Spanish wordnet of the Multilingual Central Repository 3.0 (CC BY 3.0) through
-FinnWordNet. The dictionary itself is not changed. Result: [`spa_mt.tsv`](spa_mt.tsv);
+FinnWordNet; and names linked to the YSO concepts in Wikidata (CC0, [`yso_saksa_espanja.tsv`](yso_saksa_espanja.tsv)). The dictionary
+itself is not changed. Result: [`spa_mt.tsv`](spa_mt.tsv);
 doubles and wrong words are corrected in [`spa_synonyymit.tsv`](spa_synonyymit.tsv). The corrections and added words were made with an AI model (Claude)
 from the word's Finnish and Norwegian; no native speaker has checked them. Entries with an added word are shown only as
 "machine translation", without a number of sources.
 
 **German machine translations (experimental):** there is no North Sámi–German dictionary, so [`deu_mt.py`](deu_mt.py) keeps a
-German word only when at least three of six independent sources agree: smi-mt from Sámi; Helsinki-NLP opus-mt-fi-de and
+German word only when at least three of seven independent sources agree: smi-mt from Sámi; Helsinki-NLP opus-mt-fi-de and
 opus-mt-no-de (Apache-2.0) from the word's Finnish and Norwegian translations; opus-mt-en-de (CC BY 4.0) from the
 dictionary's own English; FinnWordNet (CC BY 3.0) and Princeton WordNet 3.0 linked to OdeNet (CC BY-SA 4.0) through the
 Collaborative Interlingual Index (CC BY 4.0); Wiktionary (CC BY-SA 4.0) counted as one source; and the bilingual dictionary
 of [apertium/apertium-sme-deu](https://github.com/apertium/apertium-sme-deu) (GPL-3.0, © Flammie A Pirinen, Francis
 Tyers, lynnda-hill and the Apertium contributors; about 2,400 word pairs, a German word counts only if OdeNet or
-Wiktionary knows it). Álgu's German was
+Wiktionary knows it); and names linked to the YSO concepts in Wikidata (CC0,
+[`yso_saksa_espanja.tsv`](yso_saksa_espanja.tsv)). Álgu's German was
 used only to check the result, not in the app. Result: [`deu_mt.tsv`](deu_mt.tsv);
 doubles and wrong words are corrected in [`deu_synonyymit.tsv`](deu_synonyymit.tsv). The corrections and added words were made with an AI model (Claude)
 from the word's Finnish and Norwegian; no native speaker has checked them. Entries with an added word are shown only as
 "machine translation", without a number of sources.
+
+**More German, Spanish, Swedish and Estonian machine translations (experimental):** [`mt_lisa.py`](mt_lisa.py) adds words that the scripts
+above and below left out. A word is kept only when at least three sources agree and they start from at least two languages (Finnish,
+Norwegian, English, Sámi). Sources: those named for each language here, for Swedish also WordNet-SALDO (Språkbanken, CC BY 3.0) and as a link
+the Norwegian Wordnet (Språkbanken, the National Library of Norway, Norwegian Wordnet licence), both from the
+[Open Multilingual Wordnet](https://omwn.org/). Estonian was checked with [Estonian WordNet](https://www.cl.ut.ee/ressursid/teksaurus/)
+(CC BY-SA 4.0). Common words were read through and mistakes corrected or left out ([`mt_lisat_pois.tsv`](mt_lisat_pois.tsv)) with an AI model
+(Claude); no native speaker has checked them. Result: [`mt_lisat.tsv`](mt_lisat.tsv).
 
 **Swedish and Estonian (experimental):** there is no North Sámi–Swedish or North Sámi–Estonian dictionary in the app.
 [`ruotsi_viro.tsv`](ruotsi_viro.tsv) gives human-made words: 752 in each language from Dellert, J. et al. (2020), *NorthEuraLex*
@@ -298,7 +329,7 @@ Downloaded by [`hae_lahteet.sh`](hae_lahteet.sh) from the publishers' own addres
   places with both a North Sámi and a Norwegian name (main and side names), with Lule and South Sámi names.
 - **Map of Sámi place names** (`web/kartta.json`, made by [`kartta_data.py`](kartta_data.py)):
   - Norway: Stedsnavn, © Kartverket (as above; extract of 13.11.2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-  - Finland: Paikannimet (Place Names), © Maanmittauslaitos (National Land Survey of Finland), 03/2020,
+  - Finland: Paikannimet (Place Names), © Maanmittauslaitos (National Land Survey of Finland), 9/2026,
     [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   - Changes to both: only places with a Sámi name, without streets, buildings and private cabins; types are grouped and the same
     place in several records is joined. Proposed Norwegian names are used only when the dictionary has the same name.
@@ -410,7 +441,7 @@ are the same as in the Máhtte learning game. The spoken feedback for weekdays, 
 Divvun's speech synthesis, voices Biret, Máhtte and Sunná (the game plays the voice chosen in the settings), with Divvun's permission. The topic games also play the North Sámi word itself from the bundled
 single-word clips (see Spoken word lists).
 
-The 137 pictures (animals, food, home and clothes) of the picture games (`web/kuvat/peli/`) and the 207 topic and heading pictures of the menus
+The 137 pictures (animals, food, home and clothes) of the picture games (`web/kuvat/peli/`) and the 212 topic and heading pictures of the menus
 (`web/kuvat/osiot/`) were made for the app with the image model
 [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (Tongyi-MAI, Apache-2.0). The app doesn't include the model.
 The picture of *Missing word* was put together and partly recoloured by a script from parts drawn with the same model.

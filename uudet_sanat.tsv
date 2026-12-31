@@ -1,0 +1,884 @@
+# Uusia hakusanoja, joita sanakirjassa ei ollut (uudet_sanat.py; käyttäjä 30.12.2026). Saamenkielinen ei ole tarkistanut.
+# YSO: Yleinen suomalainen ontologia, Kansalliskirjasto (Finto), CC BY 4.0, https://finto.fi/yso/ ; Lapponica: CC BY 4.0, https://finto.fi/lapponica/ . Valittu ja muokattu.
+# Mukana sanat, jotka esiintyvät teksteissä ja jotka GiellaLT:n jäsennin tuntee.
+sme	fi	en	sv	lähde
+affiksa	affiksi	affix		YSO
+alfabetiseren	aakkostus	alphabetising	alfabetisering	YSO
+alkoholapolitihkka	alkoholipolitiikka	alcohol policy	alkoholpolitik	YSO
+argumenteren	argumentointi	argumentation	argumentation	YSO
+arkiivadoaibma	arkistotoimi	archives administration	arkivfunktion	YSO
+arkiivalágádus	arkistolaitos	archives institution	arkivverk	YSO
+arkiteaktadoaimmahat	arkkitehtitoimisto	architectural office	arkitektbyrå	YSO
+asfalteren	asfaltointi	asphalting	asfaltering	YSO
+astoáiggeguolásteapmi	virkistyskalastus	recreational fishing	fritidsfiske	YSO
+badjelgeahččan	halveksunta	contempt	förakt	YSO
+bajásgeassinulbmil	kasvatustavoite	pedagogical objective		YSO
+barggolaš	työllinen		sysselsatt	YSO
+bargiidskuvlejupmi	henkilöstökoulutus	personnel training	personalutbildning	YSO
+bargoaddiorganisašuvdna	työnantajajärjestö	employers' organisation	arbetsgivarorganisation	YSO
+bargoahki	työikä	working age	arbetsför ålder	YSO
+bargoalmmuhus	työpaikkailmoitus	job advertisement	arbetsplatsannons	YSO
+bargogovva	työnkuva	job description	arbetsbild	YSO
+bargoguovddáš	työkeskus	work centre	arbetscentral	YSO
+bargoheasta	työhevonen	workhorse	arbetshäst	YSO
+bargojearahallan	työhaastattelu	job interview	arbetsintervju	YSO
+bargomorála	työmoraali	work ethic	arbetsmoral	YSO
+basuheapmi	pyhitys	sanctification	helgelse	YSO
+beaivedoaibma	päivätoiminta	day activities	dagverksamhet	YSO
+beaiveriekkis	päiväkerho	children's day club	dagklubb	YSO
+beaivádeapmi	päivitys	updating	uppdatering	YSO
+beallegielalašvuohta	puolikielisyys			Lapponica
+beanačájáhus	koiranäyttely	dog show	hundutställning	YSO
+bearalbivdu	helmenpyynti			Lapponica
+bearalherven	helmikirjonta			Lapponica
+bearašbargu	perhetyö	family work	familjearbete	YSO
+bearašdikšu	perhehoito	foster home care	familjevård	YSO
+bearašfilbma	perhe-elokuva	family film	familjefilm	YSO
+bearašguovddáš	perhekeskus	family centre	familjecentral	YSO
+bearašleaira	perheleiri	family camp		YSO
+bearašprográmma	perheohjelma	family programme		YSO
+bearašterapevta	perheterapeutti	family therapist	familjeterapeut	YSO
+bellodatprográmma	puolueohjelma	political party programme		YSO
+biebmobuvtta	ruokavalmiste	food product	matvara	YSO
+biebmodorvvolašvuohta	elintarviketurvallisuus	food safety	livsmedelssäkerhet	YSO
+biebmodárbu	ravinnontarve	nutritional requirements	näringsbehov	YSO
+biebmoindustriija	elintarviketeollisuus	food industry	livsmedelsindustri	YSO
+biibbaljorgalus	raamatunkäännös	Bible translation	bibelöversättning	YSO
+biibbalmuitalus	raamatunkertomus	Bible story	biblisk berättelse	YSO
+biilavuovdi	automyyjä	car salesperson		YSO
+bioboaldámuš	biopolttoaine	biofuel	biobränsle	YSO
+biobázahus	biojäte			YSO
+biogássa	biokaasu	biogas	biogas	YSO
+birasdáidda	ympäristötaide	environmental art	miljökonst	YSO
+birasmearka	ympäristömerkki	environmental label	miljömärke	YSO
+birasnuppástus	ympäristönmuutos	environmental change	miljöförändring	YSO
+birasplána	ympäristösuunnitelma	environmental plan	miljöplan	YSO
+birasriska	ympäristöriski	environmental risk	miljörisk	YSO
+birassearvi	ympäristöjärjestö	environmental organisation	miljöorganisation	YSO
+birasulbmil	ympäristötavoite	environmental objective		YSO
+bircospeallu	noppapeli	dice game		YSO
+bivttaslatnja	vaatehuone	walk-in closet	garderob	YSO
+bivttasvuohki	muoti	fashion	mode	YSO
+bivttasčájáhus	muotinäytös	fashion show	modevisning	YSO
+biđgen	hajotus	disintegration	sönderdelning	YSO
+boarrásiidbargu	vanhustyö	work with the elderly	äldrearbete	YSO
+bolesstašuvdna	poliisiasema	police station	polisstation	YSO
+bondde	talonpoika	peasant	bonde	YSO
+borramušbearráigeahčču	elintarvikevalvonta		livsmedelsövervakning	YSO
+borramušbálvalus	ruokapalvelu	food service		YSO
+borramušguoppar	ruokasieni	edible mushroom	matsvamp	YSO
+borramuškultuvra	ruokakulttuuri	food culture	matkultur	YSO
+borramušráva	ruokaohje	food recipe		YSO
+borramuššaddu	ravintokasvi	edible plant	näringsväxt	YSO
+buollineastadeapmi	palonehkäisy	fire prevention	förebyggande brandskydd	YSO
+bussejohtolat	linja-autoliikenne	bus traffic	busstrafik	YSO
+báddenrusttet	ääninauhuri	audio tape recorder		YSO
+báddenstudio	äänitysstudio	recording studio	inspelningsstudio	YSO
+bággonáitaleapmi	pakkoavioliitto	forced marriage	tvångsäktenskap	YSO
+báhppavuohta	pappeus	priesthood	prästadöme	YSO
+báikkálašhálddahus	paikallishallinto	local administration	lokalförvaltning	YSO
+báikkálaškultuvra	paikalliskulttuuri	local culture	lokalkultur	YSO
+báikádeapmi	paikannus	locating, positioning	positionsbestämning	YSO
+bálkkašeapmi	palkitseminen	rewarding	premiering	YSO
+bálvalanruoktu	palvelukoti	service home		YSO
+bálvalusvisti	palveluasunto	sheltered flat	servicebostad	YSO
+bálvalusáigi	palvelusaika	period of service	tjänstgöringstid	YSO
+bálvvosgeađgi	uhrikivi	sacrificial stone	offersten	YSO
+bázahuslihtti	jäteastia	waste container		YSO
+cealkkatiipa	lausetyyppi	clause type	satstyp	YSO
+cummástallan	suutelu	kissing	kyssande	YSO
+cup-gilvu	cup-kilpailu	cup competition	cuptävling	YSO
+davvidimenšuvdna	pohjoinen ulottuvuus	northern dimension	nordliga dimensionen	YSO
+dearvvašvuođadoaibma	terveystoimi		hälsoväsen	YSO
+dearvvašvuođasuodjaleapmi	terveydensuojelu	health protection	hälsoskydd	YSO
+delegeren	delegointi	delegating	delegering	YSO
+demokratiseren	demokratisoituminen	democratisation	demokratisering	YSO
+dependeansagiellaoahppa	dependenssikielioppi	dependency grammar	dependensgrammatik	YSO
+diehtoservodat	tietoyhteiskunta	information society	informationssamhälle	YSO
+diehtovuorká	tietovarasto	data warehouse		YSO
+dieselolju	dieselöljy	diesel oil	dieselolja	YSO
+dieđaakademiija	tiedeakatemia	academy of sciences	vetenskapsakademi	YSO
+dieđaguovddáš	tiedekeskus	science centre		YSO
+dieđapolitihkka	tiedepolitiikka	science policy	vetenskapspolitik	YSO
+dieđasearvvuš	tiedeyhteisö	scientific community	forskarsamhälle	YSO
+dieđateoriija	tieteenteoria	theory of science	vetenskapsteori	YSO
+dieđihanguovddáš	tiedotuskeskus	information centre	informationscentral	YSO
+dieđubuvttadeapmi	tiedontuotanto	knowledge production	informationsproduktion	YSO
+dieđuoažžun	tiedonsaanti	access to information	tillgång till information	YSO
+dieđusirdin	tiedonsiirto	data transfer	dataöverföring	YSO
+digitálarádio	digitaaliradio	digital radio	digital radio	YSO
+diibmojuohku	tuntijako	distribution of lesson hours	timfördelning	YSO
+dikšunbargu	hoitotyö	nursing	vårdarbete	YSO
+dikšundáhkádus	hoitotakuu	statutory care guarantee	vårdgaranti	YSO
+dikšundárbu	hoitotarve	need for care	vårdbehov	YSO
+dikšunlágádus	hoitolaitos	care institution	vårdinrättning	YSO
+dimbbargolgadeapmi	uitto			Lapponica
+divodeaddji	korjaaja	repairer	reparatör	YSO
+divvungollu	korjauskustannus		reparationskostnad	YSO
+diđoštallan	tiedustelu			YSO
+doaibmagovva	toimenkuva	position description	befattningsbeskrivning	YSO
+doaibmanbiras	toimintaympäristö	operational environment	verksamhetsmiljö	YSO
+doaibmanmálle	toimintamalli	operations model	verksamhetsmodell	YSO
+doaibmavuogádat	toimintajärjestelmä	integrated management system		YSO
+doaibmaváldi	toimivalta	jurisdiction	maktbefogenhet	YSO
+doaimmahusjođiheaddji	toimitusjohtaja	chief executive officer	verkställande direktör	YSO
+doarjjabargu	tukityö	job subsidy programmes	stödarbete	YSO
+doarjjahápmi	tukimuoto	form of support	stödform	YSO
+doktriidna	doktriini	doctrine	doktrin	YSO
+dolgevuoggabivdu	perhokalastus			Lapponica
+dolomihtta	dolomiitti	dolomite	dolomit	YSO
+dološmuitoláhka	muinaismuistolaki	Antiquities Act	lag om fornminnen	YSO
+dorvobáikeohcci	turvapaikanhakija	asylum seeker		YSO
+dramaturga	dramaturgi	dramaturge	dramaturg	YSO
+duhpátindustriija	tupakkateollisuus	tobacco industry	tobaksindustri	YSO
+dukten	lannoitus	fertilisation of plants	gödsling	YSO
+dulvesuodjaleapmi	tulvasuojelu	flood control	översvämningsskydd	YSO
+duodjemálle	käsityömalli	handicraft pattern	handarbetsmodell	YSO
+duodjeoahpaheaddji	käsityönopettaja	craft teacher		YSO
+duodjesuorgi	käsityöala	handicraft sector	hantverksbransch	YSO
+duogášmusihkka	taustamusiikki	background music	bakgrundsmusik	YSO
+duolloeiseváldi	tulliviranomainen	customs authority	tullmyndighet	YSO
+duollár	tullivirkamies	customs official	tulltjänsteman	YSO
+duopmogirji	tuomiokirja	judgement book	dombok	YSO
+duopmováldi	tuomiovalta	judicial power	jurisdiktion	YSO
+duottargoddi	tunturipeura			Lapponica
+duođaštannoađđi	todistustaakka	burden of proof	bevisbörda	YSO
+dutkanetihkka	tutkimusetiikka	research ethics	forskningsetik	YSO
+dutkanjoavku	tutkimusryhmä	research group	forskargrupp	YSO
+dutkanlágádus	tutkimuslaitos	research institute		YSO
+dutkanvuohki	tutkimusmenetelmä	research method	forskningsmetod	YSO
+dáhkádussuorgi	vakuutusala	insurance sector	försäkringsbransch	YSO
+dáiddabálkkašupmi	taidepalkinto	art award		YSO
+dáiddaduojár	taidekäsityöläinen	art-craft professional		YSO
+dáiddaeallin	taide-elämä	arts life	konstliv	YSO
+dáiddagalleriija	taidegalleria	art gallery	konstgalleri	YSO
+dáiddagávpi	taidekauppa	art trade	konsthandel	YSO
+dáiddamusihkka	taidemusiikki	art music	konstmusik	YSO
+dáiddašládja	taiteenlaji	art form	konstart	YSO
+dáiddárnamma	taiteilijanimi	professional name		YSO
+dáiddársearvi	taiteilijaseura	society of artists	konstnärsförening	YSO
+dájuheapmi	huijaus	scam	bluff	YSO
+dálkefenomena	sääilmiö	weather phenomenon	meteorologisk företeelse	YSO
+dálveatnu	talvikäyttö	winter use	vinterbruk	YSO
+dálvebajásdoallan	talvikunnossapito			Lapponica
+dálvebivdu	talvipyynti		vinterfångst	YSO
+dálveturisma	talvimatkailu	winter tourism	vinterturism	YSO
+dálvevaláštallan	talviurheilu	winter sports	vintersport	YSO
+dáládáidda	nykytaide	contemporary art	nutidskonst	YSO
+dánsačájálmas	tanssinäytelmä	dance play	dansdrama	YSO
+dánskkaiduhttin	tanskalaistaminen			Lapponica
+dánsunoahpaheaddji	tanssinopettaja	dance teacher		YSO
+dápman	kesytys	domestication	tämjande	YSO
+e-girji	e-kirja	electronic book	e-bok	YSO
+eaktodáhtolašbargu	vapaaehtoistyö	volunteer work	frivilligt arbete	YSO
+ealggabiergu	hirvenliha		älgkött	YSO
+eallinhistorjá	elämänhistoria	life history	livshistoria	YSO
+eallinhállu	elämänhalu	zest for life	livslust	YSO
+eallinmáilbmi	elämismaailma	lifeworld	livsvärld	YSO
+eallinnuppástus	elämänmuutos	life change	livsförändring	YSO
+ealáhuslohpi	elinkeinolupa	business licence		YSO
+eamiálbmotdiehtu	alkuperäiskansojen tieto	indigenous knowledge	urfolkskunskap	YSO
+eanadatkárta	maastokartta	topographic map	terrängkarta	YSO
+eanadoalloeana	maatalousmaa	agricultural land	jordbruksmark	YSO
+eanamearka	maamerkki	landmark	landmärke	YSO
+eanamihtideaddji	maanmittari	land surveyor		YSO
+eanandoallosuorgi	maatalousala	agricultural sector	lantbruksbransch	YSO
+eanapolitihkka	maapolitiikka	land use policy	markpolitik	YSO
+eanaávnnas	maa-aines	soil material	marksubstans	YSO
+eatnigielaoahpaheaddji	äidinkielenopettaja	native language teacher		YSO
+ekosystemabálvalus	ekosysteemipalvelu	ecosystem service	ekosystemtjänst	YSO
+elliidbiinnideapmi	eläinrääkkäys	cruelty to animals	djurplågeri	YSO
+elliidbuohcceviessu	eläinsairaala	veterinary hospital		YSO
+elliiddávda	eläintauti	animal disease	djursjukdom	YSO
+elliidsuodjalansearvi	eläinsuojeluyhdistys	animal welfare society	djurskyddsförening	YSO
+energiijadoaimmahat	energiatoimisto	energy agency		YSO
+ergoterapevta	toimintaterapeutti	occupational therapist	ergoterapeut	YSO
+etnomatematihkka	etnomatematiikka	ethnomathematics	etnomatematik	YSO
+eurohpámeašttir	euroopanmestari	European champion		YSO
+evttohasásaheapmi	ehdokasasettelu	nomination of candidates	kandidatnominering	YSO
+fanashuksen	veneenrakennus	boatbuilding	båtbyggnad	YSO
+fanasveahka	miehistö	crew	besättning	YSO
+feailaanalysa	virheanalyysi	error analysis	felanalys	YSO
+feastabáiki	juhlapaikka	party venue	festplats	YSO
+feastamusihkka	juhlamusiikki	festive music	festmusik	YSO
+fierbmegávpi	verkkokauppa	electronic commerce	näthandel	YSO
+filbmabagadalli	elokuvaohjaaja	film director	filmregissör	YSO
+filbmabuvttadeaddji	elokuvatuottaja	film producer	filmproducent	YSO
+filbmabuvttadus	elokuvatuotanto	film production	filmproduktion	YSO
+filbmabálkkašupmi	elokuvapalkinto	film award		YSO
+filbmadáidda	elokuvataide	cinema	filmkonst	YSO
+filbmagiehtačálus	elokuvakäsikirjoitus	screenplay		YSO
+filbmaindustriija	elokuvateollisuus	film industry	filmindustri	YSO
+filbmamusihkka	elokuvamusiikki	film music	filmmusik	YSO
+filbmaneavttár	elokuvanäyttelijä	film actor		YSO
+filbmasuorgi	elokuva-ala	film sector	filmbransch	YSO
+finánsakriisa	finanssikriisi	financial crisis	finanskris	YSO
+fitnodatdoaibmamálle	liiketoimintamalli	business model	affärsverksamhetsmodell	YSO
+fitnodatguovddáš	liikekeskus	business centre		YSO
+fitnodatjođiheaddji	yritysjohtaja	business leader		YSO
+fitnodatjođiheapmi	liikkeenjohto	business management	företagsledning	YSO
+fitnodatlágádus	liikelaitos	public utility		YSO
+fitnodatovttasbargu	yritysyhteistyö	cooperation with companies	företagssamarbete	YSO
+fitnodatsuorgi	liikeala	business sector	affärsbransch	YSO
+fokalisašuvdna	fokalisaatio	focalisation	fokalisering	YSO
+friijagirku	vapaakirkko	Free church	frikyrka	YSO
+fuolahusvisti	huoltorakennus	service building	servicebyggnad	YSO
+fuođđodikšun	riistanhoito	game management	viltvård	YSO
+fuođđodikšunsearvi	riistanhoitoyhdistys	game management association	jaktvårdsförening	YSO
+fuođđonálli	riistakanta	game stock		YSO
+fuđoš	pienriista	small game	småvilt	YSO
+fágalihkadus	ammattiyhdistysliike	trade union movement	fackföreningsrörelse	YSO
+fámohuhttin	mitätöinti	invalidation	ogiltigförklaring	YSO
+fámostallan	voimailu	strength sports	kraftsport	YSO
+fáŋgaleaira	vankileiri	prison camp		YSO
+gallestallan	kyläily	visiting someone's house	gästande	YSO
+geaidnobálvalus	tiepalvelu	emergency road service	vägservice	YSO
+geaidnokárta	tiekartta	road map	vägkarta	YSO
+geaidnonamma	tiennimi	road name		YSO
+geasseteáhter	kesäteatteri	summer theatre	sommarteater	YSO
+geasseturisma	kesämatkailu			Lapponica
+geavahanahki	käyttöikä	service life	användningstid	YSO
+geađgeákšu	kivikirves	stone axe	stenyxa	YSO
+geográfa	maantieteilijä	geographer	geograf	YSO
+giehtavearju	käsiase	handgun		YSO
+giehtačálli	käsikirjoittaja	scriptwriter		YSO
+gielamolsun	kielen vaihto	language shift	språkbyte	YSO
+gieldajuohku	kuntajako	municipal division	kommunindelning	YSO
+gieldaođastus	kuntauudistus	municipality reform	kommunreform	YSO
+gielddalávdegoddi	kunnallislautakunta	local government board	kommunalnämnd	YSO
+gielisteapmi	valehtelu	lying	ljugande	YSO
+gielladárkkisteapmi	kielentarkastus	language revision	språkgranskning	YSO
+giellaiskkus	kielikoe	language test		YSO
+giellakontákta	kielikontakti	language contact	språkkontakt	YSO
+giellamátki	kielimatka	language immersion tour	språkresa	YSO
+giellaoahpaheaddji	kieltenopettaja	language teacher		YSO
+giellaspeallu	kielipeli	language-game		YSO
+giellaválljejupmi	kielivalinta	choice of language		YSO
+gievkkanbargi	keittiötyöntekijä	kitchen worker		YSO
+gilidállu	kylätalo	village community house		YSO
+ginttalguossa	kynttiläkuusi			Lapponica
+girdinfitnodat	lentoyhtiö	airline		YSO
+girjedárogiella	kirjanorja	Bokmål	bokmål	YSO
+girjen	dokumentointi ja kirjaaminen	documentation	dokumentering	YSO
+girjeárvvoštallan	kirja-arvostelu	book review	litteraturrecension	YSO
+girjjálašvuođadutki	kirjallisuudentutkija	literary scholar		YSO
+girjjálašvuođapolitihkka	kirjallisuuspolitiikka	literary policy	litteraturpolitik	YSO
+girkodáidda	kirkkotaide	church art	kyrklig konst	YSO
+girkogiehtagirji	kirkkokäsikirja		kyrkohandbok	YSO
+girkojahki	kirkkovuosi	ecclesiastical year	kyrkoår	YSO
+girkokoarra	kirkkokuoro	church choir	kyrkokör	YSO
+gohcinvuogádat	valvontajärjestelmä	system of supervision		YSO
+gohtten	leirintä	camping	camping	YSO
+goikan	kuivuminen		uttorkning	YSO
+goikehivsset	kuivakäymälä	dry toilet	torrtoalett	YSO
+goikerássi	kuivakukka	dried flower	torkad blomma	YSO
+golleguolli	kultakala	goldfish	guldfisk	YSO
+gordnegilvin	viljanviljely	grain cultivation	spannmålsodling	YSO
+govvaanalysa	kuva-analyysi	image analysis	bildanalys	YSO
+govvaarkiiva	kuva-arkisto	picture archive		YSO
+govvagieđahallan	kuvankäsittely	image processing	bildbehandling	YSO
+govvatelefovdna	kuvapuhelin	videophone	bildtelefon	YSO
+govvačoakkáldat	kuvakokoelma	picture collection	bildsamling	YSO
+govvenbáiki	kuvauspaikka		inspelningsplats	YSO
+grillaborramuš	grilliruoka	grilled dish	grillrätt	YSO
+gudnedoavttir	kunniatohtori	doctor honoris causa	hedersdoktor	YSO
+guldaleapmi	kuunteleminen	listening	lyssnande	YSO
+gummi	kumi	rubber	gummi	YSO
+guoddin	kantaminen	carrying	bärande	YSO
+guoikaluoitin	koskenlasku	rafting	forsränning	YSO
+guolástandikšunmáksu	kalastuksenhoitomaksu	fishery fee	fiskevårdsavgift	YSO
+guolástanturisma	kalastusmatkailu	fishing tourism	fisketurism	YSO
+guossegirji	vieraskirja	guest book	gästbok	YSO
+guovlludutkan	aluetutkimus	regional studies	regionalforskning	YSO
+guovloguovddáš	aluekeskus	regional centre		YSO
+guovlohálddahus	aluehallinto	regional government	regionförvaltning	YSO
+gurren	tyhjennys	emptying	tömning	YSO
+gáddesávdni	rantasauna	waterside sauna	strandbastu	YSO
+gádjunbeana	pelastuskoira		räddningshund	YSO
+gádjunfanas	pelastusvene	lifeboat	livbåt	YSO
+gádjunlágádus	pelastuslaitos	rescue department		YSO
+gádjunsuorgi	pelastusala	rescue service sector	räddningsbransch	YSO
+gáhkoš	eväste	cookie	cookie	YSO
+gáldokritihkka	lähdekritiikki	source criticism	källkritik	YSO
+gállolámpá	otsalamppu	headlamp	pannlampa	YSO
+gárdebivdu	ansapyynti			Lapponica
+gárgádusbeaivi	karkauspäivä	leap day	skottårsdag	YSO
+gárrenávnnasbargu	päihdetyö	social work with substance abusers	rusmedelsarbete	YSO
+gárrenávnnaspolitihkka	päihdepolitiikka	intoxicant policy	rusmedelspolitik	YSO
+gárrenávnnasváttisvuohta	päihdeongelma	substance abuse problem		YSO
+gássabohcci	kaasuputki	gas pipe	gasledning	YSO
+gássaohcan	kaasunetsintä	gas prospecting	gasletning	YSO
+gássariggodat	kaasuvara	gas reserve	gastillgång	YSO
+gássarusttet	kaasulaite	gas appliance	gasapparat	YSO
+gássor	kaasutin	carburettor		YSO
+gávpejohtolat	kauppatie			Lapponica
+gávpeláhka	kauppalaki	commercial code	köplag	YSO
+gávpeovttastus	kauppaketju	retail chain	affärskedja	YSO
+gávpesearvi	kauppaseura	trade guild	handelsgille	YSO
+gávpesuorgi	kauppa-ala	trade sector	handelsbransch	YSO
+gávpevuoigatvuohta	kauppaoikeus	commercial law	handelsrätt	YSO
+gávpotluvvan	kaupungistuminen	urbanisation	urbanisering	YSO
+hadden	hinnoittelu	pricing	prissättning	YSO
+haddepolitihkka	hintapolitiikka	price policy	prispolitik	YSO
+hanti	hantti			Lapponica
+heaggačálli	henkikirjoittaja	district registrar		YSO
+heastadoallu	hevostalous	horse production	hästskötsel	YSO
+heađušteapmi	häirintä	harassment	trakasseri	YSO
+hellodatlihkadus	helluntailiike	Pentecostal movement	pingströrelse	YSO
+hilgunmearrádus	hylkäyspäätös	decision to reject		YSO
+historjáoahpaheaddji	historianopettaja	history teacher		YSO
+historjáčállin	historiankirjoitus	historiography	historieskrivning	YSO
+hoavvameašttir	hovimestari	butler		YSO
+hukseheapmi	rakennuttaminen	property development	byggentreprenad	YSO
+huksenbargi	rakennustyöntekijä	construction worker		YSO
+huksenfitnodat	rakennusliike	building firm	byggnadsfirma	YSO
+huksenoassi	rakennusosa	structural component	byggnadsdel	YSO
+huksensuorgi	rakennusala	construction sector	byggnadsbransch	YSO
+huksenárbevierru	rakennusperinne	architectural tradition	byggnadstradition	YSO
+huksenárbi	rakennusperintö	building heritage	byggnadsarv	YSO
+hábmejeaddji	muotoilija	designer		YSO
+háddjen	hajautus			Lapponica
+hálddahusdieđa	hallintotiede	administrative science	förvaltningsvetenskap	YSO
+hálddahusjođiheaddji	hallintojohtaja	director of administration	förvaltningsdirektör	YSO
+hálddahussuorgi	hallinnonala	branch of government	förvaltningsgren	YSO
+hámmanšaldi	satamalaituri	wharf	hamnkaj	YSO
+hámuheapmi	hahmottaminen		gestaltning	YSO
+hárjehallanbáiki	harjoittelupaikka	traineeship post	praktikantplats	YSO
+hárjehallanskuvla	harjoittelukoulu	training school	övningsskola	YSO
+hávderáfi	hautarauha	sanctity of the grave	gravfrid	YSO
+identitehtapolitihkka	identiteettipolitiikka	identity politics	identitetspolitik	YSO
+idjaeallin	yöelämä	nightlife	nattliv	YSO
+iešárvvoštallan	itsearviointi	self-evaluation	självutvärdering	YSO
+illustrerejeaddji	kuvittaja	illustrator	illustratör	YSO
+illušuvdna	illuusio	illusion	illusion	YSO
+industriijabargu	teollisuustyö	industrial work	industriarbete	YSO
+installeren	asennus	installation	installering	YSO
+interneren	internointi	internment	internering	YSO
+investerendoaibma	sijoitustoiminta	investment activities	placeringsverksamhet	YSO
+ivdnen	värittäminen	colouring	färgläggning	YSO
+jietnabiras	ääniympäristö	acoustic environment	ljudmiljö	YSO
+jietnateknihkka	äänitekniikka	sound engineering	ljudteknik	YSO
+jietnateknihkkár	ääniteknikko	sound engineer		YSO
+joavkoidentitehta	ryhmäidentiteetti	group identity	gruppidentitet	YSO
+joavkojearahallan	ryhmähaastattelu	group interview	gruppintervju	YSO
+joavkosturrodat	ryhmäkoko	group size	gruppstorlek	YSO
+joavkoterapiija	ryhmäterapia	group therapy	gruppterapi	YSO
+johkasápmi	jokisaamelainen			Lapponica
+johtolatlihkohisvuohta	liikenneonnettomuus	traffic accident	trafikolycka	YSO
+johttičájáhus	kiertonäyttely	travelling exhibition	vandringsutställning	YSO
+jođihanjoavku	johtoryhmä	management team	ledningsgrupp	YSO
+juhkanlihtti	juoma-astia	drinking vessel		YSO
+juovlabláđđi	joululehti	Christmas magazine	jultidning	YSO
+juovlakaleandar	joulukalenteri	Advent calendar	julkalender	YSO
+juovlamuitalus	joulukertomus			Lapponica
+juovlamusihkka	joulumusiikki	Christmas music	julmusik	YSO
+juovlamárkan	joulutori	Christmas market	julmarknad	YSO
+juovlaturisma	joulumatkailu	Christmas tourism	julturism	YSO
+juovlačájálmas	joulunäytelmä			Lapponica
+jurddakárta	miellekartta	mind map	idékarta	YSO
+jáddadeapmi	sammutus	fire extinction	släckning	YSO
+jámihanávnnas	nukutusaine	anaesthetic		YSO
+jámiheapmi	puudutus			YSO
+kartográfa	kartografi	cartographer	kartograf	YSO
+karusealla	karuselli	merry-go-round	karusell	YSO
+ketchup	ketsuppi	ketchup	ketchup	YSO
+klaustrofobiija	klaustrofobia	claustrophobia	klaustrofobi	YSO
+klora	kloori	chlorine	klor	YSO
+klána	klaani	clan	klan	YSO
+koarrajođiheaddji	kuoronjohtaja	choirmaster	kördirigent	YSO
+kodamolsun	koodinvaihto	code switching	kodväxling	YSO
+kombinatorihkka	kombinatoriikka	combinatorics	kombinatorik	YSO
+komponeren	säveltäminen	composing	komponering	YSO
+kompressor	kompressori	compressor	kompressor	YSO
+konseartadoaibma	konserttitoiminta	concert activity	konsertverksamhet	YSO
+konserveren	konservointi	conservation	konservering	YSO
+konsulteren	konsultointi	consulting	konsultering	YSO
+kontaminašuvdna	kontaminaatio	contamination	kontamination	YSO
+kontrásta	kontrasti	contrast	kontrast	YSO
+koordineren	koordinointi	coordinating	koordinering	YSO
+kopieren	kopiointi	copying	kopiering	YSO
+kulturantropologa	kulttuuriantropologi	cultural anthropologist	kulturantropolog	YSO
+kulturbuvttadeaddji	kulttuurituottaja	cultural producer	kulturproducent	YSO
+kulturbálvalus	kulttuuripalvelu	cultural service	kulturtjänst	YSO
+kulturdoaimmaheaddji	kulttuuritoimittaja	arts editor	kulturredaktör	YSO
+kulturdutkamuš	kulttuurintutkimus	cultural research	kulturforskning	YSO
+kulturdállu	kulttuuritalo	venue for cultural activities		YSO
+kulturekologiija	kulttuuriekologia	cultural ecology	kulturekologi	YSO
+kulturfitnodat	kulttuuriyritys			YSO
+kulturgeografiija	kulttuurimaantiede			Lapponica
+kulturguovlu	kulttuurialue	cultural area	kulturområde	YSO
+kulturkritihkka	kulttuurikritiikki	cultural criticism	kulturkritik	YSO
+kulturlágádus	kulttuurilaitos	cultural institution	kulturinstitution	YSO
+kulturoaivegávpot	kulttuuripääkaupunki	capital of culture	kulturhuvudstad	YSO
+kulturváikkuhus	kulttuurivaikutus	cultural impact		YSO
+kvalitehtabargu	laatutyö	quality management work	kvalitetsarbete	YSO
+kvalitehtabálkkašupmi	laatupalkinto	quality award		YSO
+kánel	kaneli	cinnamon	kanel	YSO
+kártabálvalus	karttapalvelu	map service	karttjänst	YSO
+kártačoakkáldat	karttakokoelma	map collection	kartsamling	YSO
+kártejeaddji	kartoittaja	surveyor		YSO
+kástavuogádat	kastijärjestelmä	caste system	kastväsen	YSO
+lagašolmmoš	läheinen			YSO
+lahkonangielddus	lähestymiskielto	restraining order	besöksförbud	YSO
+lahttostáhta	jäsenvaltio	member state	medlemsstat	YSO
+laktin	liittäminen	joining	sammanfogning	YSO
+lassibargu	lisätyö		tilläggsarbete	YSO
+lavdnjebuvttadeapmi	turvetuotanto	peat production	torvproduktion	YSO
+leanahálddahus	lääninhallinto	provincial administration	länsförvaltning	YSO
+leanaproavás	lääninrovasti	area dean	kontraktsprost	YSO
+lihkadankultuvra	liikuntakulttuuri	exercise culture	idrottskultur	YSO
+lihtodeapmi	liittoutuminen	joining forces	sammanslutning	YSO
+liikedikšun	ihonhoito	skin care	hudvård	YSO
+lisensiáhtadutkamuš	lisensiaatintutkimus	licentiate thesis	licentiatavhandling	YSO
+loddebeana	lintukoira	bird dog		YSO
+loddedoardna	lintutorni	birdwatching tower		YSO
+lohkandáidu	lukutaito	literacy	läsfärdighet	YSO
+lohkanrusttet	e-kirjan lukulaite	reading device	läsplatta	YSO
+lokaliseren	lokalisointi	localisation	lokalisering	YSO
+luoddahuksen	tienrakennus	road building	vägbyggnad	YSO
+luondduattus	luontoisetu	perquisite	naturaförmån	YSO
+luonddudálkkas	luonnonlääke	natural medicine		YSO
+luonddufenomena	luonnonilmiö	natural phenomenon		YSO
+luonddujietna	luonnonääni	natural sound		YSO
+luonddunamma	luontonimi	name of natural object		YSO
+luondduprográmma	luonto-ohjelma			YSO
+luondduriekti	luonnonoikeus	natural law	naturrätt	YSO
+luondduskuvla	luontokoulu	nature school	naturskola	YSO
+luondduárbi	luonnonperintö	natural heritage	naturarv	YSO
+luondduávnnas	luonnonaine	naturally occurring substance	naturligt ämne	YSO
+luonddušaddu	luonnonkasvi	wild plant	vild växt	YSO
+luopmogilli	lomakylä	holiday village	stugby	YSO
+lágádusfuolaheaddji	laitoshuoltaja	institutional cleaner		YSO
+láhkadulkon	laintulkinta	interpretation of law	lagtolkning	YSO
+láhkageavaheapmi	lainkäyttö	application of law	rättskipning	YSO
+láhttenmálle	käyttäytymismalli	behavioural pattern		YSO
+láibun	leipominen	baking	bakning	YSO
+láigobargi	vuokratyöntekijä	temporary agency worker	hyrd arbetstagare	YSO
+lávdeteknihkka	näyttämötekniikka	stagecraft	scenteknik	YSO
+lávggodeapmi	kylpeminen	bathing	badning	YSO
+mannen	muninta	egg-laying	äggläggning	YSO
+maratonviehkan	maratonjuoksu	marathon running	maratonlöpning	YSO
+matrihkkal	matrikkeli	roll	matrikel	YSO
+mayagiella	mayakieli	Mayan language		YSO
+meahccebargi	metsätyöntekijä	forest worker		YSO
+meahccedáidu	erätaito		vildmarkskunskap	YSO
+meahcceguovddáš	metsäkeskus	forest centre	skogscentral	YSO
+meahccehálddahus	metsähallinto	forest administration	skogsförvaltning	YSO
+meahccejohtolat	maastoliikenne	cross-country traffic	terrängtrafik	YSO
+meahccesihkkel	maastopyörä	mountain bike	terrängcykel	YSO
+meahccesihkkelastin	maastopyöräily	mountain biking	terrängcykling	YSO
+meahcástanáigi	metsästysaika	hunting season	jakttid	YSO
+meallun	melonta	canoeing	paddling	YSO
+meallunjohtolat	melontareitti	canoeing route	paddlingsled	YSO
+mearramearka	merimerkki	sea mark	sjömärke	YSO
+mearramátki	merimatka	ocean voyage	sjöresa	YSO
+mearravuoigatvuohta	merioikeus	maritime law	sjörätt	YSO
+mearrádusdahkan	päätöksenteko	decision making	beslutsfattande	YSO
+mediabajásgeassin	mediakasvatus	media education	mediefostran	YSO
+mekaniseren	koneistuminen	mechanisation	mekanisering	YSO
+menestuvvan	menestyminen	success	framgång	YSO
+metállaindustriija	metalliteollisuus	metal industry	metallindustri	YSO
+meängiella	meän kieli			Lapponica
+mielladearvvašvuođaláhka	mielenterveyslaki	Mental Health Act	mentalvårdslag	YSO
+mieskamuorra	lahopuu		murket träd	YSO
+mieskan	lahoaminen	decay	murknande	YSO
+mihtidanrusttet	mittauslaite	measuring instrument		YSO
+mihtidanvuohki	mittausmenetelmä	measuring method	mätmetod	YSO
+mikrofilbma	mikrofilmi	microfilm	mikrofilm	YSO
+mikroorganisma	mikro-organismi	microorganism	mikroorganism	YSO
+minerálaullu	mineraalivilla	mineral wool	mineralull	YSO
+minibusse	pikkubussi	minibus	minibuss	YSO
+minimalisma	minimalismi	minimalism	minimalism	YSO
+modelleren	mallintaminen	modelling	modellering	YSO
+mohtorgielkájohtolat	moottorikelkkailureitti	snowmobile route	snöskoterrutt	YSO
+mohtorvaláštallan	moottoriurheilu	motor sports	motorsport	YSO
+muitodilálašvuohta	muistotilaisuus	memorial service	minnesstund	YSO
+muitogirji	muistokirja	commemorative book		YSO
+muitospeallu	muistipeli	memory game		YSO
+muohtagovččas	lumipeite	snow cover	snötäcke	YSO
+muohtašloahtta	lumilinna	snow castle		YSO
+muorrabuvtta	puutuote	wood product	träprodukt	YSO
+muorradiŋga	puuesine	wooden object		YSO
+muorrafanas	puuvene	wooden boat	träbåt	YSO
+muorrafuolahus	puuhuolto	wood supply	virkesförsörjning	YSO
+muorragirku	puukirkko	wooden church	träkyrka	YSO
+muorragávpi	puukauppa	lumber trade	virkeshandel	YSO
+muorralihtti	puuastia	wooden dish		YSO
+muorramateriála	puutavara			Lapponica
+muorračuolus	puuveistos		träskulptur	YSO
+museadávvir	museoesine	museum piece		YSO
+museageaidnu	museotie	museum road	museiväg	YSO
+museahoavda	museojohtaja	museum director	museichef	YSO
+museačoakkáldat	museokokoelma	museum collection	museisamling	YSO
+musihkkaallaskuvla	musiikkikorkeakoulu	music academy	musikhögskola	YSO
+musihkkadutki	musiikkitutkija	music researcher		YSO
+musihkkaeallin	musiikkielämä	music life	musikliv	YSO
+musihkkagávpi	musiikkiliike	music shop	musikaffär	YSO
+musihkkahistorjá	musiikinhistoria	history of music	musikhistoria	YSO
+musihkkakultuvra	musiikkikulttuuri	music culture	musikkultur	YSO
+musihkkaluohkká	musiikkiluokka	music-oriented class	musikklass	YSO
+musihkkapedagoga	musiikkipedagogi	music pedagogue	musikpedagog	YSO
+musihkkasuorgi	musiikkiala	music trade	musikbransch	YSO
+musihkkateáhter	musiikkiteatteri	music theatre	musikteater	YSO
+musihkkačájálmas	musiikkinäytelmä	music drama	musikdrama	YSO
+máilmmimusihkka	maailmanmusiikki	world music	världsmusik	YSO
+máilmmičájáhus	maailmannäyttely	world fair	världsutställning	YSO
+máinnasromána	saturomaani	fairy-tale novel	sagoroman	YSO
+málbmagávnnus	malmiesiintymä	ore deposit	malmfyndighet	YSO
+málbmaohcan	malminetsintä	ore prospecting	malmletning	YSO
+málbmariggodat	malmivara	ore reserve	malmtillgång	YSO
+mánnábargu	lapsityö		barnverksamhet	YSO
+mánnálohku	lapsiluku	number of children	barnantal	YSO
+mánáidbiibbal	lastenraamattu	children's bible	barnbibel	YSO
+mánáidbláđđi	lastenlehti	children's magazine	barntidning	YSO
+mánáiddoavttir	lastenlääkäri	paediatrician		YSO
+mánáidgiella	lastenkieli	children's language	barnspråk	YSO
+mánáidgirječálli	lastenkirjailija	children's author		YSO
+mánáidkoarra	lapsikuoro	children's choir	barnkör	YSO
+mánáidkultuvra	lastenkulttuuri	children's culture	barnkultur	YSO
+mánáidlávlla	lastenlaulu	children's song	barnvisa	YSO
+mánáidspeallu	lastenpeli	children's game		YSO
+mánáidčájálmas	lastennäytelmä	children's play	barnpjäs	YSO
+márkanguovlu	markkina-alue	market area	marknadsområde	YSO
+máskadánsun	naamiotanssi			Lapponica
+mátkejođiheaddji	matkanjohtaja	tour leader		YSO
+mátkelágideaddji	matkanjärjestäjä		researrangör	YSO
+mátkemuitalus	matkakertomus			Lapponica
+máttaráigi	vanha aika	ancient times	gamla tiden	YSO
+mášenjorgaleapmi	konekääntäminen	machine translating	maskinöversättning	YSO
+nammaaddin	nimenanto	naming	namngivning	YSO
+narkotihkkaváttisvuohta	huumeongelma	drug problem		YSO
+neahttagivssideapmi	nettikiusaaminen	cyberbullying	nätmobbning	YSO
+neahttarádio	nettiradio	internet radio	webbradio	YSO
+neahttaspeallu	verkkopeli	online game		YSO
+neahttaságastallan	verkkokeskustelu	online discussion	nätdiskussion	YSO
+neahttačájáhus	verkkonäyttely	online exhibition	utställning på nätet	YSO
+neavttašeapmi	näytteleminen	acting	skådespelarkonst	YSO
+nissonbargu	naistyö		arbete med kvinnor	YSO
+nissongávpi	naiskauppa	trafficking in women	kvinnohandel	YSO
+nissoniidbláđđi	naistenlehti	women's magazine	damtidning	YSO
+nissonipmil	jumalatar	goddess	gudinna	YSO
+nissonsearvi	naisjärjestö	women's organisation	kvinnoorganisation	YSO
+nissonvuohta	naiseus	womanhood	kvinnoskap	YSO
+njamaheapmi	imetys	breastfeeding	amning	YSO
+njálbmehárpa	munniharppu	Jew's harp	mungiga	YSO
+njálggahádja	tuoksu	scent	doft	YSO
+nohkkan	nukahtaminen	falling asleep	insomnande	YSO
+nuohttebivdu	nuottakalastus			Lapponica
+nuoraidfilbma	nuortenelokuva	youth film	ungdomsfilm	YSO
+nuoraidkoarra	nuorisokuoro	youth choir	ungdomskör	YSO
+nuoraidkultuvra	nuorisokulttuuri	youth culture	ungdomskultur	YSO
+nuoraidteáhter	nuorisoteatteri	youth theatre	ungdomsteater	YSO
+nuortasuopman	itämurre			YSO
+nuoskun	saastuminen			Lapponica
+náhkkeduodji	nahkatyö		läderarbete	YSO
+náhkkefanas	nahkavene	skin boat	skinnbåt	YSO
+nálleteoriija	rotuteoria	racial theory	rasteori	YSO
+oaffarbáiki	uhripaikka			Lapponica
+oahpaheaddjeskuvlejupmi	opettajankoulutus	teacher training	lärarutbildning	YSO
+oahpahusbargu	opetustyö		undervisningsarbete	YSO
+oahpahusbuohcceviessu	opetussairaala	teaching hospital		YSO
+oahppanulbmil	oppimistavoite	learning objective		YSO
+oahppanvuođđu	oppimisalusta	virtual learning environment	lärplattform	YSO
+oahppiárvvoštallan	oppilasarviointi	educational evaluation	elevbedömning	YSO
+oahpposisdoallu	oppisisältö	learning content		YSO
+oaivilčálus	mielipidekirjoitus	letter to the editor		YSO
+oastinfápmu	ostovoima	purchasing power	köpkraft	YSO
+ohcanprográmma	hakuohjelma	search engine	sökmotor	YSO
+oktasašguovlu	yhteisalue	common area	samfällt område	YSO
+oktasašoahpahus	samanaikaisopetus	co-teaching	samundervisning	YSO
+oktiiheiveheapmi	yhteensovittaminen	combining	sammanjämkning	YSO
+olgodaddanguovlu	ulkoilualue	outdoor recreation area	friluftsområde	YSO
+olgolihkadankárta	ulkoilukartta			Lapponica
+olgolihkadeapmi	ulkoliikunta	outdoor sports	utomhusidrott	YSO
+olgoministtar	ulkoministeri	minister of foreign affairs	utrikesminister	YSO
+olgostoagus	ulkoleikki		utelek	YSO
+oljobuvttadeapmi	öljyntuotanto	oil production	oljeproduktion	YSO
+oljolihkuhisvuohta	öljyonnettomuus	oil disaster	oljeolycka	YSO
+oljomála	öljymaali	oil paint	oljefärg	YSO
+oljotáŋka	öljysäiliö	oil tank	oljecistern	YSO
+oljočievra	öljysora	oil gravel	oljegrus	YSO
+oljošaddu	öljykasvi	oil plant	oljeväxt	YSO
+olmmošdieđa	ihmistiede		humanvetenskap	YSO
+olmmošgovva	ihmiskuva	view of people	människosyn	YSO
+opium	oopiumi	opium	opium	YSO
+opmodatsuodji	omaisuudensuoja	protection of property	egendomsskydd	YSO
+ordnen	järjestäminen	arranging	ordnande	YSO
+orgelmusihkka	urkumusiikki	organ music	orgelmusik	YSO
+oskkoldatkritihkka	uskontokritiikki	criticism of religion	religionskritik	YSO
+oskkueallin	uskonelämä	religious life	trosliv	YSO
+oskumuš	uskomus	belief	trosföreställning	YSO
+ovdaoahpahus	esiopetus	preschool education	förskoleundervisning	YSO
+ovdaráksáborasdávda	eturauhassyöpä	prostate cancer	prostatacancer	YSO
+ovddidanságastallan	kehityskeskustelu	development discussion		YSO
+ođashoavda	uutispäällikkö	news editor	nyhetschef	YSO
+paintball	värikuulapeli	paintball	paintball	YSO
+partisána	partisaani	partisan	partisan	YSO
+plánaekonomiija	suunnitelmatalous	planned economy	planekonomi	YSO
+poastabargi	postityöntekijä	postal worker	postanställd	YSO
+polaguovlu	napa-alue	polar region	polarområde	YSO
+politihkkaprográmma	politiikkaohjelma	policy programme	politiskt program	YSO
+populárakultuvra	populaarikulttuuri	popular culture	populärkultur	YSO
+populáramusihkka	populaarimusiikki	popular music	populärmusik	YSO
+priváhtaarkiiva	yksityisarkisto	private archive		YSO
+priváhtariekti	yksityisoikeus	private law	privaträtt	YSO
+profileren	profilointi	profiling	profilering	YSO
+prográmmabuvttadeapmi	ohjelmatuotanto	programme production	programproduktion	YSO
+prográmmabálvalus	ohjelmapalvelu	programme service	programtjänst	YSO
+provokašuvdna	provokaatio	provocation	provokation	YSO
+psykosa	psykoosi	psychosis	psykos	YSO
+pumá	puuma	puma	puma	YSO
+pálbmaolju	palmuöljy	palm oil	palmolja	YSO
+rabaslihttu	avoliitto	cohabitation	samboende	YSO
+raporteren	raportointi	reporting	rapportering	YSO
+realiseren	realisointi	realisation	realisering	YSO
+reantomáksu	koronmaksu		räntebetalning	YSO
+refereren	referointi	referencing	referering	YSO
+registreren	rekisteröinti	registration	registrering	YSO
+reguleren	säätely	regulation		YSO
+rehkenastinmálle	laskentamalli	calculation model	kalkylmodell	YSO
+restoráŋŋasuorgi	ravintola-ala	restaurant sector	restaurangbransch	YSO
+riddodálkkádat	rannikkoilmasto	coastal climate	kustklimat	YSO
+riddočáhci	rannikkovesi	coastal water		YSO
+riektedoallu	oikeudenhoito	administration of justice	rättsvård	YSO
+riektedutki	oikeustieteilijä	legal scholar		YSO
+riektehistorjá	oikeushistoria	legal history	rättshistoria	YSO
+riekteárvvoštallan	oikeusharkinta	judicial discretion	rättsprövning	YSO
+riggun	rikastuminen	becoming rich		YSO
+riidenskuvla	ratsastuskoulu	riding school	ridskola	YSO
+riskakapitála	riskipääoma	venture capital	riskkapital	YSO
+rollastoagus	roolileikki		rollek	YSO
+románagiella	romanikieli	Romani language	romani	YSO
+ruhtadanfitnodat	rahoitusyhtiö	finance company		YSO
+ruhtadanvuogádat	rahoitusjärjestelmä	financing system		YSO
+ruhtadoalloláhka	kirjanpitolaki	Accounting Act	bokföringslag	YSO
+ruoidnadeapmi	laihdutus	weight loss	bantning	YSO
+ruonasšaddu	viherkasvi	foliage plant	grönväxt	YSO
+ruonáeatnangiella	grönlannin kieli	Greenlandic language	grönländska	YSO
+ruovttoluottafárren	paluumuutto			Lapponica
+ruovttuindustriija	kotiteollisuus	domestic industry	hemslöjd	YSO
+ruoššaiduhttin	venäläistäminen			Lapponica
+ruoŧaiduhttin	ruotsalaistaminen			Lapponica
+ruvkebargi	kaivostyöntekijä	miner		YSO
+ruvkebargu	kaivostyö	mine work	gruvarbete	YSO
+ruvkeguovlu	kaivosalue	mining area	gruvområde	YSO
+rádjeavádat	rajavyöhyke	frontier zone	gränszon	YSO
+rádječázádat	rajavesistö	boundary water		YSO
+rádárstašuvdna	tutka-asema	radar station	radarstation	YSO
+ráfiáigi	rauhanaika	time of peace	fredstid	YSO
+ráfáiduhttináigi	rauhoitusaika	closed game season	fridlysningstid	YSO
+ráhkisvuođareive	rakkauskirje	love letter		YSO
+ráhkásmuvvan	rakastuminen	falling in love	förälskelse	YSO
+ráidovázzin	kulkue	procession	procession	YSO
+ránesrávdu	harmaanieriä	lake trout	kanadaröding	YSO
+rápmasoahpamuš	puitesopimus	framework agreement		YSO
+rávdnječáhci	virtavesi	flowing water		YSO
+rávásmuvvan	aikuistuminen	growing up	vuxenblivande	YSO
+sahájáffu	sahanpuru	sawdust	sågspån	YSO
+sahámuorra	sahapuu	saw timber tree	sågtimmer	YSO
+samojedagiella	samojedikieli	Samoyedic language		YSO
+searvebargu	järjestötyö	organisational work	föreningsarbete	YSO
+searvegoddebargu	seurakuntatyö	parish work	församlingsarbete	YSO
+searvegoddedállu	seurakuntatalo	church hall		YSO
+senáhtor	senaattori	senator	senator	YSO
+sertifikáhtta	sertifikaatti	certificate		YSO
+server	palvelin	server	server	YSO
+servodatráhkadus	yhteiskuntarakenne	structure of society	samhällsstruktur	YSO
+servodatsoahpamuš	yhteiskuntasopimus	social contract	samhällsfördrag	YSO
+sielueallin	sielunelämä	mental life	själsliv	YSO
+sierrajoavku	erityisryhmä	special group	specialgrupp	YSO
+sierrapedagogihkka	erityispedagogiikka	special pedagogy	specialpedagogik	YSO
+sihkkelastinjohtolat	pyöräilyreitti	cycling route	cykelled	YSO
+silbabargu	hopeatyö	silverwork	silverarbete	YSO
+silbadiŋga	hopeaesine			YSO
+silbaduodji	hopeatyö			Lapponica
+simuleren	simulointi	simulation	simulering	YSO
+sirdásanáigi	siirtymäaika	transition period	övergångstid	YSO
+sirkusealli	sirkuseläin	circus animal		YSO
+sirkusskuvla	sirkuskoulu	circus school	cirkusskola	YSO
+sisafárrejeaddjiduogáš	maahanmuuttajatausta	immigrant background	invandrarbakgrund	YSO
+skuvlaboradeapmi	kouluruokailu	school catering	skolbespisning	YSO
+skuvlaborramuš	kouluruoka	school lunch	skolmat	YSO
+skuvladearvvašvuođafuolahus	kouluterveydenhuolto	school healthcare	skolhälsovård	YSO
+skuvlageahččaleapmi	koulukokeilu	school experiment	skolförsök	YSO
+skuvlagivssideapmi	koulukiusaaminen	school bullying	skolmobbning	YSO
+skuvlakultuvra	koulukulttuuri	school culture	skolkultur	YSO
+skuvlapsykologa	koulupsykologi	school psychologist	skolpsykolog	YSO
+skuvlendárbu	koulutustarve	educational needs	utbildningsbehov	YSO
+skuvlendássi	koulutustaso	level of education	utbildningsnivå	YSO
+skuvlenfálaldat	koulutustarjonta	supply of education	utbildningsutbud	YSO
+skuvlenpolitihkka	koulutuspolitiikka	education policy	utbildningspolitik	YSO
+skuvlenprográmma	koulutusohjelma	training programme		YSO
+skuvlenvejolašvuohta	koulutusmahdollisuus	learning opportunity	utbildningsmöjlighet	YSO
+skánnen	skannaus	scanning	scanning	YSO
+smávvabellodat	pienpuolue		småparti	YSO
+smávvafitnodat	pienyritys	small enterprise		YSO
+smávvafápmorusttet	pienvoimala	micro power plant		YSO
+soabbevázzin	sauvakävely	Nordic walking	stavgång	YSO
+soahtemánná	sotalapsi	war child		YSO
+sohkadutkamuš	sukututkimus	genealogy	släktforskning	YSO
+sohkadutki	sukututkija	genealogist		YSO
+sohkasearvi	sukuseura	family society	släktförening	YSO
+sosialiseren	sosialisointi	socialisation	socialisering	YSO
+sosiálabargu	sosiaalityö	social work	socialt arbete	YSO
+sosiálademokratiija	sosiaalidemokratia	social democracy	socialdemokrati	YSO
+speallansorjjasvuohta	peliriippuvuus	compulsive gambling	spelberoende	YSO
+spirevahát	petovahinko	predator damage	rovdjursskada	YSO
+stajideapmi	tuhlaus	wasting	slöseri	YSO
+standardiseren	standardointi	standardisation	standardisering	YSO
+steavlideapmi	teloitus	execution	avrättning	YSO
+steiken	paistaminen	frying	stekning	YSO
+stimuleren	stimulointi	stimulation	stimulering	YSO
+stivrenreantu	ohjauskorko	key interest rate	styrränta	YSO
+studeantaeallin	opiskelijaelämä	student life	studentliv	YSO
+studerenbáiki	opiskelupaikka	student place	studieplats	YSO
+stuorrabeahtu	suurpeto	large predator	stort rovdjur	YSO
+stuorrabearaš	suurperhe	large family	storfamilj	YSO
+stáhtafitnodat	valtionyhtiö	state-owned company		YSO
+stáhtasoahpamuš	valtiosopimus	treaty		YSO
+suddadeapmi	sulatus	smelting	smältning	YSO
+suddan	sulaminen	melting	smältning	YSO
+suddančáhci	sulamisvesi	meltwater	smältvatten	YSO
+suodjeguovlu	suoja-alue	safety area	skyddsområde	YSO
+suollemasgiella	salakieli	secret language		YSO
+suolostáhta	saarivaltio	island state	östat	YSO
+suopmankárta	murrekartta	dialect map	dialektkarta	YSO
+suovasteapmi	savustus	smoking	rökning	YSO
+surfen	lainelautailu	surfing	surfing	YSO
+suvrraláibi	hapanleipä	sourdough bread	surbröd	YSO
+suvrun	happamoituminen	acidification	försurning	YSO
+symfoniijaorkeasttar	sinfoniaorkesteri	symphony orchestra	symfoniorkester	YSO
+ságastallanforum	keskustelupalsta	message board		YSO
+ságastallanjoavku	keskusteluryhmä	discussion group	diskussionsgrupp	YSO
+sámebeana	lapinkoira			Lapponica
+sávzabeana	lammaskoira	sheepdog		YSO
+tekstiiladáiddár	tekstiilitaiteilija	textile artist	textilkonstnär	YSO
+tekstiilaplánen	tekstiilisuunnittelu	textile design	textildesign	YSO
+telebearráigeahčču	televalvonta	monitoring of telecommunications	teleövervakning	YSO
+telefonvástideaddji	puhelinvastaaja	answering machine		YSO
+temábeaivi	teemapäivä	theme day	temadag	YSO
+testamentá	testamentti	will	testamente	YSO
+teáhterallaskuvla	teatterikorkeakoulu	theatre academy	teaterhögskola	YSO
+teáhterbagadalli	teatteriohjaaja	theatre director	teaterregissör	YSO
+teáhterdáidda	teatteritaide	theatre	teaterkonst	YSO
+teáhteroahpaheaddji	teatteriopettaja	theatre teacher		YSO
+teáhtersuorgi	teatteriala	theatre sector	teaterbransch	YSO
+turismabálvalus	matkailupalvelu	tourist service	turismtjänst	YSO
+turismafitnodat	matkailuyritys	tourism business		YSO
+turismafitnodatdoalli	matkailuyrittäjä	tourism entrepreneur		YSO
+turismaguovddáš	matkailukeskus	tourist resort		YSO
+turismaguovlu	matkailualue	tourist area	turistområde	YSO
+turistaofelaš	matkailuopas	tourist guide	turistguide	YSO
+táksevuoddji	taksinkuljettaja	taxi driver	taxichaufför	YSO
+urologiija	urologia	urology	urologi	YSO
+ustitvuođabeaivi	ystävänpäivä	Valentine's Day	alla hjärtans dag	YSO
+ustitvuođasearvi	ystävyysseura	friendship association	vänskapsförening	YSO
+vahátdáhkádus	vahinkovakuutus	insurance against loss or damage	skadeförsäkring	YSO
+varasbuvtta	tuoretuote		färskvara	YSO
+vaššisáhka	vihapuhe	hate speech	hatpropaganda	YSO
+veahkkedoaibma	avustustoiminta	relief work	hjälpverksamhet	YSO
+veaikemálbma	kuparimalmi	copper ore	kopparmalm	YSO
+vealahangielddus	syrjintäkielto	prohibition against discrimination		YSO
+vearrohálddahus	verohallinto	tax administration	skatteförvaltning	YSO
+vearropolitihkka	veropolitiikka	tax policy	skattepolitik	YSO
+vearroproseanta	veroprosentti	tax percentage	skatteprocent	YSO
+vearrosoahpamuš	verosopimus	tax agreement		YSO
+vehádatpolitihkka	vähemmistöpolitiikka	minorities policy	minoritetspolitik	YSO
+videobáddi	kuvanauha	video tape		YSO
+videodáidda	videotaide	video art	videokonst	YSO
+videokámera	videokamera	video camera	videokamera	YSO
+virtuálaoahpahus	verkko-opetus	online teaching	nätundervisning	YSO
+virtuálaskuvla	virtuaalikoulu	virtual school	virtuell skola	YSO
+visualiseren	visualisointi	visualisation	visualisering	YSO
+vuodjinbána	ajorata	carriageway	körbana	YSO
+vuodjinoahpahus	ajo-opetus	driving instruction	körundervisning	YSO
+vuogáiduvvan	sopeutuminen	adaptation	anpassning	YSO
+vuoigatvuođaortnet	oikeusjärjestys	legal order	rättsordning	YSO
+vuoigatvuođapolitihkka	oikeuspolitiikka	legal policy	rättspolitik	YSO
+vuoigatvuođasubjeakta	oikeussubjekti	legal entity	rättssubjekt	YSO
+vuoitin	voittaminen	winning	vinnande	YSO
+vuoitojuohkin	voitonjako	distribution of profits	vinstutdelning	YSO
+vuoiŋŋašgáldnan	aivohalvaus	cerebral stroke	slaganfall	YSO
+vuoktačikŋa	hiuskoriste		hårprydnad	YSO
+vuortnuheapmi	painostus	pressuring	påtryckning	YSO
+vuovdedikšun	metsänhoito	silviculture	skogsskötsel	YSO
+vuovdedutkan	metsäntutkimus			Lapponica
+vuovdehálddahus	metsähallinto			Lapponica
+vuovdeorda	metsänraja			Lapponica
+vuovdeođasmahttin	metsänuudistus			Lapponica
+vuovdepolitihkka	metsäpolitiikka	forest policy	skogspolitik	YSO
+vuovdeprográmma	metsäohjelma	forestry programme		YSO
+vuovdešaddadeapmi	metsänviljely			Lapponica
+vuovdingielddus	myyntikielto	ban on sales		YSO
+vuovdinhoavda	myyntipäällikkö	sales manager	försäljningschef	YSO
+vuođđobálvalus	peruspalvelu			YSO
+vuođđodutkamuš	perustutkimus	basic research	grundforskning	YSO
+vuođđogollu	kiinteä kustannus	fixed cost	fast kostnad	YSO
+vuođđosealla	kantasolu	stem cell	stamcell	YSO
+vuođđosuomagiella	kantasuomi	Proto-Finnic language	urfinska	YSO
+vuođđosámegiella	kantasaame	Proto-Samic language	ursamiska	YSO
+vuođđudeapmi	perustaminen	founding	grundande	YSO
+vádjoleapmi	vaellus			Lapponica
+váidudeapmi	vaimennus	attenuation	dämpning	YSO
+váldestruktuvra	valtarakenne	power structure	maktstruktur	YSO
+válgagohcin	vaalitarkkailu	election observation	valövervakning	YSO
+válljenávnnas	valinnaisaine	optional subject	tillvalsämne	YSO
+vánddardanjohtolat	vaellusreitti	hiking trail	vandringsled	YSO
+vásiheapmi	kokeminen	experiencing	erfarande	YSO
+vázzintuvra	kävelykierros	walking tour	rundvandring	YSO
+áhpejeaggi	aapasuo	aapa mire	aapamyr	YSO
+áibmosoahti	ilmasota	air warfare	luftkrig	YSO
+áiccadeapmi	havainnointi	observation	observerande	YSO
+áiccalmahttin	havainnollistaminen	illustration	åskådliggörande	YSO
+áigemátki	aikamatka		tidsresa	YSO
+áigodahttin	jaksotus	sectioning	periodisering	YSO
+álbmotbivttas	kansallispuku	national costume	nationaldräkt	YSO
+álbmotdáidda	kansantaide	folk art	folkkonst	YSO
+álbmotdálkkodeapmi	kansanlääkintä	folk medicine	folkmedicin	YSO
+álbmotdálkun	kansanlääkintä			Lapponica
+álbmotlávlu	kansanlaulaja	folk singer		YSO
+álbmotmusihkkafestivála	kansanmusiikkijuhla	folk music festival	folkmusikfestival	YSO
+álbmotmusihkkár	kansansoittaja	player of folk music	spelman	YSO
+álbmotoaivil	yleinen mielipide	public opinion	allmän opinion	YSO
+álbmotosku	kansanusko	folk beliefs	folktro	YSO
+álbmotservodat	kansalaisyhteiskunta	civil society	medborgarsamhälle	YSO
+álbmotskuvlaoahpaheaddji	kansakoulunopettaja	primary school teacher		YSO
+álbmotteáhter	kansallisteatteri	national theatre	nationalteater	YSO
+álbmotárbi	kansanperinne			Lapponica
+álgočájálmas	kantaesitys	premiere	urpremiär	YSO
+ámmátetihkka	ammattietiikka	professional ethics	yrkesetik	YSO
+ámmátidentitehta	ammatti-identiteetti	professional identity	yrkesidentitet	YSO
+árbeguovlu	perinnealue	tradition area	traditionsområde	YSO
+árbeoapmi	kuolinpesä	estate of deceased person	dödsbo	YSO
+árrabajásgeassinláhka	varhaiskasvatuslaki		lag om småbarnspedagogik	YSO
+árrabajásgeassinplána	varhaiskasvatussuunnitelma	early childhood education plan	plan för småbarnspedagogik	YSO
+ásaiduhttinhistorjá	asutushistoria			Lapponica
+ávvusárdni	juhlapuhe	special occasion speech		YSO
+ávvuvahkku	juhlaviikko	festival week	jubileumsvecka	YSO
+áššeolmmoš	asiamies			YSO
+áššeteaksta	asiateksti	formal writing	facktexter	YSO
+čearddalašvuođapolitihkka	kansallisuuspolitiikka			Lapponica
+čierasteapmi	mäenlasku	downhill sledding	backåkning	YSO
+čierggesváibmosuotnadávda	sepelvaltimotauti	coronary artery disease	kranskärlssjukdom	YSO
+čikŋadáiddár	korutaiteilija	jewellery artist	smyckekonstnär	YSO
+čižžeborasdávda	rintasyöpä	breast cancer	bröstcancer	YSO
+čoahkkinsadji	kokoustila	conference room	konferenslokal	YSO
+čoahkkinteknihkka	kokoustekniikka	meeting technique	mötesteknik	YSO
+čoakkildeapmi	keräily			Lapponica
+čuoiganguovddáš	hiihtokeskus	ski resort		YSO
+čuoiganjohtolat	hiihtoreitti	ski route	skidled	YSO
+čuolbmačoavdin	ongelmanratkaisu	problem solving	problemlösning	YSO
+čuovgagovvačájáhus	valokuvanäyttely	photography exhibition	fotoutställning	YSO
+čuovvun	seuranta		uppföljning	YSO
+čáhcegirdi	vesilentokone	hydroplane		YSO
+čáhcehuksen	vesirakennus	hydraulic construction	vattenbyggnad	YSO
+čáhceskohter	vesiskootteri	water scooter	vattenskoter	YSO
+čájáhuskataloga	näyttelyjulkaisu	exhibition publication	utställningskatalog	YSO
+čállinbierggas	kirjoitusväline	writing instrument		YSO
+šaddanbiras	kasvuympäristö	growing environment	uppväxtmiljö	YSO
+šaddanguovddáš	kasvukeskus	growth centre		YSO
+šaddodat	kasvillisuus	vegetation	vegetation	YSO
+šaddooassi	kasvinosa	part of plant	växtdel	YSO
+šaldehuksen	sillanrakennus	bridge building	brobyggnad	YSO
+šleađgapoastačujuhus	sähköpostiosoite	electronic mail address	e-postadress	YSO
+šláttardeapmi	juoruilu	gossiping	skvaller	YSO

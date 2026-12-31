@@ -2,7 +2,7 @@
 
 Englannissa eng_mt.tsv:n päälle tulevat eng_synonyymit.tsv (karsitut synonyymit, korjaukset) ja eng_poro.tsv (sanat,
 joilla ei ollut konekäännettyä englantia). Kumpikin on oma tiedostonsa, koska eng_mt.py kirjoittaa eng_mt.tsv:n uudelleen.
-Espanjalla ja saksalla on omat korjauslistansa (spa_synonyymit.tsv, deu_synonyymit.tsv)."""
+Muilla kielillä on omat korjauslistansa (spa_synonyymit.tsv, deu_synonyymit.tsv, swe_synonyymit.tsv)."""
 import os
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -25,8 +25,14 @@ def taso(x):
     return float(x) if "." in x else int(x)
 
 
-def rivit(lang):
-    """[[saame, sanaluokka, teksti, taso, reitit, ...]]"""
+def rivit(lang, lisat=True):
+    """[[saame, sanaluokka, teksti, taso, reitit, ...]]; lisat = mt_lisat.tsv (mt_lisa.py) niille, joilta rivi puuttuu"""
+    rows = _rivit(lang)
+    have = {(r[0], r[1]) for r in rows}
+    return rows + [r[1:] for r in _read("mt_lisat.tsv") if r[0] == lang and (r[1], r[2]) not in have] if lisat else rows
+
+
+def _rivit(lang):
     rows = _read(f"{lang}_mt.tsv")
     fix = {(a, b): (old, new) for a, b, old, new, *_ in _read(f"{lang}_synonyymit.tsv")}
     if not fix:
@@ -70,3 +76,19 @@ def piilohaku(lang="eng"):
 def homonyymit(lang):
     """{(saame, sanaluokka, suomennoksen ensimmäinen sana): käännös} (mt_homonyymit.tsv)"""
     return {(a, b, fin): text for l, a, b, fin, text in _read("mt_homonyymit.tsv") if l == lang}
+
+
+def lisaa_vanhoihin(path, rows):
+    """Ajo lisää vain uusia sanoja: aiempi rivi säilyy, koska X_synonyymit.tsv:n korjaukset osuvat vanhaan tekstiin (30.12.2026)."""
+    old = []
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            f = line.rstrip("\n").split("\t")
+            if not line.startswith("#") and len(f) >= 5:
+                old.append(tuple(f))
+    have = {(r[0], r[1]) for r in old}
+    fix = {(a, b): text[0] if text else "" for l, a, b, *text in _read("mt_lisat_pois.tsv") if os.path.basename(path) == f"{l}_mt.tsv"}
+    new = [(r[0], r[1], fix.get((r[0], r[1]), r[2]), *r[3:]) for r in rows if (r[0], r[1]) not in have]
+    new = [r for r in new if r[2]]  # tyhjä korjaus = rivi jää pois
+    print(f"  {os.path.basename(path)}: vanhoja {len(old)}, uusia {len(new)}")
+    return sorted(old + new, key=lambda r: (r[0], r[1]))
