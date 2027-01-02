@@ -3,6 +3,22 @@
 All releases of Sátni FST. Downloads: [GitHub releases](https://github.com/sombyduodji/satni-fst/releases).
 [Suomi](CHANGELOG.fi.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.7 — 2027-01-02
+
+- **Sentence, into North Sámi:** the app now uses the same newer sentence translator as the 1.7.0 test version. A *not* is no longer lost or moved to the wrong place: *I tried not to laugh* is *Mun geahččalin leat boaguskeahttá*, *I hope not to see him* is *Mun doaivvun leat oainnekeahttá su*, and Finnish *Miksei hän kuuntele minua?* is *Manne ii son guldal mu?*
+- **Sentence, into North Sámi:** sentences that begin with a greeting, an apology or *But* stay whole: *Excuse me, where is the station?* is *Ándagassii, gos lea stašuvdna?* Word order, endings and everyday words are corrected in many other sentences too, in Finnish, Norwegian and English. *I will wake him* is *Mun bovttán su*, *Did he leave me?* is *Guđiigo son mu?* and *Nobody will leave me* is *Oktage ii guođe mu*.
+- **Sentence, from North Sámi:** *Bures! Mo dus manná?* is *Hi! How are you?*, *Mus manná bures* is *I am doing well*, *Mun lean náitalan nissonolbmuin* is *I am married to a woman*, and *Mun human Tronda beatnaga birra* is *I speak about Trond's dog*.
+- **Search:** passive forms that gave no result are now found: *ásahuvvojedje* → *ásahit*, *váldojedje* → *váldit*.
+- **Games:** *Check* works with the first tap when the keyboard is open. In *Árvit*, the word and your streak are right also when the game is open over midnight, and a broken streak is no longer shown.
+- **Sounds and backup:** restoring sounds from a file works better on slow phones and shows how far it is, and you can cancel it. Restoring a backup no longer makes a second copy of a word list you already have.
+- **Home page:** the card for Sámi National Day fits on a narrow screen with very large text.
+- **Computer:** the Tab key no longer gets stuck on a closed row.
+- **QR codes:** the largest list codes can be read from a picture.
+- **Practice:** choosing topics and the *Start* button no longer stop working when a sound download or sound check finishes while the page is open.
+- **Shared links:** a shared Inari Sámi game opens in Inari Sámi also right after the start, and a shared practice opens also when the games are set to Inari Sámi.
+- **Backup:** if a backup doesn't fit on the device, *Replace* now leaves everything as it was. Before, your own word lists could disappear.
+- **Start:** if the network sends something other than the dictionary, such as a login page, the app no longer gets stuck: it tries again or shows a *Try again* button.
+
 ## 1.6.6 — 2026-12-28
 
 - **Full storage:** if the phone's or computer's storage filled up completely, the app could lose your own lists, favourites, settings and other saved data. Now the app keeps a second copy on the device and puts missing data back at the next start. A message tells you when a change couldn't be saved.

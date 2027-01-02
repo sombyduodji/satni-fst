@@ -3,6 +3,22 @@
 Alle versjoner av Sátni FST. Nedlastinger: [GitHub-utgivelser](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Suomi](CHANGELOG.fi.md)
 
+## 1.6.7 — 2027-01-02
+
+- **Setning, til nordsamisk:** appen bruker nå den samme nyere setningsoversetteren som testversjonen av 1.7.0. Et *ikke* blir ikke lenger borte eller flyttet til feil sted: *Jeg prøvde å ikke le* er *Mun geahččalin leat boaguskeahttá*, finsk *Miksei hän kuuntele minua?* er *Manne ii son guldal mu?* og engelsk *I hope not to see him* er *Mun doaivvun leat oainnekeahttá su*.
+- **Setning, til nordsamisk:** setninger som begynner med en hilsen, en unnskyldning eller *Men*, holder seg hele: engelsk *Excuse me, where is the station?* er *Ándagassii, gos lea stašuvdna?* Ordstilling, endelser og dagligdagse ord er rettet i mange andre setninger også, på finsk, norsk og engelsk. *I will wake him* er *Mun bovttán su*, *Did he leave me?* er *Guđiigo son mu?* og *Nobody will leave me* er *Oktage ii guođe mu*.
+- **Setning, fra nordsamisk:** *Bures! Mo dus manná?* er *Hei! Hvordan går det med deg?*, *Mus manná bures* er *Det går bra med meg*, *Mun lean náitalan nissonolbmuin* er *Jeg er gift med en kvinne*, og *Mun human Tronda beatnaga birra* er *Jeg snakker om Tronds hund*.
+- **Søk:** passivformer som ikke ga noe treff, blir nå funnet: *ásahuvvojedje* → *ásahit*, *váldojedje* → *váldit*.
+- **Spill:** *Sjekk* virker med det første trykket når tastaturet er åpent. I *Árvit* er ordet og rekken riktige også når spillet er åpent over midnatt, og en brutt rekke vises ikke lenger.
+- **Lyder og sikkerhetskopi:** gjenoppretting av lyder fra en fil virker bedre på trege telefoner, viser hvor langt den er kommet, og kan avbrytes. Gjenoppretting av en sikkerhetskopi lager ikke lenger en ekstra kopi av en ordliste du allerede har.
+- **Startsiden:** kortet for samenes nasjonaldag får plass på en smal skjerm med svært stor tekst.
+- **Datamaskin:** tabulatortasten setter seg ikke lenger fast på en lukket rad.
+- **QR-koder:** også de største listekodene kan leses fra et bilde.
+- **Øving:** valg av emner og *Start*-knappen slutter ikke lenger å virke når en lydnedlasting eller lydkontroll blir ferdig mens siden er åpen.
+- **Delte lenker:** et delt spill på enaresamisk åpnes på enaresamisk også rett etter start, og en delt øving åpnes også når spillene er satt til enaresamisk.
+- **Sikkerhetskopi:** hvis en sikkerhetskopi ikke får plass på enheten, lar *Erstatt* nå alt være som det var. Før kunne dine egne ordlister forsvinne.
+- **Oppstart:** hvis nettet sender noe annet enn ordboken, for eksempel en innloggingsside, henger ikke appen lenger: den prøver igjen eller viser knappen *Prøv igjen*.
+
 ## 1.6.6 — 2026-12-28
 
 - **Full lagringsplass:** hvis lagringsplassen på telefonen eller datamaskinen ble helt full, kunne appen miste egne lister, favoritter, innstillinger og andre lagrede data. Nå har appen en ekstra kopi på enheten og legger tilbake det som mangler, neste gang den starter. En melding sier fra når en endring ikke kunne lagres.

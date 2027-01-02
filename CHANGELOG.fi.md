@@ -3,6 +3,22 @@
 Sátni FST:n kaikki versiot. Lataukset: [GitHub-julkaisut](https://github.com/sombyduodji/satni-fst/releases).
 [English](CHANGELOG.md) · [Norsk](CHANGELOG.nb.md)
 
+## 1.6.7 — 2027-01-02
+
+- **Lause saameksi:** sovelluksessa on nyt sama uudempi lausekääntäjä kuin 1.7.0:n testiversiossa. Kielto ei enää katoa eikä siirry väärään paikkaan: *Miksei hän kuuntele minua?* on *Manne ii son guldal mu?*, norjan *Jeg prøvde å ikke le* on *Mun geahččalin leat boaguskeahttá* ja englannin *I hope not to see him* on *Mun doaivvun leat oainnekeahttá su*.
+- **Lause saameksi:** lauseet, jotka alkavat tervehdyksellä, anteeksipyynnöllä tai sanalla *mutta*, pysyvät ehjinä: *Anteeksi, missä asema on?* on *Ándagassii, gos lea stašuvdna?* Myös monen muun lauseen sanajärjestystä, päätteitä ja arkisanoja on korjattu suomesta, norjasta ja englannista. *I will wake him* on *Mun bovttán su*, *Did he leave me?* on *Guđiigo son mu?* ja *Nobody will leave me* on *Oktage ii guođe mu*.
+- **Lause saamesta:** *Bures! Mo dus manná?* on *Hei! Miten sinulla menee?*, *Mun lean náitalan nissonolbmuin* on *Minä olen naimisissa naisen kanssa*, *Girji leage buorre* on *Kirja on hyvä* ja *Mun human Tronda beatnaga birra* on *Minä puhun Trondin koirasta*.
+- **Haku:** passiivimuodot, joilla ei löytynyt mitään, löytyvät nyt: *ásahuvvojedje* → *ásahit*, *váldojedje* → *váldit*.
+- **Pelit:** *Tarkista* toimii ensimmäisellä napautuksella, kun näppäimistö on auki. Árvitissa sana ja putki ovat oikein myös, kun peli on auki yli keskiyön, eikä katkennut putki enää näy.
+- **Äänet ja varmuuskopio:** äänten palautus tiedostosta toimii paremmin hitailla puhelimilla, näyttää edistymisen ja sen voi perua. Varmuuskopion palautus ei enää tee toista kopiota sanalistasta, joka sinulla jo on.
+- **Aloitussivu:** saamelaisten kansallispäivän kortti mahtuu kapealle näytölle myös hyvin suurella tekstillä.
+- **Tietokone:** sarkain ei enää jää jumiin suljetulle riville.
+- **QR-koodit:** suurimmatkin listakoodit voi lukea kuvasta.
+- **Harjoitus:** aiheiden valitseminen ja *Aloita*-painike eivät enää lakkaa toimimasta, kun äänten lataus tai tarkistus valmistuu sivun ollessa auki.
+- **Jaetut linkit:** jaettu inarinsaamen peli avautuu inarinsaameksi myös heti käynnistyksen jälkeen, ja jaettu harjoitus avautuu myös, kun pelien kieleksi on valittu inarinsaame.
+- **Varmuuskopio:** jos varmuuskopio ei mahdu laitteelle, *Korvaa* jättää nyt kaiken ennalleen. Ennen omat sanalistat saattoivat kadota.
+- **Käynnistys:** jos verkosta tulee sanakirjan sijasta jotain muuta, esimerkiksi kirjautumissivu, sovellus ei enää jää jumiin: se yrittää uudelleen tai näyttää painikkeen *Yritä uudelleen*.
+
 ## 1.6.6 — 2026-12-28
 
 - **Täynnä oleva tallennustila:** jos puhelimen tai tietokoneen tallennustila täyttyi kokonaan, sovellus saattoi kadottaa omat listat, suosikit, asetukset ja muut tallennetut tiedot. Nyt sovellus pitää niistä toisen kopion laitteella ja palauttaa puuttuvat tiedot seuraavalla käynnistyksellä. Ilmoitus kertoo, jos muutosta ei voitu tallentaa.

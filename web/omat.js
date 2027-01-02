@@ -581,7 +581,15 @@ if (omHasStored) setTimeout(() => { try { window.SatniApp?.sayPrepare?.(); } cat
 function omSyncHarj() {
   if (typeof harjAll === "undefined" || !harjAll) return;
   // Etusivun "Jatka"-kortti hakee hakemiston uudelleen (Motorola-testi 16.12.: tähti tai listan muutos piilotti kortin)
-  omHarjInject(harjAll).then(() => { harjIndex = null; if (typeof homeHarjAsked !== "undefined") homeHarjAsked = false; });
+  // Hakemisto uusitaan heti eikä tyhjennetä: avoin Harjoitus-sivu ja käynnissä oleva harjoitus käyttävät sitä. Tyhjänä aiheiden
+  // napautukset eivät tehneet mitään ennen sivun avaamista uudelleen (B170-383)
+  omHarjInject(harjAll).then(() => {
+    const own = harjIndex?.own; harjIndex = null; if (own && own === harjOwn()) harjView();
+    if (typeof homeHarjAsked !== "undefined") homeHarjAsked = false;
+    const el = $("harj"), o = el && !el.hidden && el.dataset.mode === "setup" && el._opts;
+    // Poistettu lista pois avoimen sivun valinnoista
+    if (o && harjIndex && o.lists.some((id) => !harjIndex.lists.some((l) => l.id === id))) { o.lists = o.lists.filter((id) => harjIndex.lists.some((l) => l.id === id)); if (el.dataset.v2) harjRenderV2(o, harjLast()); }
+  });
 }
 
 // --- Ikkunat ---
@@ -1433,6 +1441,8 @@ function omRoute(hash) {
         if (!l.length) { toast(omT("cancelHarjoittele")); await loadSanastot().catch(() => {}); if (typeof openHarjAlone === "function" && typeof harjAvailable === "function" && harjAvailable()) openHarjAlone(); return; }
         cfg.l = l; if (cfg.s) cfg.s = s; delete cfg.u;
       }
+      // Harjoitus on pohjoissaamea: inarinsaame vaihtuu pois kuten pelin linkissä (B170-382)
+      if (typeof sanastoSami === "function" && sanastoSami() === "smn") { try { localStorage.setItem("satni-peli-sami", JSON.stringify("sme")); } catch (e) { /* yksityinen tila */ } if (typeof syncBottomNav === "function") syncBottomNav(); }
       // Sanastot ladattuina ennen harjoitusta: uudella laitteella harjoituksen näkymä kaatui niitä odottamatta (testi 10.12.)
       await loadSanastot().catch(() => {});
       if (typeof harjAvailable === "function" && harjAvailable()) { openSanastot(); if (cfg) openHarjShared(cfg); else openHarj(id); }

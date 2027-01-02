@@ -234,6 +234,7 @@ const UI_TEXTS = {
     pxCardT: "Lataa loput sanamuodot", pxCardD: (s) => `Omistusliitemuodot ja vertailuasteiden sijamuodot (${s}). Sen jälkeen ne löytyvät haulla myös ilman verkkoa.`,
     pxCardBtn: (s) => `Lataa (${s})`, pxCardProg: (p) => `Ladataan… ${p} %`, pxCardDone: "Kaikki sanamuodot ladattu", pxCardFail: "Lataus keskeytyi. Yritä uudelleen.",
     loadNoNet: "Sanakirjaa ei voitu ladata: verkkoyhteys katkesi. Tarkista yhteys ja yritä uudelleen.",
+    loadBad: "Verkosta tuli jotain muuta kuin sanakirja. Tarkista verkkoyhteys (esimerkiksi julkisen verkon kirjautuminen) ja yritä uudelleen.",
     loadFailedLong: (msg) => `Sanakirjan lataus epäonnistui: ${msg}`,
     welcomeTitle: "Bures boahtin! – Tervetuloa",
     welcomeLead: "Pohjoissaamen sanakirja, jossa on sanojen koko taivutus. Käännökset suomeksi ja norjaksi " +
@@ -626,6 +627,7 @@ const UI_TEXTS = {
     pxCardT: "Last ned resten av ordformene", pxCardD: (s) => `Possessivformer og kasusformer av gradbøyde adjektiv (${s}). Deretter finnes de i søket, også uten nett.`,
     pxCardBtn: (s) => `Last ned (${s})`, pxCardProg: (p) => `Laster ned… ${p} %`, pxCardDone: "Alle ordformer er lastet ned", pxCardFail: "Nedlastingen stoppet. Prøv igjen.",
     loadNoNet: "Ordboka kunne ikke lastes: nettforbindelsen ble brutt. Sjekk forbindelsen og prøv igjen.",
+    loadBad: "Nettet sendte noe annet enn ordboken. Sjekk nettforbindelsen (for eksempel innloggingen i et åpent nett), og prøv igjen.",
     loadFailedLong: (msg) => `Kunne ikke laste ordboken: ${msg}`,
     welcomeTitle: "Bures boahtin! – Velkommen",
     welcomeLead: "Nordsamisk ordbok med full bøying av ordene. Oversettelser til norsk og finsk, " +
@@ -1018,7 +1020,8 @@ UI_TEXTS.en = {
   pxCardT: "Download the remaining word forms", pxCardD: (s) => `Possessive forms and case forms of comparatives and superlatives (${s}). After that, search finds them offline too.`,
   pxCardBtn: (s) => `Download (${s})`, pxCardProg: (p) => `Downloading… ${p} %`, pxCardDone: "All word forms downloaded", pxCardFail: "The download stopped. Try again.",
   loadNoNet: "The dictionary could not be loaded: the connection was lost. Check your connection and try again.",
-  loadFailedLong: (msg) => `Loading the dictionary failed: ${msg}`,
+  loadBad: "The network sent something other than the dictionary. Check your connection (for example, a public network’s login page) and try again.",
+    loadFailedLong: (msg) => `Loading the dictionary failed: ${msg}`,
   welcomeTitle: "Bures boahtin! – Welcome",
   welcomeLead: "A North Sámi dictionary with the full inflection of every word. English translations for about 10,000 words " +
     "(and machine translations for more as an experimental option), Finnish and Norwegian for almost all words.",

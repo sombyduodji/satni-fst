@@ -219,6 +219,10 @@ Downloaded by [`hae_lahteet.sh`](hae_lahteet.sh) from the publishers' own addres
   parsed free texts of GiellaLT's [corpus-sme](https://github.com/giellalt/corpus-sme) ([`verbiobjekti.tsv`](verbiobjekti.tsv),
   pairs seen at least twice). Lause uses the counts to choose between translations of a verb and its object
   (*sulkea ovi* = *giddet uksa*). Only counts are used; no text is included.
+- **Sentence analysis model (Lause):** `web/lauseet-tagi.json` holds counts of word forms and grammatical classes from
+  North Sámi web texts ([ltg/saami-web](https://huggingface.co/datasets/ltg/saami-web), Language Technology Group,
+  University of Oslo, CC0 1.0), analysed with GiellaLT lang-sme. The Finnish verb and case lists in `web/lauseet-muoto.js`
+  use counts from the FNC1 newspaper word pairs (see above). No sentences are included.
 - **Sentence grammar rules (Lause):** the verb and case lists in `web/lauseet-se.js` use counts from North Sámi web texts
   ([ltg/saami-web](https://huggingface.co/datasets/ltg/saami-web), Language Technology Group, University of Oslo, CC0 1.0),
   analysed with GiellaLT lang-sme. No sentences are included.
@@ -349,7 +353,7 @@ Linux app, the Debian copyright files of the bundled system libraries.
 
 | Component | Where | Licence |
 |---|---|---|
-| [jsQR](https://github.com/cozmo/jsQR) 1.4.0 (reads a QR code from a picture: Open link) | `web/vendor/jsQR.js` (unmodified) | Apache-2.0 |
+| [jsQR](https://github.com/cozmo/jsQR) 1.4.0 (reads a QR code from a picture: Open link) | `web/vendor/jsQR.js` (modified: one wrong alignment position corrected, QR version 23) | Apache-2.0 |
 | [sql.js](https://github.com/sql-js/sql.js) 1.10.3 (SQLite compiled to WebAssembly) | `web/vendor/` | MIT ([LICENSE-sql.js.txt](web/vendor/LICENSE-sql.js.txt)); SQLite itself is public domain |
 | [Qt for Python / PySide6](https://doc.qt.io/qtforpython/) 6.9.3 (incl. Qt WebEngine) | desktop builds only, not in this repository | LGPL-3.0 |
 | [PyInstaller](https://pyinstaller.org/) | builds the desktop apps | GPL-2.0 with bootloader exception |

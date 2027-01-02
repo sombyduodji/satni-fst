@@ -3151,7 +3151,9 @@ table.paradigm .form.home-hit { background: color-mix(in srgb, var(--accent) 30%
 /* Saamelaisten kansallispäivä 6.2. aloitussivulla */
 .home-nd { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); border-left: 6px solid #d11231; }
 .nd-flag { flex: none; width: 54px; height: 36px; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); }
-.home-nd > div { display: grid; min-width: 0; } .home-nd b { font-size: 19px; } .home-nd small { color: var(--muted); font-size: 13.5px; }
+/* Aloitussivu 200 %:n tekstillä: rivit rivittyvät, sivu ei vieri sivulle (B170-278) */
+.home-box > *, .home-box .home-lh > *, .home-nx, .home-form, .home-tile { min-width: 0; } .home-lh { flex-wrap: wrap; } .home-lbl, .home-open, .home-box small, .home-box b, .home-box p, .home-tile { overflow-wrap: anywhere; } .home-px { grid-template-columns: minmax(0, 1fr); } .home-next { flex-wrap: wrap; } .home-nx { flex: 1 1 6em; } .home-lh > .home-lbl { flex: 1 1 5em; } .home-wod .home-open { white-space: normal; }
+.home-nd { flex-wrap: wrap; } .home-nd > div { display: grid; flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; } .home-nd b { font-size: 19px; } .home-nd small { color: var(--muted); font-size: 13.5px; }
 /* Auta käännöksissä: Tarkista ennen lähettämistä (käyttäjä 04.12.) */
 .pu-rv-note { color: var(--muted); margin: 4px 2px 10px; line-height: 1.45; }
 .pu-rv-h { font-size: .82em; font-weight: 600; color: var(--muted); margin: 14px 2px 6px; text-transform: none; }
