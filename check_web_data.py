@@ -60,6 +60,33 @@ if not now or now.group(0) != line:
     print("web/app.js: TS_VALIT ei vastaa sanakirjaa. Vaihda rivi:\n" + line, file=sys.stderr)
     sys.exit(1)
 print("app.js: hakurivien välit vastaavat sanakirjaa")
+# Omien listojen kuvat (omat.js OM_KUVAT, käyttäjä 1.1.2027): numero on jaetuissa linkeissä, joten olemassa oleva numero ei saa
+# koskaan vaihtaa kuvaa. Uusi kuva: lisää nimi omat.js:n taulun loppuun JA tämän luettelon loppuun.
+KUVAT = """omat nisakkaat elaimet linnut kalat porot2 kukat marjat sienet h-puut saa sapmi maisema h-kesa kuukaudet leipa maito juomat h-onnittelut syominen keittio talo h-huone huonekalut vaatteet koulu2 koulu h-kirjat koulutavarat kirjatjalehdet h-miksi kysymykset luvut kellonajat ihmiset suku tunteet leat tervehdykset kielet2 luohti soittimet verbit kulkuneuvot liikkeella tyokalut2 duodji advanced h-tahtominen joulu joulukoriste paikat""".split()
+web = os.path.dirname(DIR)
+with open(os.path.join(web, "omat.js"), encoding="utf-8") as f:
+    taulu = re.search(r"^const OM_KUVAT = \[(.*?)^\];", f.read(), re.M | re.S)
+rivit = re.findall(r'\["([^"]*)", "([^"]*)", "([^"]*)", "([^"]*)"\]', taulu.group(1)) if taulu else []
+with open(os.path.join(web, "sw.js"), encoding="utf-8") as f:
+    swjs = f.read()
+viat = [f"numero {i}: {a} -> {b}" for i, (a, b) in enumerate(zip(KUVAT, [r[0] for r in rivit])) if a != b]
+if len(rivit) != len(KUVAT):
+    viat.append(f"kuvia {len(rivit)}, luettelossa {len(KUVAT)}")
+if taulu and taulu.group(1).count("[") != len(rivit):
+    viat.append("taulussa on rivi, jota ei voi lukea")
+for i, r in enumerate(rivit):
+    if not all(r):
+        viat.append(f"numero {i}: nimi puuttuu")
+    if not os.path.isfile(os.path.join(web, "kuvat", "osiot", r[0] + ".webp")):
+        viat.append(f"numero {i}: kuvat/osiot/{r[0]}.webp puuttuu")
+    elif f"{r[0]}" not in swjs:
+        viat.append(f"numero {i}: {r[0]} puuttuu sw.js:stä")
+if len({r[0] for r in rivit}) != len(rivit):
+    viat.append("sama kuva kahdella numerolla")
+if viat:
+    print("Omien listojen kuvat (omat.js OM_KUVAT) eivät vastaa luetteloa:\n  " + "\n  ".join(viat), file=sys.stderr)
+    sys.exit(1)
+print(f"Omien listojen kuvat: {len(rivit)} numeroa ennallaan")
 # Jokaisella pelin, kuvapelin ja sanaston sanalla on äänite
 import peli_aanet
 n, viat, _ = peli_aanet.tarkista()

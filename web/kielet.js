@@ -12,8 +12,8 @@ const mtOnlyOn = (l) => (l === "deu" ? deuOn() : !!settings[l]);
 const KL_NAME = { eng: "English", deu: "Deutsch", spa: "Español", fin: "Suomi", nob: "Norsk", swe: "Svenska", est: "Eesti" };
 const KL_FLAG = { eng: "en", deu: "de", spa: "es", fin: "fi", nob: "nb", swe: "sv", est: "et" };
 const KL_MAJOR = ["eng", "deu", "spa", "fin", "nob"], KL_SAMI = ["smn", "sms", "smj", "sma"];
-// Käännettyjen sanojen määrät (satni.db, data v128), pyöristetty lähimpään sataan
-const KL_COUNT = { eng: 16100, spa: 8300, fin: 48500, nob: 47100, smn: 9000, smj: 10400, sma: 5000 };
+// Käännettyjen sanojen määrät (satni.db, data v146), pyöristetty lähimpään sataan
+const KL_COUNT = { eng: 20800, spa: 8300, fin: 51100, nob: 47700, smn: 9300, smj: 10400, sma: 5000 };
 const klNum = (n) => n.toLocaleString({ nb: "nb-NO", en: "en-GB" }[settings.uiLang] || "fi-FI");
 const klOn = (l) => l === settings.lang || (KL_MTONLY.includes(l) ? mtOnlyOn(l) : l === "sms" ? !!settings.skolt : settings.extraLangs.includes(l));
 // Rivin teksti kielellä itsellään ja valikkojen kielellä, tai vain kerran, jos ne ovat sama (käyttäjä 26.12.). Sanamäärä mahtuu
@@ -64,9 +64,29 @@ const klTile = (l, { on, locked = false, badge = "", sub = "" }) => `<label clas
   `${badge ? `<small class="kl-oma">${esc(badge)}</small>` : ""}<small>${sub ? esc(sub) : KL_MT_NOTE[l] ? esc(t("klMtShort")) : klSubHtml(l)}</small></span></label>`;
 const klMtRow = (on, sub, title = t("klMt")) => `<label class="kl-row"><span class="kl-t"><b>${esc(title)}</b><small>${esc(sub)}</small></span><input type="checkbox" class="kl-box" data-kl="mt"${on ? " checked" : ""}></label>`;
 
+// --- Jaetut linkit sovelluksessa vai selaimessa (käyttäjä 1.1.2027): vakaa ja BETA-sovellus Androidissa ---
+// Valinta on Androidin oma (MainActivity.setOpenLinks), ei asetuksissa eikä varmuuskopiossa. null = ei näytetä.
+// DEV-verkkosivun esikatselu: ?linkit=1
+const linkitEsi = /-dev\b/i.test(window.SATNI_VERSION || "") && /[?&]linkit=1(?:&|$)/.test(location.search) ? { on: true } : null;
+function linkitTila() {
+  if (linkitEsi) return linkitEsi.on;
+  try { if (window.SatniApp && typeof window.SatniApp.openLinks === "function" && channelTag(window.SATNI_VERSION) !== "DEV") return !!window.SatniApp.openLinks(); } catch (e) { /* vanha sovellus */ }
+  return null;
+}
+function linkitAseta(on) {
+  if (linkitEsi) linkitEsi.on = on; else try { window.SatniApp.setOpenLinks(on); } catch (e) { /* ei siltaa */ }
+}
+// Asetukset → Työkalut
+function linkitRivi() {
+  const on = linkitTila();
+  $("linkit-row").hidden = on === null;
+  if (on !== null) $("linkit-toggle").checked = on;
+}
+
 // --- Ensikäynnistys, vaiheet 2 ja 3: samat kaikille (käyttäjä 26.12.) ---
 function klFirstRun(box, back, done) {
   const on = new Set([uiTransLang()]), sami = new Set();
+  let linkit = linkitTila();
   let mt = true, mtDeu = false;  // konekäännökset valmiiksi valittuina (käyttäjä 26.12.); käyttäjä voi ottaa ne pois
   // mtDeu: saksan, ruotsin tai viron valinta otti konekäännökset mukaan (lähtevät viimeisen mukana)
   const top = (n) => `<div class="kl-top"><button type="button" class="chip-btn kl-back" aria-label="${esc(t("back"))}">←</button><span class="muted">${n}/${window.laStep?.() ? 4 : 3}</span><span class="kl-pisteet" aria-hidden="true">${Array.from({ length: window.laStep?.() ? 4 : 3 }, (_, i) => `<i${i + 1 === n ? ' class="on"' : ""}></i>`).join("")}</span></div>`;
@@ -87,7 +107,7 @@ function klFirstRun(box, back, done) {
         `${klSmeRow()}${[...klOrder(), ...KL_EXP].map((l) => klRow(l, { on: on.has(l), ...klLock(l) })).join("")}</div>${foot}`
       : `${top(3)}<h2 id="kl-title" tabindex="-1">${esc(t("klAskSami"))}</h2><p class="kl-lead">${esc(t("klLeadSami"))}</p><div class="kl-list">` +
         `${klSmeRow()}${KL_SAMI.map((l) => klRow(l, { on: sami.has(l), sami: true })).join("")}` +
-        `</div><div class="kl-list kl-mt">${klMtRow(mt, t("klMtSub"), t("klMtAlso"))}</div>${foot}`;
+        `</div><div class="kl-list kl-mt">${klMtRow(mt, t("klMtSub"), t("klMtAlso"))}</div>${linkit === null ? "" : `<div class="kl-list kl-mt"><label class="kl-row"><span class="kl-t"><b>${esc(t("linkitT"))}</b><small>${esc(t("linkitS"))}</small></span><input type="checkbox" class="kl-box" data-kl="linkit"${linkit ? " checked" : ""}></label></div>`}${foot}`;
     box.querySelector(".kl-back").onclick = n === 2 ? back : () => { tapGuard(); show(2); };
     box.querySelector(".kl-go").onclick = n === 2 ? () => { tapGuard(); show(3); } : () => {
       klSetMajors(on);
@@ -96,6 +116,7 @@ function klFirstRun(box, back, done) {
       settings.skolt = settings.skoltViaSme = sami.has("sms");
       if (!sami.has("smn")) settings.gameSmn = false;  // muuten app.js lisäisi inarin takaisin
       klMtSet(mt);
+      if (linkit !== null && linkit !== linkitTila()) linkitAseta(linkit);
       saveSettings();
       if (window.laStep?.()) { tapGuard(); box.dataset.step = 4; window.laFirstRun(box, top(4), () => { tapGuard(); show(3); }, done); focus(); jatkuu(); } else done();
     };
@@ -104,6 +125,7 @@ function klFirstRun(box, back, done) {
   box.onscroll = jatkuu;
   box.onchange = (e) => {
     const l = e.target.dataset.kl; if (!l) return;
+    if (l === "linkit") { linkit = e.target.checked; return; }
     if (l === "mt") { mt = e.target.checked; mtDeu = false; return; }
     const set = box.dataset.step === "2" ? on : sami;
     if (e.target.checked) set.add(l); else set.delete(l);

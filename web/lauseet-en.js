@@ -73,7 +73,7 @@ for (const row of ("be was been,go went gone,come came come,see saw seen,eat ate
 const ENL_PREF_POS = { __proto__: null, N: { __proto__: null, matter: "ášši", minute: "minuhtta", forest: "meahcci", number: "nummir", present: "skeaŋka", gift: "skeaŋka", arm: "giehta", top: "čohkka", general: "generála", current: "rávdnji",
   // Yleisten sanojen tarkistus (28.12.)
   case: "ášši", crowd: "olmmošjoavku", suit: "dreassa", band: "musihkkajoavku", apology: "ándagassiiátnun", property: "opmodat", pilot: "pilohta", toe: "juolgesuorbma", bell: "biellu", character: "luondu", record: "rekorda", lady: "nisu", cab: "tákse", illness: "dávda", excuse: "ágga", gym: "álšasále", deal: "soahpamuš", request: "bivdda", note: "notáhta", copy: "kopiija", crash: "lihkohisvuohta", sink: "lihttebassangárri", woods: "meahcci", scholar: "dutki", stay: "orrun", cop: "politiija", policeman: "politiija", bookstore: "girjegávpi", bookshop: "girjegávpi", baggage: "gálvu", farmer: "eanandoalli", appointment: "deaivvadeapmi" },
-  V: { __proto__: null, hire: "bálkáhit", scare: "baldit", worry: "fuolastuvvat", abandon: "guođđit", practice: "hárjehallat", practise: "hárjehallat", exercise: "hárjehallat", decline: "hilgut", drop: "gahčahit", surrender: "vuollánit", quit: "heaitit", join: "searvat", cancel: "šluhttet", apply: "ohcat", hit: "časkit", celebrate: "ávvudit", reply: "vástidit", adjust: "heivehit", surprise: "hirpmástuhttit", lead: "jođihit", cheat: "fillet", recover: "dearvvasmuvvat", fulfill: "ollašuhttit", fulfil: "ollašuhttit", wear: "geavahit", record: "báddet", control: "stivret", harm: "vahágahttit", disappoint: "beahttit", delight: "illudahttit", resemble: "sulastahttit" }, A: { __proto__: null, early: "árrat" } };
+  V: { __proto__: null, hire: "bálkáhit", scare: "baldit", worry: "fuolastuvvat", abandon: "guođđit", awaken: "boktit", forsake: "guođđit", hunt: "bivdit", hug: "salastit", thwack: "časkit", practice: "hárjehallat", practise: "hárjehallat", exercise: "hárjehallat", decline: "hilgut", drop: "gahčahit", surrender: "vuollánit", quit: "heaitit", join: "searvat", cancel: "šluhttet", apply: "ohcat", hit: "časkit", celebrate: "ávvudit", reply: "vástidit", adjust: "heivehit", surprise: "hirpmástuhttit", lead: "jođihit", cheat: "fillet", recover: "dearvvasmuvvat", fulfill: "ollašuhttit", fulfil: "ollašuhttit", wear: "geavahit", record: "báddet", control: "stivret", harm: "vahágahttit", disappoint: "beahttit", delight: "illudahttit", resemble: "sulastahttit" }, A: { __proto__: null, early: "árrat" } };
 const ENL_IRR_N = { __proto__: null, experiences: "experience", patches: "patch", generals: "general", currents: "current", men: "man", policemen: "policeman", toes: "toe", women: "woman", children: "child", feet: "foot", teeth: "tooth", mice: "mouse", geese: "goose", buses: "bus", news: "news", people: "person", words: "word", parents: "parent", knives: "knife", wives: "wife", lives: "life", leaves: "leaf", wolves: "wolf", calves: "calf", halves: "half", criteria: "criterion", phenomena: "phenomenon", bacteria: "bacterium", antennae: "antenna", fungi: "fungus", radii: "radius", uteri: "uterus", referenda: "referendum", lice: "louse", oxen: "ox", minutes: "minute", cards: "card", brothers: "brother", points: "point", fires: "fire", waves: "wave", clubs: "club", boards: "board", bowls: "bowl", hearts: "heart", statues: "statue", twins: "twin", instructions: "instruction", masses: "mass", diamonds: "diamond", aborigines: "aborigine", studies: "study", works: "work" };  // minutes = minuhtat, ei referáhta (B170-132)
 const ENL_IRR_A = { __proto__: null, better: ["good", "Comp"], best: ["good", "Superl"], worse: ["bad", "Comp"], worst: ["bad", "Superl"], more: ["much", "Comp"], less: ["little", "Comp"] };
 
@@ -235,6 +235,7 @@ function enlForms(w0) {
   if (!w.startsWith("§")) { const f = translationFormsOf(w, "nob"); for (const a of f) ENL_NB_DYN.add(a.base); return f; }  // norjaksi muutettu sana (født, vært)
   w = w.slice(1);
   if (w.startsWith("+")) { def = true; w = w.slice(1); }
+  if (w.startsWith("^") && /-/.ltx(w) && enlCandidates(w.slice(1).lrp(/-/g, " "), null).length) w = w.slice(1);  // Sámi music = sámemusihkka: sanakirjan ilmaus, ei nimi (B170-319)
   if (w.startsWith("^")) { w = w.slice(1); const cs = enlCandidates(w, "N"); return cs.some((c) => /^\p{Lu}/u.ltx(c.sme_lemma)) ? [{ base: w, pos: "N", cell: def ? "Sg+Def" : "Sg+Indef" }] : []; }  // erisnimi
   if (!w || /^\d/.ltx(w)) return [];
   { const pm = w.lmx(/^(.+)-xx(prt|prs|ing)$/); if (pm) { const ph = pm[1].lrp(/-/g, " "); return enlCandidates(ph, "V").length ? [{ base: ph, pos: "V", cell: pm[2] === "prt" ? "Prt" : pm[2] === "prs" ? "Prs" : "Inf" }] : []; } }  // got up = get-up-xxprt (lihkkat)
@@ -374,7 +375,12 @@ function enlCmpCands(b) {
   return w ? [...c.filter((x) => x.sme_lemma === w), ...c.filter((x) => x.sme_lemma !== w)] : c;
 }
 // Englannin tekstin esikäsittely: supistumat, do-apuverbi, progressiivi, will, to-infinitiivi
-function enlVerbForm(v, past) { return "xxvb" + enlVerbForm0(v, past); }  // xxvb = verbi (ei substantiivi)
+// Did he save me? = xxnredde -> xxnreddet: esikäsittelyn norjan verbi taipuu Norsk ordbankin mukaan, ei englannin -ed-päätteellä (B170-412)
+function enlNbVerb(v, past) {
+  const w = v.slice(3).toLowerCase(), r = all("SELECT forms FROM nob_forms WHERE pos = 'V' AND word IN (?, ?, ?)", [w, w.replace(/r$/, ""), `${w}e`])[0], m = r && new RegExp(`(?:^|;)${past ? "Prt" : "Prs"}=([^;/]+)`).exec(r.forms || "");
+  return m ? "xxn" + m[1] : "";
+}
+function enlVerbForm(v, past) { return /^xxsme/i.test(v) ? v : /^xxn/i.test(v) && enlNbVerb(v, past) || "xxvb" + enlVerbForm0(v, past); }  // xxvb = verbi (ei substantiivi)
 function enlVerbForm0(v, past) {
   const b = v.toLowerCase();
   if (!past) return b;
@@ -705,11 +711,11 @@ function enlPrep(text) {
   s = s.lrp(/\b(was|were) (you|he|she|i|it|we|they) born\b/gi, "$2 xxble xxfodt");  // When were you born = Goas don riegádit
   s = s.lrp(/\b(am|is|are|was|were) born\b/gi, "xxble xxfodt");
   // Kysymykset do-apuverbillä: Do you speak? = speak you?; Where do you live? = where live you?
-  s = s.lrp(/^(\s*)(what|where|when|why|how|who|which|xxhvor \w+)((?: \w+)?) (do|does|did) (not )?((?:(?:the|a|an|my|your|his|her|our|their|this|that) )?[\p{L}\w]+) (\w+)/iu, (m0, sp, q, q2, d, neg, subj, v) => `${sp}${q}${q2} ${enlVerbForm(v, /did/i.ltx(d))} ${subj}${neg ? " not" : ""}`);
+  s = s.lrp(/^(\s*)(what|where|when|why|how|who|which|xxhvor \w+)((?: \w+)?) (do|does|did) (not )?((?:(?:the|a|an|my|your|his|her|our|their|this|that) )?[\p{L}\w]+) ([\p{L}\w]+)/iu, (m0, sp, q, q2, d, neg, subj, v) => `${sp}${q}${q2} ${enlVerbForm(v, /did/i.ltx(d))} ${subj}${neg ? " not" : ""}`);
   s = s.lrp(/^(\s*)([Dd]o|[Dd]oes|[Dd]id) (not )?(\p{Lu}\p{Ll}+ and \p{Lu}\p{Ll}+) (\w+)/u, (m0, sp, d, neg, subj, v) => `${sp}${enlVerbForm(v, /did/i.ltx(d))} ${subj}${neg ? " not" : ""}`);  // Did Máhtte and Biret come?
-  s = s.lrp(/^(\s*)(do|does|did) (not )?((?:(?:the|a|an|my|your|his|her|our|their|this|that) )?[\p{L}\w]+) (\w+)/iu, (m0, sp, d, neg, subj, v) => `${sp}${enlVerbForm(v, /did/i.ltx(d))} ${subj}${neg ? " not" : ""}`);
+  s = s.lrp(/^(\s*)(do|does|did) (not )?((?:(?:the|a|an|my|your|his|her|our|their|this|that) )?[\p{L}\w]+) ([\p{L}\w]+)/iu, (m0, sp, d, neg, subj, v) => `${sp}${enlVerbForm(v, /did/i.ltx(d))} ${subj}${neg ? " not" : ""}`);
   // Kielto do-apuverbillä: I do not know = I know not (norjan järjestys: vet ikke)
-  s = s.lrp(/\b(do|does|did) not (\w+)/gi, (m0, d, v) => `${enlVerbForm(v, /did/i.ltx(d))} not`);
+  s = s.lrp(/\b(do|does|did) not ([\p{L}\w]+)/giu, (m0, d, v) => `${enlVerbForm(v, /did/i.ltx(d))} not`);
   // Kysymys: What are we going to eat? = what eat we; are asleep = sleep (25.12.)
   s = s.lrp(/^(\s*(?:what|where|when|why|how|who)\s+)(am|is|are) (i|you|he|she|it|we|they) going to (?!(?:the|a|an|my|your|his|her|our|their|this|that|school|church|work|bed|town)\b)(\w+)/i, (m, q, be, su, v) => `${q}${/^(he|she|it)$/i.ltx(su) ? enlVerbForm(v, false) : v} ${su}`);
   s = s.lrp(/\b(am|is|are|was|were) ((?:not |already |still |now )*)asleep\b/gi, (m, be, x) => `${x}${/was|were/i.ltx(be) ? "slept" : /is/i.ltx(be) ? "sleeps" : "sleep"}`);
@@ -729,7 +735,7 @@ function enlPrep(text) {
     return `${enlVerbForm(forms[0].base, /was|were/i.ltx(be))}${neg ? " not" : ""}`;
   });
   // will + verbi = preesens (tulevaisuus): will not go = go not
-  s = s.lrp(/\bwill (not )?(\w+)/gi, (m0, neg, v) => (ENL_FW[v.toLowerCase()] === "være" ? `is${neg ? " not" : ""}` : `${v}${neg ? " not" : ""}`));
+  s = s.lrp(/\bwill (not )?([\p{L}\w]+)/giu, (m0, neg, v) => (ENL_FW[v.toLowerCase()] === "være" ? `is${neg ? " not" : ""}` : `${v}${neg ? " not" : ""}`));
   // to + verbi = å, muuten til
   s = s.lrp(/\bto (?=xxsme\p{L}*[iau]t(?!\p{L}))/giu, "xxinf ").lrp(/\bto (\w+)/gi, (m0, w) => ((/^xxvb/i.ltx(w) || ENL_PREF_POS.V[w.toLowerCase()] || enlHas(w.toLowerCase(), "V")) && !/^(school|work|bed|church|town|sea|the|a|an|my|your|his|her|our|their|me|him|us|them|you)$/i.ltx(w) ? `xxinf ${w}` : `xxtil ${w}`));
   // there is/are = det er
@@ -893,6 +899,22 @@ function enlRawWords(text, list) {
 const ENL_SAYV = "say|says|said|think|thinks|thought|know|knows|knew|hope|hopes|hoped|believes?|believed|suspects?|suspected|suggests?|suggested|suggesting|insists?|insisted|admits?|admitted|agrees?|agreed|assumes?|assumed|claims?|claimed|complains?|complained|decides?|decided|denies|denied|deny|doubts?|doubted|expects?|expected|explains?|explained|fears?|feared|forgets?|forgot|forgotten|guess|guessed|hears?|heard|imagines?|imagined|learns?|learned|learnt|means?|meant|mentions?|mentioned|notices?|noticed|proves?|proved|promises?|promised|realizes?|realized|realises?|realised|remembers?|remembered|replies|replied|reports?|reported|seems?|seemed|shows?|showed|understands?|understood|wish|wishes|wished|worries|worried|finds?|found|sees?|saw|feels?|felt|sure|certain|afraid|glad|happy|sad|sorry|surprised|worried|proud|aware|true|possible|clear|obvious|likely|lucky|strange|funny";
 const ENL_TELLV = "tell|tells|told|telling|promises?|promised|inform|informed|remind|reminded|assure|assured|warn|warned|convince|convinced|show|showed|teach|taught";
 const ENL_SUBJ = "(?:i|you|he|she|it|we|they|there|nobody|everyone|everybody|someone|my|your|his|her|our|their|the|this|these|those|\\p{Lu}\\p{Ll}+)";
+// Give me that book = Give that book to me (that = tuo, ei että; B170-299); I feel like sleeping = haluttaa (B170-303)
+function enlAntaa(text) {
+  const V = "give|gives|gave|given|giving|send|sends|sent|show|shows|showed|shown|tell|tells|told|bring|brings|brought|lend|lent|hand|handed|read";
+  return String(text || "")
+    .lrp(new RegExp(`(?<!\\p{L})(${V}) (me|you|him|her|us|them) that ((?!one |some |all |not |it |is |was )\\p{Ll}{3,})(?=\\s*(?:[.,!?]|$)| (?:again|now|today|tomorrow|yesterday|back|please)(?!\\p{L}))`, "giu"), "$1 that $3 to $2")
+    .lrp(new RegExp(`(?<!\\p{L})(${V}) (me|him|her|us|them) that(?=\\s*(?:[.,!?]|$)| (?:again|now|today|tomorrow|yesterday|back|please)(?!\\p{L}))`, "giu"), "$1 xxsmedan to $2")
+    .lrp(/(?<!\p{L})feel like (?:having )?(?=(?:an? |some |another )?(?:cold |hot |cup of |glass of |nice )*(?:beer|coffee|tea|wine|juice|water|milk|cocoa|pizza|cake|chocolate|ice cream|soup|fish|meat|bread|food|breakfast|lunch|dinner)(?!\p{L}))/giu, "want ")
+    .lrp(/(?<!\p{L})feel like (?:having )?(?:a|another) drink(?=\s*(?:[.,!?]|$))/giu, "have a desire to drink")
+    .lrp(/(?<!\p{L})feel like (?=(\p{Ll}{2,}ing)(?!\p{L}))(\p{Ll}+)(?! (?:is|was)(?!\p{L}))/giu, (m, a, v) => { const b = enlIngPerus(v); return b ? `have a desire to ${b}` : m; })
+    .lrp(/(?<!\p{L})feels like (\p{Ll}{2,}ing)(?!\p{L})/giu, (m, v, off, all) => { const b = /(?:^|\s)(?:he|she|\p{Lu}\p{Ll}+) $/u.ltx(all.slice(0, off)) && !/(?:^|\s)it $/iu.ltx(all.slice(0, off)) && enlIngPerus(v); return b ? `has a desire to ${b}` : m; });
+}
+// sleeping = sleep, dancing = dance, swimming = swim (vain tunnettu verbi)
+function enlIngPerus(w) {
+  const m = String(w || "").toLowerCase().lmx(/^(\p{L}{2,})ing$/u); if (!m) return "";
+  const s = m[1], k = [/(\p{L})\1$/u.ltx(s) && !/(ll|ss|zz)$/.ltx(s) ? s.slice(0, -1) : s, s + "e", /ll$/.ltx(s) ? s.slice(0, -1) : s]; return k.find((x) => { try { return enlForms("§" + x).some((a) => a.pos === "V" && a.base === x); } catch (e) { return false; } }) || "";
+}
 function enlThat(text) {
   const next = `(?=(?:I|${ENL_SUBJ.slice(3)}(?:['’]\\p{L}+)? )`;
   return text
@@ -1046,7 +1068,7 @@ function enlDaily(text) {
     .lrp(/(?<!\p{L})(a|one) glass of (?=\p{Ll})/giu, "$1 xxnglass ").lrp(/(?<!\p{L})(two|three|four|five|six) glasses(?: of)?(?!\p{L})/giu, "$1 xxnglass");
 }
 function enlEveryday(text) {
-  text = nblTriple(String(text || ""), true);
+  text = nblTriple(enlAntaa(text), true);
   return nblNation(enlThat(enlDaily(text)))
     .lrp(/^(\s*)(spring|fall)(?= (?:is|was|has|will|comes?|came|arrives?|arrived|begins?|began|starts?|started)(?!\p{L}))/iu, (m, a, x) => `${a}The ${/^s/i.ltx(x) ? "spring" : "autumn"}`)
     .lrp(/\b(write|writes|wrote|writing|written) (me|you|him|her|us|them|(?:my|your|his|our|their) \p{L}+) ((?:a|an|the|some|many|two|three) (?:\p{L}+ )?(?:letters?|e-?mails?|messages?|postcards?|cards?|notes?|poems?|songs?|books?))(?!\p{L})/giu, "$1 $3 to $2")
@@ -1139,12 +1161,100 @@ function enlEveryday(text) {
     .lrp(/(?<=^\s*|, |\b(?:and|but|when|if|because|that|before|after|until|think|know) )((?:the |our |this |that )?(?:shops?|stores?|supermarkets?|museums?|banks?|librar(?:y|ies)|cafes?|offices?|restaurants?|pharmac(?:y|ies)|doors?|gates?|markets?)) (opens?|opened|closes?|closed)(?=\s*(?:[.!]*\s*$|,|(?:at|on|tomorrow|today|yesterday|soon|early|late|again|now|slowly|quickly|suddenly|in the)\b))/giu, (m, s, v) => { const pl = /s$/i.ltx(s), prt = /ed$/i.ltx(v), op = /^o/i.ltx(v); return !op && /door|gate/i.ltx(s) || !prt && pl === /s$/i.ltx(v) ? m : `${s} xxsme${op ? (prt ? (pl ? "rahpasedje" : "rahpasii") : pl ? "rahpasit" : "rahpasa") : prt ? (pl ? "giddejuvvojedje" : "giddejuvvui") : pl ? "giddejuvvojit" : "giddejuvvo"}`; })
     .lrp(/\b(blow|blows|blew|blowing) (?:very |so )?hard\b/giu, "$1 xxsmegarrasit");
 }
-function lauseEnTranslate(text, choice) {
+function lauseEnTranslate(text, choice) { return lauseQuotes(lauseEnTranslateK(text, choice), text); }
+// Did I wake you up? Why did she leave a note? He didn't leave his bag: did-sanan jälkeen verbin perusmuoto
+// (boktit, guođđit), ei "wakes" / "leaves" (B170-390). Paikasta lähteminen (leave the house) jää ennalleen
+const ENL_DID = "((?<!\\p{L})(?:did|didn['’]t) (?:(?:i|you|he|she|it|we|they|somebody|someone|anybody|anyone|(?:the|my|your|his|her|our|their) \\p{L}+|(?!Not )[A-ZÁČĐŊŠŦŽÄÖÅ]\\p{L}+) )?(?:(?:not|ever|never|really|just|even|also) )?)";
+const ENL_DID_WAKE = new RegExp(`${ENL_DID}wake (?:up )?(me|you|him|her|us|them|(?:the|my|your|his|her|our|their) \\p{L}+)(?: up)?(?=[ .,!?]|$)`, "giu");
+const ENL_DID_MSG = new RegExp(`${ENL_DID}leave (me|you|him|her|us|them) (a|the|any) (message|note|letter)(?!\\p{L})`, "giu");
+const ENL_DID_LEAVE = new RegExp(`${ENL_DID}leave (?=(?:me|you|him|her|us|them|it|something|anything)(?!\\p{L})|(?:a|an|the|my|your|his|her|our|their|any) (?!(?:\\p{L}+ )?(?:station|city|town|house|room|country|village|building|shop|church|school|office|hotel|island|party|meeting|airport|hospital|table|place|area|ship|boat|train|bus)(?!\\p{L}))\\p{L})`, "giu");
+// Did you ever see him? I didn't really understand: pikkusana did-sanan ja verbin välissä (B170-392). Lause käännetään
+// ilman sitä, ja saamen sana tulee tekijän (kieltolauseessa kieltosanan) jälkeen: Oidnetgo don goassege su?
+const ENL_DID_ADV = /(?<!\p{L})(did(?: not|n['’]t)?|did (?:i|you|he|she|it|we|they) not) (?:(i|you|he|she|it|we|they|everyone|everybody|somebody|someone|anyone|anybody|(?:the|my|your|his|her|our|their) \p{Ll}+|(?!(?:Not|Ever|Really|Just|Both|All|First|Only)(?!\p{L}))\p{Lu}\p{Ll}+) )?(ever|really|truly|actually|just|finally|only|almost|nearly|suddenly|first|both|all) (?=\p{Ll})(?!(?:the|a|an|of|that|this|these|those|my|your|his|her|our|their|about|as|in|on|at|to|for|one|two|now|then|you|i|he|she|it|we|they) )/iu;
+const ENL_ADV_SME = { __proto__: null, ever: ["goassege", "goassige"], really: ["duođai"], truly: ["duođai"], actually: ["duođai"], just: ["aiddo", "dušše"], finally: ["viimmat"], only: ["dušše"], almost: ["measta"], nearly: ["measta"], suddenly: ["fáhkka"], first: ["vuos"], both: ["guktot"], all: ["buohkat"] };
+function enlDidAdv(text, choice) {
+  const s = String(text || ""), m = ENL_DID_ADV.exec(s);
+  if (!m || /[.!?;]["”“»«']*\s+["”“»«']*\p{L}/u.test(s)) return null;
+  const adv = m[3].toLowerCase(), before = s.slice(0, m.index), neg = /n['’]t|not/iu.test(m[1]), who = m[2] || "";
+  const pron = (/^(?:i|you|he|she|it|we|they)$/iu.test(who) ? who : !who && (/(?:^|\s)(i|you|he|she|it|we|they)\s*$/iu.exec(before)?.[1] || /^did (\p{L}+) not$/iu.exec(m[1])?.[1]) || "").toLowerCase();
+  // I did really well, the only thing, your first husband: did on pääverbi tai sana kuuluu substantiiviin
+  if (!who && !neg || who && !pron && !/\s/.test(who) && !/^(?:every|some|any)(?:one|body)$/iu.test(who) && !/^\p{Lu}\p{Ll}/u.test(who)) return null;
+  if (/(?<!\p{L})(?:never|nor|neither|so)(?!\p{L})/iu.test(before) || /^(?:both|all)$/.test(adv) && !/^(?:we|they)$/.test(pron)) return null;
+  const r = lauseEnTranslate(before + m[0].slice(0, m[0].length - m[3].length - 1) + s.slice(m.index + m[0].length), choice);
+  if (typeof r !== "string" || !r) return null;
+  const end = (w) => r.replace(/\s*([?.!]*)\s*$/u, ` ${w}$1`), put = (k, w) => `${r.slice(0, k)} ${w}${r.slice(k)}`;
+  if (adv === "first" && /^\s*(?:when|where)\s*$/iu.test(before)) return end("vuosttaš geardde");
+  const w = ENL_ADV_SME[adv][neg ? 1 : 0] || ENL_ADV_SME[adv][0];
+  const P = pron ? { i: "mun", you: "don|dii", he: "son", she: "son", it: "dat", we: "mii|moai", they: "sii|soai" }[pron] : /^\p{Lu}\p{Ll}+$/u.test(who) ? who : "";
+  const all = (t, x) => [...t.matchAll(new RegExp(x, "giu"))], KIELTO = "(?:in|it|ii|ean|eahppi|eaba|eat|ehpet|eai)(?:go)?";
+  const t = pron === "we" ? r.replace(/^(\s*)Mii(?= (?:\p{L}+ )+?mii(?!\p{L}))/u, "$1xxx") : r;
+  let hit = P ? all(t, `(?<!\\p{L})(?:${P})(?!\\p{L})(?: ${KIELTO}(?!\\p{L}))?`) : [];
+  if (neg) { const k = hit.filter((h) => / /.test(h[0]) || new RegExp(`(?<!\\p{L})${KIELTO}\\s*$`, "iu").test(r.slice(0, h.index))); hit = k.length ? [k[Math.min((before.match(/n['’]t(?!\p{L})|(?<!\p{L})(?:not|cannot)(?!\p{L})/giu) || []).length, k.length - 1)]] : all(r, `(?<!\\p{L})${KIELTO}(?!\\p{L})`).slice(0, 1); }
+  // Useampi lause (He said he didn't really know): oikean lauseen tekijä
+  const nth = neg || !pron ? 1 : ((before + who).match(new RegExp(`(?<!\\p{L})${pron}(?!\\p{L})`, "giu")) || []).length, at = hit[Math.max(0, Math.min(nth, hit.length) - 1)];
+  if (at) return put(at.index + at[0].length, w);
+  const k = r.search(/(?:,|\s(?:ahte|maid|mii|go|mo|gos|gosa|jus|danin|goas|manne|gii)(?!\p{L}))/u);
+  return k > 0 && /\s\p{L}/u.test(r.slice(0, k)) ? put(k, w) : end(w);
+}
+// Apuverbin jälkeen (will, going to, did, do + tekijä) nämä verbit menevät koneelle englanniksi, jolloin nobody, not ja you
+// säilyvät oikein (hit = thwack, časkit; leave = forsake, guođđit: abandon on myös substantiivi); wake + kohde = awaken, boktit (B170-393, -395, -396, -400, -410)
+const ENL_SI_V = { __proto__: null, xxnforlate: "forsake", xxnforlater: "forsake", xxnvekke: "awaken", xxnvekker: "awaken", xxnleve: "live", xxnjakte: "hunt", xxnjakter: "hunt", hit: "thwack", xxnslo: "thwack", "xxsmečaskkii": "thwack" };
+const ENL_SI_S = "(?:I|you|he|she|it|we|they|nobody|no one|everybody|everyone|somebody|someone|anybody|anyone|(?:the|my|your|his|her|our|their|this|that|these|those) (?:\\p{L}+ )?\\p{L}+|[A-ZÁČĐŊŠŦŽÄÖÅ]\\p{L}+(?: [A-ZÁČĐŊŠŦŽÄÖÅ]\\p{L}+| and \\p{L}+)?)";
+const ENL_SI = new RegExp(`(?<!\\p{L})((?:(?:[Ww]ill|[Ww]on['’]t|[Dd]id|[Dd]idn['’]t|[Dd]o|[Dd]oes|[Dd]on['’]t|[Dd]oesn['’]t|[Cc]an|[Cc]ould|[Ss]hould|[Mm]ust|may|[Ww]ould|[Ss]hall|[Cc]an['’]t|[Cc]annot|[Cc]ouldn['’]t|[Ss]houldn['’]t|[Mm]ustn['’]t|[Ww]ouldn['’]t)(?: ${ENL_SI_S})?|going to)(?: (?:not|never|ever|also|just|really))?) (xxnforlater?|xxnvekker?|xxnleve|xxnjakter?|xxnslo|xxsmečaskkii|hit)(?!\\p{L})(?: (you)(?=\\s*(?:[.,;!?]|$)| (?:up|alone|here|there|in|at|on|with|now|today|tomorrow|tonight|again|all|and|if|when|because|for)(?!\\p{L})))?`, "gu");
+// Did the children hit my brother: käännetään tekijällä they ja vaihdetaan sii oikeaksi tekijäksi, jottei tekijä muutu kohteeksi (B170-405)
+const ENL_PL_Q = /^(\s*(?:(?:why|when|where|how) )?(?:will|did)) ((?:the|my|your|his|her|our|their|these|those) (?:children|kids|people|men|women|boys|girls|friends|parents|brothers|sisters|dogs|teachers|students|pupils|neighbou?rs|workers|others)) ((?:ever |really |just )?(?:hit|hug)(?!\p{L})[^.!?;]*[?]?\s*)$/iu;
+function enlPluralQ(text, choice) {
+  const m = ENL_PL_Q.exec(String(text || "")); if (!m) return null;
+  const r = lauseEnTranslate(`${m[1]} they ${m[3]}`, choice), t = lauseEnTranslate(`${m[2][0].toUpperCase()}${m[2].slice(1)} sleep.`, choice);
+  const q = typeof t === "string" && /^(.+) (?:ođđet|oađđiba)\.?$/u.exec(t);
+  if (!q || typeof r !== "string" || !/(?<!\p{L})sii(?!\p{L})/u.test(r)) return null;
+  return r.replace(/(?<!\p{L})sii(?!\p{L})/u, q[1][0].toLowerCase() + q[1].slice(1));
+}
+function enlStandIn(text) {
+  // the woman that I love will leave me: sivulauseen jälkeen yksikön 3. persoona
+  text = text.replace(/((?<!\p{L})(?:that|whom?) (?:I|you|he|she|we|they) \p{L}+) (?:will|is going to|are going to) (xxnforlate|xxnvekke)r?(?!\p{L})/gu, (m, a, v) => `${a} ${v === "xxnvekke" ? "awakens" : "xxnforlater"}`);
+  text = text.replace(/xxnvekke(r|t)?(?!\p{L})/gu, (m, k, at, all) => k === "t" ? "awakened" : k === "r" && /(?:(?<!\p{L})(?:he|she|it|someone|somebody|everyone|everybody|nobody|no one)|\p{Lu}\p{L}+) $/u.test(all.slice(0, at)) && !/(?:(?<!\p{L})(?:will|did|do|does|can|could|should|must|would|may|not)|['’]t) (?:\p{L}+ ){1,2}$/iu.test(all.slice(0, at)) ? "awakens" : "awaken")
+    .replace(/(?<!\p{L})(awakens?|awakened) you(?=\s*(?:[.,;!?]|$)| (?:up|at|in|now|today|tomorrow|tonight|again|when|if|because)(?!\p{L}))/giu, "$1 xxsmedu");
+  if (!/xxn(?:forlat|vekke|leve|jakte|slo)|abandon|xxsmečaskkii|(?<!\p{L})(?:hit|hug|awaken)(?!\p{L})/u.test(text)) return text;
+  text = text.replace(/(?<!\p{L})(?:am|is|are|['’]m|['’]s|['’]re) (not )?going to (?=xxnjakte)/gu, (m, n) => ` will ${n || ""}`).replace(/ {2,}/g, " ");
+  text = text.replace(/(?<!\p{L})abandon(?= (?:an?|the|my|your|his|her|our|their|this|that|these|those|any|some|me|you|him|us|them|it)(?!\p{L})| xxsme)/gu, "forsake")
+    .replace(/((?<!\p{L})(?:nobody|no one) (?:wants?|wanted) to) (hug|hit|awaken|xxnslo|xxsmečaskkii)(?: (you)(?=\s*(?:[.,;!?]|$)))?(?!\p{L})/giu, (m, a, v, you) => `${a} xxsme${v.toLowerCase() === "hug" ? "salastit" : /^aw/i.test(v) ? "boktit" : "časkit"}${you ? " xxsmedu" : ""}`);
+  return text.replace(ENL_SI, (m, a, v, you) => /^(?:can|could|should|must|may|would|shall)/iu.test(a) && !/^(?:hit|xxnslo)$/i.test(v) ? m : `${a} ${ENL_SI_V[v.toLowerCase()]}${you ? " xxsmedu" : ""}`);
+}
+function enlDidLeave(text) {
+  if (!/(?<!\p{L})did(?:n['’]t)?(?!\p{L})/iu.test(text) || !/(?<!\p{L})(?:wake|leave)(?!\p{L})/iu.test(text)) return text;
+  return text.replace(ENL_DID_WAKE, (m, a, o) => `${a}xxvbawaken ${/^you$/i.test(o) ? "xxsmedu" : o}`)
+    .replace(ENL_DID_MSG, (m, a, q, d, n) => `${a}abandon ${d} ${n} xxsme${{ you: "dutnje", me: "munnje", him: "sutnje", her: "sutnje", us: "midjiide", them: "sidjiide" }[q.toLowerCase()]}`)
+    .replace(ENL_DID_LEAVE, "$1abandon ").replace(/(?<=(?<!\p{L})abandon )you(?!\p{L})/giu, "xxsmedu").replace(/(?<!\p{L})(abandon (?:the|my|your|his|her|our|a) \p{Ll}+) open(?!\p{L})/giu, "$1 xxsmerabas");
+}
+function lauseEnTranslateK(text, choice) {
+  { const k = lauseKeep(text, "en"); if (k) { const x = lauseEnTranslateK(k[0], choice); return typeof x === "string" ? lauseUnkeep(x, k[1]) : x; } }
+  { const q = lauseQuoteParts(text, (s) => lauseEnTranslateK(s, choice)); if (q) return q; }
+  // I'm happy it's over / it works: väliin that; It's over = Dat lea nohkan; trash can on roskakori (B170-364)
+  { const o = /^(\s*)it(?:['’]s| is) (?:all )?over(\s*[.!]*\s*)$/iu.exec(String(text || "")); if (o) return `${o[1]}Dat lea nohkan${o[2]}`;
+    const g = /^(\s*)I(?:['’]m| am) (?:so |very |really |just )?(?:glad|happy) (?:that )?it was(?:n['’]t| not) me(\s*[.!]*\s*)$/iu.exec(String(text || "")); if (g) return `${g[1]}Mun lean ilus go dat in lean mun${g[2]}`; }
+  text = String(text || "").replace(/(?<!\p{L})(trash|garbage) (can|bin)(s?)(?!\p{L})(?= (?:is|was|are|were|in|on|by|near|next|behind|outside)(?!\p{L})|\s*[.,!?]|\s*$)/giu, "rubbish bin$3")
+    .replace(/^(\s*I(?:['’]m| am) (?:so |very |really |just )?(?:glad|happy)) (?:it['’]s|it is) (?=\p{L})/iu, "$1 that it is ").replace(/^(\s*I(?:['’]m| am) (?:so |very |really |just )?(?:glad|happy)) (?=(?:it|he|she|we|you|they) (?!(?:is|are|was|were)(?:n['’]t| not)?(?!\p{L}))\p{L}+)/iu, "$1 that ");
+  // at 2:30 pm = diibmu 14:30
+  text = String(text || "").replace(/(?<=(?:^|\P{L})(?:at|by|until|till|before|after|from|to|around|about) )(1[0-2]|[1-9])(:[0-5]\d)? ?([ap])\.?m\b(?:\.(?=\s+\p{Ll}))?/giu, (m, h, mi, x) => `${(Number(h) % 12) + (/p/i.test(x) ? 12 : 0)}${mi || ":00"}`);
   text = lauseUncaps(text, "en");
+  // Who did this to you? = Gii dagai dán dutnje?
+  { const q = /^(\s*)who did (this|that|it) to (me|you|him|her|us|them)(\s*[?!.]*\s*)$/iu.exec(text);
+    if (q) return `${q[1]}Gii dagai ${/^this$/i.test(q[2]) ? "dán" : "dan"} ${{ me: "munnje", you: "dutnje", him: "sutnje", her: "sutnje", us: "midjiide", them: "sidjiide" }[q[3].toLowerCase()]}${q[4]}`; }
+  { const x = nblAlku(text, true, (s) => lauseEnTranslate(s, choice)); if (x) return x; }
+  // B170-371: lyhyet vastaukset; And then he left = Ja de son vulggii
+  { const s = String(text || ""), k = /^(\s*)(no thanks|yes and no|hope and faith|(but )?it (?:doesn't|does not|doesn’t) matter)(\s*[.!]*\s*)$/iu.exec(s);
+    if (k) return k[1] + (k[3] ? "Muhto ii daga maidege" : /^it/i.test(k[2]) ? "Ii daga maidege" : /^no/i.test(k[2]) ? "Ii giitu" : /^yes/i.test(k[2]) ? "Juo ja ii" : "Doaivva ja osku") + k[4];
+    const t = /^(\s*)and then ((?:I|you|he|she|we|they) \p{L}+(?: [^,.!?;:]+)?[.!]*\s*)$/iu.exec(s), r = t ? lauseEnTranslate(t[2][0].toUpperCase() + t[2].slice(1), choice) : "";
+    if (typeof r === "string" && r) return `${t[1]}Ja de ${r[0].toLowerCase()}${r.slice(1)}`; }
+  text = enlDidLeave(text);
+  { const x = enlPluralQ(text, choice) || enlDidAdv(text, choice); if (x) return x; }
   // At least we were warm = Goit mii leimmet lieggasat: loppulause käännetään itsenäisenä
   const al = /^(\s*)at least,? ((?:we|they|you|i) (?:am|are|was|were|have|had|can|could|know|knew|got|tried) .+)$/isu.lex(String(text || ""));
   if (al && !/[.!?].*\p{L}/su.ltx(al[2])) { const x = lauseEnTranslate(al[2][0].toUpperCase() + al[2].slice(1), choice); if (typeof x === "string" && x) return `${al[1]}Goit ${x[0].toLowerCase()}${x.slice(1)}`; }
-  let r = nblPolish(lauseEnTranslateE(enlEveryday(text), choice), text);
+  const fut = NBL_READ_FUT;
+  NBL_READ_FUT = /(?<!\p{L})i(?:['’]ll| will| shall| can| could| may| might| must| should| would|(?: am|['’]m)(?: \p{L}+)? (?:going to|gonna))(?: \p{L}+)? read(?!\p{L})/iu.test(String(text || ""));
+  let r; try { r = nblPolish(lauseEnTranslateE(enlStandIn(enlEveryday(text)), choice), text); } finally { NBL_READ_FUT = fut; }
   if (typeof r !== "string") return r;
   // We are late = Mii leat maŋŋit: adverbi myös monikossa, kuten suomessa ja norjassa (ei maŋŋidat)
   if (/\blate\b/i.ltx(String(text))) r = r.lrp(/(?<!\p{L})(m|M)aŋŋidat(?=\s*(?:[.,;!?]|$)| (?:odne|ihttin|ikte|fas|dál)(?!\p{L}))/gu, "$1aŋŋit");
@@ -1164,7 +1274,7 @@ function lauseEnTranslateE(text, choice) {
   text = String(text || "").lrp(/^(\s*(?:is|are|was|were) (?:the|my|your|his|her|our|their|it|this|that) ?(?:\p{L}+ )?)cold(?=\s*\?)/iu, "$1xxnkald").lrp(/^(\s*(?:is (?:it|this|that)|(?:it|this|that) is|it's) )fish soup(?=\s*[.!?]*\s*$)/iu, "$1xxsmeguollemálli");
   text = text.lrp(/(?<!\p{L})((?:like|likes|liked|love|loves|loved) )?((?:eat|eats|ate|eating|make|makes|made|making|cook|cooks|cooked|cooking|want|wants|buy|bought) )?((?:the|some|a) )?fish soup(?!\p{L})/giu, (m, l, v, d) => `${l || ""}${v || ""}${l || v ? "" : d || ""}xxsmeguollem${l && !v ? "állái" : v ? "áli" : "álli"}`);  // I like fish soup = Mun liikon guollemállái (oli guollái máli)
   // Happy New Year to everyone! = Buorre ođđa jahki buohkaide! (oli Ilolaš New-Year; kuten norjassa ja suomessa)
-  { const g = /^(\s*)(happy new year|merry christmas)(?: to (everyone|everybody|all|you all|all of you|you))(\s*[.!]*\s*)$/iu.lex(text); if (g) return `${g[1]}${/^m/i.ltx(g[2]) ? "Buorit juovllat" : "Buorre ođđa jahki"} ${/^you$/i.ltx(g[3]) ? "dutnje" : "buohkaide"}${g[4]}`; }
+  { const g = /^(\s*)(happy new year|merry christmas)(?: to (everyone|everybody|all|you all|all of you|you))(\s*[.!]*\s*)$/iu.lex(text); if (g) return `${g[1]}${/^m/i.ltx(g[2]) ? "Buorit juovllat" : "Buori ođđa jagi"} ${/^you$/i.ltx(g[3]) ? "dutnje" : "buohkaide"}${g[4]}`; }
   // See you on Friday! = Oaidnalit bearjadaga (kuten Nähdään; ei "näin sinut")
   text = String(text || "").lrp(/^(\s*)see you(?=\s+(?:on|at|in|next|the day after|this|there|here|xxsme))/iu, "$1xxsmeOaidnalit");
   // It costs five euros = Máksá vihtta euro (tekijä it, ei viisi euroa: oli mákset); This costs = Dát máksá
@@ -1359,7 +1469,8 @@ function senTags(tok) {
   SEN_CACHE.set(key, res); return res;
 }
 const sen3sg = (w) => /^(have)$/.ltx(w) ? "has" : /^(be)$/.ltx(w) ? "is" : /^(do|go)$/.ltx(w) ? w + "es" : /(s|sh|ch|x|z|o)$/.ltx(w) ? w + "es" : /[^aeiou]y$/.ltx(w) ? w.slice(0, -1) + "ies" : w + "s";
-const senPast = (w) => /^\[/.ltx(w) ? w : ENL_PAST[w] || (/e$/.ltx(w) ? w + "d" : /[^aeiou]y$/.ltx(w) ? w.slice(0, -1) + "ied" : w + "ed");
+const SEN_KAHDENNA = /^(stop|plan|ski[dp]|hug|drop|chat|slip|drag|chop|nod|fit|trap|wrap|rub|beg|clap|grab|step|tap|trip|rob|pat|pin|plug|shop|snap|spot|stir|strip|sip|hop|jog|knit|scrub|whip|zip|admit|regret|permit|occur|prefer|refer|equip|control|commit)$/;
+const senPast = (w) => /^\[/.ltx(w) ? w : ENL_PAST[w] || ({ __proto__: null, awake: "awoke", arise: "arose" })[w] || (SEN_KAHDENNA.ltx(w) ? w + w[w.length - 1] + "ed" : /e$/.ltx(w) ? w + "d" : /[^aeiou]y$/.ltx(w) ? w.slice(0, -1) + "ied" : w + "ed");
 const senPP = (w) => /^\[/.ltx(w) ? w : ENL_PPART[w] || senPast(w);
 function senVerb(gloss, tense, person) {
   const g = String(gloss || "").lrp(/^to /, "").trim(), [w, ...rest] = g.split(" "), r = rest.length ? " " + rest.join(" ") : "";
@@ -1373,7 +1484,9 @@ function senVerb(gloss, tense, person) {
 }
 const SEN_NO_PL = /^((every|some|any|no)(one|body|thing)|nothing|who|what|which|whom|whose|he|she|it|they|we|you|i|me|him|her|us|them|this|that|these|those|all|both|each|none)$/i;
 const SEN_ON_PL = /(?:^|[ -])(?:parents|siblings|twins|clothes|bedclothes|trousers|pants|jeans|tights|(?:sun|eye)?glasses|scissors|muscles|lungs|kidneys|intestines|genitals|festivities|memoirs|measles|sports|salts|grasses|openings|morals|alms|people|children|men|women|feet|teeth)$/i;  // valmiiksi monikossa (vánhemat = parents; B170-227)
-const senPlural = (g) => { if (SEN_NO_PL.test(String(g).trim()) || SEN_ON_PL.test(String(g).trim()) || /ly$/.ltx(String(g).trim())) return g; const [w, ...r] = String(g).split(" "); const last = r.length ? r.pop() : w; const pl = ({ __proto__: null, man: "men", woman: "women", child: "children", person: "people", foot: "feet", tooth: "teeth", mouse: "mice", goose: "geese", reindeer: "reindeer", sheep: "sheep", fish: "fish", knife: "knives", wife: "wives", wolf: "wolves", life: "lives", leaf: "leaves" })[last] || (/(s|sh|ch|x|z)$/.ltx(last) ? last + "es" : /[^aeiou]y$/.ltx(last) ? last.slice(0, -1) + "ies" : last + "s"); return r.length || w !== last ? [w, ...r, pl].join(" ") : pl; };
+const senPlural = (g) => { if (/(?:relatives|meetings|goods|stairs|statistics|friends|countries|barracks|data|smallpox|only|quite|always|either|often|together|instead|of|may|sth|underwear)$/.ltx(String(g).trim())) return g; if (/^(many|most|plenty)$/.ltx(String(g).trim())) return g;
+  { const c = /^(.*?)(child|[^hr]man|half|grown|young)$/.lex(String(g).trim()); if (c && !/(shaman|ottoman)$/.ltx(g)) return c[1] + ({ child: "children", half: "halves", grown: "grown-ups", young: "young people" }[c[2]] || c[2].slice(0, 1) + "men"); }
+  if (SEN_NO_PL.test(String(g).trim()) || SEN_ON_PL.test(String(g).trim()) || /ly$/.ltx(String(g).trim())) return g; const [w, ...r] = String(g).split(" "); const last = r.length ? r.pop() : w; const pl = ({ __proto__: null, man: "men", woman: "women", child: "children", person: "people", foot: "feet", tooth: "teeth", mouse: "mice", goose: "geese", reindeer: "reindeer", sheep: "sheep", fish: "fish", knife: "knives", wife: "wives", wolf: "wolves", life: "lives", leaf: "leaves" })[last] || (/(s|sh|ch|x|z)$/.ltx(last) ? last + "es" : /[^aeiou]y$/.ltx(last) ? last.slice(0, -1) + "ies" : last + "s"); return r.length || w !== last ? [w, ...r, pl].join(" ") : pl; };
 // Saamen sanalle, jolla ei ole englanninkielistä merkitystä: englannin Wiktionaryn käännöstaulukot takaperin,
 // suoraan (se) tai sanakirjan norjankielisen merkityksen kautta (nb); molemmat ihmisten tekemiä
 let SEN_REV = null;
@@ -2565,6 +2678,731 @@ function senOwner(toks, i) {
 }
 // Pienet korjaukset valmiiseen lauseeseen: jokainen ehto katsoo saamen sanat ja koskee vain yhtä rakennetta. Jos käyttäjä on
 // vaihtanut sanan, teksti ei täsmää eikä mikään muutu.
+// Saamesta: relatiivilause ennen pääverbiä, muohttii verbinä, vuosiluku, buot + superlatiivi … (B170-305–309)
+function sentLoppu(text) {
+  const K = (sent?.toks || []).filter((t) => t.clean || t.punct), L = settings.lang; if (settings.ocrFrom !== "sme" || !K.length || !/^(fin|nob|eng)$/.ltx(L) || K.some((t) => t.fixed)) return text;
+  const w = K.map((t) => String(t.clean || "").toLowerCase()), tg = (k) => String(K[k]?.tg || ""), pun = (k) => String(K[k]?.punct || ""), fi = L === "fin", nb = L === "nob", en = L === "eng", B = "(?<!\\p{L})", E = "(?!\\p{L})";
+  const F = (k, c) => { const x = K[k]?.ctx?.f?.[c]; return String((Array.isArray(x) ? x[0] : x) || "").split(/ ?\/ ?/)[0]; };
+  const up = (a, b) => (/^\p{Lu}/u.ltx(a) ? b.charAt(0).toUpperCase() + b.slice(1) : b);
+  const R = (re, to) => { text = text.lrp(new RegExp(re, "iu"), (...a) => up(a[0], typeof to === "function" ? to(...a) : to.lrp(/\$(\d)/g, (m, d) => a[+d] || ""))); };
+  // Viessu, mas mun orun, lea boaris = Talo, jossa minä asun, on vanha
+  const c1 = K.findIndex((t, k) => pun(k) === ","), c2 = c1 < 0 ? -1 : K.findIndex((t, k) => k > c1 && pun(k) === ",");
+  if (c1 >= 0 && c1 < 3 && c2 > c1 && /^PR\./.ltx(tg(c1 + 1)) | /^(gos|gosa|mas|man|mii|gii|guhte|geat|mat|geas|mainna)$/.ltx(w[c1 + 1]) && /^N\.(Sg|Pl)\.Nom/.ltx(tg(c1)) && /^(lea|lei|leat|ledje|ii|eai)$/.ltx(w[c2 + 1] || "")) {
+    const p = text.split(", ");
+    if (p.length === 3) {
+      const loc = /^(mas|gos)$/.ltx(w[c1 + 1]), orr = K.slice(c1 + 2, c2 + 1).some((t) => (t.ctx?.lemma || t.lemma) === "orrut"), sg = /^N\.Sg/.ltx(tg(c1)), last = K.length - 1, adj = /^A\.Sg\.Nom/.ltx(tg(last)) && last === c2 + 2;
+      if (fi) {
+        p[1] = p[1].lrp(/^kuka(?!\p{L})/u, "joka").lrp(/^ketkä(?!\p{L})/u, "jotka");
+        if (loc) p[1] = p[1].lrp(/^missä(?!\p{L})/u, "jossa");
+        if ((loc || w.slice(c1, c2 + 1).some((x) => /^(dáppe|doppe)$/.ltx(x))) && orr) p[1] = p[1].lrp(/(?<!\p{L})ole(n|t|mme|tte)(?!\p{L})/u, "asu$1").lrp(/(?<!\p{L})on(?=\s*$| täällä| siellä)/u, "asuu").lrp(/(?<!\p{L})ovat(?=\s*$| täällä| siellä)/u, "asuvat").lrp(/(?<!\p{L})oli(n|t|mme|tte|vat)?(?=\s*$| täällä| siellä)/u, (m, e) => `asui${e || ""}`);
+        const a = F(last, "Sg+Par"), n = F(last, "Sg+Nom"); if (sg && adj && a && n) p[2] = p[2].lrp(new RegExp(`(?<= )${a}(?=\\s*[.!?]*\\s*$)`, "u"), n);
+      } else if (nb) {
+        if (c1 === 0) { const d = F(0, sg ? "Sg+Def" : "Pl+Def"), i = F(0, sg ? "Sg+Indef" : "Pl+Indef"); if (d && i && p[0].toLowerCase() === i.toLowerCase()) p[0] = up(p[0], d); }
+        if (loc) p[1] = p[1].lrp(/^(?:som|hvor|der) /u, "der "); if (orr) p[1] = p[1].lrp(/(?<!\p{L})er(?=\s*$| her| der)/u, "bor").lrp(/(?<!\p{L})var(?=\s*$| her| der)/u, "bodde");
+        p[2] = p[2].lrp(/^(?:det|han|hun|de) (er|var)(?!\p{L})/u, "$1");
+        if (sg && (adj || /^A\.Sg\.Nom/.ltx(tg(last)) && last === c2 + 3 && w[c2 + 1] === "ii")) { const neu = /et$/.ltx(F(c1, "Sg+Def")), a = F(last, neu ? "Neu" : "Pos"), o = F(last, neu ? "Pos" : "Neu"); if (a && o) p[2] = p[2].lrp(new RegExp(`(?<= )${o}(?=\\s*[.!?]*\\s*$)`, "u"), a); }
+      } else {
+        if (loc) p[1] = p[1].lrp(/^(?:what|which|where|that) /u, "where "); else p[1] = p[1].lrp(/^what /u, "which ");
+        p[2] = p[2].lrp(/^(?:he|she|it|they) (is|was|are|were|isn't|wasn't|aren't|weren't)(?!\p{L})/u, "$1");
+      }
+      text = p.join(", ");
+    }
+  }
+  // Ikte muohttii = Eilen satoi lunta (ei muohtti-sanan illatiivi, kun lauseessa ei ole muuta verbiä)
+  { const k = w.indexOf("muohttii"); if (k >= 0) { let a = k, b = k; while (a > 0 && !pun(a - 1) && !/^(ja|muhto|dahje|ahte|go|jus)$/.ltx(w[a - 1])) a--; while (b < K.length - 1 && !pun(b) && !/^(ja|muhto|dahje)$/.ltx(w[b + 1])) b++;
+    if (!K.some((t, q) => q !== k && q >= a && q <= b && /^[VL]\./.ltx(tg(q))) && !/^A\./.ltx(tg(k - 1))) {
+      const sub = /^(go|jus|ahte|dasgo|vaikko|maŋŋel)$/.ltx(w[a]) || a > 0 && /^(go|jus|ahte)$/.ltx(w[a - 1]);
+      if (fi) { R(`${B}lumipyryyn${E}`, "satoi lunta"); R(`${B}satoi lunta (paljon|vähän)${E}`, "satoi $1 lunta"); }
+      else if (nb) R(`${B}(?:til|i|på) snøværet${E}`, sub || a === k ? "det snødde" : "snødde det");
+      else { R(`${B}to that snowy weather${E}`, "that it snowed"); R(`${B}(?:to|into|in) (?:the )?snowy weather${E}`, "it snowed"); R(`${B}it snowed a lot of (?=yesterday|today)`, "it snowed a lot "); }
+    } } }
+  // riegádin jagi 1975 = synnyin vuonna 1975; jagi 1995 rájes = vuodesta 1995 lähtien
+  w.forEach((x, k) => {
+    if (x !== "jagi" || !/^(1[0-9]|20)\d\d$/.ltx(w[k + 1] || "")) return;
+    const y = w[k + 1], n = K[k + 2];
+    if (n && !pun(k + 1) && w[k + 2] === "rájes") { if (fi) R(`${B}vuoden ${y} asti${E}`, `vuodesta ${y} lähtien`); else if (nb) R(`${B}år ${y} fra${E}`, `siden ${y}`); else R(`${B}(?:the )?year (?:from )?${y}(?: from)?`, `since ${y}`), R(`from ${y}`, `since ${y}`), R(`(?:the )?year (?=since ${y})`, ""); return; }
+    if (n && !pun(k + 1) && /^(N|A|Po|PD|PR)\b/.ltx(tg(k + 2)) && !/^N\.(Sg|Pl)\.(Loc|Ill|Com|Ess)/.ltx(tg(k + 2)) || n && !pun(k + 1) && n.ctx?.pos === "Po") return;
+    if (fi) R(`${B}vuoden ${y}(?!\\d)`, `vuonna ${y}`); else if (nb) { R(`${B}år ${y}(?!\\d)`, `i ${y}`); if (!k) R(`^i ${y} (jeg|du|han|hun|vi|dere|de) (\\p{Ll}+)`, (m, s, v) => `i ${y} ${v} ${s}`); } else R(`${B}(?:the )?year ${y}(?!\\d)`, `in ${y}`);
+  });
+  if (nb && w.some((x) => /^riegád(in|it|ii|eimmet|eiddet|edje)$/.ltx(x))) R(`${B}fødtes${E}`, "ble født");
+  // buot nuoramus = kaikkein nuorin, aller yngst, the youngest of all
+  w.forEach((x, k) => { if (x !== "buot" || !/(mus|musat|moš)$/.ltx(w[k + 1] || "") || !/^A\./.ltx(tg(k + 1))) return;
+    if (fi) R(`${B}kaikki (?=\\p{Ll}+(?:in|immat|as|haat)${E})`, "kaikkein "); else if (nb) R(`${B}all(?:e|t)? (?=\\p{Ll}+st)`, "aller "); else if (k + 1 === K.length - 1 || pun(k + 1)) R(`${B}all the (\\p{Ll}+(?:st|most \\p{Ll}+))${E}`, "the $1 of all"); else R(`${B}all the (?=\\p{Ll}+st )`, "the very "); });
+  // Son šattai oahpaheaddjin = ble lærer, became a teacher
+  { const k = w.findIndex((x, q) => /^N\.Ess/.ltx(tg(q)) && (K[q - 1]?.ctx?.lemma || K[q - 1]?.lemma) === "šaddat"); if (k > 0) { if (nb) R(`${B}(ble|blir|blitt) som ${E}`.lrp(/\(\?!\\p\{L\}\)$/, ""), "$1 "); if (en) R(`${B}(became|become|becomes) as (?=an? )`, "$1 "); } }
+  // Geas lea čoavdda? = Kenellä on avain? / Hvem har nøkkelen? / Who has the key?
+  if (w[0] === "geas" && /^(lea|lei|leat|ledje)$/.ltx(w[1] || "") && /^N\.(Sg|Pl)\.Nom/.ltx(tg(2)) && K.length === 3) {
+    if (fi) R("^kenessä ", "kenellä "); else if (en) R("^the who (has|have|had) (?:an? )?(?=\\p{Ll})", (m, v) => `who ${/had/i.ltx(v) ? "had" : "has"} ${w[2] === "čoavdda" ? "the " : /^N\.Pl/.ltx(tg(2)) || SEN_MASS.test(F(2, "Sg") || "") ? "" : m.lmx(/ an? $/i) ? m.lmx(/ (an?) $/i)[1] + " " : "a "}`);
+    else R("^hvem (er|var) (?:det )?(\\p{Ll}+)", (m, v, n) => `hvem ${v === "er" ? "har" : "hadde"} ${/^N\.Sg/.ltx(tg(2)) ? (F(2, "Sg+Def") || n) : n}`);
+  }
+  if (w[0] === "man" && /^guhkk/.ltx(w[1] || "") && K.length <= 4 && w.some((x) => /^(don|son|dii)$/.ltx(x))) { if (en) R("^how long (?=(are|is|were|was) (?:you|he|she|they))", "how tall "); if (nb) R("^hvor lang (du|han|hun) (er|var)", "hvor høy $2 $1"); }
+  // Gávccis bohte = Kahdeksan ihmistä tuli (kokoava lukusana)
+  { const N = { __proto__: null, golmmas: "kolme", njealjis: "neljä", "viđas": "viisi", "guđas": "kuusi", "čiežas": "seitsemän", "gávccis": "kahdeksan", ovccis: "yhdeksän", logis: "kymmenen" }[w[0]];
+    if (N && /^V\.(Prs|Prt)\.Pl3/.ltx(tg(1))) { if (fi) R("^\\p{L}+ss[aä] (\\p{Ll}+)v[aä]t" + E, (m, v) => `${N} ihmistä ${/Prt/.ltx(tg(1)) ? v : senPltFi(v + "vat", true)}`); if (nb) R("^i (\\p{Ll}+) de (\\p{Ll}+)", "$1 personer $2"); if (en) R("^(\\p{Ll}+) they (\\p{Ll}+)", "$1 people $2"); } }
+  return sentArki(text, K, w, tg, F, fi, nb, en);
+}
+// odottaa = odottamaan, juoda = juomaan (vain varmat tyypit)
+function sentMaan(v) {
+  const X = { __proto__: null, "tehdä": "tekemään", "työskennellä": "työskentelemään", kuunnella: "kuuntelemaan", juosta: "juoksemaan", "nähdä": "näkemään", "mennä": "menemään", tulla: "tulemaan", olla: "olemaan" }; if (X[v]) return X[v];
+  const m = /^(\p{L}+[aeiouyäö])([aä])$/u.exec(v) || /^(\p{L}*[aeiouyäö]{2})d([aä])$/u.exec(v); return m ? `${m[1]}m${m[2]}${m[2]}n` : "";
+}
+const sentIng = (b) => (/ie$/.ltx(b) ? b.slice(0, -2) + "ying" : /[^aeiouy]e$/.ltx(b) && !/^(be|see|flee)$/.ltx(b) ? b.slice(0, -1) + "ing" : /^(run|sit|swim|stop|get|put|cut|shop|begin|plan|set|win|hit|dig|chat)$/.ltx(b) ? b + b.slice(-1) + "ing" : b + "ing");
+const k0 = (w) => { const k = w.findIndex((x) => /^(mus|dus|sus|mis|dis|sis)$/.ltx(x)); return k > 0 && k < 4 && /^(lea|lei|ii)$/.ltx(w[k + 1] || "") ? k : -1; };
+// Saamesta: arkilauseita, joissa sanasta sanaan -käännös oli väärä (yötesti 1.1.)
+const SENT_PP = { __proto__: null, come: "come", become: "become", go: "gone", do: "done", be: "been", have: "had", get: "got", take: "taken", give: "given", see: "seen", eat: "eaten", drink: "drunk", buy: "bought", bring: "brought", think: "thought", say: "said", tell: "told", make: "made", leave: "left", read: "read", write: "written", speak: "spoken", know: "known", find: "found", sell: "sold", sleep: "slept", drive: "driven", run: "run", sit: "sat", stand: "stood", hear: "heard", meet: "met", pay: "paid", sing: "sung", swim: "swum", win: "won", lose: "lost", forget: "forgotten", begin: "begun", break: "broken", choose: "chosen", fall: "fallen", keep: "kept", put: "put", send: "sent", spend: "spent", understand: "understood", wear: "worn", build: "built", catch: "caught", cut: "cut", fly: "flown", hold: "held", feel: "felt", lie: "lain", sew: "sewn" };
+const sentPp = (v) => SENT_PP[v] || (/e$/.ltx(v) ? v + "d" : /[^aeiou]y$/.ltx(v) ? v.slice(0, -1) + "ied" : SEN_KAHDENNA.ltx(v) ? v + v[v.length - 1] + "ed" : v + "ed");
+function sentArki(text, K, w, tg, F, fi, nb, en) {
+  const B = "(?<!\\p{L})", E = "(?!\\p{L})", lem = (k) => K[k]?.ctx?.lemma || K[k]?.lemma || "", pun = (k) => String(K[k]?.punct || ""), n = K.length;
+  const up = (a, b) => (/^\p{Lu}/u.ltx(a) ? b.charAt(0).toUpperCase() + b.slice(1) : b);
+  const R = (re, to) => { text = text.lrp(new RegExp(re, "iu"), (...a) => up(a[0], typeof to === "function" ? to(...a) : to.lrp(/\$(\d)/g, (m, d) => a[+d] || ""))); };
+  const P3 = { __proto__: null, mu: 0, du: 1, su: 2, min: 3, din: 4, sin: 5 }, NE = { __proto__: null, in: 0, it: 1, ii: 2, eat: 3, ehpet: 4, eai: 5 };
+  // In mun ge = En minäkään / Me neither
+  if (n === 3 && w[2] === "ge" && w[0] in NE && /^(mun|don|son|mii|dii|sii)$/.ltx(w[1])) {
+    const k = NE[w[0]], z = /[.!?]*\s*$/.lex(text)[0];
+    if (fi) return ["En minäkään", "Et sinäkään", "Ei hänkään", "Emme mekään", "Ette tekään", "Eivät hekään"][k] + z;
+    if (en) return ["Me neither", "Neither do you", "Neither does he", "Neither do we", "Neither do you", "Neither do they"][k] + z;
+  }
+  // B170-317: arkisanontoja saamesta
+  const whole = w.join(" "), end = /\s*[.!?]*\s*$/.lex(text)[0];
+  if (n === 1 && /^čohkkán$/.ltx(whole) && /!/.ltx(end)) return (fi ? "Istu" : nb ? "Sitt" : "Sit down") + end;
+  if (en && /^(in|it|ii|eat|ehpet|eai) goassege$/.ltx(whole)) return "Never" + end;
+  if (en && whole === "ii mihkkege") return "Nothing" + end;
+  if (nb && whole === "ii mihkkege") return "Ingenting" + end;
+  if (en && /^mat (dat|dát|dan|dat) leat$/.ltx(whole)) return (w[1] === "dát" ? "What are these" : "What are they") + end;
+  if (en && /^geat (sii|dat) leat$/.ltx(whole)) return "Who are they" + end;
+  if (en && /^geat dát leat$/.ltx(whole)) return "Who are these" + end;
+  if (en && w[0] === "dat" && w[1] === "leat" && /\.Pl\.Nom/.ltx(tg(n - 1))) R("^that are ", "They are ");
+  if (en && w[0] === "dát" && w[1] === "leat" && /\.Pl\.Nom/.ltx(tg(n - 1))) R("^this are ", "These are ");
+  if (en && /^(ale|allet|ii|in|it|eat|eai|ehpet|alde|allot)$/.ltx(w[0]) && w[n - 1] === "vel") R(`${B}still(?=\\s*[.!?]*\\s*$)`, "yet");
+  // Dat máksá guhtta kruvnnu = It costs six kroner
+  if (en && w.some((x) => /^(máksá|mávssii|mákset)$/.ltx(x)) && w.some((x) => /^(kruvnnu|kruvdnu|euro|ruvnnu)/.ltx(x)) && !/^(mun|don|son|mii|dii|sii)$/.ltx(w[0])) { R(`${B}pays${E}`, "costs"); R(`${B}paid${E}`, "cost"); R(`(?<=\\p{L} )crowns?(?=\\s*[.!?]*\\s*$)`, w.includes("okta") ? "krone" : "kroner"); if (w[0] === "dat") R("^that (?=cost)", "It "); }
+  if (nb || en) w.forEach((x, k) => {
+    // Bija uvssa gitta = Lukk døra / Close the door
+    if (/^gitta$/.ltx(x) && /^(bija|bidjet|bidjat|dagat|daga|dahkat)$/.ltx(w[k - 2] || "") && /^(uvssa|láse|uvssaid|lásiid)$/.ltx(w[k - 1])) {
+      const o = { uvssa: ["døra", "the door"], "láse": ["vinduet", "the window"], uvssaid: ["dørene", "the doors"], "lásiid": ["vinduene", "the windows"] }[w[k - 1]];
+      if (nb) R(`(?<v>sett|lag|gjør|å sette|sette|å gjøre) (?:døren?|dør|døra|dørene|dører|glass(?:et|ene)?|vindu(?:et|ene|er)?) (?:fast|stengt)${E}`, (...a) => (/^å /i.ltx(a[0]) ? "å lukke " : /^sette/i.ltx(a[0]) ? "lukke " : "lukk ") + o[0]);
+      if (en) R(`${B}(?:put|make|do) (?:the )?(?:doors?|glass(?:es)?|windows?) solidly${E}`, "close " + o[1]);
+    }
+  });
+  // Mu áhkku lea jápmán = er død
+  if (nb && w.includes("jápmán")) { R(`${B}har dødd${E}`, "er død"); R(`${B}hadde dødd${E}`, "var død"); }
+  if (nb) R(`${B}dradd${E}`, "dratt");
+  // Oasttášin = I would buy
+  if (en && w.some((x) => /^oasttáš/.ltx(x))) R(`${B}(I|you|he|she|it|we|they) buy${E}`, "$1 would buy");
+  // Livččetgo (don) boahtán = Ville du ha kommet / Would you have come
+  if ((nb || en) && /^livčč\p{L}+go$/u.ltx(w[0])) {
+    const j = /^PP\.Nom/.ltx(tg(1)) ? 2 : 1, S = { n: ["jeg", "I"], t: ["du", "you"], i: ["han", "he"], m: ["vi", "we"], d: ["dere", "you"], e: ["de", "they"] }[/^livččen/.ltx(w[0]) ? "n" : /^livččet/.ltx(w[0]) ? "t" : /^livččii/.ltx(w[0]) ? "i" : /eimmet/.ltx(w[0]) ? "m" : /eiddet/.ltx(w[0]) ? "d" : "e"];
+    if (/^V\.PrfPrc/.ltx(tg(j)) || !tg(j) && /[áoe]n$/.ltx(w[j] || "")) {
+      if (nb) R(`^(?:har|hadde|er|ville)(?: (jeg|du|han|hun|vi|dere|de|dere to|vi to|de to))? (?!ha )(?=\\p{L})`, (m, p) => `Ville ${p || S[0]} ha `);
+      if (en) R(`^would be(?: (I|you|he|she|we|they))? to (\\p{L}+)`, (m, p, v) => `Would ${p || S[1]} have ${sentPp(v)}`);
+    }
+  }
+  // Boađášitgo = Would you come
+  if (en && /(?:šit|ššit|vččet)go$/.ltx(w[0]) && !/^PP\./.ltx(tg(1))) R("^would (?=(?!I |you |he |she |we |they |have |not )\\p{L})", "Would you ");
+  if ((fi || en) && w.includes("ovttage")) { R(`[\\uE000\\uE001\\[]*ovttage[\\uE000\\uE001\\]]*`, fi ? "yhtäkään" : "anyone"); if (en) R(`^((?:I|you|he|she|we|they) did(?:n't| not) \\p{L}+) anyone${E}`, "$1 anyone"); }
+  // Vielljan / Áhččán lea stuoris: tekijä, ei essiivi eikä genetiivi
+  if (n >= 3 && /^(lea|lei)$/.ltx(w[1]) && /^(áhčči|eadni|oabbá|viellja|áhkku|áddjá|bárdni|nieida|ustit)$/.ltx(lem(0)) && w[0] !== lem(0)) {
+    const ad = /^A\.Sg\.Nom/.ltx(tg(2)) && n === 3;
+    if (nb) { R(`^(\\p{L}+ (?:min|din|hans|hennes|mitt|ditt)) (er|var) det (?=\\p{L})`, "$1 $2 "); const a = F(2, "Neu"), b = F(2, "Pos"); if (ad && a && b && a !== b) R(`${B}${a}(?=\\s*[.!?]*\\s*$)`, b); }
+    if (fi && ad) { const a = F(2, "Sg+Par"), b = F(2, "Sg+Nom"); if (a && b && a !== b) R(`${B}${a}(?=\\s*[.!?]*\\s*$)`, b); }
+    if (en && /[tš]t$|[áa]t$/.ltx(w[0])) R("^(?!your |my |his |her )(father|mother|sister|brother|grandmother|grandfather|son|daughter|friend) (?=is |was )", "Your $1 ");
+  }
+  // Boađášiigo Biret = Would Biret come / Ville Biret komme; Oasttášitgo don = Would you buy / Ville du kjøpe
+  if (/(?:š|včč)(?:in|en|it|et|ii|eimmet|eiddet|edje)go$/.ltx(w[0])) {
+    const SU = "(\\p{Lu}\\p{Ll}+|I|you|he|she|we|they|jeg|du|han|hun|vi|dere|de)";
+    const RC = (re, to) => { text = text.lrp(new RegExp(re, "u"), to); };
+    if (en) { R("^buy (I|you|he|she|we|they)(?!\\p{L})", "Would $1 buy"); R("^would like (I|you|he|she|we|they)(?!\\p{L})", (m, x) => `Would ${x} like${/^V\.Inf/.ltx(tg(2)) ? " to" : ""}`); RC(`^([Ww])ould (?!be )(\\p{Ll}+) ${SU}(?!\\p{L})`, (m, q, v, x) => (/^(I|you|he|she|we|they|have|not)$/.ltx(v) ? m : `${q}ould ${x} ${v}`)); }
+    if (nb) { R("^vil gjerne (du|han|hun|dere|de)(?: ha)?(?!\\p{L})", (m, x) => `Vil ${x} gjerne${/^V\.Inf/.ltx(tg(2)) ? "" : " ha"}`); RC(`^([Vv])ille (\\p{Ll}+) ${SU}(?!\\p{L})`, (m, q, v, x) => (/^(jeg|du|han|hun|vi|dere|de|det|ha|ikke)$/.ltx(v) ? m : `${q}ille ${x} ${v}`)); }
+  }
+  if (/^livččiigo (?:dat )?(vejolaš|buorre)$/.ltx(whole)) { const v = w[n - 1] === "vejolaš"; return (fi ? `Olisiko ${v ? "mahdollista" : "hyvä"}` : nb ? `Ville det være ${v ? "mulig" : "bra"}` : `Would it be ${v ? "possible" : "good"}`) + end; }
+  // …, jus mus livččii áigi = if I had time (ei if I would have)
+  if (en) w.forEach((x, k) => { if (/^(jus|jos)$/.ltx(x) && /^(mus|dus|sus|mis|dis|sis)$/.ltx(w[k + 1] || "") && w[k + 2] === "livččii" && !/^V\.PrfPrc/.ltx(tg(k + 3)) && w[k + 3] !== "lean" && w[k + 3] !== "leamaš") R(`${B}if (I|you|he|she|we|they) would have${E}`, "if $1 had"); });
+  // Yötesti 1.1.: Mu váibada = Minua väsyttää / Jeg er trøtt / I am tired; Bovtte mu; Makkár dat lea oaidnit; Mo dat njaddá
+  const PX = { mu: ["minua", "jeg er", "I am", "minut", "meg", "me"], du: ["sinua", "du er", "you are", "sinut", "deg", "you"], su: ["häntä", "han er", "he is", "hänet", "ham", "him"], min: ["meitä", "vi er", "we are", "meidät", "oss", "us"], din: ["teitä", "dere er", "you are", "teidät", "dere", "you"], sin: ["heitä", "de er", "they are", "heidät", "dem", "them"] };
+  const Cp = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  if (n === 2 && /^váibada$/.ltx(w[1]) && PX[w[0]]) return Cp(fi ? `${PX[w[0]][0]} väsyttää` : nb ? `${PX[w[0]][1]} trøtt${/^(min|din|sin)$/.ltx(w[0]) ? "e" : ""}` : `${PX[w[0]][2]} tired`) + end;
+  if (/^(bovtte|boktet)$/.ltx(w[0]) && PX[w[1]]) {
+    if (fi) R(`^(herät\\p{L}+) (?:minun|sinun|hänen|meidän|teidän|heidän)${E}`, `$1 ${PX[w[1]][3]}`);
+    if (nb) R(`^vekk(?: (?:meg|deg|ham|hans|henne|min|mitt|oss|dere|dem))?${E}`, `vekk ${PX[w[1]][4]}`);
+    if (en) R(`^wake (?:up )?(?:my|me|your|you|his|him|our|us|their|them)${E}`, `wake ${PX[w[1]][5]} up`);
+  }
+  { const m = /^makkár (dat|dát|son|sii) (lea|leat|lei|ledje) oaidnit$/.lex(whole), S = m && { dat: ["se", "det", "it"], "dát": ["tämä", "dette", "this"], son: ["hän", "han", "he"], sii: ["he", "de", "they"] }[m[1]], pt = m && /^lei|^ledje/.ltx(m[2]), pl = m && m[1] === "sii";
+    if (m) return (fi ? `Miltä ${S[0]} ${pt ? (pl ? "näyttivät" : "näytti") : pl ? "näyttävät" : "näyttää"}` : nb ? `Hvordan ${pt ? "så" : "ser"} ${S[1]} ut` : `What ${pt ? "did" : pl ? "do" : "does"} ${S[2]} look like`) + end; }
+  { const m = /^mo (dat|dát|biebmu|gáfe|guolli|biergu) njaddá$/.lex(whole); if (m) {
+    const S = { dat: ["se", "det", "it"], "dát": ["tämä", "dette", "this"], biebmu: ["ruoka", "maten", "the food"], "gáfe": ["kahvi", "kaffen", "the coffee"], guolli: ["kala", "fisken", "the fish"], biergu: ["liha", "kjøttet", "the meat"] }[m[1]];
+    return (fi ? `Miltä ${S[0]} maistuu` : nb ? `Hvordan smaker ${S[1]}` : `What does ${S[2]} taste like`) + end; } }
+  // Lean čeavlái dus = ylpeä sinusta / stolt av deg / proud of you (nimen tai pronominin lokatiivi)
+  { const k = w.findIndex((x) => /^(čeavlái|čeavlát)$/.ltx(x)), L = { __proto__: null, mus: ["minusta", "meg", "me"], dus: ["sinusta", "deg", "you"], sus: ["hänestä", "ham", "him"], mis: ["meistä", "oss", "us"], dis: ["teistä", "dere", "you"], sis: ["heistä", "dem", "them"] }[w[k + 1] || ""];
+    if (k >= 0 && L) { if (fi) R(`${B}(?:ylimieliset|ylimielinen|ylpeät|ylpeä) (?:minulla|sinulla|hänellä|meillä|teillä|heillä)${E}`, `ylpe${w[k] === "čeavlát" ? "itä" : "ä"} ${L[0]}`); if (nb) R(`${B}stolte? hos (?:meg|deg|ham|henne|oss|dere|dem)${E}`, (m) => m.lrp(/ hos .+/, ` av ${L[1]}`)); if (en) R(`${B}proud (?:of )?(?:at |in |on )?(?:me|you|him|her|us|them)${E}`, `proud of ${L[2]}`); } }
+  // Lea galmmas ja bieggá = On kylmä ja tuulee / og det blåser / cold and windy
+  if (w.some((x) => /^(bieggá|biekkai)$/.ltx(x))) { if (fi) { R(`${B}puhaltaa(?=\\s*[.!?]*\\s*$)`, "tuulee"); R(`${B}puhalsi(?=\\s*[.!?]*\\s*$)`, "tuuli"); } if (nb) R(` og (blåser|blåste) det${E}`, " og det $1"); if (en) { R(`^it (is|was) (?:a )?(\\p{L}+) and (?:blows|blew)(?=\\s*[.!?]*\\s*$)`, "it $1 $2 and windy"); R(`${B}rained and blew(?=\\s*[.!?]*\\s*$)`, "rained and the wind blew"); } }
+  if (nb) R(` og (regnet|snødde|regner|snør) det${E}(?! ikke)`, " og det $1");
+  // liikot + väri (illatiivi): pidän punaisesta
+  if (fi && w.some((x) => /^liik/.ltx(x))) R(`${B}(pun|sin|kelt|valk)aiseen(?=\\s*[.!?,]| )`, "$1aisesta"), R(`${B}(vihreä|musta)[äa]n${E}`, "$1$2"), R(`${B}(siniseen|vihreään|keltaiseen|mustaan|valkoiseen|harmaaseen|ruskeaan)${E}`, (m, x) => ({ siniseen: "sinisestä", "vihreään": "vihreästä", keltaiseen: "keltaisesta", mustaan: "mustasta", valkoiseen: "valkoisesta", harmaaseen: "harmaasta", ruskeaan: "ruskeasta" })[x.toLowerCase()]);
+  if (w.some((x) => /^jiellativdn/.ltx(x))) { if (fi) R(`${B}lemmikkiväri`, "lempiväri"); if (nb) R(`(?:hva er )?(?:din |ditt )?yndling(?:s)? ?farge(?:n)?`, (m) => (/hva/i.ltx(m) ? "hva er yndlingsfargen din" : "yndlingsfarge")); if (en) R("^what is you favou?rite", "what is your favourite"); }
+  // Skohter ii álgge, biila ii álgge = ei käynnisty / starter ikke / won't start
+  if (/^(skohter|gielká|biila|busse|mohtor|muohtaskohter|vanas|traktor)$/.ltx(lem(0) || w[0]) && w.some((x) => /^(álgge|álgán)$/.ltx(x)) && n <= 4) { if (fi) R(`${B}(ei|eivät) ala${E}`, "$1 käynnisty"); if (nb) R(`${B}begynner ikke${E}`, "starter ikke"); if (en) R(`${B}(?:does not|doesn't) (?:begin|start)${E}`, "won't start"); }
+  // beare/menddo + adjektiivi = liian: for tynn, too thin
+  if (w.some((x, k) => x === "beare" && /^A\./.ltx(tg(k + 1)))) { if (nb) R(`(?<=${B}(?:er|var|blir) )bare (?=\\p{L}+)`, "for "); if (en) R(`${B}only(?:'s)? (?=\\p{L}+)`, "too "); }
+  if (en && w.some((x) => /^buolašgrád/.ltx(x))) R("^(?:he|she|it|there) (?:is|are) (\\p{L}+) frost degrees?", "It is $1 degrees below zero");
+  if (fi && /^man ollu (dát|dat) máksá$/.ltx(whole)) R(`${B}(?:tätä|sitä) maksaa`, w[2] === "dát" ? "tämä maksaa" : "se maksaa");
+  if (fi && w.some((x) => /^viežž|^vieččan/.ltx(x)) && w.includes("mánáid")) R(`(?<=${B}hae\\p{L}* )lasten${E}`, "lapset");
+  if (en && w.some((x) => /^viežž|^vieččan/.ltx(x)) && w.includes("skuvllas")) R(`${B}(?:in|at) (?:the )?school${E}`, "from school");
+  // Don leat vuoigadis = olet oikeassa (käyttäjän hyväksymä muoto)
+  if (n <= 3 && w[n - 1] === "vuoigadis" && /^(lean|leat|lea)$/.ltx(w[n - 2])) { if (nb) R("^(jeg|du|han|hun|vi|dere|de) er \\p{L}+", "$1 har rett"); if (en) R(`${B}(am|is|are) \\p{L}+(?=\\s*[.!?]*\\s*$)`, "$1 right"); }
+  if (en && w.includes("oaivilis")) R(`^(I|you|he|she|we|they) (am|is|are) (?:one|the same)(?: in)? opinion with (\\p{L}+)`, (m, p, v, o) => `${p} agree${v === "is" ? "s" : ""} with ${o}`);
+  if (en && /^(mun |don |son )?(in|it|ii) dieđe maid dadjat$/.ltx(whole)) R("know to say also", "know what to say");
+  if (en && w.some((x) => /^suhta\p{L}*$|^suhtt/u.ltx(x))) R(`${B}((?:get|got|gets) angry) to (me|you|him|her|us|them)${E}`, "$1 with $2");
+  if (nb && w[0] === "ale" && /^suhta$/.ltx(w[1] || "")) R("^blir? sint ikke", "ikke bli sint");
+  if (nb) R(`(?<=${B}flytt\\p{L}* .*)i vinterbeitet${E}`, "til vinterbeitet");
+  if (nb) R("[\\uE000\\uE001\\[]*parkeret[\\uE000\\uE001\\]]*", "parkere");
+  if (nb && w.some((x) => /^liik/.ltx(x))) R(`(?<=${B}lik(?:er|te|e) (?:ikke )?)(rød|blå|grønn|gul|svart|hvit)(?=\\s*[.!?]*\\s*$)`, (m, x) => ({ "rød": "rødt", "blå": "blått", "grønn": "grønt", gul: "gult", svart: "svart", hvit: "hvitt" })[x.toLowerCase()]);
+  if (nb && / dieđe maid dadjat$/.ltx(whole)) R(`^(jeg|du) vet ikke hva å si`, "$1 vet ikke hva $1 skal si");
+  if (nb) R(`^(for (?:et par|noen|to|tre|fire|fem|seks|ti|en|ett) (?:dager|dag|uker|uke|måneder|måned|år|timer|time) siden) (jeg|du|han|hun|vi|dere|de) (\\p{L}+)(?= )`, "$1 $3 $2");
+  if (en) R(`${B}reindeer calfs${E}`, "reindeer calves");
+  // Mii diibmu lea = Paljonko kello on; Leatgo náitalan = Oletko naimisissa; Mo dat daddjo X:ii; Ale bala
+  if (/^mii (?:diibmu lea|lea diibmu)$/.ltx(whole)) return (fi ? "Paljonko kello on" : nb ? "Hva er klokka" : "What time is it") + end;
+  if (/^leage buorre$/.ltx(whole)) return (fi ? "Ole hyvä" : nb ? "Vær så god" : "You are welcome") + end;
+  if (/^(ale|ále) (bala|balla)$/.ltx(whole)) return (fi ? "Älä pelkää" : nb ? "Ikke vær redd" : "Don't be afraid") + end;
+  if (w.includes("náitalan") && n <= 4) {
+    if (fi) R(`${B}(?:mennyt|menneet) naimisiin${E}`, "naimisissa"); if (nb) R(`${B}gifte? seg${E}`, "gift");
+    if (en) { R("^have (you|they|we|I) are married", (m, p) => `${/^I$/.ltx(p) ? "am" : "are"} ${p} married`); R(`${B}(?:has|have) (?:got )?married(?=\\s*[.!?]*\\s*$)`, (m) => (/^has/i.ltx(m) ? "is married" : "are married")); R(`${B}I are married`, "I am married"); }
+  }
+  { const m = /^mo (?:dat|dát|dan) (?:daddjo|gohčoduvvo) (sáme|suoma|dáro|eŋgelas|ruoŧa|davvisáme|anáraš|nuortalaš)gillii$/.lex(whole), G = m && { "sáme": ["saameksi", "samisk", "Sámi"], suoma: ["suomeksi", "finsk", "Finnish"], "dáro": ["norjaksi", "norsk", "Norwegian"], "eŋgelas": ["englanniksi", "engelsk", "English"], "ruoŧa": ["ruotsiksi", "svensk", "Swedish"], "davvisáme": ["pohjoissaameksi", "nordsamisk", "North Sámi"], "anáraš": ["inarinsaameksi", "enaresamisk", "Inari Sámi"], "nuortalaš": ["koltansaameksi", "skoltesamisk", "Skolt Sámi"] }[m[1]];
+    if (G) return (fi ? `Miten se sanotaan ${G[0]}` : nb ? `Hvordan sier man det på ${G[1]}` : `How do you say it in ${G[2]}`) + end; }
+  if (en && /^(giitu|giittán|olu giitu)/.ltx(whole) && w.includes("ovddas")) R(`${B}in front of${E}`, "for");
+  if (en && w[n - 1] === "ođđasit" && w.some((x) => /^(dadjat|daja|dajat|muitalit|čállit|geahččalit|geahččal|dahkat|álgit)$/.ltx(x))) R(`${B}(say|write|tell|try|do|start)( it)? (?:newer|anew|again)${E}`, (m, v) => `${v}${/^start$/i.ltx(v) ? "" : " it"} again`);
+  if (nb && w.some((x) => /^(háliidan|háliidat|háliida|háliidit|háliidehpet|háliidatgo|háliidivččen)$/.ltx(x)) && !w.some((x, k) => /^V\.(Inf|Prf)/.ltx(tg(k)))) R(`^((?:jeg|du|han|hun|vi|dere|de) vil|vil (?:jeg|du|han|hun|vi|dere|de))( ikke)? (?=(?:en |et |ei |litt |mer |noe |den |det )?(?:kaffe|te|vann|mat|melk|brød|fisk|kjøtt|øl|is|sukker|hjelp|penger|smør|ost|suppe|noe|den|det|dette|bok|bil|båt|hund|reinkjøtt)(?:en|et|a)?(?:\\s*[.!?]|\\s*$))`, "$1$2 ha ");
+  if (fi && /^(dán|dan)$/.ltx(w[n - 1]) && !w.some((x) => /^(in|it|ii|eat|eai|ehpet|ale|váillahan|ráhkistan|liikon)$/.ltx(x)) && w.some((x) => /^(oast|váld|viežž|vuovdd?|bora|dagan|attan|attá|sádde)/.ltx(x))) R(`${B}(tätä|sitä)(?=\\s*[.!?]*\\s*$)`, (m) => (/^t/i.ltx(m) ? "tämän" : "sen"));
+  if (en && w.includes("náitalan")) R(`${B}(I|you|he|she|we|they) (?:haven't|hasn't|have not|has not) married`, (m, p) => `${p} ${/^I$/i.ltx(p) ? "am" : /^(he|she)$/i.ltx(p) ? "is" : "are"} not married`);
+  if (/^mannot$/.ltx(whole)) return (fi ? "Mennään" : nb ? "La oss gå" : "Let's go") + end;
+  if (w.includes("guollebivdui")) { if (fi) R(`${B}kalastukseen${E}`, "kalaan"); if (nb) R(`${B}(går|gikk|drar|dro|å gå|å dra|gå|dra) (?:til|på) fisket${E}`, "$1 på fisketur"); if (en) R(`${B}(go|goes|went|going|left|leave|leaves) (?:to|for) (?:the )?fishing${E}`, (m, v) => `${/^left$/i.ltx(v) ? "went" : /^leaves?$/i.ltx(v) ? "go" + v.slice(5).lrp(/s/, "es") : v} fishing`); }
+  // Eatgo vuolgge = Drar vi ikke / Aren't we leaving: tekijä päätteestä
+  if (n === 2 && /^(?:in|it|ii|eat|ehpet|eai)go$/.ltx(w[0])) { const k = NE[w[0].slice(0, -2)], S = ["jeg", "du", "han", "vi", "dere", "de"][k]; if (nb) R("^(\\p{L}+) ikke(?=\\s*\\?)", (m, v) => `${v} ${S} ikke`), R("^\\p{L}+ ikke/\\p{L}+ (\\p{L}+)(?=\\s*\\?)", (m, v) => `${v} ${S} ikke`); if (en && k !== 2) R("^(don't (?:I|you|we|they) \\p{L}+?[^s])s(?=\\s*\\?)", "$1"); if (en) R("^not (\\p{L}+)(?=\\s*\\?)", (m, v) => `${k === 2 ? "Doesn't" : "Don't"} ${["I", "you", "he", "we", "you", "they"][k]} ${v}`); }
+  // Bivdit + eläin = pyydystää / jakte på, fiske / hunt, fish for (ei pyytää, be om)
+  { const EL = /^(rievssah|rievsak|gumpe|gumpp|ealg|njoammil|njoammel|rievan|riebaniid|riebana|loddi|lott|sáhpán|biep?mol|čeavrá|guovžža|guovžž|bohcco|goddi|gott)/, GU = /^(guoli|guliid|luosa|luosaid|dápmoha|dápmohiid|čuovžža|háhka|háhkiid|vuskon|rávddu|rávdduid|hávgga)/;
+    const k = w.findIndex((x, i) => /^bivd/.ltx(x) && !/^bivdu/.ltx(x) && (EL.ltx(w[i + 1] || "") || GU.ltx(w[i + 1] || "")));
+    if (k >= 0) { const g = GU.ltx(w[k + 1]);
+      if (fi) R(`${B}(?:pyys(in|it|i|imme|itte|ivät)|pyydä(n|t|mme|tte)|pyytä(ä|vät)|(pyytäneet|pyytänyt))${E}`, (m, a1, b1, c1, d1) => a1 !== undefined ? `pyydyst${a1}` : b1 !== undefined ? `pyydystä${b1}` : c1 !== undefined ? `pyydystä${c1}` : d1.lrp(/pyytä/i, "pyydystä"));
+      if (nb) R(`${B}(ber|bad|bedt|be)(?: om)? `, (m, v) => `${{ ber: g ? "fisker" : "jakter på", bad: g ? "fisket" : "jaktet på", bedt: g ? "fisket" : "jaktet på", be: g ? "fiske" : "jakte på" }[v.toLowerCase()]} `);
+      if (en) R(`${B}(request|ask|beg)(ed|s|ing)?(?: for)? `, (m, v, e) => `${g ? "fish" : "hunt"}${e === "s" && g ? "es" : e || ""}${g ? " for" : ""} `); } }
+  // Mii merket misiid geassemánus = merkitsemme vasoja (monikon akkusatiivi, ei genetiivi "vasojen kesäkuussa")
+  if (fi) w.forEach((x, k) => { if (k && /(?:iid|id)$/.ltx(x) && /^(?:N|Adv)/.ltx(tg(k + 1) || "") && !/\.Nom|\.Acc/.ltx(tg(k + 1)) && /^(?:merke|viež|vieččan|gávdn|oidn|oain|borr?|oast|osten|čoagg|čogg|bivd|dahk|dagan|ráhkad|fuopm)/.ltx(w[k - 1])) { const g = F(k, "Pl+Gen"), p = F(k, "Pl+Par"); if (g && p && g !== p) R(`${B}${g}(?= \\p{L}+(?:ssa|ssä|sta|stä|lla|llä|lta|ltä|lle|n)?${E})`, p); } });
+  if (w.includes("johtán") && fi) R(`(?<=${B}(?:on|ovat|oli|olivat|olen|olemme) )jutaa${E}`, "jutanut");
+  if (en) R("^the an? (?!few|little|lot|couple)", "the ");
+  if (en) R(`${B}(was|is) reindeer S[aá]mi${E}`, "$1 a reindeer-herding Sámi");
+  // gahččat: sanakirjan suomennoksen ensimmäinen muoto on "putoa" (ei pudota), joten taivutus tästä
+  if (fi) w.forEach((x, k) => { const f = { __proto__: null, "gahččan": "putoan", "gahččat": "putoat", "gahčču": "putoamme", "gahččabehtet": "putoatte", "gahččet": w[k - 1] === "don" ? "putosit" : "putoavat", "gahččen": "putosin", "gahčaimet": "putosimme", "gahčaidet": "putositte", "gahčče": "putosivat" }[x]; if (f && (w[k - 1] === "don" || !/^V\.Inf/.ltx(tg(k)))) R(`${B}putoa${E}`, f); else if (x === "gahččat") R(`${B}putoa${E}`, "pudota"); });
+  if (fi && /^beaiv(?:i|váš) (?:báitá|báittii)/.ltx(whole)) { R(`${B}kiiltää${E}`, "paistaa"); R(`${B}kiilsi${E}`, "paistoi"); }
+  if (en) R(`${B}is day around 24 hours`, "it is light around the clock");
+  if (en && w.includes("dola") && w.includes("ala")) R(`${B}on fire${E}`, "on the fire");
+  // Jorgal olgeš beallai = Käänny oikealle / Ta til høyre / Turn right
+  { const m = /^(?:jorgal|jorgalehkket|jorgalahte|jorgit) (olgeš|gurut) ?(?:beallai|beallái|guvlui)$/.lex(whole); if (m) { const o = m[1] === "olgeš", pl = w[0] === "jorgalehkket"; return (fi ? `Käänny${pl ? "kää" : ""} ${o ? "oikealle" : "vasemmalle"}` : nb ? `Ta til ${o ? "høyre" : "venstre"}` : `Turn ${o ? "right" : "left"}`) + end; } }
+  if (nb) R("^(jeg|du|vi|dere)( har| hadde)? gått seg vill", (m, p, h) => `${p}${h || " har"} gått ${{ jeg: "meg", du: "deg", vi: "oss", dere: "dere" }[p.toLowerCase()]} vill`);
+  if (fi && /^(dat|dát|gávpi|dohko|gilli) (ii leat|lea) guhkkin$/.ltx(whole)) R(`${B}pitkällä${E}`, "kaukana");
+  // Girji maid don addet, lei buorre = Boken som du ga, var god / The book that you gave was good
+  if (en) R("^(the [^,]+ (?:that|who|which) [^,]+), (?:it|he|she) (was|is|were|are) ", "$1 $2 ");
+  if (nb) { const ad = F(n - 1, "Neu"), b = F(n - 1, "Pos"); if (/^A\./.ltx(tg(n - 1)) && ad && b) R(`^([^,]+ som [^,]+), det (var|er) ((?:veldig |svært |så )?)${ad}(?=\\s*[.!?]*\\s*$)`, (m, x, v, z) => `${x}, ${v} ${z}${b}`); }
+  if (en && w.some((x, k) => /^ruoktot$/.ltx(x) && /^(báhc|bázi|báziimet|báhcán|báze)/.ltx(w[k - 1] || ""))) R(`${B}(remain|stay|remained|stayed|remains|stays) home${E}`, (m, v) => `${v.lrp(/remain/i, "stay")} at home`);
+  if (en) R("^if it is raining,", "if it rains,");
+  // duddjot niibbi = valmistaa veitsi (ompelu vain vaatteille)
+  if (w.some((x, k) => /^duddj/.ltx(x) && /^(niibbi|niibi|niibbiid|náhpi|gukšši|guvssi|guksi|čiŋa|čiŋaid|giisá|giiá)/.ltx(w[k + 1] || ""))) { if (fi) R(`${B}ompel(en|et|ee|emme|ette|evat|in|it|i)${E}`, (m, e) => ({ en: "valmistan", et: "valmistat", ee: "valmistaa", emme: "valmistamme", ette: "valmistatte", evat: "valmistavat", in: "valmistin", it: "valmistit", i: "valmisti" })[e]); if (en) R(`${B}sew(s|ed)?${E}`, (m, e) => (e === "ed" ? "made" : e ? "makes" : "make")); }
+  // Son bivddii mus veahki = pyysi minulta apua / ba meg om hjelp / asked me for help
+  if (w.includes("veahki") && w.some((x) => /^bivd/.ltx(x))) {
+    const L = { __proto__: null, mus: ["meg", "me"], dus: ["deg", "you"], sus: ["ham", "him"], mis: ["oss", "us"], dis: ["dere", "you"], sis: ["dem", "them"] }[w.find((x) => /^(mus|dus|sus|mis|dis|sis)$/.ltx(x)) || ""];
+    if (fi) R(`${B}avun(?=\\s*[.!?]*\\s*$)`, "apua");
+    if (nb) R(`${B}(ber|bad|ba|bedt|be)(?: hos (?:meg|deg|ham|oss|dere|dem))? hjelp${E}`, (m, v) => `${v.lrp(/^bad$/i, "ba")}${L ? ` ${L[0]}` : ""} om hjelp`);
+    if (en) R(`${B}(request)(ed|s)?(?: (?:me|you|him|us|them|I|he|we|they))? help${E}`, (m, v, e) => `ask${e || ""}${L ? ` ${L[1]}` : ""} for help`);
+  }
+  if (nb) R(`${B}(fisker|fisket|fiske) fisker${E}`, "$1 fisk");
+  if (en) { R(`${B}(fish|fished|fishes|fishing) (?:for )?fish${E}`, "$1"); R(`${B}mooses${E}`, "moose"); }
+  { const T = { __proto__: null,
+      "somá deaivvadit": ["Hauska tavata", "Hyggelig å møte deg", "Nice to meet you"], "somá oaidnit du": ["Mukava nähdä sinua", "Hyggelig å se deg", "Nice to see you"], "hávski deaivvadit": ["Hauska tavata", "Hyggelig å møte deg", "Nice to meet you"],
+      "mo dus manná": ["Miten sinulla menee", "Hvordan går det med deg", "How are you"], "mo bat dus manná": ["Miten sinulla menee", "Hvordan går det med deg", "How are you"], "mo dis manná": ["Miten teillä menee", "Hvordan går det med dere", "How are you"], "mo dat manná": ["Miten menee", "Hvordan går det", "How is it going"],
+      "leago duohta": ["Onko se totta", "Er det sant", "Is it true"], "leago dat duohta": ["Onko se totta", "Er det sant", "Is it true"], "gean dát lea": ["Kenen tämä on", "Hvem sin er dette", "Whose is this"], "gean dat lea": ["Kenen se on", "Hvem sin er det", "Whose is that"] }[whole];
+    if (T) return T[fi ? 0 : nb ? 1 : 2] + end; }
+  if (/^bures manná giitu$/.ltx(whole)) return (fi ? "Hyvin menee, kiitos" : nb ? "Det går bra, takk" : "It is going well, thanks") + end;
+  if (/^bures manná$/.ltx(whole)) return (fi ? "Hyvin menee" : nb ? "Det går bra" : "It is going well") + end;
+  if (/^in in sáhte$/.ltx(whole)) return (fi ? "Ei, en voi" : nb ? "Nei, jeg kan ikke" : "No, I can't") + end;
+  if (en && n <= 3 && /^várra$/.ltx(w[0])) R("^I suppose ", "maybe ");
+  if (en && n <= 2 && /!/.ltx(end) && /^A\./.ltx(tg(0) || "")) R("^the (?=good|great|nice|bad|beautiful)", "");
+  if (en && /^(lei|lea) hui /.ltx(whole) && n === 3) R("^(was|is) (?=very )", "it $1 ");
+  if (en) R("^yes, I come(?=\\s*[.!]*\\s*$)", "yes, I will come");
+  if (w[0] === "gula" && pun(0) === ",") { if (nb) R("^hør!?, ", "hør, "); if (en) R("^hear, ", "listen, "); }
+  if (w.includes("sturrodat") || w.includes("sturrodaga")) { if (fi) R(`${B}vähemmän suuruutta`, "pienempää kokoa"); if (en) R(`${B}less size`, "a smaller size"); }
+  if (en && w.some((x) => /^(bávččagahtten|doddjen|bassen)$/.ltx(x))) R(`(?<=${B}(?:hurt|broke|wash|washed|burned) )(?:his|her|the) (?=foot|leg|hand|arm|finger|knee|back|head)`, "my ");
+  if (en && w.some((x) => /^(čielgi|čielggi)$/.ltx(x))) R(`${B}spine${E}`, "back");
+  // Vuolgit go? = Lähdemmekö?
+  if (fi && w[1] === "go" && /\?/.ltx(end)) R("^(\\p{L}+) kun(?= |\\s*\\?)", (m, v) => v + (/[aou]/i.ltx(v) ? "ko" : "kö"));
+  // Arjen lauseita 1.1. (02:50): kysymysten sanajärjestys, liukas tie, hukassa oleva tavara, murtunut käsi, valot, tiskit
+  if (/^(mo|gos|goas|manne) (dát|dat) \p{L}+uvvo$/u.ltx(whole)) { if (nb) R(`^(hvordan|hvor|når|hvorfor) (dette|det|den|denne) blir (?=\\p{L})`, "$1 blir $2 "); if (en) R("^(how|where|when|why) (this|it|that) is (?=\\p{L})", "$1 is $2 "); }
+  if (nb && /^maid (dát|dat) sátni mearkkaša$/.ltx(whole)) R("^hva (dette|det) ordet betyr", "hva betyr $1 ordet");
+  if (w.some((x) => /^(oahpan|oahppá|oahppen|oahpai|oahppat|oahppe)$/.ltx(x)) && w.some((x) => /^(áhkus|ádjás|eatnis|áhčis|ádjáin|vánhemiin)$/.ltx(x))) { if (nb) R(`${B}i (bestemor|bestefar|mor|far)en${E}`, "av $1"); if (en) R(`${B}in (?:the )?(grandmother|grandfather|mother|father|parents)${E}`, "from $1"); }
+  if (en && /^(boratgo|boarátgo|borabehtetgo) guoli$/.ltx(whole)) R("eat the fish", "eat fish");
+  if (fi && w.includes("gallás") && w.some((x) => /^(lean|leat|lea|leango|leatgo)$/.ltx(x))) R(`${B}kylliksi${E}`, "kylläinen");
+  if (w.some((x) => x === "láhppon") && w.some((x) => /^(čoavdda|pássa|telefovdna|ruhtaburssa|girji|niibi|bileahtta|lávka|seahkka|fáhcca|gahpir)$/.ltx(x)) && !w.includes("lean")) { if (fi) R(`${B}on eksynyt${E}`, "on hukassa"); if (nb) R(`${B}har gått seg vill${E}`, "er borte"); if (en) R(`${B}has (?:become|got) lost${E}`, "is lost"); }
+  if (whole === "gosa bidjet čoavdagiid") return (fi ? "Mihin laitoit avaimet" : nb ? "Hvor la du nøklene" : "Where did you put the keys") + end;
+  if (nb && w.includes("njoazebut")) R("[\\uE000\\uE001\\[]*njoazebut\\]?[\\uE000-\\uE001]*", "saktere");
+  if (en && w.includes("njalkkas")) { R(`${B}hiccuping${E}`, "slippery"); if (w.includes("geaidnu")) R(`${B}way${E}`, "road"); }
+  if (/^(busse|toga|girdi|son|mun) (lea|lean|lei|ledjen) maŋŋit$/.ltx(whole)) { if (fi) R(`${B}myöhäinen${E}`, "myöhässä"); if (nb) R(`${B}sen${E}`, /^(busse|toga|girdi)/.ltx(whole) ? "forsinket" : "sent ute"); }
+  if (/^(leago|lea) (dát|dat) (sadji|báiki) friddja$/.ltx(whole)) { if (fi) R(`${B}vapaana${E}`, "vapaa"); if (nb) { R(`${B}fri${E}`, "ledig"); if (w[2] === "sadji") R(`(dette|det) stedet`, (m, x) => (x === "dette" ? "denne plassen" : "den plassen")); } if (en && w[2] === "sadji") R(`${B}place${E}`, "seat"); }
+  { const m = /^(mus|dus|sus) (?:doddjui|lea doddjon) (giehta|juolgi|suorbma)$/.exec(whole);
+    if (m) { const k = ["mus", "dus", "sus"].indexOf(m[1]), o = ["giehta", "juolgi", "suorbma"].indexOf(m[2]);
+      return (fi ? ["Minulta", "Sinulta", "Häneltä"][k] + " murtui " + ["käsi", "jalka", "sormi"][o] : nb ? ["Jeg", "Du", "Han"][k] + " brakk " + ["armen", "beinet", "fingeren"][o] : ["I broke my", "You broke your", "He broke his"][k] + " " + ["arm", "leg", "finger"][o]) + end; } }
+  if (w.some((x) => /^bátnebávč?čas$/.ltx(x))) { if (fi) R(`${B}hammaskipu`, "hammassärky"); if (nb) R(`${B}tannsmerte${E}`, "tannpine"); if (en) { R(`${B}(?:a )?tooth pain${E}`, "a toothache"); } }
+  if (w[0] === "lásse" && n <= 3) { if (fi) R("^lukitsee ", "lukitse "); if (nb) { R("^man låser ", "lås "); R(`${B}dør${E}`, "døra"); } if (en) { R("^locks ", "lock "); } }
+  if (w[0] === "jáddat" && /^čuov(ggaid|gga)$/.ltx(w[1] || "")) return (fi ? "Sammuta " + (w[1] === "čuovgga" ? "valo" : "valot") : nb ? "Slå av " + (w[1] === "čuovgga" ? "lyset" : "lysene") : "Turn off the " + (w[1] === "čuovgga" ? "light" : "lights")) + end;
+  if (/(?:^| )bass\p{L}* lihtiid(?: |$)/u.test(whole)) { if (fi) { R(`${B}pesee astioita`, "tiskaa"); R(`${B}pesen astioita`, "tiskaan"); R(`${B}pestä astioita`, "tiskata"); } if (nb) R(`${B}vasker karer`, "tar oppvasken"); if (en) { R(`${B}washes dishes`, "does the dishes"); R(`${B}wash dishes`, "do the dishes"); } }
+  if (fi && w.includes("feber") && w.some((x) => /^(mus|dus|sus|mánás)$/.ltx(x))) R(`${B}on kuume${E}`, "on kuumetta");
+  if (en && /^(gáffe|mielki|láibi|borramuš|ruhta) lea nohkan$/.ltx(whole)) R("has come to an end", "is finished");
+  if (en && /^vuošša gáfe$/.ltx(whole)) R("^boil ", "make ");
+  if (en && w[0] === "váldde" && w[n - 1] === "mielde") R("^take along (.+?)(?=\\s*[.!]*\\s*$)", "take $1 with you");
+  if (/^cuoŋu guoddá$/.ltx(whole) && en) return "The snow crust holds" + end;
+  // Arjen lauseita 1.1. (03:00): dahkat + esine = lager/makes, merenranta, tutustua, kiitokset
+  if (w.some((x) => /^(niibbi|niibbiid|gáhku|gáhkuid|láibbi|biepmu|borramuša|gákti|gávtti|duoji|suohpana|gielaid|gápmagiid)$/.ltx(x)) && w.some((x) => /^(dahká|dagan|dagat|dagai|dahken|dahket|dahkat|dahke|dahkan)$/.ltx(x))) { if (nb) { R(`${B}gjør${E}`, "lager"); R(`${B}gjorde${E}`, "lagde"); R(`${B}gjøre${E}`, "lage"); R(`${B}gjort${E}`, "laget"); } if (en) { R(`${B}does${E}`, "makes"); R(`${B}do${E}(?! not)`, "make"); R(`${B}did${E}(?! not)`, "made"); R(`${B}done${E}`, "made"); } }
+  if (w.includes("mearragáttis")) { if (nb) R(`${B}i kysten${E}`, "ved kysten"); if (en) R(`${B}(?:in|on|at) the seashore${E}`, "by the sea"); }
+  if (w.some((x) => x === "oahpásmuvvan")) { if (fi) R(`${B}(olen|olet|on|olemme|olette|ovat) tutustuminen${E}`, (m, v) => v + (/^(olemme|olette|ovat)$/.ltx(v) ? " tutustuneet" : " tutustunut")), R(`${B}(minu|sinu|häne|meidä|teidä|heidä)lle${E}`, (m, v) => ({ minu: "minuun", sinu: "sinuun", "häne": "häneen", "meidä": "meihin", "teidä": "teihin", "heidä": "heihin" })[v]); if (nb) R(`${B}blitt kjent til${E}`, "blitt kjent med"); if (en) R(`${B}acquainted with to${E}`, "acquainted with"); }
+  if (en) R("^(tomorrow|yesterday|today) it (is|was) (?=(?:mon|tues|wednes|thurs|fri|satur|sun)day\\s*[.!?]*\\s*$)", "$1 $2 ");
+  if (/^juo giitu$/.ltx(whole)) return (fi ? "Kyllä kiitos" : nb ? "Ja takk" : "Yes, please") + end;
+  if (en && /^(buori|buorre) (idja|ija)$/.ltx(whole)) return "Good night" + end;
+  if (/^(somá|hávski|buorre) go bohtet$/.ltx(whole)) return (fi ? "Mukavaa, että tulit" : nb ? "Så hyggelig at du kom" : "Nice that you came") + end;
+  if (en && /^lei ?go suohtas$/.ltx(whole)) return "Was it fun" + end;
+  if (en && /^in háliit giitu$/.ltx(whole)) return "No, thank you" + end;
+  if (en && (w.includes("bohccot") || w.includes("eallu") || w.includes("bohccuid"))) { R(`${B}in the fence${E}`, "in the corral"); if (w.includes("eallu")) R(`${B}the flock${E}`, "the herd"); }
+  if (w.includes("galbmasii") && w.some((x) => /^li(iko|ikon|ikot|ikogohten)$/.ltx(x))) { if (nb) R(`${B}kald${E}`, "kulde"); if (en) R(`${B}like cold${E}`, "like the cold"); }
+  if (en && /^(mii|sii|mun|son|moai) (leat|lea|lean|letne|leimmet|ledje|lei|ledjen) bivddus$/.ltx(whole)) R(`${B}in hunting and fishing${E}`, "hunting");
+  // Arjen lauseita 1.1. (03:10): lohkat ahte = sanoa, leat riekta = olla oikeassa, ranta, täysikuu, naimisissa + aika
+  if (w.includes("ahte") && w.some((x) => /^(logai|lohká|logan|lohken|lohket|logahit|lohke|logaimet)$/.ltx(x))) { if (fi) { R(`${B}luki${E}`, "sanoi"); R(`${B}lukee${E}`, "sanoo"); R(`${B}luin${E}`, "sanoin"); R(`${B}lukivat${E}`, "sanoivat"); R(`${B}luen${E}`, "sanon"); } if (en) { R(`${B}reads? to (me|you|him|her|us|them) that${E}`, "told $1 that"); R(`${B}read that${E}`, "said that"); } }
+  if (/(?:^| )(lean|leat|lea|lei|ledjet|leango|leatgo|leago) riekta$/.ltx(whole) && w.some((x) => /^(mun|don|son|dus|leatgo|leango)$/.ltx(x))) { if (fi) R(`${B}oikea(?=\\s*[.!?]*\\s*$)`, "oikeassa"); if (nb) { R(`${B}(?:er) riktig(?=\\s*[.!?]*\\s*$)`, "har rett"); R(`${B}(?:var) riktig(?=\\s*[.!?]*\\s*$)`, "hadde rett"); } }
+  if (en) R(`${B}(hopes?|hoped) for that${E}`, "$1 that");
+  if (w.includes("rastá") && w.includes("joga")) { if (fi) R(`${B}poikki joen${E}`, "joen yli"); if (nb) R(`${B}over elv${E}`, "over elva"); }
+  if (w.includes("gáttis")) { if (nb) R(`${B}i stranden${E}`, "ved stranden"); if (en) R(`${B}in the shore${E}`, "on the shore"); }
+  if (fi && w[n - 1] === "buolaš") R(`${B}on pakkanen(?=\\s*[.!?]*\\s*$)`, "on pakkasta");
+  if (/^mánnu lea ollis$/.ltx(whole)) return (fi ? "Kuu on täysi" : nb ? "Det er fullmåne" : "The moon is full") + end;
+  if (fi && w.some((x) => /^násti|^násttit/.ltx(x))) R(`${B}kiilt(ävät|ää)${E}`, (m, x) => (x === "ää" ? "loistaa" : "loistavat"));
+  if (nb) R("[\\uE000\\uE001\\[]*studere\\]?[\\uE000-\\uE001]*(?=\\s|[.,!?]|$)", "studerer");
+  if (w.includes("náitalan") && w.some((x) => /^(jagi|jagiid|mánu|guhká|guhkes)$/.ltx(x))) { if (fi) R(`${B}(olen|olet|on|olemme|olette|ovat) menn(?:yt|eet) naimisiin${E}`, (m, v) => `${v} oll${/^(olemme|olette|ovat)$/i.test(v) ? "eet" : "ut"} naimisissa`); if (nb) { R(`${B}er gift(?= \\S+ (?:år|måned))`, "har vært gift i"); } if (en) R(`${B}(have|has) (?:got )?married(?= )`, "$1 been married for"); }
+  if (en && /^ihttin (arvá|muohttá)$/.ltx(whole)) return "It will " + (w[1] === "arvá" ? "rain" : "snow") + " tomorrow" + end;
+  // B170-345 … -348: väärät sanamuodot (relativeses, only's, obtaininged) ja sanakirjan lyhenteet tekstissä
+  if (en) {
+    const W = { __proto__: null, personses: "people", halfs: "halves", manies: "many", morest: "most", mosts: "most", inventioned: "invented", datas: "data", statisticses: "statistics", stairses: "stairs", friendses: "friends", goodses: "goods", relativeses: "relatives", meetingses: "meetings", countrieses: "countries", barrackses: "barracks", youngs: "young people", growns: "grown-ups", togethers: "together", oftens: "often", smallpoxes: "smallpox", awaked: "awoke", arised: "arose", connecteded: "connected", obtaininged: "obtained", insteads: "instead", swimmings: "swimming", skiings: "skiing", explainings: "explanations", wealths: "riches", difficults: "difficult", burnts: "burnt", underwears: "underwear", plenties: "plenty of", mays: "may", noded: "nodded", fited: "fitted", sth: "something" };
+    R(`${B}(only|of|quite|always|either|often|very|too)['’]s${E}`, "$1"); R(`${B}the manies${E}`, "many"); R(`${B}(${Object.keys(W).join("|")})${E}`, (m) => W[m.toLowerCase()]); R(`${B}quite a addicted${E}`, "quite addicted");
+    R(`${B}(want|wants|wanted|must|can|could|will|would|should|may|might|need to|have to|has to) (to )?(helped|went|bought|ate|saw|came|took|gave|made)${E}`, (m, a, t, v) => `${a} ${t || ""}${{ helped: "help", went: "go", bought: "buy", ate: "eat", saw: "see", came: "come", took: "take", gave: "give", made: "make" }[v.toLowerCase()]}`);
+    R(`${B}abet${E}`, "help"); R("≈ two", "and another person"); R("≈ ", "");
+  }
+  if (fi) { R(`${B}(?:jnk|jkn|jkta|jkta) `, ""); R(`(nime|miehe|siite|ääne|veljie)nsa${E}`, "$1nsä"); R("joka moniahta vuoden", "joka toinen vuosi"); }
+  if (nb) { R(`${B}farmannsnavn${E}`, "av faren min"); R(`${B}mormannsnavn${E}`, "av moren min"); R("av (faren|moren) min fått (\\p{L}+)", "fått $2 av $1 min"); R(`${B}samisks${E}`, "samisk"); R(`${B}julenes${E}`, "julens"); R("≈ ", ""); }
+  // B170-342: Leat guokte viesu doppe = There are two houses there
+  if (w[0] === "leat" && /^(guokte|golbma|njeallje|vihtta|guhtta|čieža|gávcci|ovcci|logi|ollu|máŋga|eanet|moadde)$/.ltx(w[1] || "") && !/\?/.ltx(end)) { if (en) R("^(?:you|they|we) are ", "there are "); if (nb) R("^(?:du|dere|de|vi) er ", "det er "); if (fi) R("^(?:olet|olemme|olette|ovat) ", "on "); }
+  // B170-350: ballat + Com = pelätä, være redd for, be afraid of
+  if (K.some((t, k) => lem(k) === "ballat") && w.some((x, k) => /Com/.ltx(tg(k)) || /(iin|uin|ain|ein|iguin)$/.ltx(x))) {
+    if (en) { R(`${B}(I|you|we|they) (?:don't|do not) fear with (?:the |an? )?`, "$1 am not afraid of ~"); R(`${B}(he|she|it) (?:doesn't|does not) fear with (?:the |an? )?`, "$1 is not afraid of ~"); R(`${B}(I|you|he|she|it|we|they) fears? with (?:the |an? )?`, (m, p) => `${p} ${/^i$/i.ltx(p) ? "am" : /^(he|she|it)$/i.ltx(p) ? "is" : "are"} afraid of ~`); R(`${B}(I|you|he|she|it|we|they) feared with (?:the |an? )?`, (m, p) => `${p} ${/^(i|he|she|it)$/i.ltx(p) ? "was" : "were"} afraid of ~`);
+      text = text.lrp(/(?<!\p{L})(you|we|they) am not afraid/iu, "$1 are not afraid").lrp(/~(\p{L}+)/u, (m, x) => { const k = w.findIndex((y, j) => /Com/.ltx(tg(j)) || /iin$/.ltx(y)); return /^(him|her|me|you|us|them|it|this|that|my|your|his|their|our)$/i.ltx(x) || /^\p{Lu}/u.ltx(x) || /^Pron/.ltx(tg(k)) ? x : /^(darkness|death|water|fire|thunder|snow)$/.ltx(x) ? x : (/s$/.ltx(x) ? x : senPlural(x)); }); }
+    if (nb) { R(`${B}frykter( jeg| du| han| vi| dere| de)?( ikke)? med `, "er$1$2 redd for "); R(`${B}fryktet( jeg| du| han| vi| dere| de)?( ikke)? med `, "var$1$2 redd for "); R("redd for (hunden|bjørnen|ulven|edderkoppen|slangen|musa|musen)", (m, x) => "redd for " + { hunden: "hunder", "bjørnen": "bjørner", ulven: "ulver", edderkoppen: "edderkopper", slangen: "slanger", musa: "mus", musen: "mus" }[x]); }
+    if (fi) { const k = w.findIndex((y, j) => /Com/.ltx(tg(j)) || /iin$/.ltx(y)), x = k >= 0 ? F(k, "Sg+Par") : "", g = k >= 0 ? F(k, "Sg+Gen") : ""; R(`(?<=(?:pelkää|pelkäsi|pelä)\\p{L}* )(\\p{L}+n) kanssa${E}`, (m, a) => (x && x !== a && /^N\./.ltx(tg(k)) ? F(k, "Pl+Par") || x : ({ minun: "minua", sinun: "sinua", "hänen": "häntä", "meidän": "meitä", "teidän": "teitä", "heidän": "heitä", "sen": "sitä" })[a] || (/n$/.ltx(a) ? (x || a.lrp(/n$/, /[aou]/.ltx(a) ? "a" : "ä")) : a))); }
+  }
+  // ballat + lokatiivi (sus, guovžžain) samoin
+  { const b = K.findIndex((t, k) => lem(k) === "ballat"), q = b >= 0 && b + 1 < n ? w[b + 1] : "", i = ["mus", "dus", "sus", "mis", "dis", "sis"].indexOf(q);
+    if (i >= 0) { if (fi) R(`${B}(?:minulla|sinulla|hänellä|meillä|teillä|heillä|minusta|sinusta|hänestä|meistä|teistä|heistä)${E}`, ["minua", "sinua", "häntä", "meitä", "teitä", "heitä"][i]); if (en) R(`${B}(I|you|he|she|it|we|they) (fear|fears|feared) (?:I|you|he|she|we|they|me|him|her|him/her|us|them)${E}`, (m, p, v) => `${p} ${v === "feared" ? (/^(i|he|she|it)$/i.ltx(p) ? "was" : "were") : /^i$/i.ltx(p) ? "am" : /^(he|she|it)$/i.ltx(p) ? "is" : "are"} afraid of ${["me", "you", "him", "us", "you", "them"][i]}`); if (nb) { R("frykter (?=\\p{L}+)", "er redd for "); R("fryktet (?=\\p{L}+)", "var redd for "); } }
+    else if (b >= 0 && /(iin|ain|uin)$/.ltx(q) && b + 2 === n) { const x = F(b + 1, "Pl+Par"); if (fi && x) R(`(pelk\\p{L}+|pelkää) \\p{L}+(?=\\s*[.!?]*\\s*$)`, (m, a) => `${a} ${x}`); if (en) R(`${B}(I|you|he|she|it|we|they) (fears?|feared) in (?:the )?(?=\\p{L}+s${E})`, (m, p, v) => `${p} ${v === "feared" ? (/^(i|he|she|it)$/i.ltx(p) ? "was" : "were") : /^i$/i.ltx(p) ? "am" : /^(he|she|it)$/i.ltx(p) ? "is" : "are"} afraid of `); if (nb) { const y = F(b + 1, "Pl+Indef"); R("frykter \\p{L}+(?=\\s*[.!?]*\\s*$)", (m) => (y ? `er redd for ${y}` : m)); } } }
+  // ahte: ei pilkkua norjassa eikä englannissa
+  if (w.includes("ahte")) { if (nb) R(", at (?=\\p{L})", " at "); if (en) R(", that (?=\\p{L})", " that "); }
+  // Gean biila lea dát? = Whose car is this?; Gii duot olmmái lea? = Hvem er den mannen?; Giige ii boahtán = Nobody came
+  if (w[0] === "gean") { if (nb) R("^hvem (?!sin|sitt|sine|som|er)(\\p{L}+) er", "hvem sin $1 er"); if (en) R("^who is (\\p{L}+) (this|that)", "whose $1 is $2"); }
+  if (nb && w[0] === "gii" && /^(duot|dat|dát|dot)$/.ltx(w[1] || "") && /^(lea|lei)$/.ltx(w[3] || "") && n === 4) { const d = F(2, "Sg+Def"); if (d) return `Hvem ${w[3] === "lei" ? "var" : "er"} ${/et$/.ltx(d) ? (w[1] === "dát" ? "dette" : "det") : w[1] === "dát" ? "denne" : "den"} ${d}${end}`; }
+  if (/^(giige|gii ge|oktage|ii oktage|ii giige)$/.ltx(w[0]) || w[0] === "giige") { if (nb) R("^ingen (\\p{L}+) (?:han/hun|han)", "ingen $1"); if (en) { R("^(?:none|no one|nobody) didn't come", "nobody came"); R("^(?:none|no one|nobody) doesn't come", "nobody comes"); R("^none (?=\\p{L}+(?:ed|s) )", "nobody "); } }
+  // Girji maid mun osten lea buorre = Kirja, jonka minä ostin, on hyvä
+  if (/^N\.(Sg|Pl)\.Nom/.ltx(tg(0)) && /^(maid|man|gii|mii|geat|mat|gean|geaid)$/.ltx(w[1] || "")) {
+    if (en) { R("^(the \\p{L}+), (?:which|that|who), ?", "$1, which "); R("^(the \\p{L}+ (?:that|who|which) (?:[^,.?!]{2,60})), (?:it |he |they )?(?=(?:is|was|are|were) )", "$1 ");
+      const p = { __proto__: null, 1: "I", 2: "you", 3: "he" }, f = K.findIndex((t, k) => k > 1 && /^V\.(?:Ind\.)?(Prt|Prs)\.Sg[12]/.ltx(tg(k))); if (f === 2 && /^(maid|man)$/.ltx(w[1])) R("^(the \\p{L}+), which (?=\\p{L}+)([^,]+), ", (m, a, b) => `${a} that ${/Sg1/.ltx(tg(2)) ? "I" : "you"} ${b} `); }
+    if (nb) R("^(\\p{L}+), som ", "$1 som ");
+    if (fi) R("^(\\p{L}+, (?:jonka|joka|jotka|jotka|jota) (?:[^,.?!]{2,60}?)) (?=(?:on|oli|ovat|olivat) (?:\\p{L}+)[.!]?\\s*$)", (m, a) => (/ (?:on|oli|ovat|olivat)$/.ltx(a) ? m : a + ", "));
+    if (fi && w[0] === "olmmái") R("^ystävä, joka", "mies, joka");
+  }
+  // orrut + aika tai boaittobealde = asua, bo, live
+  if (K.some((t, k) => lem(k) === "orrut") && w.some((x) => /^(jagi|jagiid|mánu|vahku|boaittobealde|gávpogis|gilis|dáppe|doppe)$/.ltx(x)) && !w.includes("leamen")) {
+    if (fi) { R(`${B}(ole(?:n|t|mme|tte)|on|ovat|olin|olit|oli|olimme|olitte|olivat) ollut${E}`, "$1 asunut"); R(`${B}olleet${E}`, "asuneet"); if (!w.some((x) => /^(lean|leat|lea|lei|ledjen|ledje)$/.ltx(x))) R(`${B}ol(in|it|i|imme|itte|ivat)${E}`, "asu$1"); R(", ollut ", ", asuin "); R(", (minä )?olin (minä )?(?=maalla|syrjäseudulla)", ", $1asuin $2"); R("syrjäseudulla", "maalla"); }
+    if (fi && /\bGo\b|^go$/i.ltx(w[0]) && w.includes("ledjen")) R("^kun (minä )?asuin lapsi", "kun $1olin lapsi");
+    if (nb) { R(`${B}(har|hadde) vært (?=her |der |\\[|i )`, "$1 bodd "); R(`, var (jeg|du|han|vi|dere|de) `, ", bodde $1 "); R(", har (?:bodd|vært) ", ", bodde jeg "); }
+    if (en) R(", lived (?:I )?", ", I lived ");
+  }
+  if (w.includes("boaittobealde")) { if (nb) R("[\\uE000-\\uE002\\[]*boaittobealde\\]?[\\uE000-\\uE002]*", "på landet"); if (en) R("[\\uE000-\\uE002\\[]*boaittobealde\\]?[\\uE000-\\uE002]*", "in the countryside"); }
+  if (nb && w[0] === "go") R("^da var (jeg|du|han|vi|dere|de) ", "da $1 var ");
+  if (nb && /^gos( don)? boađát$/.ltx(whole)) return "Hvor kommer du fra" + end;
+  if (nb && /^(in|it|ii|eat|eai)$/.ltx(w[0]) && /^(goassege|goassige)$/.ltx(w[1] || "")) R("^(\\p{L}+r|\\p{L}+te|\\p{L}+) aldri ", (m, v) => (/^(jeg|du|han|vi|de)$/i.ltx(v) ? m : `${{ in: "jeg", it: "du", ii: "han", eat: "vi", eai: "de" }[w[0]]} ${v} aldri `));
+  // liikot: nb og en uten til/bestemt form
+  if (nb && K.some((t, k) => lem(k) === "liikot")) { R(`${B}(liker|likte)( ikke)? til `, "$1$2 "); R(`(?<=${B}(?:liker|likte)(?: ikke)? )(kaffen|teen|fisken|melken|ølet|snøen|musikken|maten|kjøttet)(?=\\s*(?:[.,!?]|$))`, (m) => ({ kaffen: "kaffe", teen: "te", fisken: "fisk", melken: "melk", "ølet": "øl", "snøen": "snø", musikken: "musikk", maten: "mat", "kjøttet": "kjøtt" })[m.toLowerCase()]); }
+  if (/^ovttage$/.ltx(w[w.length - 1]) && /^(in|it|ii|eat|ehpet|eai)$/.ltx(w.find((x) => /^(in|it|ii|eat|ehpet|eai)$/.ltx(x)) || "")) { if (fi) R(`${B}yhtäkään(?=\\s*[.!]*\\s*$)`, "ketään"); if (nb) R("ikke en eneste(?=\\s*[.!]*\\s*$)", "ingen"); }
+  // Jođán Helssegii = Matkustan Helsinkiin
+  if (/^jođán$/.ltx(w[0]) && n === 2 && /^\p{Lu}/u.ltx(String(K[1]?.clean || "")) && /ii$/.ltx(w[1])) { if (fi) R("^nopea\\p{L}* ", "matkustan "); if (nb) R("^(?:rask|hurtig) til ", "jeg reiser til "); if (en) R("^(?:the )?(?:quick|fast) to ", "I travel to "); }
+  if (/^juohke diehtá( dan)?$/.ltx(whole)) return (fi ? "Jokainen tietää" + (n > 2 ? " sen" : "") : nb ? "Alle vet det" : "Everybody knows" + (n > 2 ? " it" : "")) + end;
+  if (en) R(`${B}every ?one (know|want|need|like|see|go|come|eat|think|say)${E}`, (m, v) => `everyone ${v}${/^go$/i.ltx(v) ? "es" : "s"}`);
+  if (fi && w.includes("dan") && K.some((t, k) => lem(k) === "diehtit") && !/^(in|it|ii|eat|ehpet|eai)$/.ltx(w.find((x) => /^(in|it|ii|eat|ehpet|eai)$/.ltx(x)) || "")) R("(?<=tie\\p{L}+ )sitä(?=\\s*[.!?]*\\s*$)", "sen");
+  if (en && w.includes("olggos")) R(`${B}(leave|leaves) out${E}`, (m, v) => (/s$/.ltx(v) ? "goes out" : "go out"));
+  // Lean du boarráseabbo = Olen sinua vanhempi = I am older than you
+  { const k = w.findIndex((x, j) => j > 0 && /^(boarráseabbo|boarrásit|guhkit|alit|stuorát|nuorat|nuorabu|gievrrat|buoret|unnit|čeahpit|jođánit|ráfálaččat|ráfálaš)$/.ltx(x) && /^(mu|du|su|min|din|sin)$/.ltx(w[j - 1]) && j === n - 1 && K.slice(0, j).some((t, q) => /^(lean|leat|lea|lei|ledjen|ledjet|ledje)$/.ltx(w[q])));
+    if (k > 0) { const i = P3[w[k - 1]], c = w[k];
+      if (fi) R(`${B}(minun|sinun|hänen|meidän|teidän|heidän) (?=\\p{L}+(?:mpi|mpia|mmät)\\s*[.!?]*\\s*$)`, () => ["minua", "sinua", "häntä", "meitä", "teitä", "heitä"][i] + " ");
+      const A = { __proto__: null, "boarráseabbo": ["eldre", "older"], "boarrásit": ["eldre", "older"], guhkit: ["høyere", "taller"], "stuorát": ["større", "bigger"], nuorat: ["yngre", "younger"], nuorabu: ["yngre", "younger"], gievrrat: ["sterkere", "stronger"], buoret: ["bedre", "better"], unnit: ["mindre", "smaller"], "čeahpit": ["flinkere", "more skilful"], "jođánit": ["raskere", "faster"] }[c];
+      if (A && nb) R(`(${B}(?:er|var)) .*$`, (m, v) => `${v} ${A[0]} enn ${["meg", "deg", "ham/henne", "oss", "dere", "dem"][i]}${end}`); if (A && en) R(`(${B}(?:am|is|are|was|were)) .*$`, (m, v) => `${v} ${A[1]} than ${["me", "you", "him/her", "us", "you", "them"][i]}${end}`); } }
+  if (nb && w.includes("biekkus")) R("[\\uE000-\\uE002\\[]*biekkus\\]?[\\uE000-\\uE002]*", "vindfullt");
+  // Leat go nelgon / váiban?
+  if (/^leat ?go (don )?(nelgon|váiban)$/.ltx(whole) || /^leatgo (don )?(nelgon|váiban)$/.ltx(whole)) { const a = /nelgon$/.ltx(whole); if (fi && a) return "Onko sinulla nälkä" + end; if (nb) return (a ? "Er du sulten" : "Er du trøtt") + end; }
+  if (nb) { R("i gårdsplassen", "på gårdsplassen"); R("i (legen|tannlegen)", "hos $1"); R(`${B}tok en tur( \\p{L}+)? hos (legen|tannlegen)`, "var$1 hos $2"); R(`${B}tar en tur( ofte| alltid| noen ganger| sjelden)? (?=i |hos |på )`, "går$1 "); R(`${B}går( ofte| alltid| noen ganger| sjelden)? i (?=(?!kirke)(?:\\p{Lu}\\p{Ll}+)\\s*[.!?])`, (m, a) => (w.some((x, k) => lem(k) === "fitnat") ? `er${a || ""} i ` : m)); }
+  // bivdit jogas = kalastaa joessa
+  if (/^(jogas|jávrris|mearas|čázis|deanus|ábis)$/.ltx(w[n - 1]) && w.some((x) => /^bivd/.ltx(x))) { if (fi) { R(`${B}pyy(dän|dät|tää|dämme|dätte|tävät)${E}`, (m, x) => ({ "dän": "kalastan", "dät": "kalastat", "tää": "kalastaa", "dämme": "kalastamme", "dätte": "kalastatte", "tävät": "kalastavat" })[x.toLowerCase()]); R("joesta", "joessa"); R("järvestä", "järvessä"); R("merestä", "meressä"); } if (nb) { R(`${B}ber( jeg| du| han| vi| dere| de)?( ikke)? fra `, "fisker$1$2 i "); R(`${B}ba( jeg| du| han| vi| dere| de)?( ikke)? fra `, "fisket$1$2 i "); } if (en) R(`${B}(?:request|ask for|catch|hunt)(s|ed)?${E}`, (m, x) => `fish${x ? (x === "s" ? "es" : "ed") : ""}`); }
+  if (/^(muhtun|okta|giinu) lea uvssas$/.ltx(whole)) { if (fi) R("ovessa", "ovella"); if (nb) R("i døren", "ved døren"); }
+  if (en) { R(`${B}(behind|under|next to|in front of|near|beside) an? (?=(?:house|table|door|church|school|car|tree|bed|window|shop|river|lake|boat|building|hotel|hospital)${E})`, "$1 the "); R(`${B}don't drink ever `, "never drink "); R(`${B}(I|you|we|they) don't (\\p{L}+) ever `, "$1 never $2 "); R(`${B}visit(s|ed)? often in `, (m, e) => `${e ? "was" : "am"} often in `); text = text.lrp(/(?<!\p{L})(we|you|they) am often in/iu, "$1 are often in").lrp(/(?<!\p{L})(he|she) am often in/iu, "$1 is often in"); text = text.lrp(/childrenren/gu, "children"); R("in the doctor(?! that| who)(?= |[.!?]|$)", "at the doctor's"); R("(?:with|at|next to) a doctor(?= |[.!?]|$)", "at the doctor's"); R(`${B}(go|goes|went) (often|always|never|sometimes) to `, "$2 $1 to "); R(`${B}visit(s?) often (the )?church`, (m, x) => `often go${x ? "es" : ""} to church`); R("(?<=\\p{L} )Outside", "outside"); R(`${B}at this time of(?= )`, "at this time"); R("stripped the bark off on two opposite sides of a log in order that the wood may dry", "got"); R("^today there is (?=(?:mon|tues|wednes|thurs|fri|satur|sun)day)", "today is "); text = text.lrp(/(?<=\p{Ll} )Outside(?!\p{L})/u, "outside"); R("^the (winter|summer|spring|autumn) (is|was) (\\p{L}+) than", "$1 $2 $3 than"); R(`${B}eat(s?) the (breakfast|lunch|dinner)`, "eat$1 $2"); R(`${B}ate the (breakfast|lunch|dinner)`, "ate $1"); }
+  if (nb) { R("^(vinteren|sommeren|våren|høsten) er (\\p{L}+) enn (vinter|sommer|vår|høst)(?=\\s*[.!]*\\s*$)", (m, a, b, c) => `${a} er ${b} enn ${{ vinter: "vinteren", sommer: "sommeren", "vår": "våren", "høst": "høsten" }[c.toLowerCase()]}`); R(`${B}(gå|går|gikk|gått)( jeg| du| han| vi| dere| de)?( ikke)? til (?=(?:Helsingfors|Oslo|Stockholm|Tromsø|Norge|Sverige|Finland|Russland|Kautokeino|Karasjok|Alta|Rovaniemi|København|Tana|Enare|Utsjoki)${E})`, (m, v, p, k) => `${{ "gå": "dra", "går": "drar", gikk: "dro", "gått": "dratt" }[v.toLowerCase()]}${p || ""}${k || ""} til `); }
+  // Dát lea boarráseamos girku = Dette er den eldste kirken
+  if (nb) { const k = w.findIndex((x, j) => /(eamos|amos|mus)$/.ltx(x) && /^A/.ltx(tg(j)) && /^N\.Sg\.Nom/.ltx(tg(j + 1))); if (k > 0) { const d = F(k + 1, "Sg+Def"); if (d) R(`(?<=${B}(?:er|var) )(?:en|et|ei) (\\p{L}+ste) \\p{L}+`, (m, a) => `${/et$/.ltx(d) ? "det" : "den"} ${a} ${d}`); } }
+  if (fi) R("on kylmästi kun ", "on kylmempi kuin ");
+  // iežan eamidii = vaimolleni, my wife
+  if (/^(iežan|iežat|iežas|iežamet|iežaset)$/.ltx(w.find((x) => /^iež/.ltx(x)) || "")) { if (en) { R(`${B}(my|your|his|her|our|their|his/her) own (wife|husband|mother|father|sister|brother|son|daughter|friend|child|children|parents)${E}`, "$1 $2"); R(`${B}(?:me|you|him|her|us|them) (my|your|his|her|our|their) own${E}`, "$1 own"); R(`(bought \\p{L}+) to (?=(?:my|your|his|her|our|their) )`, "$1 for "); } if (fi) { R(`${B}(minua|sinua|häntä|meitä|teitä|heitä) (?=oma)`, (m, p) => ({ minua: "minun", sinua: "sinun", "häntä": "hänen", "meitä": "meidän", "teitä": "teidän", "heitä": "heidän" })[p.toLowerCase()] + " "); if (!/ (mu|du|su|min|din|sin) iež/.ltx(" " + whole)) R(`${B}oma(?:n|a|lle|lta|ssa|sta|an|t|ksi)? (?=(?:vaimo|miehe|äiti|äidi|isä|sisare|sisko|velje|lapse|laps|lasten|ystäv|tyttäre|poja|poika|vanhem)\\p{L}*(?:ni|si|nsa|nsä|mme|nne)${E})`, ""); } }
+  // veadjit bures = voida hyvin
+  if (w.includes("bures") && K.some((t, k) => lem(k) === "veadjit")) { if (fi) R(`${B}jaks(an|at|aa|amme|atte|avat) hyvin`, (m, x) => ({ an: "voin", at: "voit", aa: "voi", amme: "voimme", atte: "voitte", avat: "voivat" })[x.toLowerCase()] + " hyvin"); if (nb) R("orker godt", "har det bra"); if (en) R(`${B}(I|you|he|she|we|they) things? well`, (m, p) => `${p} ${/^i$/i.ltx(p) ? "am" : /^(he|she)$/i.ltx(p) ? "is" : "are"} well`); }
+  if (w.includes("ahte") && K.some((t, k) => lem(k) === "sávvat")) { if (nb) R(`${B}ønsker at`, "håper at"); if (en) R(`${B}(wish|wishes|wished) that`, (m, v) => ({ wish: "hope", wishes: "hopes", wished: "hoped" })[v.toLowerCase()] + " that"); }
+  if (/^šaddá (galmmas|liekkas|čáppa dálki|buolaš|bieggá)( ihttin| odne)?$/.ltx(whole) && /^šaddá (galmmas|liekkas)/.ltx(whole)) { const c = w[1] === "galmmas", h = w[2]; return (fi ? `${h ? (h === "ihttin" ? "Huomenna tulee " : "Tänään tulee ") : "Tulee "}${c ? "kylmä" : "lämmin"}` : nb ? `Det blir ${c ? "kaldt" : "varmt"}${h ? (h === "ihttin" ? " i morgen" : " i dag") : ""}` : `It will be ${c ? "cold" : "warm"}${h ? (h === "ihttin" ? " tomorrow" : " today") : ""}`) + end; }
+  // Nuola (iežat) fráhka = Riisu takki(si)
+  if (w[0] === "nuola" && /^(jáhka|fráhka|gávtti|jáhkka)$/.ltx(w[n - 1]) && n <= 3) { const o = n === 3; return (w[n - 1] === "gávtti" ? (fi ? "Riisu saamenpuku" : nb ? "Ta av kofta" : "Take off the gákti") : fi ? (o ? "Riisu takkisi" : "Riisu takki") : nb ? `Ta av ${/^f/.ltx(w[n - 1]) ? "frakken" : "jakken"}${o ? " din" : ""}` : `Take off ${o ? "your" : "the"} ${/^f/.ltx(w[n - 1]) ? "coat" : "jacket"}`) + end; }
+  // menddo ollu, liiggi, maŋŋidis, vahkku dassái
+  if (en) { R("(speaks?|talks?) always (?:too a lot|surfeit)", "always $1 too much"); R("too a lot", "too much"); } if (w[w.length - 1] === "liiggi") { if (fi) R("liian(?=\\s*[.!]*\\s*$)", "liikaa"); if (nb) R("noe ekstra(?=\\s*[.!]*\\s*$)", "for mye"); }
+  if (w.includes("maŋŋidis")) { if (fi) R("myöhäinen", "myöhässä"); if (nb) R(`${B}sen(?=\\s*[.!]*\\s*$)`, "for sent"); }
+  if (/ (vahkku|jahki|mánnu|guokte vahku|guokte jagi|golbma jagi|diibmu) dassái$/.ltx(whole)) { const X = { __proto__: null, vahkku: ["viikko", "en uke", "a week"], jahki: ["vuosi", "et år", "a year"], "mánnu": ["kuukausi", "en måned", "a month"], "guokte vahku": ["kaksi viikkoa", "to uker", "two weeks"], "guokte jagi": ["kaksi vuotta", "to år", "two years"], "golbma jagi": ["kolme vuotta", "tre år", "three years"], diibmu: ["tunti", "en time", "an hour"] }[/ (vahkku|jahki|mánnu|guokte vahku|guokte jagi|golbma jagi|diibmu) dassái$/.lex(whole)[1]];
+    if (fi) R("(?:viikon|vuoden|kuukauden|tunnin|kahden viikon|kahden vuoden|kolmen vuoden|kaksi viikkoa|kaksi vuotta|kolme vuotta) siihen(?=\\s*[.!]*\\s*$)", X[0] + " sitten"); if (nb) R("(?:(?:en|et|to|tre) )?(?:uke|år|måned|time|uker) til(?=\\s*[.!]*\\s*$)", `for ${X[1]} siden`); if (en) R("(?:(?:a|an|two|three|the) )?(?:weeks?|years?|months?|hours?) up to(?=\\s*[.!]*\\s*$)", X[2] + " ago"); }
+  // gáhttu + oađđit, borrat … = katt (ei katto)
+  if (nb && w.includes("gáhttu") && K.some((t, k) => /^(oađđit|borrat|juhkat|viehkat|bivdit|njágadit|stoahkat|vázzit|boahtit)$/.ltx(lem(k)))) R(`${B}(?:hus)?taket${E}`, "katten");
+  // Čájet gova, Adden girjji, bálkesta spáppa: norjassa määräinen muoto
+  if (nb) { const l = w.findIndex((x, k) => /^N\.Sg\.(Acc|Gen)/.ltx(tg(k)) && /^(girjji|gova|spáppa|reivve|čoavdaga|biilla|niibbi|uvssa|láse)$/.ltx(x) && !/^(mu|du|su|min|din|sin|dan|dán|duon|ovtta|okta|iežan|iežat|iežas)$/.ltx(w[k - 1] || "") && !/^A/.ltx(tg(k - 1))); if (l > 0 && K.some((t, k) => /^(addit|čájehit|bálkestit|njeaidit)$/.ltx(lem(k)))) { const d = F(l, "Sg+Def"), i = F(l, "Sg+Indef"); if (d && i && d !== i) R(`(?<!(?:en|et|ei) )${B}${i}(?= til |\\s*[.,!?]|\\s*$)`, d); } }
+  R("(?<=\\p{L})!(?=\\.)", "");
+  // Arkilauseita saamesta (1.1.)
+  { const P = { __proto__: null,
+    "buresboahtin ruoktot": ["Tervetuloa kotiin", "Velkommen hjem", "Welcome home"], "lihkku mátkái": ["Onnea matkaan", "Lykke til på turen", "Good luck on your trip"], "buorre lihkku du mátkkis": ["Onnea matkaan", "Lykke til på turen", "Good luck on your trip"],
+    "ale fuola": ["Älä huoli", "Ikke bry deg om det", "Don't worry"], "ale fuolastuva": ["Älä huolestu", "Ikke bekymre deg", "Don't worry"], "áimmahuša iežat": ["Pidä huolta itsestäsi", "Ta vare på deg selv", "Take care of yourself"], "ii dat daga maidege": ["Ei se haittaa", "Det gjør ikke noe", "It doesn't matter"], "dat ii daga maidege": ["Ei se haittaa", "Det gjør ikke noe", "It doesn't matter"], "dat ii hehtte": ["Se ei haittaa", "Det gjør ikke noe", "It doesn't matter"],
+    "lean eará oaivilis": ["Olen eri mieltä", "Jeg er uenig", "I disagree"], "mun lean eará oaivilis": ["Minä olen eri mieltä", "Jeg er uenig", "I disagree"], "leat vuoigadis": ["Olet oikeassa", "Du har rett", "You are right"], "rehket, giitu": ["Lasku, kiitos", "Regningen, takk", "The bill, please"], "rehket giitu": ["Lasku, kiitos", "Regningen, takk", "The bill, please"],
+    "riŋge ambulánsii": ["Soita ambulanssi", "Ring etter ambulanse", "Call an ambulance"], "bázátgo idjii": ["Jäätkö yöksi", "Blir du over natten", "Will you stay the night"], "bázátgo don idjii": ["Jäätkö sinä yöksi", "Blir du over natten", "Will you stay the night"], "mannot olggos stoahkat": ["Mennään ulos leikkimään", "La oss gå ut og leke", "Let's go out to play"], "oaidnalit boahtte vahku": ["Nähdään ensi viikolla", "Vi ses neste uke", "See you next week"], "mii oaidnalit boahtte vahku": ["Me näemme ensi viikolla", "Vi ses neste uke", "We will see each other next week"] }[whole];
+    if (P) return (fi ? P[0] : nb ? P[1] : P[2]) + end; }
+  // Dáinna don berret vuodjit = You should drive this (B170-371)
+  if (en) text = text.replace(/^(this|that|it) (?:your|you) (should|must|can|have to|will) (\p{L}+)(?=[.,!]|$)/iu, (m, a, v, x) => `You ${v} ${x} ${a.toLowerCase()}`);
+  // B170-353, -354 ja muita: dassái; veajátgo bures; pois jäänyt subjekti; sää
+  { const P = { __proto__: null,
+    "veajátgo bures": ["Voitko hyvin", "Har du det bra", "Are you well"], "veajátgo don bures": ["Voitko sinä hyvin", "Har du det bra", "Are you well"], "mun veajan bures": ["Minä voin hyvin", "Jeg har det bra", "I am well"], "veajan bures": ["Voin hyvin", "Jeg har det bra", "I am well"],
+    "šattai seavdnjat": ["Tuli pimeä", "Det ble mørkt", "It got dark"], "šaddá seavdnjat": ["Tulee pimeä", "Det blir mørkt", "It is getting dark"], "šattai galmmas": ["Tuli kylmä", "Det ble kaldt", "It got cold"], "šaddá galmmas": ["Tulee kylmä", "Det blir kaldt", "It is getting cold"], "ihttin šaddá buolaš": ["Huomenna tulee pakkanen", "I morgen blir det kaldt", "Tomorrow it will be freezing"], "dat lea buolaš": ["On pakkasta", "Det er kaldt", "It is freezing"], "lea buolaš": ["On pakkasta", "Det er kaldt", "It is freezing"], "lea buolaš olgun": ["Ulkona on pakkasta", "Det er kaldt ute", "It is freezing outside"], "olgun lea buolaš": ["Ulkona on pakkasta", "Det er kaldt ute", "It is freezing outside"],
+    "eaba boađe": ["He eivät tule", "De kommer ikke", "They don't come"], "eai boađe": ["He eivät tule", "De kommer ikke", "They don't come"], "ehpet go boađe": ["Ettekö tule", "Kommer dere ikke", "Aren't you coming"], "ehpetgo boađe": ["Ettekö tule", "Kommer dere ikke", "Aren't you coming"], "ean mana": ["Emme mene", "Vi går ikke", "We don't go"] }[whole];
+    if (P) return (fi ? P[0] : nb ? P[1] : P[2]) + end; }
+  { const m = /^(mun lean|don leat|son lea) (áhčis|eatnis) (guhkit|stuorit|unnit|boarráseabbo|boarrásit|nuorat)$/.lex(whole); if (m) { const o = m[1][0] === "m" ? 0 : m[1][0] === "d" ? 1 : 2, f = m[2] === "áhčis", a = { guhkit: ["pidempi", "høyere", "taller"], stuorit: ["isompi", "større", "bigger"], unnit: ["pienempi", "mindre", "smaller"], "boarráseabbo": ["vanhempi", "eldre", "older"], "boarrásit": ["vanhempi", "eldre", "older"], nuorat: ["nuorempi", "yngre", "younger"] }[m[3]];
+    return (fi ? `${["Minä olen", "Sinä olet", "Hän on"][o]} ${a[0]} kuin ${f ? "isä" : "äiti"}` : nb ? `${["Jeg er", "Du er", "Han er"][o]} ${a[1]} enn ${f ? "faren" : "moren"}` : `${["I am", "You are", "He is"][o]} ${a[2]} than ${["my", "your", "his"][o]} ${f ? "father" : "mother"}`) + end; } }
+  if (fi) R(`${B}(kahden|kolmen|neljän|viiden|kuuden|seitsemän|kahdeksan|yhdeksän|kymmenen) (päivää|viikkoa|kuukautta|vuotta|tuntia|minuuttia) sitten${E}`, (m, a, b) => `${{ kahden: "kaksi", kolmen: "kolme", "neljän": "neljä", viiden: "viisi", kuuden: "kuusi" }[a.toLowerCase()] || a} ${b} sitten`);
+  if (/^gean lea dát \p{L}+$/u.ltx(whole)) { if (nb) R("^hvem er denne", "hvem sin er denne"); if (en) R("^who is this", "whose is this"); }
+  if (en) { R("(two|three|four|five|six|seven|eight|nine|ten)'s (days|weeks|months|years) ago", "$1 $2 ago"); R("^who are (children|parents)", "whose $1 are"); R("can't helped the", "can't help the"); R("^who you are(?=\\s*\\?)", "who are you"); if (/^oidnojit ?go /.ltx(whole)) R("^did you appear (\\p{L}+)", "are the $1 visible"); R("^(two|three|four|five|six|seven|eight|nine|ten) (days|weeks|months|years) ago (lived|came|went|left|was|bought|saw|worked)(?= |\\s*[.!])", "$1 $2 ago I $3"); if (!w.includes("mun") && /n$/.ltx(w[w.length - 1]) && /^go .*, /.ltx(whole)) R(", (left|came|went|lived|worked|bought|saw)(?= |\\s*[.!])", ", I $1"); if (/, (arvvii|muohttii|arvá|muohttá)$/.ltx(whole)) R(", (rained|snowed|rains|snows|is raining|is snowing)(?=\\s*[.!])", ", it $1"); R("^in this house are ((?:\\p{L}+) rooms)", "there are $1 in this house"); if (/got saturated/.ltx(text)) text = text.replace(/(?<!\p{L})I have got saturated/u, "I am fed up").replace(/(?<!\p{L})(has|have) got saturated/u, (m, a) => (a === "has" ? "is fed up" : "are fed up")); }
+  if (nb) { if (/^oidnojit ?go /.ltx(whole)) R("^synes de (\\p{L}+)", "synes $1"); R("gjør han/hun vondt", "gjør vondt"); R("^i dette huset er (\\p{L}+ rom)", "i dette huset er det $1"); R("^for (\\p{L}+) (dager|uker|måneder|år) siden jeg (\\p{L}+)", "for $1 $2 siden $3 jeg"); if (!/siden \p{L}+ jeg/iu.ltx(text)) R("^for (\\p{L}+) (dager|uker|måneder|år) siden (bodde|kom|dro|gikk|var|kjøpte|så)(?= )", "for $1 $2 siden $3 jeg"); }
+  // Arkilauseita, seitsemäs erä (1.1.)
+  { const P = { __proto__: null,
+    "man ollu diibmu lea": ["Paljonko kello on", "Hva er klokka", "What time is it"], "okta bileahtta, giitu": ["Yksi lippu, kiitos", "En billett, takk", "One ticket, please"], "bileahtta, giitu": ["Lippu, kiitos", "En billett, takk", "A ticket, please"], "vuoi váivi": ["Voi ikävä", "Så leit", "How sad"], "šállošan dan": ["Olen pahoillani", "Jeg beklager", "I am sorry"], "mun šállošan dan": ["Olen pahoillani", "Jeg beklager", "I am sorry"], "ándagassii": ["Anteeksi", "Unnskyld", "Sorry"],
+    "goas leat friddja": ["Milloin olet vapaa", "Når har du fri", "When are you free"], "goas don leat friddja": ["Milloin sinä olet vapaa", "Når har du fri", "When are you free"], "goas dus lea friddjabeaivi": ["Milloin sinulla on vapaapäivä", "Når har du fri", "When do you have a day off"], "luohtán dutnje": ["Luotan sinuun", "Jeg stoler på deg", "I trust you"], "mun luohtán dutnje": ["Minä luotan sinuun", "Jeg stoler på deg", "I trust you"],
+    "son gielistii": ["Hän valehteli", "Han løy", "He lied"], "lea duohta": ["Se on totta", "Det er sant", "It is true"], "vástit gažaldahkii": ["Vastaa kysymykseen", "Svar på spørsmålet", "Answer the question"], "gahččen jieŋa alde": ["Kaaduin jäällä", "Jeg falt på isen", "I fell on the ice"], "mun gahččen jieŋa alde": ["Minä kaaduin jäällä", "Jeg falt på isen", "I fell on the ice"], "poasta boahtá iđđes": ["Posti tulee aamulla", "Posten kommer om morgenen", "The mail comes in the morning"], "poasta boahtá iđitbeaivvis": ["Posti tulee aamupäivällä", "Posten kommer om formiddagen", "The mail comes in the morning"], "rátkin álgá iđđes": ["Erotus alkaa aamulla", "Skillingen begynner om morgenen", "The separation starts in the morning"] }[whole];
+    if (P) return (fi ? P[0] : nb ? P[1] : P[2]) + end; }
+  if (/^ale (leage )?(morrašis|surgat|váivi)$/.ltx(whole)) return (fi ? "Älä ole surullinen" : nb ? "Ikke vær trist" : "Don't be sad") + end;
+  { const m = /^(mii|makkár) beaivi (?:lea ihttin|ihttin lea)$/.lex(whole); if (m) return (fi ? "Mikä päivä huomenna on" : nb ? "Hvilken dag er det i morgen" : "What day is it tomorrow") + end; }
+  { const m = /^(mun )?(háliidivččen|háliidan)( áinnas)? (?:ovtta )?gohpu (gáfe|deaja)$/.lex(whole); if (m) { const c = m[2] === "háliidivččen" || m[3], k = m[4] === "gáfe"; return (fi ? (m[1] ? "Minä halua" : "Halua") + (c ? "isin" : "n") + " kupin " + (k ? "kahvia" : "teetä") : nb ? `Jeg vil ${c ? "gjerne " : ""}ha en kopp ${k ? "kaffe" : "te"}` : `I ${c ? "would like" : "want"} a cup of ${k ? "coffee" : "tea"}`) + end; } }
+  if (w.some((x) => /^njiedja|^njieja/.ltx(x))) { if (fi) R("laskeudu rinnettä tms\\.?\\.?(?: päivä)?", "laske"); if (fi) R("kesällä päivä ei laske|kesällä ei laske", "kesällä aurinko ei laske"); if (/^(geasset|geassit|geassái) (beaivi|beaivváš) ii njieja$|^(geasset|geassit) ii njieja (beaivi|beaivváš)$/.ltx(whole)) return (fi ? "Kesällä aurinko ei laske" : nb ? "Om sommeren går ikke solen ned" : "In summer the sun does not set") + end.replace(/^\.\./, "."); }
+  if (fi) { R("älä \\(älä\\) ole", "älä ole"); R("täytyykö sinun sinä", "täytyykö sinun"); R("iloinen, kun tulevat", "iloinen, että tulit"); R("kiiltä(ä|vät) taivaassa", (m, e) => (e === "ä" ? "loistaa taivaalla" : "loistavat taivaalla")); R("revontuli loistaa", "revontulet loistavat"); R("äitinsä (perässä|jälkeen)", /^(miessi|vuoskkusmiessi|čearpmat)/.ltx(w[0]) ? "emänsä $1" : "äitinsä $1"); R("teen käsitöiden", "teen käsitöitä"); R("teen käsityön (illalla|iltaisin)", "teen käsitöitä $1"); R("^kotiin on pikkuista|kotini on vähän", "kotini on pieni"); R("ompelin uusia nutukkaita", "ompelin uudet nutukkaat"); }
+  if (nb) { R("går ned ikke", "går ikke ned"); R("på på", "på"); R("jeg er glad, når de kommer", "jeg er glad for at du kom"); R("i himmelen", /^guovssah/.ltx(w[0]) ? "på himmelen" : "i himmelen"); R("(reinkalven|kalven) løper sin egen etter moren", "$1 løper etter moren sin"); R("vet du svar(?=\\s*\\?)", "vet du svaret"); R("i utmarken er det mange trær", "det er mange trær i skogen"); R("ha(?:r)? ikke \\[oarbinaččat\\]", "har ikke søsken"); R("(lager|gjør) håndverk om", "lager håndarbeid om"); R("renner til havet", "renner ut i havet"); R("fødselsdagen min", "bursdagen min"); R("svarer? spørsmålet", "svar på spørsmålet"); R("^min hjem er det lite", "hjemmet mitt er lite"); if (/^mu ránnjá lea (hávski|somá)$/.ltx(whole)) R("morsom", "hyggelig"); }
+  if (en) { R("as one who separates his reindeer from someone else's herd", "the separation"); R("the northern lights shines", "the northern lights shine"); R("run his own after the mother", "runs after its mother"); R("I am happy, when they come", "I am glad that you came"); R("handicraft in the evening|duodjis in the evenings", "handicrafts in the evenings"); R("flows to the sea", "flows into the sea"); R("got the letter(?=\\s*[.!])", "got a letter"); R("have tooth pain", "have a toothache"); R("a long hair of the head", "long hair"); R("^I freeze(?=\\s*[.!])", "I am cold"); R("can I get (water|a little water|some water)", (m, x) => `can I have ${x === "water" ? "some water" : x}`); R("^the forest has (a lot of|many) trees", "there are $1 trees in the forest"); R("finger bleeds", "finger is bleeding"); R("the village has (?:a|one) (?:store|shop)", w.includes("okta") ? "there is one shop in the village" : "there is a shop in the village"); R("^me is it home small", "my home is small"); R("home is (?:a )?little", "home is small"); R("moccasins", "reindeer-fur shoes"); if (/^mu ránnjá lea (hávski|somá)$/.ltx(whole)) R("fun(?:ny)?(?=\\s*[.!])", "nice"); R("answers? to the question", "answer the question"); R("^he answer the", "answer the"); }
+  // Arkilauseita, kuudes erä (1.1.)
+  { const P = { __proto__: null,
+    "buot ordnašuvvá": ["Kaikki järjestyy", "Det ordner seg", "Everything will be all right"], "visot lea ortnegis": ["Kaikki on kunnossa", "Alt er i orden", "Everything is all right"], "buot lea ortnegis": ["Kaikki on kunnossa", "Alt er i orden", "Everything is all right"], "hui buorre": ["Erittäin hyvä", "Veldig bra", "Very good"], "válddán oasi morrašii": ["Otan osaa", "Jeg kondolerer", "My condolences"],
+    "dat ii leat mu sivva": ["Se ei ole minun vikani", "Det er ikke min feil", "It is not my fault"], "ii leat mu sivva": ["Ei ole minun vikani", "Det er ikke min feil", "It is not my fault"], "lokte gieđa": ["Nosta käsi ylös", "Rekk opp hånden", "Raise your hand"], "lokte du gieđa": ["Nosta kätesi", "Rekk opp hånden", "Raise your hand"], "lokte du gieđa bajás": ["Nosta kätesi ylös", "Rekk opp hånden", "Raise your hand"], "raba du girjjiid": ["Avaa kirjasi", "Åpne bøkene dine", "Open your books"], "raba du girjji": ["Avaa kirjasi", "Åpne boken din", "Open your book"], "rahpet din girjjiid": ["Avatkaa kirjanne", "Åpne bøkene deres", "Open your books"], "lokte iežat gieđa": ["Nosta kätesi", "Rekk opp hånden", "Raise your hand"], "lokte iežat gieđa bajás": ["Nosta kätesi ylös", "Rekk opp hånden", "Raise your hand"],
+    "raba iežat girjjiid": ["Avaa kirjasi", "Åpne bøkene dine", "Open your books"], "raba iežat girjji": ["Avaa kirjasi", "Åpne boken din", "Open your book"], "rahpet iežadet girjjiid": ["Avatkaa kirjanne", "Åpne bøkene deres", "Open your books"], "gearddut mu maŋŋá": ["Toista minun jälkeeni", "Gjenta etter meg", "Repeat after me"], "geardduhehket mu maŋŋá": ["Toistakaa minun jälkeeni", "Gjenta etter meg", "Repeat after me"],
+    "váldde arvesuoji mielde": ["Ota sateenvarjo mukaan", "Ta med paraply", "Take an umbrella with you"], "váldde mielde arvesuoji": ["Ota sateenvarjo mukaan", "Ta med paraply", "Take an umbrella with you"], "ale vajálduhte čoavdagiid": ["Älä unohda avaimia", "Ikke glem nøklene", "Don't forget the keys"],
+    "maid dahket ikte eahkes": ["Mitä teit eilen illalla", "Hva gjorde du i går kveld", "What did you do last night"], "maid don dahket ikte eahkes": ["Mitä sinä teit eilen illalla", "Hva gjorde du i går kveld", "What did you do last night"], "oaččungo čohkkát dása": ["Saanko istua tähän", "Kan jeg sitte her", "May I sit here"], "oaččungo mun čohkkát dása": ["Saanko minä istua tähän", "Kan jeg sitte her", "May I sit here"], "sáhtángo mun čohkkát dáppe": ["Voinko minä istua täällä", "Kan jeg sitte her", "Can I sit here"],
+    "bija sáltti mállásii": ["Laita suolaa keittoon", "Ha salt i suppen", "Put salt in the soup"], "lasit sáltti mállásii": ["Lisää suolaa keittoon", "Ha mer salt i suppen", "Add salt to the soup"], "suohpan lea reagas": ["Suopunki on reessä", "Lassoen er i sleden", "The lasso is in the sledge"], "jiekŋa ii guotte vel": ["Jää ei kanna vielä", "Isen bærer ikke ennå", "The ice doesn't hold yet"], "jiekŋa ii doala vel": ["Jää ei kestä vielä", "Isen holder ikke ennå", "The ice doesn't hold yet"], "jiekŋa ii doala vuos": ["Jää ei kestä vielä", "Isen holder ikke ennå", "The ice doesn't hold yet"] }[whole];
+    if (P) return (fi ? P[0] : nb ? P[1] : P[2]) + end; }
+  { const m = /^man guhká (?:don (bázát|orut|leat) dáppe|(bázát|orut|leat) (don )?dáppe)$/.lex(whole); if (m) { const d = m[3] || / don /.ltx(whole) ? " sinä" : ""; return (fi ? ((m[1] || m[2]) === "leat" ? `Kuinka kauan${d} olet täällä` : `Kuinka kauan${d} viivyt täällä`) : nb ? "Hvor lenge blir du her" : "How long are you staying here") + end; } }
+  { const m = /^(mun )?(bázán|ádjánan|orun) (?:dáppe )?(vahku|beaivvi|mánu)$/.lex(whole); if (m) { const k = { vahku: 0, beaivvi: 1, "mánu": 2 }[m[3]]; return (fi ? (m[1] ? "Minä viivyn " : "Viivyn ") + ["viikon", "päivän", "kuukauden"][k] : nb ? "Jeg blir " + ["en uke", "en dag", "en måned"][k] : "I am staying for " + ["a week", "a day", "a month"][k]) + end; } }
+  { const m = /^(lei|leat) (?:hui )?(?:somá|hávski) deaivvadit( du| duinna| dinguin)?$/.lex(whole); if (m && m[1] === "lei") return (fi ? "Oli mukava tavata" + (m[2] ? (/dingu/.ltx(m[2]) ? " teidät" : " sinut") : "") : nb ? "Det var hyggelig å møte " + (/dingu/.ltx(m[2] || "") ? "dere" : "deg") : "It was nice to meet you") + end; }
+  if (w.includes("cevzen") || w.includes("cevzzii") || w.includes("ceavzán") || w.includes("čađahin")) { if (/ (geahččaleami|iskosa|eksámena)$/.ltx(whole)) { const s1 = /cevzen|čađahin/.ltx(whole); if (/^(mun )?(cevzen|čađahin) (geahččaleami|iskosa|eksámena)$/.ltx(whole)) return (fi ? (w[0] === "mun" ? "Minä läpäisin " : "Läpäisin ") + (/eksám/.ltx(whole) ? "tentin" : "kokeen") : nb ? "Jeg besto " + (/eksám/.ltx(whole) ? "eksamen" : "prøven") : "I passed the " + (/eksám/.ltx(whole) ? "exam" : "test")) + end; if (!s1 && /^son cevzzii (geahččaleami|iskosa|eksámena)$/.ltx(whole)) return (fi ? "Hän läpäisi " + (/eksám/.ltx(whole) ? "tentin" : "kokeen") : nb ? "Han besto " + (/eksám/.ltx(whole) ? "eksamen" : "prøven") : "He passed the " + (/eksám/.ltx(whole) ? "exam" : "test")) + end; } }
+  if (fi) { R("(\\p{L}+) minuuttia kuluttua", (m, a) => `${a} minuutin kuluttua`); R("ei pidä kiinni vielä", "ei kestä vielä"); R("kauan aikaan", "pitkään aikaan"); if (/ guhkes áigái$/.ltx(whole)) R("hänen pitkään aikaansa", "häntä pitkään aikaan"); R("leikkaa leipä(?=\\s*[.!])", "leikkaa leipää"); if (/bánnos$/.ltx(whole)) R("kala (?:pesee|paistaa|paistuu) pannussa", "kala paistuu pannulla"); R("kasvissyöjä ruoka(?=\\s*\\?)", "kasvisruokaa"); R("onko (teillä|sinulla) kasvisruoka(?=\\s*\\?)", "onko $1 kasvisruokaa"); R("\\[vegetárabiebmu\\]", "kasvisruokaa"); R("leikkasimme puiden|hakkasimme puuta", "hakkasimme puita"); R("kaasimme puiden", "kaadoimme puita"); R("koko päivää(?=\\s*[.!])", "koko päivän"); R("kirjastossa on auki", "kirjasto on auki"); R("moottorikelkkametsätie|lumikelkka jälki|moottorikelkkajälki", "moottorikelkkareitti"); R("opettaa matematiikan", "opettaa matematiikkaa"); if (/^(mun )?máhcahin girjjiid$/.ltx(whole)) R("kirjoja", "kirjat"); R("poro karkasi aidaksen", "poro karkasi aidasta"); R("selvisin kokeilun", "läpäisin kokeen"); }
+  if (nb) { R("(\\p{L}+) minutter om(?=\\s*[.!])", "$1 minutter"); R("kommer (fem|to|tre|ti) minutter(?=\\s*[.!])", "kommer om $1 minutter"); R("sett ham/henne lenge(?: i løpet av)?|sett hans/hennes lange", "sett ham/henne på lenge"); R("vinter i fjor", "i fjor vinter"); R("sommer i fjor", "i fjor sommer"); R("naturligvis du kan", "naturligvis kan du"); R("i biblioteket er det åpen", "biblioteket er åpent"); R("biblioteket er åpen(?= )", "biblioteket er åpent"); if (/matematihk/.ltx(whole)) R("lærer matematikk", "underviser i matematikk"); R("\\[(?:bassoda|steike)\\]", "steker"); R("^fisk steker", "fisken steker"); R("dere vekst mat", "dere vegetarmat"); R("planteeter mat", "vegetarmat"); R("tilbakeførte bøker", "leverte tilbake bøkene"); R("klaret forsøk", "besto prøven"); R("skar trærnes|hogde tre(?= hele)", "hogde ved"); R("veltet trærnes", "felte trær"); R("fikk spedbarn", "fikk en baby"); R("hadde spedbarn", "hadde en baby"); R("snøskuter spor er", "skuterløypen er"); R("henter barn fra skolen", "henter barna på skolen"); }
+  if (en) { R("come (\\p{L}+)'s minutes in|come in (\\p{L}+)'s minutes", (m, a, b) => `come in ${a || b} minutes`); R("the winter last year", "last winter"); R("the summer last year", "last summer"); R("one in opinion", "in agreement"); R("I am in agreement", "I agree"); R("the whole week(?=\\s*[.!])", "all week"); R("the whole day(?=\\s*[.!])", "all day"); R("escaped in the fence|ran away \\[áidása\\]", "escaped from the fence"); R("a long time at the time of", "a long time"); R("seen his long time", "seen him for a long time"); R("^the of course you can|^in knowledge you can", "of course you can"); R("library is an open|library has open", "library is open"); R("fish fries in the pan", "fish is frying in the pan"); R("a vegetarian (?:dish|food)(?=\\s*\\?)", "vegetarian food"); R("plant a mountain formation food", "vegetarian food"); R("refrigerator", "fridge"); R("cut trees(?= all day)|chopped the tree(?= all day)", "chopped firewood"); R("they got the baby", "they had a baby"); R("they had baby", "they had a baby"); R("snowmobile (?:forest road|track) is", "the snowmobile trail is"); R("the the snowmobile", "the snowmobile"); R("teaches the mathematics", "teaches mathematics"); R("returned books(?=\\s*[.!])", "returned the books"); R("fetch children from school", "pick up the children from school"); R("the water boils", "the water is boiling"); R("^I come in", "I will come in"); }
+  // Arkilauseita, viides erä (1.1.)
+  { const P = { __proto__: null,
+    "leat láhpposis": ["Olemme eksyksissä", "Vi har gått oss vill", "We are lost"], "mii leat láhppon": ["Olemme eksyneet", "Vi har gått oss vill", "We are lost"], "mánná lea jávkan": ["Lapsi on kadonnut", "Barnet er forsvunnet", "The child is missing"], "mánná váilu": ["Lapsi on kateissa", "Barnet er savnet", "The child is missing"], "viessu buollá": ["Talo palaa", "Huset brenner", "The house is on fire"],
+    "mii gávpoga namma lea": ["Mikä kaupungin nimi on", "Hva heter byen", "What is the name of the town"], "mii lea gávpoga namma": ["Mikä on kaupungin nimi", "Hva heter byen", "What is the name of the town"], "mii lea beassansátni": ["Mikä on salasana", "Hva er passordet", "What is the password"], "goas joavdá toga": ["Milloin juna saapuu", "Når kommer toget", "When does the train arrive"],
+    "ruskkaid galgá doalvut olggos": ["Roskat pitää viedä ulos", "Søpla må ut", "The rubbish must be taken out"], "giitu buohkaide": ["Kiitos kaikille", "Takk til alle", "Thank you, everyone"], "giitu, buohkat": ["Kiitos, kaikki", "Takk, alle sammen", "Thank you, everyone"], "várut bohccos": ["Varo poroa", "Pass deg for reinen", "Watch out for reindeer"], "várut bohccuid": ["Varo poroja", "Pass deg for reinen", "Watch out for reindeer"] }[whole];
+    if (P) return (fi ? P[0] : nb ? P[1] : P[2]) + end; }
+  // gáhttu (murteellinen gáhttu/gáhtu) kiipeää = kissa; spábbačiekčan; álbmotbeaivi; govččat beavddi
+  if (/^gáhttu (goarkŋu|borrá|oađđá|njuike|viega|lea nelgon|gullo)/.ltx(whole)) { if (fi) R("^katto (nousi|nousee|kiipesi)", "kissa kiipesi"); if (fi) R("^katto", "kissa"); if (nb) R("^hustaket|^taket", "katten"); if (en) R("^the (?:roof|ceiling)", "the cat"); }
+  if (/^(mun )?spealat?(go|n|t)?|spealat/.ltx(whole) && w.some((x) => /^spábbačiekčam/.ltx(x))) { if (fi) { R("soitatko (sinä )?jalkapallo-ottelun", "pelaatko $1jalkapalloa"); R("soitan jalkapallo-ottelun", "pelaan jalkapalloa"); } if (en) R("play the football", "play football"); }
+  if (w.includes("beavddi") && /^govčč/.ltx(w.find((x) => /^govčč/.ltx(x)) || "")) { if (fi) R("peitän pöydän", "katan pöydän"); if (nb) R("dekker bord(?=\\s*[.!])", "dekker bordet"); if (en) R("I cover the table", "I am setting the table"); }
+  if (/álbmotbeaiv/.ltx(whole)) { if (fi) R("vietämme juhlaa saamelaisten kansallispäivä(?=\\s*[.!])", "vietämme saamelaisten kansallispäivää"); if (nb) R("samer nasjonaldag", "samenes nasjonaldag"); if (nb) R("feirer samisk nasjonaldag", "feirer samenes nasjonaldag"); if (en) { R("(?:the )?Sami person national day|(?<=celebrated? )Sámi national day", "the Sámi National Day"); if (/^(mii )?(ávvudit|ávvudat)/.ltx(whole)) R("we celebrated", "we celebrate"); text = text.replace(/(celebrated? )The Sámi/u, "$1the Sámi"); } }
+  if (fi) { R("auto ajoi lähteeseen|auto ajoi kuoppaan", "auto ajoi ojaan"); R("sen kartassa", "sen kartalla"); if (/vielgadin$/.ltx(whole)) R("maalasin seinän valkoisena", "maalasin seinän valkoiseksi"); if (/^(mun )?(čuoigat|geahččat) /.ltx(whole)) { R("^hiihtää joka", "hiihdämme joka"); R("^katsoa television", "katsomme televisiota"); } R("TV illoissa|katsomme TV iltaisin", (m) => (/^k/i.test(m) ? "katsomme TV:tä iltaisin" : "TV:tä iltaisin")); R("leivän(?=\\s*[.!])", /láibu|láibo/.ltx(whole) ? "leipää" : "leivän"); R("haluan mielellään tilata", "haluaisin varata"); R("haluan tilata huoneen", "haluan varata huoneen"); R("roska täytyy viedä ulos|roskan täytyy ulos", "roskat pitää viedä ulos"); R("\\[wifi\\] ilmaiseksi", "wifi ilmainen"); R("(minä )?ehdotan pöydän", "$1ehdotan pöytää"); R("lakat ovat kypsyneet", "hillat ovat kypsiä"); R("tytön lukee", "tyttö lukee"); if (/^(nieida|bárdni|gánda|mánná|son|mun) (lohká|logan) girjji$/.ltx(whole)) R("kirjan(?=\\s*[.!])", "kirjaa"); R("rakentavat uuden koulun", "rakentavat uutta koulua"); if (/^(mun )?bassen lihtiid$/.ltx(whole)) R("pesin astioita", "pesin astiat"); if (/^heasta borrá suoinni$/.ltx(whole)) R("heinän", "heinää"); }
+  if (nb) { R("kaster stein", "kaster en stein"); R("kjørte til (?:kilden|gropen)", "kjørte i grøfta"); R("vasket karer", "vasket opp"); R("^å gå på ski hver", "vi går på ski hver"); R("^å se TV om", "vi ser på TV om"); R("ser TV i kveldene", "ser på TV om kveldene"); R("ser TV om kvelden", "ser på TV om kvelden"); R("(ryddet|vasket) kjøkken(?=\\s*[.!])", "$1 kjøkkenet"); R("klatret til treet", "klatret opp i treet"); R("vant spill(?=\\s*[.!])", "vant kampen"); R("malte vegg hvit", "malte veggen hvit"); R("sette av rom|bestille rom", "bestille et rom"); R("vise i det kartet", "vise det på kartet"); R("hesten spiser gress", "hesten spiser høy"); R("^det er \\[wifi\\] gratis", "er wifi gratis"); R("moltene har modnes", "moltene er modne"); R("har ny telefon", "har en ny telefon"); R("leser bok(?=\\s*[.!])", "leser en bok"); R("i ranselen", w.includes("lávkkas") ? "i sekken" : "i ranselen"); R("rusken må (?:bringe bort )?ut", "søpla må ut"); R("lærte å kjøre med bil", "lærte å kjøre bil"); R("^barnet er bort(?=\\s*[.!])", "barnet er borte"); R("foreslår bord(?=\\s*[.!])", "foreslår et bord"); R("lytter til musikken(?=\\s*[.!])", "lytter til musikk"); R("reparerer fiskegarn", "reparerer garn"); R("fiskegarn(?=\\s*[.!])", "fiskegarnet"); }
+  if (en) { R("throws the stone to (?:the )?water", "throws a stone into the water"); R("^the son throws", "the boy throws"); R("drove to the (?:spring|depression)", "drove into the ditch"); R("moose run across", "moose ran across"); R("climbed to the tree", "climbed the tree"); R("^Sami coat is", "the gákti is"); R("^ski every weekend", "we ski every weekend"); R("(?:look|watch) the television", "watch television"); R("in evenings(?=\\s*[.!])", "in the evenings"); R("would like to you reserve the room", "I would like to book a room"); R("want gladly order a room", "would like to book a room"); R("want to order a room", "want to book a room"); R("is \\[wifi\\] free", "is the wifi free"); R("have riped", "are ripe"); R("ground the wall white", "painted the wall white"); R("won kind of card-game", "won the game"); R("my purse had been stolen", "my wallet had been stolen"); R("my the purse was stolen", "my wallet was stolen"); R("washed dishes(?=\\s*[.!])", "washed the dishes"); R("show in that map", "show it on the map"); R("the rubbish must (?:to export )?out|rubbish you should export out", "the rubbish must be taken out"); R("^Sami-language course", "the Sámi course"); R("they build a new school", "they are building a new school"); R("learnt drive (?:the|a) car", "learned to drive a car"); if (/^bassen|^mun bassen/.ltx(whole)) R("the dishes", "the dishes"); if (/^(nieida|bárdni|gánda|mánná|son) lohká girjji$/.ltx(whole)) R("reads the book", "is reading a book"); R("(?<=Father )(?:fixes|improves) (?:the net|nets)", (m) => (/nets/.ltx(m) ? "mends nets" : "mends the net")); R("gets together tomorrow", "meets tomorrow"); }
+  // Arkilauseita, neljäs erä (1.1.)
+  { const P = { __proto__: null,
+    "giige ii dieđe": ["Kukaan ei tiedä", "Ingen vet det", "Nobody knows"], "oktage ii dieđe": ["Kukaan ei tiedä", "Ingen vet det", "Nobody knows"], "oktage ii dieđe dan": ["Kukaan ei tiedä sitä", "Ingen vet det", "Nobody knows it"], "bija dan beavddi ala": ["Laita se pöydälle", "Legg det på bordet", "Put it on the table"], "fertengo mun boahtit": ["Täytyykö minun tulla", "Må jeg komme", "Do I have to come"], "fertengo boahtit": ["Täytyykö minun tulla", "Må jeg komme", "Do I have to come"],
+    "dáppe ii oaččo guolástit": ["Täällä ei saa kalastaa", "Her er det ikke lov å fiske", "Fishing is not allowed here"], "dáppe ii leat lohpi bivdit": ["Täällä ei saa kalastaa", "Her er det ikke lov å fiske", "Fishing is not allowed here"], "guolásteapmi lea gildojuvvon dáppe": ["Kalastus on kielletty täällä", "Fiske er forbudt her", "Fishing is forbidden here"], "oažžugo dáppe borgguhit": ["Saako täällä tupakoida", "Er det lov å røyke her", "Is smoking allowed here"], "sáhttágo borgguhit dáppe": ["Voiko täällä tupakoida", "Kan man røyke her", "Can you smoke here"] }[whole];
+    if (P) return (fi ? P[0] : nb ? P[1] : P[2]) + end; }
+  if (/^(goappašagat|guktot|soai) leat vuoigadis$/.ltx(whole)) return (fi ? "Molemmat ovat oikeassa" : nb ? "Begge har rett" : "Both are right") + end;
+  if (fi) { if (/^(mun )?(geahččalan|geahččalin|geahččalat|geahččala) /.ltx(whole)) { R("^(minä )?kokeilen (?=\\p{L}+(?:a|ä|da|dä|ta|tä)(?=[ .!?]))", "$1yritän "); R("^(minä )?kokeilin (?=\\p{L}+(?:a|ä|da|dä|ta|tä)(?=[ .!?]))", "$1yritin "); } R("voitti kilpaa", "voitti kilpailun"); if (w.includes("borgguhit") || w.includes("borgguheami")) { R("lakkasin polttaa", "lopetin tupakoinnin"); R("pysäytin tupakoinnin", "lopetin tupakoinnin"); R("(saako|voitko(?: sinä)?|voiko|voi|saa) (täällä )?polttaa", "$1 $2tupakoida"); } R("ennen kuin", "ennen kuin"); R("isompi kuin se duot", "isompi kuin tuo"); R("isoäidin paikka(?=\\s*[.!])", "isoäidin luo"); R("me käymme isoäidin(?=\\s*[.!])", "me käymme isoäidin luona"); R("joka kesä mennä isoäidin", "joka kesä menemme isoäidin"); if (/^(borrat|borran|borrá|boran|borai|boraimet)$/.ltx(w.find((x) => /^bor/.ltx(x)) || "")) { R("syönyt (?:valassa|tarjoaa)", "syönyt valasta"); } R("joku pitää (\\p{L}+), (?:muu|kiintiössä) tee", "toinen pitää $1, toinen teestä"); R("(jotkut pitävät \\p{L}+), toisessa teessä", "$1, toiset teestä"); if (/^juohke(haš)? oaččui/.ltx(whole)) R("^joka(inen)? sai", "jokainen sai"); R("joen yli sillassa|joen ylitse siltaan|joen yli sillan mukana", "joen yli siltaa pitkin"); R("oli kylmää, menimme me sisään", "oli kylmä, menimme sisään"); R("oli kylmää, menimme", "oli kylmä, menimme"); R("syntyisin iloinen", "tulisin iloiseksi"); R("ja silloin menimme nukkumaan", "ja sitten menimme nukkumaan"); R("puhua äänekkäämmin", "puhua kovempaa"); if (w.includes("lea") && w.includes("bálddas")) R("^on kahvilan (\\p{L}+) vieressä", "$1 vieressä on kahvila"); }
+  if (nb) { R("han(?:/hun)? er eldre enn jeg(?=\\s*[.!])", (m) => m.replace(/jeg$/, "meg")); R("større enn det det der borte", "større enn det der"); R("(\\p{L}+ere|større|mindre|bedre|eldre|yngre|lengre) enn det der borte", "$1 enn det der"); R("vant konkurranse(?=\\s*[.!?])", "vant konkurransen"); R("gikk vi vi inn", "gikk vi inn"); R("gledelig(?=,? hvis)", "glad"); R("avrundet røyking", "sluttet å røyke"); R("stoppet røyking", "sluttet å røyke"); R("gikk vi for å sove", "gikk vi og la oss"); R("^da kom (jeg|vi|han|hun|de) hjem, (mor|far|broren|søsteren) var i kjøkkenet", "da $1 kom hjem, var $2 på kjøkkenet"); R("^da kom (jeg|vi|han|hun|de) hjem, var det (mor|far) i kjøkkenet", "da $1 kom hjem, var $2 på kjøkkenet"); R("i kjøkkenet", "på kjøkkenet"); R("alle sammen kom til (?:festivalene|festen|feiringen)", "alle kom på festen"); R("alle sammen fikk gave", "alle fikk en gave"); R("hver fikk han/hun gave", "alle fikk en gave"); R("^begge er riktig", "begge har rett"); R("spist (?:i eden|tilbyr)", "spist hval"); R("tok bok fra", "tok boken fra"); R("(snakke|snakk) \\[jitnoseabbot\\]", "$1 høyere"); R("fra mandag til fredag jeg er", "fra mandag til fredag er jeg"); R("(\\p{L}+), det er lege", "$1, er lege"); R("hvis i morgen regner", "hvis det regner i morgen"); R("kjører (?:bare|altfor) hardt", "kjører for fort"); R("noen liker kaffe, (?:annen i teen|en annen te|i kvoten te)", "noen liker kaffe, andre te"); R("gikk (?:elven over i bruen|elven over bru med|elv over til bruen)", "gikk over elven på broen"); R("det er kafé(?= ved|\\s*[.!])", "det er en kafé"); R("^hver sommer tar vi en tur bestemor|^hver sommer å gå bestemors sted", "hver sommer besøker vi bestemor"); R("^har noensinne tatt en tur", "har du noen gang vært"); R("har du noensinne vært", "har du noen gang vært"); R("før du drar, spiser man noe", "før du drar, spis noe"); }
+  if (en) { R("be glad, if you would come", "be happy if you came"); R("be glad if you would come|grow glad if you would come", "be happy if you came"); R("clamped down on the smoking|stopped the smoking|ceased smoke", "stopped smoking"); R("forgot (buy|take|call|eat|write|say|tell|bring|lock|close) ", "forgot to $1 "); R("the celebrations?(?=\\s*[.!])|a celebration(?=\\s*[.!])", (m) => (/^(festii|ávvudeapmái|riemuide)$/.ltx(w[n - 1]) ? "the party" : m)); R("came to celebrations(?=\\s*[.!])", "came to the party"); R("everyone got the present", "everyone got a present"); R("^every got the present", "everyone got a present"); R("^none doesn't know", "nobody knows"); R("because it was a cold, went we in", "because it was cold, we went in"); R("because it was a cold", "because it was cold"); R("larger than that that", "bigger than that one"); R("larger than that(?=\\s*[.!?])", "bigger than that one"); R("won the contest", "won the competition"); R("drives only hard", "drives too fast"); R("eaten (?:in the oath|offers)", "eaten whale"); R("^(before you leave), he eats something", "$1, eat something"); R("know, where", "know where"); R("home, it was a mother in the kitchen", "home, mother was in the kitchen"); R("walked over the river (?:in|along) the bridge|went over the river to the bridge", "walked across the river on the bridge"); R("^he is a café next to", "there is a café next to"); R("children learn fast", "children learn quickly"); R("he is older than I(?=\\s*[.!])", "he is older than me"); R("some(?:one)?(?: they)? likes? coffee, (?:other tea|in another tea|another in tea)", "some like coffee, others tea"); R("every summer we go the grandmother place|every summer we visit the grandmother", "every summer we visit grandmother"); R("have you ever (?:been in|visited in) ", "have you ever been to "); R("we ate and when he went to bed|we ate, and we went and allowed", "we ate and then went to bed"); R("^two years ago was in", "two years ago I was in"); if (/boarráseabbo|nuorat|stuorát/.ltx(whole)) R("than that that", "than that one"); R("he said that he comes tomorrow", "he said that he is coming tomorrow"); if (/^leat orron /.ltx(whole)) R("^you have lived", "we have lived"); }
+  if (/ gáffii,? (earát|nuppit) dedjii$/.ltx(whole)) { if (fi) R("muuhun teehen", "toiset teestä"); if (nb) R("andre til teen", "andre te"); if (en) R("^someone they like coffee, other to tea", "some like coffee, others tea"); }
+  if (nb) R("gikk elven over bruens med", "gikk over elven på broen");
+  if (en) { R("went over the river along the bridge", "walked across the river on the bridge"); R("^if it is raining tomorrow", "if it rains tomorrow"); R("ate,? and went to bed", "ate and then went to bed"); }
+  if (/ ja de (mii )?manaimet seŋgii$/.ltx(whole)) { if (fi) R("ja kyllä (me )?menimme sänkyyn", "ja sitten menimme nukkumaan"); if (nb) R("så gikk vi til sengen", "så gikk vi og la oss"); }
+  if (/^leat (orron|ássan) /.ltx(whole)) { if (fi) R("^ovat asuneet", "olemme asuneet"); if (nb) R("^har bodd", "vi har bodd"); }
+  // Arkilauseita, kolmas erä (1.1.)
+  { const P = { __proto__: null,
+    "ale čiero": ["Älä itke", "Ikke gråt", "Don't cry"], "nuola gápmagiid": ["Riisu kengät", "Ta av deg skoene", "Take off your shoes"], "nuola du gápmagiid": ["Riisu kenkäsi", "Ta av deg skoene", "Take off your shoes"], "nuola iežat gápmagiid": ["Riisu kenkäsi", "Ta av deg skoene", "Take off your shoes"], "vuordde bottu": ["Odota hetki", "Vent litt", "Wait a moment"], "vuordde veaháš": ["Odota vähän", "Vent litt", "Wait a little"],
+    "oččošingo rehkega": ["Saisinko laskun", "Kan jeg få regningen", "Could I have the bill"], "sáhtángo mun oažžut rehkega": ["Voinko minä saada laskun", "Kan jeg få regningen", "Can I have the bill"], "sáhtášingo mun oažžut rehkega": ["Voisinko minä saada laskun", "Kunne jeg få regningen", "Could I have the bill"],
+    "čále dása": ["Kirjoita tähän", "Skriv her", "Write here"], "čále dan dása": ["Kirjoita se tähän", "Skriv det her", "Write it here"], "ođđetgo bures": ["Nukuitko hyvin", "Sov du godt", "Did you sleep well"], "buorre mátki": ["Hyvää matkaa", "God tur", "Have a good trip"],
+    "maid barggat": ["Mitä teet", "Hva gjør du", "What do you do"], "mainna don barggat": ["Mitä sinä teet työksesi", "Hva jobber du med", "What do you do for a living"], "mainna barggat": ["Mitä teet työksesi", "Hva jobber du med", "What do you do for a living"], "goas leat riegádan": ["Milloin olet syntynyt", "Når er du født", "When were you born"], "goas don riegádit": ["Milloin sinä synnyit", "Når ble du født", "When were you born"] }[whole];
+    if (P) return (fi ? P[0] : nb ? P[1] : P[2]) + end; }
+  if (/^riŋge munnje,? go (don )?leat (ruovttus|barggus|gávppis|skuvllas)$/.ltx(whole)) { const k = w[n - 1]; return (fi ? `Soita minulle, kun olet ${{ ruovttus: "kotona", barggus: "töissä", "gávppis": "kaupassa", skuvllas: "koulussa" }[k]}` : nb ? `Ring meg når du er ${{ ruovttus: "hjemme", barggus: "på jobb", "gávppis": "på butikken", skuvllas: "på skolen" }[k]}` : `Call me when you are ${{ ruovttus: "at home", barggus: "at work", "gávppis": "at the shop", skuvllas: "at school" }[k]}`) + end; }
+  if (fi) { R("(kertoi|kerroin|kertoivat|kerro) (meille|minulle|sinulle|hänelle|teille|heille|lapsille) kertomuksia", "$1 $2 tarinoita"); R("(kertoi|kerroin|kertoivat|kerro) kertomuksia", "$1 tarinoita"); R("puhaltaa kovasti(?=\\s*[.!]*\\s*$)", "tuulee kovasti"); R("lemmikkisi ruoka|lemmikkiruoka", "lempiruokasi"); R("sinun lempiruokasi", "lempiruokasi"); R("sinun puhelinnumero(?=\\s*[.!?])", "sinun puhelinnumerosi"); R("minun puhelinnumero(?=\\s*[.!?])", "minun puhelinnumeroni"); if (w.includes("álo") || n <= 4) { R("havahdun (aina )?ajoissa", "herään $1aikaisin"); R("aina havahdun ajoissa", "herään aina aikaisin"); R("havahdun aina aikaisin", "herään aina aikaisin"); } R("auto(ni|si|nsa|mme|nne) on pilaantunut", "auto$1 on rikki"); R("^minä en tehnyt minun läksyäni", "minä en tehnyt läksyjäni"); R("olen ollut potilas (?=\\p{L}+ (?:päivää|viikkoa|kuukautta))", "olen ollut sairaana "); if (/^(mun )?lean studeanta$/.ltx(whole)) R("ylioppilas", "opiskelija"); R("uneksin sinun ympärilläsi", "näin unta sinusta"); R("lumi on sulattanut", "lumi on sulanut"); R("jää on sulattanut", "jää on sulanut"); R("pääkipu(?=\\s*[.!])", "päänsärky"); R("unen sinulla(?=\\s*[.!])|unen sinun ympärilläsi", "unta sinusta"); if (w.includes("sádde")) { R("lähetä minulle tieto(?=\\s*[.!])", "lähetä minulle viesti"); R("lähetä tieto minulle", "lähetä viesti minulle"); } R("lääke kahdesti päivästä", "lääke kaksi kertaa päivässä"); R("lääkettä kahdesti päivästä", "lääkettä kaksi kertaa päivässä"); R("kello kymmenen(?=\\s*[.!]*\\s*$)", /^(manan|livun|livvon|manna)$/.ltx(w.find((x) => /^(manan|livun|manná)$/.ltx(x)) || "") ? "kello kymmeneltä" : "kello kymmenen"); R("\\[livun\\]", "menen makuulle"); R("^aurinko paistaa", "aurinko paistaa"); }
+  if (nb) { R("fortalte til (oss|meg|deg|ham|henne|dere|dem) fortellinger", "fortalte $1 historier"); R("fortalte fortellinger til (oss|meg|deg|dere|dem)", "fortalte historier til $1"); R("^(jeg|han|hun) hører ikke (meg|deg|oss|dere|dem)(?=\\s*[.!])", "$1 hører $2 ikke"); R("liker du fisken(?=\\s*\\?)", "liker du fisk"); R("går for å sove klokka", "legger meg klokka"); R("går til sengen klokka", "legger meg klokka"); R("yndlingen din mat|din yndling mat", "favorittmaten din"); R("det er varm(?= i dag)", "det er varmt"); R("drømte rundt (deg|meg|oss|dere|dem)", "drømte om $1"); R("så drøm (?:hos|rundt) (deg|meg|dere|dem)", "drømte om $1"); R("send informasjon til meg", "send meg en melding"); R("få faktura", "få regningen"); R("sender? informasjon til meg", "send meg en melding"); R("send meg (?:informasjon|melding)(?=\\s*[.!])", "send meg en melding"); R("medisin to ganger fra dagen", "medisinen to ganger om dagen"); R("medisin tre ganger fra dagen", "medisinen tre ganger om dagen"); R("gjorde ikke lekser(?=\\s*[.!])", "gjorde ikke leksene"); R("jeg er glad i deg(?=\\s*[.!]*\\s*$)", "jeg elsker deg"); R("butikken er lukket", "butikken er stengt"); R("snøen er \\[loškkas\\]", "snøen er myk"); }
+  if (en) { R("told stories to (us|me|you|him|her|them)", "told $1 stories"); R("^the sun shines(?=\\s*[.!])", "the sun is shining"); R("^it blows hard", "it is very windy"); R("speak slower", "speak more slowly"); R("like the fish(?=\\s*\\?)", "like fish"); R("is you ", "is your "); R("suddenly wakes? always earl(?:y|ier)", "always wake up early"); R("always suddenly wake early", "always wake up early"); R("was Sámi reindeer herder", "was a Sámi reindeer herder"); R("has spoiled(?=\\s*[.!])", /^(biila|mu|du)$/.ltx(w[0]) ? "is broken" : "has spoiled"); R("it snows tomorrow", "it will snow tomorrow"); R("do lessons(?=\\s*[.!])", "do my homework"); R("what you work(?=\\s*\\?)", "what do you do for a living"); R("sends? (?:me knowledge|knowledge to me)", "send me a message"); R("send me the announcement", "send me a message"); R("medicine twice from the day", "medicine twice a day"); R("saw the dream(?: about)? you", "dreamed about you"); R("the store has been closed", "the shop is closed"); R("the store is closed", "the shop is closed"); R("would get the bill", "could I have the bill"); R("(he|she) cries(?=\\s*[.!]*\\s*$)", "$1 is crying"); R("^I don't hear you", "I can't hear you"); }
+  // B170-e: arkilauseita, toinen erä (1.1.)
+  { const P = { __proto__: null,
+    "gárvot bures": ["Pue lämpimästi", "Kle deg godt", "Dress warmly"], "cahkket dola": ["Sytytä tuli", "Tenn bålet", "Light the fire"], "dearvvuođat eadnásat": ["Terveisiä äidillesi", "Hils moren din", "Say hello to your mother"], "muital dearvvuođaid du eadnái": ["Kerro terveisiä äidillesi", "Hils moren din", "Say hello to your mother"], "muital dearvvuođaid iežat eadnái": ["Kerro terveisiä äidillesi", "Hils moren din", "Say hello to your mother"],
+    "lea lahka": ["Se on lähellä", "Det er i nærheten", "It is nearby"], "dat lea lahka": ["Se on lähellä", "Det er i nærheten", "It is nearby"], "lea menddo divrras": ["Se on liian kallis", "Det er for dyrt", "It is too expensive"], "dat lea beare divrras": ["Se on liian kallis", "Det er for dyrt", "It is too expensive"], "dat lea menddo divrras": ["Se on liian kallis", "Det er for dyrt", "It is too expensive"],
+    "háliidatgo lasi": ["Haluatko lisää", "Vil du ha mer", "Do you want more"], "háliidatgo don lasi": ["Haluatko sinä lisää", "Vil du ha mer", "Do you want more"], "háliidatgo don eanet": ["Haluatko sinä lisää", "Vil du ha mer", "Do you want more"], "háliidatgo eanet": ["Haluatko lisää", "Vil du ha mer", "Do you want more"],
+    "njaddágo dat njálgát": ["Maistuuko se hyvältä", "Smaker det godt", "Does it taste good"], "njaddá njálgát": ["Maistuu hyvältä", "Det smaker godt", "It tastes good"], "máistogo buorre": ["Maistuuko hyvältä", "Smaker det godt", "Does it taste good"],
+    "guolástallatgo dávjá": ["Kalasteletko usein", "Fisker du ofte", "Do you fish often"], "guolástatgo don dávjá": ["Kalastatko sinä usein", "Fisker du ofte", "Do you fish often"], "bivddátgo don dávjá": ["Kalastatko sinä usein", "Fisker du ofte", "Do you fish often"],
+    "gehččot filmma": ["Katsotaan elokuva", "La oss se en film", "Let's watch a film"], "oidnot filmma": ["Katsotaan elokuva", "La oss se en film", "Let's watch a film"], "biebmu lea gárvvis": ["Ruoka on valmista", "Maten er ferdig", "The food is ready"], "maid don oaivvildat": ["Mitä mieltä sinä olet", "Hva mener du", "What do you think"],
+    "leat guoktelogi buolašgráda olgun": ["Ulkona on kaksikymmentä astetta pakkasta", "Det er tjue minusgrader ute", "It is twenty degrees below zero outside"], "olgun lea guoktelogi buolašgráda": ["Ulkona on kaksikymmentä astetta pakkasta", "Det er tjue minusgrader ute", "It is twenty degrees below zero outside"], "min giella lea dehálaš": ["Kielemme on tärkeä", "Språket vårt er viktig", "Our language is important"] }[whole];
+    if (P) return (fi ? P[0] : nb ? P[1] : P[2]) + end; }
+  { const m = /^mo manná (du|din) (bearrašiin|etniin|áhčiin|váhnemiiguin|mánáiguin|vieljain|oappáin)$/.lex(whole); if (m) { const k = m[2], d = m[1] === "din"; const X = { __proto__: null, "bearrašiin": ["perhee", "familien", "family"], etniin: ["äidi", "moren", "mother"], "áhčiin": ["isä", "faren", "father"], "váhnemiiguin": ["vanhemmi", "foreldrene", "parents"], "mánáiguin": ["lapsi", "barna", "children"], vieljain: ["velje", "broren", "brother"], "oappáin": ["sisko", "søsteren", "sister"] }[k], pl = /iguin$/.ltx(k);
+      return (fi ? `Mitä kuuluu ${X[0]}llesi`.lrp(/si$/, d ? "nne" : "si") : nb ? `Hvordan går det med ${X[1]} ${pl ? (d ? "deres" : "dine") : d ? "deres" : "din"}` : `How ${pl ? "are" : "is"} your ${X[2]}`) + end; } }
+  // ovdal + sana lauseen lopussa on prepositio: Basa gieđaid ovdal biepmu = Pese kätesi ennen ruokaa
+  { const k = w.lastIndexOf("ovdal"); if (k > 0 && k === n - 2 && /^N\./.ltx(tg(k - 1)) && /(iid|id|a|u|i)$/.ltx(w[k - 1])) { if (fi) R("sinun ennen ", "ennen "); if (fi) R("ennen (\\p{L}+) (\\p{L}+)(?=\\s*[.!?]*\\s*$)", "$1 ennen $2"); if (nb) R("før (\\p{L}+(?: (?:min|din|sin|mine|dine|sine|våre|deres))?) (?!(?:min|din|sin|mine|dine|sine|våre|deres)(?!\\p{L}))(\\p{L}+)(?=\\s*[.!?]*\\s*$)", "$1 før $2"); } }
+  if (fi) { R("käsiäsi", "kätesi"); R(`^(pese|kerro|ota|muista) käsiä ennen`, "$1 kädet ennen"); if (w.includes("iežat") && !w.includes("du")) R(`${B}sinun (?=\\p{L}+si${E})`, ""); R(`(minuutin|tunnin|päivän|viikon|kuukauden|vuoden) luona${E}`, "$1 päästä"); R("myöhäinen(?=\\s*[.!?]*\\s*$)", w.includes("maŋŋit") ? "myöhässä" : "myöhäinen"); R("^(\\p{L}+ ?\\p{L}*) viisivuotinen", "$1 viisivuotias"); R("on viisivuotinen", "on viisivuotias"); R("viikonlopusta(?=\\s*[.!]*\\s*$)", "viikonloppuna"); R("perheissäsi", "perheelläsi"); R("halvat(?=\\s*\\?)", "halvempaa"); R("mitään halpa(?=\\s*\\?)", "mitään halvempaa"); R("häivyttänyt koiran|kadonnut koiran", "kadonnutta koiraa"); R("lumikelkka ei ala", "moottorikelkka ei käynnisty"); R("aja varovaiset", "aja varovasti"); R(`(opet\\p{L}+(?: sinä)?(?: minulle)?) saamen${E}`, "$1 saamea"); R("oppia minulle", "opettaa minulle"); if (w.includes("suhttan")) R(`${B}(olen|olet|on|olemme|olette|ovat) suuttu(?:nut|neet)${E}`, (m, v) => `${v} ${/^(olemme|olette|ovat)$/i.ltx(v) ? "vihaisia" : "vihainen"}`); R("mennä mökkiin", "menemme mökille"); R("mökkiin", "mökille"); R("viikonlopuksi(?=\\s*[.!]*\\s*$)", "viikonloppuna"); }
+  if (fi) R("(?:sinun )?ennen (kätesi|käsiäsi|hampaasi) (ruokaa|nukkumista)", "$1 ennen $2"); if (nb) R("før (hendene dine|tennene dine) (mat|maten|søvn)", "$1 før $2");
+  if (fi) { R(`${B}(?:minä |sinä |me |te )?täydy(n|t|mme|tte)(kö)?${E}`, (m, e, q) => `${{ n: "minun", t: "sinun", mme: "meidän", tte: "teidän" }[e]} täytyy${q || ""}`); R(`${B}(minun|sinun|meidän|teidän) täytyykö${E}`, "täytyykö $1"); R(`${B}(minä|sinä|me|te) (myös|vielä|nyt|kyllä) (minun|sinun|meidän|teidän) täytyy`, "$3 $2 täytyy"); R(`${B}ennenvanhaan${E}`, "ennen vanhaan"); R(`${B}omaa uuttaan${E}`, "omaa uutta"); }
+  // mu nieida, mu bárdni = datter, sønn
+  if (/^(mu|du|su|min|din|sin)$/.ltx(w[w.findIndex((x) => /^(nieida|bárdni|nieiddat|bártnit)$/.ltx(x)) - 1] || "")) { if (nb) { R("jenta (min|din|hans|hennes|vår|deres|hans/hennes)", "datteren $1"); R("gutten (min|din|hans|hennes|vår|deres|hans/hennes)", "sønnen $1"); R("jentene (mine|dine|hans|hennes|våre|deres)", "døtrene $1"); R("guttene (mine|dine|hans|hennes|våre|deres)", "sønnene $1"); } if (en) { R(`${B}(my|your|his|her|our|their|his/her) girl(s?)${E}`, "$1 daughter$2"); R(`${B}(my|your|his|her|our|their|his/her) boy(s?)${E}`, "$1 son$2"); } if (fi) { R("tyttöni", "tyttäreni"); R("tyttösi", "tyttäresi"); R("tyttönsä", "tyttärensä"); } }
+  { const a = { __proto__: null, oktajahkásaš: 1, "guovttejahkásaš": 2, "guoktejahkásaš": 2, "golmmajahkásaš": 3, "njealjejahkásaš": 4, "viđajahkásaš": 5, "guđajahkásaš": 6, "čiežajahkásaš": 7, "gávccijahkásaš": 8, "ovccijahkásaš": 9, "logijahkásaš": 10 }[w[n - 1]];
+    if (a && w.some((x) => /^(lea|lei|lean|leat|ledjen)$/.ltx(x))) { if (nb) R("(er|var) (?:\\p{L}+ )?(?:\\p{L}*årsgammel|\\p{L}+årig|årsgammel)(?=\\s*[.!?]*\\s*$)", (m, v) => `${v} ${["", "ett", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti"][a]} år gammel`); if (en) R("(is|was|am|are|were) (?:[^.!?]*annual|\\p{L}+[- ]year[- ]old)(?=\\s*[.!?]*\\s*$)", (m, v) => `${v} ${["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][a]} year${a > 1 ? "s" : ""} old`); } }
+  // álgit: gielká, skuter, biila = käynnistyä / starte / start
+  if (/^(gielká|skuter|biila|mohtor|muohtaskohter|skohter|mohtorgielká|mášiidna)$/.ltx(w[0]) && K.some((t, k) => lem(k) === "álgit")) { if (fi) { R(`${B}ala(?=\\s*[.!?])`, "käynnisty"); R("^(\\p{L}+) alkaa(?=\\s*[.!?])", "$1 käynnistyy"); } if (nb) R("begynner", "starter"); if (en) R("(doesn't|won't) (?:begin|start)", "doesn't start"); }
+  // ohcat = etsiä, lete etter, look for
+  if (w.some((x) => /^(ohcat|ozan|ozat|ohcá|ohcet|ohcabehtet)$/.ltx(x))) { if (en) { R("seek to (?:remove|disappear) the (\\p{L}+)", "are looking for a lost $1"); R(`${B}(I|you|he|she|we|they) seeks? (?=\\p{L})`, (m, p) => `${p} ${/^i$/i.ltx(p) ? "am" : /^(he|she)$/i.ltx(p) ? "is" : "are"} looking for `); } if (nb) { R("leiter har forsvunnet (\\p{L}+)|leiter har fjernet (\\p{L}+)", (m, a, b) => `leter etter en forsvunnet ${a || b}`); R("leiter etter", "leter etter"); } }
+  if (nb) { R(`${B}hvem er det der borte (kvinne|mann|jente|gutt)(?=\\s*\\?)`, (m, x) => "hvem er den " + { kvinne: "kvinnen", mann: "mannen", jente: "jenta", gutt: "gutten" }[x.toLowerCase()]); R("når kommer (lege|buss|tog)(?=\\s*\\?)", (m, x) => "når kommer " + { lege: "legen", buss: "bussen", tog: "toget" }[x.toLowerCase()]); R("klesplaggene", "klærne"); R("klærne tørker i (?:bånd|linjen)", "klærne tørker på snora"); R("(?:et bare|en bare) (dyr|stor|liten|kald|varm|tung)(?=\\s*[.!?]*\\s*$)", (m, x) => "for " + { dyr: "dyrt", stor: "stort", liten: "lite", kald: "kaldt", varm: "varmt", tung: "tungt" }[x.toLowerCase()]); if (/^mális$/.ltx(w[0])) R("^kokt mat", "suppen"); R("veien er lukket", "veien er stengt"); R("noe billige(?=\\s*\\?)", "noe billigere"); R("leter etter arbeider(?=\\s*[.!?])", "leter etter arbeid"); R("(har|har du|har dere) billige(?=\\s*\\?)", "$1 noe billigere"); R("noe billig(?=\\s*\\?)", w.includes("hálbbit") ? "noe billigere" : "noe billig"); R(`er blitt sint${E}`, "er sint"); R("får i gang nytt arbeid", "begynner i ny jobb"); R("begynner til det nye arbeidet", "begynner i ny jobb"); R("fra helgen", "i helgen"); R("underviser du meg samisk|underviser du samisk til meg", "lærer du meg samisk"); R("lære til meg", "lære meg"); R("barn allerede sover", "barna sover allerede"); R("det god (tanke|idé)", "det en god $1"); R("det er god (tanke|idé)", "det er en god $1"); R("bensinen har tatt slutt", "det er tomt for bensin"); R("å gå til hytten som helg", "vi drar på hytta i helga"); R("til hytten(?= |[.!?])", "på hytta"); R("hvor dyp er det innsjø", "hvor dyp er innsjøen"); R("stor laks(?=\\s*[.!?])", (m, ...a) => (/en stor laks/.ltx(text) ? "stor laks" : "en stor laks")); R("skuteren begynner ikke", "skuteren starter ikke"); }
+  if (en) { R("the (?:garments|clothes) dry in the (?:rope|line)", "the clothes are drying on the line"); R("garments", "clothes"); R("(?:the )?(?:way|road) has been closed", "the road is closed"); R("(?:only|in too|in only) (?:in )?salt(?=\\s*[.!?])", "too salty"); text = text.replace(/(?:the )?Finnish living-rooms?/giu, (m, o) => (o === 0 ? "The cabin" : "the cabin") + (/^barttat\b|(?<!\p{L})barttat(?!\p{L})/u.test(whole) ? "s" : "")); R("the cabins? are full along finland", "the cabins are full across Finland"); R("^to go to the cabin as weekend", "we go to the cabin at the weekend"); R("(?:a )?nothing cheaper", "anything cheaper"); R("looking for works(?=\\s*[.!?])", "looking for work"); R("I have got angry", "I am angry"); R("(he|she) has got angry", "$1 is angry"); R(`${B}start new work`, "start a new job"); R("begin to a new work", "start a new job"); R("have holiday in", "have a holiday in"); R("it is good (idea|thought)", "it is a good $1"); R("drive (?:more careful|cautiouses|careful)(?=\\s*[.!]*\\s*$)", "drive carefully"); R("an anything cheap(?=\\s*\\?)", w.includes("hálbbit") ? "anything cheaper" : "anything cheap"); R("(do you have) cheaper(?=\\s*\\?)", "$1 anything cheaper"); R("learn to me s", "teach me S"); R("do you teach me sámi|do you teach sámi to me", "will you teach me Sámi"); R("the petrol has come to an end", "we are out of petrol"); R("the children already sleep|the children sleep already", "the children are already asleep"); R("how deep is a lake", "how deep is the lake"); R("the scooter doesn't (?:begin|start)", "the snowmobile doesn't start"); R("We huted", "We went to the cabin"); }
+  if (/^(mo|movt) (dát sátni|dat sátni) čállojuvvo$|^(mo|movt) čállojuvvo (dát|dat) sátni$/.ltx(whole)) { const d = w.includes("dát"); return (fi ? `Miten ${d ? "tämä" : "se"} sana kirjoitetaan` : nb ? `Hvordan skrives ${d ? "dette" : "det"} ordet` : `How is ${d ? "this" : "that"} word written`) + end; }
+  if (/^(mii|makkár) beaivi (lea odne|odne lea)$/.ltx(whole)) return (fi ? "Mikä päivä tänään on" : nb ? "Hvilken dag er det i dag" : "What day is it today") + end;
+  if (K.some((t, k) => /^(haksot|haksit)$/.ltx(lem(k))) && w[n - 1] === "bahá") { if (fi) R("haisee paha", "haisee pahalta"); if (nb) R("stinker sint", "lukter vondt"); if (en) R("smells evil", "smells bad"); }
+  // Gii vuodjá min girdišilljui = Kuka ajaa meidät lentokentälle (min objektina, ei omistajana)
+  if (/^(gii )?vuodj\p{L}+$|^vuodj/u.ltx(w[1] || "") && /^(mu|du|su|min|din|sin)$/.ltx(w[2] || "") && /(ii|ái|ái|ui)$/.ltx(w[3] || "") && n === 4) { const i = P3[w[2]], g = /^girdi/.ltx(w[3]); if (fi) R(`${B}(minun|sinun|hänen|meidän|teidän|heidän) (\\p{L}+?)(?:ni|si|nsa|nsä|mme|nne)(?=\\s*[.!?])`, () => `${["minut", "sinut", "hänet", "meidät", "teidät", "heidät"][i]} ${F(3, g ? "Sg+All" : "Sg+Ill") || F(3, "Sg+Ill")}`); const d = F(3, "Sg+Def"); if (nb && d) R("(kjører|kjørte) til .*$", (m, v) => `${v} ${["meg", "deg", "ham/henne", "oss", "dere", "dem"][i]} til ${d}${end}`); if (en) R(`(drives?|drove) to (?:my|your|his/her|his|our|their) `, (m, v) => `${v} ${["me", "you", "him/her", "us", "you", "them"][i]} to the `); }
+  if (/^goas (gidde|rahpasa|raba|dahppasaddá|giddejuvvo) gávpi$|^goas gávpi (gidde|raba|rahpasa|dahppasaddá|giddejuvvo)$/.ltx(whole)) { const o = /rahpasa|raba/.ltx(whole); return (fi ? `Milloin kauppa ${o ? "aukeaa" : "sulkeutuu"}` : nb ? `Når ${o ? "åpner" : "stenger"} butikken` : `What time does the shop ${o ? "open" : "close"}`) + end; }
+  // náitalan + Com = naimisissa jonkun kanssa, gift med, married to; oahpaheaddjái samoin
+  if (w.includes("náitalan")) { if (en) { R(`${B}(?:has|have) married (?:with|to) (?!Karasjok)`, (m) => (/^have/i.ltx(m) ? "are married to " : "is married to ")); text = text.lrp(/(?<!\p{L})i are married/iu, "I am married"); R("married to (?=(?:teacher|doctor|nurse|farmer|fisherman|friend)\\s*[.!?])", "married to a "); } if (nb) R("gift til ", "gift med "); }
+  if (en) { R("^the (?=welcome |good luck|luck )", ""); R("^(?:the the|the) dark time begins", "the polar night begins"); R("(?<=I have )been born(?= in)", "been born"); R("^I have been born in", "I was born in"); R(`${B}the the${E}`, "the"); R("mark to in summer reindeer calves in the summer", "mark reindeer calves in summer"); R(`${B}mark reindeer calves in the summer`, "mark reindeer calves in summer"); R("what kind of is day today", "what day is it today"); R("accumulator", "battery"); R("the northern lights is ", "the northern lights are "); R("whitefishes", "whitefish"); R("Uncle|the (?:paternal|maternal) uncle", "uncle"); R("the paternal aunt", "aunt"); R("am to allergic hazelnuts", "am allergic to nuts"); R("(?<=the train )has missed(?=\\s*[.!?])", "is late"); R("(?<=(?:foot|leg|hand|arm|finger) )has (?:been )?(?:snapped|broken)(?=\\s*[.!?])", "is broken"); R("fell in his own bicycle", "fell off his bicycle"); R("fell by bicycle", "fell off his bicycle"); R("the door is in the lock", "the door is locked"); R("(purse|wallet) to home", "$1 at home"); R("pay in cards", "pay by card"); R("do you boil coffee", "are you making coffee"); R("lend to me (pen|book|car|money|knife|boat)", (m, x) => `lend me ${x === "money" ? "" : "a "}${x}`); R("lend (pen|book|car|knife|boat) to me", "lend a $1 to me"); R("^when you have (birthday)", "when is your $1"); R("^who drives us to", "who will drive us to"); R("loudly(?=\\s*[.!]*\\s*$)", "aloud"); R("I fill ten tomorrow", "I turn ten tomorrow"); R("speak together(?=\\s*[.!?])", "talk"); R("too little(?=\\s*[.!]*\\s*$)", /^(gápmagat|biktasat|buvssat|gahpirat|fáhcat)$/.ltx(w[0]) ? "too small" : "too little"); }
+  if (nb) { R("vill til utmarken", "vill i utmarken"); R("til hjemmet(?=\\s*[.!]*\\s*$)", "hjemme"); R("i kortene(?=\\s*[.!?])", "med kort"); R("allergisk til nøttene", "allergisk mot nøtter"); R("låne bort til meg (penn|bok|bil|kniv|båt)", (m, x) => `låne meg en ${x}`); R("låne bort (penn|bok|bil|kniv|båt) til meg", "låne meg en $1"); R("^når har du fødselsdag", "når har du bursdag"); R("når lukker butikk(?=\\s*\\?)", "når stenger butikken"); R("i båten er det hull", "det er hull i båten"); R("foten er knust|beinet er knust|beinet har brekket", "beinet er brukket"); R("døren er i låsen", "døren er låst"); R("barnet frykter mørket", "barnet er redd for mørket"); R("^elven har frosset til", "elven er frosset til"); R("trenger snakke", "trenger å snakke"); R("fra sin egen sykkel|med sykkelen(?=\\s*[.!]*\\s*$)", (m) => (/falt/.ltx(text) ? "av sykkelen" : m)); R("telefonen min batteri er tom", "batteriet på telefonen min er tomt"); R("^batteri på telefonen", "batteriet på telefonen"); R("til hjemmet", "hjem"); }
+  if (fi) { R("maksaa korteissa", "maksaa kortilla"); R("allergisiin pähkinöihin", "allerginen pähkinöille"); R("taittunut(?=\\s*[.!]*\\s*$)", /^(juolgi|giehta|suorbma|dákti)$/.ltx(w[0]) ? "murtunut" : "taittunut"); R("jalka on särjetty", "jalka on murtunut"); R("putosi omasta polkupyörästään", "kaatui pyörällään"); R("putosi polkupyörällä", "kaatui polkupyörällä"); R("isän sisar tai naispuolinen serkku", "täti"); R("lentokenttäämme", "lentokentälle"); R("pelkää pimentoa", "pelkää pimeää"); R("me tarvitsemme puhua", "meidän täytyy puhua"); R("naimisissa opettajaan", "naimisissa opettajan kanssa"); }
+  // mun dajan kysymyslauseessa: maid = mitä
+  if (/^(áddet|ipmirdat)go( don)? maid /.ltx(whole)) { const sg = /(dajan|logan)$/.ltx(w[n - 1]); if (sg && n <= 5) return (fi ? "Ymmärrätkö" + (w.includes("don") ? " sinä" : "") + ", mitä sanon" : nb ? "Forstår du hva jeg sier" : "Do you understand what I say") + end; }
+  if (/^(mun )?válddán (dan )?seamma go don$/.ltx(whole)) return (fi ? (n === 5 ? "Minä otan" : "Otan") + " saman kuin sinä" : nb ? "Jeg tar det samme som deg" : "I will have the same as you") + end;
+  // B170-351: sivulauseen tekijä päätteestä: ahte leat váiban = at du er trøtt, that you are tired
+  w.forEach((x, k) => { if (!/^(ahte|jus|go|dannego)$/.ltx(x)) return; const v = w[k + 1] || "", z = w[k + 2] || "";
+    const q = v in NE ? NE[v] : ({ __proto__: null, lean: 0, ledjen: 0, ledjet: 1, leimmet: 3, lehpet: 4, leiddet: 4, ledje: 5 })[v] ?? (v === "leat" && (/PrfPrc|^A\.Sg|^A\.Attr/.ltx(tg(k + 2)) || /(an|on|is|as)$/.ltx(z)) && !/(at|ččat)$/.ltx(z) ? 1 : /^V\.(?:Ind\.)?(?:Prs|Prt)\.(Sg[123]|Pl[123])/.ltx(tg(k + 1)) ? { Sg1: 0, Sg2: 1, Sg3: 2, Pl1: 3, Pl2: 4, Pl3: 5 }[/(Sg[123]|Pl[123])/.lex(tg(k + 1))[1]] : -1);
+    if (!(v in NE) && !/^le/.ltx(v) && !/^(boahtit|mannat|vuolgit|oaidnit|gullat|borrat|háliidit|diehtit|oažžut|dahkat|juhkat|bargat|orrut|liikot|ballat|dárbbašit|máhttit|sáhttit|oastit)$/.ltx(lem(k + 1)) || v === "orru" || /^(buot|buohkat|oktage|giige)$/.ltx(z)) return;
+    if (v === "leat" && (w.slice(0, k).some((y, j) => /^(sii|mii|dii|buohkat|máŋgasat|ollugat)$/.ltx(y) || /Pl\.Nom/.ltx(tg(j))))) return;
+    if (q === undefined || q < 0 || /^(mun|don|son|mii|dii|sii|moai|doai|soai)$/.ltx(z)) return; if (q === 2 && /^(lea|lei|ii|arvá|arvvii|muohtá|muohttá|borgá|bieggá|šaddá|šattai|galgá|ferte|sáhttá)$/.ltx(v)) return; if (w.slice(k + 2, k + 5).some((y, j) => /\.Nom$/.ltx(tg(k + 2 + j)) && /^N/.ltx(tg(k + 2 + j)))) return;
+    const S = ["jeg", "du", "han", "vi", "dere", "de"][q], EN = ["I", "you", "he", "we", "you", "they"][q];
+    if (nb) { R(`${B}(at|hvis|når|da|fordi|om|som) (?=(?:er|var|har|hadde|kommer|kom|går|gikk|drar|dro|ser|så|vil|ville|kan|kunne|må|måtte|skal|skulle|spiser|spiste|får|fikk|blir|ble|gjør|gjorde|ikke) )`, `$1 ${S} `); R(`${B}(at ${S}) ikke (\\p{L}+)`, "$1 ikke $2"); }
+    if (en) R(`${B}(that|if|when|because|where) (?=(?:are|am|were|was|have|had|come|came|go|went|don't|doesn't|didn't|wasn't|weren't|aren't|haven't|hadn't|see|saw|eat|ate|know|knew|get|got|leave|left|want|wanted) )`, `$1 ${EN} `);
+    if (fi && v === "leat" && q === 1) { R("(että|kun|jos) ovat (\\p{L}+)neet", "$1 olet $2nyt"); R("(että|kun|jos) ovat ", "$1 olet "); R("olet (\\p{L}+(l|r|s))\\2eet", (m, a, c) => `olet ${a}${c}${/[aou]/.ltx(a) ? "ut" : "yt"}`); R("olet (\\p{L}+[ou])nyt", "olet $1nut"); }
+  });
+  // B170-335: berret = pitäisi: Mun berren vuolgit = Minun pitäisi lähteä
+  if (fi && w.some((x) => /^(berren|berret|berre|berrá|berrebehtet|berrejit|berrešin|berrešit|berrešii)$/.ltx(x))) {
+    R(`${B}(minä|sinä|hän|me|te|he) (?:pidän|pidät|pitää|pidämme|pidätte|pitävät)${E}`, (m, p) => ({ "minä": "minun", "sinä": "sinun", "hän": "hänen", me: "meidän", te: "teidän", he: "heidän" })[p.toLowerCase()] + " pitäisi");
+    R(`${B}(minä|sinä|hän|me|te|he) (?:en|et|ei|emme|ette|eivät) pidä${E}`, (m, p) => ({ "minä": "minun", "sinä": "sinun", "hän": "hänen", me: "meidän", te: "teidän", he: "heidän" })[p.toLowerCase()] + " ei pitäisi");
+    R(`${B}pitäisi (sitä|tätä) (\\p{L}+(?:da|dä|ta|tä|a|ä))${E}`, (m, a, v) => `pitäisi ${v} ${a === "sitä" ? "se" : "tämä"}`);
+  }
+  if (fi && w.some((x) => /^(berren|berret|berre|berrebehtet|berrejit)$/.ltx(x))) R(`${B}((?:minu|sinu|häne|meidä|teidä|heidä)n(?: ei)?) pitä(?:ä|isi)${E}`, "$1 pitäisi");
+  // B170-336: boahtit + (adjektiivi +) paikan lokatiivi = komme fra / come from; ei ajan lokatiivi
+  { const v = w.findIndex((x) => /^(boađán|boađát|boahtá|bohten|bohtet|bođii|boahtit|boahtibehtet|bohte|bođiimet|boahtán|boađe|boahtiba)$/.ltx(x)), l = w.length - 1;
+    if (v >= 0 && l > v && l - v <= 3 && !/^(eahkedis|iđđedis|vahkus|jagis|mánus|beaivvis|áiggis|diimmus|vahkuin|geasis|dálvvis|girjjis|aviissas)$/.ltx(w[l]) && /is$|as$|os$|us$|es$/.ltx(w[l]) && /Loc/.ltx(tg(l))) {
+      if (nb) R(`${B}(kommer|kom|kommet|komme)((?: jeg| du| han| vi| dere| de)?) (?:i|på) `, "$1$2 fra "); if (en) R(`${B}(come|comes|came) (?:in|on|at) `, "$1 from "); } }
+  // B170-337: Dat unna viessu = Det lille huset
+  if (nb) w.forEach((x, k) => { if (!/^(dat|dát)$/.ltx(x) || !/^(unna|stuorra|boares|ođđa|čáppa|nuorra|alla|guhkes)$/.ltx(w[k + 1] || "") || !/^N\.Sg/.ltx(tg(k + 2))) return;
+    const d = F(k + 2, "Sg+Def"), et = /et$/.ltx(d), A = { __proto__: null, unna: "lille", stuorra: "store", boares: "gamle", "ođđa": "nye", "čáppa": "vakre", nuorra: "unge", alla: "høye", guhkes: "lange" }[w[k + 1]]; if (!d) return;
+    R(`${B}(den|det|denne|dette) (?:lite|liten|lille|små|stor|stort|store|gammelt?|gamle|nye?|nytt|vakkert?|vakre|ung|unge?|ungt|høyt?|høye|lang|langt|lange) \\p{L}+${E}(?= (?:er|var|ser|har|ble|blir))`, (m, a) => (/^denne|^dette/i.ltx(a) ? (et ? "dette" : "denne") : et ? "det" : "den") + " " + A + " " + d);
+    if (!et) R(`${B}er (rødt|blått|hvitt|svart|grønt|gult|stort|fint|gammelt|nytt)(?=\\s*[.!?]*\\s*$)`, (m, c) => "er " + ({ "rødt": "rød", "blått": "blå", hvitt: "hvit", "grønt": "grønn", gult: "gul", stort: "stor", fint: "fin", gammelt: "gammel", nytt: "ny" }[c.toLowerCase()] || c)); });
+  // B170-338: Mun oainnán stuorra viesu = Jeg ser et stort hus
+  if (nb) w.forEach((x, k) => { if (!k || !/^(unna|stuorra|stuora|boares|ođđa|čáppa|nuorra|alla|guhkes|buori|buorre)$/.ltx(x) || !/^N\.Sg\.(Acc|Gen)/.ltx(tg(k + 1)) || /^(dán|dan|duon|mu|du|su|min|din|sin|iežan|iežat|iežas|moadde|guokte|golbma|okta|ovtta)$/.ltx(w[k - 1]) || /^(gáfe|biepmu|bierggu|čázi|muohttaga|mielkki|dálkki|láibbi|ruđa|barggu|dieđu|musihka)$/.ltx(w[k + 1])) return;
+    const d = F(k + 1, "Sg+Def"), i = F(k + 1, "Sg+Indef"); if (!d || !i) return;
+    R(`${B}(ser|så|sett|kjøper|kjøpte|kjøpt|har|hadde|hatt|finner|fant|funnet|får|fikk|fått|bygger|bygde|bygd|selger|solgte|solgt|lager|lagde|laget|eier|trenger|se|kjøpe|ha|finne|få|bygge|selge|lage|leser|leste) ((?:lite|liten|stort?|gammelt?|nytt|ny|vakkert?|ungt?|høyt?|langt?|godt?) ${i.lrp(/[^\p{L}]/gu, ".")})${E}`, (m, v, o) => `${v} ${/et$/.ltx(d) ? "et" : "en"} ${o}`); });
+  // B170-339: Ingo mun oastte dan = Don't I buy it; Iigo son boađe = Doesn't he come; Goas mii oastit = When do we buy
+  if (en && /\?/.ltx(end)) {
+    const V = { __proto__: null, buys: "buy", goes: "go", does: "do", has: "have" }, base = (v) => V[v] || v.lrp(/([^aeiou])ies$/, "$1y").lrp(/(ss|sh|ch|x|zz)es$/, "$1").lrp(/([^s])s$/, "$1"), AUX = /^(am|are|is|was|were|have|has|had|can|could|will|would|shall|should|may|must|do|did|does|be|not)$/;
+    R("^(?:[\\uE000\\uE001\\[]*ingo\\]?[\\uE000-\\uE001]*|not) (I|he|she|he/she|it|we|they|you) (\\p{L}+)", (m, p, v) => (AUX.ltx(v) ? m : `${/^(he|she|he\/she|it)$/i.ltx(p) ? "doesn't" : "don't"} ${p} ${base(v)}`));
+    if (!K.some((t) => /\.Prt\./.ltx(t.tg || "")) && !w.some((x) => /^(livččii|lei|ledje|lean|leat|lea)$/.ltx(x))) R("^(when|where|why|how) (I|he|she|he/she|we|they|you) (\\p{L}+)", (m, q, p, v) => (AUX.ltx(v) ? m : `${q} ${/^(he|she|he\/she)$/i.ltx(p) ? "does" : "do"} ${p} ${base(v)}`));
+  }
+  // Eatgo mii bora = Spiser vi ikke / Don't we eat (mii sulautettu kieltosanaan, ks. lauseSmeBuild)
+  if (w[0] === "eatgo" && / mii$/iu.ltx(String(K[0]?.t || K[0]?.raw || "")) || w[0] === "eatgo" && !w.includes("mii") && /\?/.ltx(end)) { if (nb) { R("^ikke (?:de|du|dere|vi) har (?=\\p{L})", "har vi ikke "); R(`^(\\p{L}+) ikke(?! vi)`, "$1 vi ikke"); } if (en) { R("^not (?:have )?(?=(?:been|eaten|bought|read|seen|gone|helped|made|done|got|taken)(?!\\p{L}))", "haven't we "); R("^not (?:you|they|we) have (?=\\p{L})", "haven't we "); R("^not (?!we |I |you |he |she |they )", "don't we "); } }
+  // Mun lean ilolaš = Jeg er glad (ei gledelig); Mun oainnán viesu = Jeg ser et hus; ihttin/jus + tulla = will come
+  if (nb && w.some((x) => /^(ilolaš|ilolaččat)$/.ltx(x))) R(`${B}(jeg|du|han|hun|han/hun|vi|dere|de) (er|var|blir|ble|har vært) gledelig(e?)${E}`, (m, p, v) => `${p} ${v} ${/^(vi|dere|de)$/i.ltx(p) ? "glade" : "glad"}`);
+  if (nb) { const l = w.length - 1; if (/^N\.Sg\.(Acc|Gen)/.ltx(tg(l)) && w.some((x, k) => k < l && /^(oaidnit|gávdnat)$/.ltx(lem(k))) && !/^(gáfe|biepmu|bierggu|čázi|muohttaga|mielkki|dálkki|láibbi|ruđa|barggu|guoli|ealu|jieŋa|máilmmi|beaivvi|mánu|áhči|eatni|áddjá|áhku)$/.ltx(w[l]) && !/^(A|Num|Pron|PP|PR)\b/.ltx(tg(l - 1)) && !/^(mu|du|su|min|din|sin|dan|dán|duon|ovtta|okta|iežan|iežat|iežas)$/.ltx(w[l - 1])) {
+    const d = F(l, "Sg+Def"), i = F(l, "Sg+Indef"); if (d && i && d !== i) R(`(?<=${B}(?:se|ser|så|sett|finne|finner|fant|funnet)(?: jeg| du| han| hun| vi| dere| de)?( ikke)? )${i.lrp(/[^\p{L}]/gu, ".")}(?=\\s*(?:[.,!?]|$))`, () => (/ ikke /.ltx(text) ? d : `${/et$/.ltx(d) ? "et" : "en"} ${i}`)); } }
+  if (en && w.includes("ihttin") && !K.some((t) => /\.Prt\./.ltx(t.tg || "")) && !/\?/.ltx(end)) R(`${B}(I|you|he|she|we|they) (come|go|leave)s? (?=(?:home |here |there )?tomorrow)`, "$1 will $2 ");
+  if (en && w[0] === "jus" && /\./.ltx(end)) R(`, (I|you|he|she|we|they) (come|go|leave)s?(?=\\s*[.!]*\\s*$)`, ", $1 will $2");
+  // Mus lea čotta bávččas = Kurkkuni on kipeä / vondt i halsen / a sore throat
+  if (/^mus lea čotta bávččas$/.ltx(whole)) return (fi ? "Kurkkuni on kipeä" : nb ? "Jeg har vondt i halsen" : "I have a sore throat") + end;
+  if (en && w.includes("moadde")) { R(`${B}(?:the )?a few (book|day|year|week|minute|hour|month|reindeer|friend|question|time|word|kilometre|euro)(?!s|\\p{L})`, (m, x) => `a few ${x}${x === "reindeer" ? "" : "s"}`); }
+  if (/^leago \p{L}*(?:borramuš|biebmu) mielde$/u.ltx(whole)) { if (en) R(`${B}along(?=\\s*\\?)`, "included"); if (nb) R(`${B}med(?=\\s*\\?)`, "inkludert"); }
+  if (en && /^dat leat (mu|du|su|min|din|sin)$/.ltx(whole)) R("^that are ", "They are ");
+  if (en && /^dát leat (mu|du|su|min|din|sin)$/.ltx(whole)) R("^this are ", "These are ");
+  if (en) { R(`(?<=${B}(?:costs?|pays?) )hundred (?=kroner|euros)`, "a hundred "); }
+  if (nb && w.includes("hivsset")) R(`${B}er det do(?=\\s*\\?)`, "er toalettet");
+  if (nb) R(`^(hver (?:dag|kveld|natt|uke|måned|år|sommer|vinter|høst|vår|morgen)) (jeg|du|han|hun|vi|dere|de) (\\p{L}+)(?= (?!å )|[.!?])`, "$1 $3 $2");
+  if (nb && w.some((x) => /^gápmag/.ltx(x))) { R(`${B}fottøyene${E}`, "skoene"); R(`${B}fottøyet${E}`, "skoen"); R(`${B}fottøy(?:er)?${E}`, "sko"); }
+  // Dus lea riekta = Olet oikeassa / Du har rett / You are right
+  if (/^(mus|dus|sus|mis|dis|sis) (lea|lei) riekta$/.ltx(whole)) { const k = { mus: 0, dus: 1, sus: 2, mis: 3, dis: 4, sis: 5 }[w[0]], pt = w[1] === "lei";
+    return (fi ? (pt ? ["Olin", "Olit", "Hän oli", "Olimme", "Olitte", "He olivat"] : ["Olen", "Olet", "Hän on", "Olemme", "Olette", "He ovat"])[k] + " oikeassa" : nb ? `${["Jeg", "Du", "Han", "Vi", "Dere", "De"][k]} ha${pt ? "dde" : "r"} rett` : `${pt ? ["I was", "You were", "He was", "We were", "You were", "They were"][k] : ["I am", "You are", "He is", "We are", "You are", "They are"][k]} right`) + end; }
+  // Háliidivččetgo vuolgit = Vil du gjerne dra / Would you like to leave; finaimet Anáris = visited Inari
+  if (/^háliidivčč\p{L}+go$/u.ltx(w[0])) { if (nb) R("^ville (jeg|du|han|hun|vi|dere|de) ville ", "Vil $1 gjerne "); if (en) R("(?<=^would (?:I|you|he|she|we|they) like to )(?:I|you|he|she|we|they) ", ""); }
+  if (lem(1) === "finadit" || lem(0) === "finadit" || w.some((x) => /^fina(din|dit|dii|imet|det|de|n)$/.ltx(x))) { if (en) { R(`${B}visited (?:in|at|on) (?=\\p{L})`, "visited "); R(`^(I|you|he|she|we|they) to visit${E}`, "$1 visited"); } if (nb) R(`${B}tok en tur i `, "var en tur i "); }
+  if (en && w.includes("fargga") && /^V\.Prs/.ltx(tg(1))) R("^(I|we|you|they) (come|leave|return) (?=(?:\\p{L}+ )?soon)", "$1 will $2 ");
+  // …, leage buorre = ole hyvä / vær så snill / please
+  if (n > 2 && w[n - 2] === "leage" && w[n - 1] === "buorre") { if (nb) R(",? vær god(?=\\s*[.!?]*\\s*$)", ", vær så snill"); if (en) R(",? be good(?=\\s*[.!?]*\\s*$)", ", please"); }
+  if (/^mo dan lohká /.ltx(whole)) { if (nb) R("^hvordan leser det ", "Hvordan sier man det "); if (en) R("^how does (?:it|he) read ", "How do you say it "); if (fi) R("^miten sen lukee ", "Miten se sanotaan "); }
+  // Dat lea du duohken = Se riippuu sinusta / Det er opp til deg / It is up to you
+  if (n === 4 && w[0] === "dat" && /^(lea|lei)$/.ltx(w[1]) && w[3] === "duohken") {
+    const z = /[.!?]*\s*$/.lex(text)[0], pt = w[1] === "lei", k = P3[w[2]];
+    if (k !== undefined) return (fi ? `Se riippu${pt ? "i" : "u"} ${["minusta", "sinusta", "hänestä", "meistä", "teistä", "heistä"][k]}` : nb ? `Det ${pt ? "var" : "er"} opp til ${["meg", "deg", "ham", "oss", "dere", "dem"][k]}` : `It ${pt ? "was" : "is"} up to ${["me", "you", "him", "us", "you", "them"][k]}`) + z;
+    if (/^(dálkki|ruđa|áiggi|dili)$/.ltx(w[2])) { const f = F(2, fi ? "Sg+Ela" : "Sg+Def"); if (fi && f) return `Se riippu${pt ? "i" : "u"} ${f}${z}`; if (nb && f) return `Det k${pt ? "o" : "omme"}${pt ? "m" : "r"} an på ${f}${z}`; if (en) return `It depend${pt ? "ed" : "s"} on the ${{ dálkki: "weather", ruđa: "money", "áiggi": "time", dili: "situation" }[w[2]]}${z}`; }
+  }
+  // Mađi … dađi
+  if (w[0] === "mađi" && w.includes("dađi")) { if (fi) R("^verran (?=\\p{L})", "mitä "); if (en) R("^mađi (?=\\p{L})", "the "); }
+  w.forEach((x, k) => {
+    // vuosttaš geardde = ensimmäistä kertaa, for første gang, for the first time
+    if (x === "vuosttaš" && /^(geardde|gearddi)$/.ltx(w[k + 1] || "")) {
+      const nom = /^(go|ahte)$/.ltx(w[k + 2] || "") && (!k || /^(lea|lei|leat|lean)$/.ltx(w[k - 1])), EN = "(?:(?:the|a) )?first (?:storey|time)(?:['’]s)?";
+      if (fi) R(`${B}ensimmäisen kerran${E}`, nom ? "ensimmäinen kerta" : "ensimmäistä kertaa");
+      if (nb) R(`${B}første gangens${E}`, nom ? "første gang" : "for første gang");
+      if (en) { if (nom) { R(`^is ${EN}${E}`, "it is the first time"); R(`^was ${EN}${E}`, "it was the first time"); } R(`${B}${EN}${E}`, nom ? "the first time" : "for the first time"); }
+    }
+    // beroštit + lokatiivi: historiasta, ei historiassa
+    if (lem(k) === "beroštit") {
+      const q = [k + 1, k + 2, k + 3].find((i) => /^N\.(Sg|Pl)\.Loc/.ltx(tg(i)));
+      if (fi) {
+        const ela = (i) => { const c = /^N\.Pl/.ltx(tg(i)) ? "Pl" : "Sg", a = F(i, c + "+Ine"), b = F(i, c + "+Ela"); if (a && b) R(`${B}((?:\\p{Ll}+ss[aä] )?)${a}${E}`, (m, e) => e.lrp(/ss([aä]) $/u, "st$1 ") + b); };
+        if (q) { ela(q); if (w[q + 1] === "ja") { const z = [q + 2, q + 3].find((i) => /^N\.(Sg|Pl)\.Loc/.ltx(tg(i))); if (z) ela(z); } } else if (w.includes("das")) R(`${B}siinä${E}`, "siitä");
+      }
+      if (en) { R("care(s|d)? about (?:in|on|at) (?:the )?", "care$1 about "); R("care(s|d)? about there" + E, "care$1 about it"); }
+      if (nb) R(`(bry(?:r|dde) (?:meg|deg|seg|oss|dere)(?: ikke)?) (det|dette)${E}`, "$1 om $2");
+    }
+    if (nb && /^cie?ll/.ltx(x) && /^V\./.ltx(tg(k))) R(`${B}gjør${E}`, "bjeffer");
+    // vuolgit ruoktot = lähteä kotiin: go home, ei leave home
+    if (en && lem(k) === "vuolgit" && w.includes("ruoktot")) { R(`${B}left home${E}`, "went home"); R(`${B}leaves home${E}`, "goes home"); R(`${B}leave home${E}`, "go home"); }
+    if (en && lem(k) === "báhcit" && w.includes("ruoktot")) R(`${B}remain(s|ed|ing)? home${E}`, (m, e) => ({ s: "stays", ed: "stayed", ing: "staying" }[e] || "stay") + " at home");
+    // dievva guolis = täynnä kalaa, full av fisk, full of fish
+    if (x === "dievva" && w[k - 1] !== "bahkka" && /^N\.(Sg|Pl)\.Loc/.ltx(tg(k + 1))) { const c = /^N\.Pl/.ltx(tg(k + 1)) ? "Pl" : "Sg";
+      if (fi) { const a = F(k + 1, c + "+Ine"), b = F(k + 1, c + "+Par"); if (a && b) R(`täynnä ${a}${E}`, `täynnä ${b}`); } else if (nb) { const i = F(k + 1, c + "+Indef"); if (i) R(`fullt? (?:i|på) \\p{Ll}+`, `full av ${i}`); } else R("in (?:a |the )?full (\\p{Ll}+)", "full of $1"); }
+    // dolkan vuordit = kyllästynyt odottamaan, lei av å vente, tired of waiting
+    if (x === "dolkan" && tg(k + 1) === "V.Inf") { if (fi) R("kyllästynyt (\\p{Ll}+)", (m, v) => { const f = sentMaan(v); return f ? `kyllästynyt ${f}` : m; }); else if (nb) { R("har blitt lei å ", "er lei av å "); R("hadde blitt lei å ", "var lei av å "); } else R("(have|has|had) got saturated (\\p{Ll}+)", (m, h, v) => `${h === "had" ? "was" : h === "has" ? "is" : w[0] === "mun" ? "am" : "are"} tired of ${sentIng(v)}`); }
+    // seamma boaris go = yhtä vanha kuin, like gammel som, as old as
+    if (x === "seamma" && /^A\./.ltx(tg(k + 1)) && w[k + 2] === "go") { if (fi) R("sama (\\p{Ll}+) kuin", "yhtä $1 kuin"); else if (nb) R("samme (\\p{Ll}+) (?:når|enn|som)", "like $1 som"); else R("(?:an |the )?(?:as|same) (\\p{Ll}+) (?:when|than|as)", "as $1 as"); }
+    if (en && x === "maid" && /^N\.(Sg|Pl)\.Nom/.ltx(tg(k - 1))) R("(\\p{Ll}) what (?=(?:i|you|he|she|we|they) )", "$1 that ");
+    if (fi && x === "arvá" && (!k || /^(ahte|jus|go|odne|ihttin|olgun)$/.ltx(w[k - 1])) && tg(k + 1) !== "V.Inf") R(`${B}uskaltaa${E}`, "sataa");
+    if (fi && x === "ealli" && /^(lea|lei)$/.ltx(w[k - 2] || "")) { const a = F(k - 1, "Sg+Nom"), g = F(k - 1, "Sg+Gen"); if (a && g) R(`${B}${g} eläimen${E}`, `${a} eläin`); else R(`${B}tärkeän eläimen${E}`, "tärkeä eläin"); }
+    if (/^(sápmelaččaide|sámiide)$/.ltx(x) && w.includes("dehálaš")) { if (nb) { R("(er|var) viktig dyr", "$1 et viktig dyr"); R("(viktig(?: \\p{Ll}+)?) til (?=same)", "$1 for "); } if (en) R("(important(?: \\p{Ll}+)?) (?:to (?:the )?)?Sámi" + E, "$1 for the Sámi"); }
+    // Mus lea galmmas = minulla on kylmä, jeg fryser, I am cold
+    if (/^(mus|dus|sus|mis|dis|sis)$/.ltx(w[k - 2] || "") && w[k - 1] === "lea" && /^(galmmas|buolaš)$/.ltx(x) && k === n - 1) { if (fi) R("on kylmää" + E, "on kylmä"); if (nb) R("har (?:det )?kaldt?" + E, "fryser"); if (en) R("(have|has) a cold" + E, (m, h) => `${h === "has" ? "is" : w[0] === "mus" ? "am" : "are"} cold`); }
+    if (/^(mus|dus|sus|mis|dis|sis)$/.ltx(w[0]) && x === "somá" && k === n - 1 && nb) R(`(har|hadde)( ikke)? morsom${E}`, (m, v, e) => `${v} det${e || ""} morsomt`);
+    if (x === "náitalan" && /^(suopmelaččain|dážain)$/.ltx(w[k + 1] || "")) { const s = w[k + 1][0] === "s"; if (fi) R(`${B}on mennyt naimisiin${E}`, "on naimisissa"); if (nb) R("gift (?:med )?(?:finsk|norsk|finne|nordmann)" + E, `gift med en ${s ? "finne" : "nordmann"}`); if (en) R("(?:has|is) married (?:to )?(?:an? )?(?:Finn|Finnish|Norwegian)" + E, `is married to a ${s ? "Finn" : "Norwegian"}`); }
+    if (x === "bávččas" && w[k + 1] === "čoavjjis") { if (fi) R("kipu tiine" + E, "vatsa kipeä"); if (nb) R("smerte drektig" + E, "vondt i magen"); }
+  });
+  // On valoisaa, det er lyst, it is light
+  if (/^(olgun|geassit|lanjas|dáppe|doppe|dálvit)$/.ltx(w[0]) && w[1] === "lea" && /^(čuvges|čuovgat)$/.ltx(w[2] || "") && (n === 3 || pun(2) || /^(olles|odne|dál|miehtá|gaskaijabeaivvi)$/.ltx(w[3]))) { if (fi) R(`${B}on valoisa${E}`, "on valoisaa"); if (nb) R("er det lys" + E, "er det lyst"); if (en) { R("(outside|here|there) (?:he|it) is light", "$1 it is light"); R("^(in (?:the )?\\p{Ll}+) (?:he |it )?is light", "$1 it is light"); } }
+  // Manin don it boahtán? = Why didn't you come? (manin on myös "the why")
+  if (en && w[0] === "manin") { R("^the why ", "why "); R("^why (i|you|he|she|it|we|they) (didn['’]t|don['’]t|doesn['’]t|haven['’]t|hasn['’]t|aren['’]t|isn['’]t|can['’]t|won['’]t) ", "why $2 $1 "); }
+  w.forEach((x, k) => {
+    // du várás = sinua varten, for deg, for you
+    if (x === "várás" && k) {
+      const pr = P3[w[k - 1]], g = P3[w[k - 2]];
+      if (pr !== undefined) {
+        if (fi) R(`(?:${B}(?:minun|sinun|hänen|meidän|teidän|heidän) )?${B}takia(?:ni|si|an|nsa|mme|nne)${E}`, `${["minua", "sinua", "häntä", "meitä", "teitä", "heitä"][pr]} varten`);
+        if (nb) R(`${B}(?:min|mitt|din|ditt|hans/hennes|hans|hennes|vår|vårt|deres) for${E}`, `for ${["meg", "deg", "ham/henne", "oss", "dere", "dem"][pr]}`);
+        if (en) R(`${B}in (?:my|your|his/her|his|her|our|their) for${E}`, `for ${["me", "you", "him/her", "us", "you", "them"][pr]}`);
+      } else if (/^N\.(Sg|Pl)\.(Gen|Acc)/.ltx(tg(k - 1))) {
+        const c = /^N\.Pl/.ltx(tg(k - 1)) ? "Pl" : "Sg", n0 = F(k - 1, "Sg+Nom"), a = F(k - 1, c + "+Par");
+        const co = /^(ja|dahje)$/.ltx(w[k - 2] || "") && /^N\./.ltx(tg(k - 3)), at = /^A\.|^N\.\w+\.Gen/.ltx(tg(k - 2)) && !co && g === undefined, all = w[k - 2] === "buot" || w[k - 2] === "buohkaid";
+        const g3 = co ? F(k - 3, (/^N\.Pl/.ltx(tg(k - 3)) ? "Pl" : "Sg") + "+Gen") : "", p3 = co ? F(k - 3, (/^N\.Pl/.ltx(tg(k - 3)) ? "Pl" : "Sg") + "+Par") : "";
+        if (!(fi && (co && !(g3 && p3) || /^A\./.ltx(tg(k - 2))))) {
+          if (fi && a) R(`${B}(\\p{Ll}+?)(ni|si|nsa|nsä|mme|nne)? takia${E}`, (m, b, sf) => `${a}${g !== undefined && c === "Sg" ? ["ni", "si", /[äöy]/u.ltx(n0) || !/[aou]/u.ltx(n0) ? "nsä" : "nsa", "mme", "nne", /[äöy]/u.ltx(n0) || !/[aou]/u.ltx(n0) ? "nsä" : "nsa"][g] : ""} varten`);
+          if (fi && co) R(`${B}${g3} (ja|tai) (?=${a} varten)`, `${p3} $1 `);
+          if (fi && all) R(`${B}kaikkien (?=\\p{Ll}+ varten)`, "kaikkia ");
+        }
+        if (nb) {
+          for (const d of [F(k - 1, c + "+Def"), F(k - 1, c + "+Indef")]) if (d) R(`${B}${d}s? for${E}`, `for ${d}`);
+          R(`${B}(\\p{L}+(?: (?:min|mitt|mine|din|ditt|dine|hans|hennes|vår|vårt|våre|deres))?) for(?=\\s*[.!?,]|\\s*$)`, "for $1");
+          if (co) R(`${B}(\\p{L}+) (og|eller) for (?=\\p{L})`, "for $1 $2 "); if (at) R(`${B}(\\p{Ll}+) for (?=\\p{Ll})`, "for $1 "); if (all) R(`${B}alle? for ${E}`.replace(E, ""), "for alle ");
+          R("videregående for skole", "for videregående skole");
+        }
+        if (en) R(`${B}(${co ? "(?:\\p{L}+) (?:and|or) " : ""}(?:(?:my|your|his|her|our|their|the|a|an|all) )?(?:(?:young|upper secondary|school|next|Sami) )*${at ? "(?:(?!is|are|was|were|and|or)\\p{L}[\\p{L}-]+ )?" : ""}\\p{L}+) in for${E}`, "for $1");
+      }
+    }
+    if (en && /^(munnje|dutnje|sutnje|midjiide|didjiide|sidjiide)$/.ltx(x) && k === n - 1 && /^(lea|leat|lei|ledje)$/.ltx(w[k - 1] || "")) R(`${B}(is|are|was|were) to (me|you|him|her|us|them)${E}`, "$1 for $2");
+    if (/^(mus|dus|sus|mis|dis|sis)$/.ltx(w[k - 2] || "") && w[k - 1] === "lea" && x === "čoaskkis" && k === n - 1) { if (nb) R("har kjølig" + E, "fryser"); if (en) R("(have|has) (?:a )?cold" + E, (m, h) => `${h === "has" ? "is" : w[k - 2] === "mus" ? "am" : "are"} cold`); }
+    if (nb && lem(k) === "báhcit" && w.includes("ruoktot")) { R(`(blir|ble) ((?:jeg|du|han|hun|vi|dere|de) )?igjen hjem${E}`, "$1 $2hjemme"); }
+    if (x === "oastán" && (w[k - 1] === "mun" || !k)) { if (fi) R(`${B}ostanut${E}`, "ostan"); if (nb) R(`${B}har kjøpt${E}`, "kjøper"); }
+    if (x === "stohkame" && /^(lea|lean|leat|lei|ledje|ledjen)$/.ltx(w[k - 1] || "")) { if (fi) R(`${B}pökkelöityä${E}`, "leikkimässä"); if (nb) R("(er|var) [\\[\\uE000\\uE001]*stohkk?ame[\\]\\uE000\\uE001]*", (m, v) => (v === "er" ? "leker" : "lekte")); if (en) R(`${B}roting${E}`, "playing"); }
+    if (lem(k) === "guldalit" && /^V\./.ltx(tg(k)) && /^N\.(Sg|Pl)\.(Acc|Gen)/.ltx(tg(k + 1))) { if (nb) R(`${B}lytte(r|t)? (?!(?:til|på|etter|du|jeg|han|hun|vi|dere|de|også|og|heller|ikke|hva)${E})(?=\\p{L})`, "lytte$1 på "); if (en) { R(`${B}listen(s|ed|ing)? (?!to${E})(?=\\p{L})`, "listen$1 to "); R("listen(s|ed|ing)? to radio" + E, "listen$1 to the radio"); } }
+    if (nb && x === "cuovkanan") R(`${B}er knuses${E}`, "er knust");
+    if (x === "náitalan" && k === n - 1 && /^(leaba|leat|letne|lea|lean)$/.ltx(w[k - 1] || "")) { if (fi) R(`${B}(olen|olet|on|olemme|olette|ovat) men(?:nyt|neet) naimisiin${E}`, "$1 naimisissa"); if (en) R(`${B}(have|has) married${E}`, (m, h) => `${h === "has" ? "is" : w[k - 1] === "lean" ? "am" : "are"} married`); }
+    if (x === "jábmán") { if (fi) R(`${B}(on|oli|ovat|olivat) kuolla${E}`, (m, v) => `${v} ${/t$/.ltx(v) ? "kuolleet" : "kuollut"}`); if (nb) R(`${B}(er|var) dø${E}`, "$1 død"); }
+    if (fi && x === "jikŋon") R("[\\[\\uE000\\uE001]*jikŋon[\\]\\uE000\\uE001]*", "jäätynyt"), R("ovat jäätynyt" + E, "ovat jäätyneet");
+    if (/^čeah?p(pi|es|pit)$/.ltx(x) && tg(k + 1) === "V.Inf") { if (fi) R("taitava (\\p{Ll}+)", (m, v) => { const f = sentMaan(v); return f ? `taitava ${f}` : m; }); if (en) R("good at to (?=\\p{Ll}+ing)", "good at "); }
+    // mu sivva = min skyld, my fault
+    if (x === "sivva" && P3[w[k - 1]] !== undefined && /^(lea|leat|lei|lean)$/.ltx(w[k - 2] || "") && k === n - 1) { const q = P3[w[k - 1]]; if (nb) R(`${B}grunnen (?:min|din|hans/hennes|hans|hennes|vår|deres)${E}`, `${["min", "din", "hans/hennes", "vår", "deres", "deres"][q]} skyld`); if (en) R(`${B}(my|your|his/her|his|her|our|their) (?:reason|cause)${E}`, "$1 fault"); }
+    if (/^šálloš(an|at|a|it)$/.ltx(x) && n <= 3) { if (fi && x === "šállošan") R(`${B}säälin${E}`, "olen pahoillani"); if (en && x === "šállošan") R("^I pity" + E, "I am sorry"); }
+    // in leat vuos borran = I haven't eaten yet
+    if (en && x === "vuos" && /^(leat|lean)$/.ltx(w[k - 1] || "") && tg(k + 1) === "V.PrfPrc" && k + 1 === n - 1) R("((?:have|has|had)n['’]t) first (\\p{Ll}+)", "$1 $2 yet");
+    if (x === "orru" && w[k + 1] === "leamen") {
+      if (w[k + 2] === "nu" && w[k + 3] === "ahte") { if (fi) R("vaikuttaa olevan joten ", "näyttää siltä, että "); if (nb) R("det ser ut til å være slik at ", "det ser ut til at "); if (en) R("it seems to be so that ", "it seems that "); }
+      else if (w[k + 2] === "váiban") { if (nb) R("være blitt trøtt", "være trøtt"); if (en) R("to be to become tired", "to be tired"); }
+    }
+    if (en && x === "suhttan") R("angry to (me|you|him|her|us|them)" + E, "angry with $1");
+    // Mu bárdni lea vihtta jagi = on viisi vuotta vanha
+    if (x === "jagi" && k === n - 1 && k >= 3 && /^(lea|lean|leat|lei)$/.ltx(w[k - 2] || "") && (/^(mun|don|son)$/.ltx(w[k - 3]) || /^(bárdni|nieida|mánná|oabbá|viellja|áddjá|áhkku|áhčči|eadni|beana|bussá)$/.ltx(lem(k - 3) || w[k - 3]))) { if (fi) R("vuotta(?=\\s*[.!?]*\\s*$)", "vuotta vanha"); if (nb) R(`${B}år(?=\\s*[.!?]*\\s*$)`, "år gammel"); if (en) R("years?(?=\\s*[.!?]*\\s*$)", (m) => `${m} old`); }
+    // Eahkedis mii geahčat TV = me katsomme, ser vi
+    if (x === "mii" && k === 1 && /^(eahkedis|iđđes|iđđedis|odne|ihttin|ikte|dál|dalle|geassit|dálvit|čakčat|giđđat|vahkkoloahpas)$/.ltx(w[0]) && /[aiue]t$/.ltx(w[2] || "") && /^V\./.ltx(tg(2)) && w[2] !== "leat") { if (fi) R(`${B}mikä (\\p{Ll}*[aeiouyäö])t${E}`, "me $1mme"); if (nb) R(`${B}hva (\\p{Ll}+)${E}`, "$1 vi"); }
+    if (nb && x === "livččen" && w[k - 1] === "jus") R("hvis hadde ", "hvis jeg hadde ");
+  });
+  // Mii borat bierggu = Me syömme (ei mikä)
+  if (fi && w[0] === "mii" && /[aiue]t$/.ltx(w[1] || "") && /^V\./.ltx(tg(1)) && w[1] !== "leat") R("^mikä (\\p{Ll}*[aeiouyäö])t(?!\\p{L})", "me $1mme");
+  // Ihttin mus lea riegádanbeaivi = I morgen har jeg bursdag
+  if (nb && k0(w) > 0) {
+    R("^(.{2,30}?) hos (?:meg|deg|ham/henne|ham|henne|oss|dere|dem) (er|var) det (ikke )?", (m, t, v, e) => `${t} ${v === "er" ? "har" : "hadde"} ${["jeg", "du", "han/hun", "vi", "dere", "de"][{ mus: 0, dus: 1, sus: 2, mis: 3, dis: 4, sis: 5 }[w[k0(w)]]]} ${e || ""}`);
+    R("(har|hadde) (jeg|du|han/hun|vi|dere|de) hast" + E, "$1 $2 det travelt");
+  }
+  if (w[0] === "ándagassii") { if (nb) { R("^unnskyldning" + E, "unnskyld"); R("^unnskyld (?:da|når) ", "unnskyld at "); } if (en) R("^sorry when ", "sorry that "); if (fi) R("^anteeksi kun ", "anteeksi, että "); }
+  if (nb) { R("^hvor mye (dette|det) koster", "hvor mye koster $1"); R(`${B}(han|hun|de) \\1${E}`, "$1"); }
+  if (en) R(`${B}(potato|tomato)s${E}`, "$1es");
+  if (nb) R("^((?:i|om) \\p{L}+) (er|var) ((?:veldig |ganske |svært )?(?:kaldt|varmt|mørkt|lyst)(?=\\s*[.!?]*\\s*$))", "$1 $2 det $3");
+  if (en) R(`${B}(left|leave|leaves) from together${E}`, "$1 together");
+  if (nb && w.includes("gáfe")) R(`${B}kaffebønner${E}`, "kaffe");
+  if (nb && /^ollugo diibmu lea$/.ltx(w.join(" "))) R("^hva er timen", "hva er klokka");
+  // Atte munnje dan girjji = Anna minulle se kirja (käskyn objekti nominatiivissa myös se-sanassa); Ale váldde dan girjji = Älä ota sitä kirjaa (B170-391)
+  if (fi && w.includes("dan")) {
+    const reg = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), neg = w.some((x) => /^([aá]le|[aá]llet|[aá]lli|in|it|ii|eat|ehpet|eai)$/.test(x)), imp = !neg && /^V\.I\./.test(tg(0));
+    const d = w.indexOf("dan");
+    for (let j = d + 1; j < Math.min(n, d + 3); j++) {
+      if (j === d + 2 && !/^A(?:\.|$)/.test(tg(d + 1))) break;  // dan girjji namma = sen kirjan nimi
+      if (j === d + 1 && j + 1 < n && /^A(?:\.|$)/.test(tg(j)) && !/[.,;:!?]/.test(pun(j))) continue;
+      const nom = F(j, "Sg+Nom"), par = F(j, "Sg+Par");
+      if (imp && nom && nom !== F(j, "Sg+Gen")) R(`${B}sen (?=${j === d + 2 ? "\\p{L}+ " : ""}${reg(nom)}${E})`, "se ");
+      if ((neg || imp) && par) R(`${B}sen (?=${reg(par)}${E})`, "sitä ");
+      if (neg && nom && par && j === d + 2 && F(j - 1, "Sg+Par")) R(`${B}sen (?:\\p{L}+ ${reg(nom)}|${reg(F(j - 1, "Sg+Par"))} ${reg(par)})${E}`, `sitä ${F(j - 1, "Sg+Par")} ${par}`);
+    }
+  }
+  return text;
+}
 function sentPikku(text) {
   const K = sent?.toks || [], L = settings.lang; if (settings.ocrFrom !== "sme" || !K.length || !/^(fin|nob|eng)$/.ltx(L)) return text;
   const w = K.map((t) => String(t.clean || "").toLowerCase()), stop = (t) => /[.!?;:,]/.ltx(t?.punct || ""), B = "(?<!\\p{L})", E = "(?!\\p{L})";

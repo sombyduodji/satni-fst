@@ -45,13 +45,12 @@ android {
     // satni-fst-release.jks ja keystore.properties. Avain ja salasana eivät ole versionhallinnassa.
     def signingDir = System.getenv("SATNI_SIGNING_DIR")
     // Sisäiset testipalvelimet (DEV-sovelluksen linkit, yötesti 11.12. / käyttäjä 11.12.): nimet eivät ole koodissa,
-    // vaan valinnaisessa tiedostossa allekirjoitusavaimen kansiossa (test-hosts.properties: devHost=, devBetaHost=).
+    // vaan valinnaisessa tiedostossa allekirjoitusavaimen kansiossa (test-hosts.properties: devHost=).
     // Ilman tiedostoa DEV jakaa julkisen BETA-verkon osoitteen.
     def testHosts = new Properties()
     def testHostsFile = signingDir ? file("${signingDir}/test-hosts.properties") : null
     if (testHostsFile?.exists()) testHostsFile.withInputStream { testHosts.load(it) }
     def devHost = testHosts.getProperty("devHost", "satni-beta.somby.fi")
-    def devBetaHost = testHosts.getProperty("devBetaHost", "satni-beta.somby.fi")
     def signingProps = signingDir ? file("${signingDir}/keystore.properties") : null
     signingConfigs {
         if (signingProps?.exists()) {
@@ -70,7 +69,7 @@ android {
         // rinnalle eikä korvaa sitä (tiedostojen jakaminen käyttää tunnusta: ${applicationId}.files)
         debug {
             applicationIdSuffix ".dev"
-            manifestPlaceholders = [appLabel: "Sátni FST DEV", devHost: devHost, devBetaHost: devBetaHost]
+            manifestPlaceholders = [appLabel: "Sátni FST DEV", devHost: testHosts.getProperty("devHost", "satni-dev.invalid")]  // ilman tiedostoa ei linkkejä: DEV ei ota BETAn osoitetta
             buildConfigField "String", "DEV_URL", "\"https://${devHost}/\""
             // Julkaisuavaimella (käyttäjä 2026-11-22): debug-avaimella allekirjoitetun asennus hidastui Play Protectin
             // tarkistukseen. Kuvakkeessa DEV-merkki: src/debug/.

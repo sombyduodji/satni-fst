@@ -140,7 +140,7 @@ const pmPelinNimi = (m) => (peliIsGap(m.id) ? pt().gapPick[m.id][0] : esc(tavut(
 function pmLaatta(m, sami, kesken) {
   return `<button type="button" class="pl-laatta" data-pm="peli" data-id="${esc(m.id)}" aria-haspopup="dialog"><span class="pl-lk">${pmPelinKuva(m)}${pmPokaaliHtml(pmPokaali(m.id, sami))}</span><b>${pmLyhyt(m, tavut)}</b>${kesken.has(m.id) ? `<small>${esc(pmT().kesken)}</small>` : ""}</button>`;
 }
-const pmVajaa = (x) => `<div class="pl-laatta vajaa"><span class="pl-lk"><span class="pl-kuva" aria-hidden="true">${sanastoSvg("omat")}</span></span><b>${esc(x.title)}</b><small>${esc(x.text)}</small></div>`;
+const pmVajaa = (x) => `<div class="pl-laatta vajaa"><span class="pl-lk"><span class="pl-kuva" aria-hidden="true">${osioKuva(aiheKuva(x.id) || "omat")}</span></span><b>${esc(x.title)}</b><small>${esc(x.text)}</small></div>`;
 // Suljettu rivi kertoo pelien nimet, avattu pelien ja pelattujen määrän
 function pmRiviTeksti(r, sami, auki) {
   if (!auki) return [...r.ms.map((m) => pmLyhyt(m)), ...r.vajaat.map((x) => esc(x.title))].join(", ");
@@ -154,10 +154,10 @@ function pmEtusivu(sami, ryhmat) {
   const L = PELI_SAMI[sami], tapa = J && !J.uusi ? { choose: L.choose, write: L.write, listen: L.listen }[J.w.style] : "";
   const tila = J?.run?.round ? K.now(J.run.round.good.length, pokN(J.run)) : J?.w.v === "timed" ? "60 s" : "";
   const hei = sami === "sme" ? `<p class="pl-hei" lang="se">Bures!</p>` : `<p class="pl-hei">${esc(t("navGameTitle"))}</p>`;
-  const st = arvState(sami), tehty = st && st.day === arvDay() && st.done, putki = st?.streak || 0, cls = tehty ? (st.won ? "ggggg" : "xxxxx") : "gygxg";
+  const A = arvTila(sami);
   const D = ppT(), pr = ppRun(sami), paiva = !pr?.done && ppOnko(sami);
-  const arv = `<button type="button" class="pl-arv" data-p2="word"><span class="sr-only">${esc(P.word)}: </span><span class="arv-lts" aria-hidden="true">${[..."ÁRVIT"].map((c, i) => `<span class="arv-lt ${cls[i]}">${c}</span>`).join("")}</span>` +
-    `<span class="pl-rt"><b>${esc(P.gArv)}</b>${tehty || putki ? `<small>${esc([tehty ? (st.won ? P.solved : P.tried) : "", putki ? `🔥 ${P.streak.toLowerCase()} ${putki}` : ""].filter(Boolean).join(" · "))}</small>` : ""}</span>${MV_NUOLI}</button>`;
+  const arv = `<button type="button" class="pl-arv" data-p2="word"><span class="sr-only">${esc(P.word)}: </span>` + arvRuudut(A.cls) +
+    `<span class="pl-rt"><b>${esc(P.gArv)}</b>${A.teksti || A.putki ? `<small>${esc([A.teksti, A.putki ? `🔥 ${P.streak.toLowerCase()} ${A.putki}` : ""].filter(Boolean).join(" · "))}</small>` : ""}</span>${MV_NUOLI}</button>`;
   return `<div class="pl-nayttamo">${mvMaisema()}<div class="pl-teksti">${hei}` +
     (paiva ? `<p class="pl-mika"><b>${esc(D.nimi)}</b> · ${esc(pr ? D.nyt(pr.log.length, pr.qs.length) : D.kys(PP_N))}</p><div class="pl-napit"><button type="button" class="pl-iso" data-pm="paiva">${esc(pr ? D.jatka : X.pelaa)}<span class="sr-only">: ${esc(D.nimi)}</span></button>` +
       (J && !J.uusi ? `<button type="button" class="pl-toinen" data-pm="jatka"><span class="sr-only">${esc(X.jatka)}: </span>${pmPelinNimi(pmMode(J.mode))}${tapa ? ` · <span lang="${sami === "smn" ? "smn" : "se"}">${esc(tapa)}</span>` : ""}${tila ? ` · ${esc(tila)}` : ""}</button>` : "") + `</div>`

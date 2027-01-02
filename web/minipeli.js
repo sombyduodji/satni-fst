@@ -7,7 +7,16 @@ let peli = null;        // { words, cats } ladattuna
 let peliRun = null;     // käynnissä oleva peli: { mode, score, deck, pos, q }
 let peliBusy = false;   // vastaus näkyy hetken ennen seuraavaa kysymystä
 let peliLast = null;
-let peliCardReturn = null;  // tulosten sanasta avatun sanakortin osoite: Takaisin palaa tuloksiin
+// Sana tuloksista kortille vasta, kun pelin sulkeminen on poistanut historiamerkintänsä: muuten selain palasi heti kortilta aloitussivulle
+function peliKortille(w, arv = false) {
+  hidePeli();
+  if (typeof search === "function") whenOverlayHistoryIdle(() => { search(w); peliCardReturn = location.hash; peliCardArv = arv; });
+}
+function peliKortiltaTakaisin() {
+  peliCardReturn = null; $("peli-view").hidden = false; overlayOpened();
+  if (peliCardArv) { peliCardArv = false; arvOpen(arvSami).catch(() => hidePeli()); }  // Árvitin tulos piirretään uudelleen (hidePeli tyhjensi sen)
+}
+let peliCardArv = false, peliCardReturn = null;  // tulosten sanasta avatun sanakortin osoite: Takaisin palaa tuloksiin
 let peliShownAt = 0;    // kysymyksen piirtohetki: heti sen jälkeen tulleet napautukset (edellisen kysymyksen tuplanapautus) ohitetaan    // viimeisin kysymys { mode, q }: virheilmoitus myös pelin päätyttyä
 
 const PELI_TEXTS = {
@@ -698,7 +707,7 @@ const peliRowFocus = (k, v) => { $("peli-body").querySelector(`[role="radio"][da
 const peliRulesHtml = (T) => (peliWrite ? T.rulesWrite : T.rules).map((r, i, all) => (i === all.length - 1 && peliTimed ? [T.timedRule] : i === all.length - 1 && peliLives() === 3 ? [T.livesRule] : r)).map(([txt, pts]) =>
     `<li${pts ? ` class="${pts.startsWith("+") ? "gain" : "cost"}"` : ""}>${pts ? `<b>${esc(pts)}</b>` : ""}${esc(txt)}</li>`).join("");
 function renderPeliMenu() {
-  peliOnMenu = true;
+  peliOnMenu = true; peliJatkoRun = null; window.peliTakaisinHeti = false;
   peliSettle(); ppSulje();
   if (typeof p2Stop === "function") p2Stop();  // Parit / Árvádus (peli2.js) kiinni
   if (!peli) return;  // vasta loadPeli:n jälkeen (openPeli piirtää valikon, kun data on ladattu; yötesti 2026-11-24)
@@ -996,7 +1005,7 @@ function renderPeliQuestion() {
   peliMetaToHead();
   // Jo väärin valitut vaihtoehdot (elämä menetetty, sama sana jatkuu) pysyvät himmennettyinä myös jatkettaessa
   for (const b of document.querySelectorAll(".peli-opt")) if ((q.wrong || []).includes(b.dataset.o)) { b.disabled = true; peliMark(b, false); }
-  peliShownAt = performance.now(); tapGuard(450);
+  peliShownAt = performance.now(); tapGuard(450); peliJatkuu();
   peliClockSay(q);
   if (q.gap) peliGapSee(".peli-q");
   if (q.place) { peliPlaceDraw(q); if (q.done) return peliPlaceBack(q); }
@@ -1328,6 +1337,9 @@ const PELI_CLOCK_ICON = PI('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 
 const peliTimerPill = (run) => (run && run.timed ? `<span class="peli-pill timer" title="${esc(pt().timeLeft)}"><span class="pt-ico">${PELI_CLOCK_ICON}</span><b>${Math.ceil(run.left / 1000)}</b></span>` : "");
 const peliTimerBar = (run) => (run && run.timed ? `<div class="peli-tbar" role="progressbar" aria-label="${esc(pt().timeLeft)}"><i style="transform:scaleX(${Math.min(1, run.left / PELI_TIME)})"></i></div>` : "");
 
+// ← toimii heti myös uuden kysymyksen vaihtuessa (B170-322); pelin ensimmäisen kysymyksen kohdalla tuplanapautuksen suoja jää
+let peliJatkoRun = null;
+function peliJatkuu() { window.peliTakaisinHeti = peliJatkoRun === peliRun; peliJatkoRun = peliRun; }
 function peliAnswer(btn) {
   if (peliBusy || !peliRun || performance.now() - peliShownAt < 450) return;
   const q = peliRun.q;
@@ -1490,7 +1502,7 @@ function renderPeliWrite() {
     }
   });
   peliMetaToHead();
-  peliShownAt = performance.now(); tapGuard(450);
+  peliShownAt = performance.now(); tapGuard(450); peliJatkuu();
   peliClockSay(q);
   if (q.dict) peliHear(q);
   peliTimerStart();
@@ -1641,7 +1653,7 @@ async function peliSayWord(word, btn) {
 }
 
 // --- Avaus ja sulkeminen ---
-function openPeli() {
+function peliAlkuun() {
   stopTts();
   // Listan Pelaa-reitiltä Takaisin kesken palautteen (👍), sitten Pelit-välilehti (Motorola-testi 16.12.): vanha palaute jäi
   // jumiin. Vastattu kysymys vaihtuu seuraavaan, ja valikko piirretään Jatka-painikkeineen.
@@ -1653,8 +1665,8 @@ function openPeli() {
   if ($("peli-back").hidden && !$("peli-body").querySelector(".peli-sheet:not(.pl-arkki)")) window.pmAlkuun?.();
   $("peli-view").hidden = false;
   overlayOpened();  // verkkoversion Takaisin sulkee pelin (app.js)
-  peliStartMenu();
 }
+function openPeli() { peliAlkuun(); peliStartMenu(); }
 let peliMenuFirst = null;
 function peliStartMenu() {
   // Valikko piirretään heti datan latauduttua; omien listojen paikallisten äänten tarkistus kulkee taustalla ja piirtää
@@ -1722,6 +1734,8 @@ window.peliApplyShared = peliApplyShared;
 // Jaettu peli auki suoraan (muistipeli tai sanapeli); tuntematon tai tälle valinnalle sopimaton aihe avaa valikon
 function peliOpenShared(mode, opt) {
   peliApplyShared(opt);
+  // Inarinsaame vasta, kun sen pelit on ladattu (B170-381: käynnistyksen jälkeen linkki avasi pohjoissaamen)
+  if (!peli && opt.includes("i")) loadPeli().then(() => peliApplyShared(opt)).catch(() => {});
   openPeli();
   peliFromList = true;
   loadPeli().then(() => {
@@ -1748,7 +1762,7 @@ const PELI_LIST = { kulkuneuvot: "kulkuneuvot", rakennukset: "rakennukset", kirj
 function hidePeli() { peliSettle(); window.pm3SetReset?.(); peliStopAudio(); if (!$("peli-view").hidden && typeof stopTts === "function") stopTts();  // kuuntelupelin sana
   // Muitte pysäytetään: lauta ja paluupainike pois, ettei palatessa näy kuollut lauta (puhelintesti 18.12.: kortit eivät vastanneet,
   // kun tavallinen peli oli tallessa ja peliStartMenu palasi heti, koska peli-back oli näkyvissä)
-  if (typeof p2Stop === "function") { const mem = $("peli-body").querySelector(".p2-pairs, .p2-pick"); p2Stop(); if (mem) { $("peli-body").textContent = ""; $("peli-back").hidden = true; } }
+  if (typeof p2Stop === "function") { const mem = $("peli-body").querySelector(".p2-pairs, .p2-pick, .arv"); p2Stop(); if (mem) { $("peli-body").textContent = ""; $("peli-back").hidden = true; } }
   const was = !$("peli-view").hidden; $("peli-view").hidden = true; if (was) overlayClosed(); }
 // Takaisin-ele: ensin pelistä tai tulosruudusta valikkoon (peli jää jatkettavaksi), sitten näkymä kiinni;
 // Sanastojen Pelaa-reitillä suoraan listaan
@@ -1859,16 +1873,14 @@ function bindPeli() {
   const backPrev = window.backToOcr;
   window.backToOcr = () => {
     if (peliCardReturn && location.hash === peliCardReturn) {
-      peliCardReturn = null;
-      $("peli-view").hidden = false;
-      overlayOpened();
+      peliKortiltaTakaisin();
       return true;
     }
     peliCardReturn = null;
     return backPrev ? backPrev() : false;
   };
   window.addEventListener("popstate", () => {
-    if (peliCardReturn && location.hash !== peliCardReturn) { peliCardReturn = null; $("peli-view").hidden = false; overlayOpened(); }
+    if (peliCardReturn && location.hash !== peliCardReturn) peliKortiltaTakaisin();
   });
   if ($("game-toggle")) {
     $("game-toggle").onchange = (e) => { settings.game = e.target.checked; saveSettings(); applyPeliButton(); };
@@ -1941,8 +1953,7 @@ function bindPeli() {
     else if (act === "rep") { const b = e.target.closest("[data-act]"); peliReportPlayed(b.dataset.w, b.dataset.t || ""); }
     else if (act === "card") {
       // Tulosten sanasta sanakortille; Takaisin palaa tuloksiin (käyttäjätesti 2026-11-30: palasi aloitussivulle)
-      const w = e.target.closest("[data-act]").dataset.w; hidePeli();
-      if (typeof search === "function") { search(w); peliCardReturn = location.hash; }
+      const w = e.target.closest("[data-act]").dataset.w; peliKortille(w);
     }
     else if (act === "lives") { peliStore.set("satni-peli-lives", Number(e.target.closest("[data-act]").dataset.n) === 1 ? 1 : 3); renderPeliMenu(); }
     else if (act === "hint") peliHint(e.target.closest("[data-act]"));

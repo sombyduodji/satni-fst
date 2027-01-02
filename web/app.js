@@ -59,6 +59,8 @@ const DEFAULT_SETTINGS = {
   // Muut kielet (asetus valikossa): niiden käännökset näkyvät sanakortissa pääkäännöksen lisäksi; oletuksena
   // ei yhtään. Hakuun ne eivät vaikuta.
   extraLangs: [],
+  // Aloitussivun osat ja painikkeet järjestyksessä, piilotetut "-"-merkillä ("word, -arvit, …"); tyhjä = oletus (aloitus.js: kotiJarj)
+  home: "", homeTiles: "",
   lauseMax: 300,  // Lausekääntäjän pituusraja merkkeinä: 300 (oletus), 500, 1 000 tai 2 000 (käyttäjä 11.12.)
   extraView: "full",  // Muut kielet sanakortilla: "full" (rivi per kieli) tai "compact" (yksi rivi), käyttäjä 2026-11-30
   // Koltansaame Muut kielet -kohdassa (skoltFor): skolt = suomen/norjan hakusanan koltan vastineet,
@@ -155,7 +157,7 @@ queueMicrotask(settingsWatch);
 // tuplana vaihtoi käyttöliittymän kielen norjaksi, Sulje tuplana avasi ?-oppaan). Näkymän vaihdon jälkeen 350 ms
 // napautukset ohitetaan, kuten pelissä (peliShownAt).
 let tapGuardUntil = 0, helpShownAt = -1e9;
-let tapGuardMax = 0;
+let tapGuardMax = 0, viimeNapautus = -1e9;
 const tapGuard = (ms = 350) => { const n = performance.now(); tapGuardUntil = Math.max(tapGuardUntil, n + ms); tapGuardMax = Math.max(tapGuardMax, ms >= 450 ? n + 1500 : 0); };
 // Napautuksen oma aika: ruuhkassa käsittelijä ajetaan myöhässä, eikä performance.now() silloin paljasta nopeaa toista napautusta
 const tapAika = (e) => (e?.timeStamp > 0 && e.timeStamp <= performance.now() ? e.timeStamp : performance.now());
@@ -164,8 +166,10 @@ const tapShown = (ms = 500) => { tapGuard(ms); requestAnimationFrame(() => reque
 document.addEventListener("click", (e) => {
   const n = performance.now();
   // Peleissä sarja nopeita napautuksia jatkaa taukoa 250 ms, enintään 1,5 s (B170-185)
-  if (tapAika(e) < tapGuardUntil && e.isTrusted) { tapGuardUntil = Math.max(tapGuardUntil, Math.min(tapGuardMax, n + 250)); e.preventDefault(); e.stopImmediatePropagation(); }
+  if (tapAika(e) < tapGuardUntil && e.isTrusted && !(window.peliTakaisinHeti && e.target.closest?.("#peli-back"))) { tapGuardUntil = Math.max(tapGuardUntil, Math.min(tapGuardMax, n + 250)); e.preventDefault(); e.stopImmediatePropagation(); }
+  else if (e.isTrusted && e.detail) viimeNapautus = n;
 }, true);
+document.addEventListener("pointerdown", (e) => { if (e.isTrusted) viimeNapautus = performance.now(); }, true);  // hakuehdotus valitaan jo painalluksesta
 // Valokuvahaku ja Lause eivät ole enää kokeellisia (käyttäjä 2026-11-28, versio 1.2.0): kytketään päälle kerran myös
 // niille, joiden tallennetuissa asetuksissa ne ovat pois (asetusten exp-olio korvaa oletukset kokonaan). Jos käyttäjä
 // kytkee ne myöhemmin pois, ne pysyvät pois. Sanaparit oletuksena päälle (käyttäjä 2026-12-01, BETA-merkintä säilyy).
@@ -398,13 +402,13 @@ async function playVoiceSample(name, button) {
   }
 }
 function renderVoiceList() {
-  // Lataamaton äänipaketti (Máhtte, Sunná) erottuu: katkoviiva ja ⤓-merkki (käyttäjä 10.12.)
-  const notDl = (name) => typeof vpOk === "function" && !vpOk(VOICES[name]);
+  const f = document.activeElement, k = $("voice-list").contains(f) && (f.dataset.voice ? `[data-voice="${f.dataset.voice}"]` : `input[value="${f.value}"]`);
+  // Tila: mukana sovelluksessa, laitteella (koko) tai ladattavissa (koko)
+  const tila = (name) => { const v = VOICES[name]; if (typeof VP_PACKS === "undefined" || !VP_PACKS.includes(v)) return t("sAppi"); return `${t(vpOk(v) ? "onDevN" : "dlN")} · ${vpFmt(VP_SIZE[v])}`; };
   $("voice-list").innerHTML = Object.keys(VOICES).map((name) =>
-    `<div class="voice-row${notDl(name) ? " voice-notdl" : ""}"><label><input type="radio" name="voice" value="${name}"` +
-    `${name === settings.voice ? " checked" : ""}><span class="vl-kirjain v-${VOICES[name]}" aria-hidden="true">${esc(name[0])}</span><span class="voice-name">${esc(name)}</span>${notDl(name) ? `<small class="voice-dl" title="${esc(t("voiceNotDl"))}">⤓ ${esc(typeof vpFmt === "function" ? vpFmt(VP_SIZE[VOICES[name]] || 25e6) : "")}</small>` : `<small>${esc(t(typeof VP_PACKS !== "undefined" && VP_PACKS.includes(VOICES[name]) ? "voiceOnDev" : "voiceInApp"))}</small>`}</label>` +
-    `<button type="button" class="sample-btn" data-voice="${name}" aria-label="${esc(t("listenTo", name))}" ` +
-    `title="${esc(VOICE_SAMPLE)}">${mvIk("snd")}<span>${esc(t("listen"))}</span></button></div>`).join("");
+    `<div class="kl-row av-row"><label class="av-l"><input type="radio" class="av-r" name="voice" value="${name}"${name === settings.voice ? " checked" : ""}><span class="kl-t"><b>${esc(name)}</b><small>${esc(tila(name))}</small></span></label>` +
+    `<button type="button" class="av-p" data-voice="${name}" aria-label="${esc(t("listenTo", name))}" title="${esc(VOICE_SAMPLE)}">${PLAY_ICON_HJ}</button></div>`).join("");
+  if (k) $("voice-list").querySelector(k)?.focus({ preventScroll: true });
 }
 
 // Ensimmäinen käynnistys: valitaan suomi tai norja (ääni on oletus Biret, vaihdettavissa valikosta)
@@ -527,6 +531,7 @@ function closeOpenDialog(all = false) {
   const dialog = topDialog();
   if (all !== true && dialog?.id === "first-run" && !$("first-run-2").hidden) { const b = $("first-run-2").querySelector(".kl-back"); if (b) { b.click(); return true; } }
   if (!dialog || dialog.id === "first-run") return false;
+  if (all !== true && dialog.id === "uutta-dlg" && window.uuttaTakaisin?.()) return true;  // vaihe kerrallaan taaksepäin
   dialog.close();
   return true;
 }
@@ -599,7 +604,9 @@ document.addEventListener("keydown", (e) => {
     const h = $("harj");
     if (top.id === "sanasto-view" && h && !h.hidden && h.getClientRects().length) top = h;
   }
-  const nakyy = (el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden";
+  // Suljetun rivin (<details>) sisältö ei ota kohdistusta, vaikka sillä on koko: vain rivin oma otsikko (B170-287)
+  const kiinni = (el) => { for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) if (!d.open && d !== el && !d.querySelector(":scope > summary")?.contains(el)) return true; return false; };
+  const nakyy = (el) => el.getClientRects().length && getComputedStyle(el).visibility !== "hidden" && !kiinni(el);
   // Näkymän sisällä avoin levy (asetukset, pelin levyt, kartan paneeli): Tab kiertää vain siinä (B170-203, B170-204).
   // Harjoituksen omat sivut (#harj > [aria-modal]) ovat koko näkymä, eivät levyjä
   const levy = [...top.querySelectorAll('[aria-modal="true"], #kartta-nakyy')].filter((el) => el.parentElement.id !== "harj" && nakyy(el)).pop();
@@ -612,8 +619,10 @@ document.addEventListener("keydown", (e) => {
   if (!items.length) return;
   const i = items.indexOf(document.activeElement);
   // Järjestys itse: selaimen oma seuraava voisi olla alla olevassa näkymässä (lausenäkymä kuvan päällä)
-  const n = items.length, to = i < 0 ? items[e.shiftKey ? n - 1 : 0] : items[(i + (e.shiftKey ? n - 1 : 1)) % n];
-  e.preventDefault(); to.focus();
+  const n = items.length, askel = e.shiftKey ? n - 1 : 1;
+  e.preventDefault();
+  // Jos jokin ei ota kohdistusta, seuraavaan: Tab ei saa jäädä paikalleen
+  for (let k = 0, j = i < 0 ? (e.shiftKey ? n - 1 : 0) : (i + askel) % n; k < n; k++, j = (j + askel) % n) { items[j].focus(); if (document.activeElement === items[j]) break; }
 }, true);
 const overlayOpen = () => overlayViewOpen() || drawerOpen() || !!document.querySelector("dialog[open]");
 // Alapalkin tai valikon napautus poistaa tekstivalinnan, ettei valintapalkki kellu uuden näkymän päällä (puhelintesti 18.12.)
@@ -649,10 +658,15 @@ function closeTopDialog() {
 // Historia vastaamaan avoimia kerroksia: enintään yksi uusi merkintä elettä kohden (jokainen kerros avataan omalla
 // napautuksellaan); suljetut kerrokset poistetaan historiasta. trimOnly: vain poisto (Takaisin-käsittelyn jälkeen,
 // jolloin eleaktivointia ei ole)
+// Yksi ele voi avata kaksi kerrosta (?-ohjeen Muokkaa: asetukset + aloitussivun kohta), mutta merkintöjä tulee vain yksi.
+// Kerrosten määrä ennen seuraavaa elettä talteen: Takaisin sulkee vain sen eleen avaamat kerrokset (B170-276)
+const overlayPohja = [];
+let overlayEnnen = 0;
+if (OVERLAY_HISTORY) for (const x of ["pointerdown", "keydown"]) document.addEventListener(x, () => { overlayEnnen = overlayLayers(); }, true);
 function syncOverlayHistory(trimOnly) {
   if (!OVERLAY_HISTORY || overlayPops > 0 || overlayPopping) return;
   const depth = overlayDepth(history.state), layers = overlayLayers();
-  if (layers > depth) { if (!trimOnly) history.pushState({ satniOverlay: true, satniDepth: depth + 1 }, ""); }
+  if (layers > depth) { if (!trimOnly) { overlayPohja[depth] = overlayEnnen; history.pushState({ satniOverlay: true, satniDepth: depth + 1 }, ""); } }
   else if (layers < depth) { overlayPops++; history.go(layers - depth); }
 }
 let overlaySyncQueued = false;
@@ -678,10 +692,11 @@ function onPopState(e) {
   if (OVERLAY_HISTORY && overlayLayers() > overlayDepth(e.state)) {
     e.stopImmediatePropagation();  // osoite ei muuttunut: ei korttia uudelleen eikä sanastojen/lauseen paluuta
     overlayPopping = true;
+    const syv = overlayDepth(e.state), raja = syv ? Math.max(syv, Math.min(overlayPohja[syv] || 0, overlayLayers() - 1)) : 0;
     try {
       // Yleensä yksi kerros; useampi, jos merkintöjä on vähemmän kuin kerroksia (esim. kaksi kerrosta yhdellä eleellä)
       let swapped = false;
-      for (let i = 0; i < 8 && overlayLayers() > overlayDepth(e.state); i++) {
+      for (let i = 0; i < 8 && overlayLayers() > raja; i++) {
         const before = overlayLayers();
         if (!(closeTopDialog() || closeFormPop() || (window.closeOcr && closeOcr()) || closeDrawer())) break;
         // Sulkeminen avasi tilalle toisen näkymän (pelin "Katso sanasto" -> takaisin pelin tulokseen): ei suljeta sitäkin
@@ -1279,6 +1294,7 @@ let sqlModule = null;  // sql.js: myös inarin ja koltan erillisille tietokannoi
 // ei kulu, joten hidas puhelin tai taustalla odottaminen ei aiheuta turhaa uutta yritystä.
 const DB_STALL_MS = 10000, DB_ATTEMPTS = 3;
 async function loadDatabaseWithRetry() {
+  let fresh = false;
   for (let attempt = 1; ; attempt++) {
     const ctrl = new AbortController();
     let last = Date.now(), timer = null;
@@ -1290,11 +1306,12 @@ async function loadDatabaseWithRetry() {
       }, 1000);
     });
     try {
-      const r = await Promise.race([loadDatabase(ctrl.signal, tick), stalled]);
+      const r = await Promise.race([loadDatabase(ctrl.signal, tick, fresh), stalled]);
       setTimeout(() => ensureDataCached().catch(() => {}), 3000);
       return r;
     } catch (e) {
-      if (!(e.stalled || e.network) || attempt >= DB_ATTEMPTS) throw e;
+      if (e.badDb) { await dropBadDb(DATA_URL); if (attempt < 2) fresh = true; else throw e; }  // kerran uudelleen suoraan verkosta
+      else if (!(e.stalled || e.network) || attempt >= DB_ATTEMPTS) throw e;
       $("progress-bar").style.width = "0%";
       $("loading-text").textContent = inShownLang(() => t("loadRetrying"));
       if (e.network) await new Promise((ok) => setTimeout(ok, 1500));
@@ -1453,10 +1470,30 @@ async function ensureDataCached() {
   navigator.serviceWorker.addEventListener("controllerchange", ask);
   ask();
 }
-async function loadDatabase(signal, tick = () => {}) {
+// Ladattu tiedosto ei ole tietokanta (esim. verkon kirjautumissivu; B170-409): vain se pois uusimmasta sanakirjojen välimuistista,
+// käyttäjän omiin tietoihin ei kosketa. Seuraava haku tulee verkosta
+const badDb = () => Object.assign(new Error("database"), { badDb: true });
+const dbBytesOk = (b) => b.length > 512 && String.fromCharCode(...b.subarray(0, 15)) === "SQLite format 3";
+async function dropBadDb(url) {
+  await new Promise((ok) => setTimeout(ok, 500));  // service worker on voinut vasta tallentaa sen
+  try { const k = (await caches.keys()).filter((x) => x.startsWith("satni-data-")).pop(); if (k) await (await caches.open(k)).delete(url); } catch (e) { /* ei välimuistia */ }
+}
+// Pienemmät tietokannat (omistusliitteet, inari, koltta, sanaparit): purku ja sama tarkistus
+async function dbBytes(res, url) {
+  const raw = new Uint8Array(await res.arrayBuffer());
+  try {
+    // Palvelin voi jo purkaa gzipin (Content-Encoding); puretaan vain jos tiedosto on yhä pakattu
+    const bytes = raw[0] === 0x1f && raw[1] === 0x8b
+      ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) : raw;
+    if (dbBytesOk(bytes)) return bytes;
+  } catch (e) { /* rikkinäinen gzip */ }
+  await dropBadDb(url);
+  throw badDb();
+}
+async function loadDatabase(signal, tick = () => {}, fresh = false) {
   const SQL = await ensureSqlModule(signal);
   tick();
-  const response = await fetchRetry(DATA_URL, { signal });
+  const response = await fetchRetry(DATA_URL, fresh ? { signal, cache: "reload" } : { signal });
   if (!response.ok) throw loadFail(response.status);
 
   // Ladataan ja puretaan virtana: pakattua tiedostoa (~49 Mt) ei pidetä muistissa kokonaisena, joten latauksen
@@ -1488,7 +1525,7 @@ async function loadDatabase(signal, tick = () => {}) {
   const out = (gz ? counted.pipeThrough(new DecompressionStream("gzip")) : counted).getReader();
   let chunks = [], size = 0;
   for (;;) {
-    const { done, value } = await out.read();
+    const { done, value } = await out.read().catch((e) => { throw signal?.aborted || e?.network ? e : badDb(); });
     if (done) break;
     tick();
     chunks.push(value);
@@ -1498,6 +1535,7 @@ async function loadDatabase(signal, tick = () => {}) {
   let offset = 0;
   for (const c of chunks) { bytes.set(c, offset); offset += c.length; }
   chunks = null;
+  if (!dbBytesOk(bytes)) throw badDb();
   $("progress-bar").style.width = "100%";
   return new SQL.Database(bytes);
 }
@@ -1765,6 +1803,9 @@ function channelNoticePending() { try { return localStorage.getItem("satni-chann
 let searchTyped = 0;
 document.addEventListener("input", (e) => { if (e.target?.id === "search") searchTyped = Date.now(); }, true);
 const searchBusy = () => Date.now() - searchTyped < 15000 || document.activeElement?.id === "search" && matchMedia("(pointer: coarse)").matches;
+// Käynnistyksessä itsestään avautuva ikkuna odottaa myös, kunnes avoin sivu, valikko tai ohjekierros on suljettu (B170-269)
+const sivuAuki = () => overlayOpen() || FULL_VIEWS.some((id) => $(id) && !$(id).hidden) || !!document.querySelector(".tour, .help-tour:not([hidden])");
+const jokinAuki = () => sivuAuki() || !!window.uuttaOdottaa?.();  // Mitä uutta -sivu ensin (uutta.js)
 function showChannelNotice() {
   if (searchBusy()) { setTimeout(showChannelNotice, 3000); return; }
   // Jaettu lista, harjoitus tai peli voi avautua samalla hetkellä (ensikäynnistys linkistä): BETA-ilmoitus odottaa,
@@ -1772,6 +1813,7 @@ function showChannelNotice() {
   const other = [...document.querySelectorAll("dialog[open]")].find((d) => d.id !== "exp-dlg");
   if (other) { other.addEventListener("close", () => setTimeout(showChannelNotice, 400), { once: true }); return; }
   if ($("exp-dlg").open) return;
+  if (jokinAuki()) { setTimeout(showChannelNotice, 3000); return; }
   try { localStorage.removeItem("satni-channel-notice"); } catch (e) { /* yksityinen tila */ }
   $("exp-dlg-title").textContent = t("betaOnTitle");
   $("exp-dlg-body").innerHTML = t("betaOnBody");
@@ -1807,6 +1849,15 @@ const uiTransLang = () => UI_LANGUAGES[settings.uiLang].translationLang;
 const mainLangOf = () => (FULL_SEARCH.includes(settings.mainLang) ? settings.mainLang : uiTransLang());
 const inUiLang = (fn) => (settings.lang === uiTransLang() ? fn() : inSearchLang(uiTransLang(), fn));
 function inSearchLang(lang, fn) { const keep = settings.lang; settings.lang = lang; try { return fn(); } finally { settings.lang = keep; } }
+// Haku usealla kielellä: sana on sekä saamen taivutusmuoto että muun kielen sana. Saamen muoto ensin vain näissä, joissa se on
+// omassa kielessään selvästi yleisempi kuin sama muoto toisessa kielessä (vähintään 4 kertaa muun kielen taivutusmuoto tai 20 kertaa
+// perusmuoto, ja vähintään 5 miljoonasta; saamenkieliset tekstit ja kielten yksittäissanojen määrät 1.1.2027). Muissa järjestys on
+// ennallaan: mana = mannat ennen norjan mánet-sanaa, mutta oli = leat, juoksi = viehkat (B170-328)
+const SAMI_ENSIN = {
+  fin: new Set("don duon heite isket johtui juksan kodat kursii lahkona nuora nuorat nuppi nuppiin ollet rohki sullo sullot suova suttu vierisin vuolit".split(" ")),
+  nob: new Set("akta ballet bora designa dis don duo dustet fokusa foruma galle gidde gullet km koronavirusa lei letne mana mas masa monne mus oahpa ru siva suga vara virusa".split(" ")),
+  eng: new Set("cd din don duos kr lean maid mat medias salo sin".split(" ")),
+};
 function queryDatabase(query) {
   const others = isWildcard(query) ? [] : otherFullLangs();
   if (!others.length) return queryDatabaseOne(query);
@@ -1829,9 +1880,10 @@ function queryDatabase(query) {
     const name = (r) => lower && /^\p{Lu}/u.test(r.sme_lemma);
     const level = (r, own) => (r.clitics ? 5 : r.pron ? (own ? 1 : 3) : r.rank >= 5 ? (own && r.rank === 5.5 && !name(r) && cols.some((c) => r[c]) ? 3 : 5 + (r.rank >= PREFIX_RANK ? 1 : 0))
       : r.rank < 1.3 && !r.via ? (name(r) ? 5 : 1) : r.rank < 4.5 && !r.via && !r.finClitic ? (own ? 2 : 3) : own ? 4 : 4.5);
+    const jalkeen = new Set(main.some((r) => r.rank === 5 && !r.via && !name(r)) ? others.filter((l) => SAMI_ENSIN[l]?.has(String(query).trim().toLowerCase())) : []);
     // Kunkin kielen oma järjestys säilyy: taso ei koskaan laske listalla alaspäin mentäessä
     // Pienellä kirjoitettu haku, jonka ainoa merkitys on nimi (norjaksi asia = Aasia): muun kielen tavallinen sana ensin (suomen asia)
-    const keyed = (rows, own, at) => { let k = 0; const only = rows.filter((r) => r.rank < 4.5).every(name); return rows.map((r, i) => { k = Math.max(k, only && name(r) ? 5 : level(r, own)); return { r, k, i: i + at }; }); };
+    const keyed = (rows, own, at) => { let k = 0; const only = rows.filter((r) => r.rank < 4.5).every(name); return rows.map((r, i) => { k = Math.max(k, only && name(r) ? 5 : !own && jalkeen.has(r.extraLang) ? 5.5 : level(r, own)); return { r, k, i: i + at }; }); };
     const all0 = [...keyed(main, true, 0), ...rest.flatMap((x, n) => keyed(x, false, 100 * (n + 1)))].sort((a, b) => a.k - b.k || a.i - b.i);
     const seen = new Set(), out = [];
     for (const { r } of all0) {
@@ -2078,6 +2130,31 @@ const PHRASE_ACC = { __proto__: null, "buriid juovllaid": "buorit juovllat" };
 // "Hyvät joulu", "Gode jul", "Good Christmas"). Palauttaa käännöksen lähteen loppumerkillä tai null.
 // Lauseen koneen omat fraasit toiseen suuntaan (samat parit kuin GREET_ALL, NBL_PHRASE ja ENL_PHRASE)
 const PHRASE_FIX = { __proto__: null,
+  "giitu eatnat": { fi: "kiitos paljon", nb: "tusen takk", en: "thank you very much" },
+  "ollu giitu": { fi: "paljon kiitoksia", nb: "tusen takk", en: "thank you very much" },
+  "lihkku ođđa jahkái": { fi: "onnea uuteen vuoteen", nb: "lykke til i det nye året", en: "good luck for the new year" },
+  "gidde uvssa": { fi: "sulje ovi", nb: "lukk døren", en: "close the door" },
+  "gidde láse": { fi: "sulje ikkuna", nb: "lukk vinduet", en: "close the window" },
+  "cahkket čuovgga": { fi: "sytytä valo", nb: "slå på lyset", en: "turn on the light" },
+  "čáskat čuovgga": { fi: "sammuta valo", nb: "slå av lyset", en: "turn off the light" },
+  "dat ii daga maidege": { fi: "ei se mitään", nb: "det gjør ingenting", en: "it doesn't matter" },
+  "buorre mátki": { fi: "hyvää matkaa", nb: "god reise", en: "have a good trip" },
+  "buorrán fargga": { fi: "pikaista paranemista", nb: "god bedring", en: "get well soon" },
+  "buorit juovllat": { fi: "hyvää joulua", nb: "god jul", en: "merry Christmas" },
+  "buriid juovllaid": { fi: "hyvää joulua", nb: "god jul", en: "merry Christmas" },
+  "buori juovllaid": { fi: "hyvää joulua", nb: "god jul", en: "merry Christmas" },
+  "buorre juovla": { fi: "hyvää joulua", nb: "god jul", en: "merry Christmas" },
+  "buorre ođđa jahki": { fi: "hyvää uutta vuotta", nb: "godt nytt år", en: "happy New Year" },
+  "buori ođđa jagi": { fi: "hyvää uutta vuotta", nb: "godt nytt år", en: "happy New Year" },
+  "buorre ođđajahki": { fi: "hyvää uutta vuotta", nb: "godt nytt år", en: "happy New Year" },
+  "buori ođđajagi": { fi: "hyvää uutta vuotta", nb: "godt nytt år", en: "happy New Year" },
+  "buorit juovllat ja buorre ođđa jahki": { fi: "hyvää joulua ja hyvää uutta vuotta", nb: "god jul og godt nytt år", en: "merry Christmas and happy New Year" },
+  "buorit juovllat ja buori ođđa jagi": { fi: "hyvää joulua ja hyvää uutta vuotta", nb: "god jul og godt nytt år", en: "merry Christmas and happy New Year" },
+  "buorit juovllat ja buorre ođđajahki": { fi: "hyvää joulua ja hyvää uutta vuotta", nb: "god jul og godt nytt år", en: "merry Christmas and happy New Year" },
+  "buriid juovllaid ja buorre ođđa jahki": { fi: "hyvää joulua ja hyvää uutta vuotta", nb: "god jul og godt nytt år", en: "merry Christmas and happy New Year" },
+  "buriid juovllaid ja buori ođđa jagi": { fi: "hyvää joulua ja hyvää uutta vuotta", nb: "god jul og godt nytt år", en: "merry Christmas and happy New Year" },
+  "buriid juovllaid ja buorre ođđajahki": { fi: "hyvää joulua ja hyvää uutta vuotta", nb: "god jul og godt nytt år", en: "merry Christmas and happy New Year" },
+  "lea": { fi: "on", nb: "det er det", en: "it is" },
   "buorre idja": { fi: "hyvää yötä", nb: "god natt", en: "good night" },
   "gos don leat eret": { fi: "mistä sinä olet kotoisin", nb: "hvor er du fra", en: "where are you from" },
   "gos leat eret": { fi: "mistä olet kotoisin", nb: "hvor er du fra", en: "where are you from" },
@@ -2204,6 +2281,17 @@ const MT_FIRST = { __proto__: null,
   est: wordMap({ "mängima": "stoahkat", keha: "rumaš", tara: "áidi", vein: "viidni", vaarikas: "gahpermuorji", keskel: "gaskal" }) };
 // Saamen pronominin muodot, joita norjaksi haetaan lähes aina norjan sanana (käyttäjä 26.12.: norjan merkitys ensin, saamen sana sen jälkeen)
 const NATIVE_FIRST = { __proto__: null, nob: wordMap({ mat: 1, mus: 1, min: 1, lei: 1 }) };
+// Passiivimuodon vartalo taulun Ind+Prs+Sg3-muotona: pitkä passiivi (-uvvo-) ja lyhyt passiivi (váldot, váldui = váldojuvvo)
+const PASSIIVI_O = /^(.{2,}o)(?:t|n|ba|jit|jin|je|jedje|jedjen|jedjet|jetne|beahtti|behtet|[lš](?:in|it|ii|eimme|eidde|eigga|eimmet|eiddet|edje|e))?$/;
+function passiiviVartalot(forms) {
+  const out = new Set();
+  for (const f of forms) {
+    const w = String(f).toLowerCase().replace(/^vuođust(?=u)/, "vuođušt"), o = PASSIIVI_O.exec(w), u = o ? null : /^(.{2,})u(?:i|ime|ide|iga|imet|idet)$/.exec(w), v = o ? o[1] : u ? `${u[1]}o` : "";
+    if (v) out.add(v.endsWith("uvvo") ? v : `${v}juvvo`);
+    if (w === "atno") out.add("adnojuvvo");  // atnit-verbin kieltomuoto (ale atno)
+  }
+  return [...out];
+}
 function queryDatabaseRaw(query) {
   if (isWildcard(query)) {
     const w = wildcardQuery(query);
@@ -2321,6 +2409,17 @@ function queryDatabaseRaw(query) {
       `SELECT DISTINCT d.${cols.split(", ").join(", d.")}
        FROM sme_passive p JOIN dictionary d ON d.id = p.word_id WHERE p.surface IN (?, ?, ?, ?, ?)`, forms
     )) add(r, 5);
+  } catch (e) { /* vanha aineisto */ }
+  // Passiivin muodot, joita taulussa ei ole (B170-327): ásahuvvojedje, ásahuvvošii = ásahuvvo, ja lyhyt passiivi váldojedje, addui =
+  // váldojuvvo, addojuvvo (sama vartalo kaikissa muodoissa, GiellaLT:n generaattori). Vain, kun saamen sanaa ei muuten löydy
+  if (!found.size) try {
+    const alt = passiiviVartalot(forms);
+    if (alt.length && uiPreMay("passive", alt)) for (const r of all(
+      `SELECT DISTINCT d.${cols.split(", ").join(", d.")}
+       FROM sme_passive p JOIN dictionary d ON d.id = p.word_id WHERE p.surface IN (${alt.map(() => "?").join(", ")})`, alt
+    )) { r.passMuoto = true; add(r, 6); }
+    // Sama sana yhdyssanan alkuosana sanakirjassa (váldo- = pää-) ennen passiivia (B170-377)
+    if (found.size) for (const r of all(`SELECT ${cols} FROM dictionary WHERE sme_lemma IN (${forms.map(() => "?").join(", ")})`, forms.map((f) => `${f.toLowerCase()}-`))) add(r, 5.9);
   } catch (e) { /* vanha aineisto */ }
   // Omistusliitteellinen muoto tai vertailumuodon essiivi (barggustis -> bargu, álkibun -> álki), sme_extra.py
   try {
@@ -3073,7 +3172,7 @@ function formSuggestions(text, results = null) {
   if (fold(typed).length < 2 || typed.includes(" ")) return [];
   const col = LANGUAGES[settings.lang].col;
   results = results || queryDatabase(typed);
-  const isForm = (r) => r.via || r.engBase || r.clitics || r.finClitic || r.rank === 1.2 || r.rank === 5;
+  const isForm = (r) => r.via || r.engBase || r.clitics || r.finClitic || r.passMuoto || r.rank === 1.2 || r.rank === 5;
   // Suorat osumat samassa järjestyksessä kuin Enterillä: missä = gos ennen pronominin mii muotoa mas
   const direct = results.filter((r) => !isForm(r) && r.rank <= 3).slice(0, 3);
   const hits = results.filter((r) => isForm(r) && !(r.engBase && r.rank >= 4.7));  // goods ei ole good (queryDatabaseRaw)
@@ -3166,6 +3265,7 @@ const smeDate = (d) => `${SME_MONTHS_GEN[d.getMonth()]} ${d.getDate()}. beaivi`;
 
 function renderToday() {
   const d = new Date();
+  if (window.__homeDate) d.setFullYear(window.__homeDate.getFullYear(), window.__homeDate.getMonth(), window.__homeDate.getDate());  // DEV: ?paiva= (aloitus.js)
   $("welcome-title").textContent = smeGreeting(d.getHours());
   $("today").textContent = `Odne lea ${SME_WEEKDAYS[d.getDay()]}, ${smeDate(d)}.`;
   // Käännös käyttöliittymän kielellä pienellä (QoL 3, 11.12.: uusi käyttäjä ei ymmärtänyt saamenkielistä otsikkoa)
@@ -3211,7 +3311,8 @@ document.getElementById("search")?.addEventListener("paste", (e) => {
 // Hakukentän ×: näkyvissä, kun kentässä on tekstiä
 function syncSearchClear() { if ($("search-clear")) $("search-clear").hidden = !$("search").value; }
 // Koko haku samalla kyselymuistilla (QoL 3, 11.12.: lisäkielten kysely toistui ~4 kertaa haussa, ~250 ms haku)
-function search(query, index = 0, pushHistory = true) { return withWordMemo(query, () => searchNow(query, index, pushHistory)); }
+// Napautuksesta avautuva sanakortti (historia, suosikit, ehdotukset, aloitussivu): tuplanapautuksen toinen napautus ei osu korttiin (B170-310)
+function search(query, index = 0, pushHistory = true) { if (pushHistory && performance.now() - viimeNapautus < 600) tapShown(450); return withWordMemo(query, () => searchNow(query, index, pushHistory)); }
 function searchNow(query, index = 0, pushHistory = true) {
   // Edellisen sanan ääni ei soi uudella kortilla (äänitesti 18.12.: pushState ei kutsunut sivunvaihdon stopTts:ää)
   if (typeof stopTts === "function") stopTts();
@@ -5158,11 +5259,9 @@ function loadPx() {
     try {
       let d = await openNativeExtra("px");
       if (!d) {
-        const res = await fetch("data/satni-px.db.gz");
+        const url = "data/satni-px.db.gz", res = await fetch(url);
         if (!res.ok) return null;
-        const raw = new Uint8Array(await res.arrayBuffer());
-        const bytes = raw[0] === 0x1f && raw[1] === 0x8b
-          ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) : raw;
+        const bytes = await dbBytes(res, url);
         d = new (await ensureSqlModule()).Database(bytes);
       }
       pxDb = d;
@@ -5964,7 +6063,7 @@ function renderTable() {
     const pxTags = [...p.keys()].filter((k) => pxOf(k));
     const preview = ["PxSg1", "PxSg2", "PxSg3"].map((x) => (p.get(`Sg+Nom+${x}`) || [])[0]).filter(Boolean).join(", ");
     const nPx = pxTags.reduce((n, k) => n + p.get(k).length, 0);
-    pxHtml = `<details id="px-box" class="px-box"${state.pxOpen ? " open" : ""}><summary><span class="cl-title">${esc(t("pxTitle"))}</span>` +
+    pxHtml = `<details id="px-box" class="px-box"${state.pxOpen ? " open" : ""}><summary><span class="cl-title">${esc(t("pxTitle")).replace("domssuf", "doms\u00ADsuf")}</span>` +
       `<span class="px-sum">${preview ? `${esc(preview)} … · ` : ""}${esc(t("formsCount", nPx))}</span></summary>` +
       `<div class="cl-mean">${esc(t("pxHint"))}</div><div class="cl-chips" role="group" aria-label="${esc(t("pxTitle"))}">${personChips}</div>${degChips}` +
       table([t("caseCol"), t("singular"), t("plural")], rows) + `</details>`;
@@ -6924,6 +7023,9 @@ function fitNavLabels() {
       }
     }
   }
+  // Androidin suuri fonttikoko: lyhytkin nimi enintään 15 px, muuten kirjainten alaosa leikkautuu palkista (B170-325)
+  const tzN = textZoomFactor();
+  if (tzN > 1.25) for (const s of nav.querySelectorAll("button:not([hidden]) span:not(.wrap2)")) { const v = parseFloat(getComputedStyle(s).fontSize); if (v > 15) s.style.fontSize = 15 / tzN + "px"; }
   fitSettingsTitle();
   fitWodWord();
   if ($("ocr-dir")) fitOcrPill();  // tekstikoko vaihtui (25.12., 130 %: "North Sá… → Engli…")
@@ -6953,6 +7055,7 @@ function resetNavTab(what) {
     if (q && q.value) { q.value = ""; q.dispatchEvent(new Event("input", { bubbles: true })); q.blur(); }
     navScrollTop($("sanasto-body"));
   } else if (what === "peli") {
+    if (peliFromList === "arvit") { peliFromList = false; loadPeli().then(() => renderPeliMenu()).catch(() => {}); return; }  // Árvit aloitussivulta: Pelit-sivulle, ei kotiin
     backAll("peli-back");
     navScrollTop($("peli-body"));
   } else if (what === "lause") {
@@ -7096,7 +7199,7 @@ function bindBottomNav() {
 // Sana ei katkea keskeltä isolla tekstikoolla (B170-195; Androidin tekstikoko suurentaa vain kirjaimet): elementti, jossa jokin
 // sana on riviä leveämpi, pienenee, kunnes sana mahtuu (väh. 55 %). samat: kaikille sama koko (pelin vastaukset).
 // Pehmeä tavuviiva ja selaimen tavutus kelpaavat. Mitataan kaikki yhdellä kertaa, jotta sivu asetellaan vain muutaman kerran.
-const FIT_SANAT = ":is(.ma-t, .home-tile, .pl-rt, .ark-t, .kl-t, .valaatat, .sv-laatta) :is(b, small, .set-title), .set-txt b, .set-txt small, .menu-tabs button, .home-open, .support-ways :is(p, li), .dialog-actions button, dialog .chip-btn, .home-form :is(b, small), #sanasto-title, .sl-sec > h3";
+const FIT_SANAT = ":is(.ma-t, .home-tile, .home-arv, .home-arvit, .kj-t, .pl-rt, .ark-t, .kl-t, .valaatat, .sv-laatta) :is(b, small, .set-title), .set-txt b, .set-txt small, .menu-tabs button, .home-open, .support-ways :is(p, li), .dialog-actions button, dialog .chip-btn, .home-form :is(b, small), #sanasto-title, .sl-sec > h3";
 function fitSanat(list, samat) {
   const l = [...list].filter((e) => e.clientWidth > 0 && !e.querySelector("img"));
   if (!l.length) return;
@@ -7181,18 +7284,25 @@ function applyTextSize() {
 // muut kielet, minipeli, kokeilut, historia) ovat samoilla id:illä kuin ennen valikossa, joten niiden käsittelijät
 // ovat ennallaan. Takaisin, Esc ja Androidin takaisin-ele: alasivulta pääsivulle, sitten kiinni (verkossa oma
 // historiamerkintä kummallekin, overlayLayerFns).
-const SETTINGS_PAGES = { look: "setLook", card: "setCard", sound: "setSound", langs: "setLangs", tools: "setTools", exp: "experimental", omat: "setOmat", backup: "setBackup", history: "setHistory" };
+const SETTINGS_PAGES = { home: "setHome", look: "setLook", card: "setCard", sound: "setSound", soundSme: "sSme", soundFnb: "sFnb", soundDl: "sDl", soundMore: "sWords", soundMove: "sMove", langs: "setLangs", tools: "setTools", exp: "experimental", omat: "setOmat", backup: "setBackup", history: "setHistory" };
 const EXP_KEYS = ["ocr", "lause", "tableTr", "apertium", "pivotFin"];
 let settingsPage = "main";
 // Alasivulta toiselle alasivulle linkin kautta (Sanakortti/Varmuuskopio -> Äänet ja lataukset): Takaisin palaa
 // lähtösivulle eikä pääsivulle (puhelintesti 11.12.)
-let settingsFrom = null;
+// Pino: mistä alasivulta tultiin (Sanakortti → Äänet ja lataukset → Lataukset → Lisää sanoja). Suoraan avattu sivu saa yläsivunsa
+let settingsPolku = [];
+const SETTINGS_YLA = { soundSme: "sound", soundFnb: "sound", soundDl: "sound", soundMore: "soundDl", soundMove: "soundDl" };
 function showSettingsPage(page, back = false) {
-  tapGuard();
+  tapGuard(450);
+  window.kotiSivu?.(page === "home");  // aloitus.js: keskeneräinen veto perutaan, lista piirretään
   const prev = settingsPage;
-  if (!back && page !== settingsPage) settingsFrom = settingsPage && settingsPage !== "main" && page !== "main" ? settingsPage : null;
+  if (page === "main") settingsPolku = [];
+  else if (!back && page !== prev) {
+    if (prev && prev !== "main") settingsPolku.push(prev);
+    else { settingsPolku = []; for (let y = SETTINGS_YLA[page]; y; y = SETTINGS_YLA[y]) settingsPolku.unshift(y); }
+  }
   settingsPage = page;
-  if (page === "sound") { renderTtsStore(); window.vpRender?.(); window.vxRender?.(); }
+  if (page.startsWith("sound")) { renderTtsStore(); window.vpRender?.(); window.vxRender?.(); }
   if (page === "langs") { renderExtraLangs(); applyExperimental(); }
   if (page === "backup") window.bkRender?.();  // espanjan alakohta tarvitsee ladatun tietokannan
   for (const el of document.querySelectorAll("#settings-view .set-page")) el.hidden = el.dataset.page !== page;
@@ -7204,7 +7314,7 @@ function showSettingsPage(page, back = false) {
   // Piilotetulla sivulla ollut kohdistus: alasivulla Takaisin-painikkeeseen, pääsivulla tulosivun painikkeeseen (AppImage-testi 18.12.)
   const a = document.activeElement;
   if (!$("settings-view").hidden && (!a || a === document.body || a.closest?.("[hidden]"))) {
-    const to = page === "main" ? document.querySelector(`#settings-view .set-nav[data-go="${CSS.escape(prev || "")}"]`) : $("settings-back");
+    const to = page === "main" ? document.querySelector(`#settings-view .set-nav[data-go="${CSS.escape(prev || "")}"]`) : back && document.querySelector(`#settings-view .set-page:not([hidden]) .set-nav[data-go="${CSS.escape(prev || "")}"]`) || $("settings-back");
     to?.focus({ preventScroll: true });
   }
 }
@@ -7227,7 +7337,8 @@ function hideSettings() {
 }
 function closeSettings() {
   if ($("settings-view").hidden) return false;
-  if (settingsPage !== "main") { const to = settingsFrom || "main"; settingsFrom = null; showSettingsPage(to, true); } else hideSettings();
+  if (window.kotiVetoPeru?.()) return true;  // osan raahaus kesken: Takaisin peruu vain sen
+  if (settingsPage !== "main") { const to = settingsPolku.pop() || "main"; showSettingsPage(to, true); } else hideSettings();
   return true;
 }
 // Asetukset → Sanakortti: tallennettujen ääntämisten määrä, enimmäiskoko ja tyhjennys
@@ -7279,7 +7390,7 @@ function renderSettingsSummary() {
   const gradeSum = settings.showGrade ? `${colors[settings.gradeGd]}/${colors[settings.gradeHd]}` +
     (settings.gradeUnderline ? `, ${t("sumUnderline")}` : "") : "";
   set("sum-card", t(settings.showGrade ? "sumGradeOn" : "sumGradeOff") + (gradeSum ? ` (${gradeSum})` : ""));
-  set("sum-sound", [settings.voice, t("sumPacks")].join(" · "));  // QoL 11.12.: äänet omalla sivullaan  // äänipaketit tällä sivulla (käyttäjä 10.12.)
+  set("sum-sound", [settings.voice, t("sDl").toLowerCase()].join(" · ")); set("sum-soundSme", settings.voice);  // QoL 11.12.: äänet omalla sivullaan  // äänipaketit tällä sivulla (käyttäjä 10.12.)
   const langs = [settings.lang, ...[...KL_MAJOR, ...KL_EXP].filter((l) => l !== settings.lang && klOn(l))].map((l) => KL_NAME[l] + (KL_EXP.includes(l) ? " (BETA)" : "")).concat(KL_SAMI.filter(klOn).map((l) => capitalize(langName(l))));
   const mtS = klMtState();
   set("sum-langs", langs.join(", ") + (mtS === "off" ? "" : ` · ${t("klMt").toLowerCase()}`));
@@ -7287,6 +7398,7 @@ function renderSettingsSummary() {
   const tools = [settings.game ? t("minipeli") : "", settings.exp.ocr && window.SatniOcr ? t("expOcr") : "",
     settings.exp.lause && lauseUiOk() ? t("lauseTitle") : "", settings.exp.kg && !$("exp-kg-row")?.hidden ? t("expKg") : "", settings.letterRow ? t("letterRow") : ""].filter(Boolean);
   set("sum-tools", tools.join(", "));
+  set("sum-home", window.kotiYhteenveto?.() || "");
   set("sum-history", t("sumHistory", settings.history.length));
   set("sum-clear", t("sumHistory", settings.history.length));
   set("sum-about", $("about-version").textContent);
@@ -7350,7 +7462,7 @@ function bindSettings() {
     }
     return closeOcrBase ? closeOcrBase() : false;
   };
-  overlayLayerFns.push(() => (!$("settings-view").hidden && settingsPage !== "main" ? 1 : 0));
+  overlayLayerFns.push(() => (!$("settings-view").hidden && settingsPage !== "main" ? 1 + settingsPolku.length : 0));
   // Kieli vaihtui asetuksissa: otsikko ja yhteenvedot uudelleen
   const setUiBase = window.setUiLanguage;
   window.setUiLanguage = (code) => { setUiBase(code); renderGradeSwatches(); if (!$("settings-view").hidden) showSettingsPage(settingsPage); };
@@ -7448,12 +7560,9 @@ async function loadMinorNow(lang) {
     // Android-sovelluksessa natiivisti (ei 25-33 Mt:n kopiota sivun muistiin); muuten tai virheessä sql.js:llä
     let mdb = await openNativeExtra(lang);
     if (!mdb) {
-      const res = await fetch(`data/satni-${lang}.db.gz`);
+      const url = `data/satni-${lang}.db.gz`, res = await fetch(url);
       if (!res.ok) return;
-      const raw = new Uint8Array(await res.arrayBuffer());
-      // Palvelin voi jo purkaa gzipin (Content-Encoding); puretaan vain jos tiedosto on yhä pakattu
-      const bytes = raw[0] === 0x1f && raw[1] === 0x8b
-        ? new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) : raw;
+      const bytes = await dbBytes(res, url);
       mdb = new (await ensureSqlModule()).Database(bytes);
     }
     if (!settings.ocrLangs.includes(lang) || !photoData.wanted) { mdb.close(); return; }  // valinta poistettiin tai muisti vapautettiin latauksen aikana
@@ -7532,11 +7641,9 @@ async function loadNgramNow(lang) {
   try {
     let ndb = await openNativeExtra(`${lang}-ngram`);  // Android: natiivisti, muuten sql.js
     if (!ndb) {
-      const res = await fetch(`data/satni-${lang}-ngram.db.gz`);
+      const url = `data/satni-${lang}-ngram.db.gz`, res = await fetch(url);
       if (!res.ok) return;
-      const raw = new Uint8Array(await res.arrayBuffer());
-      const bytes = raw[0] === 0x1f && raw[1] === 0x8b
-        ? await gunzipSoft(raw) : raw;
+      const bytes = await dbBytes(res, url);
       ndb = new (await ensureSqlModule()).Database(bytes);
     }
     if (!ngramKeep()) { ndb.close(); return; }  // muisti vapautettiin latauksen aikana
@@ -8294,7 +8401,7 @@ function showOcrView() {
     layoutOcr(false);
     // Kuvan kieliä muutettu asetuksista (esim. vihjeen kautta): sanat uudelleen, kielen tunnistus mukaan lukien
     if (ocr.r && ocr.langsKey !== undefined && ocr.langsKey !== settings.ocrLangs.join() && settings.ocrLangs.every(hasMinor)) { ocr.autoDir = true; findOcrWords(); }
-  } else if (!$("ocr-view").classList.contains("busy")) $("ocr-status").textContent = "";
+  } else if (!$("ocr-view").classList.contains("busy")) $("ocr-status").textContent = ocrVika && t(ocrVika);
 }
 
 // Takaisin-ele (MainActivity.goBackOrFinish): ensin suljetaan sanan kupla, sitten kuva
@@ -8326,6 +8433,7 @@ function closeOcr() {
   else if (ocr && ocr.picked != null) pickOcrWord(null);
   else {
     $("ocr-view").hidden = true;
+    ocrVika = "";
     const osio = ocrPaluu; ocrPaluu = null;
     if (osio) setTimeout(() => { if (!overlayViewOpen()) document.querySelector(`#bottom-nav [data-nav="${osio}"]:not([hidden])`)?.click(); }, 0);
   }
@@ -8379,17 +8487,28 @@ const nextPaint = () => new Promise((resolve) => {
 
 function scanPhoto(source) { window.SatniOcr.scan(source); }
 // Ocr.java: kuva on otettu tai valittu. Animaatio ei ala vielä napautuksesta: se vilahti valitsimen takana (käyttäjä 24.12.)
-function ocrPicked() { setOcrBusy("scan"); }
+function ocrPicked() { ocrVika = ""; setOcrBusy("scan"); }
+// Jaetussa kuvassa voi olla oma QR-koodimme (B170-379): Ocr.java antaa pienen kopion samalla, kun teksti luetaan, joten
+// tavallisen kuvan luku ei odota. Koodin lista avautuu Kuvan päälle: Peruuta jättää näkyviin kuvan tekstin. Vain omat
+// osoitteet (sama tarkistus kuin liitetyllä linkillä); muun koodin osoitetta ei avata eikä näytetä.
+async function ocrSharedQr(b64) {
+  const auki = () => !$("ocr-view").hidden, kuva = settings.exp.ocr;
+  let txt = null;
+  try { if (b64) txt = await omQrFromImage(new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], { type: "image/jpeg" }), true); } catch (e) { /* ei koodia */ }
+  const oma = txt && /^https:\/\/\S+#\/(lista|sanasto|harjoittele|peli|sana)\//.test(txt) && omOwnLinkHost(txt);
+  if (oma && (!kuva || auki())) { omOpenLinkText(txt); return; }
+  if (!kuva) toast(t("ocrSharedOff"), 6000);
+}
 // Kuva jaettiin toisesta sovelluksesta (MainActivity.sharedPhoto, 1.7.0): Kuva auki, ja luku alkaa kuten valitusta kuvasta.
 // Odottaa sanakirjaa ja ensikäynnistyksen kysymyksiä. Peli ja harjoitus jäävät jatkettaviksi, ja Takaisin palaa siihen osioon.
-let ocrPaluu = null, ocrSharedWaits = false;
+let ocrPaluu = null, ocrSharedWaits = false, ocrVika = "";  // ocrVika: viimeisimmän kuvan virhe (tekstin avain)
 function ocrShared(many) {
   if (ocrSharedWaits) return;  // kaksi jakoa ennen kuin sivu on valmis: viimeisin luetaan kerran
   ocrSharedWaits = true;
   omWhenReady(() => {
     ocrSharedWaits = false;
     if (!window.SatniOcr?.readShared) return;
-    if (!settings.exp.ocr) { toast(t("ocrSharedOff"), 6000); return; }
+    if (!settings.exp.ocr) { if (window.SatniOcr.readSharedQr) window.SatniOcr.readSharedQr(); else toast(t("ocrSharedOff"), 6000); return; }
     while (closeOpenDialog(true)) { /* jaettu kuva edelle */ }
     const nyt = document.querySelector('#bottom-nav [aria-current]')?.dataset.nav;
     if (!$("loading").hidden) routeFromHash();  // kylmäkäynnistys: Kuvan alla aloitussivu
@@ -8798,7 +8917,8 @@ function ocrResult(r) {
     // Uusi kuva epäonnistui: edellisen kuvan sanat pois näkyvistä virheen alta (yötesti 24.12.). Kamerasovelluksen
     // puuttuminen ei koske näkyvää kuvaa, joten se jää.
     if (r.error !== "noApp") clearOcrResult();
-    $("ocr-status").textContent = t(r.error === "noApp" ? "ocrNoApp" : r.error === "tooSmall" ? "ocrTooSmall" : r.error === "sharedBad" ? "ocrSharedBad" : r.error === "sharedBig" ? "ocrSharedBig" : r.error === "sharedGone" ? "ocrSharedGone" : "ocrError");
+    ocrVika = (r.error === "noApp" ? "ocrNoApp" : r.error === "tooSmall" ? "ocrTooSmall" : r.error === "sharedBad" ? "ocrSharedBad" : r.error === "sharedBig" ? "ocrSharedBig" : r.error === "sharedGone" ? "ocrSharedGone" : "ocrError");
+    $("ocr-status").textContent = t(ocrVika);
     return;
   }
   // Paddle (Ocr.java, 23.12.2026) lukee saman kuvan perään: ML Kitin raaka tulos talteen yhdistämistä varten
@@ -10220,6 +10340,12 @@ function lauseSmeBuild(text, choice, x0 = 20, caps0 = null) {
   if (typeof segAn === "function") words.forEach((q, i) => { if (i && /^buozan$/i.test(q.clean) && q.clean === q.t && /^(lea|lei|leago|leigo|leat|leamaš)$/i.test(words[i - 1].clean) && words[i + 1] && segAn(words[i + 1].clean.toLowerCase()).some((y) => y.pos === "N" && y.tag === "Sg+Nom")) q.clean = "buozas"; });
   // goike biktasat = kuivat vaatteet (goikkis-adjektiivin määritemuoto), ei goikat-verbi; Biktasat goike beaivvis jää verbiksi
   if (typeof segAn === "function") words.forEach((q, i) => { if (/^goike$/i.test(q.clean) && q.clean === q.t && words[i + 1] && segAn(words[i + 1].clean.toLowerCase()).some((y) => y.pos === "N" && !/Loc$/.test(y.tag)) && !(i && segAn(words[i - 1].clean.toLowerCase()).some((y) => y.pos === "N" && y.tag === "Pl+Nom"))) q.clean = /^G/.test(q.clean) ? "Goikkis" : "goikkis"; });
+  // Gáfe lea galmmas: gáfe on myös perusmuoto (= gáffe), ei "kahvin" (B170-317)
+  // Miesit merkejuvvojit geassit = kesällä (ei vetää): lauseen lopussa, kun muu verbi on jo taipunut eikä kaipaa infinitiiviä
+  { const n = words.length, l = words[n - 1], p = words.slice(0, n - 1); if (n > 2 && /^geassit$/i.test(l.clean) && p.some((x) => /(?:juvvojit|juvvo|guhtot|orrut|orru|orrot|leat|lea|bargat|bargá|barget|johtit|johttet)$/i.test(x.clean)) && !p.some((x) => /^(?:sáht|máht|galg|áigu|áiggo|fert|háliid|dáht|oažžu|oaččo|veadj|berr|gillej|álg)/i.test(x.clean))) l.clean = "geasset"; }
+  // Eatgo mii boađe? = Emmekö me tule?: mii on tässä me, ei mikä (B170-334); pronomini sulautetaan kieltosanaan
+  { const q = words[0], v = words[1]; if (q && v && words.length > 2 && /^eat ?go$/i.test(q.clean) && /^mii$/i.test(v.clean) && v.t === v.clean) { q.t += " " + v.t; words.splice(1, 1); } }
+  { const q = words[0], v = words[1]; if (q && v && /^gáfe$/i.test(q.clean) && !/[.,!?;:]/.test(q.t) && /^(lea|lei|leamaš|ii|šaddá|šattai|leago|leigo)$/i.test(v.clean)) q.clean = q.clean[0] === "G" ? "Gáffe" : "gáffe"; }
   const r = { words, width: x + 20, height: 200, image: "" };
   const fake = { r, words: [], sentChoice: choice, status: "" };
   const keep = { ocr, from: settings.ocrFrom, to: settings.ocrTo, fixed: ocrFixedCompoundsBy, vis: ocrVisualOn };
@@ -11958,7 +12084,7 @@ function sentNumVerb(toks) {
     if (many) { if (!par || s.fixed || n.fixed || k !== i + 1) return; set(n, "monta"); set(s, par); }
     else if (par && cur(s) !== par && !(s.opts || []).slice(0, 1).some((x) => /[aäÄ]$/.test(x))) return;
     const tag = v.ctx.tagOf?.get(w) || "";
-    set(v, be || sg3(w, /Prt/.test(tag)));
+    set(v, be || sg3(w, /Prt/.test(tag) || /\.Prt/.test(v.tg || "")));  // bođiiga (Du3) = tuli, ei "tulii" (B170-304)
     // Sama tekijä jatkuu: otti … ja sai
     for (let j = k + 2; j < toks.length - 1 && !stop(toks[j - 1]); j++) {
       const x = toks[j + 1], y = cur(x);
@@ -14000,7 +14126,8 @@ function sentEveryday(text) {
   }
   return text;
 }
-function sentCommonText(text) { return sentEveryday(typeof sentPikku === "function" ? sentPikku(sentCommonText0(text)) : sentCommonText0(text)); }
+function sentCommonText(text) { const s = sentCommonText1(text); try { return typeof sentLoppu === "function" ? sentLoppu(s) : s; } catch (e) { return s; } }
+function sentCommonText1(text) { return sentEveryday(typeof sentPikku === "function" ? sentPikku(sentCommonText0(text)) : sentCommonText0(text)); }
 function sentCommonText0(text) {
   if (settings.ocrFrom !== "sme") return text;
   const w = (sent?.toks || []).map((t) => String(t.clean || "").toLowerCase());
@@ -15419,6 +15546,10 @@ function placeFormPop() {
   if (!formPopTarget) return;
   const pop = $("form-pop"), r = formPopTarget.getBoundingClientRect();
   if (r.bottom < 0 || r.top > innerHeight) { closeFormPop(); return; }
+  // Isolla tekstillä painikkeet omalle rivilleen, kun sanalle ja merkitykselle jäisi liian vähän tilaa (B170-297)
+  { const sana = pop.querySelector(".b-word"); pop.classList.remove("rivit");
+    if (sana) { const s = sana.offsetWidth, k = [...pop.children].slice(1).reduce((x, b) => x + b.offsetWidth + 10, 0), tila = Math.min(document.documentElement.clientWidth, parseFloat(getComputedStyle(pop).maxWidth) || 1e9) - 20 - k;
+      if (tila < 130 && (sana.scrollWidth > s || pop.scrollWidth > pop.clientWidth || s >= tila - 2)) pop.classList.add("rivit"); } }
   // Vanhemmat Chromiumit (alle 128, esim. Qt WebEngine) antavat zoomatun sivun mitat CSS-pikseleinä: mitataan suhde
   // elementistä itsestään (näytön leveys / CSS-leveys), eikä oleteta
   const k = formPopTarget.offsetWidth ? r.width / formPopTarget.offsetWidth : 1;
@@ -15426,10 +15557,14 @@ function placeFormPop() {
   const b = { left: r.left / z, top: r.top / z, bottom: r.bottom / z, width: r.width / z };
   const below = b.top < pop.offsetHeight + 16;
   pop.classList.toggle("below", below);
+  // Ei mahdu sanan alle eikä päälle (iso teksti): kupla ruudun alareunaan alapalkin yläpuolelle, sana lukee kuplassa (B170-297)
+  const nav = $("bottom-nav")?.getBoundingClientRect(), ala = (nav?.height && nav.top > innerHeight / 2 ? nav.top : innerHeight) / z - pop.offsetHeight - 8 - (below ? 9 : 0);
+  const yla = below ? Math.min(b.bottom, Math.max(8, ala)) : b.top;
+  pop.classList.toggle("irti", below && yla < b.bottom - 1);
   const x = b.left + b.width / 2, half = pop.offsetWidth / 2;
   const left = Math.min(Math.max(x, half + 8), document.documentElement.clientWidth / z - half - 8);
   pop.style.left = `${left + scrollX / z}px`;
-  pop.style.top = `${(below ? b.bottom : b.top) + scrollY / z}px`;
+  pop.style.top = `${yla + scrollY / z}px`;
   pop.style.setProperty("--arrow", `${Math.min(Math.max(x - left + half, 16), half * 2 - 16)}px`);
 }
 
@@ -15787,20 +15922,7 @@ function bindEvents() {
     return true;
   };
   $("voice-list").addEventListener("change", (e) => { pickVoice(e.target.value, e.target); });
-  // Koko äänisiru valitsee äänen ja soittaa sen näytteen (sovelluksessa oleva lause); kaiutinpainike soittaa vain
-  $("voice-list").addEventListener("click", (e) => {
-    const b = e.target.closest(".sample-btn");
-    if (b) { playVoiceSample(b.dataset.voice, b); return; }
-    const row = e.target.closest(".voice-row");
-    if (!row) return;
-    const radio = row.querySelector("input[type=radio]");
-    if (e.target === radio) return;  // label-napautus tuottaa myös radion klikkauksen: käsitellään vain kerran
-    // Lataamaton paketti (käyttäjä 18.12.: näyte ja latausikkuna yhtä aikaa): vain latausikkuna; 🔈 soittaa näytteen
-    if (row.classList.contains("voice-notdl")) { if (!radio.checked) { radio.checked = true; pickVoice(radio.value, radio); } return; }
-    if (!radio.checked) { radio.checked = true; pickVoice(radio.value, radio); }
-    const sample = row.querySelector(".sample-btn");
-    playVoiceSample(sample.dataset.voice, sample);
-  });
+  $("voice-list").addEventListener("click", (e) => { const b = e.target.closest("[data-voice]"); if (b) playVoiceSample(b.dataset.voice, b); });
   $("drawer-lang").addEventListener("click", (e) => {
     const b = e.target.closest("[data-lang]");
     if (b) setUiLanguage(b.dataset.lang);
@@ -16213,7 +16335,7 @@ async function main() {
     loadErrText = () => inShownLang(() => {
       document.documentElement.lang = settings.uiLang;  // ruudunlukija lukee ilmoituksen oikealla kielellä
       { const h = document.querySelector("#loading [data-i18n=\"loadingTitle\"], #loading [data-i18n=\"loadFailedTitle\"]"); if (h) { h.dataset.i18n = "loadFailedTitle"; h.textContent = t("loadFailedTitle"); } }  // otsikko jäi muotoon "Ladataan sanakirjaa…"
-      $("loading-text").textContent = e.stalled ? t("loadStalled") : e.network || e.offline ? t("loadNoNet") : e.code !== undefined ? t("loadFailed", e.code) : t("loadFailedLong", e.message);
+      $("loading-text").textContent = e.stalled ? t("loadStalled") : e.badDb ? t("loadBad") : e.network || e.offline ? t("loadNoNet") : e.code !== undefined ? t("loadFailed", e.code) : t("loadFailedLong", e.message);
       if ($("load-retry")) { $("load-retry").textContent = t("loadRetryBtn"); $("load-retry").nextElementSibling.textContent = t("loadRetryNote"); }
     });
     loadErrText();
@@ -16402,6 +16524,7 @@ function applyLetterRow() {
   row.hidden = !settings.letterRow;
   letterRowSize();
   if ($("letterrow-toggle")) $("letterrow-toggle").checked = !!settings.letterRow;
+  if (typeof linkitRivi === "function") linkitRivi();
   if ($("beta-upd-toggle")) $("beta-upd-toggle").checked = !!settings.betaUpd;
 }
 (() => {
@@ -16420,6 +16543,7 @@ function applyLetterRow() {
     try { el.setSelectionRange(a + 1, a + 1); } catch (err) { /* search-tyyppi vanhoissa selaimissa */ }
     el.dispatchEvent(new Event("input", { bubbles: true }));
   });
+  $("linkit-toggle")?.addEventListener("change", (e) => { linkitAseta(e.target.checked); linkitRivi(); });
   $("letterrow-toggle")?.addEventListener("change", (e) => { settings.letterRow = e.target.checked; saveSettings(); applyLetterRow(); });
   // BETA-sovellus: uuden BETAn tarkistus (aloitus.js betaUpdCheck; oletuksena pois, käyttäjä 12.12.)
   $("beta-upd-toggle")?.addEventListener("change", (e) => { settings.betaUpd = e.target.checked; saveSettings(); if (typeof betaUpdCheck === "function") betaUpdCheck(); });

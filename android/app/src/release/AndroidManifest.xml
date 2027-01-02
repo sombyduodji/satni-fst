@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Julkaistun sovelluksen linkit: https://satni.somby.fi/app/#/… ja vanha osoite https://sombyduodji.github.io/satni-fst/app/#/…
+     Vain sovellus (/app): etusivu ja oppaat (/opas/…) kuuluvat selaimelle. BETA- ja DEV-linkkejä ei oteta. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="fi.somby.satnifst.LinkActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <!-- autoVerify: satni.somby.fi/.well-known/assetlinks.json (julkaisuavain) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="satni.somby.fi" android:pathPrefix="/app" />
+            </intent-filter>
+            <!-- Oma suodatin ilman autoVerifyä: osoitteella ei ole assetlinks.json-tiedostoa, ja Android 11:ssä ja vanhemmissa
+                 yksi vahvistamaton isäntä kumoaisi koko suodattimen -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="sombyduodji.github.io" android:pathPrefix="/satni-fst/app" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

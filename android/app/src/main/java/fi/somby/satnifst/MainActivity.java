@@ -90,7 +90,9 @@ public class MainActivity extends Activity {
         root.setOnApplyWindowInsetsListener((view, insets) -> {
             lastInsets = insets;
             view.post(() -> applyInsets(view, statusBar));  // sijainti tiedetään vasta asettelun jälkeen
-            return insets;
+            // Reunus on jo tässä: uudempi WebView (noin 140:stä) antaisi samat palkit vielä sivulle (env(safe-area-inset-bottom)),
+            // ja alapalkin alle jäi kaksinkertainen väli (B170-385)
+            return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : insets;
         });
 
         WebSettings settings = web.getSettings();
@@ -281,7 +283,7 @@ public class MainActivity extends Activity {
         } catch (RuntimeException e) {
             u = null;  // vioittunut intentti
         }
-        ocr.offer(foreignUri(u) ? u : null);
+        ocr.offer(foreignUri(u) || ownPicture(u) ? u : null);
         return true;
     }
 
@@ -332,6 +334,18 @@ public class MainActivity extends Activity {
         String a = u.getAuthority();
         return a != null && !a.startsWith(getPackageName() + ".") && !a.equals(getPackageName());
     }
+
+    /** Kuva, jonka tämä sovellus itse jakoi (shareImage) ja jonka käyttäjä valitsi avattavaksi samassa sovelluksessa
+     *  (B170-380). Vain tuo yksi tiedosto, ei muita sovelluksen omia tiedostoja. */
+    private boolean ownPicture(Uri u) {
+        try {
+            return u != null && u.equals(androidx.core.content.FileProvider.getUriForFile(this, getPackageName() + ".files", sharedPicture()));
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    private java.io.File sharedPicture() { return new java.io.File(new java.io.File(getCacheDir(), "share"), "arvit.png"); }
 
     private java.io.File openedVoices() { return new java.io.File(new java.io.File(getCacheDir(), "open"), "opened.satnivoices"); }
 
@@ -541,6 +555,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        refreshSayVoices();
         if (ocr != null) ocr.resumed();  // B170-005
         DrillService.resend();  // näyttö takaisin päälle: harjoituskortti vastaamaan soittoa
     }
@@ -935,7 +950,110 @@ public class MainActivity extends Activity {
      *  käynnistyksellä ennen sivun latautumista. */
     /** Laitteen oma puhesynteesi (omien listojen sanat, joille ei ole valmista ääntä); avataan vasta tarvittaessa. */
     private android.speech.tts.TextToSpeech localTts;
-    private volatile boolean localTtsReady;
+    private volatile boolean localTtsReady, localTtsFailed;
+    private final Object localTtsLock = new Object();
+    private static final long SAY_FILES_MAX = 60L * 1024 * 1024;  // puhutut tiedostot välimuistikansiossa
+
+    private void prepareLocalTts() {
+        runOnUiThread(() -> {
+            if (localTts != null || isDestroyed()) return;
+            localTts = new android.speech.tts.TextToSpeech(MainActivity.this, st -> {
+                if (st != android.speech.tts.TextToSpeech.SUCCESS) { localTtsFailed = true; return; }
+                localTts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                    @Override public void onStart(String id) { }
+                    @Override public void onDone(String id) { sayEvent(id, true); }
+                    @Override public void onError(String id) { sayEvent(id, false); }
+                });
+                localTtsReady = true;
+                refreshSayVoices();
+            });
+            new Thread(this::trimSayFiles).start();
+        });
+    }
+
+    /** Kielten äänet muistiin taustasäikeessä: haku kestää hitaalla puhelimella lähes 0,1 s kieltä kohden, eikä sivu saa
+     *  odottaa sitä sanaa avatessa. Uudelleen, kun sovellukseen palataan (ääni on voitu vaihtaa puhelimen asetuksista). */
+    private final java.util.Map<String, String> sayKnown = new java.util.concurrent.ConcurrentHashMap<>();
+    private volatile String sayWanted = "fi";  // sivun viimeksi kysymä kieli haetaan ensin
+    private volatile int sayRound;  // uusi haku korvaa edellisen uusinnat
+    private void refreshSayVoices() { refreshSayVoices(0, ++sayRound); }
+    private void refreshSayVoices(int n, int round) {
+        if (!localTtsReady || round != sayRound) return;
+        new Thread(() -> {
+            java.util.List<String> left = new java.util.ArrayList<>(java.util.Arrays.asList("fi", "nb", "en"));
+            boolean again = false;
+            while (!left.isEmpty() && !isDestroyed() && round == sayRound) synchronized (localTtsLock) {
+                String lang = left.remove(Math.max(0, left.indexOf(sayWanted)));
+                android.speech.tts.Voice v = pickLocalVoice(lang);
+                if (v != null) { sayKeep(lang, v.getName().replace('|', '_') + "|" + (v.isNetworkConnectionRequired() ? 1 : 0)); continue; }
+                // Juuri käynnistynyt puhemoottori luettelee äänensä, mutta merkitsee ne hetken (Android 16: jopa 9 s) puuttuviksi.
+                // "Ei ääntä" heti vain, jos se oli viimeksikin varma tulos; muuten entinen vastaus tai "wait" (B170-286)
+                again = true;
+                if (n >= SAY_SURE) sayKeep(lang, "");
+                else if ("".equals(getPreferences(MODE_PRIVATE).getString("say_" + lang, null))) sayKnown.putIfAbsent(lang, "");
+            }
+            if (again && n < SAY_SURE + 3 && web != null) web.postDelayed(() -> { if (!isDestroyed()) refreshSayVoices(n + 1, round); }, n < SAY_SURE ? 500 : 3000);
+        }).start();
+    }
+    private static final int SAY_SURE = 14;  // haku ilman ääntä näin monta kertaa puolen sekunnin välein: ääntä ei ole
+    private void sayKeep(String lang, String voice) {
+        sayKnown.put(lang, voice);
+        android.content.SharedPreferences p = getPreferences(MODE_PRIVATE);
+        if (!voice.equals(p.getString("say_" + lang, null))) p.edit().putString("say_" + lang, voice).apply();
+    }
+
+    private void sayEvent(String id, boolean ok) {
+        String js;
+        if (id != null && id.startsWith("say-")) {
+            java.io.File f = drillClipFile(id);
+            java.io.File part = f == null ? null : new java.io.File(f.getPath() + ".part");
+            boolean good = ok && part != null && part.length() > 44 && part.renameTo(f);  // 44 = tyhjän WAV-tiedoston otsake
+            if (!good && part != null) part.delete();
+            js = "window.satniSayFile && satniSayFile(" + JSONObject.quote(id) + "," + JSONObject.quote(good ? "file:" + f.getAbsolutePath() : "") + ")";
+        } else js = "window.satniSayDone && satniSayDone(" + ok + ")";
+        runOnUiThread(() -> { if (web != null && !webGone) web.evaluateJavascript(js, null); });
+    }
+
+    /** Vanhimmat puhutut tiedostot pois, kun niitä on yli SAY_FILES_MAX. */
+    private void trimSayFiles() {
+        java.io.File[] fs = new java.io.File(getCacheDir(), "drill").listFiles((d, n) -> n.startsWith("say-"));
+        if (fs == null) return;
+        java.util.Map<java.io.File, Long> age = new java.util.HashMap<>();
+        for (java.io.File f : fs) age.put(f, f.lastModified());
+        java.util.Arrays.sort(fs, (a, b) -> Long.compare(age.get(b), age.get(a)));
+        long sum = 0;
+        for (java.io.File f : fs) { sum += f.length(); if (sum > SAY_FILES_MAX) f.delete(); }
+    }
+
+    /** Kielen ääni käyttöön: käyttäjän oletusääni, tai jos se vaatii verkon tai puuttuu laitteelta, saman kielen
+     *  asennettu ääni. null = ei ääntä. Kutsutaan localTtsLockin sisällä. */
+    private android.speech.tts.Voice pickLocalVoice(String lang) {
+        java.util.Locale loc = "nb".equals(lang) ? new java.util.Locale("nb", "NO")
+                : "en".equals(lang) ? java.util.Locale.UK : new java.util.Locale("fi", "FI");
+        try {
+            if (localTts.isLanguageAvailable(loc) < android.speech.tts.TextToSpeech.LANG_AVAILABLE) return null;
+            if (localTts.setLanguage(loc) < android.speech.tts.TextToSpeech.LANG_AVAILABLE) return null;
+            android.speech.tts.Voice v = localTts.getVoice();
+            if (sayUsable(v, false)) return v;
+            java.util.Set<android.speech.tts.Voice> all = localTts.getVoices();
+            android.speech.tts.Voice best = null;
+            if (all != null) for (android.speech.tts.Voice x : all) {
+                if (!sayUsable(x, false) || !x.getLocale().getISO3Language().equals(loc.getISO3Language())) continue;
+                if (best == null || x.getQuality() > best.getQuality()
+                        || x.getQuality() == best.getQuality() && x.getName().compareTo(best.getName()) < 0) best = x;
+            }
+            if (best != null) { localTts.setVoice(best); return best; }
+            if (v == null)  // moottori ei kerro ääniään, mutta tukee kieltä: sen oletusääni
+                return new android.speech.tts.Voice("oletus-" + lang, loc, android.speech.tts.Voice.QUALITY_NORMAL,
+                        android.speech.tts.Voice.LATENCY_NORMAL, false, new java.util.HashSet<>());
+            return sayUsable(v, true) ? v : null;
+        } catch (RuntimeException e) { return null; }  // jotkin puhemoottorit eivät tue ääniluetteloa
+    }
+
+    private static boolean sayUsable(android.speech.tts.Voice v, boolean net) {
+        return v != null && (net || !v.isNetworkConnectionRequired())
+                && (v.getFeatures() == null || !v.getFeatures().contains(android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED));
+    }
 
     private class AppBridge {
         /** Teeman valinta sivulta (app.js: applyTheme). */
@@ -963,25 +1081,45 @@ public class MainActivity extends Activity {
 
         /** Laitteen puhesynteesi valmiiksi (harjoituksen alussa), jotta ensimmäinen sana ehtii soida. */
         @android.webkit.JavascriptInterface
-        public void sayPrepare() {
-            runOnUiThread(() -> {
-                if (localTts == null) {
-                    localTts = new android.speech.tts.TextToSpeech(MainActivity.this,
-                            st -> localTtsReady = st == android.speech.tts.TextToSpeech.SUCCESS);
-                }
-            });
+        public void sayPrepare() { prepareLocalTts(); }
+
+        /** Laitteen ääni kielelle (fi, nb, en): "wait" = puhesynteesi käynnistyy, "" = ei ääntä, muuten "nimi|0" tai
+         *  "nimi|1" (1 = tarvitsee verkon). Nimi on osa valmiin ääninäytteen tiedostonimeä, joten äänen vaihto näkyy heti. */
+        @android.webkit.JavascriptInterface
+        public String sayVoice(String lang) {
+            if (localTtsFailed) return "";
+            if ("fi".equals(lang) || "nb".equals(lang) || "en".equals(lang)) sayWanted = lang;
+            // Puhesynteesi käyntiin vasta hetken päästä: ensimmäinen sana ehtii ruudulle (harjoitus kutsuu sayPrepare heti)
+            if (!localTtsReady) { web.postDelayed(MainActivity.this::prepareLocalTts, 700); return "wait"; }
+            String v = sayKnown.get(lang);
+            return v == null ? "wait" : v;
         }
 
-        /** Sana laitteen äänellä (fi, nb, en). false: puhesynteesiä tai kieltä ei ole, jolloin sivu näyttää vain tekstin. */
+        /** Sana laitteen äänellä (fi, nb, en). false: puhesynteesiä tai kieltä ei ole, jolloin sivu näyttää vain tekstin.
+         *  Puheen loppu kerrotaan sivulle: satniSayDone(true|false). */
         @android.webkit.JavascriptInterface
         public boolean sayLocal(String lang, String text) {
             if (!localTtsReady || text == null || text.isEmpty() || text.length() > 200) return false;
-            java.util.Locale loc = "nb".equals(lang) ? new java.util.Locale("nb", "NO")
-                    : "en".equals(lang) ? java.util.Locale.UK : new java.util.Locale("fi", "FI");
-            if (localTts.isLanguageAvailable(loc) < android.speech.tts.TextToSpeech.LANG_AVAILABLE) return false;
-            localTts.setLanguage(loc);
-            return localTts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "satni-say")
-                    == android.speech.tts.TextToSpeech.SUCCESS;
+            synchronized (localTtsLock) {
+                if (pickLocalVoice(lang) == null) return false;
+                return localTts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "satni-say")
+                        == android.speech.tts.TextToSpeech.SUCCESS;
+            }
+        }
+
+        /** Sana laitteen äänellä tiedostoksi harjoituksen soittimelle (soi näytön ollessa pois). Valmis tiedosto: polku heti.
+         *  Muuten "wait", ja sivulle satniSayFile(nimi, polku); "" = ei onnistu. */
+        @android.webkit.JavascriptInterface
+        public String sayFile(String lang, String text, String name) {
+            java.io.File f = drillClipFile(name);
+            if (f == null || !name.startsWith("say-") || !name.endsWith(".wav")) return "";
+            if (f.length() > 0) { f.setLastModified(System.currentTimeMillis()); return "file:" + f.getAbsolutePath(); }
+            if (!localTtsReady || text == null || text.isEmpty() || text.length() > 200) return "";
+            synchronized (localTtsLock) {
+                if (pickLocalVoice(lang) == null) return "";
+                return localTts.synthesizeToFile(text, null, new java.io.File(f.getPath() + ".part"), name)
+                        == android.speech.tts.TextToSpeech.SUCCESS ? "wait" : "";
+            }
         }
 
         @android.webkit.JavascriptInterface
@@ -992,6 +1130,21 @@ public class MainActivity extends Activity {
         /** DEV-sovelluksen jakolinkkien osoite (sisäinen testipalvelin, build.gradle: test-hosts.properties); muissa "". */
         @android.webkit.JavascriptInterface
         public String devUrl() { return BuildConfig.DEV_URL; }
+
+        /** Avaako sovellus jaetut linkit (LinkActivity)? Oletus: kyllä. Tämän laitteen valinta; säilyy päivityksissä. */
+        @android.webkit.JavascriptInterface
+        public boolean openLinks() {
+            return getPackageManager().getComponentEnabledSetting(linkComponent()) != android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
+        }
+
+        /** Pois: https-linkit avautuvat selaimessa. Tiedostot, jaettu teksti ja kuvat sekä sovelluksessa liitetyt linkit toimivat ennallaan. */
+        @android.webkit.JavascriptInterface
+        public void setOpenLinks(boolean on) {
+            getPackageManager().setComponentEnabledSetting(linkComponent(), on ? android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
+                    : android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED, android.content.pm.PackageManager.DONT_KILL_APP);
+        }
+
+        private android.content.ComponentName linkComponent() { return new android.content.ComponentName(MainActivity.this, "fi.somby.satnifst.LinkActivity"); }
 
         /** Versionumero sivulle heti latautuessa (web/boot.js), ennen ensimmäistä piirtoa. */
         @android.webkit.JavascriptInterface
@@ -1076,9 +1229,8 @@ public class MainActivity extends Activity {
                 android.graphics.BitmapFactory.decodeByteArray(png, 0, png.length, o);
                 if (!"image/png".equals(o.outMimeType) || o.outWidth <= 0 || o.outHeight <= 0
                         || o.outWidth > SHARE_MAX_SIDE || o.outHeight > SHARE_MAX_SIDE) return false;
-                java.io.File dir = new java.io.File(getCacheDir(), "share");
+                java.io.File f = sharedPicture(), dir = f.getParentFile();
                 if (!dir.isDirectory() && !dir.mkdirs()) return false;
-                java.io.File f = new java.io.File(dir, "arvit.png");
                 try (java.io.FileOutputStream out = new java.io.FileOutputStream(f)) { out.write(png); }
                 android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
                 Intent send = new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)

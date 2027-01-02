@@ -441,7 +441,7 @@ are the same as in the Máhtte learning game. The spoken feedback for weekdays, 
 Divvun's speech synthesis, voices Biret, Máhtte and Sunná (the game plays the voice chosen in the settings), with Divvun's permission. The topic games also play the North Sámi word itself from the bundled
 single-word clips (see Spoken word lists).
 
-The 137 pictures (animals, food, home and clothes) of the picture games (`web/kuvat/peli/`) and the 212 topic and heading pictures of the menus
+The 137 pictures (animals, food, home and clothes) of the picture games (`web/kuvat/peli/`) and the 225 topic and heading pictures of the menus
 (`web/kuvat/osiot/`) were made for the app with the image model
 [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (Tongyi-MAI, Apache-2.0). The app doesn't include the model.
 The picture of *Missing word* was put together and partly recoloured by a script from parts drawn with the same model.
@@ -469,7 +469,7 @@ Linux app, the Debian copyright files of the bundled system libraries.
 
 | Component | Where | Licence |
 |---|---|---|
-| [jsQR](https://github.com/cozmo/jsQR) 1.4.0 (reads a QR code from a picture: Open link) | `web/vendor/jsQR.js` (unmodified) | Apache-2.0 |
+| [jsQR](https://github.com/cozmo/jsQR) 1.4.0 (reads a QR code from a picture: Open link) | `web/vendor/jsQR.js` (modified: one wrong alignment position corrected, QR version 23) | Apache-2.0 |
 | [sql.js](https://github.com/sql-js/sql.js) 1.10.3 (SQLite compiled to WebAssembly) | `web/vendor/` | MIT ([LICENSE-sql.js.txt](web/vendor/LICENSE-sql.js.txt)); SQLite itself is public domain |
 | [Qt for Python / PySide6](https://doc.qt.io/qtforpython/) 6.9.3 (incl. Qt WebEngine) | desktop builds only, not in this repository | LGPL-3.0 |
 | [PyInstaller](https://pyinstaller.org/) | builds the desktop apps | GPL-2.0 with bootloader exception |

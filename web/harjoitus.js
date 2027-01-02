@@ -333,7 +333,7 @@ function harjGroup(id) {
   const key = id === "kello" ? "aika" : harjBase(id);
   return SANASTO_GROUPS.find((g) => g.lists.includes(key)) || SANASTO_GROUPS[SANASTO_GROUPS.length - 1];
 }
-const harjKuva = (id) => AIHE_KUVAT[id] || AIHE_KUVAT[harjBase(id)] || "";
+const harjKuva = (id) => aiheKuva(id) || AIHE_KUVAT[harjBase(id)] || "";
 function harjIcon(id) {
   if (harjKuva(id)) return osioKuva(harjKuva(id));
   // Oma kuvake (herätyskello): sanastojen Vuorokausi-listan kellosta erottuva (käyttäjä 2026-11-22)
@@ -758,16 +758,15 @@ const harjSides = (it, dir) => {
     let s = it.src[own];
     // Harjoitusten äänet lataamatta: oman listan sana ladatuista sanaäänistä tai laitteen puheella (valmiin listan sana tekstinä)
     if (s && window.laGone?.(s[0]) && String(it.list).startsWith("oma-")) s = omWordAudio?.[own]?.[it[own]] || null;
-    // Ei valmista ääntä: omassa listassa laitteen oma puhesynteesi (say:), muuten teksti hetken ilman ääntä. Valmiin aiheen sana
-    // ilman leikettä on hiljainen, jottei samassa aiheessa puhu kaksi ääntä
-    const ui = { text: it[own], src: s ? s[0] : String(it.list).startsWith("oma-") ? `say:${own}:${it[own]}` : LA_SILENT, dur: s ? s[1] : 1.2 + 0.06 * String(it[own] || "").length, lang: own };
+    // Ei valmista ääntä: laitteen oma puhe, jos se on sallittu ja kielelle on ääni; muuten teksti hetken ilman ääntä
+    const ui = harjOwnSide(own, it[own], s?.[0], s?.[1]);
     const vv = it.v?.[window.vpVoice ? window.vpVoice() : VOICES[settings.voice]];
     const sm = vv ? { text: it.sme, src: vv[0], dur: vv[1], lang: "se" } : { text: it.sme, src: "tts:" + it.sme, dur: 2.2, lang: "se" };
     return dir === "sme" ? [sm, ui] : [ui, sm];
   }
   const ok = harjIndex?.own && HARJ_OWN_KEYS[harjIndex.own], own = ok && it[ok[0]] ? harjIndex.own : null;
-  const fi = own ? { text: it[ok[0]], src: window.laRow(it, own), dur: it[ok[1]], lang: own }
-    : { text: it.fi, src: window.laRow(it, "fi"), dur: it.d[0], lang: "fi" };
+  // Rivi, jonka äänellä on oma nimi (an), luettaisiin laitteen äänellä väärin: vain äänite
+  const l = own || "fi", fi = harjOwnSide(l, own ? it[ok[0]] : it.fi, window.laRow(it, l), own ? it[ok[1]] : it.d[0], !it.an?.[l]);
   // Saamenpuoli valitulla äänellä (asetukset: Biret, Máhtte, Sunná); Biret harjoituksen omista äänistä, muut
   // sanastojen sanojen valmiista äänistä (it.v, drill-audio/voices.py)
   // Biret sanastojen äänistä (v.biret, 10.12.: harjoituksen omat Biret-kopiot poistettu); valitun äänen puuttuessa Biret
@@ -798,14 +797,19 @@ function harjStart(o, keepDeck = null) {
   $("harj").dataset.mode = "run";
   if (typeof overlayOpened === "function") overlayOpened();  // historiamerkintä ajolle (verkkoversion Takaisin)
   harjRenderRun();
-  if (deck.some((it) => it.src)) harjSayPrepare();  // laitteen ääni omien listojen sanoille
+  // Laitteen ääni voi olla tarpeen: odotetaan, että se on tiedossa (enintään 2,5 s, vain ensimmäisellä kerralla)
+  const kieli = harjIndex?.own || "fi";
+  if (devVoiceOn() && dvInfo(kieli) === "wait") { const r = harjRun; dvReady(kieli).then(() => { if (harjRun === r) harjAja(r, deck, o); }); return; }
+  harjAja(harjRun, deck, o);
+}
+function harjAja(run, deck, o) {
   // Omat listat sivun soittimella (natiivi soitin ei hae Divvunin ääniä)
   // Ladattu Máhtte/Sunná on välimuistissa, jota natiivi soitin ei näe: silloin sivun soitin (aanipaketit.js)
   // Ladattu Máhtte/Sunná ja omien listojen ladatut äänet (käyttäjä 18.12.): sivu kopioi ne natiivisoittimelle
   // (SatniApp.drillPutClip), jotta harjoitus soi kuten Biretillä: ilmoitus, mediapainikkeet ja näyttö pois
-  const needCopy = (src) => window.vpNeedsPage ? window.vpNeedsPage(src) : String(src).startsWith("dl:");
+  const needCopy = (src) => String(src).startsWith("say:") || (window.vpNeedsPage ? window.vpNeedsPage(src) : String(src).startsWith("dl:"));
   const sides = harjNative() ? deck.map((it) => harjSides(it, o.dir)) : [];
-  const nativeOk = harjNative() && sides.every(([q, a]) => !/^(say|tts):/.test(q.src) && !/^(say|tts):/.test(a.src))
+  const nativeOk = harjNative() && sides.every((s) => s.every((x) => !/^tts:/.test(x.src) && (!/^say:/.test(x.src) || typeof window.SatniApp.sayFile === "function")))
     && (!sides.some(([q, a]) => needCopy(q.src) || needCopy(a.src)) || typeof window.SatniApp.drillPutClip === "function");
   if (nativeOk) {
     const r = harjRun, later = [];
@@ -840,6 +844,7 @@ const harjHash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++)
 const harjClipName = (src) => `c${harjHash(src + (window.afHas?.(src)?.h || ""))}${src.length.toString(36)}.ogg`;
 async function harjNativeClip(src, memo) {
   if (memo.has(src)) return memo.get(src);
+  if (src.startsWith("say:")) { const p = await dvFile(src) || null; memo.set(src, p); return p; }
   const name = harjClipName(src);
   let path = "";
   try { path = window.SatniApp.drillClipPath(name) || ""; } catch (e) { path = ""; }
@@ -865,11 +870,12 @@ async function harjCopyLater(srcs, r) {
 }
 async function harjNativeItems(deck, sides, needCopy, start = 0, later = null) {
   const memo = new Map();
-  const near = (i) => (i - start + deck.length) % deck.length < HARJ_FIRST;
+  // Laitteen puhe tehdään tiedostoksi hitaammin kuin ladattu ääni kopioidaan: ennen alkua vain kaksi ensimmäistä korttia
+  const near = (i, src) => (i - start + deck.length) % deck.length < (src.startsWith("say:") ? 2 : HARJ_FIRST);
   let dir = "";
   const conv = async (src, i) => {
     if (!needCopy(src)) return src;
-    if (later && dir && !near(i) && !memo.has(src) && await window.laHas?.(src)) { const p = dir + harjClipName(src); memo.set(src, p); later.push(src); return p; }
+    if (later && dir && !near(i, src) && !memo.has(src) && (src.startsWith("say:") || await window.laHas?.(src))) { const p = dir + (src.startsWith("say:") ? dvFileName(src) : harjClipName(src)); memo.set(src, p); later.push(src); return p; }
     const p = await harjNativeClip(src, memo);
     if (p && !dir) dir = p.slice(0, p.lastIndexOf("/") + 1);
     return p;
@@ -882,7 +888,7 @@ async function harjNativeItems(deck, sides, needCopy, start = 0, later = null) {
     // Valitun äänen leike puuttuu laitteelta: Biret kuten sivun soittimessa
     const bir = deck[i].v?.biret?.[0];
     // Lataamaton suomi, norja tai englanti: hiljainen hetki, ja sana näkyy tekstinä
-    const alt = (x) => (x.lang === "se" ? bir : window.laNeeds?.(x.src) ? LA_SILENT : null);
+    const alt = (x) => (x.lang === "se" ? bir : window.laNeeds?.(x.src) || x.src.startsWith("say:") ? LA_SILENT : null);
     const qs = (await conv(q.src, i)) || alt(q) || null, as = (await conv(a.src, i)) || alt(a) || null;
     if (!qs || !as) return null;
     items.push({ q: qs, a: as, qt: q.text, at: a.text, list: harjTitle(deck[i].list) });
@@ -991,14 +997,16 @@ function harjRenderRun() {
 }
 
 // Selaimen soitin: yksi Audio-olio koko harjoituksen ajan (Android WebView sallii vain rajallisen määrän soittimia)
-function harjPlay(src, dur, done) {
+function harjPlay({ src, dur, alt }, done) {
   const r = harjRun;
   if (!r.audio) r.audio = new Audio();
   const a = r.audio;
   dur = Math.max(dur || 0, window.afHas?.(src)?.s || 0) || dur;  // korjattu leike voi olla pidempi
   let finished = false;
   const fin = () => { if (finished || harjRun !== r) return; finished = true; clearTimeout(r.timer); a.onended = a.onerror = null; done(); };
-  a.onended = a.onerror = fin;
+  a.onended = fin; r.saySrc = r.u = null; dvEnd = null;
+  // Äänite ei soi (ei verkkoa eikä tallessa): laitteen ääni, jos se on sallittu
+  a.onerror = () => { if (finished || harjRun !== r) return; if (alt && !r.paused) { clearTimeout(r.timer); a.onerror = fin; harjSay(alt, dur, fin, r); } else fin(); };
   r.stage = "audio"; r.playFin = fin; r.playDur = dur;
   // Oman listan sana ilman ääntä: teksti näkyy keston ajan; tts: haetaan Divvunista (välimuistista, jos ladattu)
   if (!src || src === LA_SILENT) { r.timer = setTimeout(fin, Math.round(dur * 1000)); return; }
@@ -1009,7 +1017,7 @@ function harjPlay(src, dur, done) {
     (window.satniAudioSrc ? window.satniAudioSrc(src) : window.omClipUrl ? window.omClipUrl(src) : Promise.resolve(null)).then((u) => {
       if (finished || harjRun !== r) return;
       clearTimeout(r.timer);
-      if (!u) { r.timer = setTimeout(fin, Math.round(dur * 1000)); return; }  // ei verkkoa eikä välimuistia: teksti näkyy
+      if (!u) { if (alt) { if (r.paused) r.saySrc = [alt, dur, fin]; else harjSay(alt, dur, fin, r); return; } r.timer = setTimeout(fin, Math.round(dur * 1000)); return; }  // ei verkkoa eikä välimuistia: teksti näkyy
       if (r.ttsUrl) URL.revokeObjectURL(r.ttsUrl);
       if (u.startsWith("blob:")) r.ttsUrl = u;
       a.src = u;
@@ -1054,37 +1062,101 @@ function harjSayPrepare() {
 // Linux-työpöydällä selaimen ääni on yleensä eSpeak, joka kuulosti huonolta (käyttäjä 09.12.): siellä vain teksti.
 // Androidissa (selain) ja Applella laitteen ääni kuulosti hyvältä.
 const HARJ_SAY_OFF = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
-// Asetusten kytkin "Laitteen ääni" (oletus päällä); Linux-työpöydällä aina pois
-function devVoiceOn() {
-  if (HARJ_SAY_OFF) return false;
-  try { return localStorage.getItem("satni-devvoice") !== "0"; } catch (e) { return true; }
-}
+// Suomen, norjan ja englannin sanojen ääni (käyttäjä 31.12.): oletuksena äänite; "satni-aani" = "laite": laitteen oma ääni.
+// Rasti "satni-devvoice" (oletus päällä): laitteen ääni silloin, kun sanalla ei ole äänitettä tai sitä ei ole ladattu.
+const DV_KEY = "satni-aani";
+const dvAndroid = () => { try { return typeof window.SatniApp?.sayVoice === "function"; } catch (e) { return false; } };
+const devVoiceMain = () => { if (HARJ_SAY_OFF) return false; try { return localStorage.getItem(DV_KEY) === "laite"; } catch (e) { return false; } };
+const devVoiceFill = () => { try { return localStorage.getItem("satni-devvoice") !== "0"; } catch (e) { return true; } };
+const devVoiceOn = () => !HARJ_SAY_OFF && (devVoiceMain() || devVoiceFill());
 function harjSayVoice(lang, force) {
   if (force ? HARJ_SAY_OFF : !devVoiceOn()) return null;
-  const vs = (window.speechSynthesis?.getVoices?.() || []).filter((v) => !/espeak|festival|mbrola|pico/i.test(`${v.name} ${v.voiceURI}`)), code = HARJ_SAY_LANG[lang] || lang;
-  const pre = code.slice(0, 2), alt = lang === "nb" ? ["nb", "no", "nn"] : [pre];
-  return vs.find((v) => v.lang === code && v.localService) || vs.find((v) => v.lang === code)
+  const vs = (window.speechSynthesis?.getVoices?.() || []).filter((v) => !/espeak|festival|mbrola|pico/i.test(`${v.name} ${v.voiceURI}`) && (v.localService || navigator.onLine !== false)), code = HARJ_SAY_LANG[lang] || lang;
+  const pre = code.slice(0, 2), alt = lang === "nb" ? ["nb", "no", "nn"] : [pre], lc = (v) => v.lang.replace("_", "-");
+  return vs.find((v) => lc(v) === code && v.localService) || vs.find((v) => lc(v) === code)
     || vs.find((v) => alt.includes(v.lang.slice(0, 2).toLowerCase()));
 }
+// Laitteen ääni kielelle: null = ei ole, "wait" = ei vielä tiedossa, muuten { id, net }. Muistissa hetken: harjoitus kysyy joka sanasta
+const dvMemo = {};
+let dvLuovuttu = false;  // selain ei antanut äänilistaa odotuksen aikana: ei odoteta uudelleen (lista voi silti tulla myöhemmin)
+function dvInfo(lang) {
+  if (HARJ_SAY_OFF) return null;
+  const m = dvMemo[lang], now = performance.now();
+  if (m && now - m.t < 3000 && m.on === navigator.onLine) return m.x;
+  let x = null;
+  if (dvAndroid()) {
+    let s = ""; try { s = window.SatniApp.sayVoice(lang) || ""; } catch (e) { s = ""; }
+    if (s === "wait") return "wait";
+    const i = s.lastIndexOf("|"); if (i > 0) x = { id: s.slice(0, i), net: s.slice(i + 1) === "1" };
+    if (x?.net && navigator.onLine === false) x = null;
+  } else if (window.speechSynthesis && typeof SpeechSynthesisUtterance === "function") {
+    if (!speechSynthesis.getVoices().length) return dvLuovuttu ? null : "wait";
+    const v = harjSayVoice(lang, true); if (v) x = { id: v.voiceURI || v.name, net: !v.localService };
+  }
+  dvMemo[lang] = { t: now, on: navigator.onLine, x };
+  return x;
+}
+const dvCan = (lang) => { const x = dvInfo(lang); return !!x && x !== "wait"; };
+// Odottaa, että laitteen äänet ovat tiedossa (Androidin puhesynteesi ja selaimen äänilista käynnistyvät viiveellä), enintään 2,5 s
+async function dvReady(lang) {
+  if (HARJ_SAY_OFF) return false;
+  harjSayPrepare();
+  for (let i = 0; i < 25 && dvInfo(lang) === "wait"; i++) await new Promise((r) => setTimeout(r, 100));
+  if (dvInfo(lang) === "wait") dvLuovuttu = true;
+  return dvCan(lang);
+}
+// Sama pidempään (enintään 15 s) näkymille, jotka täydentyvät itsestään: kylmä puhemoottori kertoo äänensä vasta sekuntien päästä (B170-286)
+async function dvSelvaa(lang) {
+  await dvReady(lang);
+  for (let i = 0; i < 25 && dvInfo(lang) === "wait"; i++) await new Promise((r) => setTimeout(r, 500));
+  return dvCan(lang);
+}
+// Puhuttava muoto: ilman sulkeissa olevaa selitystä
+const dvText = (s) => String(s || "").replace(/\([^)]*\)/g, " ").replace(/\s*\/\s*/g, ", ").replace(/\s+/g, " ").trim();
+// Oman kielen puoli: äänite, laitteen ääni tai hiljainen teksti. alt = laitteen ääni, jos äänite ei soikaan (ei verkkoa)
+function harjOwnSide(lang, text, src, dur, saa = true) {
+  const say = saa && devVoiceOn() && dvCan(lang) && dvText(text) ? `say:${lang}:${text}` : "", none = !src || src === LA_SILENT || !!window.laGone?.(src);
+  const use = say && (devVoiceMain() || none);
+  return { text, src: use ? say : src || LA_SILENT, alt: use ? "" : say, dur: use || !dur ? 1.2 + 0.06 * String(text || "").length : dur, lang };
+}
 function harjSayStop() {
+  dvEnd = null;
   try { window.SatniApp?.sayStop?.(); } catch (e) { /* ei siltaa */ }
   try { window.speechSynthesis?.cancel(); } catch (e) { /* ei puhesynteesiä */ }
 }
+let dvEnd = null;  // Androidin puheen loppu (MainActivity: sayEvent)
+window.satniSayDone = (ok) => { const f = dvEnd; dvEnd = null; f?.(ok); };
 function harjSay(src, dur, fin, r) {
-  const [, lang, ...rest] = src.split(":"), text = rest.join(":");
-  let ok = false;
+  const [, lang, ...rest] = src.split(":"), text = dvText(rest.join(":"));
+  let ok = false, end = false;
+  const loppu = () => { if (harjRun === r && !r.paused) { clearTimeout(r.timer); r.timer = setTimeout(fin, 250); } };
+  r.saySrc = [src, dur, fin];  // Tauko ja Jatka: sana puhutaan uudelleen
   try { ok = devVoiceOn() && !!window.SatniApp?.sayLocal?.(lang, text); } catch (e) { ok = false; }
-  if (!ok && window.speechSynthesis && typeof SpeechSynthesisUtterance === "function") {
+  if (ok) { dvEnd = loppu; end = dvAndroid(); }
+  else if (window.speechSynthesis && typeof SpeechSynthesisUtterance === "function") {
     const v = harjSayVoice(lang);
     if (v) {
       const u = new SpeechSynthesisUtterance(text);
       u.voice = v; u.lang = v.lang; u.rate = 0.9;
-      u.onend = u.onerror = () => { if (harjRun === r) { clearTimeout(r.timer); r.timer = setTimeout(fin, 250); } };
-      speechSynthesis.cancel(); speechSynthesis.speak(u); ok = true;
+      u.onend = u.onerror = () => { if (r.u === u) loppu(); };
+      r.u = u; speechSynthesis.cancel(); speechSynthesis.speak(u); ok = end = true;
     }
   }
-  // Varmistus keston mukaan (Androidin TextToSpeech ei kerro loppua; puuttuva ääni: teksti näkyy hetken)
-  r.timer = setTimeout(fin, Math.round((dur + (ok ? 0.6 : 0)) * 1000));
+  // Varmistus: puhe kertoo itse loppunsa; jos ei kerro, eteenpäin väljän arvion mukaan. Puuttuva ääni: teksti näkyy hetken
+  r.timer = setTimeout(fin, Math.round((end ? dur * 2 + 4 : dur) * 1000));
+}
+// Laitteen puhe tiedostona natiivisoittimelle, jotta harjoitus jatkuu näytön sammuttua. Tiedostot tehdään yksi kerrallaan
+const dvFiles = new Map();
+window.satniSayFile = (name, path) => { const f = dvFiles.get(name); dvFiles.delete(name); f?.(path); };
+const dvFileName = (src) => { const lang = src.split(":")[1]; return `say-${harjHash(src + "|" + (dvInfo(lang)?.id || ""))}${src.length.toString(36)}.wav`; };
+async function dvFile(src) {
+  const [, lang, ...rest] = src.split(":"), name = dvFileName(src);
+  if (dvFiles.has(name)) return dvFiles.get(name).p;
+  let ok, p = ""; const w = new Promise((r) => { ok = r; });
+  ok.p = w; dvFiles.set(name, ok);  // ennen kutsua: tieto valmistumisesta voi tulla heti
+  try { p = window.SatniApp.sayFile(lang, dvText(rest.join(":")), name) || ""; } catch (e) { p = ""; }
+  if (p !== "wait") { dvFiles.delete(name); ok(p); } else setTimeout(() => { if (dvFiles.get(name) === ok) { dvFiles.delete(name); ok(""); } }, 8000);
+  return w;
 }
 
 // Ajastettu jatko (laskennan sekunti, tauko ennen seuraavaa sanaa): muistaa jäljellä olevan ajan tauon ajaksi
@@ -1101,7 +1173,7 @@ function harjStep() {
   const [q, a] = harjSides(it, r.opts.dir);
   r.phase = "ask";
   harjRenderRun();
-  harjPlay(q.src, q.dur, () => {
+  harjPlay(q, () => {
     r.phase = "think";
     r.count = r.opts.think;
     r.thinkGen = (r.thinkGen || 0) + 1;
@@ -1112,7 +1184,7 @@ function harjStep() {
       if (r.count > 0) { const c = $("harj")?.querySelector(".hj-count"); if (c) c.textContent = r.count; harjLater(r, tick, 1000); return; }
       r.phase = "show";
       harjRenderRun();
-      harjPlay(a.src, a.dur, () => harjLater(r, () => harjAdvance(), r.opts.gap || HARJ_GAP));
+      harjPlay(a, () => harjLater(r, () => harjAdvance(), r.opts.gap || HARJ_GAP));
     };
     harjLater(r, tick, 1000);
   });
@@ -1137,7 +1209,7 @@ function harjHalt() {
   if (!r) return;
   harjResumeSave();
   clearTimeout(r.timer);
-  r.stage = null; r.later = null; r.playFin = null;
+  r.stage = null; r.later = null; r.playFin = r.saySrc = r.u = null;
   if (r.audio) { r.audio.onended = r.audio.onerror = null; r.audio.pause(); r.audio.removeAttribute("src"); r.audio.load(); }
   harjSayStop();
 }
@@ -1169,7 +1241,8 @@ function harjPause(on) {
     return;
   }
   harjRenderRun();
-  if (r.stage === "audio" && r.audio && r.playFin && r.audio.getAttribute("src")) {
+  if (r.stage === "audio" && r.saySrc) harjSay(...r.saySrc, r);
+  else if (r.stage === "audio" && r.audio && r.playFin && r.audio.getAttribute("src")) {
     r.audio.play().catch(() => {});
     const left = Math.max(0, (r.playDur || 0) - (r.audio.currentTime || 0));
     r.timer = setTimeout(r.playFin, Math.round((left + 1.5) * 1000));

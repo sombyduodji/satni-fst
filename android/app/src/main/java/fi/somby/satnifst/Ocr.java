@@ -217,6 +217,32 @@ final class Ocr {
      *  (pilvikuva) lukee omassa säikeessään, ettei se estä seuraavaa kuvaa. */
     @JavascriptInterface
     public void readShared() {
+        readShared(false);
+    }
+
+    /** Kuva-sivu on pois käytöstä: kuvasta etsitään vain oma QR-koodi (app.js ocrSharedQr), tekstiä ei lueta. */
+    @JavascriptInterface
+    public void readSharedQr() {
+        readShared(true);
+    }
+
+    /** QR-koodin hakuun (sivun jsQR) riittää pienempi kopio. */
+    private static final int QR_SIDE = 1600;
+
+    private static String qrCopy(Bitmap b) {
+        try {
+            float k = Math.min(1f, (float) QR_SIDE / Math.max(b.getWidth(), b.getHeight()));
+            Bitmap s = k == 1f ? b : Bitmap.createScaledBitmap(b, Math.max(1, Math.round(b.getWidth() * k)), Math.max(1, Math.round(b.getHeight() * k)), true);
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            s.compress(Bitmap.CompressFormat.JPEG, 85, out);
+            if (s != b) s.recycle();
+            return Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+        } catch (RuntimeException | OutOfMemoryError e) {
+            return "";  // ilman QR-hakua
+        }
+    }
+
+    private void readShared(boolean onlyQr) {
         activity.runOnUiThread(() -> {
             if (!offerWaits) return;  // kuva on jo otettu luettavaksi
             offerWaits = false;
@@ -224,11 +250,13 @@ final class Ocr {
             offered = null;
             int id = ++shareId;
             if (uri == null) {
-                sharedError(id, "sharedBad");
+                if (onlyQr) send("\"\"", "ocrSharedQr"); else sharedError(id, "sharedBad");
                 return;
             }
-            send("null", "ocrPicked");
-            main.postDelayed(() -> sharedError(id, "sharedGone"), SHARE_TIMEOUT_MS);
+            if (!onlyQr) {
+                send("null", "ocrPicked");
+                main.postDelayed(() -> sharedError(id, "sharedGone"), SHARE_TIMEOUT_MS);
+            }
             Thread reader = new Thread(() -> {
                 Bitmap bitmap = null;
                 String error = null;
@@ -243,8 +271,15 @@ final class Ocr {
                 }
                 Bitmap photo = bitmap;
                 String fault = error;
+                // Oma QR-koodi ensin (B170-379): sivu etsii sen pienestä kopiosta samalla, kun teksti luetaan
+                String small = photo == null ? "" : qrCopy(photo);
                 main.post(() -> {
                     if (id != shareId || worker.isShutdown()) return;
+                    if (onlyQr || !small.isEmpty()) send(JSONObject.quote(small), "ocrSharedQr");
+                    if (onlyQr) {
+                        shareId++;
+                        return;
+                    }
                     if (fault != null) {
                         sharedError(id, fault);
                         return;

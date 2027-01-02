@@ -278,82 +278,85 @@
     };
   }
 
-  // Saamelainen sydän keskelle (käyttäjä 10.12.): sydän saamen lipun väreissä (punainen, vihreä, keltainen, sininen).
-  // Sydän peittää keskeltä osan moduuleista, joten se tulee vain korkealla virheenkorjauksella: H (30 %) tai Q (25 %),
-  // kunhan koodi pysyy enintään versiossa 20 (97 × 97 moduulia, luettava myös näytöltä). Pidempi linkki: tavallinen
-  // koodi tasolla L ilman sydäntä. Peitetty ala H: 20 % sivusta (~4 % pinnasta), Q: 15 % (~2,3 %); puhelimen BarcodeDetector luki kaikki tavalliset koot (10.12.).
-  const HEART_MAX_VER = 20;
-  function satniQrHeart(text, fallback = "L") {
-    for (const [ecl, frac] of [["H", 0.2], ["Q", 0.15]]) {
-      const q = satniQr(text, ecl);
-      if (q && q.version <= HEART_MAX_VER) return { q, box: Math.max(5, Math.round(q.size * frac) | 1) };
-    }
-    return { q: satniQr(text, fallback), box: 0 };
-  }
+  // QR-kortti (käyttäjä 1.1.2027: "B, landscape"): etusivun maisema, ylhäällä sydän, listan nimi ja "Sátni FST · 40 sanaa",
+  // keskellä koodi valkoisella pohjalla. Koodin päällä ei ole mitään, ja sen ympärillä on aina vähintään 4 moduulia valkoista.
+  // Sama piirros ikkunassa, isossa näkymässä ja tallennetussa kuvassa; värit samat kaikissa teemoissa.
   const HEART = "M.5 .92C.2 .72 0 .52 0 .3 0 .13 .13 0 .28 0 .38 0 .46 .06 .5 .16 .54 .06 .62 0 .72 0 .87 0 1 .13 1 .3 1 .52 .8 .72 .5 .92Z";
   const HEART_STRIPES = [["#d52b1e", 0, 0.42], ["#00843d", 0.42, 0.5], ["#ffcd00", 0.5, 0.58], ["#0033a0", 0.58, 1]];
-  // Keskialue moduuleina: [alku, koko]; sydän piirretään alueen sisään valkoisen reunan kanssa
-  const heartArea = (q, box) => [(q.size - box) / 2, box];
+  const FELLS = [["#9db8dc", "M0 190C50 150 90 142 140 170S230 130 290 150 360 180 390 165V300H0Z"], ["#6f93c4", "M0 220C70 178 130 196 190 212S310 170 390 206V300H0Z"],
+    ["#47709f", "M0 250C90 214 170 238 240 240S340 220 390 236V300H0Z"], ["#2c4f78", "M0 274C100 254 210 270 390 258V300H0Z"]];
+  const CARD_W = 400, CARD_H = 520, PANEL = [36, 84, 328], CODE = [41, 89, 318]; // koodi valkoisine reunoineen; pohjan pyöristys jää reunan ulkopuolelle
+  const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Noto Sans", "DejaVu Sans", sans-serif';
 
-  function satniQrSvg(text, ecl = "M", { quiet = 4, dark = "#000", light = "#fff", heart = false } = {}) {
-    const hq = heart ? satniQrHeart(text, ecl) : null;
-    const q = hq ? hq.q : satniQr(text, ecl);
-    if (!q) return "";
-    const box = hq ? hq.box : 0, [h0] = box ? heartArea(q, box) : [0];
-    const inBox = (x, y) => box && x >= h0 && x < h0 + box && y >= h0 && y < h0 + box;
-    const attr = (s) => String(s).replace(/[<>"&]/g, "");
-    const n = q.size + 2 * quiet;
-    let d = "";
-    for (let y = 0; y < q.size; y++) {
-      for (let x = 0; x < q.size; x++) {
-        if (!q.get(x, y) || inBox(x, y)) continue;
-        let w = 1;
-        while (q.get(x + w, y) && !inBox(x + w, y)) w++;
-        d += `M${x + quiet} ${y + quiet}h${w}v1h-${w}z`;
-        x += w - 1;
-      }
-    }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges">` +
-      `<rect width="${n}" height="${n}" fill="${attr(light)}"/><path d="${d}" fill="${attr(dark)}"/>` +
-      (box ? heartSvg(h0 + quiet, box) : "") + `</svg>`;
-  }
-  function heartSvg(x0, box) {
-    const m = box * 0.12, sz = box - 2 * m, id = "sh" + Math.random().toString(36).slice(2, 8);
-    const t = `translate(${x0 + m} ${x0 + m + sz * 0.05}) scale(${sz})`;
-    return `<defs><clipPath id="${id}"><path transform="${t}" d="${HEART}"/></clipPath></defs><g clip-path="url(#${id})" shape-rendering="geometricPrecision">` +
-      HEART_STRIPES.map(([c, a, b]) => `<rect x="${x0 + m + sz * a}" y="${x0}" width="${sz * (b - a) + 0.02}" height="${box}" fill="${c}"/>`).join("") + `</g>`;
+  // Nimi sydämen ja auringon väliin: yksi rivi, pienempi yksi rivi, kaksi riviä, lopuksi "…"
+  function fitTitle(ctx, title, max) {
+    const t = String(title || "").replace(/\s+/g, " ").trim(), font = (sz) => { ctx.font = `700 ${sz}px ${FONT}`; }, w = (x) => ctx.measureText(x).width;
+    for (const sz of [23, 21, 19]) { font(sz); if (w(t) <= max) return { size: sz, lines: [t] }; }
+    font(17);
+    const ch = [...t], cut = (from) => { let k = from; while (k < ch.length && w(ch.slice(from, k + 1).join("")) <= max) k++; return k; };
+    if (w(t) <= max) return { size: 17, lines: [t] };
+    let k = cut(0);
+    const sp = ch.slice(0, k + 1).lastIndexOf(" ");
+    const halki = !(sp > k * 0.4);
+    if (!halki) k = sp; else k--;
+    const a = ch.slice(0, k).join("").trim() + (halki && !/[-–]$/.test(ch[k - 1]) ? "-" : "");
+    let rest = ch.slice(k).join("").trim();
+    if (w(rest) > max) { const r = [...rest]; while (r.length && w(r.join("").trimEnd() + "…") > max) r.pop(); rest = r.join("").trimEnd() + "…"; }
+    return { size: 17, lines: [a, rest] };
   }
 
-  function satniQrCanvas(text, ecl = "M", scale = 8, { heart = false } = {}) {
-    const hq = heart ? satniQrHeart(text, ecl) : null;
-    const q = hq ? hq.q : satniQr(text, ecl);
+  // -> canvas (data-q = koodin moduulit verrattuna entiseen sydämelliseen koodiin, jottei moduuli pienene ruudulla) tai null
+  // pic = ladattu kuva (listan tai aiheen) oikeaan yläkulmaan auringon paikalle
+  function satniQrCard(text, title = "", sub = "Sátni FST", pic = null) {
+    const q = satniQr(text, "L");
     if (!q) return null;
-    const box = hq ? hq.box : 0, [h0] = box ? heartArea(q, box) : [0];
-    const s = Math.max(1, Math.floor(scale)), n = (q.size + 8) * s;
+    const n = q.size + 8, s = Math.max(8, Math.ceil(954 / n)), u = (s * n) / CODE[2];
     const c = document.createElement("canvas");
-    c.width = c.height = n;
-    const ctx = c.getContext("2d");
+    c.width = Math.round(CARD_W * u); c.height = Math.round(CARD_H * u);
+    const ctx = c.getContext("2d"), rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+    ctx.scale(u, u);
+    ctx.save();
+    rr(0, 0, CARD_W, CARD_H, 34); ctx.clip();
+    const sky = ctx.createLinearGradient(0, 0, 0, CARD_H);
+    sky.addColorStop(0, "#2f6fd0"); sky.addColorStop(0.55, "#7fb2ec"); sky.addColorStop(1, "#ffe0b0");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    if (!pic) { ctx.fillStyle = "#fff6d8"; ctx.beginPath(); ctx.arc(334, 44, 22, 0, 7); ctx.fill(); }
+    ctx.translate(0, 255); ctx.scale(1.026, 0.9);
+    for (const [col, d] of FELLS) { ctx.fillStyle = col; ctx.fill(new Path2D(d)); }
+    ctx.restore();
+    // Kota (sama muoto kuin sapmiLavvu kartta.js:ssä)
+    { ctx.save(); ctx.translate(336, 490); ctx.scale(60.5 / 62, 60.5 / 62);
+      ctx.strokeStyle = "#5b3a22"; ctx.lineWidth = 1.9; ctx.lineCap = "round"; ctx.stroke(new Path2D("M-4.3 -72.5L6.2 -49.6M4.3 -72.5L-6.2 -49.6M0 -74.4V-49.6"));
+      ctx.fillStyle = "#fff7e6"; ctx.fill(new Path2D("M0 -62L34.1 0Q0 5.6 -34.1 0Z"));
+      ctx.fillStyle = "#f59e0b"; ctx.fill(new Path2D("M0 -38.4L8.1 1.9L-8.1 1.9Z")); ctx.restore(); }
+    // Sydän valkoisella reunalla
+    { const sz = 42, p = new Path2D(HEART); ctx.save(); ctx.translate(30, 24); ctx.scale(sz, sz);
+      ctx.fillStyle = ctx.strokeStyle = "#fff"; ctx.lineJoin = "round"; ctx.lineWidth = 7 / sz; ctx.stroke(p); ctx.fill(p); ctx.clip(p);
+      for (const [col, a, b] of HEART_STRIPES) { ctx.fillStyle = col; ctx.fillRect(a, 0, b - a + 0.01, 1); }
+      ctx.restore(); }
     ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, n, n);
+    if (pic) { rr(316, 16, 58, 58, 15); ctx.fill(); ctx.save(); rr(320, 20, 50, 50, 11); ctx.clip(); ctx.imageSmoothingQuality = "high"; ctx.drawImage(pic, 320, 20, 50, 50); ctx.restore(); }
+    // Nimi keskellä: kumpaankin kuvakkeeseen jää vähintään 10 yksikköä
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    const max = pic ? 212 : 204, f = fitTitle(ctx, title, max), two = f.lines.length > 1;
+    ctx.font = `700 ${f.size}px ${FONT}`;
+    f.lines.forEach((l, i) => ctx.fillText(l, 200, two ? 35 + i * 20 : 45));
+    ctx.font = `600 ${two ? 13 : 14}px ${FONT}`;
+    ctx.fillText(sub, 200, two ? 73 : 66, max);
+    rr(PANEL[0], PANEL[1], PANEL[2], PANEL[2], 16); ctx.fill();
+    // Moduulit kokonaisina kuvapisteinä
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const ox = Math.round(CODE[0] * u) + 4 * s, oy = Math.round(CODE[1] * u) + 4 * s;
     ctx.fillStyle = "#000";
-    for (let y = 0; y < q.size; y++) {
-      for (let x = 0; x < q.size; x++) if (q.get(x, y) && !(box && x >= h0 && x < h0 + box && y >= h0 && y < h0 + box)) ctx.fillRect((x + 4) * s, (y + 4) * s, s, s);
-    }
-    if (box) {
-      const m = box * 0.12, sz = (box - 2 * m) * s, ox = (h0 + 4 + m) * s, oy = ox + sz * 0.05;
-      ctx.save();
-      ctx.translate(ox, oy); ctx.scale(sz, sz); ctx.clip(new Path2D(HEART));
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      for (const [col, a, b] of HEART_STRIPES) { ctx.fillStyle = col; ctx.fillRect(ox + sz * a, oy - s, sz * (b - a) + 1, sz + 2 * s); }
-      ctx.restore();
-    }
+    for (let y = 0; y < q.size; y++) for (let x = 0; x < q.size; x++) if (q.get(x, y)) ctx.fillRect(ox + x * s, oy + y * s, s, s);
+    const len = new TextEncoder().encode(String(text)).length, ver = (li) => { let v = 1; while (v <= 40 && capacity(v, li) < len) v++; return v; };
+    const old = [3, 2].map(ver).find((v) => v <= 20) || ver(0);
+    c.dataset.q = Math.min(1, n / (old * 4 + 25)).toFixed(3);
     return c;
   }
 
   // Testejä varten
   satniQr._internal = { rsGenerator, rsRemainder, formatBits, versionBits, alignPos, template, capacity, dataCodewords, encodeData, penalty, ECC_PER_BLOCK, NUM_BLOCKS, EXP, LOG };
   globalThis.satniQr = satniQr;
-  globalThis.satniQrHeart = satniQrHeart;
-  globalThis.satniQrSvg = satniQrSvg;
-  globalThis.satniQrCanvas = satniQrCanvas;
+  globalThis.satniQrCard = satniQrCard;
 })();

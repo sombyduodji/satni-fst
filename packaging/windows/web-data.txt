@@ -35,5 +35,6 @@
 # 1.7.0-beta.7: same data as beta.6.
 # 1.7.0-beta.8: about 900 new words and thousands of new translations (YSO, Wikidata), more place names, machine translations checked, four new topics
 #   and the place name game. mtime 2026-12-31.
-url=https://github.com/sombyduodji/satni-fst/releases/download/v1.7.0-beta.8/satni-fst-web-data-1.7.0-beta.8.tar
+# 1.7.0-beta.9: same data as beta.8.
+url=https://github.com/sombyduodji/satni-fst/releases/download/v1.7.0-beta.9/satni-fst-web-data-1.7.0-beta.9.tar
 sha256=2856b692329c9409c2c86a01cccdbfb8479c49d6fa2348be4d5c6d68b124a4ad

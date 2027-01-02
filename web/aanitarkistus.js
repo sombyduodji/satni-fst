@@ -8,13 +8,13 @@
 const AT_KEY = "satni-aanitarkistus", AT_RAJA = 0.1;  // enintään 10 % äänestä vanhentuneena pois, muuten ei mitään
 const AT_CACHES = ["satni-words", "satni-sme-words", "satni-voice-mahtte", "satni-voice-sunna"];
 const AT_TEXTS = {
-  fi: { btn: "Tarkista ladatut äänet", busy: (p) => `Tarkistetaan… ${p} %`, stop: "Lopeta", ok: "Kaikki kunnossa.", none: "Ei ladattuja ääniä.",
+  fi: { btn: "Tarkista ladatut äänet", sel: "Etsii rikkinäiset ja vanhentuneet äänet", busy: (p) => `Tarkistetaan… ${p} %`, stop: "Lopeta", ok: "Kaikki kunnossa.", none: "Ei ladattuja ääniä.",
     gone: (o, b) => `Poistettiin ${[o ? `${o} ${o === 1 ? "vanha" : "vanhaa"}` : "", b ? `${b} ${b === 1 ? "rikkinäinen" : "rikkinäistä"}` : ""].filter(Boolean).join(" ja ")} ${(b || o) === 1 ? "ääni" : "ääntä"}`, free: (s) => `, vapautui ${s}`, again: "Voit ladata rikkinäisten tilalle uudet äänet.",
     odd: "Osa äänistä ei täsmää luettelon kanssa. Varmuuden vuoksi niitä ei poistettu.", kept: (n) => (n === 1 ? "1 tuntematon ääni jätettiin ennalleen." : `${n} tuntematonta ääntä jätettiin ennalleen.`), fail: "Tarkistus ei onnistunut. Mitään ei poistettu." },
-  nb: { btn: "Kontroller nedlastede lyder", busy: (p) => `Kontrollerer … ${p} %`, stop: "Stopp", ok: "Alt er i orden.", none: "Ingen nedlastede lyder.",
+  nb: { btn: "Kontroller nedlastede lyder", sel: "Finner ødelagte og utdaterte lyder", busy: (p) => `Kontrollerer … ${p} %`, stop: "Stopp", ok: "Alt er i orden.", none: "Ingen nedlastede lyder.",
     gone: (o, b) => `Fjernet ${[o ? `${o} ${o === 1 ? "gammel" : "gamle"}` : "", b ? `${b} ${b === 1 ? "ødelagt" : "ødelagte"}` : ""].filter(Boolean).join(" og ")} ${(b || o) === 1 ? "lyd" : "lyder"}`, free: (s) => `, frigjorde ${s}`, again: "Du kan laste ned nye lyder i stedet for de ødelagte.",
     odd: "Noen av lydene stemmer ikke med listen. For sikkerhets skyld ble de ikke fjernet.", kept: (n) => (n === 1 ? "1 ukjent lyd ble beholdt." : `${n} ukjente lyder ble beholdt.`), fail: "Kontrollen mislyktes. Ingenting ble fjernet." },
-  en: { btn: "Check downloaded sounds", busy: (p) => `Checking… ${p} %`, stop: "Stop", ok: "Everything is fine.", none: "No downloaded sounds.",
+  en: { btn: "Check downloaded sounds", sel: "Finds broken and outdated sounds", busy: (p) => `Checking… ${p} %`, stop: "Stop", ok: "Everything is fine.", none: "No downloaded sounds.",
     gone: (o, b) => `Removed ${[o ? `${o} old` : "", b ? `${b} broken` : ""].filter(Boolean).join(" and ")} ${(b || o) === 1 ? "sound" : "sounds"}`, free: (s) => `, freed ${s}`, again: "You can download new sounds to replace the broken ones.",
     odd: "Some sounds don't match the list. To be safe, they were not removed.", kept: (n) => (n === 1 ? "1 unknown sound was kept." : `${n} unknown sounds were kept.`), fail: "The check failed. Nothing was removed." },
 };
@@ -214,9 +214,9 @@ function atText(R) {
 
 // --- Asetukset ---
 window.atRow = () => `<div class="at-row">${atInner()}</div>`;
-const atInner = () => (atRun && !atRun.auto ? `<button type="button" class="chip-btn vp-btn" data-at="stop">${esc(atT("stop"))}</button><span class="small muted at-pc" role="status">${esc(atT("busy", atRun.pc))}</span>`
-  : `<button type="button" class="chip-btn vp-btn" data-at="go">${esc(atT("btn"))}</button><span class="small at-res" role="status">${atLast ? esc(atText(atLast)) : ""}</span>`);
-function atPaint() { const e = document.querySelector(".at-row"); if (e) e.innerHTML = atInner(); }
+const atInner = () => { const k = atRun && !atRun.auto, sis = `<span class="ark-i i-y" aria-hidden="true">${mvIk("tool")}</span><span class="set-txt"><b>${esc(atT("btn"))}</b><small class="${k ? "at-pc" : "at-res"}" role="status">${esc(k ? atT("busy", atRun.pc) : atLast ? atText(atLast) : atT("sel"))}</small></span>`;
+  return k ? `<div class="set-nav at-kesken">${sis}<button type="button" class="chip-btn vp-btn" data-at="stop">${esc(atT("stop"))}</button></div>` : `<button type="button" class="set-nav" data-at="go">${sis}</button>`; };
+function atPaint() { const e = document.querySelector(".at-row"); if (!e) return; const f = e.contains(document.activeElement); e.innerHTML = atInner(); if (f) e.querySelector("[data-at]")?.focus({ preventScroll: true }); }
 document.addEventListener("click", (e) => {
   const b = e.target.closest?.("[data-at]"); if (!b) return;
   e.stopPropagation();

@@ -480,7 +480,8 @@ sql.js 1.10.3 (SQLite compiled to WebAssembly)
   Source: https://github.com/sql-js/sql.js
 jsQR 1.4.0 (reads a QR code from a picture: Open link or QR code)
   © Cosmo Wolfe and contributors. Licence: Apache License 2.0
-  (Apache-2.0.txt), unmodified (vendor/jsQR.js).
+  (Apache-2.0.txt), modified: one wrong alignment position
+  corrected, QR version 23 (vendor/jsQR.js).
   Source: https://github.com/cozmo/jsQR
 
 

@@ -59,6 +59,7 @@ function mvAvaa(body, { id, vanha, uusi, ohjaa, teksti, sisus }) {
 }
 // Rivien viivakuvakkeet (asetukset): HTML:ssä <span class="ark-i i-b" data-ik="globe">, väri luokasta i-…
 const MV_IK = {
+  koti: '<path d="M4 11.5 12 4l8 7.500V20h-5.500v-5.500h-5V20H4z"/>',
   heart: '<path d="M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15 12 20 12 20z"/>',
   mail: '<path d="M4 6h16v12H4zM4 7l8 6 8-6"/>',
   bug: '<rect x="8" y="8" width="8" height="11" rx="4"/><path d="M9.500 8a2.500 2.500 0 0 1 5 0M4 13h4M16 13h4M5 8l3 2M19 8l-3 2M5 19l3-2M19 19l-3-2"/>',

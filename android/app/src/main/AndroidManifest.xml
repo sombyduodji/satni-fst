@@ -84,23 +84,10 @@
                 <!-- Viestisovellukset (WhatsApp, sähköposti) antavat tuntemattomalle .satni-päätteelle tyypin octet-stream -->
                 <data android:mimeType="application/octet-stream" />
             </intent-filter>
-            <!-- Listalinkit (https://sombyduodji.github.io/satni-fst/app/#/lista/…): Avaa sovelluksella. Ei autoVerify:
-                 ilman assetlinks.json-tiedostoa Android avaa linkin selaimessa, ellei käyttäjä salli sovellusta asetuksista. -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="sombyduodji.github.io" android:pathPrefix="/satni-fst/app" />
-            </intent-filter>
-            <!-- Uusi osoite 1.5.0:sta (käyttäjä 13.12.): https://satni.somby.fi/app/#/… autoVerify (käyttäjä 14.12.):
-                 satni.somby.fi/.well-known/assetlinks.json (julkaisuavain; vakaa, BETA ja DEV, jotta Android 11:n
-                 kaikki-tai-ei-mitään-vahvistus ei kaada BETA:n linkkejä), Android 12+ avaa linkit suoraan sovelluksessa. -->
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="satni.somby.fi" android:pathPrefix="/app" />
-            </intent-filter>
+            <!-- Jaetut linkit (https://…/#/lista/…): kukin sovellus avaa vain omat osoitteensa (käyttäjä 1.1.2027), joten
+                 suodattimet ovat koontiversion omassa manifestissa (src/release, src/beta, src/debug), aktiviteetissa
+                 LinkActivity. Käyttäjä voi kytkeä sen pois (asetus "Avaa jaetut linkit tässä sovelluksessa":
+                 MainActivity.setOpenLinks), jolloin linkit avautuvat selaimessa. Muut avaustavat eivät muutu. -->
         </activity>
         <!-- Tallennustila täynnä ennen kuin omista tiedoista on kopio (B170-145) -->
         <activity
