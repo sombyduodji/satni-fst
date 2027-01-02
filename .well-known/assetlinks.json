@@ -1,0 +1,38 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fi.somby.satnifst",
+      "sha256_cert_fingerprints": [
+        "72:72:96:76:42:81:E2:01:46:F9:99:A5:46:36:26:5A:79:9E:F4:C4:A2:1F:3F:23:F7:32:0C:46:20:B1:58:7D"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fi.somby.satnifst.beta",
+      "sha256_cert_fingerprints": [
+        "72:72:96:76:42:81:E2:01:46:F9:99:A5:46:36:26:5A:79:9E:F4:C4:A2:1F:3F:23:F7:32:0C:46:20:B1:58:7D"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fi.somby.satnifst.dev",
+      "sha256_cert_fingerprints": [
+        "72:72:96:76:42:81:E2:01:46:F9:99:A5:46:36:26:5A:79:9E:F4:C4:A2:1F:3F:23:F7:32:0C:46:20:B1:58:7D"
+      ]
+    }
+  }
+]
