@@ -1601,6 +1601,8 @@ window.peliApplyShared = peliApplyShared;
 // Jaettu peli auki suoraan (muistipeli tai sanapeli); tuntematon tai tälle valinnalle sopimaton aihe avaa valikon
 function peliOpenShared(mode, opt) {
   peliApplyShared(opt);
+  // Inarinsaame vasta, kun sen pelit on ladattu (B170-381: käynnistyksen jälkeen linkki avasi pohjoissaamen)
+  if (!peli && opt.includes("i")) loadPeli().then(() => peliApplyShared(opt)).catch(() => {});
   openPeli();
   peliFromList = true;
   loadPeli().then(() => {
@@ -1841,7 +1843,7 @@ function bindPeli() {
   $("peli-body").addEventListener("submit", (e) => { e.preventDefault(); peliSubmit(); });
   // Kirjainrivin napautus ei saa viedä kohdistusta kentästä (puhelimen näppäimistö pysyy auki)
   for (const ev of ["pointerdown", "mousedown"]) {
-    $("peli-body").addEventListener(ev, (e) => { if (e.target.closest(".pw-key, .pw-hint-btn, .pw-qm")) e.preventDefault(); });
+    $("peli-body").addEventListener(ev, (e) => { if (e.target.closest(".pw-key, .pw-hint-btn, .pw-qm, .pw-check")) e.preventDefault(); });
   }
   overlayLayerFns.push(() => (peliInnerLayer() ? 1 : 0));  // käynnissä oleva peli tai tulosruutu (app.js); ei Pelaa-reitillä
   // Takaisin-ele (MainActivity: closeOcr) ja Esc: ensin avoin ikkuna, sitten peli

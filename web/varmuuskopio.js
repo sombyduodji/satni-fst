@@ -39,7 +39,7 @@ const BK_TEXTS = {
     saved: "Varmuuskopio tallennettu", bad: "Tiedosto ei ole Sátni FST:n varmuuskopio tai se on vioittunut.", big: "Tiedosto on liian suuri.",
     askTitle: "Palauta varmuuskopio", from: (d, v) => `Tehty ${d}${v ? ` · versio ${v}` : ""}`,
     lists: (n) => (n === 1 ? "1 oma lista" : `${n} omaa listaa`), favs: (n) => (n === 1 ? "1 suosikki" : `${n} suosikkia`), hist: (n) => (n === 1 ? "1 haku historiassa" : `${n} hakua historiassa`), srs: (n) => (n === 1 ? "1 kerrattava sana" : `${n} kerrattavaa sanaa`), tops: (n) => `ennätykset ${n} pelistä`,
-    settingsI: "asetukset", mergeB: "Yhdistä", replaceB: "Korvaa", vxStopped: "Äänten tallennus peruttiin", cancel: "Peruuta",
+    settingsI: "asetukset", mergeB: "Yhdistä", replaceB: "Korvaa", vxStopped: "Äänten tallennus peruttiin", vxRStopped: "Palautus keskeytettiin. Jo palautetut äänet jäivät laitteelle.", cancel: "Peruuta",
     mergeD: "Yhdistä: mitään ei poisteta. Listat, suosikit, historia, ennätykset ja kerrattavat yhdistetään; asetukset tulevat varmuuskopiosta.",
     replaceD: "Korvaa: tämän laitteen asetukset, listat ja edistyminen korvataan varmuuskopion tiedoilla.",
     linkWarn: "Tiedot tulevat linkistä. Avaa vain siirtolinkkejä, jotka teit itse: Korvaa poistaisi tämän laitteen listat ja edistymisen.",
@@ -64,7 +64,7 @@ const BK_TEXTS = {
     saved: "Sikkerhetskopien er lagret", bad: "Filen er ikke en sikkerhetskopi fra Sátni FST, eller den er skadet.", big: "Filen er for stor.",
     askTitle: "Gjenopprett sikkerhetskopi", from: (d, v) => `Laget ${d}${v ? ` · versjon ${v}` : ""}`,
     lists: (n) => (n === 1 ? "1 egen liste" : `${n} egne lister`), favs: (n) => (n === 1 ? "1 favoritt" : `${n} favoritter`), hist: (n) => `${n} søk i historikken`, srs: (n) => `${n} ord til repetisjon`, tops: (n) => `rekorder i ${n} spill`,
-    settingsI: "innstillinger", mergeB: "Slå sammen", replaceB: "Erstatt", vxStopped: "Lagringen av stemmer ble avbrutt", cancel: "Avbryt",
+    settingsI: "innstillinger", mergeB: "Slå sammen", replaceB: "Erstatt", vxStopped: "Lagringen av stemmer ble avbrutt", vxRStopped: "Gjenopprettingen ble avbrutt. Lydene som rakk å bli gjenopprettet, er beholdt.", cancel: "Avbryt",
     mergeD: "Slå sammen: ingenting slettes. Lister, favoritter, historikk, rekorder og repetisjonsord slås sammen; innstillingene hentes fra sikkerhetskopien.",
     replaceD: "Erstatt: innstillinger, lister og fremdrift på denne enheten erstattes med dataene i sikkerhetskopien.",
     linkWarn: "Dataene kommer fra en lenke. Åpne bare flyttelenker du har laget selv: Erstatt ville slette listene og fremdriften på denne enheten.",
@@ -89,7 +89,7 @@ const BK_TEXTS = {
     saved: "Backup saved", bad: "This file isn't a Sátni FST backup, or it is damaged.", big: "The file is too large.",
     askTitle: "Restore backup", from: (d, v) => `Made ${d}${v ? ` · version ${v}` : ""}`,
     lists: (n) => (n === 1 ? "1 own list" : `${n} own lists`), favs: (n) => (n === 1 ? "1 favourite" : `${n} favourites`), hist: (n) => (n === 1 ? "1 search in history" : `${n} searches in history`), srs: (n) => (n === 1 ? "1 word to review" : `${n} words to review`), tops: (n) => (n === 1 ? "records in 1 game" : `records in ${n} games`),
-    settingsI: "settings", mergeB: "Merge", replaceB: "Replace", vxStopped: "Saving the voices was cancelled", cancel: "Cancel",
+    settingsI: "settings", mergeB: "Merge", replaceB: "Replace", vxStopped: "Saving the voices was cancelled", vxRStopped: "Restoring was cancelled. The voices restored so far were kept.", cancel: "Cancel",
     mergeD: "Merge: nothing is deleted. Lists, favourites, history, records and review words are combined; settings come from the backup.",
     replaceD: "Replace: the settings, lists and progress on this device are replaced with the backup.",
     linkWarn: "This data comes from a link. Only open move links you made yourself: Replace would delete the lists and progress on this device.",
@@ -226,6 +226,10 @@ const BK_MERGE = {
       if (!o || typeof o.u !== "string" || !Array.isArray(o.w)) continue;
       const have = out.find((x) => x.u === o.u);
       if (!have) {
+        // Sama nimi ja samat sanat jo laitteella omalla tunnuksellaan (tuotu tiedostosta tai QR-koodista): ei kopiota "(2)" (B170-376)
+        const sama = (x) => Array.isArray(x.w) && x.w.length === o.w.length && String(x.n || "").trim().toLowerCase() === String(o.n || "").trim().toLowerCase() &&
+          o.w.every((w, i) => bkObj(w) && bkObj(x.w[i]) && Object.keys(w).every((k) => JSON.stringify(w[k]) === JSON.stringify(x.w[i][k])));
+        if (out.some(sama)) continue;
         // Enintään OM_MAX_LISTS listaa ja OM_MAX_WORDS sanaa (AppImage-testi 19.12.: yhdistäminen vei yli 200 listan)
         if (out.length >= OM_MAX_LISTS) { bkCut = true; continue; }
         if (o.w.length > OM_MAX_WORDS) { o = { ...o, w: o.w.slice(0, OM_MAX_WORDS) }; bkCut = true; }
@@ -306,7 +310,9 @@ function bkApply(b, mode) {
     }
     sessionStorage.setItem(BK_DONE, bkCut ? "cut" : "1");
   } catch (e) {
-    for (const k of keys) { try { if (before[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, before[k]); } catch (e2) { /* ei tallennusta */ } }
+    // Ensin pois kaikki kesken jäänyt: muuten uudet isot arvot vievät tilan ja vanhat omat listat eivät enää mahdu (B170-401)
+    for (const k of keys) { try { if (bkGet(k) !== before[k]) localStorage.removeItem(k); } catch (e2) { /* ei tallennusta */ } }
+    for (const k of keys) { try { if (before[k] != null && bkGet(k) !== before[k]) localStorage.setItem(k, before[k]); } catch (e2) { /* ei tallennusta */ } }
     const full = e && (e.name === "QuotaExceededError" || e.code === 22 || /quota/i.test(String(e.message)));
     toast(bkT(full ? "big" : "bad"), 6000);
     return;
@@ -582,6 +588,15 @@ function vxMergeState(st) {
 }
 const vxIsAudio = (b) => b.length === 4 && (String.fromCharCode(...b) === "OggS" || String.fromCharCode(...b) === "RIFF" ||
   String.fromCharCode(...b) === "fLaC" || String.fromCharCode(b[0], b[1], b[2]) === "ID3" || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0));
+// Tiedosto luetaan 4 Mt:n paloina: Androidin tiedostovalitsimen tiedostossa jokainen pieni luku on hidas (Máhtten 4 830 ääntä
+// kesti Motorolalla noin puoli tuntia, B170-284). Kohdat ovat tiedostossa järjestyksessä, joten yksi pala riittää muistiin
+function vxReader(blob, size = 4 << 20) {
+  let a = 0, buf = new Uint8Array(0);
+  return async (off, n) => {
+    if (off < a || off + n > a + buf.length) { buf = new Uint8Array(0); const b = await blob.slice(off, Math.min(blob.size, off + Math.max(size, n))).arrayBuffer(); a = off; buf = new Uint8Array(b); }
+    return buf.slice(off - a, off - a + n);
+  };
+}
 async function vxRestoreBlob(blob) {
   // Lukuvirhe (tiedosto poistettu, ei lupaa) eri viestillä kuin väärä sisältö (Windows-testi 19.12., O2)
   const h = await vxHeader(blob).catch((e) => e && /NotReadable|NotFound|Security/.test(e.name || "") ? "read" : null);
@@ -594,26 +609,37 @@ async function vxRestoreBlob(blob) {
     (h.v > VX_FORMAT ? `<p class="bk-warn">${esc(bkT("newer"))}</p>` : "") +
     `<div class="vx-prog" hidden><div class="progress om-bar"><div></div></div><p class="small muted vx-progtxt"></p></div>` +
     `<div class="dialog-actions">${omBtn("cancel", bkT("cancel"))}${omBtn("go", bkT("vxGo"), "primary")}</div>`);
-  let running = false;
-  d.addEventListener("cancel", (e) => { if (running) e.preventDefault(); });
+  // Peruuta, Esc ja Takaisin keskeyttävät palautuksen; jo palautetut äänet jäävät (ääni näkyy osittain ladattuna)
+  let running = false, stop = false, t0 = 0;
+  d.addEventListener("close", () => { if (running) stop = true; });
   d.addEventListener("click", async (e) => {
     const a = e.target.closest("[data-om-act]")?.dataset.omAct;
-    if (!a || running) return;
-    if (a === "cancel") { d.close(); return; }
-    running = true;
-    d.querySelector(".dialog-actions").hidden = true; d.querySelector(".vx-prog").hidden = false;
+    if (!a) return;
+    if (a === "cancel") { if (!running || performance.now() - t0 > 600) d.close(); return; }  // Palauta-tuplanapautus ei peru
+    if (running) return;
+    running = true; t0 = performance.now();
+    { const go = d.querySelector("[data-om-act=go]"), ei = d.querySelector("[data-om-act=cancel]"); if (go.offsetTop === ei.offsetTop) go.style.visibility = "hidden"; else go.hidden = true; ei.focus({ preventScroll: true }); }
+    d.querySelector(".vx-prog").hidden = false;
     const bar = d.querySelector(".om-bar > div"), txt = d.querySelector(".vx-progtxt");
     const open = {}, noVer = {}, keyMap = {};
-    let i = 0, put = 0;
+    let i = 0, put = 0, shown = 0;
+    const lue = vxReader(blob);
+    const nayta = () => { const now = performance.now(); if (shown && now - shown < 250 && i !== h.list.length) return; shown = now; bar.style.width = `${Math.round(100 * i / h.list.length)}%`; txt.textContent = bkT("vxRestoring", i.toLocaleString(bkLoc()), h.list.length.toLocaleString(bkLoc())); };
+    // Versioton leike (vanha tiedosto): sen versiotieto pois, jotta päivitysten tarkistus tutkii sen
+    const versiot = () => { if (Object.keys(noVer).length) { const ver = bkJson(bkGet(VP_VKEY), {}); for (const [v, fs] of Object.entries(noVer)) if (ver[v]) for (const f of fs) delete ver[v][f]; try { localStorage.setItem(VP_VKEY, JSON.stringify(ver)); } catch (e) { /* täynnä */ } } };
+    const kesken = async () => { versiot(); await vpRender(); bkRender?.(); };
+    nayta();
     try {
       for (const x of h.list) {
+        if (stop) break;
+        nayta();
         if (x.c === "satni-tts" && IS_DESKTOP) { i++; continue; }
         const c = open[x.c] || (open[x.c] = await cacheOpen(x.c));
         const url = x.c === "satni-tts" ? new URL(x.u, location.href).href : x.u;
         // Vain oikeaa ääntä (tietoturvakatsaus 11.12.: tiedoston sisältö menee selaimen äänidekooderille): enintään 10 Mt,
         // alussa Ogg-, WAV-, MP3- tai FLAC-tunniste; muut kohdat ohitetaan
-        const part = blob.slice(x.off, x.off + x.n);
-        if (!(x.n > 0 && x.n <= 10e6 && vxIsAudio(new Uint8Array(await part.slice(0, 4).arrayBuffer())))) { i++; continue; }
+        const part = x.n > 0 && x.n <= 10e6 ? await lue(x.off, x.n) : null;
+        if (!part || !vxIsAudio(part.subarray(0, 4))) { i++; continue; }
         // Sama leike toisena versiona pois (käyttäjä 12.12.: muuten vanha ja uusi jäävät rinnakkain, ja Tarkista päivitykset
         // ei tiedä kumpi soi); paketin leike ilman versiota (vanha tiedosto) tarkistetaan seuraavalla kerralla MD5:llä
         if (x.c !== "satni-tts") {
@@ -626,19 +652,21 @@ async function vxRestoreBlob(blob) {
         if (x.c.startsWith("satni-voice-") && !/\?v=[0-9a-f]{6}$/.test(url)) { const m = url.match(/\/([^/?]+)\.ogg/); if (m) (noVer[x.c.slice(12)] ||= []).push(m[1]); }
         put++;
         await c.put(url, new Response(part, { headers: { "Content-Type": /^audio\/[a-z0-9.+-]+$/.test(x.t) ? x.t : "application/octet-stream" } }));
-        if (++i % 50 === 0 || i === h.list.length) { bar.style.width = `${Math.round(100 * i / h.list.length)}%`; txt.textContent = bkT("vxRestoring", i, h.list.length); }
+        i++;
       }
+      if (stop) { running = false; await kesken(); toast(bkT("vxRStopped"), 6000); return; }
+      nayta();
       // Ei yhtään ääntä (Windows-testi 19.12.: tyhjä tai muokattu tiedosto sanoi "Äänet palautettu")
       if (!put) { running = false; d.close(); toast(bkT("vxEmpty"), 6000); return; }
       vxMergeState(h.state);
-      if (Object.keys(noVer).length) { const ver = bkJson(bkGet(VP_VKEY), {}); for (const [v, fs] of Object.entries(noVer)) if (ver[v]) for (const f of fs) delete ver[v][f]; try { localStorage.setItem(VP_VKEY, JSON.stringify(ver)); } catch (e) { /* täynnä */ } }
+      versiot();
       sessionStorage.setItem(BK_DONE, "voices");
       bkReload();
     } catch (err) {
-      running = false; d.close();
+      running = false; d.close(); await kesken();
       // Käännetty viesti selaimen englanninkielisen virheen sijaan (tila täynnä tai muu tallennusvirhe)
       const full = err && (err.name === "QuotaExceededError" || /quota/i.test(String(err.message)));
-      toast(bkT(full ? "big" : "vxBad"), 8000);
+      toast(bkT(full ? "big" : /NotReadable|NotFound/.test(err?.name || "") ? "readFail" : "vxBad"), 8000);
     }
   });
   if (!d.open) d.showModal();

@@ -276,7 +276,7 @@ function p2Sections(list, tile, sub, few = false) {
 // Árvádus-laatta yläreunaan (Muistipeli on nyt pelitapa Muitte)
 function p2WordTile(sami = "sme") {
   // Logolaatat (käyttäjä 06.12., malli A): nimi Á R V I T arvoitusruutuina; ratkaistuna kaikki vihreinä, yritettynä harmaina
-  const T = p2t(), st = arvState(sami), done = st && st.day === arvDay() && st.done, streak = st ? st.streak || 0 : 0;
+  const T = p2t(), st = arvState(sami), done = st && st.day === arvDay() && st.done, streak = arvPutki(st);
   const cls = done ? (st.won ? "ggggg" : "xxxxx") : "gygxg";
   const tiles = [..."ÁRVIT"].map((c, i) => `<span class="arv-lt ${cls[i]}">${c}</span>`).join("");
   const sub = `${T.wordSub}${streak ? ` · 🔥 ${T.streak.toLowerCase()} ${streak}` : ""}`;
@@ -440,9 +440,13 @@ async function arvLoad(sami = arvSami) {
 }
 // Päivä paikallisen kalenterin mukaan (sama sana kaikille samana päivänä, ilman verkkoa)
 const arvDay = () => { const d = new Date(), s = new Date(2026, 11, 1); return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - s) / 86400000); };
-const arvWord = () => arvData.words[((arvDay() % arvData.words.length) + arvData.words.length) % arvData.words.length];
+const arvWord = (day = arvDay()) => arvData.words[((day % arvData.words.length) + arvData.words.length) % arvData.words.length];
+// Keskiyön yli auki ollut arvoitus kuuluu aloituspäiväänsä: sana ja päivämäärä tallennetusta päivästä (B170-359)
+const arvPvm = (st) => new Date(2026, 11, 1 + (Number.isInteger(st?.day) ? st.day : arvDay()));
 const arvKey = (sami = arvSami) => (sami === "smn" ? "satni-arvadus-smn" : "satni-arvadus");
 const arvState = (sami = arvSami) => peliStore.get(arvKey(sami), null);
+// Putki on voimassa vain, jos viimeinen voitto on eilen tai tänään (B170-271)
+const arvPutki = (st) => (st && st.streak > 0 && st.lastWin != null && st.lastWin >= arvDay() - 1 ? st.streak : 0);
 const arvLetters = (s) => [...String(s).normalize("NFC").toLowerCase()];
 // Wordle-arvio: ensin oikeat paikat, sitten muut kirjaimet niin monta kertaa kuin niitä sanassa on jäljellä
 function arvScore(guess, word) {
@@ -467,10 +471,10 @@ async function arvOpen(sami = p2Sami()) {
   arvRender();
 }
 function arvRender() {
-  const T = p2t(), st = arvState(), word = arvWord().w;
+  const T = p2t(), st = arvState(), word = arvWord(st?.day).w;
   peliHead(T.word, true);
   // Englanniksi "11 Dec" (QoL2 11.12.: "11/12" luettiin marraskuuksi)
-  const date = new Date().toLocaleDateString(sanastoLang() === "nb" ? "nb" : sanastoLang() === "en" ? "en-GB" : "fi", sanastoLang() === "en" ? { day: "numeric", month: "short" } : { day: "numeric", month: "numeric" });
+  const date = arvPvm(st).toLocaleDateString(sanastoLang() === "nb" ? "nb" : sanastoLang() === "en" ? "en-GB" : "fi", sanastoLang() === "en" ? { day: "numeric", month: "short" } : { day: "numeric", month: "numeric" });
   requestAnimationFrame(() => typeof peliTitleFit === "function" && peliTitleFit());
   $("peli-meta-head").innerHTML = `<button type="button" class="chip-btn arv-qm" data-p2act="help" aria-haspopup="dialog" aria-label="${esc(T.help)}" title="${esc(T.help)}">?</button>`;
   const rows = [];
@@ -504,14 +508,14 @@ function arvRender() {
   }
 }
 function arvEndHtml(st) {
-  const T = p2t(), w = arvWord(), lang = sanastoLang(), mean = w[lang] || (w.fi + (lang === "fi" ? "" : " " + T.wInFinnish));  // puuttuva käännös: suomeksi ja merkintä (testi 06.12.)
+  const T = p2t(), w = arvWord(st.day), lang = sanastoLang(), mean = w[lang] || (w.fi + (lang === "fi" ? "" : " " + T.wInFinnish));  // puuttuva käännös: suomeksi ja merkintä (testi 06.12.)
   const audio = arvSami === "sme" && typeof canOpus !== "undefined" && canOpus && peliHasAudio(w.w);
   return `<div class="p2-win arv-end"><h3>${esc(st.won ? T.wWon(st.guesses.length) : T.wLost)}</h3>` +
     // Jaa vain voitetusta pelistä (käyttäjä 07.12.)
     (st.won ? `<button type="button" class="peli-primary arv-share" data-p2act="share">↗ ${esc(T.share)}</button>` : "") +
     `<p class="arv-word"><b lang="${arvSami === "smn" ? "smn" : "se"}">${esc(w.w)}</b> · ${w[lang] || lang === "fi" ? esc(mean) : `<span lang="fi">${esc(w.fi)}</span> ${esc(T.wInFinnish)}`}</p>` +
     `<div class="peli-actions">${audio ? `<button type="button" class="peli-secondary" data-p2act="listen">🔊 ${esc(T.wListen)}</button>` : ""}${arvSami === "sme" ? `<button type="button" class="peli-secondary" data-p2act="card">${esc(T.wOpen)}</button>` : ""}</div>` +
-    `<p class="p2-res">${esc(T.wStats(st.played, st.wins, st.streak, st.bestStreak))}</p><p class="p2-res">${esc(T.wTomorrow)}</p></div>`;
+    `<p class="p2-res">${esc(T.wStats(st.played, st.wins, st.streak, st.bestStreak))}</p>${st.day === arvDay() ? `<p class="p2-res">${esc(T.wTomorrow)}</p>` : ""}</div>`;
 }
 function arvSubmit() {
   const T = p2t(), st = arvState(), inp = $("peli-body").querySelector(".arv-in");
@@ -523,7 +527,7 @@ function arvSubmit() {
   if (!arvData.guesses.has(g)) return say(T.wUnknown);
   if (st.guesses.includes(g)) return say(T.wSame);
   st.guesses.push(g);
-  const word = arvWord().w, won = g === word;
+  const word = arvWord(st.day).w, won = g === word;
   if (won || st.guesses.length >= 6) {
     st.done = true; st.won = won; st.played++;
     if (won) { st.wins++; st.streak = st.lastWin === st.day - 1 ? st.streak + 1 : 1; st.lastWin = st.day; st.bestStreak = Math.max(st.bestStreak, st.streak); }
@@ -541,7 +545,7 @@ function arvSubmit() {
 const ARV_COL = { g: "#3b8a2a", y: "#c98410", x: "#6b6a66" };
 const ARV_URL = "satni.somby.fi";  // uusi osoite 1.5.0:sta (käyttäjä 13.12.)  // kotisivu (sovellus ja lataukset); ennen /app/, joka oli 404 (loppukatselmus 07.12.)
 function arvShareText(st) {
-  const word = arvWord().w, d = new Date(), date = d.toLocaleDateString(sanastoLang() === "nb" ? "nb" : sanastoLang() === "en" ? "en-GB" : "fi", { day: "numeric", month: "numeric", year: "numeric" });
+  const word = arvWord(st.day).w, d = arvPvm(st), date = d.toLocaleDateString(sanastoLang() === "nb" ? "nb" : sanastoLang() === "en" ? "en-GB" : "fi", { day: "numeric", month: "numeric", year: "numeric" });
   const grid = st.guesses.map((g) => arvScore(g, word).map((c) => ({ g: "🟩", y: "🟨", x: "⬛" })[c]).join("")).join("\n");
   return `Árvit ${arvSami === "smn" ? "(anarâškielâ) " : ""}${date} ${st.won ? st.guesses.length : "X"}/6\n${grid}\n${ARV_URL}`;
 }
@@ -554,7 +558,7 @@ function playBadge() {
 }
 function drawPlayBadge(x, W, y, w, img) { if (img) x.drawImage(img, W / 2 - w / 2, y, w, w * img.height / img.width); }
 function arvShareCanvas(st, badge = null) {
-  const T = p2t(), word = arvWord().w, W = 1080, H = 1440, c = document.createElement("canvas");
+  const T = p2t(), word = arvWord(st.day).w, W = 1080, H = 1440, c = document.createElement("canvas");
   c.width = W; c.height = H;
   const x = c.getContext("2d"), font = getComputedStyle(document.body).fontFamily || "sans-serif";
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
@@ -564,7 +568,7 @@ function arvShareCanvas(st, badge = null) {
   // logo: Á R V I T ruutuina
   [..."ÁRVIT"].forEach((ch, i) => { const s = 120, X = W / 2 - (5 * s + 4 * 16) / 2 + i * (s + 16), Y = 90;
     x.fillStyle = ARV_COL["gygxg"[i]]; rr(X, Y, s, s, 18); x.fill(); x.fillStyle = "#fff"; x.font = `800 70px ${font}`; x.fillText(ch, X + s / 2, Y + s / 2 + 4); });
-  const d = new Date(), loc = sanastoLang() === "nb" ? "nb" : sanastoLang() === "en" ? "en-GB" : "fi";
+  const d = arvPvm(st), loc = sanastoLang() === "nb" ? "nb" : sanastoLang() === "en" ? "en-GB" : "fi";
   x.fillStyle = "#9fb3c8"; x.font = `500 40px ${font}`;
   x.fillText(`${PELI_SAMI[arvSami].name} · ${d.toLocaleDateString(loc, { day: "numeric", month: "numeric", year: "numeric" })}`, W / 2, 290);
   x.fillStyle = "#e8edf5"; x.font = `800 120px ${font}`; x.fillText(`${st.won ? st.guesses.length : "X"}/6`, W / 2, 410);
@@ -790,9 +794,9 @@ function bindPeli2() {
       return omShareBuiltin("peli", [mode, ...pgwOpt(st)].join("~"), pt().modes[mode][0], omT("shareGame"));
     }
     if (act === "guideclose") return pm3GuideClose();
-    if (act === "listen") return p2Say(arvWord().w, true);  // käyttäjän pyytämä ääni soi myös mykistettynä
+    if (act === "listen") return p2Say(arvWord(arvState()?.day).w, true);  // käyttäjän pyytämä ääni soi myös mykistettynä
     if (act === "share") return arvShare(e.target.closest("[data-p2act]"));
-    if (act === "card") { const w = arvWord().w; hidePeli(); if (typeof search === "function") { search(w); peliCardReturn = location.hash; } }
+    if (act === "card") { const w = arvWord(arvState()?.day).w; hidePeli(); if (typeof search === "function") { search(w); peliCardReturn = location.hash; } }
   }, true);
   $("peli-body").addEventListener("submit", (e) => { if (e.target.closest(".arv-form")) { e.preventDefault(); e.stopPropagation(); arvSubmit(); } }, true);
 }
